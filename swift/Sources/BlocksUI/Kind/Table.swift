@@ -247,6 +247,10 @@ internal struct TableCell: View {
                 Text(text).ui(11, .regular, look).padding(.horizontal, 4)
                     .foregroundStyle(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute)
                     .overlay(Rectangle().stroke(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute, lineWidth: 1))
+            } else if col.kind == .spark, case .list(let ns) = cell, !ns.isEmpty {
+                SparkLine(points: Column.spark(ns))
+                    .stroke(look.palette.tone(col.tone?.rawValue) ?? look.palette.link, style: StrokeStyle(lineWidth: Scale.mark, lineJoin: .round))
+                    .frame(width: Scale.strip, height: Scale.glyph).accessibilityElement().accessibilityLabel(text)
             } else {
                 if col.kind == .bar, case .number(let n) = cell {
                     let fill = Swift.min(1, Swift.max(0, n / block.barMax(col)))
@@ -257,6 +261,14 @@ internal struct TableCell: View {
                     .frame(maxWidth: col.width.map { CGFloat($0) * 8 }, alignment: col.end ? .trailing : .leading)
             }
         }
+    }
+}
+
+internal struct SparkLine: Shape {
+    internal let points: [(x: Double, y: Double)]
+
+    internal func path(in r: CGRect) -> Path {
+        Path { p in p.addLines(points.map { CGPoint(x: r.minX + $0.x * r.width, y: r.maxY - $0.y * r.height) }) }
     }
 }
 
@@ -410,7 +422,8 @@ internal struct TablePhone: View {
     }
 
     private func line(_ r: Blocks.TableRow, _ part: (PhonePart) -> [Column], more: Bool) -> some View {
-        let meta = part(.meta).filter { r.cells[$0.id] != nil }
+        let sparks = part(.meta).filter { $0.kind == .spark && r.cells[$0.id] != nil }
+        let meta = part(.meta).filter { r.cells[$0.id] != nil && $0.kind != .spark }
             .map { "\($0.label) \($0.shown(r.cells[$0.id], thai: thai))" }.joined(separator: " · ")
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
@@ -421,7 +434,13 @@ internal struct TablePhone: View {
                 }
                 if more { Text("›").ui(16, .bold, look).foregroundStyle(look.palette.mute) }
             }
-            if !meta.isEmpty { Text(meta).ui(12, .regular, look).foregroundStyle(look.palette.mute) }
+            if !meta.isEmpty || !sparks.isEmpty {
+                HStack(spacing: Scale.gap) {
+                    Text(meta).ui(12, .regular, look).foregroundStyle(look.palette.mute)
+                    Spacer(minLength: Scale.pad)
+                    ForEach(sparks, id: \.id) { c in TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
+                }
+            }
         }
         .foregroundStyle(look.palette.foreground)
     }

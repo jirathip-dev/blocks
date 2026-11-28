@@ -23,6 +23,7 @@ const THAI = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก
 /// A cell as drawn text, as the crate's `Column::shown`; `thai` writes a Buddhist-Era date's month in Thai.
 export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (v === undefined) return "";
+  if (Array.isArray(v)) return v.map((n) => number(c, n)).join(", ");
   if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
   if (typeof v === "number") return number(c, v);
   const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
@@ -57,7 +58,7 @@ export function worked(b: Table, r: TableRow): TableRow {
   for (const c of b.columns) {
     const e = b.calc[c.id];
     if (e == null) continue;
-    const s = Object.fromEntries(Object.entries(cells).map(([k, v]) => [k, typeof v !== "object" ? v : typeof v.text === "string" || typeof v.text === "number" ? v.text : null]));
+    const s = Object.fromEntries(Object.entries(cells).map(([k, v]) => [k, Array.isArray(v) ? null : typeof v !== "object" ? v : typeof v.text === "string" || typeof v.text === "number" ? v.text : null]));
     const v = evaluate(e, s);
     if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
     else delete cells[c.id];
@@ -187,7 +188,15 @@ const numeric = (c: Column) => c.kind === "number" || c.kind === "money" || c.ki
 /// Whether a column's cells sit at the end: its `align`, else a number's do.
 export const atEnd = (c: Column) => (c.align ?? (numeric(c) ? "end" : "start")) === "end";
 /// A cell as a view draws it: a tag's own text, else `shown`.
-export const cellText = (c: Column, v: Cell | undefined, thai: boolean) => (typeof v === "object" ? value(v.text) : shown(c, v, thai));
+export const cellText = (c: Column, v: Cell | undefined, thai: boolean) => (typeof v === "object" && !Array.isArray(v) ? value(v.text) : shown(c, v, thai));
+
+/// A spark cell's line, as the crate's static page draws it: each number's place across (0 to 1) and up (0 lowest, 1 highest); one number, or all equal, sits in the middle.
+export function spark(v: number[]): [number, number][] {
+  const lo = Math.min(...v), hi = Math.max(...v), last = v.length - 1;
+  return v.map((n, i) => [last > 0 ? i / last : 0.5, hi > lo ? (n - lo) / (hi - lo) : 0.5]);
+}
+/// A spark line as an SVG polyline's points in a 100 by 24 box, y down.
+export const sparkPoints = (v: number[]) => spark(v).map(([x, y]) => `${(x * 100).toFixed(1)},${((1 - y) * 24).toFixed(1)}`).join(" ");
 
 const sortKey = (c: Column, v: Cell) => (c.kind === "date" && typeof v === "string" ? v : cellText(c, v, false).toLowerCase());
 const cmp = (c: Column, a: Cell, b: Cell) => (numeric(c) && typeof a === "number" && typeof b === "number" ? a - b : sortKey(c, a) < sortKey(c, b) ? -1 : sortKey(c, a) > sortKey(c, b) ? 1 : 0);

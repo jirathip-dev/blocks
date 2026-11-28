@@ -866,7 +866,7 @@ function worked(b, r) {
   for (const c of b.columns) {
     const e = b.calc[c.id];
     if (e == null) continue;
-    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
+    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, Array.isArray(v2) ? null : typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
     const v = evaluate(e, s);
     if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
     else delete cells[c.id];
@@ -2213,6 +2213,12 @@ var defs = {
       },
       {
         "$ref": "#/$defs/Label"
+      },
+      {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
       }
     ]
   },
@@ -2696,7 +2702,8 @@ var defs = {
           "money",
           "date",
           "tone",
-          "bar"
+          "bar",
+          "spark"
         ],
         "type": "string"
       },
