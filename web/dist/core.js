@@ -660,6 +660,22 @@ var expr = {
   pick: (...v) => ({ pick: v })
 };
 
+// src/core/table.ts
+var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
+var at = (r, id) => r.cells[id];
+var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
+var grouped = (v, d, fixed2) => v.toLocaleString("en-US", { minimumFractionDigits: fixed2 ? d : 0, maximumFractionDigits: d });
+var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
+function total(c, rows) {
+  const cells = rows.map((r) => at(r, c.id)).filter((v) => v !== void 0);
+  const vs = cells.filter((v) => typeof v === "number");
+  const sum = vs.reduce((a, v) => a + v, 0);
+  if (!c.total) return null;
+  if (c.total === "count") return ["count", String(cells.length)];
+  if (!vs.length) return ["", "\u2014"];
+  return c.total === "avg" ? ["avg", grouped(sum / vs.length, 1, false)] : ["", number(c, sum)];
+}
+
 // src/core/kind/chart.ts
 var round = (v) => Math.floor(v + 0.5);
 function decimals(x) {
@@ -693,10 +709,10 @@ function signed(v, d) {
   return v < 0 && /[1-9]/.test(s) ? `-${s}` : s;
 }
 var shown = (v) => signed(v, Math.min(decimals(v), 2));
-var unit = (text5, u) => u ? `${text5} ${u}` : text5;
+var unit2 = (text5, u) => u ? `${text5} ${u}` : text5;
 function fallback(p) {
   const u = p.y?.unit ?? "";
-  const lines2 = p.series.flatMap((s) => s.y.length ? [`${s.name} ${unit(shown(s.y[s.y.length - 1] ?? 0), u)}`] : []);
+  const lines2 = p.series.flatMap((s) => s.y.length ? [`${s.name} ${unit2(shown(s.y[s.y.length - 1] ?? 0), u)}`] : []);
   return lines2.length ? { title: p.title, subtitle: lines2.join(", ") } : { title: p.title };
 }
 
@@ -841,22 +857,6 @@ function boxFallback(p) {
   return f;
 }
 
-// src/core/table.ts
-var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
-var at = (r, id) => r.cells[id];
-var unit2 = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
-var grouped = (v, d, fixed2) => v.toLocaleString("en-US", { minimumFractionDigits: fixed2 ? d : 0, maximumFractionDigits: d });
-var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
-function total(c, rows) {
-  const cells = rows.map((r) => at(r, c.id)).filter((v) => v !== void 0);
-  const vs = cells.filter((v) => typeof v === "number");
-  const sum = vs.reduce((a, v) => a + v, 0);
-  if (!c.total) return null;
-  if (c.total === "count") return ["count", String(cells.length)];
-  if (!vs.length) return ["", "\u2014"];
-  return c.total === "avg" ? ["avg", grouped(sum / vs.length, 1, false)] : ["", number(c, sum)];
-}
-
 // src/core/kind/table.ts
 var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
@@ -891,7 +891,7 @@ function tabled(t) {
   const sum = t.columns.find((c) => c.total === "sum");
   const v = sum && total(sum, rows);
   const count = `${n} row${n === 1 ? "" : "s"}`;
-  const sub = sum && v ? `${count} \xB7 total ${sum.label.toLowerCase()} ${unit2(sum) ?? ""}${v[1]}` : count;
+  const sub = sum && v ? `${count} \xB7 total ${sum.label.toLowerCase()} ${unit(sum) ?? ""}${v[1]}` : count;
   return { title: t.title ?? "Table", subtitle: sub };
 }
 function plain2(o, kind) {
@@ -2228,6 +2228,12 @@ var defs = {
       "chart": {
         "$ref": "#/$defs/ChartKind"
       },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "empty": {
         "type": [
           "string",
@@ -2331,8 +2337,7 @@ var defs = {
       {
         "enum": [
           "count",
-          "thb",
-          "thb_m",
+          "money",
           "percent"
         ],
         "type": "string"

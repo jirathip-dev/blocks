@@ -47,7 +47,7 @@ A `timeline`'s days are ISO, `end` the last one drawn, and its rows are `tracks`
 (24 to 48 px) by default, then 48, 32, 24, 16, 8 or 4 px from its zoom buttons; on the web the pointer drags from 24 px up, the
 keys and named actions at every width. The static page draws it read-only.
 
-A `chart`'s point moves by its series' `step`, else by what the format shows (100K for `thb_m`, 0.1 for `percent`,
+A `chart`'s point moves by its series' `step`, else by what the format shows (100K for `money`, 0.1 for `percent`,
 1 otherwise), and reads at that precision while grabbed (฿1.35M for a 50K step). The axis holds still during a drag,
 so a point stops at its top; the app may grow it after the answer. A `stacked` or `donut` chart with `move` is unfit.
 Each editable series is one Tab stop: Left and Right walk its points, then Space grabs, Up and Down nudge. Where

@@ -50,13 +50,13 @@ fn group(v: f64, tenths: bool) -> String {
     out
 }
 
-fn value(v: Option<f64>, format: Option<&ChartFormat>) -> String {
+fn value(v: Option<f64>, c: &Chart) -> String {
     let Some(v) = v else { return "—".into() };
-    let (sign, a) = (if v < 0.0 { "-" } else { "" }, v.abs());
-    let body = match format {
-        Some(ChartFormat::ThbM) if a >= 1e6 => format!("฿{}M", group(a / 1e6, true)),
-        Some(ChartFormat::ThbM) if a >= 1e3 => format!("฿{}K", group(a / 1e3, false)),
-        Some(ChartFormat::Thb | ChartFormat::ThbM) => format!("฿{}", group(a, false)),
+    let (sign, a, m) = (if v < 0.0 { "-" } else { "" }, v.abs(), c.money());
+    let body = match c.format.as_ref() {
+        Some(ChartFormat::Money) if a >= 1e6 => format!("{m}{}M", group(a / 1e6, true)),
+        Some(ChartFormat::Money) if a >= 1e3 => format!("{m}{}K", group(a / 1e3, false)),
+        Some(ChartFormat::Money) => format!("{m}{}", group(a, false)),
         Some(ChartFormat::Percent) => format!("{}%", group(a, true)),
         _ => group(a, false),
     };
@@ -206,7 +206,7 @@ fn legend(w: &mut W<'_>, c: &Chart, at_x: Option<usize>) {
         w.close("i");
         w.text(&s.name);
         if let Some(i) = at_x {
-            w.el("b", "", &value(at(s, i), c.format.as_ref()));
+            w.el("b", "", &value(at(s, i), c));
         }
         w.close("span");
     }
@@ -274,7 +274,7 @@ fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
         let vals: Vec<String> = c
             .series
             .iter()
-            .map(|s| format!("{} {}", s.name, value(at(s, i), c.format.as_ref())))
+            .map(|s| format!("{} {}", s.name, value(at(s, i), c)))
             .collect();
         let name = format!("{}: {}", label(c, x, true), vals.join(", "));
         let mut attrs = vec![("style", band(i)), ("aria-label", name)];
@@ -293,7 +293,7 @@ fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
         .map(|i| {
             let x = c.x.get(i).map(|x| label(c, x, true)).unwrap_or_default();
             std::iter::once(x)
-                .chain(c.series.iter().map(|s| value(at(s, i), c.format.as_ref())))
+                .chain(c.series.iter().map(|s| value(at(s, i), c)))
                 .collect()
         })
         .collect();
@@ -307,7 +307,7 @@ fn ticks(w: &mut W<'_>, c: &Chart, empty: bool, (lo, hi): (f64, f64)) {
         let text = if empty {
             String::new()
         } else {
-            value(Some(lo + (hi - lo) * t), c.format.as_ref())
+            value(Some(lo + (hi - lo) * t), c)
         };
         w.open("span", "", &[("style", &top)]);
         w.text(&text);
@@ -364,7 +364,6 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     let total: f64 = parts.iter().map(|p| p.1).sum();
     let share = |v: f64| if total > 0.0 { v / total * 100.0 } else { 0.0 };
     let sel = parts.iter().find(|p| c.selected.as_ref() == Some(&p.0));
-    let fmt = c.format.as_ref();
     w.open("div", "chn", &[]);
     w.open("div", "ring", &[]);
     let mut ring = String::from("<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">");
@@ -387,7 +386,7 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     }
     w.raw(&(ring + "</svg>"));
     w.open("div", "mid", &[]);
-    w.el("b", "", &value(Some(sel.map_or(total, |s| s.1)), fmt));
+    w.el("b", "", &value(Some(sel.map_or(total, |s| s.1)), c));
     let all = if c.lang.as_deref() == Some("th") {
         "รวม"
     } else {
@@ -399,13 +398,13 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     w.open("div", "rows", &[]);
     for (i, (name, v, tone)) in parts.iter().enumerate() {
         let p = pct(share(*v));
-        let aria = format!("{name}: {}, {p}", value(Some(*v), fmt));
+        let aria = format!("{name}: {}, {p}", value(Some(*v), c));
         let on = sel.is_some_and(|s| &s.0 == name);
         tap(w, b, name, if on { "chr sel" } else { "chr" }, &[("aria-label", &aria)]);
         w.open("i", "chk", &[("style", &colour(tone.as_ref(), i))]);
         w.close("i");
         w.el("span", "nm", name);
-        w.el("b", "", &value(Some(*v), fmt));
+        w.el("b", "", &value(Some(*v), c));
         w.el("i", "pc", &p);
         w.close("button");
     }
@@ -414,7 +413,7 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     let head = ["", c.series.first().map_or("", |s| s.name.as_str()), "%"].map(String::from);
     let rows: Vec<Vec<String>> = parts
         .iter()
-        .map(|(name, v, _)| vec![name.clone(), value(Some(*v), fmt), pct(share(*v))])
+        .map(|(name, v, _)| vec![name.clone(), value(Some(*v), c), pct(share(*v))])
         .collect();
     table(w, c, &head, &rows);
 }

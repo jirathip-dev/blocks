@@ -176,6 +176,12 @@ fn num(c: &Cell) -> Option<f64> {
     }
 }
 
+pub(super) fn sign(code: &str) -> Option<&'static str> {
+    [("THB", "฿"), ("USD", "$"), ("EUR", "€")]
+        .into_iter()
+        .find_map(|(c, s)| (c == code).then_some(s))
+}
+
 impl Column {
     fn numeric(&self) -> bool {
         matches!(self.kind, ColumnKind::Number | ColumnKind::Money | ColumnKind::Bar)
@@ -192,10 +198,7 @@ impl Column {
             return self.unit.clone();
         }
         let code = self.currency.as_deref()?;
-        let sign = [("THB", "฿"), ("USD", "$"), ("EUR", "€")]
-            .into_iter()
-            .find(|(c, _)| *c == code);
-        Some(sign.map_or(code, |(_, s)| s).into())
+        Some(sign(code).unwrap_or(code).into())
     }
 
     /// A number as the column draws it: en-US grouping, money to 2 decimals, else at most `digits` (2).
