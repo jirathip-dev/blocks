@@ -56,6 +56,9 @@ private let named: [(String, Nudge)] = [
 ]
 
 extension Column {
+    /// A currency code's sign, as the crate's `table::sign`: `THB` is ฿, `USD` $, `EUR` €; another code has none.
+    public static let signs = ["THB": "฿", "USD": "$", "EUR": "€"]
+
     private static let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     private static let thai = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 

@@ -200,6 +200,7 @@ export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 export type Cell = string | number | number[] | Label;
 export type Chart = {
     chart: ChartKind;
+    currency?: string | null;
     empty?: string | null;
     era?: Era | null;
     format?: ChartFormat | null;
@@ -213,7 +214,7 @@ export type Chart = {
     title: string;
     x: string[];
 };
-export type ChartFormat = "count" | "thb" | "thb_m" | "percent";
+export type ChartFormat = "count" | "money" | "percent";
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 export type Check = {
     ok: Expr;

@@ -1329,6 +1329,12 @@
         "chart": {
           "$ref": "#/$defs/ChartKind"
         },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "empty": {
           "type": [
             "string",
@@ -1432,8 +1438,7 @@
         {
           "enum": [
             "count",
-            "thb",
-            "thb_m",
+            "money",
             "percent"
           ],
           "type": "string"

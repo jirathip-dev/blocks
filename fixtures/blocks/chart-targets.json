@@ -36,7 +36,8 @@
       "step": 50000
     }
   ],
-  "format": "thb_m",
+  "format": "money",
+  "currency": "USD",
   "move": {
     "action": "plan.target",
     "name": "point"

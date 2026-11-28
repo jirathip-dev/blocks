@@ -38,7 +38,8 @@
     }
   ],
   "era": "be",
-  "format": "thb_m",
+  "format": "money",
+  "currency": "THB",
   "selected": "2024-03",
   "tap": {
     "action": "sales.month"

@@ -1293,6 +1293,12 @@ export const defs: Record<string, Shape> = {
       "chart": {
         "$ref": "#/$defs/ChartKind"
       },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "empty": {
         "type": [
           "string",
@@ -1396,8 +1402,7 @@ export const defs: Record<string, Shape> = {
       {
         "enum": [
           "count",
-          "thb",
-          "thb_m",
+          "money",
           "percent"
         ],
         "type": "string"
