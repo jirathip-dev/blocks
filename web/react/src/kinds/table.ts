@@ -1,6 +1,6 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
 import type { Cell, Column, Tap, Table, TableRow, TableSort } from "../../../src/core/index.ts";
-import { atEnd, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, worked } from "../../../src/core/kind/table.ts";
+import { atEnd, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../../src/core/kind/table.ts";
 import { at, total, unit } from "../../../src/core/table.ts";
 import { type Driven, edited, gestured, type Held, held } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
@@ -218,7 +218,8 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
       k = role(b, x),
       p = { row: r.id, col: x.id };
     const fill = h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%` } });
-    const kids = c === undefined ? [] : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, null, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, null, fill), t] : [t];
+    const line = (n: number[]) => h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(n) }));
+    const kids = c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [line(c)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, null, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, null, fill), t] : [t];
     const typed = k === "ed" && !r.fixed;
     const out = sent(v, r.id, x.id) !== undefined;
     const ing = st.open !== null && pk(st.open) === pk(p);

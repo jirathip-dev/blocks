@@ -1,0 +1,25 @@
+{
+  "columns": [
+    {
+      "id": "account",
+      "kind": "text",
+      "label": "Account"
+    },
+    {
+      "currency": "THB",
+      "id": "balance",
+      "kind": "money",
+      "label": "Balance"
+    },
+    {
+      "id": "trend",
+      "kind": "spark",
+      "label": "Last 6 months",
+      "tone": "ok"
+    }
+  ],
+  "id": "trend",
+  "rows": [],
+  "title": "Balances",
+  "type": "table"
+}
