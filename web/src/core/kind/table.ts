@@ -190,8 +190,7 @@ export const atEnd = (c: Column) => (c.align ?? (numeric(c) ? "end" : "start")) 
 /// A cell as a view draws it: a tag's own text, else `shown`.
 export const cellText = (c: Column, v: Cell | undefined, thai: boolean) => (typeof v === "object" && !Array.isArray(v) ? value(v.text) : shown(c, v, thai));
 
-/// A spark cell's line, as the crate's static page draws it: each number's place across (0 to 1) and up (0 lowest, 1 highest); one number, or all equal, sits in the middle.
-export function spark(v: number[]): [number, number][] {
+function spark(v: number[]): [number, number][] {
   const lo = Math.min(...v), hi = Math.max(...v), last = v.length - 1;
   return v.map((n, i) => [last > 0 ? i / last : 0.5, hi > lo ? (n - lo) / (hi - lo) : 0.5]);
 }
