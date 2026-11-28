@@ -31,15 +31,15 @@ words!(PhonePart {
 words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
 
-/// A table cell: text (an ISO date's too), a number, a toned label, or a spark column's numbers; a missing cell is blank.
+/// A table cell: text (an ISO date's too), a number, a spark column's numbers, or a toned label; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(untagged)]
 pub enum Cell {
     Text(String),
     Number(Number),
-    Label(Label),
     Points(Vec<Number>),
+    Label(Label),
 }
 
 wire! {

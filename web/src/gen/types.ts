@@ -42,7 +42,7 @@ export type Card = { badge?: Label | null; blocks?: Block[] | null; buttons?: Bl
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
-export type Cell = string | number | Label | number[];
+export type Cell = string | number | number[] | Label;
 
 export type Chart = { chart: ChartKind; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
 

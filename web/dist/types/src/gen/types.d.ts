@@ -197,7 +197,7 @@ export type Card = {
     tone?: Tone | null;
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
-export type Cell = string | number | Label | number[];
+export type Cell = string | number | number[] | Label;
 export type Chart = {
     chart: ChartKind;
     empty?: string | null;

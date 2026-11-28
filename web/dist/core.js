@@ -2212,13 +2212,13 @@ var defs = {
         "type": "number"
       },
       {
-        "$ref": "#/$defs/Label"
-      },
-      {
         "items": {
           "type": "number"
         },
         "type": "array"
+      },
+      {
+        "$ref": "#/$defs/Label"
       }
     ]
   },

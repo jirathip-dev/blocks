@@ -1277,13 +1277,13 @@ export const defs: Record<string, Shape> = {
         "type": "number"
       },
       {
-        "$ref": "#/$defs/Label"
-      },
-      {
         "items": {
           "type": "number"
         },
         "type": "array"
+      },
+      {
+        "$ref": "#/$defs/Label"
       }
     ]
   },
