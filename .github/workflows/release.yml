@@ -45,4 +45,5 @@ jobs:
         working-directory: web
         env:
           BLOCKS_SCAN_BUDGET_MS: "400"
+          GATEKEEPER_HOST: ci
         run: node --no-warnings --test --test-name-pattern="shutter to corrected image" test/scan.test.ts

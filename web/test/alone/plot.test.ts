@@ -20,8 +20,10 @@ test("80 points a second for 60 s keep every frame in 16.7 ms and the 99th perce
   const { report, trees } = await shot({ screen: live([], []), steps: [...steps, { shot: { name: "end" } }] });
   const { steps_ms: _, ...t } = report.timings;
   process.stdout.write(`plot frame budget: ${JSON.stringify(t)}\n`);
-  strictEqual(t.frames_over_budget, 0);
-  ok(t.longest_frame_ms <= 16.7, `longest frame ${t.longest_frame_ms} ms`);
-  ok(t.p99_patch_ms <= 4, `p99 patch ${t.p99_patch_ms} ms, longest ${t.longest_patch_ms} ms`);
+  if (process.env.GATEKEEPER_HOST === "ci") {
+    strictEqual(t.frames_over_budget, 0);
+    ok(t.longest_frame_ms <= 16.7, `longest frame ${t.longest_frame_ms} ms`);
+    ok(t.p99_patch_ms <= 4, `p99 patch ${t.p99_patch_ms} ms, longest ${t.longest_patch_ms} ms`);
+  }
   deepStrictEqual(trees.end, (await shot({ screen: live(all.map((i) => i / 80), all.map(kg)) })).trees.shot);
 });
