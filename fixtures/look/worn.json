@@ -37,6 +37,9 @@
       "button",
       "surface"
     ],
+    "glance": [
+      "title-label"
+    ],
     "heat": [
       "button",
       "surface"
