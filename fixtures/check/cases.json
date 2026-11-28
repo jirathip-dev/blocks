@@ -1229,7 +1229,8 @@
     "name": "fixtures/blocks/chart-targets.json",
     "screen": {
       "chart": "combo",
-      "format": "thb_m",
+      "currency": "USD",
+      "format": "money",
       "id": "targets",
       "move": {
         "action": "plan.target",
@@ -1278,8 +1279,9 @@
     "name": "fixtures/blocks/chart.json",
     "screen": {
       "chart": "combo",
+      "currency": "THB",
       "era": "be",
-      "format": "thb_m",
+      "format": "money",
       "id": "revenue",
       "selected": "2024-03",
       "series": [
@@ -6526,6 +6528,7 @@
         },
         {
           "chart": "combo",
+          "currency": "THB",
           "era": "be",
           "fallback": {
             "tap": {
@@ -6533,7 +6536,7 @@
             },
             "title": "Revenue and target"
           },
-          "format": "thb_m",
+          "format": "money",
           "id": "revenue",
           "selected": "2024-03",
           "series": [
@@ -6578,10 +6581,11 @@
         },
         {
           "chart": "combo",
+          "currency": "USD",
           "fallback": {
             "title": "Revenue plan"
           },
-          "format": "thb_m",
+          "format": "money",
           "id": "targets",
           "move": {
             "action": "plan.target",

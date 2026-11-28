@@ -15,9 +15,7 @@ words!(ChartKind {
 });
 words!(ChartFormat {
     Count,
-    Thb,
-    #[serde(rename = "thb_m")]
-    ThbM,
+    Money,
     Percent
 });
 words!(SeriesMark { Bar, Line });
@@ -46,6 +44,7 @@ kind! {
         series: Vec<Series>,
         era: Option<Era>,
         format: Option<ChartFormat>,
+        currency: Option<String>,
         lang: Option<String>,
         selected: Option<String>,
         empty: Option<String>,
@@ -184,10 +183,18 @@ impl Chart {
     #[must_use]
     pub fn step(&self, s: &Series) -> f64 {
         s.step.as_ref().and_then(Number::as_f64).filter(|v| *v > 0.0).unwrap_or(match self.format {
-            Some(ChartFormat::ThbM) => 100_000.0,
+            Some(ChartFormat::Money) => 100_000.0,
             Some(ChartFormat::Percent) => 0.1,
             _ => 1.0,
         })
+    }
+
+    /// What a money chart writes before a value: the currency's sign (`THB` is ฿), else its code and a space.
+    #[must_use]
+    pub fn money(&self) -> String {
+        self.currency
+            .as_deref()
+            .map_or_else(String::new, |c| super::table::sign(c).map_or_else(|| format!("{c} "), Into::into))
     }
 
     /// A value at its series' step precision: ฿1.35M for a 50K step, where the chart shows ฿1.4M.
@@ -195,9 +202,9 @@ impl Chart {
     pub fn shown(&self, s: &Series, v: f64) -> String {
         let (a, step) = (v.abs(), self.step(s));
         let body = match self.format {
-            Some(ChartFormat::ThbM) if a >= 1e6 => format!("฿{}M", fixed(a / 1e6, decimals(step / 1e6).max(1))),
-            Some(ChartFormat::ThbM) if a >= 1e3 => format!("฿{}K", fixed(a / 1e3, decimals(step / 1e3))),
-            Some(ChartFormat::ThbM | ChartFormat::Thb) => format!("฿{}", fixed(a, decimals(step))),
+            Some(ChartFormat::Money) if a >= 1e6 => format!("{}{}M", self.money(), fixed(a / 1e6, decimals(step / 1e6).max(1))),
+            Some(ChartFormat::Money) if a >= 1e3 => format!("{}{}K", self.money(), fixed(a / 1e3, decimals(step / 1e3))),
+            Some(ChartFormat::Money) => format!("{}{}", self.money(), fixed(a, decimals(step))),
             Some(ChartFormat::Percent) => format!("{}%", fixed(a, decimals(step))),
             _ => fixed(a, decimals(step)),
         };
@@ -296,7 +303,8 @@ fn chart() -> Chart {
     )
     .id("revenue")
     .era(Era::Be)
-    .format(ChartFormat::ThbM)
+    .format(ChartFormat::Money)
+    .currency("THB")
     .selected("2024-03")
     .tap(Tap {
         action: Some("sales.month".into()),
@@ -331,7 +339,8 @@ fn plan() -> Chart {
         }, target],
     )
     .id("targets")
-    .format(ChartFormat::ThbM)
+    .format(ChartFormat::Money)
+    .currency("USD")
     .moves(Gesture {
         action: "plan.target".into(),
         name: "point".into(),

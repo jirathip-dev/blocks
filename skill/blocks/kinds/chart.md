@@ -9,6 +9,7 @@ The Rust type `Chart`; in TS, `chart(fields: Chart)` from `web/src/gen/builders.
 | field | type | |
 |---|---|---|
 | `chart` | `ChartKind` | required |
+| `currency` | `string` | optional |
 | `empty` | `string` | optional |
 | `era` | `Era` | optional |
 | `format` | `ChartFormat` | optional |
@@ -65,7 +66,8 @@ The Rust type `Chart`; in TS, `chart(fields: Chart)` from `web/src/gen/builders.
     }
   ],
   "era": "be",
-  "format": "thb_m",
+  "format": "money",
+  "currency": "THB",
   "selected": "2024-03",
   "tap": {
     "action": "sales.month"

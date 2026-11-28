@@ -1,0 +1,58 @@
+{
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/FieldRow.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRow.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRow.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRow.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRow.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRow.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/FieldRowView.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRowView.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRowView.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRowView.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRowView.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/FieldRowView.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/PickerField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PickerField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PickerField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PickerField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PickerField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PickerField.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/ScanField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ScanField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ScanField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ScanField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ScanField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ScanField.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/SearchField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SearchField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SearchField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SearchField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SearchField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SearchField.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/SecretField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SecretField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SecretField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SecretField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SecretField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SecretField.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/SliderField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SliderField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SliderField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SliderField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SliderField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SliderField.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/TextField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/TextField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/TextField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/TextField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/TextField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/TextField.swiftdeps"
+  }
+}

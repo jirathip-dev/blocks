@@ -5,7 +5,7 @@ import SwiftUI
 extension Column {
     internal var end: Bool { align.map { $0 == .end } ?? numeric }
     internal var sign: String? {
-        kind == .money ? currency.map { ["THB": "฿", "USD": "$", "EUR": "€"][$0] ?? $0 } : unit
+        kind == .money ? currency.map { Self.signs[$0] ?? $0 } : unit
     }
 
     /// A cell as drawn text, a label's time as of now; `thai` writes a Buddhist-Era date's month in Thai.
