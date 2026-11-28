@@ -1,0 +1,2626 @@
+{
+  "columns": [
+    {
+      "id": "account",
+      "kind": "text",
+      "label": "Account"
+    },
+    {
+      "currency": "THB",
+      "id": "balance",
+      "kind": "money",
+      "label": "Balance"
+    },
+    {
+      "id": "trend",
+      "kind": "spark",
+      "label": "Last 6 months",
+      "tone": "ok"
+    }
+  ],
+  "id": "trend",
+  "rows": [
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-0"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-1"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-2"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-3"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-4"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-5"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-6"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-7"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-8"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-9"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-10"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-11"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-12"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-13"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-14"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-15"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-16"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-17"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-18"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-19"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-20"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-21"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-22"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-23"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-24"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-25"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-26"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-27"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-28"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-29"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-30"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-31"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-32"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-33"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-34"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-35"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-36"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-37"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-38"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-39"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-40"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-41"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-42"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-43"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-44"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-45"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-46"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-47"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-48"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-49"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-50"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-51"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-52"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-53"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-54"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-55"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-56"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-57"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-58"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-59"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-60"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-61"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-62"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-63"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-64"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-65"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-66"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-67"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-68"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-69"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-70"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-71"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-72"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-73"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-74"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-75"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-76"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-77"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-78"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-79"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-80"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-81"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-82"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-83"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-84"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-85"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-86"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-87"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-88"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-89"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-90"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-91"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-92"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-93"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-94"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-95"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-96"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-97"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-98"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-99"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-100"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-101"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-102"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-103"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-104"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-105"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-106"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-107"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-108"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-109"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-110"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-111"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-112"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-113"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-114"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-115"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-116"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-117"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-118"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-119"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-120"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-121"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-122"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-123"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-124"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-125"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-126"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-127"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-128"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-129"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-130"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-131"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-132"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-133"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-134"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-135"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-136"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-137"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-138"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-139"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-140"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-141"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-142"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-143"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-144"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-145"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-146"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-147"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-148"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-149"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-150"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-151"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-152"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-153"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-154"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-155"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-156"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-157"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-158"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-159"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-160"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-161"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-162"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-163"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-164"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-165"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-166"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-167"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-168"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-169"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-170"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-171"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-172"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-173"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-174"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-175"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-176"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-177"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-178"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-179"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-180"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-181"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-182"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-183"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-184"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-185"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-186"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-187"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-188"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-189"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-190"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-191"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-192"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-193"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-194"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-195"
+    },
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash-196"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar-197"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock-198"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan-199"
+    }
+  ],
+  "title": "Balances",
+  "type": "table"
+}

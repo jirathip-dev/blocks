@@ -337,3 +337,37 @@ test("while a cell editor is open, scrolling the loading row into view holds the
   deepStrictEqual(await page.evaluate(() => window.sent), []);
   await page.close();
 });
+
+const trend = JSON.parse(read("../../../fixtures/blocks/table-trend.json"));
+
+test("a spark cell is a named line in the column's tone, rising where its numbers rise; a row with none is blank", async () => {
+  const { page } = await open({ block: trend });
+  const sparks = await page.$$eval(".tbl td.k-spark", (ts) => ts.map((t) => [t.querySelector("svg")?.getAttribute("role") ?? null, t.querySelector("svg")?.getAttribute("aria-label") ?? null]));
+  deepStrictEqual(sparks, [["img", "280, 310, 295, 350, 390, 412"], ["img", "160, 150, 171, 140, 131, 127"], ["img", "88, 88, 88, 88, 88, 88"], [null, null]]);
+  const [first, last] = await page.$eval("tr[data-id=cash] polyline", (p) => {
+    const box = p.ownerSVGElement.getBoundingClientRect(), pts = [...p.points];
+    const at = (q) => [q.x / 100, q.y / 24];
+    return [at(pts[0]), at(pts[pts.length - 1])].map(([x, y]) => [Math.round(box.left + x * box.width), Math.round(box.top + y * box.height)]);
+  });
+  ok(last[0] > first[0] && last[1] < first[1]);
+  const look = await page.$eval("tr[data-id=cash] svg", (s) => {
+    const probe = Object.assign(document.createElement("i"), { style: "color:var(--g)" });
+    s.closest(".tbl").append(probe);
+    return [s.getBoundingClientRect().width > 40, getComputedStyle(s.querySelector("polyline")).stroke === getComputedStyle(probe).color];
+  });
+  deepStrictEqual(look, [true, true]);
+  await page.close();
+});
+
+test("on a phone a spark sits under the row's value with no label, or is hidden", async () => {
+  const { page } = await open({ width: 390, block: trend });
+  const place = await page.$eval("tr[data-id=cash]", (r) => {
+    const v = r.querySelector(".p-value").getBoundingClientRect(), s = r.querySelector(".k-spark").getBoundingClientRect();
+    return [s.top >= v.bottom, Math.abs(s.right - v.right) < 2, getComputedStyle(r.querySelector(".k-spark"), "::before").content];
+  });
+  deepStrictEqual(place, [true, true, "none"]);
+  const hidden = { ...trend, columns: trend.columns.map((c) => (c.kind === "spark" ? { ...c, phone: "hide" } : c)) };
+  await page.evaluate(boot, { type: "screen", id: "s", blocks: [hidden] });
+  strictEqual(await page.$eval("tr[data-id=cash] .k-spark", (t) => getComputedStyle(t).display), "none");
+  await page.close();
+});

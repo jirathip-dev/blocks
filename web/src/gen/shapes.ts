@@ -1277,6 +1277,12 @@ export const defs: Record<string, Shape> = {
         "type": "number"
       },
       {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      {
         "$ref": "#/$defs/Label"
       }
     ]
@@ -1761,7 +1767,8 @@ export const defs: Record<string, Shape> = {
           "money",
           "date",
           "tone",
-          "bar"
+          "bar",
+          "spark"
         ],
         "type": "string"
       },

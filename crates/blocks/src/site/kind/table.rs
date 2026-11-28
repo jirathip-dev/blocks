@@ -1,9 +1,9 @@
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Number, Value};
 
 use super::fallback;
 use crate::kind::{Cell, Column, ColumnKind, PhonePart, SortDir, Table, TableRow, Total};
-use crate::site::write::W;
+use crate::site::write::{esc, W};
 
 fn word<T: Serialize>(t: &T) -> String {
     serde_json::to_value(t)
@@ -22,6 +22,19 @@ fn class(c: &Column, role: &PhonePart, blank: bool) -> String {
 
 fn width(c: &Column) -> Option<String> {
     c.width.map(|w| format!("--w:{w}ch"))
+}
+
+fn spark(ps: &[Number]) -> String {
+    let vs: Vec<f64> = ps.iter().filter_map(Number::as_f64).collect();
+    let lo = vs.iter().copied().fold(f64::INFINITY, f64::min);
+    let hi = vs.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    let last = f64::from(u32::try_from(vs.len().saturating_sub(1)).unwrap_or(u32::MAX));
+    let place = |(v, i): (&f64, u32)| {
+        let x = if last > 0.0 { f64::from(i) / last } else { 0.5 };
+        let y = if hi > lo { (hi - v) / (hi - lo) } else { 0.5 };
+        format!("{:.1},{:.1}", x * 100.0, y * 24.0)
+    };
+    vs.iter().zip(0u32..).map(place).collect::<Vec<_>>().join(" ")
 }
 
 fn cell(w: &mut W<'_>, t: &Table, c: &Column, role: &PhonePart, v: Option<&Cell>) {
@@ -46,6 +59,14 @@ fn cell(w: &mut W<'_>, t: &Table, c: &Column, role: &PhonePart, v: Option<&Cell>
             );
             w.raw(&format!("<i style=\"width:{full:.1}%\"></i></span>"));
             w.text(&text);
+        }
+        Some(Cell::Points(ps)) if c.kind == ColumnKind::Spark && !ps.is_empty() => {
+            let tone = c.tone.as_ref().map(word).unwrap_or_default();
+            w.raw(&format!(
+                "<svg class=\"tbsp {tone}\" viewBox=\"0 0 100 24\" preserveAspectRatio=\"none\" role=\"img\" aria-label=\"{}\"><polyline points=\"{}\"/></svg>",
+                esc(&text),
+                spark(ps)
+            ));
         }
         _ => w.text(&text),
     }

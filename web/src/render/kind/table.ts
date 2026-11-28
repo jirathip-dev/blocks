@@ -2,7 +2,7 @@ import type { Cell, Column, Table, TableRow, TableSort } from "../../gen/types.t
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
-import { atEnd as end, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, worked } from "../../core/kind/table.ts";
+import { atEnd as end, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../core/kind/table.ts";
 import { edited, gestured, held } from "../../gesture.ts";
 import { paged } from "../more.ts";
 
@@ -16,6 +16,16 @@ const thai = () => document.documentElement.lang.startsWith("th");
 const shown = (c: Column, v: Cell | undefined) => cellText(c, v, thai());
 const pk = (p: Pos) => `${p.row}\n${p.col}`;
 const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
+const NS = "http://www.w3.org/2000/svg";
+
+function spark(x: Column, v: number[], said: string): SVGSVGElement {
+  const svg = document.createElementNS(NS, "svg");
+  const line = document.createElementNS(NS, "polyline");
+  line.setAttribute("points", sparkPoints(v));
+  svg.append(line);
+  for (const [k, a] of Object.entries({ class: `tbsp ${x.tone ?? ""}`, viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": said })) svg.setAttribute(k, a);
+  return svg;
+}
 const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 
 function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean) {
@@ -190,7 +200,7 @@ function item(v: View, d: Shown, r: TableRow): HTMLElement {
     const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
     const fill = el("i");
     fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%`;
-    const kids = c === undefined ? [] : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, fill), t] : [t];
+    const kids = c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [spark(x, c, t)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, fill), t] : [t];
     const typed = k === "ed" && !r.fixed;
     const td = cell("td", x, d.role[i] ?? "meta", typed ? [h("span", "tbf", ...kids)] : kids, c === undefined);
     if (x.width && c !== undefined) td.title = t;

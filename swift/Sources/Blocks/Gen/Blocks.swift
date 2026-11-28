@@ -439,16 +439,18 @@ public struct CardKind: RawRepresentable, Hashable, Codable, Equatable, Sendable
 public enum Cell: Codable, Equatable, Sendable {
     case string(String)
     case number(Double)
+    case list([Double])
     case label(Label)
 
     public init(from decoder: any Decoder) throws {
-        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? Double(from: decoder) { self = .number(v) } else if let v = try? Label(from: decoder) { self = .label(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Cell")) }
+        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? Double(from: decoder) { self = .number(v) } else if let v = try? [Double](from: decoder) { self = .list(v) } else if let v = try? Label(from: decoder) { self = .label(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Cell")) }
     }
 
     public func encode(to encoder: any Encoder) throws {
         switch self {
         case .string(let v): try v.encode(to: encoder)
         case .number(let v): try v.encode(to: encoder)
+        case .list(let v): try v.encode(to: encoder)
         case .label(let v): try v.encode(to: encoder)
         }
     }
@@ -664,7 +666,8 @@ public struct ColumnKind: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let date = Self(rawValue: "date")
     public static let tone = Self(rawValue: "tone")
     public static let bar = Self(rawValue: "bar")
-    public static let all: [Self] = [.text, .number, .money, .date, .tone, .bar]
+    public static let spark = Self(rawValue: "spark")
+    public static let all: [Self] = [.text, .number, .money, .date, .tone, .bar, .spark]
 }
 
 public struct Composer: Codable, Equatable, Sendable {
