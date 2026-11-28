@@ -1311,10 +1311,16 @@
           "type": "number"
         },
         {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
           "$ref": "#/$defs/Label"
         }
       ],
-      "description": "A table cell: text (an ISO date's too), a number, or a toned label; a missing cell is blank."
+      "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, or a toned label; a missing cell is blank."
     },
     "Chart": {
       "additionalProperties": true,
@@ -1823,7 +1829,8 @@
             "money",
             "date",
             "tone",
-            "bar"
+            "bar",
+            "spark"
           ],
           "type": "string"
         },

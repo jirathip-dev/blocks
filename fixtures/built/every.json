@@ -1340,6 +1340,88 @@
       "type": "table"
     },
     {
+      "columns": [
+        {
+          "id": "account",
+          "kind": "text",
+          "label": "Account"
+        },
+        {
+          "currency": "THB",
+          "id": "balance",
+          "kind": "money",
+          "label": "Balance"
+        },
+        {
+          "id": "trend",
+          "kind": "spark",
+          "label": "Last 6 months",
+          "tone": "ok"
+        }
+      ],
+      "fallback": {
+        "subtitle": "4 rows",
+        "title": "Balances"
+      },
+      "id": "trend",
+      "rows": [
+        {
+          "cells": {
+            "account": "Cash at bank",
+            "balance": 412300,
+            "trend": [
+              280,
+              310,
+              295,
+              350,
+              390,
+              412
+            ]
+          },
+          "id": "cash"
+        },
+        {
+          "cells": {
+            "account": "Receivables",
+            "balance": 126750,
+            "trend": [
+              160,
+              150,
+              171,
+              140,
+              131,
+              127
+            ]
+          },
+          "id": "ar"
+        },
+        {
+          "cells": {
+            "account": "Inventory",
+            "balance": 88000,
+            "trend": [
+              88,
+              88,
+              88,
+              88,
+              88,
+              88
+            ]
+          },
+          "id": "stock"
+        },
+        {
+          "cells": {
+            "account": "Owner loan",
+            "balance": 50000
+          },
+          "id": "loan"
+        }
+      ],
+      "title": "Balances",
+      "type": "table"
+    },
+    {
       "done": true,
       "fallback": {
         "title": "Stop 3 of 8"
