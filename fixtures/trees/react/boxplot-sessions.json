@@ -1,9 +1,0 @@
-{
-  "kind": "boxplot",
-  "id": "sessions",
-  "variant": null,
-  "drawn": "fallback",
-  "role": "figure",
-  "name": "Peak force per session",
-  "children": []
-}
