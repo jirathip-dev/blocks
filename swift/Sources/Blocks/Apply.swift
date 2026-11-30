@@ -9,6 +9,14 @@ public enum ApplyError: Error, Equatable, Sendable {
 extension Block {
     /// Applies `ops` in order, as the crate's `apply` does; on an error the block is left as it was.
     public mutating func apply(_ ops: [Op]) throws(ApplyError) {
+        var next = self, tree: [Op] = []
+        for op in ops where try !next.direct(op, after: &tree) { tree.append(op) }
+        try next.throughTree(tree)
+        self = next
+    }
+
+    package mutating func throughTree(_ ops: [Op]) throws(ApplyError) {
+        guard !ops.isEmpty else { return }
         var tree: JSONValue
         do { tree = try JSONValue(self) } catch { throw .shape("\(error)") }
         for op in ops { try tree.apply(op) }
@@ -142,6 +150,19 @@ extension JSONValue {
         case .replace(let r):
             let block = try Self.json(r.block)
             guard edit(r.id, { _ in block }) else { throw .noBlock(r.id) }
+        case .append(let a):
+            var grew = true
+            let found = edit(a.id) { old in
+                guard old.type == "prose", let new = old.grown(a) else {
+                    grew = false
+                    return old
+                }
+                return new
+            }
+            guard found else { throw .noBlock(a.id) }
+            guard grew else { throw .shape("block `\(a.id)` does not take the append") }
+        case .points(let p):
+            throw .shape("block `\(p.id)` does not take the points")
         case .badge(let b):
             if type == "screen", case .object(var o) = self {
                 o["badge"] = .number(Double(b.count))
@@ -156,6 +177,44 @@ extension JSONValue {
         }
     }
 
+    private func grown(_ a: OpAppend) -> Self? {
+        var parts = list("parts")
+        if let keep = a.keep {
+            guard keep >= 0, keep <= parts.count else { return nil }
+            parts = Array(parts.prefix(keep))
+        }
+        guard let added = try? (a.parts ?? []).map(Self.init) else { return nil }
+        parts += added
+        if let text = a.text {
+            guard let last = parts.last?.withText(text) else { return nil }
+            parts[parts.count - 1] = last
+        }
+        return .object(fields.merging(["parts": .array(parts)]) { $1 })
+    }
+
+    private func withText(_ text: String) -> Self? {
+        var o = fields
+        switch string("part") {
+        case "code": o["text"] = .string((string("text") ?? "") + text)
+        case "heading", "para", "quote":
+            guard let spans = Self.spans(list("spans"), text) else { return nil }
+            o["spans"] = .array(spans)
+        case "list":
+            var items = list("items")
+            guard let last = items.last, let spans = Self.spans(last.items, text) else { return nil }
+            items[items.count - 1] = .array(spans)
+            o["items"] = .array(items)
+        default: return nil
+        }
+        return .object(o)
+    }
+
+    private static func spans(_ spans: [Self], _ text: String) -> [Self]? {
+        guard case .object(var span)? = spans.last else { return nil }
+        span["text"] = .string((span["text"]?.string ?? "") + text)
+        return spans.dropLast() + [.object(span)]
+    }
+
     private var fits: Bool {
         guard Block.tags.contains(type), case .appBlock? = try? decode(Block.self) else { return true }
         return false
@@ -168,26 +227,10 @@ extension JSONValue {
     private mutating func eachList(_ body: (inout [Self]) -> Bool) -> Bool {
         guard case .object(var o) = self else { return false }
         defer { self = .object(o) }
-        let keys: [String] =
-            switch type {
-            case "screen", "sheet", "section": ["blocks"]
-            case "list", "table": ["rows"]
-            case "card": ["blocks", "buttons"]
-            default: []
-            }
-        for key in keys {
+        for key in Block.walked {
             guard var items = o[key]?.items else { continue }
             let hit = body(&items)
             o[key] = .array(items)
-            if hit { return true }
-        }
-        guard type == "row", var rounds = o["rounds"]?.items else { return false }
-        for i in rounds.indices {
-            guard case .object(var round) = rounds[i], var blocks = round["blocks"]?.items else { continue }
-            let hit = body(&blocks)
-            round["blocks"] = .array(blocks)
-            rounds[i] = .object(round)
-            o["rounds"] = .array(rounds)
             if hit { return true }
         }
         return false
@@ -223,13 +266,9 @@ extension JSONValue {
     }
 
     private mutating func insert(_ child: Self, into: String, before: String?, after: String?) throws(ApplyError) {
-        let hosts = [
-            "screen": "blocks", "sheet": "blocks", "section": "blocks", "card": "blocks", "list": "rows",
-            "scene": "lanes", "row": "rounds", "table": "rows",
-        ]
         var fits = true
         let found = edit(into) { host in
-            guard let key = hosts[host.type] else {
+            guard let key = Block.hosts[host.type] else {
                 fits = false
                 return host
             }

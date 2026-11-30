@@ -4,9 +4,10 @@ use blocks::site::fragment;
 use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, ChipOption, Chips, Choice, ChoiceOption,
     Composer, ComposerChip, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
-    Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Nav, NavLink, Node, Other,
-    Pages, Part, PickerField, Prose, Queued, Row, Run, ScanField, Scene, Screen, Secret, SecretField, Sheet, Shown,
-    Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, UploadField, Web,
+    Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, Nav, NavLink, Node,
+    Other, Pages, Part, PickerField, Prose, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret,
+    SecretField, Shown, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone,
+    UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -14,14 +15,18 @@ use crate::play;
 use crate::ui::{b, bold, heading, link_row, listing, marked, open, page, para, row, section, span, text, Page};
 
 const GROUPS: [(&str, &[&str]); 4] = [
-    ("Layout", &["screen", "section", "sheet", "card"]),
+    ("Layout", &["screen", "section", "modal", "sheet", "card"]),
     (
         "Words and pictures",
-        &["text", "prose", "hero", "nav", "media", "images", "pages", "diagram"],
+        &[
+            "text", "prose", "message", "tool", "hero", "nav", "sidebar", "media", "images", "pages", "diagram",
+        ],
     ),
     (
         "Lists and figures",
-        &["list", "row", "stat", "chart", "table", "steps", "chips", "timeline"],
+        &[
+            "list", "row", "stat", "chart", "heat", "plot", "boxplot", "glance", "table", "steps", "chips", "timeline",
+        ],
     ),
     (
         "Input",
@@ -64,25 +69,33 @@ fn markup() -> Vec<Mark> {
     ]
 }
 
-fn about(kind: &str) -> &'static str {
+pub fn about(kind: &str) -> &'static str {
     match kind {
         "screen" => "A whole screen: its title and its blocks.",
         "section" => "A titled group of blocks.",
-        "sheet" => "A sheet over a screen.",
+        "modal" => "A box over a screen: a dialog dragged by its header, a fixed confirm, or a tool window that resizes and folds to a pill.",
+        "sheet" => "The modal kind under its older name: it reads as a dialog.",
         "card" => "A card with a title, a line and its actions.",
         "text" => "Markdown, or one plain styled line.",
         "prose" => "Headings, paragraphs, lists, quotes and code.",
         "hero" => "A page's opening: a title, a line, a picture, its actions.",
         "nav" => "A site's link bar.",
+        "sidebar" => "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.",
         "media" => "A picture or a video of a known size.",
         "images" => "A strip of images.",
         "pages" => "A document as the app's pictures of its pages: paged and zoomed, with its PDF.",
+        "message" => "One message of a chat: who said it, its text as it streams in, its tool calls and files.",
+        "tool" => "One tool call of an agent: its name, a summary, its state and a body that opens.",
         "diagram" => "A diagram from its source, with counts on its nodes.",
         "list" => "A list of rows.",
         "row" => "One row: a title, a line, a value.",
         "stat" => "Figures: one tile, or a list of tiles.",
         "steps" => "A stepper with its current step, or progress bars.",
         "chart" => "Bars, stacked bars, a line, a combo or a donut, with its legend and table.",
+        "heat" => "A grid of cells coloured by value, with row and column labels and a legend.",
+        "plot" => "Lines over a number or time axis that stream in, with a window, a target band and a peak.",
+        "boxplot" => "One box per category: median, quartiles, range and outliers, with its table.",
+        "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
         "chips" => "A row of chips, one or many picked.",
         "button" => "A button that posts its action.",
         "choice" => "A question with options and a free answer.",
@@ -152,7 +165,7 @@ fn holders() -> Vec<Block> {
         text("today-hint", "3 builds ran, 1 needs you."),
         marked("today-deploy", "Deploy", "waiting on review", "", Tone::Needs),
     ]);
-    let sheet = Sheet::new(
+    let sheet = Modal::new(
         "Add a check",
         vec![
             text("add-note", "Pick what runs on each push."),
@@ -434,6 +447,12 @@ fn others() -> Vec<Block> {
         picker("region", "Region", &["eu-west", "us-east"]),
         field("retries", "Retries", FieldValue::Number(3.into())),
         toggle("notify", "Notify", false),
+        SliderField::new("size", 80, 130)
+            .label("Text size")
+            .step(5)
+            .unit("%")
+            .value(110)
+            .into(),
     ])
     .id("settings")
     .action("save-settings");
@@ -533,6 +552,14 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         vec![document()],
         picked("timeline"),
         picked("import"),
+        picked("message"),
+        picked("tool"),
+        picked("modal"),
+        picked("sidebar"),
+        picked("heat"),
+        picked("plot"),
+        picked("boxplot"),
+        picked("glance"),
         vec![paperwork()],
     ]
     .concat();
@@ -609,8 +636,9 @@ pub fn gallery(all: &[(String, Vec<Block>)]) -> Page {
     let intro = text(
         "intro",
         &format!(
-            "All {} core kinds, each drawn by the real HTML renderer from a sample this site builds with the typed API. The {fb} kinds the renderer has no HTML view for yet draw the fallback every block carries, and say so; the build works that group out from the renderer.",
-            all.len()
+            "All {} core kinds, each drawn by the real HTML renderer from a sample this site builds with the typed API. The {fb} kinds the renderer has no HTML view for yet draw the fallback every block carries, and say so; the build works that group out from the renderer. The same samples drawn by the egui renderer, on a canvas: [the egui demo]({}egui/).",
+            all.len(),
+            crate::BASE
         ),
     );
     let jump = Nav::new(
@@ -668,8 +696,13 @@ fn fallback_of(kind: &str, sample: &[Block]) -> Vec<Block> {
 }
 
 /// One kind's page: its sample drawn, its Rust and JSON, its fallback, its style hooks and the kinds either side.
-pub fn kind_page(all: &[(String, Vec<Block>)], at: usize) -> Option<Page> {
+pub fn kind_page(all: &[(String, Vec<Block>)], at: usize, fields: &str) -> Option<Page> {
     let (kind, sample) = all.get(at)?;
+    let md = crate::llms::kind(kind, sample, fields);
+    let copy = Tap {
+        copy: Some(md.clone()),
+        ..Tap::default()
+    };
     let json = play::json(&play::screen(kind, sample));
     let prev = all.get(at.checked_sub(1).unwrap_or(all.len() - 1))?;
     let next = all.get((at + 1) % all.len())?;
@@ -720,6 +753,7 @@ pub fn kind_page(all: &[(String, Vec<Block>)], at: usize) -> Option<Page> {
     }
     let body = vec![
         text("about", about(kind)),
+        b!(Button(Button::new("Copy page").id("copy-page").tap(copy))),
         section(
             "pair-sample",
             "",
@@ -750,6 +784,7 @@ pub fn kind_page(all: &[(String, Vec<Block>)], at: usize) -> Option<Page> {
     Some(page("gallery", &format!("kind-{kind}.html"), kind, &description, body)).map(|p| Page {
         screen: p.screen.id(format!("kind-{kind}")),
         js: "play.js",
+        md: Some(md),
         ..p
     })
 }
@@ -763,8 +798,9 @@ fn paperwork() -> Block {
         .mb(10u32);
     let note = ScanField::new("note").label("Delivery note").max(20u32);
     let pin = SecretField::new("pin").label("Order PIN").placeholder("4 digits");
+    let order = SearchField::new("order").label("Order").placeholder("Search orders");
     b!(Form(
-        Form::new(vec![photos.into(), note.into(), pin.into()])
+        Form::new(vec![order.into(), photos.into(), note.into(), pin.into()])
             .id("claim")
             .submit(Submit {
                 label: "send claim".into(),

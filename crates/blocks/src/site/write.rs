@@ -37,7 +37,7 @@ pub(crate) fn get<'v>(v: &'v Value, k: &str) -> Option<&'v str> {
 }
 
 pub(crate) fn link<'v>(v: &'v Value, k: &str) -> Option<&'v str> {
-    get(v, k).filter(|u| crate::built::linkable(u))
+    get(v, k).filter(|u| crate::kind::linkable(u))
 }
 
 pub(crate) fn list<'v>(v: &'v Value, k: &str) -> &'v [Value] {
@@ -67,6 +67,7 @@ pub(crate) enum Go {
     Open(String),
     Post(String, String),
     Sheet(String),
+    Copy(String),
     Stay,
 }
 
@@ -77,6 +78,8 @@ pub(crate) struct W<'a> {
     pub(super) out: String,
     pub(super) forms: String,
     pub(crate) multipart: bool,
+    pub(crate) listed: bool,
+    pub(crate) label: &'static str,
     n: u32,
     screen: String,
     action: &'a str,
@@ -95,6 +98,8 @@ impl<'a> W<'a> {
             out: String::new(),
             forms: String::new(),
             multipart: false,
+            listed: false,
+            label: "",
             n: 0,
             screen,
             action,
@@ -223,6 +228,10 @@ impl<'a> W<'a> {
                 all.extend([("type", "button"), ("data-sheet", s.as_str())]);
                 false
             }
+            Go::Copy(s) => {
+                all.extend([("type", "button"), ("data-copy", s.as_str())]);
+                false
+            }
             Go::Stay => {
                 all.push(("type", "button"));
                 false
@@ -237,7 +246,8 @@ impl<'a> W<'a> {
             Some(b) => self.open_block(tag, &cls, b, &all),
             None => self.open(tag, &cls, &all),
         }
-        self.el("span", "", label);
+        let part = std::mem::take(&mut self.label);
+        self.el("span", part, label);
         self.close(tag);
     }
 
@@ -275,6 +285,9 @@ impl<'a> W<'a> {
         }
         if let Some(s) = get(t, "sheet") {
             return Go::Sheet(s.into());
+        }
+        if let Some(c) = get(t, "copy") {
+            return Go::Copy(c.into());
         }
         match get(t, "action") {
             Some(a) => Go::Post(self.post(block, a, &fields(&[t.get("values")])), a.into()),

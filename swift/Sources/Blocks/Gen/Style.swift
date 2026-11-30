@@ -1,5 +1,6 @@
 
 public struct Style: Codable, Equatable, Sendable {
+    public var buttons: Buttons?
     public var easing: Easing?
     public var fills: Fills
     public var format: UInt8
@@ -11,6 +12,29 @@ public struct Style: Codable, Equatable, Sendable {
     public var space: Double?
     public var surface: Surface
     public var type: TypeDesign
+
+    public init(buttons: Buttons? = nil, easing: Easing? = nil, fills: Fills, format: UInt8, labels: [String: StyleLabel], marks: Marks, motion: Double? = nil, radius: Double, sections: Sections, space: Double? = nil, surface: Surface, type: TypeDesign) {
+        self.buttons = buttons
+        self.easing = easing
+        self.fills = fills
+        self.format = format
+        self.labels = labels
+        self.marks = marks
+        self.motion = motion
+        self.radius = radius
+        self.sections = sections
+        self.space = space
+        self.surface = surface
+        self.type = type
+    }
+}
+
+public struct Buttons: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let plain = Self(rawValue: "plain")
+    public static let filled = Self(rawValue: "filled")
+    public static let all: [Self] = [.plain, .filled]
 }
 
 public struct Easing: RawRepresentable, Hashable, Codable, Equatable, Sendable {
@@ -60,6 +84,12 @@ public struct StyleLabel: Codable, Equatable, Sendable {
     public var `case`: LabelCase?
     public var prefix: String?
     public var suffix: String?
+
+    public init(`case`: LabelCase? = nil, prefix: String? = nil, suffix: String? = nil) {
+        self.`case` = `case`
+        self.prefix = prefix
+        self.suffix = suffix
+    }
 }
 
 public struct Surface: RawRepresentable, Hashable, Codable, Equatable, Sendable {
@@ -93,5 +123,24 @@ public struct LabelRole: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let back = Self(rawValue: "back")
     public static let said = Self(rawValue: "said")
     public static let picked = Self(rawValue: "picked")
-    public static let all: [Self] = [.kind, .header, .group, .section, .title, .button, .chip, .back, .said, .picked]
+    public static let screen = Self(rawValue: "screen")
+    public static let all: [Self] = [.kind, .header, .group, .section, .title, .button, .chip, .back, .said, .picked, .screen]
+}
+
+public enum Finish: String, Sendable, CaseIterable {
+    case surface = "surface"
+    case tint = "tint"
+    case button = "button"
+    case mark = "mark"
+    case kindLabel = "kind-label"
+    case headerLabel = "header-label"
+    case groupLabel = "group-label"
+    case sectionLabel = "section-label"
+    case titleLabel = "title-label"
+    case buttonLabel = "button-label"
+    case chipLabel = "chip-label"
+    case backLabel = "back-label"
+    case saidLabel = "said-label"
+    case pickedLabel = "picked-label"
+    case screenLabel = "screen-label"
 }

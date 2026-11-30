@@ -159,5 +159,31 @@ fn averages_counts_digits_and_an_empty_table_draw_as_designed() {
     assert!(html.contains("<span class=\"agg\">avg</span> 618.3<"));
     assert!(html.contains("<span class=\"agg\">count</span> 2<"));
     let empty = page(Table { rows: vec![], ..t }.empty("Nothing yet."), "en");
-    assert!(empty.contains("<tr class=\"tbe\"><td colspan=\"3\">Nothing yet.</td></tr></tbody></table>"));
+    assert!(empty.contains("<tr><td colspan=\"3\"><p class=\"empty\">Nothing yet.</p></td></tr></tbody></table>"));
+}
+
+#[test]
+fn a_spark_cell_draws_its_numbers_as_a_named_line_from_first_to_last_and_low_to_high() {
+    let (_, b) = samples()
+        .into_iter()
+        .find(|(_, b)| matches!(b, Block::Table(t) if t.id.as_deref() == Some("trend")))
+        .unwrap();
+    let Block::Table(t) = b else { unreachable!() };
+    let one = TableRow {
+        id: "one".into(),
+        cells: [("trend".to_string(), Cell::Points(vec![9.into()]))].into(),
+        ..TableRow::default()
+    };
+    let lone = page(Table::new(t.columns.clone(), vec![one]).id("one"), "en");
+    assert!(
+        lone.contains(r#"aria-label="9"><polyline points="50.0,12.0"/>"#),
+        "{lone}"
+    );
+    let html = page(*t, "en");
+    assert!(
+        html.contains(r#"<svg class="tbsp ok" viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="280, 310, 295, 350, 390, 412"><polyline points="0.0,24.0 20.0,18.5 40.0,21.3 60.0,11.3 80.0,4.0 100.0,0.0"/></svg>"#),
+        "{html}"
+    );
+    assert!(html.contains(r#"<polyline points="0.0,12.0 20.0,12.0 40.0,12.0 60.0,12.0 80.0,12.0 100.0,12.0"/>"#));
+    assert!(html.contains(r#"<td class="start k-spark p-meta nil" data-l="Last 6 months"></td>"#));
 }

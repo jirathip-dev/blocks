@@ -1,6 +1,6 @@
 # `chart`
 
-A chart of named series over x values: bar, stacked, line, combo or donut.
+A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.
 
 The Rust type `Chart`; in TS, `chart(fields: Chart)` from `web/src/gen/builders.ts`.
 
@@ -9,11 +9,13 @@ The Rust type `Chart`; in TS, `chart(fields: Chart)` from `web/src/gen/builders.
 | field | type | |
 |---|---|---|
 | `chart` | `ChartKind` | required |
+| `currency` | `string` | optional |
 | `empty` | `string` | optional |
 | `era` | `Era` | optional |
 | `format` | `ChartFormat` | optional |
 | `id` | `string` | optional |
 | `lang` | `string` | optional |
+| `move` | `Gesture` | optional |
 | `selected` | `string` | optional |
 | `series` | `Series[]` | required |
 | `show` | `Expr` | optional |
@@ -64,7 +66,8 @@ The Rust type `Chart`; in TS, `chart(fields: Chart)` from `web/src/gen/builders.
     }
   ],
   "era": "be",
-  "format": "thb_m",
+  "format": "money",
+  "currency": "THB",
   "selected": "2024-03",
   "tap": {
     "action": "sales.month"

@@ -1,0 +1,58 @@
+{
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Glance/PanelForm.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PanelForm.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PanelForm.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PanelForm.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PanelForm.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/PanelForm.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Glance/SideForm.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SideForm.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SideForm.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SideForm.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SideForm.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SideForm.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Glance/SmallForm.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SmallForm.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SmallForm.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SmallForm.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SmallForm.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/SmallForm.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Islands.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Islands.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Islands.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Islands.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Islands.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Islands.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Kind/Boxplot.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Boxplot.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Boxplot.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Boxplot.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Boxplot.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Boxplot.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Kind/Button.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Button.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Button.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Button.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Button.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Button.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Kind/Card.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Card.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Card.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Card.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Card.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Card.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Kind/Chart.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Chart.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Chart.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Chart.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Chart.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Chart.swiftdeps"
+  }
+}

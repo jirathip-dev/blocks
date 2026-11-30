@@ -9,6 +9,8 @@ use crate::{
     Queued, Row, Screen, Tap, Text, Tone,
 };
 
+mod worn;
+
 pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
     let sample = serde_json::to_string_pretty(&sample())?;
     let mut out: Files = vec![
@@ -30,6 +32,8 @@ pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
     out.extend(trees(root)?);
     out.extend(html(root)?);
     out.extend(super::fields::files(root)?);
+    let worn = worn::file(&out)?;
+    out.push(worn);
     Ok(out)
 }
 
@@ -125,7 +129,7 @@ fn workflow() -> Diagram {
         ))
 }
 
-const SWIFT_FALLBACKS: [&str; 6] = ["composer", "prose", "hero", "media", "nav", "island"];
+const SWIFT_FALLBACKS: [&str; 7] = ["composer", "prose", "hero", "media", "nav", "island", "sidebar"];
 
 fn trees(root: &Path) -> std::io::Result<Files> {
     let web = super::ts::kinds::native(root)?;
@@ -186,6 +190,7 @@ pub(super) fn tree_of(b: &Block, kinds: &[&str]) -> std::io::Result<tree::Node> 
     let v = serde_json::to_value(b)?;
     let state = v
         .get("state")
+        .filter(|s| s.is_object())
         .cloned()
         .map(serde_json::from_value)
         .transpose()?
@@ -261,7 +266,7 @@ fn sample() -> Vec<OldFrame> {
         },
         Op::Replace {
             id: "note".into(),
-            block: Block::Card(Box::new(card)),
+            block: Child::Block(Block::Card(Box::new(card))),
         },
         Op::Remove { id: "d".into() },
         Op::Badge { count: 2 },

@@ -9,7 +9,7 @@ use crate::{layout, theme, SCHEMA_VERSION};
 mod kinds;
 
 pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
-    let mut out = kinds::files(root)?;
+    let mut out = kinds::files(root, s)?;
     out.extend([
         (
             "swift/Sources/Blocks/Gen/Blocks.swift".into(),
@@ -121,7 +121,20 @@ fn swift_struct(name: &str, ps: &[Prop<'_>]) -> String {
         let q = if p.opt { "?" } else { "" };
         format!("    public var {}: {}{q}\n", word(p.name), p.ty.swift())
     });
-    format!("\npublic struct {name}: {CODABLE} {{\n{}}}\n", fs.collect::<String>())
+    let args = ps.iter().map(|p| {
+        let default = if p.opt { "? = nil" } else { "" };
+        format!("{}: {}{default}", word(p.name), p.ty.swift())
+    });
+    let sets = ps.iter().map(|p| {
+        let w = word(p.name);
+        format!("        self.{w} = {w}\n")
+    });
+    format!(
+        "\npublic struct {name}: {CODABLE} {{\n{}\n    public init({}) {{\n{}    }}\n}}\n",
+        fs.collect::<String>(),
+        args.collect::<Vec<_>>().join(", "),
+        sets.collect::<String>()
+    )
 }
 
 fn swift_words(name: &str, ws: &[&str]) -> String {
@@ -298,7 +311,14 @@ fn swift_defs(s: &Value) -> Out {
 
 fn style_swift() -> Out {
     let style = swift_defs(&schemars::schema_for!(theme::Style).to_value())?;
-    Ok(style + &swift_defs(&schemars::schema_for!(theme::LabelRole).to_value())?)
+    let finishes: String = theme::Finish::ALL
+        .map(|f| format!("    case {} = \"{}\"\n", camel(f.name(), false), f.name()))
+        .concat();
+    Ok(style
+        + &swift_defs(&schemars::schema_for!(theme::LabelRole).to_value())?
+        + "\npublic enum Finish: String, Sendable, CaseIterable {\n"
+        + &finishes
+        + "}\n")
 }
 
 fn layout_swift() -> Out {

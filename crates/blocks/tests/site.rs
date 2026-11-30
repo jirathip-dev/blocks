@@ -137,7 +137,7 @@ fn a_live_page_carries_the_screen_and_the_module_and_nothing_else() {
 #[test]
 fn an_action_is_a_submit_of_a_form_that_posts_its_values() {
     let p = page(None);
-    assert!(p.contains("<button class=\"b b-button\" data-block=\"button\" data-id=\"go\" type=\"submit\" form=\"b-f1\" data-action=\"go\" role=\"button\" aria-label=\"Go\"><span>Go</span></button>"), "{p}");
+    assert!(p.contains("<button class=\"b b-button\" data-block=\"button\" data-id=\"go\" type=\"submit\" form=\"b-f1\" data-action=\"go\" role=\"button\" aria-label=\"Go\"><span class=\"as-button-label\">Go</span></button>"), "{p}");
     assert!(p.contains("<form id=\"b-f1\" method=\"post\" action=\"/act\" hidden><input type=\"hidden\" name=\"_screen\" value=\"home\"><input type=\"hidden\" name=\"_block\" value=\"go\"><input type=\"hidden\" name=\"_action\" value=\"go\"></form>"), "{p}");
 }
 
@@ -183,4 +183,17 @@ fn a_link_that_is_not_http_https_mailto_or_relative_is_dropped_and_its_text_draw
             "{good} not linked in {html}"
         );
     }
+}
+
+#[test]
+fn a_list_with_no_rows_writes_its_empty_text_in_the_shared_look_and_nothing_without_it() {
+    let list = |b: serde_json::Value| site::fragment(&Built::new(b), "/act");
+    let empty = list(serde_json::json!({"type": "list", "id": "q", "rows": [], "empty": "Queue empty."}));
+    assert!(empty.contains("<p class=\"empty\">Queue empty.</p></div>"), "{empty}");
+    let none = list(serde_json::json!({"type": "list", "id": "q", "rows": []}));
+    assert!(!none.contains("class=\"empty\""), "{none}");
+    let full = list(
+        serde_json::json!({"type": "list", "id": "q", "rows": [{"type": "row", "id": "a", "title": "A"}], "empty": "Queue empty."}),
+    );
+    assert!(!full.contains("Queue empty."), "{full}");
 }

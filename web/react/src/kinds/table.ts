@@ -1,6 +1,6 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
 import type { Cell, Column, Tap, Table, TableRow, TableSort } from "../../../src/core/index.ts";
-import { atEnd, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, worked } from "../../../src/core/kind/table.ts";
+import { atEnd, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../../src/core/kind/table.ts";
 import { at, total, unit } from "../../../src/core/table.ts";
 import { type Driven, edited, gestured, type Held, held } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
@@ -28,7 +28,7 @@ type St = {
   bad: Set<string>;
   fields: Map<string, number>;
 };
-type View = { b: Table; c: Driven; tap: (t: Tap) => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
+type View = { b: Table; c: Driven; tap: (t: Tap) => void; unseek: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
 type Shown = { cols: Column[]; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean; tab: string };
 
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
@@ -218,7 +218,8 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
       k = role(b, x),
       p = { row: r.id, col: x.id };
     const fill = h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%` } });
-    const kids = c === undefined ? [] : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, null, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, null, fill), t] : [t];
+    const line = (n: number[]) => h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(n) }));
+    const kids = c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [line(c)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, null, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, null, fill), t] : [t];
     const typed = k === "ed" && !r.fixed;
     const out = sent(v, r.id, x.id) !== undefined;
     const ing = st.open !== null && pk(st.open) === pk(p);
@@ -245,9 +246,9 @@ function body(v: View, d: Shown): ReactNode {
   const { b, st } = v;
   const rows = d.rows.map((r, i) => (r.group ? group(v, d, i) : item(v, d, r)));
   if (!d.items.length) {
-    const clear = b.rows.length ? btn("clear", "", undefined, undefined, go(v, () => (st.q = ""))) : null;
-    const td = h("td", "", { colSpan: d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) }, b.rows.length ? `No rows match “${st.q}”. ` : (b.empty ?? "No rows yet."), clear);
-    rows.push(h("tr", "tbe", { key: "~" }, td));
+    const clear = b.rows.length ? btn("clear", "", undefined, undefined, go(v, () => ((st.q = ""), v.unseek()))) : null;
+    const p = h("p", "empty", null, b.rows.length ? `No rows match “${st.q}”. ` : (b.empty ?? "No rows yet."), clear);
+    rows.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) }, p)));
   }
   return h("tbody", "", d.ed ? keys(v) : null, ...rows);
 }
@@ -396,7 +397,9 @@ export function table({ b, hooks }: V<Table>) {
   const kept = useRef<St | null>(null);
   const [, draw] = useReducer((n: number) => n + 1, 0);
   const st = state(b, (kept.current ??= init(b)));
-  const v: View = { b, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), st, box, wired: wired.current, draw };
+  const sought = cx.seek[b.id ?? ""];
+  if (sought) st.q = sought.q;
+  const v: View = { b, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), st, box, wired: wired.current, draw };
   useLayoutEffect(() => {
     if (!st.focus || !st.cur) return;
     st.focus = false;
@@ -404,6 +407,6 @@ export function table({ b, hooks }: V<Table>) {
   });
   const d = shows(v);
   const t = h("table", "", d.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head(v, d), body(v, d), foot(v, d));
-  const cls = ["tbl", d.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
+  const cls = ["tbl as-surface", d.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
   return h("div", cls, { ...hooks, ref: box }, ...bar(v, d), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d));
 }

@@ -5,7 +5,7 @@ import { all, ctx, fixture, part, render } from "../kit.ts";
 test("a secret draws its label, a masked field and a send line, and set says so with a replace hint", () => {
   const e = render(fixture("secret"), ctx());
   ok(!e.hasAttribute("data-fallback"));
-  strictEqual(e.className, "secret b b-secret");
+  strictEqual(e.className, "secret as-surface b b-secret");
   const i = all(e).find((x) => x.tagName === "INPUT");
   deepStrictEqual([i.type, i.name, i.placeholder, i.autocomplete, i.spellcheck], ["password", "token", "", "new-password", false]);
   strictEqual(part(e, "fk").textContent, "API token");

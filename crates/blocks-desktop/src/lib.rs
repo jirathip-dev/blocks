@@ -1,5 +1,6 @@
 mod act;
 mod art;
+pub mod bidi;
 mod cx;
 mod draw;
 mod drawn;
@@ -8,6 +9,7 @@ mod island;
 mod look;
 mod stage;
 mod text;
+pub mod words;
 
 pub use act::Event;
 pub use art::{Art, Pack, Plain};

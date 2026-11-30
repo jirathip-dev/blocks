@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{Block, Fallback, Fields, Screen, Steps, Table, Tap};
+use crate::kind::{linkable, Block, Boxplot, Fallback, Fields, Plot, Screen, Steps, Table, Tap};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -48,25 +48,19 @@ pub enum Fault {
         at: String,
         url: String,
     },
+    Aim {
+        field: String,
+        id: String,
+    },
 }
 
 /// A screen as it goes on the wire: typed in with its fallbacks written, or read in as JSON.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Built(Value);
 
-const LISTS: [&str; 3] = ["blocks", "rows", "buttons"];
+pub(crate) const LISTS: [&str; 3] = ["blocks", "rows", "buttons"];
 const DRAWN: [&str; 3] = ["row", "text", "island"];
 const LINKS: [&str; 5] = ["url", "href", "link", "open", "src"];
-
-pub(crate) fn linkable(url: &str) -> bool {
-    let head = url.split(['/', '?', '#']).next().unwrap_or_default();
-    head.split_once(':').is_none_or(|(scheme, _)| {
-        let bare = scheme.chars().filter(|c| *c > ' ' && !c.is_control());
-        ["http", "https", "mailto"]
-            .iter()
-            .any(|s| bare.clone().map(|c| c.to_ascii_lowercase()).eq(s.chars()))
-    })
-}
 
 fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
     let rows = kind(o) != "table";
@@ -106,6 +100,14 @@ fn plain(o: &Fields) -> Fallback {
     if let Some(t) = table.flatten() {
         return t.fallback();
     }
+    let plot = (kind(o) == "plot").then(|| serde_json::from_value::<Plot>(Value::Object(o.clone())).ok());
+    if let Some(p) = plot.flatten() {
+        return p.fallback();
+    }
+    let boxplot = (kind(o) == "boxplot").then(|| serde_json::from_value::<Boxplot>(Value::Object(o.clone())).ok());
+    if let Some(b) = boxplot.flatten() {
+        return b.fallback();
+    }
     let text = |k: &str| o.get(k).and_then(Value::as_str).filter(|s| !s.is_empty());
     let named = [
         "title", "label", "header", "question", "name", "file", "command", "source", "src",
@@ -141,24 +143,24 @@ fn each_block(list: &mut Value) {
     list.as_array_mut().into_iter().flatten().for_each(write_fallbacks);
 }
 
-fn shallow(o: &Fields) -> Value {
-    let mut top = o.clone();
-    for key in LISTS {
-        if let Some(l) = top.get_mut(key) {
-            *l = Value::Array(vec![]);
-        }
+pub(crate) fn shallow(o: &Fields) -> Value {
+    fn bare(o: &Fields, cut: &[&str], top: bool) -> Value {
+        let field = |(k, v): (&String, &Value)| {
+            let v = match v {
+                _ if cut.contains(&k.as_str()) => Value::Array(vec![]),
+                Value::Array(rounds) if top && k == "rounds" => Value::Array(
+                    rounds
+                        .iter()
+                        .map(|r| r.as_object().map_or_else(|| r.clone(), |r| bare(r, &["blocks"], false)))
+                        .collect(),
+                ),
+                v => v.clone(),
+            };
+            (k.clone(), v)
+        };
+        Value::Object(o.iter().map(field).collect())
     }
-    for r in top
-        .get_mut("rounds")
-        .and_then(Value::as_array_mut)
-        .into_iter()
-        .flatten()
-    {
-        if let Some(l) = r.get_mut("blocks") {
-            *l = Value::Array(vec![]);
-        }
-    }
-    Value::Object(top)
+    bare(o, &LISTS, true)
 }
 
 fn sent_once(top: &Value) -> Option<Value> {
@@ -199,6 +201,8 @@ struct Walk<'a> {
     ids: BTreeMap<String, String>,
     acts: BTreeMap<(String, String), String>,
     keys: Vec<String>,
+    rows: BTreeSet<String>,
+    aims: Vec<(String, String)>,
     out: Vec<Fault>,
 }
 
@@ -242,7 +246,18 @@ impl Walk<'_> {
             let top = shallow(o);
             self.sends(sent_once(&top).as_ref().unwrap_or(&top), at, scope);
             self.core(&k, o, top);
-            placed(o).for_each(|(p, c)| self.block(c, &format!("{at}/{p}"), scope));
+            let own = k == "screen" && o.get("focus") != Some(&Value::Bool(true));
+            for (p, c) in placed(o) {
+                let side = c.get("type") == Some(&"section".into()) && c.get("side") == Some(&Value::Bool(true));
+                if side && !(own && p.starts_with("blocks/")) {
+                    let why = "side is set on a section that is not a non-focus screen's own block".into();
+                    self.out.push(Fault::Shape {
+                        kind: "section".into(),
+                        why,
+                    });
+                }
+                self.block(c, &format!("{at}/{p}"), scope);
+            }
         } else if !self.app.contains(&k.as_str()) {
             self.out.push(Fault::Unknown { kind: k });
         }
@@ -286,7 +301,7 @@ impl Walk<'_> {
     }
 
     fn core(&mut self, k: &str, o: &Fields, top: Value) {
-        match serde_json::from_value::<Block>(top) {
+        match Block::read(k, top) {
             Err(e) => self.out.push(Fault::Shape {
                 kind: k.into(),
                 why: e.to_string(),
@@ -301,6 +316,8 @@ impl Walk<'_> {
                 let why = match &b {
                     Block::Steps(s) => unplaced(s).map(Into::into),
                     Block::Chart(c) => c.unfit(),
+                    Block::Plot(p) => p.unfit(),
+                    Block::Boxplot(b) => b.unfit(),
                     _ => None,
                 };
                 self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));
@@ -312,8 +329,14 @@ impl Walk<'_> {
         match k {
             "chips" => self.keys.extend(chip.map(Into::into)),
             "form" | "config" => self.keys.extend(names.map(Into::into)),
+            "list" | "table" => self.rows.extend(o.get("id").and_then(Value::as_str).map(Into::into)),
             _ => {}
         }
+        let fields = o.get("fields").and_then(Value::as_array).into_iter().flatten();
+        let fields = fields.filter(|_| matches!(k, "form" | "config"));
+        let aims = fields.filter(|f| f.get("type").and_then(Value::as_str) == Some("search"));
+        let aims = aims.filter_map(|f| Some((f.get("name")?.as_str()?.into(), f.get("filters")?.as_str()?.into())));
+        self.aims.extend(aims.collect::<Vec<_>>());
     }
 }
 
@@ -353,6 +376,8 @@ impl Built {
             ids: BTreeMap::new(),
             acts: BTreeMap::new(),
             keys: vec![],
+            rows: BTreeSet::new(),
+            aims: vec![],
             out: vec![],
         };
         let clash = app.iter().filter(|k| Block::KINDS.contains(k));
@@ -360,6 +385,12 @@ impl Built {
         let state = self.0.get("state").and_then(Value::as_object).into_iter().flatten();
         w.keys.extend(state.map(|(k, _)| k.clone()));
         w.block(&self.0, "", "");
+        let aims = w.aims.iter().filter(|(_, id)| !w.rows.contains(id));
+        let aims = aims.map(|(field, id)| Fault::Aim {
+            field: field.clone(),
+            id: id.clone(),
+        });
+        w.out.extend(aims.collect::<Vec<_>>());
         let mut declared = BTreeSet::new();
         let twice: Vec<String> = w
             .keys

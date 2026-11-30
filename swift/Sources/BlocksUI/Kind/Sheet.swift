@@ -4,7 +4,7 @@ import SwiftUI
 internal struct SheetBlock: View {
     @Environment(\.look) private var look
     @State private var values: [String: JSONValue] = [:]
-    internal let block: Sheet
+    internal let block: Modal
 
     internal var body: some View {
         let palette = look.palette
@@ -19,6 +19,7 @@ internal struct SheetBlock: View {
                 }
             }
             BlockStack(blocks: block.blocks, spacing: 14).environment(\.form, $values)
+                .environment(\.onSurface, true)
         }
     }
 }

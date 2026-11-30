@@ -87,6 +87,8 @@ class Walk {
   ids = new Map<string, string>();
   acts = new Map<string, string>();
   keys: string[] = [];
+  rows = new Set<string>();
+  aims: [string, string][] = [];
   out: Fault[] = [];
   app: readonly string[];
   constructor(app: readonly string[]) {
@@ -114,7 +116,12 @@ class Walk {
       const top = shallow(v);
       this.sends(sentOnce(top), at, inner);
       this.core(kind, v, top);
-      for (const [p, c] of placed(v)) this.block(c, `${at}/${p}`, inner);
+      const own = kind === "screen" && v["focus"] !== true;
+      for (const [p, c] of placed(v)) {
+        if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own && p.startsWith("blocks/")))
+          this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's own block" });
+        this.block(c, `${at}/${p}`, inner);
+      }
     } else if (!this.app.includes(kind)) this.out.push({ fault: "unknown", kind });
   }
 
@@ -148,6 +155,9 @@ class Walk {
     const fields = kind === "form" || kind === "config" ? (Array.isArray(o["fields"]) ? o["fields"] : []) : [];
     const names = kind === "chips" ? [o["name"]] : fields.map((f) => (isObj(f) ? f["name"] : undefined));
     for (const n of names) if (typeof n === "string") this.keys.push(n);
+    const id = str(o["id"]);
+    if ((kind === "list" || kind === "table") && id !== undefined) this.rows.add(id);
+    for (const f of fields) if (isObj(f) && f["type"] === "search" && typeof f["name"] === "string" && typeof f["filters"] === "string") this.aims.push([f["name"], f["filters"]]);
   }
 }
 
@@ -166,6 +176,7 @@ export function check(screen: unknown, app: readonly string[] = []): Fault[] {
   for (const kind of app) if (KINDS.includes(kind)) w.out.push({ fault: "clash", kind });
   if (isObj(screen) && isObj(screen["state"])) w.keys.push(...sorted(screen["state"]));
   w.block(screen, "", "");
+  for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });
   const declared = new Set<string>();
   const twice = w.keys.filter((k) => declared.has(k) || !declared.add(k));
   const used: string[] = [];

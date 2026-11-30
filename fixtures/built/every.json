@@ -24,6 +24,286 @@
     {
       "blocks": [
         {
+          "action": "find",
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "label": "Search",
+              "name": "q",
+              "placeholder": "Search every app",
+              "type": "search",
+              "value": "ops"
+            }
+          ],
+          "id": "find",
+          "type": "form"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "rows-hr",
+              "rows": [
+                {
+                  "id": "hr-1",
+                  "title": "Ops shift swaps",
+                  "type": "row"
+                },
+                {
+                  "id": "hr-2",
+                  "title": "Ops leave requests",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "HR"
+          },
+          "header": "HR",
+          "id": "hits-hr",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "rows-fleet",
+              "rows": [
+                {
+                  "id": "fl-1",
+                  "title": "Ops trucks in Bangkok",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Fleet"
+          },
+          "header": "Fleet",
+          "id": "hits-fleet",
+          "type": "section"
+        }
+      ],
+      "fallback": {
+        "title": "Apps"
+      },
+      "id": "hub",
+      "title": "Apps",
+      "type": "screen"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "line-rows",
+              "rows": [
+                {
+                  "id": "l1",
+                  "title": "Sourdough loaf × 24",
+                  "type": "row",
+                  "value": "24"
+                },
+                {
+                  "id": "l2",
+                  "title": "Rye bread × 12",
+                  "type": "row",
+                  "value": "12"
+                },
+                {
+                  "id": "l3",
+                  "title": "Croissant tray × 4",
+                  "type": "row",
+                  "value": "4"
+                },
+                {
+                  "id": "l4",
+                  "title": "Oat milk 1 L × 10",
+                  "type": "row",
+                  "value": "8"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Lines · 4 of 6"
+          },
+          "header": "Lines · 4 of 6",
+          "id": "lines",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "stops left"
+              },
+              "id": "trip-stops",
+              "label": "stops left",
+              "type": "stat",
+              "value": 6
+            },
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "trip-rows",
+              "rows": [
+                {
+                  "id": "trip-van",
+                  "title": "Vehicle",
+                  "type": "row",
+                  "value": "Van 7 · LB-221"
+                },
+                {
+                  "id": "trip-km",
+                  "title": "Distance",
+                  "type": "row",
+                  "value": "42 km"
+                },
+                {
+                  "id": "trip-next",
+                  "title": "Next stop",
+                  "type": "row",
+                  "value": "10:25"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Trip summary"
+          },
+          "header": "Trip summary",
+          "id": "trip",
+          "side": true,
+          "type": "section"
+        },
+        {
+          "action": "report",
+          "fallback": {
+            "title": "Report a problem"
+          },
+          "id": "report",
+          "label": "Report a problem",
+          "type": "button"
+        },
+        {
+          "action": "next",
+          "fallback": {
+            "title": "Next: proof"
+          },
+          "id": "next",
+          "label": "Next: proof",
+          "type": "button"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "cust-rows",
+              "rows": [
+                {
+                  "id": "cust-who",
+                  "title": "Ana Marlow",
+                  "type": "row",
+                  "value": "owner"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Customer"
+          },
+          "header": "Customer",
+          "id": "customer",
+          "side": true,
+          "type": "section"
+        }
+      ],
+      "fallback": {
+        "title": "Run 14 · Harbour Rd"
+      },
+      "id": "side",
+      "title": "Run 14 · Harbour Rd",
+      "type": "screen"
+    },
+    {
+      "blocks": [
+        {
+          "id": "modal-note",
+          "markdown": "Pick a name",
+          "type": "text"
+        }
+      ],
+      "cancel": "cancel",
+      "done": {
+        "action": "save-item",
+        "label": "save"
+      },
+      "fallback": {
+        "title": "Edit item"
+      },
+      "id": "edit-item",
+      "title": "Edit item",
+      "type": "modal"
+    },
+    {
+      "blocks": [
+        {
+          "id": "delete-note",
+          "markdown": "Plan, Notes and Draft",
+          "type": "text"
+        }
+      ],
+      "cancel": "cancel",
+      "destructive": true,
+      "fallback": {
+        "title": "Delete 3 items?"
+      },
+      "id": "delete-items",
+      "message": "They move to the bin.",
+      "ok": "delete",
+      "title": "Delete 3 items?",
+      "type": "modal",
+      "variant": "alert"
+    },
+    {
+      "blocks": [
+        {
+          "id": "layers-note",
+          "markdown": "Header, Title, Body",
+          "type": "text"
+        }
+      ],
+      "fallback": {
+        "title": "Layers"
+      },
+      "id": "layers",
+      "title": "Layers",
+      "type": "modal",
+      "variant": "tool"
+    },
+    {
+      "blocks": [
+        {
           "id": "sheet-note",
           "markdown": "Pick one",
           "type": "text"
@@ -52,6 +332,7 @@
       "type": "section"
     },
     {
+      "empty": "No rows yet.",
       "fallback": {
         "title": "list"
       },
@@ -1059,6 +1340,88 @@
       "type": "table"
     },
     {
+      "columns": [
+        {
+          "id": "account",
+          "kind": "text",
+          "label": "Account"
+        },
+        {
+          "currency": "THB",
+          "id": "balance",
+          "kind": "money",
+          "label": "Balance"
+        },
+        {
+          "id": "trend",
+          "kind": "spark",
+          "label": "Last 6 months",
+          "tone": "ok"
+        }
+      ],
+      "fallback": {
+        "subtitle": "4 rows",
+        "title": "Balances"
+      },
+      "id": "trend",
+      "rows": [
+        {
+          "cells": {
+            "account": "Cash at bank",
+            "balance": 412300,
+            "trend": [
+              280,
+              310,
+              295,
+              350,
+              390,
+              412
+            ]
+          },
+          "id": "cash"
+        },
+        {
+          "cells": {
+            "account": "Receivables",
+            "balance": 126750,
+            "trend": [
+              160,
+              150,
+              171,
+              140,
+              131,
+              127
+            ]
+          },
+          "id": "ar"
+        },
+        {
+          "cells": {
+            "account": "Inventory",
+            "balance": 88000,
+            "trend": [
+              88,
+              88,
+              88,
+              88,
+              88,
+              88
+            ]
+          },
+          "id": "stock"
+        },
+        {
+          "cells": {
+            "account": "Owner loan",
+            "balance": 50000
+          },
+          "id": "loan"
+        }
+      ],
+      "title": "Balances",
+      "type": "table"
+    },
+    {
       "done": true,
       "fallback": {
         "title": "Stop 3 of 8"
@@ -1087,6 +1450,7 @@
     },
     {
       "chart": "combo",
+      "currency": "THB",
       "era": "be",
       "fallback": {
         "tap": {
@@ -1094,7 +1458,7 @@
         },
         "title": "Revenue and target"
       },
-      "format": "thb_m",
+      "format": "money",
       "id": "revenue",
       "selected": "2024-03",
       "series": [
@@ -1135,6 +1499,54 @@
         "2024-04",
         "2024-05",
         "2024-06"
+      ]
+    },
+    {
+      "chart": "combo",
+      "currency": "USD",
+      "fallback": {
+        "title": "Revenue plan"
+      },
+      "format": "money",
+      "id": "targets",
+      "move": {
+        "action": "plan.target",
+        "name": "point"
+      },
+      "series": [
+        {
+          "fixed": true,
+          "name": "Actual",
+          "values": [
+            1120000,
+            1080000,
+            1260000
+          ]
+        },
+        {
+          "as": "line",
+          "name": "Target",
+          "step": 50000,
+          "tone": "warn",
+          "values": [
+            1100000,
+            1100000,
+            1200000,
+            1200000,
+            1200000,
+            1250000
+          ]
+        }
+      ],
+      "title": "Revenue plan",
+      "type": "chart",
+      "x": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
       ]
     },
     {
@@ -1418,6 +1830,2232 @@
       },
       "title": "Import products",
       "type": "import"
+    },
+    {
+      "avatar": "media/sample.svg",
+      "blocks": [
+        {
+          "fallback": {
+            "title": "prose"
+          },
+          "id": "chat-a",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Reading both files."
+                }
+              ]
+            }
+          ],
+          "type": "prose"
+        },
+        {
+          "body": "use std::fmt;",
+          "fallback": {
+            "title": "Read"
+          },
+          "id": "chat-read",
+          "name": "Read",
+          "state": "done",
+          "summary": "patch.rs, 238 lines",
+          "type": "tool"
+        },
+        {
+          "fallback": {
+            "title": "prose"
+          },
+          "id": "chat-b",
+          "parts": [],
+          "streaming": true,
+          "type": "prose"
+        }
+      ],
+      "fallback": {
+        "title": "Scout"
+      },
+      "files": [
+        {
+          "name": "page.svg",
+          "tap": {
+            "url": "media/page.svg"
+          }
+        },
+        {
+          "name": "sample.svg",
+          "src": "media/sample.svg",
+          "tap": {
+            "url": "media/sample.svg"
+          }
+        }
+      ],
+      "id": "chat",
+      "name": "Scout",
+      "role": "agent",
+      "time": "14:32",
+      "type": "message"
+    },
+    {
+      "fallback": {
+        "title": "Test"
+      },
+      "id": "tool",
+      "name": "Test",
+      "state": "running",
+      "summary": "cargo test -p blocks",
+      "type": "tool"
+    },
+    {
+      "brand": {
+        "href": "#home",
+        "icon": "◈",
+        "label": "Workspace"
+      },
+      "empty": "No pages yet",
+      "fallback": {
+        "title": "main"
+      },
+      "footer": [
+        {
+          "href": "#settings",
+          "icon": "⚙",
+          "label": "Settings"
+        }
+      ],
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "icon": "⌂",
+              "label": "Home"
+            },
+            {
+              "badge": {
+                "count": 12
+              },
+              "current": true,
+              "href": "#inbox",
+              "icon": "✉",
+              "label": "Inbox"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "children": [
+                {
+                  "href": "#spring",
+                  "label": "Spring launch"
+                },
+                {
+                  "href": "#archive",
+                  "label": "Archive"
+                }
+              ],
+              "icon": "◆",
+              "label": "Projects",
+              "open": true
+            },
+            {
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              },
+              "href": "#alerts",
+              "icon": "⚑",
+              "label": "Alerts"
+            }
+          ],
+          "title": "Work"
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "sidebar"
+    },
+    {
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "max": 41.2,
+          "median": 33.1,
+          "min": 25.8,
+          "name": "Left",
+          "outliers": [
+            18.0,
+            47.5
+          ],
+          "q1": 30.4,
+          "q3": 36.0
+        },
+        {
+          "max": 43.0,
+          "median": 35.6,
+          "min": 28.2,
+          "name": "Right",
+          "outliers": [
+            21.4
+          ],
+          "q1": 32.9,
+          "q3": 38.1
+        }
+      ],
+      "fallback": {
+        "subtitle": "Left median 33.1 kg, Right median 35.6 kg",
+        "tap": {
+          "action": "force.hand"
+        },
+        "title": "Peak force per hand"
+      },
+      "id": "hands",
+      "selected": "Left",
+      "tap": {
+        "action": "force.hand"
+      },
+      "title": "Peak force per hand",
+      "type": "boxplot",
+      "unit": "kg"
+    },
+    {
+      "axis": "Share of force",
+      "boxes": [
+        {
+          "max": 34.2,
+          "median": 29.1,
+          "min": 24.0,
+          "name": "Index",
+          "q1": 27.5,
+          "q3": 31.0
+        },
+        {
+          "max": 37.5,
+          "median": 33.0,
+          "min": 28.1,
+          "name": "Middle",
+          "outliers": [
+            41.0
+          ],
+          "q1": 31.2,
+          "q3": 34.8
+        },
+        {
+          "max": 28.9,
+          "median": 24.6,
+          "min": 20.3,
+          "name": "Ring",
+          "q1": 23.0,
+          "q3": 26.1
+        },
+        {
+          "max": 15.1,
+          "median": 11.5,
+          "min": 8.0,
+          "name": "Little",
+          "outliers": [
+            4.2
+          ],
+          "q1": 10.2,
+          "q3": 12.9,
+          "tone": "warn"
+        }
+      ],
+      "fallback": {
+        "subtitle": "Index median 29.1 %, Middle median 33.0 %, Ring median 24.6 %, Little median 11.5 %",
+        "title": "Force share per finger"
+      },
+      "id": "fingers",
+      "title": "Force share per finger",
+      "type": "boxplot",
+      "unit": "%"
+    },
+    {
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "max": 35.2,
+          "median": 30.0,
+          "min": 25.0,
+          "name": "14 Oct",
+          "q1": 27.9,
+          "q3": 32.3
+        },
+        {
+          "max": 36.8,
+          "median": 31.6,
+          "min": 26.6,
+          "name": "16 Oct",
+          "outliers": [
+            40.0
+          ],
+          "q1": 29.5,
+          "q3": 33.9,
+          "tone": "bad"
+        },
+        {
+          "max": 38.4,
+          "median": 33.2,
+          "min": 28.2,
+          "name": "21 Oct",
+          "q1": 31.1,
+          "q3": 35.5
+        },
+        {
+          "max": 37.0,
+          "median": 31.8,
+          "min": 26.8,
+          "name": "23 Oct",
+          "q1": 29.7,
+          "q3": 34.1
+        },
+        {
+          "max": 38.6,
+          "median": 33.4,
+          "min": 28.4,
+          "name": "28 Oct",
+          "q1": 31.3,
+          "q3": 35.7
+        },
+        {
+          "max": 40.2,
+          "median": 35.0,
+          "min": 30.0,
+          "name": "30 Oct",
+          "outliers": [
+            43.4
+          ],
+          "q1": 32.9,
+          "q3": 37.3
+        },
+        {
+          "max": 38.8,
+          "median": 33.6,
+          "min": 28.6,
+          "name": "4 Nov",
+          "q1": 31.5,
+          "q3": 35.9
+        },
+        {
+          "max": 40.4,
+          "median": 35.2,
+          "min": 30.2,
+          "name": "11 Nov",
+          "q1": 33.1,
+          "q3": 37.5
+        },
+        {
+          "max": 42.0,
+          "median": 36.8,
+          "min": 31.8,
+          "name": "13 Nov",
+          "q1": 34.7,
+          "q3": 39.1
+        },
+        {
+          "max": 40.6,
+          "median": 35.4,
+          "min": 30.4,
+          "name": "18 Nov",
+          "outliers": [
+            43.8
+          ],
+          "q1": 33.3,
+          "q3": 37.7
+        }
+      ],
+      "empty": "No sessions yet: hang the board to see your force.",
+      "fallback": {
+        "subtitle": "14 Oct median 30.0 kg, 16 Oct median 31.6 kg, 21 Oct median 33.2 kg, 23 Oct median 31.8 kg, 28 Oct median 33.4 kg, 30 Oct median 35.0 kg, 4 Nov median 33.6 kg, 11 Nov median 35.2 kg, 13 Nov median 36.8 kg, 18 Nov median 35.4 kg",
+        "tap": {
+          "action": "force.session"
+        },
+        "title": "Peak force per session"
+      },
+      "id": "sessions",
+      "selected": "18 Nov",
+      "tap": {
+        "action": "force.session"
+      },
+      "title": "Peak force per session",
+      "type": "boxplot",
+      "unit": "kg"
+    },
+    {
+      "columns": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "fallback": {
+        "tap": {
+          "action": "training.day"
+        },
+        "title": "Training load by day"
+      },
+      "grid": [
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 120
+            },
+            {
+              "value": 53
+            },
+            {
+              "value": 106
+            },
+            {
+              "value": 39
+            },
+            {
+              "value": 92
+            },
+            {
+              "value": 145
+            }
+          ],
+          "name": "Week 1"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 37
+            },
+            {
+              "value": 90
+            },
+            {
+              "value": 143
+            },
+            {
+              "value": 76
+            },
+            {
+              "value": 129
+            },
+            {
+              "value": 62
+            }
+          ],
+          "name": "Week 2"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 74
+            },
+            {
+              "value": 127
+            },
+            {
+              "value": 60
+            },
+            {
+              "value": 113
+            },
+            {
+              "value": 46
+            },
+            {
+              "value": 99
+            }
+          ],
+          "name": "Week 3"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 111
+            },
+            {
+              "value": 44
+            },
+            {
+              "value": 97
+            },
+            {
+              "value": 30
+            },
+            {
+              "value": 83
+            },
+            {
+              "value": 136
+            }
+          ],
+          "name": "Week 4"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 148
+            },
+            {
+              "value": 81
+            },
+            {
+              "value": 134
+            },
+            {
+              "value": 67
+            },
+            {
+              "value": 120
+            },
+            {
+              "value": 53
+            }
+          ],
+          "name": "Week 5"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 65
+            },
+            {
+              "value": 118
+            },
+            {
+              "value": 51
+            },
+            {
+              "value": 104
+            },
+            {
+              "value": 37
+            },
+            {
+              "value": 90
+            }
+          ],
+          "name": "Week 6"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 102
+            },
+            {},
+            {
+              "value": 88
+            },
+            {
+              "value": 141
+            },
+            {
+              "value": 74
+            },
+            {
+              "value": 127
+            }
+          ],
+          "name": "Week 7"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 139
+            },
+            {
+              "value": 72
+            },
+            {
+              "value": 125
+            },
+            {
+              "value": 58
+            },
+            {
+              "value": 111
+            },
+            {
+              "value": 44
+            }
+          ],
+          "name": "Week 8"
+        }
+      ],
+      "id": "load",
+      "scale": {
+        "unit": "TSS"
+      },
+      "selected": {
+        "column": "Sat",
+        "row": "Week 8"
+      },
+      "tap": {
+        "action": "training.day"
+      },
+      "title": "Training load by day",
+      "tone": "warn",
+      "type": "heat"
+    },
+    {
+      "columns": [
+        "6",
+        "9",
+        "12",
+        "15",
+        "18"
+      ],
+      "edges": "ends",
+      "fallback": {
+        "title": "When you ride"
+      },
+      "grid": [
+        {
+          "cells": [
+            {
+              "value": 1
+            },
+            {},
+            {},
+            {},
+            {
+              "value": 5
+            }
+          ],
+          "name": "Mon"
+        },
+        {
+          "cells": [
+            {},
+            {},
+            {},
+            {
+              "value": 5
+            },
+            {}
+          ],
+          "name": "Tue"
+        },
+        {
+          "cells": [
+            {},
+            {},
+            {
+              "value": 5
+            },
+            {},
+            {}
+          ],
+          "name": "Wed"
+        },
+        {
+          "cells": [
+            {},
+            {
+              "value": 5
+            },
+            {},
+            {},
+            {}
+          ],
+          "name": "Thu"
+        },
+        {
+          "cells": [
+            {
+              "value": 5
+            },
+            {},
+            {},
+            {},
+            {
+              "value": 3
+            }
+          ],
+          "name": "Fri"
+        },
+        {
+          "cells": [
+            {},
+            {},
+            {},
+            {
+              "value": 3
+            },
+            {}
+          ],
+          "name": "Sat"
+        },
+        {
+          "cells": [
+            {},
+            {},
+            {
+              "value": 3
+            },
+            {},
+            {}
+          ],
+          "name": "Sun"
+        }
+      ],
+      "id": "rides",
+      "scale": {
+        "unit": "rides"
+      },
+      "title": "When you ride",
+      "tone": "info",
+      "type": "heat"
+    },
+    {
+      "columns": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "fallback": {
+        "title": "Sleep score"
+      },
+      "grid": [
+        {
+          "cells": [
+            {
+              "label": "82",
+              "value": 82
+            },
+            {
+              "label": "74",
+              "value": 74
+            },
+            {
+              "label": "91",
+              "value": 91
+            },
+            {
+              "label": "66",
+              "value": 66
+            },
+            {
+              "label": "88",
+              "value": 88
+            },
+            {
+              "label": "95",
+              "value": 95
+            },
+            {
+              "label": "79",
+              "value": 79
+            }
+          ],
+          "name": "This week"
+        }
+      ],
+      "id": "sleep",
+      "scale": {
+        "max": 100,
+        "min": 50
+      },
+      "title": "Sleep score",
+      "tone": "ok",
+      "type": "heat"
+    },
+    {
+      "fallback": {
+        "subtitle": "Force 0 kg",
+        "title": "Max hang, 20 mm"
+      },
+      "id": "hang",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3,
+            3.1,
+            3.2,
+            3.3,
+            3.4,
+            3.5,
+            3.6,
+            3.7,
+            3.8,
+            3.9,
+            4,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5,
+            5.1,
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6,
+            6.1,
+            6.2,
+            6.3,
+            6.4,
+            6.5,
+            6.6,
+            6.7,
+            6.8,
+            6.9,
+            7,
+            7.1,
+            7.2,
+            7.3,
+            7.4,
+            7.5,
+            7.6,
+            7.7,
+            7.8,
+            7.9,
+            8,
+            8.1,
+            8.2,
+            8.3,
+            8.4,
+            8.5,
+            8.6,
+            8.7,
+            8.8,
+            8.9,
+            9,
+            9.1,
+            9.2,
+            9.3,
+            9.4,
+            9.5,
+            9.6,
+            9.7,
+            9.8,
+            9.9,
+            10
+          ],
+          "y": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            33.2,
+            34.4,
+            35.9,
+            37.6,
+            39.3,
+            40.6,
+            41.6,
+            41.8,
+            41.4,
+            40.3,
+            38.7,
+            36.9,
+            35,
+            33.4,
+            31.9,
+            30.9,
+            30.1,
+            29.5,
+            29.1,
+            28.9,
+            28.7,
+            28.6,
+            28.5,
+            28.4,
+            28.3,
+            28.2,
+            28.1,
+            28,
+            27.9,
+            27.8,
+            27.8,
+            27.7,
+            27.6,
+            27.5,
+            27.4,
+            27.3,
+            27.2,
+            27.1,
+            27,
+            26.9,
+            26.9,
+            26.8,
+            26.7,
+            26.6,
+            26.5,
+            26.4,
+            26.3,
+            26.2,
+            26.1,
+            26,
+            26,
+            25.9,
+            25.8,
+            25.7,
+            25.6,
+            25.5,
+            25.4,
+            25.3,
+            25.2,
+            25.1,
+            25.1,
+            25,
+            24.9,
+            24.8,
+            24.7,
+            24.6,
+            24.5,
+            24.4,
+            24.3,
+            24.2,
+            24.2,
+            24.1,
+            24,
+            23.9,
+            23.8,
+            23.7,
+            23.6,
+            23.5,
+            23.4,
+            23.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "title": "Max hang, 20 mm",
+      "type": "plot",
+      "x": {
+        "label": "Time",
+        "scale": "time"
+      },
+      "y": {
+        "label": "Force",
+        "unit": "kg"
+      }
+    },
+    {
+      "fallback": {
+        "subtitle": "Force 30.9 kg, Set 2 0 kg",
+        "title": "Set 3"
+      },
+      "id": "target",
+      "peak": {
+        "label": "Peak 31 kg",
+        "y": 31
+      },
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3,
+            3.1,
+            3.2,
+            3.3,
+            3.4,
+            3.5,
+            3.6,
+            3.7,
+            3.8,
+            3.9,
+            4,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5,
+            5.1,
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6,
+            6.1,
+            6.2,
+            6.3,
+            6.4,
+            6.5,
+            6.6,
+            6.7,
+            6.8,
+            6.9,
+            7,
+            7.1,
+            7.2,
+            7.3,
+            7.4,
+            7.5,
+            7.6,
+            7.7,
+            7.8,
+            7.9,
+            8,
+            8.1,
+            8.2,
+            8.3,
+            8.4,
+            8.5,
+            8.6,
+            8.7,
+            8.8,
+            8.9,
+            9,
+            9.1,
+            9.2,
+            9.3,
+            9.4,
+            9.5,
+            9.6,
+            9.7,
+            9.8,
+            9.9,
+            10,
+            10.1,
+            10.2,
+            10.3,
+            10.4,
+            10.5,
+            10.6,
+            10.7,
+            10.8,
+            10.9,
+            11,
+            11.1,
+            11.2,
+            11.3,
+            11.4,
+            11.5,
+            11.6,
+            11.7,
+            11.8,
+            11.9,
+            12,
+            12.1,
+            12.2,
+            12.3,
+            12.4,
+            12.5,
+            12.6,
+            12.7,
+            12.8,
+            12.9,
+            13,
+            13.1,
+            13.2,
+            13.3,
+            13.4,
+            13.5,
+            13.6,
+            13.7,
+            13.8,
+            13.9,
+            14,
+            14.1,
+            14.2,
+            14.3,
+            14.4,
+            14.5,
+            14.6,
+            14.7,
+            14.8,
+            14.9,
+            15,
+            15.1,
+            15.2,
+            15.3,
+            15.4,
+            15.5,
+            15.6,
+            15.7,
+            15.8,
+            15.9,
+            16,
+            16.1,
+            16.2,
+            16.3,
+            16.4,
+            16.5,
+            16.6,
+            16.7,
+            16.8,
+            16.9,
+            17,
+            17.1,
+            17.2,
+            17.3,
+            17.4,
+            17.5,
+            17.6,
+            17.7,
+            17.8,
+            17.9,
+            18,
+            18.1,
+            18.2,
+            18.3,
+            18.4,
+            18.5,
+            18.6,
+            18.7,
+            18.8,
+            18.9,
+            19,
+            19.1,
+            19.2,
+            19.3,
+            19.4,
+            19.5,
+            19.6,
+            19.7,
+            19.8,
+            19.9,
+            20,
+            20.1,
+            20.2,
+            20.3,
+            20.4,
+            20.5,
+            20.6,
+            20.7,
+            20.8,
+            20.9,
+            21,
+            21.1,
+            21.2,
+            21.3,
+            21.4
+          ],
+          "y": [
+            0,
+            7.6,
+            15.1,
+            22.6,
+            30.8,
+            30.9,
+            31,
+            31,
+            31,
+            31,
+            30.9,
+            30.8,
+            30.7,
+            30.5,
+            30.4,
+            30.2,
+            30,
+            29.9,
+            29.7,
+            29.6,
+            29.5,
+            29.4,
+            29.4,
+            29.4,
+            29.4,
+            29.5,
+            29.6,
+            29.7,
+            29.9,
+            30,
+            30.2,
+            30.4,
+            30.5,
+            30.7,
+            30.8,
+            30.9,
+            31,
+            31,
+            31,
+            31,
+            30.9,
+            30.8,
+            30.7,
+            30.5,
+            30.3,
+            30.2,
+            30,
+            29.9,
+            29.7,
+            29.6,
+            29.5,
+            29.4,
+            29.4,
+            29.4,
+            29.4,
+            29.5,
+            29.6,
+            29.8,
+            29.9,
+            30.1,
+            30.2,
+            30.4,
+            30.6,
+            30.7,
+            30.8,
+            30.9,
+            31,
+            31,
+            31,
+            31,
+            30.2,
+            22.7,
+            15.1,
+            7.6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7.5,
+            15.1,
+            22.7,
+            30.3,
+            30.2,
+            30,
+            29.8,
+            29.7,
+            29.6,
+            29.5,
+            29.4,
+            29.4,
+            29.4,
+            29.5,
+            29.5,
+            29.6,
+            29.8,
+            29.9,
+            30.1,
+            30.3,
+            30.4,
+            30.6,
+            30.7,
+            30.8,
+            30.9,
+            31,
+            31,
+            31,
+            30.9,
+            30.9,
+            30.8,
+            30.6,
+            30.5,
+            30.3,
+            30.1,
+            30,
+            29.8,
+            29.7,
+            29.6,
+            29.5,
+            29.4,
+            29.4,
+            29.4,
+            29.5,
+            29.5,
+            29.7,
+            29.8,
+            29.9,
+            30.1,
+            30.3,
+            30.4,
+            30.6,
+            30.7,
+            30.8,
+            30.9,
+            31,
+            31,
+            31,
+            30.9,
+            30.9,
+            30.7,
+            30.6,
+            30.5,
+            30.3,
+            30.1,
+            30,
+            29.8,
+            29.7,
+            29.6,
+            30.2,
+            22.6,
+            15.1,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7.6,
+            15.1,
+            22.7,
+            30.2,
+            29.6,
+            29.7,
+            29.8,
+            30,
+            30.1,
+            30.3,
+            30.5,
+            30.6,
+            30.7,
+            30.9
+          ]
+        },
+        {
+          "name": "Set 2",
+          "x": [
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3,
+            3.1,
+            3.2,
+            3.3,
+            3.4,
+            3.5,
+            3.6,
+            3.7,
+            3.8,
+            3.9,
+            4,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5,
+            5.1,
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6,
+            6.1,
+            6.2,
+            6.3,
+            6.4,
+            6.5,
+            6.6,
+            6.7,
+            6.8,
+            6.9,
+            7,
+            7.1,
+            7.2,
+            7.3,
+            7.4,
+            7.5,
+            7.6,
+            7.7,
+            7.8,
+            7.9,
+            8,
+            8.1,
+            8.2,
+            8.3,
+            8.4,
+            8.5,
+            8.6,
+            8.7,
+            8.8,
+            8.9,
+            9,
+            9.1,
+            9.2,
+            9.3,
+            9.4,
+            9.5,
+            9.6,
+            9.7,
+            9.8,
+            9.9,
+            10,
+            10.1,
+            10.2,
+            10.3,
+            10.4,
+            10.5,
+            10.6,
+            10.7,
+            10.8,
+            10.9,
+            11,
+            11.1,
+            11.2,
+            11.3,
+            11.4,
+            11.5,
+            11.6,
+            11.7,
+            11.8,
+            11.9,
+            12,
+            12.1,
+            12.2,
+            12.3,
+            12.4,
+            12.5,
+            12.6,
+            12.7,
+            12.8,
+            12.9,
+            13,
+            13.1,
+            13.2,
+            13.3,
+            13.4,
+            13.5,
+            13.6,
+            13.7,
+            13.8,
+            13.9,
+            14,
+            14.1,
+            14.2,
+            14.3,
+            14.4,
+            14.5,
+            14.6,
+            14.7,
+            14.8,
+            14.9,
+            15,
+            15.1,
+            15.2,
+            15.3,
+            15.4,
+            15.5,
+            15.6,
+            15.7,
+            15.8,
+            15.9,
+            16,
+            16.1,
+            16.2,
+            16.3,
+            16.4,
+            16.5,
+            16.6,
+            16.7,
+            16.8,
+            16.9,
+            17,
+            17.1,
+            17.2,
+            17.3,
+            17.4,
+            17.5,
+            17.6,
+            17.7,
+            17.8,
+            17.9,
+            18,
+            18.1,
+            18.2,
+            18.3,
+            18.4,
+            18.5,
+            18.6,
+            18.7,
+            18.8,
+            18.9,
+            19,
+            19.1,
+            19.2,
+            19.3,
+            19.4,
+            19.5,
+            19.6,
+            19.7,
+            19.8,
+            19.9,
+            20,
+            20.1,
+            20.2,
+            20.3,
+            20.4,
+            20.5,
+            20.6,
+            20.7,
+            20.8,
+            20.9,
+            21,
+            21.1,
+            21.2,
+            21.3,
+            21.4,
+            21.5,
+            21.6,
+            21.7,
+            21.8,
+            21.9,
+            22,
+            22.1,
+            22.2,
+            22.3,
+            22.4,
+            22.5,
+            22.6,
+            22.7,
+            22.8,
+            22.9,
+            23,
+            23.1,
+            23.2,
+            23.3,
+            23.4,
+            23.5,
+            23.6,
+            23.7,
+            23.8,
+            23.9,
+            24,
+            24.1,
+            24.2,
+            24.3,
+            24.4,
+            24.5,
+            24.6,
+            24.7,
+            24.8,
+            24.9,
+            25,
+            25.1,
+            25.2,
+            25.3,
+            25.4,
+            25.5,
+            25.6,
+            25.7,
+            25.8,
+            25.9,
+            26,
+            26.1,
+            26.2,
+            26.3,
+            26.4,
+            26.5,
+            26.6,
+            26.7,
+            26.8,
+            26.9,
+            27,
+            27.1,
+            27.2,
+            27.3,
+            27.4,
+            27.5,
+            27.6,
+            27.7,
+            27.8,
+            27.9,
+            28,
+            28.1,
+            28.2,
+            28.3,
+            28.4,
+            28.5,
+            28.6,
+            28.7,
+            28.8,
+            28.9,
+            29,
+            29.1,
+            29.2,
+            29.3,
+            29.4,
+            29.5,
+            29.6,
+            29.7,
+            29.8,
+            29.9,
+            30
+          ],
+          "y": [
+            0,
+            6.5,
+            13.1,
+            19.6,
+            26.7,
+            26.8,
+            26.9,
+            26.9,
+            26.9,
+            26.9,
+            26.8,
+            26.7,
+            26.6,
+            26.4,
+            26.3,
+            26.1,
+            25.9,
+            25.8,
+            25.6,
+            25.5,
+            25.4,
+            25.3,
+            25.3,
+            25.3,
+            25.3,
+            25.4,
+            25.5,
+            25.6,
+            25.8,
+            25.9,
+            26.1,
+            26.3,
+            26.4,
+            26.6,
+            26.7,
+            26.8,
+            26.9,
+            26.9,
+            26.9,
+            26.9,
+            26.8,
+            26.7,
+            26.6,
+            26.4,
+            26.2,
+            26.1,
+            25.9,
+            25.8,
+            25.6,
+            25.5,
+            25.4,
+            25.3,
+            25.3,
+            25.3,
+            25.3,
+            25.4,
+            25.5,
+            25.7,
+            25.8,
+            26,
+            26.1,
+            26.3,
+            26.5,
+            26.6,
+            26.7,
+            26.8,
+            26.9,
+            26.9,
+            26.9,
+            26.9,
+            26.1,
+            19.6,
+            13.1,
+            6.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6.5,
+            13,
+            19.6,
+            26.2,
+            26.1,
+            25.9,
+            25.7,
+            25.6,
+            25.5,
+            25.4,
+            25.3,
+            25.3,
+            25.3,
+            25.4,
+            25.4,
+            25.5,
+            25.7,
+            25.8,
+            26,
+            26.2,
+            26.3,
+            26.5,
+            26.6,
+            26.7,
+            26.8,
+            26.9,
+            26.9,
+            26.9,
+            26.8,
+            26.8,
+            26.7,
+            26.5,
+            26.4,
+            26.2,
+            26,
+            25.9,
+            25.7,
+            25.6,
+            25.5,
+            25.4,
+            25.3,
+            25.3,
+            25.3,
+            25.4,
+            25.4,
+            25.6,
+            25.7,
+            25.8,
+            26,
+            26.2,
+            26.3,
+            26.5,
+            26.6,
+            26.7,
+            26.8,
+            26.9,
+            26.9,
+            26.9,
+            26.8,
+            26.8,
+            26.6,
+            26.5,
+            26.4,
+            26.2,
+            26,
+            25.9,
+            25.7,
+            25.6,
+            25.5,
+            26.1,
+            19.6,
+            13.1,
+            6.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6.5,
+            13,
+            19.6,
+            26.1,
+            25.5,
+            25.6,
+            25.7,
+            25.9,
+            26,
+            26.2,
+            26.4,
+            26.5,
+            26.6,
+            26.8,
+            26.8,
+            26.9,
+            26.9,
+            26.9,
+            26.8,
+            26.7,
+            26.6,
+            26.5,
+            26.3,
+            26.2,
+            26,
+            25.8,
+            25.7,
+            25.6,
+            25.4,
+            25.4,
+            25.3,
+            25.3,
+            25.3,
+            25.4,
+            25.5,
+            25.6,
+            25.7,
+            25.9,
+            26,
+            26.2,
+            26.4,
+            26.5,
+            26.7,
+            26.8,
+            26.8,
+            26.9,
+            26.9,
+            26.9,
+            26.8,
+            26.7,
+            26.6,
+            26.5,
+            26.3,
+            26.2,
+            26,
+            25.8,
+            25.7,
+            25.5,
+            25.4,
+            25.4,
+            25.3,
+            25.3,
+            25.3,
+            25.4,
+            25.5,
+            25.6,
+            25.7,
+            25.9,
+            26.1,
+            26.1,
+            19.6,
+            13.1,
+            6.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "target": {
+        "max": 30,
+        "min": 25
+      },
+      "title": "Set 3",
+      "type": "plot",
+      "x": {
+        "label": "Time",
+        "max": 30,
+        "min": 0,
+        "scale": "time"
+      },
+      "y": {
+        "label": "Force",
+        "max": 40,
+        "min": 0,
+        "unit": "kg"
+      }
+    },
+    {
+      "expanded": {
+        "acts": [
+          {
+            "action": "stop",
+            "label": "Stop",
+            "tone": "bad",
+            "values": {
+              "thread": "t-42"
+            }
+          },
+          {
+            "label": "Open",
+            "tap": {
+              "thread": "t-42"
+            }
+          }
+        ],
+        "foot": "working · 3 tools",
+        "line": "cargo test -p orders"
+      },
+      "fallback": {
+        "subtitle": "Order sync",
+        "tap": {
+          "thread": "t-42"
+        },
+        "title": "Ana"
+      },
+      "figure": {
+        "avatar": "ana",
+        "state": "working"
+      },
+      "id": "turn",
+      "leading": {
+        "figure": {
+          "avatar": "ana",
+          "state": "working"
+        }
+      },
+      "medium": {
+        "acts": [
+          {
+            "label": "Open",
+            "tap": {
+              "thread": "t-42"
+            }
+          }
+        ],
+        "foot": "working · 3 tools",
+        "rows": [
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "orders",
+            "tap": {
+              "thread": "t-42"
+            },
+            "title": "Run the order tests",
+            "tone": "working",
+            "value": {
+              "since": "2026-11-25T09:41:00Z"
+            }
+          },
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "sync",
+            "tap": {
+              "thread": "t-43"
+            },
+            "title": "Read the sync log",
+            "tone": "working",
+            "value": {
+              "since": "2026-11-25T09:44:00Z"
+            }
+          }
+        ]
+      },
+      "small": {
+        "foot": "3 tools",
+        "line": "cargo test -p orders"
+      },
+      "subtitle": "Order sync",
+      "tap": {
+        "thread": "t-42"
+      },
+      "title": "Ana",
+      "tone": "working",
+      "trailing": {
+        "text": "ask",
+        "tone": "bad"
+      },
+      "type": "glance",
+      "value": {
+        "since": "2026-11-25T09:41:00Z"
+      }
+    },
+    {
+      "fallback": {
+        "tap": {
+          "thread": "t-40"
+        },
+        "title": "Needs you"
+      },
+      "figure": {
+        "state": "needs"
+      },
+      "id": "needs",
+      "medium": {
+        "foot": "2 threads wait",
+        "rows": [
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "orders",
+            "tap": {
+              "thread": "t-40"
+            },
+            "title": "Approve the deploy",
+            "tone": "needs",
+            "value": {
+              "since": "2026-11-25T09:30:00Z"
+            }
+          },
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "billing",
+            "tap": {
+              "thread": "t-39"
+            },
+            "title": "Pick a schema name",
+            "tone": "needs",
+            "value": {
+              "since": "2026-11-25T09:12:00Z"
+            }
+          }
+        ]
+      },
+      "small": {
+        "foot": "2 threads wait",
+        "line": "Approve the deploy"
+      },
+      "tap": {
+        "thread": "t-40"
+      },
+      "title": "Needs you",
+      "tone": "needs",
+      "type": "glance",
+      "value": 2
+    },
+    {
+      "fallback": {
+        "title": "Builds"
+      },
+      "id": "bare",
+      "title": "Builds",
+      "type": "glance",
+      "value": "4 running"
     }
   ],
   "fallback": {

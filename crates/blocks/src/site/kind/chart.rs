@@ -2,7 +2,7 @@ use serde_json::{Map, Value};
 
 use super::fallback;
 use crate::site::write::{fields, sends, W};
-use crate::{Chart, ChartFormat, ChartKind, Era, Series, SeriesMark, Tone};
+use crate::{Chart, ChartFormat, ChartKind, Era, Series, Tone};
 
 const H: f64 = 180.0;
 const ORDER: [&str; 5] = ["--l", "--c", "--a", "--p", "--g"];
@@ -50,13 +50,13 @@ fn group(v: f64, tenths: bool) -> String {
     out
 }
 
-fn value(v: Option<f64>, format: Option<&ChartFormat>) -> String {
+fn value(v: Option<f64>, c: &Chart) -> String {
     let Some(v) = v else { return "—".into() };
-    let (sign, a) = (if v < 0.0 { "-" } else { "" }, v.abs());
-    let body = match format {
-        Some(ChartFormat::ThbM) if a >= 1e6 => format!("฿{}M", group(a / 1e6, true)),
-        Some(ChartFormat::ThbM) if a >= 1e3 => format!("฿{}K", group(a / 1e3, false)),
-        Some(ChartFormat::Thb | ChartFormat::ThbM) => format!("฿{}", group(a, false)),
+    let (sign, a, m) = (if v < 0.0 { "-" } else { "" }, v.abs(), c.money());
+    let body = match c.format.as_ref() {
+        Some(ChartFormat::Money) if a >= 1e6 => format!("{m}{}M", group(a / 1e6, true)),
+        Some(ChartFormat::Money) if a >= 1e3 => format!("{m}{}K", group(a / 1e3, false)),
+        Some(ChartFormat::Money) => format!("{m}{}", group(a, false)),
         Some(ChartFormat::Percent) => format!("{}%", group(a, true)),
         _ => group(a, false),
     };
@@ -86,7 +86,7 @@ fn label(c: &Chart, x: &str, long: bool) -> String {
     }
 }
 
-fn colour(tone: Option<&Tone>, i: usize) -> String {
+pub(super) fn colour(tone: Option<&Tone>, i: usize) -> String {
     let token = match tone {
         Some(Tone::Ok) => "--g",
         Some(Tone::Warn) => "--a",
@@ -99,56 +99,8 @@ fn colour(tone: Option<&Tone>, i: usize) -> String {
     format!("--k:var({token})")
 }
 
-fn nice(v: f64) -> f64 {
-    if v <= 0.0 {
-        return 1.0;
-    }
-    let p = 10f64.powf(v.log10().floor());
-    let r = v / p;
-    p * [1.0, 2.0, 2.5, 5.0].into_iter().find(|m| r <= *m).unwrap_or(10.0)
-}
-
 fn at(s: &Series, i: usize) -> Option<f64> {
     s.values.get(i).and_then(serde_json::Number::as_f64)
-}
-
-fn line(c: &Chart, s: &Series) -> bool {
-    c.chart == ChartKind::Line || (c.chart == ChartKind::Combo && s.mark == Some(SeriesMark::Line))
-}
-
-fn scale(c: &Chart) -> (f64, f64) {
-    let all = || {
-        c.series
-            .iter()
-            .flat_map(|s| s.values.iter().filter_map(serde_json::Number::as_f64))
-    };
-    if c.chart == ChartKind::Line {
-        let (lo, hi) = all().fold((f64::MAX, f64::MIN), |(l, h), v| (l.min(v), h.max(v)));
-        if lo > hi {
-            return (0.0, 1.0);
-        }
-        let step = nice(if hi > lo {
-            (hi - lo) / 2.0
-        } else {
-            hi.abs().max(1.0) / 2.0
-        });
-        let lo = (lo / step).floor() * step;
-        let mut top = ((hi / step).ceil() * step).max(lo + step);
-        if ((top - lo) / step).round() % 2.0 > 0.5 {
-            top += step;
-        }
-        return (lo, top);
-    }
-    let stacked = c.chart != ChartKind::Bar;
-    let max = (0..c.x.len())
-        .map(|i| {
-            let bars = c.series.iter().filter(|s| !line(c, s)).filter_map(|s| at(s, i));
-            let lines = c.series.iter().filter(|s| line(c, s)).filter_map(|s| at(s, i));
-            let bar = if stacked { bars.sum() } else { bars.fold(0.0, f64::max) };
-            lines.fold(bar, f64::max)
-        })
-        .fold(0.0, f64::max);
-    (0.0, nice(max * 1.04))
 }
 
 fn svg(c: &Chart, (lo, hi): (f64, f64)) -> String {
@@ -166,7 +118,7 @@ fn svg(c: &Chart, (lo, hi): (f64, f64)) -> String {
         ));
     }
     let gap = if n > 16 { 1.5 } else { 2.5 };
-    let bars: Vec<(usize, &Series)> = c.series.iter().enumerate().filter(|(_, s)| !line(c, s)).collect();
+    let bars: Vec<(usize, &Series)> = c.series.iter().enumerate().filter(|(_, s)| !c.is_line(s)).collect();
     let rect = |x: f64, width: f64, top: f64, bottom: f64, k: &str| {
         format!(
             "<rect class=\"s\" x=\"{}\" width=\"{}\" y=\"{}\" height=\"{}\" style=\"{k}\"/>",
@@ -204,7 +156,7 @@ fn svg(c: &Chart, (lo, hi): (f64, f64)) -> String {
         "<line class=\"base\" x1=\"0\" x2=\"{w}\" y1=\"{0}\" y2=\"{0}\"/>",
         num(H)
     ));
-    for (si, s) in c.series.iter().enumerate().filter(|(_, s)| line(c, s)) {
+    for (si, s) in c.series.iter().enumerate().filter(|(_, s)| c.is_line(s)) {
         let pts: Vec<String> = (0..n)
             .filter_map(|i| Some(format!("{} {}", num(f(i) * 10.0 + 5.0), num(y(at(s, i)?)))))
             .collect();
@@ -246,7 +198,7 @@ fn legend(w: &mut W<'_>, c: &Chart, at_x: Option<usize>) {
     for (i, s) in c.series.iter().enumerate() {
         let cls = format!(
             "chk{}{}",
-            if line(c, s) { " chkl" } else { "" },
+            if c.is_line(s) { " chkl" } else { "" },
             if s.dash == Some(true) { " chkd" } else { "" }
         );
         w.open("span", "", &[]);
@@ -254,7 +206,7 @@ fn legend(w: &mut W<'_>, c: &Chart, at_x: Option<usize>) {
         w.close("i");
         w.text(&s.name);
         if let Some(i) = at_x {
-            w.el("b", "", &value(at(s, i), c.format.as_ref()));
+            w.el("b", "", &value(at(s, i), c));
         }
         w.close("span");
     }
@@ -295,7 +247,7 @@ fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
         .and_then(|s| c.x.iter().position(|x| x == s))
         .filter(|_| !empty);
     legend(w, c, (!empty).then(|| picked.unwrap_or(n.saturating_sub(1))));
-    let (lo, hi) = scale(c);
+    let (lo, hi) = c.axis();
     w.open("div", "chg", &[]);
     ticks(w, c, empty, (lo, hi));
     w.open("div", "chp", &[]);
@@ -305,7 +257,7 @@ fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
         w.close("i");
     }
     w.raw(&svg(c, (lo, hi)));
-    for (si, s) in c.series.iter().enumerate().filter(|(_, s)| line(c, s)) {
+    for (si, s) in c.series.iter().enumerate().filter(|(_, s)| c.is_line(s)) {
         let Some((i, v)) = picked.and_then(|i| Some((i, at(s, i)?))) else {
             continue;
         };
@@ -322,7 +274,7 @@ fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
         let vals: Vec<String> = c
             .series
             .iter()
-            .map(|s| format!("{} {}", s.name, value(at(s, i), c.format.as_ref())))
+            .map(|s| format!("{} {}", s.name, value(at(s, i), c)))
             .collect();
         let name = format!("{}: {}", label(c, x, true), vals.join(", "));
         let mut attrs = vec![("style", band(i)), ("aria-label", name)];
@@ -341,7 +293,7 @@ fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
         .map(|i| {
             let x = c.x.get(i).map(|x| label(c, x, true)).unwrap_or_default();
             std::iter::once(x)
-                .chain(c.series.iter().map(|s| value(at(s, i), c.format.as_ref())))
+                .chain(c.series.iter().map(|s| value(at(s, i), c)))
                 .collect()
         })
         .collect();
@@ -355,7 +307,7 @@ fn ticks(w: &mut W<'_>, c: &Chart, empty: bool, (lo, hi): (f64, f64)) {
         let text = if empty {
             String::new()
         } else {
-            value(Some(lo + (hi - lo) * t), c.format.as_ref())
+            value(Some(lo + (hi - lo) * t), c)
         };
         w.open("span", "", &[("style", &top)]);
         w.text(&text);
@@ -412,7 +364,6 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     let total: f64 = parts.iter().map(|p| p.1).sum();
     let share = |v: f64| if total > 0.0 { v / total * 100.0 } else { 0.0 };
     let sel = parts.iter().find(|p| c.selected.as_ref() == Some(&p.0));
-    let fmt = c.format.as_ref();
     w.open("div", "chn", &[]);
     w.open("div", "ring", &[]);
     let mut ring = String::from("<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">");
@@ -435,7 +386,7 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     }
     w.raw(&(ring + "</svg>"));
     w.open("div", "mid", &[]);
-    w.el("b", "", &value(Some(sel.map_or(total, |s| s.1)), fmt));
+    w.el("b", "", &value(Some(sel.map_or(total, |s| s.1)), c));
     let all = if c.lang.as_deref() == Some("th") {
         "รวม"
     } else {
@@ -447,13 +398,13 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     w.open("div", "rows", &[]);
     for (i, (name, v, tone)) in parts.iter().enumerate() {
         let p = pct(share(*v));
-        let aria = format!("{name}: {}, {p}", value(Some(*v), fmt));
+        let aria = format!("{name}: {}, {p}", value(Some(*v), c));
         let on = sel.is_some_and(|s| &s.0 == name);
         tap(w, b, name, if on { "chr sel" } else { "chr" }, &[("aria-label", &aria)]);
         w.open("i", "chk", &[("style", &colour(tone.as_ref(), i))]);
         w.close("i");
         w.el("span", "nm", name);
-        w.el("b", "", &value(Some(*v), fmt));
+        w.el("b", "", &value(Some(*v), c));
         w.el("i", "pc", &p);
         w.close("button");
     }
@@ -462,7 +413,7 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
     let head = ["", c.series.first().map_or("", |s| s.name.as_str()), "%"].map(String::from);
     let rows: Vec<Vec<String>> = parts
         .iter()
-        .map(|(name, v, _)| vec![name.clone(), value(Some(*v), fmt), pct(share(*v))])
+        .map(|(name, v, _)| vec![name.clone(), value(Some(*v), c), pct(share(*v))])
         .collect();
     table(w, c, &head, &rows);
 }
@@ -471,7 +422,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let Ok(c) = serde_json::from_value::<Chart>(b.clone()) else {
         return fallback(w, b);
     };
-    w.open_block("div", "card chart", b, &[]);
+    w.open_block("div", "card chart as-surface", b, &[]);
     w.el("div", "cht", &c.title);
     if c.chart == ChartKind::Donut {
         donut(w, &c, b);

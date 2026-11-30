@@ -2,7 +2,7 @@ import type { Cell, Column, Table, TableRow, TableSort } from "../../gen/types.t
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
-import { atEnd as end, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, worked } from "../../core/kind/table.ts";
+import { atEnd as end, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../core/kind/table.ts";
 import { edited, gestured, held } from "../../gesture.ts";
 import { paged } from "../more.ts";
 
@@ -16,6 +16,16 @@ const thai = () => document.documentElement.lang.startsWith("th");
 const shown = (c: Column, v: Cell | undefined) => cellText(c, v, thai());
 const pk = (p: Pos) => `${p.row}\n${p.col}`;
 const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
+const NS = "http://www.w3.org/2000/svg";
+
+function spark(x: Column, v: number[], said: string): SVGSVGElement {
+  const svg = document.createElementNS(NS, "svg");
+  const line = document.createElementNS(NS, "polyline");
+  line.setAttribute("points", sparkPoints(v));
+  svg.append(line);
+  for (const [k, a] of Object.entries({ class: `tbsp ${x.tone ?? ""}`, viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": said })) svg.setAttribute(k, a);
+  return svg;
+}
 const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 
 function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean) {
@@ -190,7 +200,7 @@ function item(v: View, d: Shown, r: TableRow): HTMLElement {
     const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
     const fill = el("i");
     fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%`;
-    const kids = c === undefined ? [] : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, fill), t] : [t];
+    const kids = c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [spark(x, c, t)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, fill), t] : [t];
     const typed = k === "ed" && !r.fixed;
     const td = cell("td", x, d.role[i] ?? "meta", typed ? [h("span", "tbf", ...kids)] : kids, c === undefined);
     if (x.width && c !== undefined) td.title = t;
@@ -220,10 +230,11 @@ function body(v: View, d: Shown): HTMLElement {
   const out = el("tbody");
   d.rows.forEach((r, i) => out.append(r.group ? group(v, d, i) : item(v, d, r)));
   if (!d.items.length) {
-    const td = h("td", "", b.rows.length ? `No rows match “${st.q}”. ` : (b.empty ?? "No rows yet."));
+    const p = h("p", "empty", b.rows.length ? `No rows match “${st.q}”. ` : (b.empty ?? "No rows yet."));
+    if (b.rows.length) p.append(go(v, btn("clear"), () => ((st.q = v.q.value = ""), v.box.dispatchEvent(new Event("unseek")))));
+    const td = h("td", "", p);
     td.colSpan = d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0);
-    if (b.rows.length) td.append(go(v, btn("clear"), () => (st.q = v.q.value = "")));
-    out.append(h("tr", "tbe", td));
+    out.append(h("tr", "", td));
   }
   return out;
 }
@@ -407,7 +418,7 @@ function sheet(v: View, d: Shown): HTMLElement[] {
 }
 
 export function table(b: Table, c: Ctx): HTMLElement {
-  const box = el("div", "tbl");
+  const box = el("div", "tbl as-surface");
   const st = state(b);
   const q = Object.assign(el("input", "tbq"), { type: "search", placeholder: "filter", value: st.q });
   q.setAttribute("aria-label", `Filter ${b.title ?? "rows"}`);
@@ -416,6 +427,7 @@ export function table(b: Table, c: Ctx): HTMLElement {
     const focused = document.activeElement === q;
     const inside = document.activeElement?.tagName === "TD" && box.contains(document.activeElement);
     const d = shows(v);
+    if (box.dataset["seek"] != null) box.dataset["hits"] = `${d.items.length}/${b.rows.filter((r) => !r.group).length}`;
     box.classList.toggle("bulk", d.sel > 0);
     box.classList.toggle("ed", !!b.edit || !!b.reorder);
     const tb = body(v, d);
@@ -436,6 +448,7 @@ export function table(b: Table, c: Ctx): HTMLElement {
     if (inside && st.cur) cursor(v, st.cur);
   };
   q.oninput = () => ((st.q = q.value), v.draw());
+  box.addEventListener("seek", () => ((st.q = q.value = box.dataset["seek"] ?? ""), v.draw()));
   v.draw();
   return box;
 }

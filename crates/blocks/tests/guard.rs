@@ -1,6 +1,7 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+use blocks::catalog::Catalog;
 use blocks::guard::{self, Severity, RULES, VERSION};
 use blocks::Built;
 
@@ -35,7 +36,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         assert!((1..=VERSION).contains(&r.since), "{}: since {}", r.id, r.since);
         let (engine, name) = r.id.split_once('/').unwrap();
         assert!(
-            ["lint", "render", "css", "explore", "guard"].contains(&engine),
+            ["lint", "render", "css", "explore", "guard", "catalog"].contains(&engine),
             "{}",
             r.id
         );
@@ -46,7 +47,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         );
         assert_eq!(guard::rule(r.id), Some(*r));
     }
-    assert_eq!(RULES.len(), 40);
+    assert_eq!(RULES.len(), 52);
     assert_eq!(guard::rule("lint/nope"), None);
 }
 
@@ -57,7 +58,7 @@ fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
         .filter(|r| r.id.starts_with("lint/"))
         .map(|r| r.id.to_string())
         .collect();
-    assert_eq!(lint.len(), 16);
+    assert_eq!(lint.len(), 20);
     let bad: BTreeSet<String> = files("fixtures/guard/bad/lint")
         .iter()
         .map(|p| format!("lint/{}", p.file_stem().unwrap().to_string_lossy()))
@@ -66,6 +67,32 @@ fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
     for id in lint {
         let path = root().join("fixtures/guard/bad").join(format!("{id}.json"));
         assert_eq!(fired(&path), BTreeSet::from([id.clone()]), "{id}");
+    }
+}
+
+#[test]
+fn every_catalog_rule_has_a_bad_fixture_that_fires_it_under_the_catalog_beside_it_and_no_other() {
+    let json = std::fs::read_to_string(root().join("fixtures/guard/bad/catalog.json")).unwrap();
+    let catalog = Catalog::read(&json).unwrap();
+    let ids: BTreeSet<String> = RULES
+        .iter()
+        .filter(|r| r.id.starts_with("catalog/"))
+        .map(|r| r.id.to_string())
+        .collect();
+    assert_eq!(ids.len(), 8);
+    let bad: BTreeSet<String> = files("fixtures/guard/bad/catalog")
+        .iter()
+        .map(|p| format!("catalog/{}", p.file_stem().unwrap().to_string_lossy()))
+        .collect();
+    assert_eq!(bad, ids);
+    for id in ids {
+        let path = root().join("fixtures/guard/bad").join(format!("{id}.json"));
+        let seen: BTreeSet<String> = guard::lint_in(&read(&path), &catalog)
+            .into_iter()
+            .map(|s| s.rule)
+            .collect();
+        assert_eq!(seen, BTreeSet::from([id.clone()]), "{id}");
+        assert_eq!(fired(&path), BTreeSet::new(), "{id}: seen with no catalog");
     }
 }
 
@@ -93,7 +120,7 @@ fn a_finding_carries_its_rules_fix_and_names_the_block_by_its_ids() {
     assert_eq!(f.file, "fixtures/guard/bad/lint/label-long.json");
     assert_eq!(
         f.message,
-        "a button, act or chip label over 30 characters, or a badge over 20: 38 characters"
+        "a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20: 38 characters"
     );
     assert_eq!(f.fix, guard::rule("lint/label-long").unwrap().fix);
     let json = serde_json::to_value(f).unwrap();
@@ -232,4 +259,120 @@ fn an_action_with_no_answer_or_an_error_answer_is_seen_and_the_harness_must_send
         &mut |a| Some(Ok(answer(a))),
     );
     assert_eq!(typed.seen, []);
+}
+
+#[test]
+fn a_message_widens_label_long_label_empty_and_empty_state() {
+    let msg = |name: &str, blocks: serde_json::Value, files: serde_json::Value| {
+        let m = serde_json::json!({"type": "message", "id": "m", "role": "agent", "name": name, "blocks": blocks, "files": files});
+        let s = serde_json::json!({"type": "screen", "id": "s", "title": "Thread", "blocks": [m]});
+        guard::lint(&Built::new(s), &[])
+            .into_iter()
+            .map(|x| (x.rule, x.detail))
+            .collect::<Vec<_>>()
+    };
+    let tool = serde_json::json!([{"type": "tool", "id": "t", "name": "", "state": "done"}]);
+    let file = serde_json::json!([{"name": " ", "tap": {"url": "/f"}}]);
+    let long = "a name that runs past thirty characters";
+    assert_eq!(
+        msg(long, serde_json::json!([]), file.clone()),
+        [
+            ("lint/label-empty".into(), "a blank attachment name".into()),
+            ("lint/label-long".into(), "39 characters".into()),
+        ]
+    );
+    assert_eq!(
+        msg("Scout", tool, serde_json::json!([])),
+        [("lint/label-empty".into(), "a blank name".into())]
+    );
+    assert_eq!(
+        msg("Scout", serde_json::json!([]), serde_json::json!([])),
+        [("lint/empty-state".into(), "an empty message".into())]
+    );
+    assert_eq!(
+        msg(
+            "Scout",
+            serde_json::json!([]),
+            serde_json::json!([{"name": "a.pdf", "tap": {"url": "/f"}}])
+        ),
+        []
+    );
+}
+
+fn pairs() -> (Catalog, Vec<(String, String, String)>) {
+    let md = std::fs::read_to_string(root().join("skill/blocks/rules.md")).unwrap();
+    let (_, tail) = md.split_once("\n## Incorrect and Correct\n").unwrap();
+    let json = |t: &str| {
+        t.split_once("```json\n")
+            .unwrap()
+            .1
+            .split_once("\n```")
+            .unwrap()
+            .0
+            .to_string()
+    };
+    let mut parts = tail.split("\n### `");
+    let catalog = Catalog::read(&json(parts.next().unwrap())).unwrap();
+    let pairs = parts
+        .map(|p| {
+            let (id, rest) = p.split_once('`').unwrap();
+            let (bad, good) = rest.split_once("\nCorrect:\n").unwrap();
+            let bad = bad.split_once("\nIncorrect:\n").unwrap().1;
+            (id.to_string(), bad.to_string(), good.to_string())
+        })
+        .collect();
+    (catalog, pairs)
+}
+
+#[test]
+fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_each_incorrect_alone() {
+    let (catalog, pairs) = pairs();
+    let paired: BTreeSet<&str> = pairs.iter().map(|(id, _, _)| id.as_str()).collect();
+    let none = [
+        "guard/baseline-grew",
+        "guard/baseline-stale",
+        "guard/seed-missing",
+        "guard/unused-ignore",
+        "explore/error-screen",
+        "explore/sent-differs",
+        "explore/unanswered",
+        "explore/unstable",
+        "render/frame-budget",
+    ];
+    let want: BTreeSet<&str> = RULES.iter().map(|r| r.id).filter(|id| !none.contains(id)).collect();
+    assert_eq!(paired, want);
+    let md = std::fs::read_to_string(root().join("skill/blocks/rules.md")).unwrap();
+    let listed = RULES
+        .iter()
+        .filter(|r| none.contains(&r.id))
+        .map(|r| format!("`{}`", r.id))
+        .collect::<Vec<_>>()
+        .join(", ");
+    assert!(md.contains(&format!("\nNo pair: {listed}.")), "the rules with no pair");
+    let mut judged = 0;
+    for (id, bad, good) in &pairs {
+        let lint = |half: &str| -> BTreeSet<String> {
+            let text = half.split_once("```json\n").unwrap().1.split_once("\n```").unwrap().0;
+            let screen = Built::new(serde_json::from_str(text).unwrap());
+            let seen = if id.starts_with("catalog/") {
+                guard::lint_in(&screen, &catalog)
+            } else {
+                guard::lint(&screen, &[])
+            };
+            seen.into_iter().map(|s| s.rule).collect()
+        };
+        if id.starts_with("css/") {
+            assert!(bad.starts_with("\n```css\n") && good.starts_with("\n```css\n"), "{id}");
+            continue;
+        }
+        if id.starts_with("render/") {
+            assert!(bad.starts_with("\n```json\n"), "{id}");
+            assert_eq!(lint(good), BTreeSet::new(), "{id}");
+            continue;
+        }
+        assert_eq!(lint(bad), BTreeSet::from([id.clone()]), "{id}: Incorrect");
+        assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
+        judged += 1;
+    }
+    assert_eq!(judged, 28);
 }

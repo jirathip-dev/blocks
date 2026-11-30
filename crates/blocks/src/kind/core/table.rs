@@ -16,7 +16,8 @@ words!(ColumnKind {
     Money,
     Date,
     Tone,
-    Bar
+    Bar,
+    Spark
 });
 words!(Align { Start, End });
 words!(Total { Sum, Avg, Count });
@@ -30,13 +31,14 @@ words!(PhonePart {
 words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
 
-/// A table cell: text (an ISO date's too), a number, or a toned label; a missing cell is blank.
+/// A table cell: text (an ISO date's too), a number, a spark column's numbers, or a toned label; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(untagged)]
 pub enum Cell {
     Text(String),
     Number(Number),
+    Points(Vec<Number>),
     Label(Label),
 }
 
@@ -174,6 +176,12 @@ fn num(c: &Cell) -> Option<f64> {
     }
 }
 
+pub(super) fn sign(code: &str) -> Option<&'static str> {
+    [("THB", "฿"), ("USD", "$"), ("EUR", "€")]
+        .into_iter()
+        .find_map(|(c, s)| (c == code).then_some(s))
+}
+
 impl Column {
     fn numeric(&self) -> bool {
         matches!(self.kind, ColumnKind::Number | ColumnKind::Money | ColumnKind::Bar)
@@ -190,10 +198,7 @@ impl Column {
             return self.unit.clone();
         }
         let code = self.currency.as_deref()?;
-        let sign = [("THB", "฿"), ("USD", "$"), ("EUR", "€")]
-            .into_iter()
-            .find(|(c, _)| *c == code);
-        Some(sign.map_or(code, |(_, s)| s).into())
+        Some(sign(code).unwrap_or(code).into())
     }
 
     /// A number as the column draws it: en-US grouping, money to 2 decimals, else at most `digits` (2).
@@ -223,6 +228,10 @@ impl Column {
             Cell::Number(n) => self.number(n.as_f64().unwrap_or_default()),
             Cell::Text(s) if self.kind == ColumnKind::Date => date(s, self.era == Some(Era::Be), thai),
             Cell::Text(s) => s.clone(),
+            Cell::Points(ps) => {
+                let each = ps.iter().map(|n| self.number(n.as_f64().unwrap_or_default()));
+                each.collect::<Vec<_>>().join(", ")
+            }
         }
     }
 
@@ -404,6 +413,7 @@ fn lit(c: &Cell) -> Lit {
             Shown::Number(n) => Lit::Num(n.clone()),
             _ => Lit::Null,
         },
+        Cell::Points(_) => Lit::Null,
     }
 }
 
@@ -697,13 +707,16 @@ fn invoice(id: &str, client: &str, status: Cell, due: Option<&str>, late: Option
     }
 }
 
-fn columns() -> Vec<Column> {
-    let col = |id: &str, label: &str, kind: ColumnKind| Column {
+fn col(id: &str, label: &str, kind: ColumnKind) -> Column {
+    Column {
         id: id.into(),
         label: label.into(),
         kind,
         ..Column::default()
-    };
+    }
+}
+
+fn columns() -> Vec<Column> {
     vec![
         Column {
             phone: Some(PhonePart::Meta),
@@ -836,12 +849,6 @@ fn grid() -> Block {
 }
 
 fn paged() -> Block {
-    let col = |id: &str, label: &str, kind: ColumnKind| Column {
-        id: id.into(),
-        label: label.into(),
-        kind,
-        ..Column::default()
-    };
     let hours = Column {
         total: Some(Total::Sum),
         ..col("hours", "Hours", ColumnKind::Number)
@@ -952,6 +959,40 @@ fn table() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn trend() -> Block {
+    let columns = vec![
+        col("account", "Account", ColumnKind::Text),
+        Column {
+            currency: Some("THB".into()),
+            ..col("balance", "Balance", ColumnKind::Money)
+        },
+        Column {
+            tone: Some(Tone::Ok),
+            ..col("trend", "Last 6 months", ColumnKind::Spark)
+        },
+    ];
+    let row = |id: &str, name: &str, balance: u32, trend: &[u32]| {
+        let mut cells = BTreeMap::from([
+            ("account".to_string(), Cell::Text(name.into())),
+            ("balance".into(), Cell::Number(balance.into())),
+        ]);
+        let points = Cell::Points(trend.iter().map(|&v| v.into()).collect());
+        cells.extend((!trend.is_empty()).then(|| ("trend".to_string(), points)));
+        TableRow {
+            id: id.into(),
+            cells,
+            ..TableRow::default()
+        }
+    };
+    let rows = vec![
+        row("cash", "Cash at bank", 412_300, &[280, 310, 295, 350, 390, 412]),
+        row("ar", "Receivables", 126_750, &[160, 150, 171, 140, 131, 127]),
+        row("stock", "Inventory", 88_000, &[88, 88, 88, 88, 88, 88]),
+        row("loan", "Owner loan", 50_000, &[]),
+    ];
+    Block::Table(Box::new(Table::new(columns, rows).id("trend").title("Balances")))
+}
+
 pub(super) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged()]
+    vec![table(), grid(), paged(), trend()]
 }

@@ -3,9 +3,9 @@ use std::fmt;
 
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Number, Value};
 
-use crate::kind::{Block, Fields, Lane, Round, TableRow, Toast};
+use crate::kind::{Block, Fields, Lane, Part, Round, TableRow, Toast};
 use crate::SCHEMA_VERSION;
 
 /// What an `insert` adds: a block, a scene's lane, a row's round or a table's row.
@@ -47,7 +47,24 @@ pub enum Op {
     },
     Replace {
         id: String,
-        block: Block,
+        block: Child,
+    },
+    Append {
+        id: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        keep: Option<usize>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        parts: Vec<Part>,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        text: String,
+    },
+    Points {
+        id: String,
+        series: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        drop: Option<usize>,
+        x: Vec<Number>,
+        y: Vec<Number>,
     },
     Badge {
         count: u64,
@@ -63,7 +80,7 @@ pub enum Op {
     Unknown,
 }
 
-/// What a client sends when a control is used: the screen, the block, the action and its values.
+/// What a client sends when a control is used: the screen, the block, the action and its values (a composer send's `nonce`: random per send, repeated on its retry).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Action {
@@ -178,24 +195,50 @@ pub struct OldFrame {
     pub ops: Vec<Op>,
 }
 
-/// The ops the old per-screen stream sends for `ops`: a `move` becomes a `replace` of its parent, of the root a `screen`.
+/// The ops the old per-screen stream sends for `ops`: a `move` becomes a `replace` of its parent, of the root a `screen`, an `append` a `merge` of its parts, a plot's `points` one `merge` of its series; removes go first and the badge last.
 pub fn old(ops: Vec<Op>, new: &Block) -> Vec<Op> {
-    let mut replaced = HashSet::new();
+    let (mut replaced, mut plots) = (HashSet::new(), HashSet::new());
     let mut out = Vec::with_capacity(ops.len());
     for op in ops {
         match op {
             Op::Move { into, .. } if replaced.insert(into.clone()) => match new.get(&into) {
                 Some(b) if new.id() != Some(into.as_str()) => out.push(Op::Replace {
                     id: into,
-                    block: b.clone(),
+                    block: Child::Block(b.clone()),
                 }),
                 _ => return vec![Op::Screen { screen: new.clone() }],
             },
             Op::Move { .. } => {}
+            Op::Append { id, .. } => match new.get(&id) {
+                Some(Block::Prose(p)) => match serde_json::to_value(&p.parts) {
+                    Ok(parts) => out.push(Op::Merge {
+                        id,
+                        fields: Fields::from_iter([("parts".into(), parts)]),
+                    }),
+                    Err(_) => return vec![Op::Screen { screen: new.clone() }],
+                },
+                _ => return vec![Op::Screen { screen: new.clone() }],
+            },
+            Op::Points { id, .. } if !plots.insert(id.clone()) => {}
+            Op::Points { id, .. } => match new.get(&id) {
+                Some(Block::Plot(p)) => match serde_json::to_value(&p.series) {
+                    Ok(series) => out.push(Op::Merge {
+                        id,
+                        fields: Fields::from_iter([("series".into(), series)]),
+                    }),
+                    Err(_) => return vec![Op::Screen { screen: new.clone() }],
+                },
+                _ => return vec![Op::Screen { screen: new.clone() }],
+            },
             Op::Insert { ref into, .. } if replaced.contains(into) => {}
             other => out.push(other),
         }
     }
+    out.sort_by_key(|op| match op {
+        Op::Remove { .. } => 0,
+        Op::Badge { .. } => 2,
+        _ => 1,
+    });
     out
 }
 

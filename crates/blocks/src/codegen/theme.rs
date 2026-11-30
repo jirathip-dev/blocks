@@ -23,10 +23,38 @@ fn schemes_ts() -> serde_json::Result<String> {
         "export type Mode = \"dark\" | \"light\";\n\nexport type Token = {tokens};\n\n\
          export type Scheme = {{ label: string; \"color-scheme\": Mode; tokens: Record<Token, string> }};\n\n\
          export const defaultPair: Record<Mode, Scheme> = {};\n\n\
-         export const defaultStyle: Record<string, string> = {};\n",
+         export const defaultStyle: Record<string, string> = {};\n\n\
+         export const rules = {{\n  type: {},\n{}}};\n\n\
+         export const curves = {};\n\n\
+         export const cases = {};\n\n\
+         export const drawn = {};\n\n\
+         type Label = {{ prefix?: string; suffix?: string; case?: keyof typeof cases }};\n\n\
+         export type Axes = {{ [K in keyof typeof rules]?: keyof (typeof rules)[K] }};\n\n\
+         export type Scale = Axes & {{ space?: number; motion?: number; radius?: number; easing?: keyof typeof curves; labels?: Record<string, Label> }};\n",
         serde_json::to_string_pretty(theme::default())?,
-        serde_json::to_string_pretty(&std::collections::BTreeMap::from(theme::DEFAULT_STYLE))?
+        serde_json::to_string_pretty(&std::collections::BTreeMap::from(theme::DEFAULT_STYLE))?,
+        table(theme::TypeDesign::ALL.iter().map(|v| (v, v.css())))?,
+        theme::AXES
+            .iter()
+            .map(|a| Ok(format!("  {}: {},\n", a.name, table(a.values.iter().map(|(v, rows)| (v, rows.iter().map(|r| r.css()).collect::<String>())))?)))
+            .collect::<serde_json::Result<String>>()?,
+        table(theme::Easing::ALL.iter().map(|v| (v, v.curve())))?,
+        table(theme::LabelCase::ALL.iter().map(|v| (v, v.css())))?,
+        table(theme::LabelRole::ALL.iter().filter_map(|r| Some((r, theme::Finish::Label(*r).selector()?))))?,
     ))
+}
+
+fn table<K: serde::Serialize, V: serde::Serialize>(rows: impl Iterator<Item = (K, V)>) -> serde_json::Result<String> {
+    let rows = rows
+        .map(|(k, v)| {
+            Ok(format!(
+                "{}: {}",
+                serde_json::to_string(&k)?,
+                serde_json::to_string(&v)?
+            ))
+        })
+        .collect::<serde_json::Result<Vec<_>>>()?;
+    Ok(format!("{{ {} }}", rows.join(", ")))
 }
 
 fn scheme_swift(s: &theme::Scheme) -> serde_json::Result<String> {
@@ -53,7 +81,9 @@ fn schemes_swift() -> serde_json::Result<String> {
     let mut out = String::from(
         "public enum SchemeMode: String, Codable, Equatable, Sendable {\n    case dark, light\n}\n\n\
          public struct Scheme: Equatable, Sendable {\n    public let label: String\n    public let mode: SchemeMode\n    \
-         public let tokens: [String: String]\n}\n\n",
+         public let tokens: [String: String]\n\n    \
+         public init(label: String, mode: SchemeMode, tokens: [String: String]) {\n        \
+         self.label = label\n        self.mode = mode\n        self.tokens = tokens\n    }\n}\n\n",
     );
     let pair = theme::default();
     let style = theme::DEFAULT_STYLE

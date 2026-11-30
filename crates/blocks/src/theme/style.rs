@@ -2,40 +2,25 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-macro_rules! pick {
-    ($(#[$m:meta])* pub $name:ident { $first:ident $(, $v:ident)* $(,)? }) => {
-        $(#[$m])*
-        #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-        #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-        #[serde(rename_all = "kebab-case")]
-        pub enum $name {
-            #[default]
-            $first,
-            $($v,)*
-        }
-    };
-}
+use super::{Buttons, Fills, LabelCase, LabelRole, Marks, Sections, Surface};
 
 pick!(
     /// The font design every label is set in.
     pub TypeDesign { Default, Mono, Serif }
 );
-pick!(
-    /// How a card's surface is drawn.
-    pub Surface { Glass, Dashed, Solid }
-);
-pick!(
-    /// How a tinted part is filled.
-    pub Fills { Tint, Outline, Solid }
-);
-pick!(
-    /// Whether a mark is a symbol or its text.
-    pub Marks { Symbols, Text }
-);
-pick!(
-    /// How a section's header shows.
-    pub Sections { Title, Quiet }
-);
+
+impl TypeDesign {
+    /// The rule this value adds to the look's CSS.
+    #[must_use]
+    pub const fn css(self) -> &'static str {
+        match self {
+            Self::Default => ":root{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}",
+            Self::Mono => "",
+            Self::Serif => ":root{font-family:ui-serif,Georgia,Cambria,serif}",
+        }
+    }
+}
+
 pick!(
     /// The curve every move and fade runs on.
     pub Easing { Standard, Calm, Bouncy }
@@ -52,15 +37,6 @@ impl Easing {
         }
     }
 }
-
-pick!(
-    /// The case a label is set in.
-    pub LabelCase { AsIs, Lower, Upper }
-);
-pick!(
-    /// A label a style may decorate.
-    pub LabelRole { Kind, Header, Group, Section, Title, Button, Chip, Back, Said, Picked }
-);
 
 /// The style.json formats a reader takes: 1, and 2 which adds `space` and `motion`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -157,7 +133,7 @@ pub struct StyleLabel {
     pub case: LabelCase,
 }
 
-/// An app's style.json: the type, spacing, radius, motion, easing and surface tokens a renderer reads.
+/// An app's style.json: the type, spacing, radius, motion, easing, surface and button tokens a renderer reads.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(deny_unknown_fields)]
@@ -174,6 +150,8 @@ pub struct Style {
     pub easing: Easing,
     pub surface: Surface,
     pub fills: Fills,
+    #[serde(default)]
+    pub buttons: Buttons,
     pub marks: Marks,
     pub sections: Sections,
     #[cfg_attr(feature = "schema", schemars(with = "BTreeMap<String, StyleLabel>"))]

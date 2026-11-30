@@ -5,7 +5,7 @@ The core kinds are the superset of both apps': cooee's 21 (`screen`, `sheet`, `s
 `choice`, `form`, `config`, `secret`, `run`, `button`, `chips`, `stat`, `text`, `images`, `web`, `diff`, `editor`,
 `scene`, `diagram`), drover's `composer`, the content kinds `prose`, `hero`, `media`, `nav`, the `island`, the
 line-item editor `lines`, `steps` (a stepper or progress bars), the data `table`, the `toast` an action's answer
-carries and the `timeline`, 32 in all, with every field either app sends.
+carries, the `timeline`, and the chat's `message` and `tool`, with every field either app sends.
 Each kind has `new(<its required fields>)` and a setter per optional one; a server builds its blocks so, never with
 `json!`. Any other `type` is an app's own kind (`AppBlock`): it is
 kept whole, and may carry a `fallback` row. A core kind of the wrong shape is refused, by the types and by the
@@ -13,6 +13,26 @@ schema. `Built::of` writes a server's own screen with the fallback of each kind 
 `Built::check` lists its faults: an id twice, an unknown kind, a wrong shape, a field its kind lacks, an app kind
 named like a core one or with no fallback, a state key read but not declared, a stepper with neither a
 current step nor `done`.
+
+A `message` is one message of a conversation: its `role` (`agent`, `owner`, `system`), its speaker's `name` and an
+optional `avatar` and `time` (drawn muted beside the name; a repeat speaker's message hides its head, time included),
+then its `blocks` in the order they were said (a `prose` for text, a `tool` for each tool call, any
+other block), then its `files`, each a `name`, a `tap` that opens it and, for an image, a small `src`. A `tool` is one
+call: its `name`, its `state` (`running`, `done`, `failed`), a one-line `summary` and an optional plain-text `body`
+folded until opened. A `prose` with `streaming` is still being written: renderers draw a caret after it and mark it
+busy, and `diff` grows it by `append` (stream.md). `Prose::read` turns markdown into parts once, on the server.
+
+A `plot` draws up to five named `series`, each two columns of numbers, `x` and `y`, over a number or time `x` axis
+(`scale: time` reads seconds as `m:ss`, `h:mm:ss` from an hour). `window` shows the last span of x (none: every
+point held), `target` shades a y range, `peak` draws a dashed line whose `label` sits in the legend, and the legend
+reads each line's latest value. An axis's `min` and `max` fix its range. `Plot::push` adds a sample and keeps a series
+bounded (one point before the window kept; with no window, halved at 20,000 points, keeping each four's lowest and
+highest), and `diff` sends the change as `points` (stream.md). `Plot::drawn` (and its TS and Swift ports) gives every
+renderer the ranges, ticks, the points to join and the readouts.
+
+A `composer` sends its `action` (or its `acts`' `queue` or `steer`) with `values` of the picked chips, the `text`,
+the `files` and a `nonce`: a random id, fresh for each send, that a retry of a failed send (its draft unchanged)
+repeats, so an app stores a retried send once. A new send, or an edit to the draft, gets a new one.
 
 A `lines` block's `calc` maps a column to an `Expr` over its row's values (`{"mul": [{"get": "qty"}, {"get": "price"}]}`),
 worked out as you type; its `sum` columns are totalled in minor units (`scale` decimals, default 2), never as floats.

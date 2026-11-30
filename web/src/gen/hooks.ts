@@ -4,7 +4,8 @@ export type Hook = { variant: string | null; parts: readonly string[] };
 
 export const hooks: Record<Kind, Hook> = {
     screen: { variant: null, parts: ["title", "badge", "actions"] },
-    sheet: { variant: null, parts: ["title"] },
+    modal: { variant: "variant", parts: ["title"] },
+    sheet: { variant: "variant", parts: ["title"] },
     section: { variant: null, parts: [] },
     list: { variant: null, parts: [] },
     row: { variant: "style", parts: ["title", "subtitle", "badge", "value", "figure", "actions"] },
@@ -38,8 +39,21 @@ export const hooks: Record<Kind, Hook> = {
     pages: { variant: null, parts: ["title"] },
     timeline: { variant: null, parts: ["title"] },
     import: { variant: null, parts: ["title"] },
+    message: { variant: "role", parts: [] },
+    tool: { variant: "state", parts: [] },
+    sidebar: { variant: null, parts: [] },
+    boxplot: { variant: null, parts: ["title"] },
+    heat: { variant: null, parts: ["title"] },
+    plot: { variant: null, parts: ["title"] },
+    glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
 };
 
-export const roles: Record<string, string> = { section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", toast: "status" };
+export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status" };
 
 export const names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"] as const;
+
+export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
+
+export const walked = ["blocks", "rows", "buttons", "rounds", "lanes"] as const;
+
+export const finishes = ["surface", "tint", "button", "mark", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"] as const;

@@ -41,6 +41,7 @@ macro_rules! switch {
 
 switch! {
     Screen => screen,
+    Modal => modal,
     Sheet => sheet,
     Section => section,
     List => list,
@@ -74,4 +75,6 @@ switch! {
     Pages => pages,
     Import => import,
     Timeline => timeline,
+    Message => message,
+    Tool => tool,
 }

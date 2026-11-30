@@ -16,13 +16,19 @@ export type Answer = { close?: boolean | null; open?: string | null; ops?: Op[] 
 
 export type AppBlock = { fallback?: Fallback | null; id?: string | null; type: string };
 
+export type Attachment = { name: string; src?: string | null; tap: Tap };
+
+export type AxisScale = "number" | "time";
+
 export type Band = { blocks?: Block[] | null; header?: string | null; id: string; rows?: SceneRow[] | null; type: string };
 
 export type Bar = { label: string; sub?: string | null; tone?: Tone | null; value: number };
 
-export type Block = ({ type: "screen" } & Screen) | ({ type: "sheet" } & Sheet) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Chips) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Prose) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | (AppBlock & { [key: string]: unknown });
+export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Chips) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Prose) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "sidebar" } & Sidebar) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
+
+export type Boxplot = { axis: string; boxes: PlotBox[]; empty?: string | null; id?: string | null; selected?: string | null; show?: Expr | null; tap?: Tap | null; title: string; unit?: string | null };
 
 export type BulkAction = { action: string; bad?: boolean | null; label: string };
 
@@ -32,15 +38,15 @@ export type ButtonStyle = "primary" | "plain" | "destructive";
 
 export type Bye = { why: Why };
 
-export type Card = { badge?: Label | null; blocks?: Block[] | null; buttons?: Block[] | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
+export type Card = { badge?: Label | null; blocks?: Block[] | null; buttons?: Block[] | null; color?: string | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
-export type Cell = string | number | Label;
+export type Cell = string | number | number[] | Label;
 
-export type Chart = { chart: ChartKind; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
+export type Chart = { chart: ChartKind; currency?: string | null; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
 
-export type ChartFormat = "count" | "thb" | "thb_m" | "percent";
+export type ChartFormat = "count" | "money" | "percent";
 
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 
@@ -60,7 +66,7 @@ export type ChoiceOption = { confirm?: Confirm | null; label: string; value: str
 
 export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; phone?: PhonePart | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark";
 
 export type Composer = { action: string; acts?: Record<string, string> | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 
@@ -84,7 +90,7 @@ export type Expr = { get: string } | { not: Expr } | { all: Expr[] } | { any: Ex
 
 export type Fallback = { subtitle?: string | null; tap?: Tap | null; title: string };
 
-export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | (OtherField & { [key: string]: unknown });
+export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | (OtherField & { [key: string]: unknown });
 
 export type FieldDrawn = "native" | "plain" | "hidden";
 
@@ -92,7 +98,7 @@ export type FieldNode = { drawn: FieldDrawn; label: string; name: string; role: 
 
 export type FieldValue = string | number | boolean;
 
-export type Figure = { act?: string | null; avatar?: string | null; coat?: string | null; grow?: string | null; icon?: string | null; state?: Tone | null; tool?: string | null };
+export type Figure = { act?: string | null; avatar?: string | null; coat?: string | null; grow?: string | null; icon?: string | null; issue?: number | null; load?: string | null; moment?: string | null; state?: Tone | null; tool?: string | null };
 
 export type FileLink = { name: string; src: string };
 
@@ -108,9 +114,31 @@ export type Form = { action?: string | null; fields: Field[]; id?: string | null
 
 export type Gesture = { action: string; enabled?: Expr | null; name: string };
 
+export type Glance = { expanded?: GlanceBody | null; figure?: Figure | null; id?: string | null; leading?: GlanceSide | null; medium?: GlanceBody | null; show?: Expr | null; small?: GlanceBody | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; trailing?: GlanceSide | null; value?: Shown | null };
+
+export type GlanceBody = { acts?: Act[] | null; foot?: string | null; line?: string | null; rows?: GlanceRow[] | null };
+
+export type GlanceRow = { figure?: Figure | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; value?: Shown | null };
+
+export type GlanceSide = { figure?: Figure | null; text?: Shown | null; tone?: Tone | null };
+
 export type Handler = "answers" | "fails" | "waits";
 
 export type Have = { k: string; rev?: number | null };
+
+export type Heat = { columns: string[]; edges?: HeatEdges | null; empty?: string | null; grid: HeatRow[]; id?: string | null; lang?: string | null; scale?: HeatScale | null; selected?: HeatPick | null; show?: Expr | null; tap?: Tap | null; title: string; tone?: HeatTone | null };
+
+export type HeatCell = { label?: string | null; value?: number | null };
+
+export type HeatEdges = "steps" | "ends";
+
+export type HeatPick = { column: string; row: string };
+
+export type HeatRow = { cells: HeatCell[]; name: string };
+
+export type HeatScale = { max?: number | null; min?: number | null; unit?: string | null };
+
+export type HeatTone = "info" | "ok" | "warn" | "bad" | "accent" | "mute";
 
 export type Hello = { epoch: string; keys: number; sid: string; v: number };
 
@@ -162,7 +190,7 @@ export type Lines = { action?: string | null; add?: string | null; balance?: str
 
 export type Link = { label: string; tap: Tap };
 
-export type List = { id?: string | null; more?: More | null; reorder?: Gesture | null; rows: Block[]; show?: Expr | null };
+export type List = { empty?: string | null; id?: string | null; more?: More | null; reorder?: Gesture | null; rows: Block[]; show?: Expr | null };
 
 export type Lit = null | boolean | number | string;
 
@@ -178,6 +206,12 @@ export type Match = { pattern: Pattern; value: Expr };
 
 export type Media = { alt: string; caption?: string | null; draw?: Gesture | null; height: number; id?: string | null; marks?: Mark[] | null; move?: Gesture | null; poster?: string | null; remove?: Gesture | null; show?: Expr | null; src: string; stretch?: Gesture | null; tools?: MarkKind[] | null; video?: boolean | null; width: number };
 
+export type Message = { avatar?: string | null; blocks?: Block[] | null; files?: Attachment[] | null; id?: string | null; name: string; role: Role; show?: Expr | null; time?: string | null };
+
+export type Modal = { blocks: Block[]; cancel?: string | null; destructive?: boolean | null; done?: Submit | null; id?: string | null; locale?: Locale | null; message?: string | null; ok?: string | null; show?: Expr | null; title: string; variant?: ModalVariant | null };
+
+export type ModalVariant = "dialog" | "alert" | "tool";
+
 export type More = string | Page;
 
 export type Nav = { brand?: NavLink | null; id?: string | null; links: NavLink[]; show?: Expr | null };
@@ -190,7 +224,7 @@ export type Nodes = Node[] | Record<string, Node>;
 
 export type OldFrame = { ops: Op[]; seq: number };
 
-export type Op = { op: "merge"; fields: Record<string, unknown>; id: string } | { op: "insert"; after?: string | null; before?: string | null; block: Child; into: string } | { op: "move"; before?: string | null; id: string; into: string } | { op: "remove"; id: string } | { op: "replace"; block: Block; id: string } | { op: "badge"; count: number } | { op: "dot"; on: boolean } | { op: "screen"; screen: Block };
+export type Op = { op: "merge"; fields: Record<string, unknown>; id: string } | { op: "insert"; after?: string | null; before?: string | null; block: Child; into: string } | { op: "move"; before?: string | null; id: string; into: string } | { op: "remove"; id: string } | { op: "replace"; block: Child; id: string } | { op: "append"; id: string; keep?: number | null; parts?: Part[] | null; text?: string | null } | { op: "points"; drop?: number | null; id: string; series: string; x: number[]; y: number[] } | { op: "badge"; count: number } | { op: "dot"; on: boolean } | { op: "screen"; screen: Block };
 
 export type Other = { for?: string | null; placeholder?: string | null };
 
@@ -206,6 +240,8 @@ export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "
 
 export type Pattern = "filled" | "email" | "url" | "number";
 
+export type Peak = { label: string; y: number };
+
 export type Pending = { count: string; discard: Tap; review: Tap; text: string };
 
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
@@ -216,17 +252,27 @@ export type Plan = { out: string; runs: PlanRun[] };
 
 export type PlanRun = { css: string[]; kinds: string[]; name: string; probes: boolean; screen: string; scripts: string[]; size: string; steps: Step[] };
 
-export type Prose = { id?: string | null; parts: Part[]; show?: Expr | null };
+export type Plot = { empty?: string | null; id?: string | null; peak?: Peak | null; series: Trace[]; show?: Expr | null; target?: Target | null; title: string; window?: number | null; x?: PlotAxis | null; y?: PlotAxis | null };
+
+export type PlotAxis = { label?: string | null; max?: number | null; min?: number | null; scale?: AxisScale | null; unit?: string | null };
+
+export type PlotBox = { max: number; median: number; min: number; name: string; outliers?: number[] | null; q1: number; q3: number; tone?: Tone | null };
+
+export type PointMove = { at: string; series: string; y: number };
+
+export type Prose = { id?: string | null; parts: Part[]; show?: Expr | null; streaming?: boolean | null };
 
 export type Queued = { q: number; text: string };
 
-export type Report = { dropped: string[]; sent: Action[]; shots: string[]; timings: Timings };
+export type Report = { dropped: string[]; sent: Action[]; shots: string[]; timings: Timings; worn?: Record<string, string[]> | null };
+
+export type Role = "agent" | "owner" | "system";
 
 export type Round = { blocks?: Block[] | null; id: string; lane?: RoundLane | null; links?: Link[] | null; name: string; since?: string | null; state: LaneState; summary?: string | null; tap?: Tap | null };
 
 export type RoundLane = { harness?: string | null; host?: string | null; lines?: string[] | null; model?: string | null; name?: string | null };
 
-export type Row = { accessory?: Accessory | null; badge?: Label | null; button?: Act | null; changed?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; lifted?: boolean | null; menu?: Act[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; title: string; value?: Shown | null };
+export type Row = { accessory?: Accessory | null; badge?: Label | null; button?: Act | null; changed?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; lifted?: boolean | null; menu?: Act[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; title?: string | null; value?: Shown | null };
 
 export type RowError = { message: string; name?: string | null; row?: string | null };
 
@@ -244,15 +290,17 @@ export type SceneRow = { blocked_by?: number | null; figure?: Figure | null; hos
 
 export type Screen = { actions?: Act[] | null; back?: string | null; badge?: number | null; blocks?: Block[] | null; done?: Submit | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; url?: string | null };
 
+export type SearchField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; filters?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: string | null; was?: string | null };
+
 export type Secret = { action: string; id?: string | null; label?: string | null; name: string; placeholder?: string | null; set?: boolean | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
-export type SecretField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; set?: boolean | null; show?: Expr | null; was?: string | null };
+export type SecretField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
 
-export type Section = { blocks: Block[]; footer?: string | null; header?: string | null; id?: string | null; show?: Expr | null };
+export type Section = { blocks: Block[]; footer?: string | null; header?: string | null; id?: string | null; show?: Expr | null; side?: boolean | null };
 
 export type Seen = { at: string; detail: string; file?: string | null; line?: number | null; rule: string; run?: string | null; shot?: string | null };
 
-export type Series = { as?: SeriesMark | null; dash?: boolean | null; name: string; tone?: Tone | null; values: number[] };
+export type Series = { as?: SeriesMark | null; dash?: boolean | null; fixed?: boolean | null; name: string; step?: number | null; tone?: Tone | null; values: number[] };
 
 export type SeriesMark = "bar" | "line";
 
@@ -260,11 +308,21 @@ export type SetState = { key: string; to: Expr };
 
 export type Severity = "error" | "warn";
 
-export type Sheet = { blocks: Block[]; cancel?: string | null; done?: Submit | null; id?: string | null; locale?: Locale | null; show?: Expr | null; title: string };
-
 export type Shown = string | number | Bound | Time;
 
+export type SideBadge = { count: number; tone?: Tone | null };
+
+export type SideGroup = { links: SideItem[]; title?: string | null };
+
+export type SideItem = { badge?: SideBadge | null; children?: SideLink[] | null; current?: boolean | null; href?: string | null; icon?: string | null; label: string; open?: boolean | null };
+
+export type SideLink = { badge?: SideBadge | null; current?: boolean | null; href: string; icon?: string | null; label: string };
+
+export type Sidebar = { brand?: SideLink | null; empty?: string | null; footer?: SideLink[] | null; groups: SideGroup[]; id?: string | null; label: string; show?: Expr | null };
+
 export type Sky = "clear" | "windy" | "fog" | "storm";
+
+export type SliderField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max: number; min: number; name: string; open?: boolean | null; show?: Expr | null; step?: number | null; unit?: string | null; value?: number | null; was?: string | null };
 
 export type SortDir = "asc" | "desc";
 
@@ -274,7 +332,7 @@ export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap 
 
 export type Stat = { id?: string | null; items?: Tile[] | null; label?: string | null; show?: Expr | null; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value?: Shown | null };
 
-export type Step = { tap: StepOn } | { type: StepType } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile };
+export type Step = { tap: StepOn } | { type: StepType } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide };
 
 export type StepFile = { field: string; handler: Handler; mime: string; name: string; size: number };
 
@@ -285,6 +343,8 @@ export type StepOn = { id: string };
 export type StepRefuse = { toast: string };
 
 export type StepShot = { name: string };
+
+export type StepSlide = { field: string; to: number };
 
 export type StepType = { id: string; text: string };
 
@@ -306,6 +366,8 @@ export type TableSort = { by: string; dir: SortDir };
 
 export type Tap = { action?: string | null; copy?: string | null; focus?: string | null; keep?: boolean | null; open?: string | null; set?: SetState[] | null; sheet?: string | null; thread?: string | null; url?: string | null; values?: Record<string, unknown> | null };
 
+export type Target = { max: number; min: number };
+
 export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; show?: Expr | null; size?: number | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
 
 export type TextField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
@@ -322,17 +384,25 @@ export type TimeRow = { bars: TimeBar[]; id: string; subtitle?: string | null; t
 
 export type Timeline = { draw?: Gesture | null; empty?: string | null; from: string; id?: string | null; move?: Gesture | null; off?: string[] | null; show?: Expr | null; stretch?: Gesture | null; title?: string | null; to: string; tracks: TimeRow[] };
 
-export type Timings = { first_paint_ms: number; frames_over_budget?: number | null; longest_frame_ms?: number | null; longest_patch_ms?: number | null; steps_ms: number[] };
+export type Timings = { first_paint_ms: number; frames_over_budget?: number | null; longest_frame_ms?: number | null; longest_patch_ms?: number | null; p99_patch_ms?: number | null; steps_ms: number[] };
 
 export type Toast = { fallback?: Fallback | null; id?: string | null; show?: Expr | null; title: string; tone?: Tone | null; undo?: Undo | null };
 
-export type ToggleField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type ToggleField = { as?: ToggleLook | null; checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+
+export type ToggleLook = "switch" | "check";
 
 export type Tone = "ok" | "warn" | "bad" | "info" | "mute" | "accent" | "working" | "needs" | "done" | "fail" | "idle";
 
 export type Toned = string | Label;
 
+export type Tool = { body?: string | null; id?: string | null; name: string; show?: Expr | null; state: ToolState; summary?: string | null };
+
+export type ToolState = "running" | "done" | "failed";
+
 export type Total = "sum" | "avg" | "count";
+
+export type Trace = { name: string; tone?: Tone | null; x: number[]; y: number[] };
 
 export type TreeDrawn = "native" | "fallback" | "hidden";
 
@@ -352,4 +422,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 
 export type Working = { since: string };
 
-export type Kind = "screen" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance";

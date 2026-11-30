@@ -9,6 +9,8 @@ public struct BlocksView: View {
     private let source: LayoutSource?
     private let act: @MainActor (BlockAction) -> Void
     private let open: @MainActor (String) -> Void
+    private let openBeside: (@MainActor (String) -> Void)?
+    private let pending: Set<String>
     private let openThread: @MainActor (String) -> Void
     private let refresh: (@MainActor () -> Void)?
     private let acted: (@MainActor (BlockAction) async -> Bool)?
@@ -17,6 +19,8 @@ public struct BlocksView: View {
     private let beside: Block?
     private let edits: BlockState
     @State private var own: BlockState = [:]
+    @Environment(\.opened) private var opened
+    @State private var flipped: Set<String> = []
 
     public var body: some View {
         let edited = edits.merging(own) { $1 }
@@ -33,10 +37,12 @@ public struct BlocksView: View {
             }
         }
         .environment(\.act, act).environment(\.acted, acted).environment(\.open, open).environment(\.refresh, refresh)
+        .environment(\.openBeside, openBeside).environment(\.pending, pending)
         .environment(\.openThread, openThread).environment(\.focus, focus).environment(\.picked, picked)
         .environment(\.card, CardContext(poster: source)).environment(\.screenId, block.id)
-        .environment(\.behaved, Behaved(view: Behaviour(json, state: state), state: state, edited: Set(edited.keys)))
+        .environment(\.behaved, Behaved(view: Behaviour(json, state: state), state: state, edited: Set(edited.keys), seek: seeks(json, state: state)))
         .environment(\.edit) { own.merge($0) { $1 } }
+        .environment(\.folds, Folds(open: opened.symmetricDifference(flipped)) { flipped.formSymmetricDifference([$0]) })
     }
 
     public init(
@@ -48,6 +54,8 @@ public struct BlocksView: View {
         state: BlockState = [:],
         act: @escaping @MainActor (BlockAction) -> Void = { _ in },
         open: @escaping @MainActor (String) -> Void = { _ in },
+        openBeside: (@MainActor (String) -> Void)? = nil,
+        pending: Set<String> = [],
         openThread: @escaping @MainActor (String) -> Void = { _ in },
         refresh: (@MainActor () -> Void)? = nil,
         acted: (@MainActor (BlockAction) async -> Bool)? = nil
@@ -59,6 +67,8 @@ public struct BlocksView: View {
         self.source = source
         self.act = act
         self.open = open
+        self.openBeside = openBeside
+        self.pending = pending
         self.openThread = openThread
         self.focus = focus
         self.picked = picked
@@ -88,11 +98,23 @@ private struct OpenThreadKey: EnvironmentKey {
     fileprivate static var defaultValue: @MainActor (String) -> Void { { _ in } }
 }
 
+/// The tools drawn open, by id, and how a head opens or folds its tool.
+internal struct Folds {
+    internal var open: Set<String> = []
+    internal var flip: @MainActor (String) -> Void = { _ in }
+}
+
+extension View {
+    /// Draws the tools of these ids open, as a tap on each head does; for the harness.
+    package func opened(_ ids: Set<String>) -> some View { environment(\.opened, ids) }
+}
+
 /// The local state a screen is drawn in and what it makes of the screen.
 internal struct Behaved {
     internal var view = Behaviour()
     internal var state: BlockState = [:]
     internal var edited: Set<String> = []
+    internal var seek: [String: Seek] = [:]
 }
 
 private struct EditKey: EnvironmentKey {
@@ -111,6 +133,9 @@ extension EnvironmentValues {
     @Entry internal var form: Binding<[String: JSONValue]>?
     @Entry internal var behaved = Behaved()
     @Entry internal var actionBlock: String?
+    @Entry internal var opened: Set<String> = []
+    @Entry internal var folds = Folds()
+    @Entry internal var pending: Set<String> = []
 
     internal var edit: @MainActor (BlockState) -> Void {
         get { self[EditKey.self] }

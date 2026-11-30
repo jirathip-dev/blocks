@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { webkit } from "playwright";
+import { hooks } from "../src/gen/hooks.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
 import { shot } from "../shot/shot.ts";
 
@@ -27,7 +28,8 @@ const plan = (name, runs) => {
 const bad = at("../../fixtures/guard/bad/");
 const rules = (seen) => [...new Set(seen.map((s) => s.rule))];
 
-test("each bad fixture fires its probe and no other in WebKit, all in one --plan launch; every probe has one", () => {
+test("each bad fixture fires its probe and no other in WebKit, its fixed one (rules.md's Correct) none, all in one --plan launch", () => {
+  const fixed = at("../../fixtures/guard/fixed/");
   const draw = readdirSync(join(bad, "render")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
   const sheets = readdirSync(join(bad, "css")).map((f) => f.replace(/\.css$/, ""));
   const probes = readdirSync(at("../shot/probe/")).map((f) => f.replace(/\.ts$/, ""));
@@ -36,8 +38,12 @@ test("each bad fixture fires its probe and no other in WebKit, all in one --plan
   const runs = [
     ...draw.map((n) => ({ ...RUN, name: n, screen: join(bad, "render", `${n}.json`), css: own(n, "css"), scripts: own(n, "js"), kinds: ["gauge"] })),
     ...sheets.map((n) => ({ ...RUN, name: n, screen: join(blocks, "text.json"), css: [join(bad, "css", `${n}.css`)] })),
+    ...draw.map((n) => ({ ...RUN, name: `fixed/${n}`, screen: join(fixed, "render", `${n}.json`), kinds: ["gauge"] })),
+    ...sheets.map((n) => ({ ...RUN, name: `fixed/${n}`, screen: join(blocks, "text.json"), css: [join(fixed, "css", `${n}.css`)] })),
   ];
+  deepStrictEqual(readdirSync(join(fixed, "render")).length + readdirSync(join(fixed, "css")).length, draw.length + sheets.length);
   const seen = plan("bad", runs);
+  deepStrictEqual(seen.filter((s) => s.run?.startsWith("fixed/") || s.file?.startsWith(fixed)).map((s) => [s.run, s.rule]), []);
   for (const n of draw) deepStrictEqual(rules(seen.filter((s) => s.run === n)), [`render/${n}`], n);
   for (const n of sheets) deepStrictEqual(rules(seen.filter((s) => s.run === n || s.file === join(bad, "css", `${n}.css`))), [`css/${n}`], n);
   deepStrictEqual(seen.filter((s) => s.file).map((s) => [s.rule, s.line, s.at]), sheets.map((n) => [`css/${n}`, 3, ""]));
@@ -65,7 +71,7 @@ test("the fixtures/blocks files draw in one --plan launch, each run's PNG, tree 
 
 test("every fixtures/blocks file passes --check against its fixtures/trees tree in WebKit at 390 and 1440", () => {
   const kinds = readdirSync(blocks).map((f) => f.replace(/\.json$/, ""));
-  strictEqual(kinds.length, 37);
+  for (const k of Object.keys(hooks)) ok(kinds.some((f) => f.split("-")[0] === k), `no fixtures/blocks file for ${k}`);
   for (const size of ["390x844", "1440x900"])
     for (const k of kinds) {
       const dir = join(out, size, k);
@@ -82,7 +88,6 @@ test("every fixtures/blocks file passes --check against its fixtures/trees tree 
 test("every fixtures/stress variant draws at 390 in one --plan launch with each block sized, inside the width and over no sibling", () => {
   const stress = at("../../fixtures/stress/");
   const names = readdirSync(stress).filter((f) => f !== "table.json").map((f) => f.replace(/\.json$/, ""));
-  strictEqual(names.length, 81);
   const seen = plan("stress", names.map((n) => ({ ...RUN, name: n, screen: join(stress, `${n}.json`) })));
   deepStrictEqual(seen.filter((s) => ["render/no-size", "render/overlap"].includes(s.rule) || (s.rule === "render/overflow" && s.at)), []);
 });

@@ -1,0 +1,9 @@
+{
+  "kind": "table",
+  "id": "trend",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Balances",
+  "children": []
+}

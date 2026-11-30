@@ -30,6 +30,7 @@ public struct CellEdit: Equatable, Sendable {
             case .number(let n): .number(n)
             case .string(let s): .string(s)
             case .label(let l): Column.plain(l.text).map(JSONValue.string) ?? .null
+            case .list(let ns): .array(ns.map(JSONValue.number))
             }
         return .object(["row": .string(row), "column": .string(column), "value": v])
     }
@@ -55,6 +56,9 @@ private let named: [(String, Nudge)] = [
 ]
 
 extension Column {
+    /// A currency code's sign, as the crate's `table::sign`: `THB` is ฿, `USD` $, `EUR` €; another code has none.
+    public static let signs = ["THB": "฿", "USD": "$", "EUR": "€"]
+
     private static let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     private static let thai = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 
@@ -93,7 +97,14 @@ extension Column {
         case .number(let n): number(n)
         case .string(let s) where kind == .date: date(s, thai: thai)
         case .string(let s): s
+        case .list(let ns): ns.map(number).joined(separator: ", ")
         }
+    }
+
+    /// A spark cell's line, as the crate's static page draws it: each number's place across (0 to 1) and up (0 lowest, 1 highest); one number, or all equal, sits in the middle.
+    public static func spark(_ v: [Double]) -> [(x: Double, y: Double)] {
+        let lo = v.min() ?? 0, hi = v.max() ?? 0, last = Double(v.count - 1)
+        return v.enumerated().map { i, n in (last > 0 ? Double(i) / last : 0.5, hi > lo ? (n - lo) / (hi - lo) : 0.5) }
     }
 
     private func date(_ iso: String, thai: Bool) -> String {
@@ -148,6 +159,7 @@ extension Table {
                 case .number(let n): .number(n)
                 case .string(let s): .string(s)
                 case .label(let l): Column.plain(l.text).map(Lit.string) ?? .null
+                case .list: .null
                 }
             }
             switch e.eval(state) {

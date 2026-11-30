@@ -145,22 +145,22 @@ macro_rules! fields {
 }
 
 macro_rules! kinds {
-    ($($m:ident { $($v:ident($t:ty) = $name:literal),+ })*) => {
+    ($($m:ident { $($(#[$a:meta])* $v:ident($t:ty) = $name:literal),+ })*) => {
         $(mod $m; pub use $m::*;)*
 
         pub(super) fn samples() -> Vec<Block> {
             [$($m::sample()),*].concat()
         }
 
-        kinds!(@list $($($v($t) = $name,)+)*);
+        kinds!(@list $($($(#[$a])* $v($t) = $name,)+)*);
     };
-    (@list $($v:ident($t:ty) = $name:literal,)*) => {
+    (@list $($(#[$a:meta])* $v:ident($t:ty) = $name:literal,)*) => {
         /// A block: an object whose `type` names its kind; any other `type` is an app's own.
         #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
         #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
         #[serde(tag = "type")]
         pub enum Block {
-            $(#[serde(rename = $name)] $v(Box<$t>),)*
+            $($(#[$a])* #[serde(rename = $name)] $v(Box<$t>),)*
             #[serde(untagged)]
             App(Box<AppBlock>),
         }
@@ -174,6 +174,17 @@ macro_rules! kinds {
                 match self {
                     $(Self::$v(_) => $name,)*
                     Self::App(b) => &b.kind,
+                }
+            }
+
+            /// The block in `v` read as kind `kind`, so a misfit names its field; any other kind reads as an app's.
+            pub fn read(kind: &str, mut v: serde_json::Value) -> Result<Block, serde_json::Error> {
+                if let (true, Some(o)) = (Self::KINDS.contains(&kind), v.as_object_mut()) {
+                    o.remove("type");
+                }
+                match kind {
+                    $($name => serde_json::from_value::<$t>(v).map(|b| Self::$v(Box::new(b))),)*
+                    _ => serde_json::from_value(v),
                 }
             }
 
@@ -197,5 +208,5 @@ macro_rules! kinds {
 }
 
 macro_rules! listed {
-    ($($at:literal: $v:ident($t:ty) = $name:literal),+ $(,)?) => {};
+    ($($at:literal: $(#[$a:meta])* $v:ident($t:ty) = $name:literal),+ $(,)?) => {};
 }

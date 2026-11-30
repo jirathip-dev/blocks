@@ -3,6 +3,14 @@ mod actions_many;
 mod baseline_grew;
 mod baseline_stale;
 mod buttons_many;
+mod catalog_action;
+mod catalog_field;
+mod catalog_input;
+mod catalog_kind;
+mod catalog_link;
+mod catalog_media;
+mod catalog_open;
+mod catalog_size;
 mod clipped_text;
 mod console;
 mod contrast;
@@ -14,6 +22,7 @@ mod error_screen;
 mod fault;
 mod fixed_width;
 mod frame_budget;
+mod glance_heavy;
 mod island_unsized;
 mod label_empty;
 mod label_long;
@@ -29,6 +38,9 @@ mod private_selector;
 mod raw_colour;
 mod seed_missing;
 mod sent_differs;
+mod stream_no_id;
+mod summary_long;
+mod tap_empty;
 mod tap_target;
 mod text_wall;
 mod title_long;
@@ -49,6 +61,14 @@ pub static RULES: &[&Rule] = &[
     &baseline_grew::RULE,
     &baseline_stale::RULE,
     &buttons_many::RULE,
+    &catalog_action::RULE,
+    &catalog_field::RULE,
+    &catalog_input::RULE,
+    &catalog_kind::RULE,
+    &catalog_link::RULE,
+    &catalog_media::RULE,
+    &catalog_open::RULE,
+    &catalog_size::RULE,
     &clipped_text::RULE,
     &console::RULE,
     &contrast::RULE,
@@ -60,6 +80,7 @@ pub static RULES: &[&Rule] = &[
     &fault::RULE,
     &fixed_width::RULE,
     &frame_budget::RULE,
+    &glance_heavy::RULE,
     &island_unsized::RULE,
     &label_empty::RULE,
     &label_long::RULE,
@@ -75,6 +96,9 @@ pub static RULES: &[&Rule] = &[
     &raw_colour::RULE,
     &seed_missing::RULE,
     &sent_differs::RULE,
+    &stream_no_id::RULE,
+    &summary_long::RULE,
+    &tap_empty::RULE,
     &tap_target::RULE,
     &text_wall::RULE,
     &title_long::RULE,
@@ -90,16 +114,28 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     action_no_id::check,
     actions_many::check,
     buttons_many::check,
+    catalog_action::check,
+    catalog_field::check,
+    catalog_input::check,
+    catalog_kind::check,
+    catalog_link::check,
+    catalog_media::check,
+    catalog_open::check,
+    catalog_size::check,
     depth::check,
     destructive_unconfirmed::check,
     empty_state::check,
     fault::check,
+    glance_heavy::check,
     island_unsized::check,
     label_empty::check,
     label_long::check,
     label_twice::check,
     level_blocks::check,
     primary_twice::check,
+    stream_no_id::check,
+    summary_long::check,
+    tap_empty::check,
     text_wall::check,
     title_long::check,
     untitled::check,
