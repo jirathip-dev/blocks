@@ -1,6 +1,7 @@
 import type { Cell, Column, TableRow } from "../gen/types.ts";
 
-const SIGN: Record<string, string> = { THB: "฿", USD: "$", EUR: "€" };
+/// A currency code's sign, as the crate's `table::sign`: `THB` is ฿, `USD` $, `EUR` €; another code has none.
+export const SIGN: Record<string, string> = { THB: "฿", USD: "$", EUR: "€" };
 
 export const at = (r: TableRow, id: string): Cell | undefined => r.cells[id];
 export const unit = (c: Column) => (c.kind === "money" ? (c.currency ? (SIGN[c.currency] ?? c.currency) : null) : c.unit);

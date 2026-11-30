@@ -45,9 +45,10 @@ export const hooks: Record<Kind, Hook> = {
     boxplot: { variant: null, parts: ["title"] },
     heat: { variant: null, parts: ["title"] },
     plot: { variant: null, parts: ["title"] },
+    glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
 };
 
-export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure" };
+export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status" };
 
 export const names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"] as const;
 
@@ -55,4 +56,4 @@ export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks"
 
 export const walked = ["blocks", "rows", "buttons", "rounds", "lanes"] as const;
 
-export const finishes = ["surface", "tint", "button", "mark", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label"] as const;
+export const finishes = ["surface", "tint", "button", "mark", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"] as const;

@@ -1,0 +1,78 @@
+{
+  "columns": [
+    {
+      "id": "account",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "currency": "THB",
+      "id": "balance",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "id": "trend",
+      "kind": "spark",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "ok"
+    }
+  ],
+  "id": "trend",
+  "rows": [
+    {
+      "cells": {
+        "account": "Cash at bank",
+        "balance": 412300,
+        "trend": [
+          280,
+          310,
+          295,
+          350,
+          390,
+          412
+        ]
+      },
+      "id": "cash"
+    },
+    {
+      "cells": {
+        "account": "Receivables",
+        "balance": 126750,
+        "trend": [
+          160,
+          150,
+          171,
+          140,
+          131,
+          127
+        ]
+      },
+      "id": "ar"
+    },
+    {
+      "cells": {
+        "account": "Inventory",
+        "balance": 88000,
+        "trend": [
+          88,
+          88,
+          88,
+          88,
+          88,
+          88
+        ]
+      },
+      "id": "stock"
+    },
+    {
+      "cells": {
+        "account": "Owner loan",
+        "balance": 50000
+      },
+      "id": "loan"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

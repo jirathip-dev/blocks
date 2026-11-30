@@ -1,5 +1,6 @@
 import type { Chart, PointMove, Series } from "../../gen/types.ts";
 import type { Nudge, Rules } from "../gesture.ts";
+import { SIGN } from "../table.ts";
 
 /// What a chart's move grabs, as the crate's `PointGrab`: one point, by its series' name and its x.
 export type PointGrab = { series: string; at: string };
@@ -58,16 +59,20 @@ export function axis(c: Chart): [number, number] {
 /// The step a series' point moves by, as the crate's `Chart::step`: its `step`, else what the format shows.
 export function stepOf(c: Chart, s: Series): number {
   if (s.step != null && s.step > 0) return s.step;
-  if (c.format === "thb_m") return 1e5;
+  if (c.format === "money") return 1e5;
   return c.format === "percent" ? 0.1 : 1;
 }
+
+/// What a money chart writes before a value, as the crate's `Chart::money`: the currency's sign, else its code and a space.
+export const money = (c: Chart) => (c.currency ? (SIGN[c.currency] ?? `${c.currency} `) : "");
 
 /// A value at its series' step precision, as the crate's `Chart::shown`: ฿1.35M for a 50K step.
 export function shown(c: Chart, s: Series, v: number): string {
   const sign = v < 0 ? "-" : "", a = Math.abs(v), st = stepOf(c, s);
-  if (c.format === "thb_m" && a >= 1e6) return `${sign}฿${fixed(a / 1e6, Math.max(1, decimals(st / 1e6)))}M`;
-  if (c.format === "thb_m" && a >= 1e3) return `${sign}฿${fixed(a / 1e3, decimals(st / 1e3))}K`;
-  if (c.format === "thb_m" || c.format === "thb") return `${sign}฿${fixed(a, decimals(st))}`;
+  const m = money(c);
+  if (c.format === "money" && a >= 1e6) return `${sign}${m}${fixed(a / 1e6, Math.max(1, decimals(st / 1e6)))}M`;
+  if (c.format === "money" && a >= 1e3) return `${sign}${m}${fixed(a / 1e3, decimals(st / 1e3))}K`;
+  if (c.format === "money") return `${sign}${m}${fixed(a, decimals(st))}`;
   return `${sign}${fixed(a, decimals(st))}${c.format === "percent" ? "%" : ""}`;
 }
 
