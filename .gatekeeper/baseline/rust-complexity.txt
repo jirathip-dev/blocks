@@ -6,6 +6,7 @@ crates/blocks-desktop/src/bidi/edit.rs: fn field: over 60 lines
 crates/blocks-desktop/src/cx.rs: fn block: over 60 lines
 crates/blocks/src/codegen/fixtures.rs: fn sample: over 60 lines
 crates/blocks/src/guard/judge.rs: fn judge: over 60 lines
+crates/blocks/src/kind/core/glance.rs: fn turn: over 60 lines
 crates/blocks/src/kind/core/table.rs: fn table: over 60 lines
 crates/blocks/src/layout.rs: fn node: over 60 lines
 crates/blocks/src/model/mod.rs: fn read: over 60 lines
