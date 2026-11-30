@@ -44,9 +44,9 @@ export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
 export type Cell = string | number | number[] | Label;
 
-export type Chart = { chart: ChartKind; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
+export type Chart = { chart: ChartKind; currency?: string | null; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
 
-export type ChartFormat = "count" | "thb" | "thb_m" | "percent";
+export type ChartFormat = "count" | "money" | "percent";
 
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 
@@ -264,7 +264,7 @@ export type Prose = { id?: string | null; parts: Part[]; show?: Expr | null; str
 
 export type Queued = { q: number; text: string };
 
-export type Report = { dropped: string[]; sent: Action[]; shots: string[]; timings: Timings };
+export type Report = { dropped: string[]; sent: Action[]; shots: string[]; timings: Timings; worn?: Record<string, string[]> | null };
 
 export type Role = "agent" | "owner" | "system";
 

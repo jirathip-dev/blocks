@@ -9,7 +9,7 @@ fn chart(v: serde_json::Value) -> String {
 fn a_chart_writes_its_format_months_era_and_axis_and_posts_a_tapped_month_with_no_js() {
     let combo = chart(serde_json::json!({
         "type": "chart", "id": "rev", "title": "Revenue", "chart": "combo", "x": ["2024-02", "2024-03"],
-        "era": "be", "format": "thb_m", "selected": "2024-03", "tap": {"action": "sales.month"},
+        "era": "be", "format": "money", "currency": "THB", "selected": "2024-03", "tap": {"action": "sales.month"},
         "series": [{"name": "Revenue", "values": [845_000, 12_345_678]}, {"name": "Target", "as": "line", "values": [1, 2]}]
     }));
     for want in [
@@ -52,17 +52,44 @@ fn a_chart_writes_its_format_months_era_and_axis_and_posts_a_tapped_month_with_n
 fn a_donut_folds_all_but_its_four_biggest_slices_into_other_and_reads_a_picked_one() {
     let x = ["Payroll", "Stock", "Rent", "Ads", "Delivery", "Software", "Power"];
     let d = chart(serde_json::json!({
-        "type": "chart", "title": "Spend", "chart": "donut", "x": x, "format": "thb", "selected": "Stock",
+        "type": "chart", "title": "Spend", "chart": "donut", "x": x, "format": "money", "currency": "THB", "selected": "Stock",
         "series": [{"name": "Spend", "values": [3_820_000, 2_950_000, 1_200_000, 640_000, 410_000, 180_000, 150_000]}]
     }));
     for want in [
         ">Other (3)<",
-        ">฿740,000<",
+        ">฿740K<",
         "class=\"chr sel\"",
-        "<b>฿2,950,000</b><span>Stock</span>",
-        "Payroll: ฿3,820,000, 41%",
+        "<b>฿3M</b><span>Stock</span>",
+        "Payroll: ฿3.8M, 41%",
     ] {
         assert!(d.contains(want), "{want} in {d}");
     }
     assert!(!d.contains(">Delivery<"), "a folded slice is in Other");
+}
+
+#[test]
+fn a_money_chart_writes_its_currency_sign_or_code_and_scales_to_thousands_and_millions() {
+    let money = |currency: &str| {
+        chart(serde_json::json!({
+            "type": "chart", "title": "Sales", "chart": "bar", "x": ["2024-01", "2024-02", "2024-03"],
+            "format": "money", "currency": currency, "selected": "2024-01",
+            "series": [{"name": "Sales", "values": [1_250_000, 845_000, 31]}]
+        }))
+    };
+    let (usd, jpy) = (money("USD"), money("JPY"));
+    for want in [
+        "<b>$1.3M</b>",
+        "Jan 2024: Sales $1.3M",
+        "Feb 2024: Sales $845K",
+        "Mar 2024: Sales $31",
+    ] {
+        assert!(usd.contains(want), "{want} in {usd}");
+    }
+    for want in ["<b>JPY 1.3M</b>", "Feb 2024: Sales JPY 845K", ">JPY 0</span>"] {
+        assert!(jpy.contains(want), "{want} in {jpy}");
+    }
+    assert!(
+        !usd.contains('฿') && !jpy.contains('฿'),
+        "a currency other than THB draws no baht"
+    );
 }

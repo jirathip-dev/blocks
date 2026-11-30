@@ -1,6 +1,7 @@
 {
   "chart": "combo",
-  "format": "thb_m",
+  "currency": "USD",
+  "format": "money",
   "id": "targets",
   "move": {
     "action": "plan.target",
