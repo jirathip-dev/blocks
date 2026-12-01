@@ -25,3 +25,6 @@ platform = "macos"
 
 [docs]
 skip = [".drover/**"]
+
+[off]
+"core/cap" = "drover has no line cap (#1812)"
