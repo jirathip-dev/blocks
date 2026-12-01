@@ -1,0 +1,3 @@
+.form:not(.say),.secret,.run{padding:var(--s2);margin:var(--seam) 0}
+.as-surface{background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
+:is(.card,.st,.form,.choice,.secret,.run) :is(.card,.st,.form,.choice,.secret,.run){margin:0;padding:0;border:0;background:none}

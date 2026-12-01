@@ -1229,7 +1229,8 @@
     "name": "fixtures/blocks/chart-targets.json",
     "screen": {
       "chart": "combo",
-      "format": "thb_m",
+      "currency": "USD",
+      "format": "money",
       "id": "targets",
       "move": {
         "action": "plan.target",
@@ -1278,8 +1279,9 @@
     "name": "fixtures/blocks/chart.json",
     "screen": {
       "chart": "combo",
+      "currency": "THB",
       "era": "be",
-      "format": "thb_m",
+      "format": "money",
       "id": "revenue",
       "selected": "2024-03",
       "series": [
@@ -4575,6 +4577,89 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/table-trend.json",
+    "screen": {
+      "columns": [
+        {
+          "id": "account",
+          "kind": "text",
+          "label": "Account"
+        },
+        {
+          "currency": "THB",
+          "id": "balance",
+          "kind": "money",
+          "label": "Balance"
+        },
+        {
+          "id": "trend",
+          "kind": "spark",
+          "label": "Last 6 months",
+          "tone": "ok"
+        }
+      ],
+      "id": "trend",
+      "rows": [
+        {
+          "cells": {
+            "account": "Cash at bank",
+            "balance": 412300,
+            "trend": [
+              280,
+              310,
+              295,
+              350,
+              390,
+              412
+            ]
+          },
+          "id": "cash"
+        },
+        {
+          "cells": {
+            "account": "Receivables",
+            "balance": 126750,
+            "trend": [
+              160,
+              150,
+              171,
+              140,
+              131,
+              127
+            ]
+          },
+          "id": "ar"
+        },
+        {
+          "cells": {
+            "account": "Inventory",
+            "balance": 88000,
+            "trend": [
+              88,
+              88,
+              88,
+              88,
+              88,
+              88
+            ]
+          },
+          "id": "stock"
+        },
+        {
+          "cells": {
+            "account": "Owner loan",
+            "balance": 50000
+          },
+          "id": "loan"
+        }
+      ],
+      "title": "Balances",
+      "type": "table"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/table.json",
     "screen": {
       "columns": [
@@ -4980,7 +5065,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/45"
+          "/blocks/46"
         ],
         "fault": "twice",
         "id": "side"
@@ -6333,6 +6418,88 @@
           "type": "table"
         },
         {
+          "columns": [
+            {
+              "id": "account",
+              "kind": "text",
+              "label": "Account"
+            },
+            {
+              "currency": "THB",
+              "id": "balance",
+              "kind": "money",
+              "label": "Balance"
+            },
+            {
+              "id": "trend",
+              "kind": "spark",
+              "label": "Last 6 months",
+              "tone": "ok"
+            }
+          ],
+          "fallback": {
+            "subtitle": "4 rows",
+            "title": "Balances"
+          },
+          "id": "trend",
+          "rows": [
+            {
+              "cells": {
+                "account": "Cash at bank",
+                "balance": 412300,
+                "trend": [
+                  280,
+                  310,
+                  295,
+                  350,
+                  390,
+                  412
+                ]
+              },
+              "id": "cash"
+            },
+            {
+              "cells": {
+                "account": "Receivables",
+                "balance": 126750,
+                "trend": [
+                  160,
+                  150,
+                  171,
+                  140,
+                  131,
+                  127
+                ]
+              },
+              "id": "ar"
+            },
+            {
+              "cells": {
+                "account": "Inventory",
+                "balance": 88000,
+                "trend": [
+                  88,
+                  88,
+                  88,
+                  88,
+                  88,
+                  88
+                ]
+              },
+              "id": "stock"
+            },
+            {
+              "cells": {
+                "account": "Owner loan",
+                "balance": 50000
+              },
+              "id": "loan"
+            }
+          ],
+          "title": "Balances",
+          "type": "table"
+        },
+        {
           "done": true,
           "fallback": {
             "title": "Stop 3 of 8"
@@ -6361,6 +6528,7 @@
         },
         {
           "chart": "combo",
+          "currency": "THB",
           "era": "be",
           "fallback": {
             "tap": {
@@ -6368,7 +6536,7 @@
             },
             "title": "Revenue and target"
           },
-          "format": "thb_m",
+          "format": "money",
           "id": "revenue",
           "selected": "2024-03",
           "series": [
@@ -6413,10 +6581,11 @@
         },
         {
           "chart": "combo",
+          "currency": "USD",
           "fallback": {
             "title": "Revenue plan"
           },
-          "format": "thb_m",
+          "format": "money",
           "id": "targets",
           "move": {
             "action": "plan.target",

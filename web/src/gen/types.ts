@@ -42,11 +42,11 @@ export type Card = { badge?: Label | null; blocks?: Block[] | null; buttons?: Bl
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
-export type Cell = string | number | Label;
+export type Cell = string | number | number[] | Label;
 
-export type Chart = { chart: ChartKind; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
+export type Chart = { chart: ChartKind; currency?: string | null; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
 
-export type ChartFormat = "count" | "thb" | "thb_m" | "percent";
+export type ChartFormat = "count" | "money" | "percent";
 
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 
@@ -66,7 +66,7 @@ export type ChoiceOption = { confirm?: Confirm | null; label: string; value: str
 
 export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; phone?: PhonePart | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark";
 
 export type Composer = { action: string; acts?: Record<string, string> | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 
@@ -264,7 +264,7 @@ export type Prose = { id?: string | null; parts: Part[]; show?: Expr | null; str
 
 export type Queued = { q: number; text: string };
 
-export type Report = { dropped: string[]; sent: Action[]; shots: string[]; timings: Timings };
+export type Report = { dropped: string[]; sent: Action[]; shots: string[]; timings: Timings; worn?: Record<string, string[]> | null };
 
 export type Role = "agent" | "owner" | "system";
 

@@ -21,7 +21,7 @@ test("a scene draws its label, then one chip per lane with its state, title and 
   );
   ok(!e.hasAttribute("data-fallback"));
   deepStrictEqual([e.className, e.dataset.block, e.dataset.id], ["scn b b-scene", "scene", "live"]);
-  deepStrictEqual(e.children.map((x) => [x.tagName, x.className, x.children.length ? "" : x.textContent]), [["DIV", "sh", "Lanes · main host"], ["UL", "scl", ""]]);
+  deepStrictEqual(e.children.map((x) => [x.tagName, x.className, x.children.length ? "" : x.textContent]), [["DIV", "sh as-section-label", "Lanes · main host"], ["UL", "scl", ""]]);
   const [a, b, d] = lanes(e);
   deepStrictEqual([a.className, a.dataset.id, a.getAttribute("aria-label")], ["ln working", "impl-38", "#38 scene, working"]);
   deepStrictEqual(a.children.map((x) => x.className), ["lnm", "lnb"]);
@@ -58,5 +58,5 @@ test("a lane's url tap is a link, any other tap a button that taps on click and 
 
 test("a scene with no lanes draws its label alone", () => {
   const e = render({ type: "scene", id: "s", label: "Lanes · cloud host", lanes: [] }, ctx());
-  deepStrictEqual(e.children.map((x) => x.className), ["sh"]);
+  deepStrictEqual(e.children.map((x) => x.className), ["sh as-section-label"]);
 });

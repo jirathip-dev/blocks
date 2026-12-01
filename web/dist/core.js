@@ -124,15 +124,15 @@ var defaultStyle = {
 };
 var rules = {
   type: { "default": ':root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}', "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}" },
-  surface: { "glass": "", "dashed": ":is(.card,.st,.list>.row,.list>.rw,.form:not(.say),.choice,.secret,.run,.tbl){border-style:dashed}", "solid": ":is(.card,.st,.list>.row,.list>.rw,.form:not(.say),.choice,.secret,.run,.tbl){border-width:2px}" },
-  fills: { "tint": "", "outline": ".chips button.on,.spi.done .spm{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
+  surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
+  fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
   buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}' },
-  marks: { "symbols": "", "text": '.spi.done .spm{width:auto;font-size:0}.spi.done .spm::after{content:"done";font-size:var(--fs-meta)}' },
-  sections: { "title": "", "quiet": ".sh{font-size:var(--fs-meta);font-weight:400}" }
+  marks: { "symbols": "", "text": ".as-mark{width:auto;font-size:0}.as-mark::after{content:attr(data-mark);font-size:var(--fs-meta)}" },
+  sections: { "title": "", "quiet": ".as-header-label{font-size:var(--fs-meta);font-weight:400}.as-section-label{font-size:var(--fs-meta);font-weight:400}" }
 };
 var curves = { "standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)" };
 var cases = { "as-is": "none", "lower": "lowercase", "upper": "uppercase" };
-var drawn = { "header": ".sec>.sh", "section": ".sh", "title": ":is(.ch>b,.rt)", "button": ".b-button>span", "chip": ".chips button>span", "picked": ".dgn.picked .dgl", "screen": ".tabh>.b-screen__title" };
+var drawn = { "header": ".as-header-label", "section": ".as-section-label", "title": ".as-title-label", "button": ".as-button-label", "chip": ".as-chip-label", "picked": ".as-picked-label", "screen": ".as-screen-label" };
 
 // src/core/gesture.ts
 var WORDS = ["reorder", "move", "stretch", "edit", "draw", "remove"];
@@ -660,6 +660,22 @@ var expr = {
   pick: (...v) => ({ pick: v })
 };
 
+// src/core/table.ts
+var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
+var at = (r, id) => r.cells[id];
+var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
+var grouped = (v, d, fixed2) => v.toLocaleString("en-US", { minimumFractionDigits: fixed2 ? d : 0, maximumFractionDigits: d });
+var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
+function total(c, rows) {
+  const cells = rows.map((r) => at(r, c.id)).filter((v) => v !== void 0);
+  const vs = cells.filter((v) => typeof v === "number");
+  const sum = vs.reduce((a, v) => a + v, 0);
+  if (!c.total) return null;
+  if (c.total === "count") return ["count", String(cells.length)];
+  if (!vs.length) return ["", "\u2014"];
+  return c.total === "avg" ? ["avg", grouped(sum / vs.length, 1, false)] : ["", number(c, sum)];
+}
+
 // src/core/kind/chart.ts
 var round = (v) => Math.floor(v + 0.5);
 function decimals(x) {
@@ -693,10 +709,10 @@ function signed(v, d) {
   return v < 0 && /[1-9]/.test(s) ? `-${s}` : s;
 }
 var shown = (v) => signed(v, Math.min(decimals(v), 2));
-var unit = (text5, u) => u ? `${text5} ${u}` : text5;
+var unit2 = (text5, u) => u ? `${text5} ${u}` : text5;
 function fallback(p) {
   const u = p.y?.unit ?? "";
-  const lines2 = p.series.flatMap((s) => s.y.length ? [`${s.name} ${unit(shown(s.y[s.y.length - 1] ?? 0), u)}`] : []);
+  const lines2 = p.series.flatMap((s) => s.y.length ? [`${s.name} ${unit2(shown(s.y[s.y.length - 1] ?? 0), u)}`] : []);
   return lines2.length ? { title: p.title, subtitle: lines2.join(", ") } : { title: p.title };
 }
 
@@ -841,22 +857,6 @@ function boxFallback(p) {
   return f;
 }
 
-// src/core/table.ts
-var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
-var at = (r, id) => r.cells[id];
-var unit2 = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
-var grouped = (v, d, fixed2) => v.toLocaleString("en-US", { minimumFractionDigits: fixed2 ? d : 0, maximumFractionDigits: d });
-var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
-function total(c, rows) {
-  const cells = rows.map((r) => at(r, c.id)).filter((v) => v !== void 0);
-  const vs = cells.filter((v) => typeof v === "number");
-  const sum = vs.reduce((a, v) => a + v, 0);
-  if (!c.total) return null;
-  if (c.total === "count") return ["count", String(cells.length)];
-  if (!vs.length) return ["", "\u2014"];
-  return c.total === "avg" ? ["avg", grouped(sum / vs.length, 1, false)] : ["", number(c, sum)];
-}
-
 // src/core/kind/table.ts
 var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
@@ -866,7 +866,7 @@ function worked(b, r) {
   for (const c of b.columns) {
     const e = b.calc[c.id];
     if (e == null) continue;
-    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
+    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, Array.isArray(v2) ? null : typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
     const v = evaluate(e, s);
     if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
     else delete cells[c.id];
@@ -891,7 +891,7 @@ function tabled(t) {
   const sum = t.columns.find((c) => c.total === "sum");
   const v = sum && total(sum, rows);
   const count = `${n} row${n === 1 ? "" : "s"}`;
-  const sub = sum && v ? `${count} \xB7 total ${sum.label.toLowerCase()} ${unit2(sum) ?? ""}${v[1]}` : count;
+  const sub = sum && v ? `${count} \xB7 total ${sum.label.toLowerCase()} ${unit(sum) ?? ""}${v[1]}` : count;
   return { title: t.title ?? "Table", subtitle: sub };
 }
 function plain2(o, kind) {
@@ -2212,6 +2212,12 @@ var defs = {
         "type": "number"
       },
       {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      {
         "$ref": "#/$defs/Label"
       }
     ]
@@ -2221,6 +2227,12 @@ var defs = {
     "properties": {
       "chart": {
         "$ref": "#/$defs/ChartKind"
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "empty": {
         "type": [
@@ -2325,8 +2337,7 @@ var defs = {
       {
         "enum": [
           "count",
-          "thb",
-          "thb_m",
+          "money",
           "percent"
         ],
         "type": "string"
@@ -2696,7 +2707,8 @@ var defs = {
           "money",
           "date",
           "tone",
-          "bar"
+          "bar",
+          "spark"
         ],
         "type": "string"
       },

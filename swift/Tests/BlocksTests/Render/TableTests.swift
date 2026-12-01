@@ -15,6 +15,19 @@ extension RenderTests {
         XCTAssertGreaterThan(phone, wide * 1.4, "each row is a title line and a meta line")
     }
 
+    func testASparkColumnDecodesItsNumbersAndDrawsALineWideAndUnderTheValueOnAPhone() throws {
+        let block = try fixture("table-trend")
+        guard case .table(let t) = block else { return XCTFail("table-trend is a table") }
+        XCTAssertEqual(t.rows.first?.cells["trend"], .list([280, 310, 295, 350, 390, 412]))
+        XCTAssertEqual(Column.spark([2, 4, 3]).map { [$0.x, $0.y] }, [[0, 0], [0.5, 1], [1, 0.5]])
+        XCTAssertEqual(Column.spark([7, 7]).map(\.y), [0.5, 0.5])
+        let view = BlocksView(block, source: .core).environment(\.look, Look(still: true))
+        let wide = NSHostingView(rootView: view.frame(width: 1440)).fittingSize.height
+        let phone = NSHostingView(rootView: view.frame(width: 390)).fittingSize.height
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core)), 0)
+        XCTAssertGreaterThan(phone, wide, "each row's spark sits on a line under its value")
+    }
+
     func testAnEditableGridDrawsGroupsHandlesAndFieldsWideAndASheetRowOnAPhone() throws {
         let grid = BlocksView(try fixture("table-grid"), source: .core).environment(\.look, Look(still: true))
         let wide = NSHostingView(rootView: grid.frame(width: 1440)).fittingSize.height
