@@ -3,6 +3,7 @@ integration = "staging"
 
 [budgets]
 "core/arch" = 600
+"rust/dead-code" = 180
 
 [pin]
 version = "1.6.0"
