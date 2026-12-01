@@ -5,7 +5,7 @@ leg = "apple"
 setup = ["node"]
 paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", "web/lint.mjs", "ci/tokens/**", "ci/lint-fixtures/swift/**", "scripts/lint-fixtures.sh", ".gatekeeper/gates/swift-lint.toml"]
 run = """
-if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-lint: CI's swift leg runs it"; exit 0; fi
+if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-lint: CI's apple leg runs it"; exit 0; fi
 set -e
 node --no-warnings web/lint.mjs swift/Sources/BlocksUI
 scripts/lint-fixtures.sh swift

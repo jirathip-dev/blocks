@@ -1,9 +1,9 @@
 about = "a stream's memory stays flat over 200,000 frames and 400 reconnects (crates/blocks/tests/soak.rs, release)"
 fix = "drop what the stream keeps per frame or per reconnect; its memory must not grow with its length"
 budget_secs = 600
+needs = ["quiet-host"]
 setup = ["rust"]
 paths = ["crates/blocks/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/soak.toml"]
 run = """
-if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "soak: CI runs it; a lane's host is shared, so its release build and long run don't belong in the done check"; exit 0; fi
 cargo test --release --locked -p blocks --test soak -- --ignored --nocapture
 """

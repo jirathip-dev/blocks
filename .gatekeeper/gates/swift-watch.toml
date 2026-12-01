@@ -4,7 +4,7 @@ budget_secs = 900
 leg = "apple"
 paths = ["Package.swift", "swift/**", ".gatekeeper/gates/swift-watch.toml"]
 run = """
-if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-watch: CI's swift leg runs it"; exit 0; fi
+if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-watch: CI's apple leg runs it"; exit 0; fi
 set -e
 sdk="$(xcrun --sdk watchsimulator --show-sdk-path)"
 for t in Blocks BlocksUI BlocksSnapshot; do

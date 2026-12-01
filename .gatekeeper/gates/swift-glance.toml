@@ -4,7 +4,7 @@ budget_secs = 600
 leg = "apple"
 paths = ["Package.swift", "swift/**", "fixtures/blocks/glance*.json", "fixtures/stress/glance*.json", ".gatekeeper/gates/swift-glance.toml"]
 run = """
-if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-glance: CI's swift leg runs it"; exit 0; fi
+if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-glance: CI's apple leg runs it"; exit 0; fi
 set -e
 export BLOCKS_STRICT=1
 swift build --product blocks-snap
