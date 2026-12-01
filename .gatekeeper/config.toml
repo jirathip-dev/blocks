@@ -6,12 +6,9 @@ integration = "staging"
 "rust/dead-code" = 180
 
 [pin]
-version = "1.6.0"
-x86_64-unknown-linux-gnu = "508ab5f1d83933d9956d81e1902fc7b1a51fb8fde2c32b264f8e5b861c77ba0e"
-aarch64-apple-darwin = "99d6195d6e933d5c15f9bd7953cb9dbc1a6e0127e7d679e59d8a099906bd43df"
-
-[docs]
-skip = [".drover/**"]
+version = "1.7.0"
+x86_64-unknown-linux-gnu = "fb3c10d02c3a1270fddc9c3984126cccb0779b9f2d15e31d74e204555a238cbb"
+aarch64-apple-darwin = "7f8810a7e5c1b73d0168ce7af2c45fb402279e98e13d05d273eeae4f396b7365"
 
 [ts]
 projects = ["web"]
@@ -25,3 +22,6 @@ platform = "linux"
 
 [legs.apple]
 platform = "macos"
+
+[docs]
+skip = [".drover/**"]
