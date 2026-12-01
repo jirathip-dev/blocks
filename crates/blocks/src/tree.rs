@@ -20,7 +20,7 @@ pub(crate) const VARIANTS: [(&str, &str); 9] = [
     ("tool", "state"),
 ];
 
-pub(crate) const ROLES: [(&str, &str); 13] = [
+pub(crate) const ROLES: [(&str, &str); 14] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -34,6 +34,7 @@ pub(crate) const ROLES: [(&str, &str); 13] = [
     ("sidebar", "navigation"),
     ("heat", "figure"),
     ("boxplot", "figure"),
+    ("glance", "status"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",
@@ -244,6 +245,8 @@ pub struct Report {
     pub sent: Vec<Action>,
     pub dropped: Vec<String>,
     pub timings: Timings,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub worn: Option<std::collections::BTreeMap<String, Vec<String>>>,
 }
 
 /// The tree a renderer that draws `kinds` natively must draw for `screen` in `state`, roles and names included: no rect, no text.

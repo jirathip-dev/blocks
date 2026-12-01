@@ -140,7 +140,9 @@ export type Block = ({
     type: "heat";
 } & Heat) | ({
     type: "plot";
-} & Plot) | (AppBlock & {
+} & Plot) | ({
+    type: "glance";
+} & Glance) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -195,9 +197,10 @@ export type Card = {
     tone?: Tone | null;
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
-export type Cell = string | number | Label;
+export type Cell = string | number | number[] | Label;
 export type Chart = {
     chart: ChartKind;
+    currency?: string | null;
     empty?: string | null;
     era?: Era | null;
     format?: ChartFormat | null;
@@ -211,7 +214,7 @@ export type Chart = {
     title: string;
     x: string[];
 };
-export type ChartFormat = "count" | "thb" | "thb_m" | "percent";
+export type ChartFormat = "count" | "money" | "percent";
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 export type Check = {
     ok: Expr;
@@ -271,7 +274,7 @@ export type Column = {
     unit?: string | null;
     width?: number | null;
 };
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark";
 export type Composer = {
     action: string;
     acts?: Record<string, string> | null;
@@ -446,6 +449,40 @@ export type Gesture = {
     action: string;
     enabled?: Expr | null;
     name: string;
+};
+export type Glance = {
+    expanded?: GlanceBody | null;
+    figure?: Figure | null;
+    id?: string | null;
+    leading?: GlanceSide | null;
+    medium?: GlanceBody | null;
+    show?: Expr | null;
+    small?: GlanceBody | null;
+    subtitle?: string | null;
+    tap?: Tap | null;
+    title: string;
+    tone?: Tone | null;
+    trailing?: GlanceSide | null;
+    value?: Shown | null;
+};
+export type GlanceBody = {
+    acts?: Act[] | null;
+    foot?: string | null;
+    line?: string | null;
+    rows?: GlanceRow[] | null;
+};
+export type GlanceRow = {
+    figure?: Figure | null;
+    subtitle?: string | null;
+    tap?: Tap | null;
+    title: string;
+    tone?: Tone | null;
+    value?: Shown | null;
+};
+export type GlanceSide = {
+    figure?: Figure | null;
+    text?: Shown | null;
+    tone?: Tone | null;
 };
 export type Handler = "answers" | "fails" | "waits";
 export type Have = {
@@ -919,6 +956,7 @@ export type Report = {
     sent: Action[];
     shots: string[];
     timings: Timings;
+    worn?: Record<string, string[]> | null;
 };
 export type Role = "agent" | "owner" | "system";
 export type Round = {
@@ -1476,4 +1514,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance";

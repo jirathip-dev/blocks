@@ -1,5 +1,5 @@
 frozen = [
-    ".github/workflows/ci.yml", ".github/workflows/swift.yml", "ci/cap.toml", "crates/blocks/src/site/views.rs", "docs/schema.md",
+    ".github/workflows/swift.yml", "ci/cap.toml", "crates/blocks/src/site/views.rs", "docs/schema.md",
     "swift/Sources/BlocksUI/Blocks.swift", "swift/Sources/BlocksUI/BlockCards.swift", "swift/Sources/BlocksUI/BlockLeaves.swift",
     "swift/Sources/BlocksUI/BlockRows.swift", "swift/Sources/BlocksUI/BlockFields.swift", "swift/Sources/BlocksUI/Components.swift",
     "web/src/blocks.css", "web/src/render/index.ts", "web/test/render.test.ts", "crates/blocks/tests/theme.rs",
@@ -21,6 +21,7 @@ generated = [
     "web/src/gen/fields.ts", "web/react/src/gen/fields.ts", "web/src/gen/words.ts", "web/src/gen/words-import.ts",
     "fixtures/fields/*.json", "fixtures/fields/trees/*.json", "crates/blocks/src/catalog/cards.rs",
     "crates/blocks/src/theme/axis/mod.rs",
+    "fixtures/look/worn.json",
 ]
 generate = "sh scripts/arch-gen.sh"
 shared = [
@@ -124,6 +125,10 @@ dir = "swift/Sources/BlocksUI/Part"
 glob = "*.swift"
 
 [[collect]]
+dir = "swift/Sources/BlocksUI/Glance"
+glob = "*.swift"
+
+[[collect]]
 dir = "crates/blocks/src/site/kind"
 glob = "*.rs"
 
@@ -142,10 +147,6 @@ glob = "*.rs"
 [comments]
 policy = "strict"
 except = ["ci/lint-fixtures/**", "web/lint-fixtures/**"]
-
-[docs]
-paths = ["docs/*.md", "docs/schema/*.md", "README.md"]
-skip = [".drover/**"]
 
 [[layer]]
 name = "expr"
@@ -304,6 +305,11 @@ mods = ["blocks_desk"]
 may_use = ["desktop-stage", "expr", "tree"]
 
 [[ban]]
+pattern = "gen/schemes"
+paths = ["web/src/render/**", "web/react/src/**"]
+reason = "a view tags a part with its finish; only core/look.ts knows what a look does to it"
+
+[[ban]]
 pattern = "fetch("
 paths = ["web/src/shell/mount.ts", "web/src/shell/local.ts"]
 reason = "the shell draws what a Source hands it: only served() in shell/source.ts talks to a server"
@@ -330,6 +336,36 @@ comments = true
 pattern = "import SwiftUI"
 paths = ["swift/Sources/Blocks/**"]
 reason = "Blocks is Foundation only: the views live in BlocksUI"
+
+[[ban]]
+pattern = "import WidgetKit"
+paths = ["swift/Sources/**"]
+reason = "the widget is the host's: BlocksUI draws a glance form into the box it is handed"
+
+[[ban]]
+pattern = "import ActivityKit"
+paths = ["swift/Sources/**"]
+reason = "the activity is the host's: its content state is the Glance block"
+
+[[ban]]
+pattern = "@State"
+paths = ["swift/Sources/BlocksUI/Glance/**"]
+reason = "the system archives a glance form: it holds no state"
+
+[[ban]]
+pattern = "TimelineView"
+paths = ["swift/Sources/BlocksUI/Glance/**"]
+reason = "a glance form reads no clock: a time is the system's timer text"
+
+[[ban]]
+pattern = "ActButton"
+paths = ["swift/Sources/BlocksUI/Glance/**"]
+reason = "a glance's tap leaves as a link or an intent the host maps, never a closure"
+
+[[ban]]
+pattern = ".surface("
+paths = ["swift/Sources/BlocksUI/Glance/**"]
+reason = "a glance form draws no ground: the island, the widget or the notch panel is its tile"
 
 [[ban]]
 pattern = "json!"

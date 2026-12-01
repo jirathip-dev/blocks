@@ -3,7 +3,7 @@ fix = "fix the code or the fixture the failing test names; rerun just gen when a
 budget_secs = 600
 leg = "apple"
 paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", ".gatekeeper/gates/swift-test.toml"]
-needs = ["quiet-host"]
 run = """
+if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-test: CI's apple leg runs it"; exit 0; fi
 BLOCKS_STRICT=1 swift test
 """

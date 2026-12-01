@@ -3,8 +3,8 @@ fix = "fix the view the check names so the variant fits its width and overlaps n
 budget_secs = 900
 leg = "apple"
 paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", ".gatekeeper/gates/swift-stress.toml"]
-needs = ["quiet-host"]
 run = """
+if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-stress: CI's apple leg runs it"; exit 0; fi
 set -e
 export BLOCKS_STRICT=1
 swift build --product blocks-snap

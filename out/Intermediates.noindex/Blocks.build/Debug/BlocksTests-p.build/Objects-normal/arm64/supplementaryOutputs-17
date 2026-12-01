@@ -1,0 +1,23 @@
+{
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/CardTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/ChartTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/ComposerDrawTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.swiftdeps"
+  }
+}

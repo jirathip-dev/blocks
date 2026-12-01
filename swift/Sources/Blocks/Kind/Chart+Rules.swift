@@ -76,17 +76,20 @@ extension Chart: Rules {
     /// The step a series' point moves by, as the crate's `Chart::step`: its `step`, else what the format shows.
     public func step(_ s: Series) -> Double {
         if let v = s.step, v > 0 { return v }
-        return format == .thbM ? 1e5 : format == .percent ? 0.1 : 1
+        return format == .money ? 1e5 : format == .percent ? 0.1 : 1
     }
+
+    /// What a money chart writes before a value, as the crate's `Chart::money`: the currency's sign, else its code and a space.
+    public var money: String { currency.map { Column.signs[$0] ?? "\($0) " } ?? "" }
 
     /// A value at its series' step precision, as the crate's `Chart::shown`: ฿1.35M for a 50K step.
     public func shown(_ s: Series, _ v: Double) -> String {
         let a = abs(v), st = step(s)
         let body =
             switch format {
-            case .thbM where a >= 1e6: "฿" + fixed(a / 1e6, max(1, decimals(st / 1e6))) + "M"
-            case .thbM where a >= 1e3: "฿" + fixed(a / 1e3, decimals(st / 1e3)) + "K"
-            case .thbM, .thb: "฿" + fixed(a, decimals(st))
+            case .money where a >= 1e6: money + fixed(a / 1e6, max(1, decimals(st / 1e6))) + "M"
+            case .money where a >= 1e3: money + fixed(a / 1e3, decimals(st / 1e3)) + "K"
+            case .money: money + fixed(a, decimals(st))
             case .percent: fixed(a, decimals(st)) + "%"
             default: fixed(a, decimals(st))
             }

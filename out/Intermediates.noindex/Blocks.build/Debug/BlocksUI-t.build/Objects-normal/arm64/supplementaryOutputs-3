@@ -1,0 +1,58 @@
+{
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/ToggleField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ToggleField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ToggleField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ToggleField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ToggleField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/ToggleField.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Field/UploadField.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/UploadField.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/UploadField.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/UploadField.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/UploadField.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/UploadField.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Gen/Kinds.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Kinds.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Kinds.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Kinds.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Kinds.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Kinds.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Gestured.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Gestured.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Gestured.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Gestured.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Gestured.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/Gestured.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Glance/GlanceParts.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceParts.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceParts.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceParts.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceParts.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceParts.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Glance/GlanceScale.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceScale.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceScale.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceScale.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceScale.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceScale.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Glance/GlanceTaps.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceTaps.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceTaps.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceTaps.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceTaps.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceTaps.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Sources/BlocksUI/Glance/GlanceView.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceView.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceView.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceView.dia",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceView.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksUI-t.build/Objects-normal/arm64/GlanceView.swiftdeps"
+  }
+}

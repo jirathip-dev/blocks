@@ -52,10 +52,9 @@ internal struct ChartModel {
         let a = abs(v)
         let body =
             switch chart.format {
-            case .thb: "฿" + Self.group(a, tenths: false)
-            case .thbM where a >= 1e6: "฿" + Self.group(a / 1e6, tenths: true) + "M"
-            case .thbM where a >= 1e3: "฿" + Self.group(a / 1e3, tenths: false) + "K"
-            case .thbM: "฿" + Self.group(a, tenths: false)
+            case .money where a >= 1e6: chart.money + Self.group(a / 1e6, tenths: true) + "M"
+            case .money where a >= 1e3: chart.money + Self.group(a / 1e3, tenths: false) + "K"
+            case .money: chart.money + Self.group(a, tenths: false)
             case .percent: Self.group(a, tenths: true) + "%"
             default: Self.group(a, tenths: false)
             }

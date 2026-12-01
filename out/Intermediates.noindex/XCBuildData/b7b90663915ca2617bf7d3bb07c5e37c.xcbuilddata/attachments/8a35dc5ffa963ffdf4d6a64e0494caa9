@@ -1,0 +1,389 @@
+{
+  "" : {
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BlocksTests-primary.dia",
+    "emit-module-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BlocksTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BlocksTests-primary-emit-module.dia",
+    "pch" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BlocksTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BlocksTests-primary.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/DerivedSources/test_entry_point.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/test_entry_point~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/ApplyTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ApplyTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/BehaveTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/BehaveTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/ClientBuiltTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ClientBuiltTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/ComposerTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/GestureTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GestureTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/ImportTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ImportTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/LayoutTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LayoutTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/LinesTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinesTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/LinkTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LinkTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/LiveTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/LiveTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/MeasuredLookTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MeasuredLookTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/PlotTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PlotTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/ButtonTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ButtonTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/CardTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/CardTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/ChartTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ChartTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/ComposerDrawTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ComposerDrawTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/EmptyTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/EmptyTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/GlanceTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/GlanceTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/HeatTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/HeatTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/Kit.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/Kit~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/MediaTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MediaTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/MessageTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/MessageTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/NavTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/NavTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/PagesTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/PagesTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/RowTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RowTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/StepsTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StepsTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/TableTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TableTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/Render/ToastTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/ToastTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/RenderTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/RenderTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/SampleTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SampleTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/SchemeTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SchemeTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/SearchTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SearchTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/SimTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SimTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/SnapshotTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/SnapshotTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/StyleTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/StyleTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/TilesTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TilesTests~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/swift/Tests/BlocksTests/TimeTests.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests.dia",
+    "index-unit-output-path" : "/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/blocks/issue-417/out/Intermediates.noindex/Blocks.build/Debug/BlocksTests-p.build/Objects-normal/arm64/TimeTests~partial.swiftmodule"
+  }
+}

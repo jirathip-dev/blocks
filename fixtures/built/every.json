@@ -1340,6 +1340,88 @@
       "type": "table"
     },
     {
+      "columns": [
+        {
+          "id": "account",
+          "kind": "text",
+          "label": "Account"
+        },
+        {
+          "currency": "THB",
+          "id": "balance",
+          "kind": "money",
+          "label": "Balance"
+        },
+        {
+          "id": "trend",
+          "kind": "spark",
+          "label": "Last 6 months",
+          "tone": "ok"
+        }
+      ],
+      "fallback": {
+        "subtitle": "4 rows",
+        "title": "Balances"
+      },
+      "id": "trend",
+      "rows": [
+        {
+          "cells": {
+            "account": "Cash at bank",
+            "balance": 412300,
+            "trend": [
+              280,
+              310,
+              295,
+              350,
+              390,
+              412
+            ]
+          },
+          "id": "cash"
+        },
+        {
+          "cells": {
+            "account": "Receivables",
+            "balance": 126750,
+            "trend": [
+              160,
+              150,
+              171,
+              140,
+              131,
+              127
+            ]
+          },
+          "id": "ar"
+        },
+        {
+          "cells": {
+            "account": "Inventory",
+            "balance": 88000,
+            "trend": [
+              88,
+              88,
+              88,
+              88,
+              88,
+              88
+            ]
+          },
+          "id": "stock"
+        },
+        {
+          "cells": {
+            "account": "Owner loan",
+            "balance": 50000
+          },
+          "id": "loan"
+        }
+      ],
+      "title": "Balances",
+      "type": "table"
+    },
+    {
       "done": true,
       "fallback": {
         "title": "Stop 3 of 8"
@@ -1368,6 +1450,7 @@
     },
     {
       "chart": "combo",
+      "currency": "THB",
       "era": "be",
       "fallback": {
         "tap": {
@@ -1375,7 +1458,7 @@
         },
         "title": "Revenue and target"
       },
-      "format": "thb_m",
+      "format": "money",
       "id": "revenue",
       "selected": "2024-03",
       "series": [
@@ -1420,10 +1503,11 @@
     },
     {
       "chart": "combo",
+      "currency": "USD",
       "fallback": {
         "title": "Revenue plan"
       },
-      "format": "thb_m",
+      "format": "money",
       "id": "targets",
       "move": {
         "action": "plan.target",
@@ -3808,6 +3892,170 @@
         "min": 0,
         "unit": "kg"
       }
+    },
+    {
+      "expanded": {
+        "acts": [
+          {
+            "action": "stop",
+            "label": "Stop",
+            "tone": "bad",
+            "values": {
+              "thread": "t-42"
+            }
+          },
+          {
+            "label": "Open",
+            "tap": {
+              "thread": "t-42"
+            }
+          }
+        ],
+        "foot": "working · 3 tools",
+        "line": "cargo test -p orders"
+      },
+      "fallback": {
+        "subtitle": "Order sync",
+        "tap": {
+          "thread": "t-42"
+        },
+        "title": "Ana"
+      },
+      "figure": {
+        "avatar": "ana",
+        "state": "working"
+      },
+      "id": "turn",
+      "leading": {
+        "figure": {
+          "avatar": "ana",
+          "state": "working"
+        }
+      },
+      "medium": {
+        "acts": [
+          {
+            "label": "Open",
+            "tap": {
+              "thread": "t-42"
+            }
+          }
+        ],
+        "foot": "working · 3 tools",
+        "rows": [
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "orders",
+            "tap": {
+              "thread": "t-42"
+            },
+            "title": "Run the order tests",
+            "tone": "working",
+            "value": {
+              "since": "2026-11-25T09:41:00Z"
+            }
+          },
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "sync",
+            "tap": {
+              "thread": "t-43"
+            },
+            "title": "Read the sync log",
+            "tone": "working",
+            "value": {
+              "since": "2026-11-25T09:44:00Z"
+            }
+          }
+        ]
+      },
+      "small": {
+        "foot": "3 tools",
+        "line": "cargo test -p orders"
+      },
+      "subtitle": "Order sync",
+      "tap": {
+        "thread": "t-42"
+      },
+      "title": "Ana",
+      "tone": "working",
+      "trailing": {
+        "text": "ask",
+        "tone": "bad"
+      },
+      "type": "glance",
+      "value": {
+        "since": "2026-11-25T09:41:00Z"
+      }
+    },
+    {
+      "fallback": {
+        "tap": {
+          "thread": "t-40"
+        },
+        "title": "Needs you"
+      },
+      "figure": {
+        "state": "needs"
+      },
+      "id": "needs",
+      "medium": {
+        "foot": "2 threads wait",
+        "rows": [
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "orders",
+            "tap": {
+              "thread": "t-40"
+            },
+            "title": "Approve the deploy",
+            "tone": "needs",
+            "value": {
+              "since": "2026-11-25T09:30:00Z"
+            }
+          },
+          {
+            "figure": {
+              "state": "working"
+            },
+            "subtitle": "billing",
+            "tap": {
+              "thread": "t-39"
+            },
+            "title": "Pick a schema name",
+            "tone": "needs",
+            "value": {
+              "since": "2026-11-25T09:12:00Z"
+            }
+          }
+        ]
+      },
+      "small": {
+        "foot": "2 threads wait",
+        "line": "Approve the deploy"
+      },
+      "tap": {
+        "thread": "t-40"
+      },
+      "title": "Needs you",
+      "tone": "needs",
+      "type": "glance",
+      "value": 2
+    },
+    {
+      "fallback": {
+        "title": "Builds"
+      },
+      "id": "bare",
+      "title": "Builds",
+      "type": "glance",
+      "value": "4 running"
     }
   ],
   "fallback": {

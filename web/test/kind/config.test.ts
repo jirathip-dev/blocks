@@ -63,7 +63,7 @@ test("a slider's label follows the thumb with nothing sent, keeps a draft, and a
 
 test("a config draws every field as a settings row: name, one note, its control", () => {
   const e = render(settings(), ctx());
-  deepStrictEqual([e.className, e.dataset.block, e.dataset.id], ["form cfg b b-config", "config", "edgar"]);
+  deepStrictEqual([e.className, e.dataset.block, e.dataset.id], ["form cfg as-surface b b-config", "config", "edgar"]);
   const r = rows(e);
   deepStrictEqual(
     r.map((x) => x.className),
