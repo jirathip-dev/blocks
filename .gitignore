@@ -10,3 +10,6 @@ why.md
 shots/
 bench/dist/
 demo/egui/dist/
+out/
+DerivedData/
+*.xcresult
