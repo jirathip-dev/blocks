@@ -18,7 +18,7 @@ use std::collections::BTreeMap;
 use std::io::Write as _;
 use std::process::ExitCode;
 
-use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Severity};
+use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
 const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
@@ -180,9 +180,9 @@ fn check(args: &[String]) -> Result<bool, String> {
         }
     }
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
-    let mut found = theme::findings(&worn)?;
+    let mut found: Vec<Finding> = theme::findings(&worn)?.into_iter().chain(unlisted(&config)).collect();
     for fx in screens.values() {
-        for seen in guard::lint(&fx.screen, &kinds) {
+        for seen in guard::lint_for(&fx.screen, &kinds, config.handlers.as_deref()) {
             let rule = seen.rule.clone();
             found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
         }
@@ -200,6 +200,20 @@ fn check(args: &[String]) -> Result<bool, String> {
         outcome = guard::judge(&found, &held, &scope);
     }
     report(&f, &outcome)
+}
+
+fn unlisted(config: &guard::Config) -> Option<Finding> {
+    let seen = Seen {
+        rule: "guard/handlers-unlisted".into(),
+        at: "handlers".into(),
+        file: Some(files::CONFIG.into()),
+        ..Seen::default()
+    };
+    config
+        .handlers
+        .is_none()
+        .then(|| guard::finding(seen, files::CONFIG))
+        .flatten()
 }
 
 fn report(f: &Flags, outcome: &Outcome) -> Result<bool, String> {

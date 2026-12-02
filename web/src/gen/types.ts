@@ -110,7 +110,7 @@ export type Fold = { line: string; main?: FoldMain | null };
 
 export type FoldMain = { action: string; block?: string | null; label: string; value?: string | null; values?: Record<string, unknown> | null };
 
-export type Form = { action?: string | null; fields: Field[]; id?: string | null; more?: string | null; show?: Expr | null; submit?: Submit | null };
+export type Form = { action?: string | null; fields: Field[]; id?: string | null; live?: boolean | null; more?: string | null; show?: Expr | null; submit?: Submit | null };
 
 export type Gesture = { action: string; enabled?: Expr | null; name: string };
 

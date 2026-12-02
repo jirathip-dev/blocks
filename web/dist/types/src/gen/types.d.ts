@@ -441,6 +441,7 @@ export type Form = {
     action?: string | null;
     fields: Field[];
     id?: string | null;
+    live?: boolean | null;
     more?: string | null;
     show?: Expr | null;
     submit?: Submit | null;

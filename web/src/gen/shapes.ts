@@ -2670,6 +2670,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "live": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "more": {
         "type": [
           "string",
