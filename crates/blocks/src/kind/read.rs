@@ -22,6 +22,7 @@ pub(crate) fn read(markdown: &str) -> Vec<Part> {
             parts.push(Part::Code {
                 lang,
                 text: body.join("\n"),
+                fold: None,
             });
         } else if t.is_empty() {
             close(&mut open, &mut parts);

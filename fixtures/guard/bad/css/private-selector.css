@@ -1,3 +1,4 @@
 .b-card{color:var(--fg)}
-/* .b-nope{} */
+/* .b-nope{} .as-nope{} */
 .b-card__title, .b-card__nope{color:var(--fg)}
+.as-surface, .as-title-label{color:var(--fg)}

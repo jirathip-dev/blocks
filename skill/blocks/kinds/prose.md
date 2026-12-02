@@ -68,7 +68,8 @@ The Rust type `Prose`; in TS, `prose(fields: Prose)` from `web/src/gen/builders.
     {
       "part": "code",
       "lang": "rust",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()",
+      "fold": 3
     },
     {
       "part": "rule"

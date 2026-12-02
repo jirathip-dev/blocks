@@ -32,6 +32,32 @@ fn wrap(w: &mut W<'_>, tag: &str, all: &[Value]) {
     w.close(tag);
 }
 
+fn pre(w: &mut W<'_>, lang: &str, text: &str) {
+    w.open("pre", "", &[]);
+    w.el("code", lang, text);
+    w.close("pre");
+}
+
+fn code(w: &mut W<'_>, p: &Value) {
+    let lang = get(p, "lang").map(|l| format!("lang-{l}")).unwrap_or_default();
+    let text = shown(p.get("text"));
+    let lines: Vec<&str> = text.split('\n').collect();
+    let fold = p.get("fold").and_then(Value::as_u64).and_then(|n| usize::try_from(n).ok());
+    let Some((head, rest)) = fold
+        .and_then(|n| lines.split_at_checked(n))
+        .filter(|(_, rest)| !rest.is_empty())
+    else {
+        return pre(w, &lang, &text);
+    };
+    w.open("div", "pfolded", &[]);
+    pre(w, &lang, &head.join("\n"));
+    w.open("details", "", &[]);
+    w.el("summary", "pfold", &format!("Show all {} lines", lines.len()));
+    pre(w, &lang, &rest.join("\n"));
+    w.close("details");
+    w.close("div");
+}
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let busy: &[(&str, &str)] = if on(b, "streaming") { &[("aria-busy", "true")] } else { &[] };
     w.open_block("div", "prose", b, busy);
@@ -51,12 +77,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
                 }
                 w.close(tag);
             }
-            "code" => {
-                w.open("pre", "", &[]);
-                let lang = get(p, "lang").map(|l| format!("lang-{l}")).unwrap_or_default();
-                w.el("code", &lang, &shown(p.get("text")));
-                w.close("pre");
-            }
+            "code" => code(w, p),
             "rule" => w.raw("<hr>"),
             _ => {}
         }
