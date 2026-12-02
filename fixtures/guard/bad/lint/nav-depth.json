@@ -1,0 +1,75 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Orders",
+  "blocks": [
+    {
+      "type": "sidebar",
+      "id": "side",
+      "label": "main",
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Home",
+              "href": "#home"
+            },
+            {
+              "label": "Orders",
+              "href": "#orders",
+              "current": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "orders",
+      "header": "Orders",
+      "blocks": [
+        {
+          "type": "nav",
+          "id": "views",
+          "links": [
+            {
+              "label": "Open",
+              "href": "#open",
+              "current": true
+            },
+            {
+              "label": "Done",
+              "href": "#done"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "open",
+          "header": "Open",
+          "blocks": [
+            {
+              "type": "nav",
+              "id": "sort",
+              "links": [
+                {
+                  "label": "Newest",
+                  "href": "#newest",
+                  "current": true
+                },
+                {
+                  "label": "Oldest",
+                  "href": "#oldest"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "markdown": "Three orders wait to ship."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

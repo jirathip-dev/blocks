@@ -31,6 +31,7 @@ mod label_long;
 mod label_twice;
 mod level_blocks;
 mod motion;
+mod nav_depth;
 mod no_name;
 mod no_size;
 mod overflow;
@@ -93,6 +94,7 @@ pub static RULES: &[&Rule] = &[
     &label_twice::RULE,
     &level_blocks::RULE,
     &motion::RULE,
+    &nav_depth::RULE,
     &no_name::RULE,
     &no_size::RULE,
     &overflow::RULE,
@@ -141,6 +143,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     label_long::check,
     label_twice::check,
     level_blocks::check,
+    nav_depth::check,
     primary_twice::check,
     stream_no_id::check,
     summary_long::check,

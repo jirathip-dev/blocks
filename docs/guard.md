@@ -95,6 +95,14 @@ newest `guard` base's baselines record. A base with no
 `.blocks/guard.json` is adopting, and its first baselines are taken as written. When a pin move brings a rule newer
 than a fixture's baseline, `--tighten` may record that rule's findings once.
 
+## Screen rules
+
+The full rule table, generated, is the skill's `rules.md` (`blocks skill`). The navigation rule:
+
+| Rule | When | Fix |
+|---|---|---|
+| `lint/nav-depth` | a 3rd navigation level: a `nav` or `sidebar` (the kinds that count) in the panel beside another, itself beside a third, such as `sidebar > nav > nav`; 2 levels pass | keep 2 levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open` |
+
 ## In CI
 
 ```yaml
