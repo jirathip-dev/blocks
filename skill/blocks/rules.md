@@ -42,7 +42,7 @@ Guard version 7. A new error fails `blocks check`; a warning never fails.
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
 | `render/overlap` | error | 2 | two sibling blocks cover each other | Remove the app rule that positions the block; let the layout place it. |
 | `lint/primary-twice` | error | 1 | two primary buttons among one block's children, or one at the top of a screen that has done | Keep one primary action in a group; make the others `plain`. |
-| `css/private-selector` | error | 2 | an app selector names a `.b-` class that is no generated hook | Style a hook from the renderer contract (`.b-<kind>`, `.b-<kind>__<part>`, `[data-variant]`, `[data-tone]`). |
+| `css/private-selector` | error | 2 | an app selector names a `.b-` class that is no generated hook, or an `.as-` class that is no finish | Style a hook from the renderer contract (`.b-<kind>`, `.b-<kind>__<part>`, `.as-<finish>`, `[data-variant]`, `[data-tone]`). |
 | `css/raw-colour` | error | 2 | an app colour property set to anything but a scheme token (`var(--fg)`, `var(--card)`, …), `currentColor`, `transparent` or `inherit` | Use the scheme token for that role, or add the colour to the app's scheme so the gate checks it. |
 | `guard/seed-missing` | warn | 1 | a screen with a list has no `empty` fixture, or no `long` one | Add the fixture from the app's fixture writer. |
 | `explore/sent-differs` | error | 1 | the renderer sent other actions than the screen declares for the step | Send the action from the block that declares it; an app view posts through the `act` it is handed. |
@@ -2084,14 +2084,16 @@ Incorrect:
 
 ```css
 .b-card{color:var(--fg)}
-/* .b-nope{} */
+/* .b-nope{} .as-nope{} */
 .b-card__title, .b-card__nope{color:var(--fg)}
+.as-surface, .as-title-label{color:var(--fg)}
 ```
 
 Correct:
 
 ```css
 .b-card__title{color:var(--fg)}
+.as-surface, .as-title-label{color:var(--fg)}
 ```
 
 ### `css/raw-colour`
