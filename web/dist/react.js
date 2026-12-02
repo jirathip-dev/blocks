@@ -1134,10 +1134,11 @@ function config({ b, hooks: hooks4 }) {
   const [notes, setNotes] = useState10({});
   const save2 = (name, v) => {
     const a = b.action;
-    if (!a || v === "" || v === void 0) return;
+    if (!a || v === void 0) return;
+    const x = b.fields.find((f) => f.name === name);
     const say2 = (n) => setNotes((o) => ({ ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== name)), ...n ? { [name]: n } : null }));
     say2(["fn", "saving\u2026"]);
-    void live3.current.act({ action: a, block: b.id, values: { [name]: v } }).then((ok) => ok ? (say2(null), live3.current.put(name, void 0)) : say2(["fn err", "not saved"]));
+    void live3.current.act({ action: a, block: b.id, values: { [name]: v === "" && x?.type === "text" && x.keyboard === "number" ? null : v } }).then((ok) => ok ? (say2(null), live3.current.put(name, void 0)) : say2(["fn err", "not saved"]));
   };
   const commit = useRef8(save2);
   commit.current = save2;

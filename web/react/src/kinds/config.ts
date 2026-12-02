@@ -20,10 +20,11 @@ export function config({ b, hooks }: V<Form>) {
   const [notes, setNotes] = useState<Record<string, [string, string]>>({});
   const save = (name: string, v: unknown) => {
     const a = b.action;
-    if (!a || v === "" || v === undefined) return;
+    if (!a || v === undefined) return;
+    const x = b.fields.find((f) => f.name === name);
     const say = (n: [string, string] | null) => setNotes((o) => ({ ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== name)), ...(n ? { [name]: n } : null) }));
     say(["fn", "saving…"]);
-    void live.current.act({ action: a, block: b.id, values: { [name]: v } }).then((ok) => (ok ? (say(null), live.current.put(name, undefined)) : say(["fn err", "not saved"])));
+    void live.current.act({ action: a, block: b.id, values: { [name]: v === "" && x?.type === "text" && x.keyboard === "number" ? null : v } }).then((ok) => (ok ? (say(null), live.current.put(name, undefined)) : say(["fn err", "not saved"])));
   };
   const commit = useRef(save);
   commit.current = save;
