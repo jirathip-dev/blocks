@@ -31,7 +31,7 @@ harnesses (`docs/architecture/blocks/migration.md`). Install: `npm install @jira
 done`; the wrapper fetches the pinned gatekeeper (`.gatekeeper/config.toml`), so only the repo's toolchains are needed:
 Rust, node 24 and WebKit for the web gates. `./.gatekeeper/run list` names them; `--gate <id>` reruns one.
 
-- gatekeeper's packs: `core` (pin, arch-check on `.drover/arch.toml`, the line cap in `ci/cap.toml`, the rules file,
+- gatekeeper's packs: `core` (pin, arch-check on `.drover/arch.toml`, the rules file,
   actionlint, the dependency list in `.gatekeeper/deps.toml`), `rust` (fmt, clippy pedantic and the banned APIs, the
   lint floor and its fixtures, cargo-deny) and `ts` (tsc strict, oxlint, knip; their old findings in
   `.gatekeeper/baseline/`, which only shrinks)

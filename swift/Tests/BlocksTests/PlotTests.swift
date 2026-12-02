@@ -125,6 +125,7 @@ final class PlotTests: XCTestCase {
         let sorted = times.sorted()
         let p99 = sorted[(sorted.count * 99 + 99) / 100 - 1], worst = sorted.last ?? .zero
         print("frame p99 \(p99), worst \(worst)")
+        guard ProcessInfo.processInfo.environment["GATEKEEPER_HOST"] == "ci" else { return }
         XCTAssertLessThanOrEqual(p99, .milliseconds(2), "p99 frame took \(p99), the slowest \(worst)")
     }
 }

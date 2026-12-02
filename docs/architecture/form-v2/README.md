@@ -33,7 +33,7 @@ Decided (q2301): (1) one cap raise; (2) hours takes a break off, as the client a
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under `ci/cap.toml`: 16,464 of 19,000 today, 2,492 left after the
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 16,464 of 19,000 today, 2,492 left after the
 open PRs (`drover cap blocks`), and those were sized for the guard and React slices. The ten slices need about
 3,200 more: open question 1. A slice with a design stage is queued `--design`, and its mockups are drawn on the
 default look at 390 and 1440, light and dark.
