@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 7. A new error fails `blocks check`; a warning never fails.
+Guard version 8. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ Guard version 7. A new error fails `blocks check`; a warning never fails.
 | `lint/label-twice` | error | 1 | two buttons or acts in one group with one label and different actions | Rename one so that each says what it does. |
 | `lint/level-blocks` | warn | 1 | more than 12 blocks in one level, rows not counted | Group them into sections, or split the screen. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
+| `lint/nav-depth` | error | 8 | a 3rd navigation level: a `nav` or `sidebar` in the panel beside another, itself beside a third | Keep 2 navigation levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open`. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
@@ -1846,6 +1847,153 @@ Correct:
 
 ```css
 .b-card{transition:opacity .2s, transform .2s}
+```
+
+### `lint/nav-depth`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "label": "Home"
+            },
+            {
+              "current": true,
+              "href": "#orders",
+              "label": "Orders"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "sidebar"
+    },
+    {
+      "blocks": [
+        {
+          "id": "views",
+          "links": [
+            {
+              "current": true,
+              "href": "#open",
+              "label": "Open"
+            },
+            {
+              "href": "#done",
+              "label": "Done"
+            }
+          ],
+          "type": "nav"
+        },
+        {
+          "blocks": [
+            {
+              "id": "sort",
+              "links": [
+                {
+                  "current": true,
+                  "href": "#newest",
+                  "label": "Newest"
+                },
+                {
+                  "href": "#oldest",
+                  "label": "Oldest"
+                }
+              ],
+              "type": "nav"
+            },
+            {
+              "markdown": "Three orders wait to ship.",
+              "type": "text"
+            }
+          ],
+          "header": "Open",
+          "id": "open",
+          "type": "section"
+        }
+      ],
+      "header": "Orders",
+      "id": "orders",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Orders",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "label": "Home"
+            },
+            {
+              "current": true,
+              "href": "#orders",
+              "label": "Orders"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "sidebar"
+    },
+    {
+      "blocks": [
+        {
+          "id": "views",
+          "links": [
+            {
+              "current": true,
+              "href": "#open",
+              "label": "Open"
+            },
+            {
+              "href": "#done",
+              "label": "Done"
+            }
+          ],
+          "type": "nav"
+        },
+        {
+          "blocks": [
+            {
+              "markdown": "Three orders wait to ship.",
+              "type": "text"
+            }
+          ],
+          "header": "Open",
+          "id": "open",
+          "type": "section"
+        }
+      ],
+      "header": "Orders",
+      "id": "orders",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Orders",
+  "type": "screen"
+}
 ```
 
 ### `render/no-name`
