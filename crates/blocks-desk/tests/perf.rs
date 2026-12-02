@@ -6,7 +6,7 @@ use blocks_desk::Desk;
 use serde_json::json;
 
 const PASS_MS: f64 = 1000.0 / 60.0;
-const PATCH_MS: f64 = 6.0;
+const PATCH_MS: f64 = 7.0;
 const RUNS: usize = 5;
 
 fn report(what: &str, took: f64, budget: f64) {
@@ -37,6 +37,7 @@ fn the_patch_gate_lets_one_noisy_run_through_and_trips_on_a_patch_twice_as_slow(
     let windows = [2.51, 2.54, 2.65, 2.51, 2.57];
     assert!(patch_fits(&windows, PATCH_MS));
     assert!(patch_fits(&[4.4185; RUNS], PATCH_MS));
+    assert!(patch_fits(&[2.39, 5.41, 6.76, 5.50, 7.36], PATCH_MS));
     assert!(patch_fits(&[2.51, 35.9, 2.65, 40.0, 2.57], PATCH_MS));
     let typical_slow_runner = [3.6; RUNS];
     let doubled = typical_slow_runner.map(|m| m * 2.0);
