@@ -236,7 +236,7 @@ export type PageImage = { alt: string; height: number; src: string; width: numbe
 
 export type Pages = { fallback?: Fallback | null; file?: string | null; id?: string | null; note?: string | null; pages: PageImage[]; show?: Expr | null; title?: string | null };
 
-export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; items: Span[][]; ordered: boolean } | { part: "quote"; spans: Span[] } | { part: "code"; lang?: string | null; text: string } | { part: "rule" };
+export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; items: Span[][]; ordered: boolean } | { part: "quote"; spans: Span[] } | { part: "code"; fold?: number | null; lang?: string | null; text: string } | { part: "rule" };
 
 export type Pattern = "filled" | "email" | "url" | "number";
 
