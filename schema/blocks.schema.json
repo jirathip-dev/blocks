@@ -5640,6 +5640,14 @@
         },
         {
           "properties": {
+            "fold": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
             "lang": {
               "type": [
                 "string",

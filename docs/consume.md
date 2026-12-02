@@ -55,7 +55,9 @@ style.textContent = tiles + css(wear);
 - The tag is the version: `v<S>.<n>` needs the workspace `version` in `Cargo.toml` and `package.json`'s `version` at
   `<S>.<n>.0`, bumped together in the commit that is released; else `release.sh` tags nothing and fails, naming the
   version it wanted and each file's. The `package` gate fails a PR whose two versions disagree.
-- After the release, the same job publishes the tagged files: `npm publish --access public --provenance` (the committed
+- After the release, the tagging job starts the publish with `gh workflow run release.yml -f tag=<tag>`: crates.io
+  trusted publishing refuses a `workflow_run` run, so the publish runs as a `workflow_dispatch` of `release.yml`, with
+  no human step. It publishes the tagged files: `npm publish --access public --provenance` (the committed
   `web/dist`, no rebuild), then `cargo publish` of `blocks` and `blocks-cli` (`scripts/publish.sh`). Both registries
   take GitHub's OIDC token (trusted publishing); no publish token is stored. A version already on a registry is
   skipped with a log line. `blocks-desk`, `blocks-desktop` and `blocks-site` are not published.

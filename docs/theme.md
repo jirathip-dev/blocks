@@ -55,6 +55,12 @@ reduced motion turns the build-up off. A style.json's `type` is `default`, `mono
 the system serif (HTML: `theme::css` writes a `ui-serif` font stack on `:root`, no web font; SwiftUI: the `.serif`
 design). `fixtures/look/kinds.json` is the kinds page both harnesses draw to one tree.
 
+The style values land on finishes, never on a renderer's private names. The web tags each part with its finish's
+class: `.as-surface`, `.as-tint`, `.as-mark`, the `button` and `a.btn` elements for `button`, and `.as-<role>-label`
+for the label roles (`kind`, `header`, `group`, `section`, `title`, `button`, `chip`, `back`, `said`, `picked`,
+`screen`). These classes are public hooks an app's CSS may style, listed in
+`docs/architecture/blocks/renderers.md` section 2.
+
 ## Generated
 
 `just gen` writes the pair and the style values: `defaultPair` and `defaultStyle` in

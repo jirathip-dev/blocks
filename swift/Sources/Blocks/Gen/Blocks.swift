@@ -2232,10 +2232,12 @@ public struct PartQuote: Codable, Equatable, Sendable {
 }
 
 public struct PartCode: Codable, Equatable, Sendable {
+    public var fold: UInt32?
     public var lang: String?
     public var text: String
 
-    public init(lang: String? = nil, text: String) {
+    public init(fold: UInt32? = nil, lang: String? = nil, text: String) {
+        self.fold = fold
         self.lang = lang
         self.text = text
     }

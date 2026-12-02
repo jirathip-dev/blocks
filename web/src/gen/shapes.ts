@@ -4968,6 +4968,13 @@ export const defs: Record<string, Shape> = {
       },
       {
         "properties": {
+          "fold": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "lang": {
             "type": [
               "string",
