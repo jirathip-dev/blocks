@@ -359,7 +359,8 @@ fn render_hands_the_harness_one_plan_and_judges_what_it_saw() {
     assert_eq!(
         runs[0],
         serde_json::json!({ "name": "a", "screen": "screens/a.json", "size": "390x844", "css": ["app.css"],
-            "scripts": [], "kinds": [], "steps": [], "probes": true })
+            "scripts": [], "kinds": [], "steps": [], "probes": true,
+            "clock": { "now": "2026-01-01T09:00:00Z", "elapsed": 0 } })
     );
     r.write(
         "seen.json",
@@ -522,9 +523,9 @@ fn explore_finds_a_bad_answer_shrinks_it_and_its_steps_json_replays_the_same_way
     assert_eq!(
         read_json(&r, steps),
         serde_json::json!([
-            { "tap": { "id": "more" } }, { "shot": { "name": "step-1" } },
+            { "tap": { "id": "more" } }, { "clock": { "ms": 1000 } }, { "shot": { "name": "step-1" } },
             { "tap": { "id": "go" } }, { "answer": { "ops": [{ "op": "merge", "id": "gone", "fields": { "title": "x" } }] } },
-            { "shot": { "name": "step-2" } }
+            { "clock": { "ms": 1000 } }, { "shot": { "name": "step-2" } }
         ])
     );
     assert_eq!(read_json(&r, "answer.first")["screen"], "screens/bad.json");

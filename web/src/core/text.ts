@@ -1,3 +1,4 @@
+import { now } from "./clock.ts";
 import { isBlk } from "./tree.ts";
 
 const GLYPH: Record<string, string> = { working: "●", needs: "!", fail: "✗", done: "✓", merged: "✓", idle: "○" };
@@ -9,9 +10,9 @@ export const figured = (s: string) => ({ glyph: GLYPH[s] ?? "·", word: WORD[s] 
 
 /// `{since}` as an age, `{since, label}` its label with `{}` the age, `{until, label}` with `{rel}` the minutes left, else the value.
 export function value(v: unknown): string {
-  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - Date.now()) / 60000))}m`);
+  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - now()) / 60000))}m`);
   if (isBlk(v) && "since" in v) {
-    const s = Math.max(0, (Date.now() - Date.parse(String(v["since"]))) / 1000);
+    const s = Math.max(0, (now() - Date.parse(String(v["since"]))) / 1000);
     if (v["label"] != null) return String(v["label"]).replace("{}", s < 120 ? `${Math.floor(s)}s` : s < 7200 ? `${Math.floor(s / 60)}m` : s < 172800 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`);
     return s < 60 ? "now" : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h ${Math.floor(s / 60) % 60}m` : `${Math.floor(s / 86400)}d`;
   }

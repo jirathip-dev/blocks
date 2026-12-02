@@ -81,8 +81,8 @@ const picks = (name, steps, adapter, screen) => {
 
 test("a search in a live form sends only the newest text 250 ms after the last key, at once on Enter and on clear, in HTML and React", () => {
   const hub = JSON.parse(readFileSync(join(blocks, "screen-hub.json"), "utf8"));
-  const keys = [{ type: { id: "find", text: "o" } }, { wait: { ms: 100 } }, { type: { id: "find", text: "op" } }, { wait: { ms: 249 } }];
-  const rest = [{ wait: { ms: 1 } }, { type: { id: "find", text: "ops bkk", enter: true } }, { wait: { ms: 1000 } }, { tap: { id: "find" } }, { shot: { name: "cleared" } }];
+  const keys = [{ type: { id: "find", text: "o" } }, { clock: { ms: 100 } }, { type: { id: "find", text: "op" } }, { clock: { ms: 249 } }];
+  const rest = [{ clock: { ms: 1 } }, { type: { id: "find", text: "ops bkk", enter: true } }, { clock: { ms: 1000 } }, { tap: { id: "find" } }, { shot: { name: "cleared" } }];
   const sent = (q) => ({ screen: "hub", action: "find", block: "find", values: { q } });
   for (const adapter of ["html", "react"]) {
     const early = picks("typing", keys, adapter, hub);

@@ -250,7 +250,9 @@ export type PickerField = { checks?: Check[] | null; doc?: string | null; enable
 
 export type Plan = { banner?: string | null; out: string; runs: PlanRun[]; theme?: PlanTheme | null };
 
-export type PlanRun = { css: string[]; kinds: string[]; name: string; probes: boolean; screen: string; scripts: string[]; size: string; steps: Step[] };
+export type PlanClock = { elapsed?: number | null; now: string };
+
+export type PlanRun = { clock?: PlanClock | null; css: string[]; kinds: string[]; name: string; probes: boolean; screen: string; scripts: string[]; size: string; steps: Step[] };
 
 export type PlanTheme = { css: string; json: string };
 
@@ -334,7 +336,9 @@ export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap 
 
 export type Stat = { id?: string | null; items?: Tile[] | null; label?: string | null; show?: Expr | null; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value?: Shown | null };
 
-export type Step = { tap: StepOn } | { type: StepType } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide };
+export type Step = { tap: StepOn } | { type: StepType } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide } | { clock: StepClock };
+
+export type StepClock = { ms: number };
 
 export type StepFile = { field: string; handler: Handler; mime: string; name: string; size: number };
 

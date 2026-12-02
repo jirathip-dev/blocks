@@ -37,6 +37,14 @@ public struct DrawnIdList: Codable, Equatable, Sendable {
     }
 }
 
+extension PlanClock {
+    /// The time a snapshot is drawn at when its fixture names none: one fixed moment, never the wall clock.
+    public static let standard = PlanClock(now: "2026-01-01T09:00:00Z")
+
+    /// The moment the first shot is drawn at: `now`, then `elapsed` ms on.
+    public func start() throws -> Date { try Date(now, strategy: .iso8601) + Double(elapsed ?? 0) / 1000 }
+}
+
 /// Draws a screen with `ImageRenderer` at scale 2, runs scripted steps and checks the drawn tree.
 @MainActor
 public struct Snapshot {
@@ -44,6 +52,7 @@ public struct Snapshot {
     private let size: CGSize
     private var look: Look
     private var banner: String?
+    private var clock = PlanClock.standard
     private var wraps: [@MainActor (AnyView) -> AnyView] = []
 
     public init(_ screen: Block, size: CGSize = CGSize(width: 390, height: 844), look: Look = Look(still: true)) {
@@ -81,6 +90,13 @@ public struct Snapshot {
         return copy
     }
 
+    /// Draws at `clock`: its `now`, then `elapsed` ms on, in place of the standard fixed time.
+    public func clocked(_ clock: PlanClock) -> Self {
+        var copy = self
+        copy.clock = clock
+        return copy
+    }
+
     /// The harness's test island: it draws its props and sends them back as `echo` each time it gets them.
     public static let echo: IslandDraw = { props, send in
         send("echo", props.fields)
@@ -97,7 +113,7 @@ public struct Snapshot {
         let checks = check ? Check(expect: expect, ids: ids, measure: measure, width: size.width, look: look) : nil
         let clock = ContinuousClock()
         let start = clock.now
-        var run = try Run(screen, check: checks, draw: draw)
+        var run = try Run(screen, now: self.clock.start(), check: checks, draw: draw)
         let paint = ms(clock.now - start)
         for step in steps {
             let begun = clock.now
@@ -112,6 +128,7 @@ public struct Snapshot {
             case .refuse(let refuse): run.refuse(refuse)
             case .file(let f): try run.file(f)
             case .slide(let s): try run.slide(s)
+            case .clock(let tick): run.tick(tick.ms)
             case .unknown(let value): run.unknown(value)
             }
             run.out.times.append(ms(clock.now - begun))
@@ -140,7 +157,7 @@ public struct Snapshot {
             BlocksView(run.screen, source: .core, state: run.edits).padding(BlocksView.inset)
                 .frame(width: size.width, height: size.height, alignment: .topLeading))
         for wrap in wraps { view = wrap(view) }
-        let root = view.opened(run.opened).fileRows(run.picks.rows).onFile { _, about in FileRef(about.name) }.islands(["x-echo": Self.echo]).hearsIslands { seen.heard[$0] = ($1, $2) }.reportsBlocks().background(look.palette.background).environment(\.look, look)
+        let root = view.opened(run.opened).fileRows(run.picks.rows).onFile { _, about in FileRef(about.name) }.islands(["x-echo": Self.echo]).hearsIslands { seen.heard[$0] = ($1, $2) }.reportsBlocks().background(look.palette.background).environment(\.look, look).environment(\.fixedNow, run.now)
             .environment(\.colorScheme, look.palette.dark ? .dark : .light)
             .overlayPreferenceValue(DrawnBlocks.self) { blocks in
                 GeometryReader { proxy in seen.keep(blocks, proxy) }
