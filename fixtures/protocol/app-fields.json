@@ -1,0 +1,128 @@
+{
+  "why": "an app block's own fields that share a walked name keep their values when an op walks past them",
+  "v": 1,
+  "steps": [
+    {
+      "hello": {
+        "v": 1,
+        "sid": "s1",
+        "epoch": "e1",
+        "keys": 16
+      },
+      "outdated": null
+    },
+    {
+      "open": "/screens/queue"
+    },
+    {
+      "sent": [
+        {
+          "k": "/screens/queue"
+        }
+      ],
+      "synced": {
+        "keys": [
+          {
+            "k": "/screens/queue",
+            "rev": 1,
+            "screen": {
+              "type": "screen",
+              "id": "s",
+              "title": "Queue",
+              "blocks": [
+                {
+                  "type": "board",
+                  "id": "a",
+                  "title": "A",
+                  "fallback": {
+                    "title": "Board"
+                  },
+                  "rows": 12,
+                  "blocks": "own",
+                  "items": 3
+                },
+                {
+                  "type": "list",
+                  "id": "l",
+                  "rows": [
+                    {
+                      "type": "row",
+                      "id": "b",
+                      "title": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "took": [
+        "replaced"
+      ]
+    },
+    {
+      "frame": {
+        "k": "/screens/queue",
+        "from": 1,
+        "rev": 2,
+        "ops": [
+          {
+            "op": "insert",
+            "into": "l",
+            "after": "b",
+            "block": {
+              "type": "row",
+              "id": "c",
+              "title": "C"
+            }
+          },
+          {
+            "op": "remove",
+            "id": "b"
+          }
+        ]
+      },
+      "took": "patched"
+    },
+    {
+      "have": [
+        {
+          "k": "/screens/queue",
+          "rev": 2
+        }
+      ]
+    }
+  ],
+  "screens": {
+    "/screens/queue": {
+      "type": "screen",
+      "id": "s",
+      "title": "Queue",
+      "blocks": [
+        {
+          "type": "board",
+          "id": "a",
+          "title": "A",
+          "fallback": {
+            "title": "Board"
+          },
+          "rows": 12,
+          "blocks": "own",
+          "items": 3
+        },
+        {
+          "type": "list",
+          "id": "l",
+          "rows": [
+            {
+              "type": "row",
+              "id": "c",
+              "title": "C"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
