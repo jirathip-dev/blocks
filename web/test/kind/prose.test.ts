@@ -36,8 +36,9 @@ before(async () => {
   page = await browser.newPage();
   await page.route("**/*", (r) => {
     const p = r.request().url().slice(BASE.length);
-    if (p === "") return r.fulfill({ body: '<!doctype html><meta charset=utf-8><body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>', contentType: "text/html" });
+    if (p === "") return r.fulfill({ body: '<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>', contentType: "text/html" });
     if (p === "blocks.js") return r.fulfill({ body: read("../../dist/blocks.js"), contentType: "text/javascript" });
+    if (p === "blocks.css") return r.fulfill({ body: read("../../dist/blocks.css"), contentType: "text/css" });
     return r.fulfill({ status: 404 });
   });
   await page.goto(BASE);
@@ -96,4 +97,34 @@ test("a message draws its time beside the name, omits it unset, and a repeat spe
     [true, "Scoutagent14:33", "14:33"],
     [false, "Miraagent", null],
   ]);
+});
+
+test("a code part with fold 3 shows 3 of its 5 lines and one control that opens all 5 in place, kept open on a repaint; 3 lines draw no control", async () => {
+  const code = (text) => ({ part: "code", lang: "sh", text, fold: 3 });
+  const five = "1\n2\n3\n4\n5";
+  const got = await page.evaluate(async (screen) => {
+    const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: window.B.plain, store: { get: () => null, put: () => {} }, held: new Map() };
+    const root = document.getElementById("root");
+    const look = () => {
+      const p = root.querySelector('[data-id="p"]');
+      const shown = [...p.querySelectorAll("summary")].filter((e) => e.getClientRects().length > 0);
+      return { text: p.innerText.trim(), controls: shown.map((e) => e.textContent) };
+    };
+    root.replaceChildren(window.B.render(screen, ctx));
+    const shut = look();
+    const more = root.querySelector('[data-id="p"] details');
+    const toggled = new Promise((r) => more.addEventListener("toggle", r, { once: true }));
+    more.querySelector("summary").click();
+    await toggled;
+    const opened = look();
+    root.replaceChildren(window.B.render(screen, ctx));
+    return { shut, opened, repainted: look() };
+  }, thread([{ type: "prose", id: "p", parts: [code(five)] }]));
+  deepStrictEqual(got.shut, { text: "1\n2\n3\nShow all 5 lines", controls: ["Show all 5 lines"] });
+  deepStrictEqual(got.opened, { text: five, controls: [] });
+  deepStrictEqual(got.repainted, got.opened);
+  const short = await grown(thread([{ type: "prose", id: "p", parts: [code("1\n2\n3")] }]), []);
+  ok(!short.html.includes("summary") && short.html.includes("1\n2\n3"), short.html);
+  const streamed = await grown(thread([{ type: "prose", id: "p", parts: [code("1\n2\n3")], streaming: true }]), [[{ op: "append", id: "p", text: "\n4" }]]);
+  ok(streamed.same && streamed.html.includes("Show all 4 lines"), streamed.html);
 });

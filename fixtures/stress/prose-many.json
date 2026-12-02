@@ -47,9 +47,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -100,9 +101,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -153,9 +155,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -206,9 +209,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -259,9 +263,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -312,9 +317,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -365,9 +371,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -418,9 +425,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -471,9 +479,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -524,9 +533,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -577,9 +587,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -630,9 +641,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -683,9 +695,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -736,9 +749,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -789,9 +803,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -842,9 +857,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -895,9 +911,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -948,9 +965,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1001,9 +1019,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1054,9 +1073,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1107,9 +1127,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1160,9 +1181,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1213,9 +1235,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1266,9 +1289,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1319,9 +1343,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1372,9 +1397,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1425,9 +1451,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1478,9 +1505,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1531,9 +1559,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1584,9 +1613,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1637,9 +1667,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1690,9 +1721,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"
@@ -1743,9 +1775,10 @@
       ]
     },
     {
+      "fold": 3,
       "lang": "rust",
       "part": "code",
-      "text": "Row::new(\"a\")"
+      "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
     },
     {
       "part": "rule"

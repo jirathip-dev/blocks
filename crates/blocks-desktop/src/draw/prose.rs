@@ -1,11 +1,11 @@
 use std::time::Duration;
 
 use blocks::{Part, Prose, Span};
-use egui::{vec2, Align, Color32, Layout, Frame, RichText, ScrollArea, Sense, Stroke, TextStyle, Ui};
+use egui::{vec2, Align, Button, Color32, Frame, Id, Layout, RichText, ScrollArea, Sense, Stroke, TextStyle, Ui};
 
-use crate::bidi;
 use crate::cx::{Cx, Draw};
 use crate::look::{Look, MARK};
+use crate::{act, bidi};
 
 pub(super) const DRAW: Option<Draw<Prose>> = Some(draw);
 
@@ -17,7 +17,10 @@ fn draw(b: &Prose, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     let last = b.parts.len().checked_sub(1);
     for (i, p) in b.parts.iter().enumerate() {
-        part(p, i, ui, look, streaming && Some(i) == last);
+        let key =
+            b.id.as_deref()
+                .map_or_else(|| ui.scope_id().with(("fold", i)), |id| Id::unique(("fold", id, i)));
+        part(p, (i, key), ui, cx, streaming && Some(i) == last);
     }
     match b.parts.last() {
         None | Some(Part::Rule) if streaming => caret(ui, look),
@@ -28,7 +31,8 @@ fn draw(b: &Prose, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
-fn part(p: &Part, at: usize, ui: &mut Ui, look: &Look, end: bool) {
+fn part(p: &Part, at: (usize, Id), ui: &mut Ui, cx: &mut Cx<'_>, end: bool) {
+    let look = cx.look;
     match p {
         Part::Heading { level, spans: s } => {
             let style = if *level <= 2 {
@@ -58,7 +62,22 @@ fn part(p: &Part, at: usize, ui: &mut Ui, look: &Look, end: bool) {
             let x = rect.left() + MARK / 2.0;
             ui.painter().vline(x, rect.y_range(), Stroke::new(MARK, look.line(ui)));
         }
-        Part::Code { text, .. } => code(text, at, ui, look, end),
+        Part::Code { text, fold, .. } => {
+            let lines = text.split('\n').count();
+            let shut = fold
+                .and_then(|n| usize::try_from(n).ok())
+                .filter(|n| lines > *n && !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
+            let Some(n) = shut else {
+                return code(text, at.0, ui, look, end);
+            };
+            let head: Vec<&str> = text.split('\n').take(n).collect();
+            code(&head.join("\n"), at.0, ui, look, false);
+            let more = Button::new(bidi::text(ui, format!("Show all {lines} lines")));
+            if act::press(ui, cx, None, more) {
+                ui.data_mut(|d| d.insert_temp(at.1, true));
+                ui.ctx().request_repaint();
+            }
+        }
         Part::Rule => {
             ui.separator();
         }

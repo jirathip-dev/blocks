@@ -5897,6 +5897,13 @@ var defs = {
       },
       {
         "properties": {
+          "fold": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "lang": {
             "type": [
               "string",

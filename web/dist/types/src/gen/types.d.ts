@@ -863,6 +863,7 @@ export type Part = {
     spans: Span[];
 } | {
     part: "code";
+    fold?: number | null;
     lang?: string | null;
     text: string;
 } | {
