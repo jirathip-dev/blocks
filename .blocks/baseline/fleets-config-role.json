@@ -1,6 +1,14 @@
 {
-  "guard": 2,
+  "guard": 7,
   "known": [
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#role-rev/section~2/list~0/row~0"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#role-rev/section~2/list~0/row~1"
+    },
     {
       "rule": "render/clipped-text",
       "at": "screen#role-rev/section~1/list#accounts/row#A"

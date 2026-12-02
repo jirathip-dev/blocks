@@ -1,0 +1,33 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Lanes",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "lanes",
+      "rows": [
+        {
+          "type": "row",
+          "id": "lane",
+          "title": "impl 415",
+          "accessory": "chevron",
+          "tap": {
+            "action": ""
+          },
+          "menu": [
+            {
+              "label": "Retire",
+              "action": "retire-lane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "id": "approve",
+      "label": "Approve"
+    }
+  ]
+}
