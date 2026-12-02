@@ -56,7 +56,7 @@ box, the smallest the supported devices hand out, and nothing may draw outside i
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under `ci/cap.toml`: 26,740 of 44,000 at `d79ce47` (`drover cap
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 26,740 of 44,000 at `d79ce47` (`drover cap
 blocks`). The three are commits of this issue's one PR: its acceptance list holds all of them, and S2 cannot be
 reviewed without S1's types.
 

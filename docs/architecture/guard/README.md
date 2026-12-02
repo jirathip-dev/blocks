@@ -19,7 +19,7 @@ Decided (q2269): one cap raise to 19,000 before G2; cooee's SwiftUI render night
 | `shapes.md` | the files in an app, the data shapes (finding, ignore, baseline, outcome, config, plan, seen), the answerer protocol, SARIF |
 | `boundaries.md` | which module may call which and what enforces it; two statecharts (a finding through the ratchet, an explore walk) |
 | `hook.md` | the contract for drover's `turn done` hook: what it runs, what comes back. The drover issue links this page |
-| `slices.md` | the issues to file, in order, with line budgets against `ci/cap.toml` |
+| `slices.md` | the issues to file, in order, with line budgets against the old repo-wide line cap (removed in #414) |
 
 ## Where each ask is answered
 

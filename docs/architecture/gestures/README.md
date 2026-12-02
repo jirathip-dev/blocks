@@ -47,7 +47,7 @@ the app         answers with ops: the item is drawn from the data            (co
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under `ci/cap.toml`: 19,497 of 23,000 at staging `95bafad`, 3,245
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 19,497 of 23,000 at staging `95bafad`, 3,245
 left after the open PRs (`drover cap blocks`), which the queued desktop, guard, react and form slices also need.
 The numbers below are estimates from the size of `table`, `lines` and `steps` in each renderer.
 

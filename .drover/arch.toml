@@ -1,5 +1,5 @@
 frozen = [
-    ".github/workflows/swift.yml", "ci/cap.toml", "crates/blocks/src/site/views.rs", "docs/schema.md",
+    ".github/workflows/swift.yml", "crates/blocks/src/site/views.rs", "docs/schema.md",
     "swift/Sources/BlocksUI/Blocks.swift", "swift/Sources/BlocksUI/BlockCards.swift", "swift/Sources/BlocksUI/BlockLeaves.swift",
     "swift/Sources/BlocksUI/BlockRows.swift", "swift/Sources/BlocksUI/BlockFields.swift", "swift/Sources/BlocksUI/Components.swift",
     "web/src/blocks.css", "web/src/render/index.ts", "web/test/render.test.ts", "crates/blocks/tests/theme.rs",
@@ -62,10 +62,6 @@ shared = [
 
 [[collect]]
 dir = ".gatekeeper/gates"
-glob = "*.toml"
-
-[[collect]]
-dir = "ci/cap.d"
 glob = "*.toml"
 
 [[collect]]

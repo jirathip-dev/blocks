@@ -35,7 +35,7 @@ The screen is data in both: a tree of typed blocks that is checked, then drawn.
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under `ci/cap.toml`. The cap is 19,000 (#120); the seven slices
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414). The cap is 19,000 (#120); the seven slices
 need about 1,400, and one more raise, sized by `drover cap`, lands before R5 (q2271). R2's move of `codegen.rs` into
 the `codegen/` folder is one slice shared with #79's G1, filed once.
 
