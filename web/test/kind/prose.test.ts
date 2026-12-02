@@ -112,8 +112,10 @@ test("a code part with fold 3 shows 3 of its 5 lines and one control that opens 
     };
     root.replaceChildren(window.B.render(screen, ctx));
     const shut = look();
-    root.querySelector('[data-id="p"] summary').click();
-    await new Promise((r) => setTimeout(r, 0));
+    const more = root.querySelector('[data-id="p"] details');
+    const toggled = new Promise((r) => more.addEventListener("toggle", r, { once: true }));
+    more.querySelector("summary").click();
+    await toggled;
     const opened = look();
     root.replaceChildren(window.B.render(screen, ctx));
     return { shut, opened, repainted: look() };
