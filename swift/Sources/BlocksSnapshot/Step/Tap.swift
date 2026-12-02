@@ -9,6 +9,10 @@ extension Run {
             opened.formSymmetricDifference([on.id])
             return redraw()
         }
+        if block?.type == "prose", let at = block?.list("parts").firstIndex(where: Self.folded) {
+            opened.formSymmetricDifference(["fold:\(on.id):\(at)"])
+            return redraw()
+        }
         let names = Set(block?.list("fields").compactMap { $0.string("name") } ?? [])
         let off = Behaviour(json, state: state).disabled.contains(on.id) || picks.waits(names)
         let sets = (try? block?["tap"]?["set"]?.decode([SetState].self)) ?? []
@@ -25,5 +29,10 @@ extension Run {
             out.dropped.append("tap \(on.id)")
         }
         if !off, !set.isEmpty { redraw() }
+    }
+
+    private static func folded(_ part: JSONValue) -> Bool {
+        guard let fold = part["fold"]?.number else { return false }
+        return Double((part.string("text") ?? "").split(separator: "\n", omittingEmptySubsequences: false).count) > fold
     }
 }

@@ -6,3 +6,9 @@
 .prose[aria-busy=true]:empty::before{margin-left:0}
 @media (prefers-reduced-motion:no-preference){.prose[aria-busy=true]>:is(p,h1,h2,h3,h4,h5,h6,blockquote):last-child::after,.prose[aria-busy=true]>pre:last-child>code::after,.prose[aria-busy=true]>:is(ul,ol):last-child>li:last-child::after,.prose[aria-busy=true]:empty::before{animation:b-caret calc(var(--build) * 5 * var(--motion,1)) steps(1) infinite}}
 @keyframes b-caret{50%{opacity:0}}
+.pfolded>pre,.pfolded>details>pre{margin:0}
+.pfolded{margin:var(--s3) 0}
+.pfold{display:flex;align-items:center;min-height:var(--hit);color:var(--l);cursor:pointer}
+.pfolded>details[open]>summary{display:none}
+.pfolded>details>pre{padding-top:0}
+.pfolded:has(>details[open])>pre{padding-bottom:0}

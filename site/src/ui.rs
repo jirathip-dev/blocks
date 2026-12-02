@@ -155,5 +155,6 @@ pub fn listing(lang: &str, text: &str) -> Part {
     Part::Code {
         lang: Some(lang.into()),
         text: text.into(),
+        fold: None,
     }
 }

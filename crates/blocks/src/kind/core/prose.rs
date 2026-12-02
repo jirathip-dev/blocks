@@ -38,6 +38,8 @@ pub enum Part {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         lang: Option<String>,
         text: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        fold: Option<u32>,
     },
     Rule,
 }
@@ -122,7 +124,8 @@ pub(super) fn sample() -> Vec<Block> {
         },
         Part::Code {
             lang: Some("rust".into()),
-            text: "Row::new(\"a\")".into(),
+            text: "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()".into(),
+            fold: Some(3),
         },
         Part::Rule,
     ]);

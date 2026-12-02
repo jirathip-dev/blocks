@@ -4,6 +4,7 @@ import SwiftUI
 internal struct ProseBlock: View {
     @Environment(\.look) private var look
     @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.folds) private var folds
     internal let block: Prose
 
     internal var body: some View {
@@ -25,7 +26,7 @@ internal struct ProseBlock: View {
         let inline = block.parts.last.map(\.holdsText) ?? false
         return VStack(alignment: .leading, spacing: 12) {
             ForEach(Array(block.parts.enumerated()), id: \.offset) { index, part in
-                self.part(part, caret: index == last ? caret : nil)
+                self.part(part, at: index, caret: index == last ? caret : nil)
             }
             if let caret, !inline { Text(Scale.caret).ui(Scale.title, .regular, look).foregroundStyle(caret) }
         }
@@ -36,7 +37,7 @@ internal struct ProseBlock: View {
     }
 
     @ViewBuilder
-    private func part(_ part: Part, caret: Color?) -> some View {
+    private func part(_ part: Part, at index: Int, caret: Color?) -> some View {
         let palette = look.palette
         switch part {
         case .heading(let heading):
@@ -56,15 +57,31 @@ internal struct ProseBlock: View {
             Spans(spans: quote.spans, caret: caret).ui(15, .regular, look).padding(.leading, 12)
                 .overlay(alignment: .leading) { Rectangle().fill(palette.foreground).frame(width: 3) }
         case .code(let code):
-            Text(Spans.caret(AttributedString(code.text), caret)).font(.system(size: 13, design: .monospaced))
-                .frame(maxWidth: .infinity, alignment: .leading).padding(12).background(palette.background)
-                .overlay(alignment: .topTrailing) {
-                    Text(code.lang ?? "").ui(11, .regular, look).foregroundStyle(palette.mute).padding(6)
+            let key = "fold:\(block.id ?? ""):\(index)"
+            let lines = code.text.split(separator: "\n", omittingEmptySubsequences: false)
+            if let fold = code.fold.map(Int.init), lines.count > fold, !folds.open.contains(key) {
+                VStack(alignment: .leading, spacing: Scale.pad) {
+                    self.code(lines.prefix(fold).joined(separator: "\n"), lang: code.lang, caret: nil)
+                    Button("Show all \(lines.count) lines") { folds.flip(key) }.ui(Token.fs, .regular, look)
+                        .foregroundStyle(palette.foreground).frame(minHeight: 44)
                 }
+            } else {
+                self.code(code.text, lang: code.lang, caret: caret)
+            }
         case .rule: Rectangle().fill(palette.edge).frame(height: 1)
         case .para(let para): Spans(spans: para.spans, caret: caret).ui(15, .regular, look)
         case .unknown: Spans(spans: []).ui(15, .regular, look)
         }
+    }
+}
+
+extension ProseBlock {
+    private func code(_ text: String, lang: String?, caret: Color?) -> some View {
+        Text(Spans.caret(AttributedString(text), caret)).font(.system(size: 13, design: .monospaced))
+            .frame(maxWidth: .infinity, alignment: .leading).padding(12).background(look.palette.background)
+            .overlay(alignment: .topTrailing) {
+                Text(lang ?? "").ui(11, .regular, look).foregroundStyle(look.palette.mute).padding(6)
+            }
     }
 }
 
