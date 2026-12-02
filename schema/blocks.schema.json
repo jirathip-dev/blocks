@@ -489,7 +489,7 @@
         },
         {
           "$ref": "#/$defs/Form",
-          "description": "Settings as fields: the form kind under its settings name.",
+          "description": "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only.",
           "properties": {
             "type": {
               "const": "config",
@@ -2858,6 +2858,12 @@
         "id": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "live": {
+          "type": [
+            "boolean",
             "null"
           ]
         },

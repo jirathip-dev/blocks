@@ -1083,14 +1083,16 @@ public struct Form: Codable, Equatable, Sendable {
     public var action: String?
     public var fields: [Field]
     public var id: String?
+    public var live: Bool?
     public var more: String?
     public var show: Expr?
     public var submit: Submit?
 
-    public init(action: String? = nil, fields: [Field], id: String? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
+    public init(action: String? = nil, fields: [Field], id: String? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
         self.action = action
         self.fields = fields
         self.id = id
+        self.live = live
         self.more = more
         self.show = show
         self.submit = submit
