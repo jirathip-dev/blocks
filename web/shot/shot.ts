@@ -4,18 +4,17 @@ import { webkit } from "playwright";
 import { native } from "../src/gen/kinds.ts";
 import { native as drawn } from "../react/src/view.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
-import { tiles, css as wear } from "../src/theme.ts";
 import { tree } from "../src/core/tree.ts";
 import { at, blocks } from "./at.ts";
 import { leaks, pick } from "./file.ts";
 import { slide } from "./slide.ts";
 import { gesture } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
+import { worn } from "./worn.ts";
 
 const BASE = "http://blocks.test/";
 const BUDGET_MS = 16.7;
 const dist = (f) => readFileSync(new URL(`../dist/${f}`, import.meta.url));
-const LOOK = `${tiles}${wear(defaultPair.light)}@media (prefers-color-scheme: dark){${wear(defaultPair.dark)}}html{color:var(--fg)}`;
 const ECHO = `customElements.define("x-echo", class extends HTMLElement {
   set props(p) { this.textContent = JSON.stringify(p); this.dispatchEvent(new CustomEvent("blocks-event", { bubbles: true, detail: { name: "echo", values: p } })); }
 });`;
@@ -117,8 +116,8 @@ const patched = (patch) => {
   return { longest_patch_ms: sorted.at(-1), p99_patch_ms: sorted[Math.ceil(sorted.length * 0.99) - 1] };
 };
 
-/// Draws `screen` in WebKit in `scheme`, runs `steps`, and gives each shot's PNG and tree, the report, what the probes saw, the failed checks and, with `look`, each shot's whole page and its finishes' rects.
-export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser }) {
+/// Draws `screen` in WebKit in `scheme`, wearing a plan's `theme` and `banner`, runs `steps`, and gives each shot's PNG and tree, the report, what the probes saw, the failed checks and, with `look`, each shot's whole page and its finishes' rects.
+export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner }) {
   const [width, height] = size.split("x").map(Number);
   const own = browser ?? (await webkit.launch());
   const page = await own.newPage({ viewport: { width, height }, colorScheme: scheme });
@@ -129,7 +128,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       if (p === "") return r.fulfill({ body: PAGE(css, scripts, adapter), contentType: "text/html" });
       if (p.startsWith("js/")) return r.fulfill({ body: readFileSync(scripts[Number(p.slice(3))]), contentType: "text/javascript" });
       if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
-      if (p === "look.css") return r.fulfill({ body: LOOK, contentType: "text/css" });
+      if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
       if (p.startsWith("css/")) return r.fulfill({ body: readFileSync(css[Number(p.slice(4))]), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
       return r.fulfill({ status: 404 });

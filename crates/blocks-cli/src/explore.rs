@@ -13,6 +13,7 @@ use serde_json::Value;
 
 use super::draw;
 use crate::files::{self, Fixture};
+use crate::theme::Worn;
 
 const BUDGET: usize = 30;
 const TRIES: usize = 40;
@@ -128,7 +129,7 @@ struct Drawn<'a> {
     file: String,
 }
 
-fn harness(config: &Config, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, String> {
+fn harness(config: &Config, worn: &Worn, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, String> {
     let runs: Vec<Run> = walks
         .iter()
         .map(|d| Run {
@@ -143,7 +144,7 @@ fn harness(config: &Config, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, 
         })
         .collect();
     let mut seen: Vec<(String, Seen)> = vec![];
-    for s in draw::draw(config, &runs, out)? {
+    for s in draw::draw(config, worn, &runs, out)? {
         seen.push((s.run.clone().unwrap_or_default(), s));
     }
     for i in 0..config.harness.len() {
@@ -170,6 +171,7 @@ fn harness(config: &Config, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, 
 
 pub(crate) fn run(
     config: &Config,
+    worn: &Worn,
     screens: &BTreeMap<String, Fixture>,
     (run_seed, minutes, render): (u64, Option<u64>, bool),
     out: &mut Vec<Finding>,
@@ -227,7 +229,7 @@ pub(crate) fn run(
             });
         }
         if render && !drawn.is_empty() {
-            found.extend(harness(config, &drawn, OUT)?);
+            found.extend(harness(config, worn, &drawn, OUT)?);
         }
         if until.is_none_or(|u| Instant::now() >= u) || stuck.len() == screens.len() {
             break;
@@ -241,6 +243,7 @@ pub(crate) fn run(
 
 pub(crate) fn replay(
     config: &Config,
+    worn: &Worn,
     screens: &BTreeMap<String, Fixture>,
     file: &str,
     render: bool,
@@ -269,7 +272,7 @@ pub(crate) fn replay(
             sent: w.sent,
             file,
         };
-        found.extend(harness(config, &[d], "shots/replay")?);
+        found.extend(harness(config, worn, &[d], "shots/replay")?);
     }
     Ok((name.into(), found))
 }

@@ -1,11 +1,14 @@
 mod draw;
 mod eval;
 mod explore;
+mod fetch;
 mod files;
 mod new;
 mod read;
 mod skill;
 mod skill_eval;
+mod sum;
+mod theme;
 
 mod gen {
     pub(crate) mod skill;
@@ -17,7 +20,7 @@ use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Severity};
 
-const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks skill --to <dir> | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default)]
 enum Format {
@@ -99,6 +102,7 @@ fn run(args: &[String]) -> Result<bool, String> {
     match args.split_first() {
         Some((cmd, rest)) if cmd == "check" => check(rest),
         Some((cmd, rest)) if cmd == "skill" => skill::run(rest),
+        Some((cmd, rest)) if cmd == "theme" => theme::run(rest),
         Some((cmd, rest)) if cmd == "new" => new::run(rest),
         Some((cmd, rest)) if cmd == "read" => read::run(rest),
         Some((cmd, [flag, rest @ ..])) if cmd == "eval" && flag == "--skill" => skill_eval::run(rest),
@@ -120,16 +124,17 @@ fn prompt(file: &str) -> Result<bool, String> {
 fn check(args: &[String]) -> Result<bool, String> {
     let f = flags(args)?;
     let config = files::config()?;
+    let worn = theme::load(&config)?;
     let mut scope = Scope {
         rendered: f.render,
         ..Scope::default()
     };
     let mut screens = files::screens(&config, &mut scope.skipped)?;
     if !f.shot.is_empty() {
-        return write(f.out.as_ref(), &draw::shots(&config, &screens, &f.shot)?).map(|()| true);
+        return write(f.out.as_ref(), &draw::shots(&config, &worn, &screens, &f.shot)?).map(|()| true);
     }
     if let Some(file) = &f.replay {
-        let (name, found) = explore::replay(&config, &screens, file, f.render)?;
+        let (name, found) = explore::replay(&config, &worn, &screens, file, f.render)?;
         scope
             .fixtures
             .extend(screens.get(&name).map(|fx| (name, fx.path.clone())));
@@ -141,11 +146,12 @@ fn check(args: &[String]) -> Result<bool, String> {
         let changed = files::changed(mb)?;
         let looks = config.css.iter().chain(&config.scripts).chain(&config.inputs);
         let redraw = f.render
-            && looks.map(|p| p.trim_end_matches('/')).any(|p| {
-                changed
-                    .iter()
-                    .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
-            });
+            && (theme::moved(mb)?
+                || looks.map(|p| p.trim_end_matches('/')).any(|p| {
+                    changed
+                        .iter()
+                        .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+                }));
         screens.retain(|name, fx| {
             redraw
                 || [fx.path.clone(), files::baseline_path(name), files::ignore_path(name)]
@@ -174,7 +180,7 @@ fn check(args: &[String]) -> Result<bool, String> {
         }
     }
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
-    let mut found = vec![];
+    let mut found = theme::findings(&worn)?;
     for fx in screens.values() {
         for seen in guard::lint(&fx.screen, &kinds) {
             let rule = seen.rule.clone();
@@ -182,11 +188,11 @@ fn check(args: &[String]) -> Result<bool, String> {
         }
     }
     if f.render {
-        found.extend(draw::render(&config, &screens)?);
+        found.extend(draw::render(&config, &worn, &screens)?);
     }
     if f.explore {
         let how = (f.seed, f.minutes, f.render);
-        explore::run(&config, &screens, how, &mut found, &mut scope.skipped)?;
+        explore::run(&config, &worn, &screens, how, &mut found, &mut scope.skipped)?;
     }
     let mut outcome = guard::judge(&found, &held, &scope);
     if f.tighten {

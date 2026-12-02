@@ -42,7 +42,8 @@ public struct DrawnIdList: Codable, Equatable, Sendable {
 public struct Snapshot {
     private var screen: Block
     private let size: CGSize
-    private let look: Look
+    private var look: Look
+    private var banner: String?
     private var wraps: [@MainActor (AnyView) -> AnyView] = []
 
     public init(_ screen: Block, size: CGSize = CGSize(width: 390, height: 844), look: Look = Look(still: true)) {
@@ -64,6 +65,20 @@ public struct Snapshot {
     /// Draws each island with the app's view of its name, as `View.islands` does in an app.
     public func islands(_ views: [String: IslandDraw]) -> Self {
         wrapped { AnyView($0.islands(views)) }
+    }
+
+    /// Wears a pinned theme's resolved JSON in place of the look's palette and style, in the look's mode.
+    public func pinned(_ json: Data) throws -> Self {
+        var copy = self
+        copy.look = try Look(pinned: json, dark: look.palette.dark, still: look.still)
+        return copy
+    }
+
+    /// Draws `words` as one strip across the top edge of every shot, outside the screen: in no tree and taking no tap.
+    public func banner(_ words: String) -> Self {
+        var copy = self
+        copy.banner = words
+        return copy
     }
 
     /// The harness's test island: it draws its props and sends them back as `echo` each time it gets them.
@@ -131,10 +146,19 @@ public struct Snapshot {
                 GeometryReader { proxy in seen.keep(blocks, proxy) }
             }
             .overlayPreferenceValue(DrawnIds.self) { ids in seen.keep(ids) }
+            .overlay(alignment: .top) { strip }
         let renderer = ImageRenderer(content: root)
         renderer.scale = 2
         if let image = renderer.cgImage { seen.png = Self.png(image) }
         return seen
+    }
+
+    @ViewBuilder private var strip: some View {
+        if let banner {
+            Text(banner).font(.system(size: 12, weight: .semibold)).foregroundStyle(look.palette.background)
+                .padding(.horizontal, 8).padding(.vertical, 4).frame(maxWidth: .infinity, alignment: .leading)
+                .background(look.palette.foreground).allowsHitTesting(false)
+        }
     }
 
     internal static func png(_ image: CGImage) -> Data {

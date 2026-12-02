@@ -43,6 +43,8 @@ mod summary_long;
 mod tap_empty;
 mod tap_target;
 mod text_wall;
+mod theme_stale;
+mod theme_unpinned;
 mod title_long;
 mod tree;
 mod truncated;
@@ -101,6 +103,8 @@ pub static RULES: &[&Rule] = &[
     &tap_empty::RULE,
     &tap_target::RULE,
     &text_wall::RULE,
+    &theme_stale::RULE,
+    &theme_unpinned::RULE,
     &title_long::RULE,
     &tree::RULE,
     &truncated::RULE,

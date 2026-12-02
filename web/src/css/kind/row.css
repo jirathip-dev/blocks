@@ -32,7 +32,7 @@
 .rdb{display:flex;flex-direction:column;gap:var(--s2);margin:var(--s1) 0 var(--s1);padding:var(--s2) var(--s3);border:1px solid var(--edge);border-radius:var(--radius,0);background:var(--bg)}
 .rd.needs .rdb{box-shadow:inset 3px 0 0 var(--a)}
 .rdh{color:var(--mute);font-size:var(--fs-meta)}
-.rdo{margin:0;padding:0;font:var(--fs-meta)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.rdo{margin:0;padding:0;font:var(--fs-meta)/1.5 var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--mute)}
 .rdo>div{white-space:pre;overflow:hidden;text-overflow:ellipsis}
 .rdo .live{color:var(--fk-g)}
 .rdk{display:flex;flex-wrap:wrap;gap:var(--s2)}

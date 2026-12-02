@@ -5,7 +5,7 @@ use serde_json::Value;
 
 const OK: &str = include_str!("../../../fixtures/guard/ok/ok-queue.json");
 const BAD: &str = include_str!("../../../fixtures/guard/bad/lint/title-long.json");
-const CONFIG: &str = r#"{ "screens": ["screens"] }"#;
+const CONFIG: &str = r#"{ "screens": ["screens"], "theme": "default" }"#;
 
 struct Repo(PathBuf);
 
