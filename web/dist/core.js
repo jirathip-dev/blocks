@@ -3605,6 +3605,12 @@ var defs = {
           "null"
         ]
       },
+      "live": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "more": {
         "type": [
           "string",

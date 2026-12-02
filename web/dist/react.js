@@ -1146,12 +1146,36 @@ function config({ b, hooks: hooks4 }) {
     const f = root.current;
     const open2 = b.fields.find((x) => x.open);
     if (open2) f?.querySelector(`[name="${CSS.escape(open2.name)}"]`)?.focus();
-    const heard = (e) => {
+    const last = {};
+    const due = {};
+    const send4 = (t) => {
+      clearTimeout(due[t.name]);
+      const v = typed(t);
+      if (b.live && t.name in last && last[t.name] === v) return;
+      last[t.name] = v;
+      commit.current(t.name, v);
+    };
+    const control = (e) => {
       const t = e.target;
-      if (t instanceof HTMLSelectElement || t instanceof HTMLInputElement && t.type !== "file") commit.current(t.name, typed(t));
+      return t instanceof HTMLSelectElement || t instanceof HTMLInputElement && t.type !== "file" ? t : null;
+    };
+    const heard = (e) => {
+      const t = control(e);
+      if (t) send4(t);
+    };
+    const typing3 = (e) => {
+      const t = control(e);
+      if (!t) return;
+      clearTimeout(due[t.name]);
+      due[t.name] = setTimeout(() => send4(t), 300);
     };
     f?.addEventListener("change", heard);
-    return () => f?.removeEventListener("change", heard);
+    if (b.live) f?.addEventListener("input", typing3);
+    return () => {
+      f?.removeEventListener("change", heard);
+      f?.removeEventListener("input", typing3);
+      Object.values(due).forEach(clearTimeout);
+    };
   }, []);
   const held3 = { sent: sent2.current, wait: (n, w) => w.up + w.failed === 0 && save2(n, sent2.current[n]), block: b.id ?? void 0 };
   const rows2 = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held3, notes[x.name]));

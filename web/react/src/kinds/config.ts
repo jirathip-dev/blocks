@@ -32,12 +32,36 @@ export function config({ b, hooks }: V<Form>) {
     const f = root.current;
     const open = b.fields.find((x) => x.open);
     if (open) f?.querySelector<HTMLElement>(`[name="${CSS.escape(open.name)}"]`)?.focus();
-    const heard = (e: Event) => {
+    const last: Record<string, unknown> = {};
+    const due: Record<string, ReturnType<typeof setTimeout>> = {};
+    const send = (t: HTMLInputElement | HTMLSelectElement) => {
+      clearTimeout(due[t.name]);
+      const v = typed(t);
+      if (b.live && t.name in last && last[t.name] === v) return;
+      last[t.name] = v;
+      commit.current(t.name, v);
+    };
+    const control = (e: Event) => {
       const t = e.target;
-      if (t instanceof HTMLSelectElement || (t instanceof HTMLInputElement && t.type !== "file")) commit.current(t.name, typed(t));
+      return t instanceof HTMLSelectElement || (t instanceof HTMLInputElement && t.type !== "file") ? t : null;
+    };
+    const heard = (e: Event) => {
+      const t = control(e);
+      if (t) send(t);
+    };
+    const typing = (e: Event) => {
+      const t = control(e);
+      if (!t) return;
+      clearTimeout(due[t.name]);
+      due[t.name] = setTimeout(() => send(t), 300);
     };
     f?.addEventListener("change", heard);
-    return () => f?.removeEventListener("change", heard);
+    if (b.live) f?.addEventListener("input", typing);
+    return () => {
+      f?.removeEventListener("change", heard);
+      f?.removeEventListener("input", typing);
+      Object.values(due).forEach(clearTimeout);
+    };
   }, []);
   const held: Held = { sent: sent.current, wait: (n, w) => w.up + w.failed === 0 && save(n, sent.current[n]), block: b.id ?? undefined };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held, notes[x.name]));
