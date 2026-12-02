@@ -10,6 +10,7 @@ import { webkit } from "playwright";
 import { hooks } from "../src/gen/hooks.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
 import { shot } from "../shot/shot.ts";
+import { sheet } from "../shot/probe/private-selector.ts";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const cli = at("../shot/cli.ts");
@@ -50,6 +51,10 @@ test("each bad fixture fires its probe and no other in WebKit, its fixed one (ru
   const tree = ["render/no-name", "render/no-size", "render/overflow", "render/overlap"];
   const snap = JSON.parse(readFileSync(at("../../fixtures/guard/seen.json"), "utf8"));
   deepStrictEqual(seen.filter((s) => tree.includes(s.rule)).map((s) => ({ rule: s.rule, run: s.run, at: s.at })), snap, "blocks-snap's test holds SwiftUI to the same file");
+});
+
+test("css/private-selector passes every .as-<finish> and flags an .as- class that is no finish", () => {
+  deepStrictEqual(sheet(".as-surface, .as-tint, .as-button, .as-mark, .as-screen-label{color:var(--fg)}\n.as-nope{color:var(--fg)}"), [{ line: 2, detail: ".as-nope in .as-nope" }]);
 });
 
 test("a plan's script registers an app kind's view on window.blocksApps: the gauge draws natively and render/tree is quiet", () => {
