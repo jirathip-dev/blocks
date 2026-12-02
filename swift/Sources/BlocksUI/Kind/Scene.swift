@@ -23,7 +23,7 @@ internal struct LaneStage: View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: 8) {
             if let label = block.label {
-                Text(look.label(.section, label)).ui(12, .regular, look).foregroundStyle(palette.mute)
+                LookText(.section, label).ui(12, .regular, look).foregroundStyle(palette.mute)
             }
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {

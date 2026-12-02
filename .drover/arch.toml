@@ -126,6 +126,10 @@ dir = "swift/Sources/BlocksUI/Glance"
 glob = "*.swift"
 
 [[collect]]
+dir = "swift/Sources/BlocksUI/Finish"
+glob = "*.swift"
+
+[[collect]]
 dir = "crates/blocks/src/site/kind"
 glob = "*.rs"
 
@@ -305,6 +309,12 @@ may_use = ["desktop-stage", "expr", "tree"]
 pattern = "gen/schemes"
 paths = ["web/src/render/**", "web/react/src/**"]
 reason = "a view tags a part with its finish; only core/look.ts knows what a look does to it"
+
+[[ban]]
+pattern = "look.style"
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Finish/**"]
+reason = "a kind tags a part with its finish; only Finish/ reads a style value"
 
 [[ban]]
 pattern = "fetch("

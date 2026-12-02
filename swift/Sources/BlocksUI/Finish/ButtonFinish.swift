@@ -10,17 +10,18 @@ internal struct CardButton: View {
     internal var body: some View {
         let palette = look.palette
         let tint = tint ?? palette.link
+        let solid = look.style.fills == .solid
         let (ink, fill): (Color, Color) =
-            look.filled
+            look.style.buttons == .filled
             ? (primary ? palette.background : tint, primary ? tint : .clear)
             : (
-                primary ? (palette.dark ? Color.black : .white) : look.solid ? palette.background : tint,
-                primary || look.solid ? tint : tint.opacity(look.outline ? 0 : 0.12)
+                primary ? (palette.dark ? Color.black : .white) : solid ? palette.background : tint,
+                primary || solid ? tint : tint.opacity(look.tint(0.12, outline: 0))
             )
-        Text(look.label(.button, title)).ui(15, primary ? .semibold : .regular, look)
+        LookText(.button, title).ui(15, primary ? .semibold : .regular, look)
             .foregroundStyle(ink)
             .padding(.horizontal, 14).frame(height: 36).frame(maxWidth: .infinity)
             .background(fill, in: look.pill)
-            .accessibilityLabel(title)
+            .accessibilityLabel(title).wears(.button)
     }
 }

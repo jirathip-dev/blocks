@@ -33,7 +33,7 @@ internal struct RoundsView: View {
         }
         .padding(.leading, 22).padding(.trailing, 12).padding(.bottom, 12)
         .background(alignment: .leading) {
-            Rail().stroke(look.palette.edge, style: StrokeStyle(lineWidth: 1.5, dash: look.outline ? [4, 3] : []))
+            Rail().stroke(look.palette.edge, style: StrokeStyle(lineWidth: 1.5, dash: look.tint([], outline: [4, 3])))
                 .frame(width: 20).padding(.leading, 22).padding(.vertical, 12)
         }
     }

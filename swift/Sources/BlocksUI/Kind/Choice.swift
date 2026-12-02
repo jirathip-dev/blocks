@@ -38,7 +38,7 @@ internal struct ChoiceBlock: View {
     }
 
     private func title(_ option: ChoiceOption) -> String {
-        let recommended = option.value == block.recommended && !look.textMarks
+        let recommended = option.value == block.recommended && look.mark(true, text: false)
         return recommended ? "\(option.label) · recommended" : option.label
     }
 
