@@ -51,11 +51,7 @@ internal struct CardBlock: View {
         }
         .padding(14)
         .surface(look, radius: 20)
-        .overlay(alignment: .leading) {
-            if look.glass {
-                RoundedRectangle(cornerRadius: look.radius(2)).fill(tint).frame(width: 3).padding(.vertical, 16)
-            }
-        }
+        .stripe(look, tint)
         .modifier(BlockActs(menu: block.menu ?? []))
     }
 
@@ -114,8 +110,8 @@ internal struct CardBlock: View {
         if kind != nil || meta != nil || badge != nil || poster != nil {
             HStack(spacing: 6) {
                 if let kind {
-                    if !look.textMarks { Image(systemName: kind.symbol).font(.system(size: 12, weight: .bold)) }
-                    Text(look.label(.kind, kind.label)).ui(11, .bold, look)
+                    if look.mark(true, text: false) { Image(systemName: kind.symbol).font(.system(size: 12, weight: .bold)) }
+                    LookText(.kind, kind.label).ui(11, .bold, look)
                 }
                 if let poster, let json = try? JSONValue(block) { poster(json) }
                 Spacer(minLength: 4)

@@ -27,6 +27,7 @@ struct Run {
 
     mutating func redraw() {
         seen = draw(self)
+        out.worn.merge(seen.worn) { $0.union($1) }
         for (id, (name, values)) in seen.heard.sorted(by: { $0.key < $1.key }) {
             if let values {
                 out.sent.append(.object(["screen": .string(key), "action": .string(name), "block": .string(id), "values": .object(values)]))
@@ -57,6 +58,7 @@ struct Run {
             "shots": .array(out.shots.map(JSONValue.string)), "sent": .array(out.sent),
             "dropped": .array(out.dropped.map(JSONValue.string)),
             "timings": .object(["first_paint_ms": .number(paint), "steps_ms": .array(out.times.map(JSONValue.number))]),
+            "worn": .object(out.worn.mapValues { .array($0.sorted().map(JSONValue.string)) }),
         ]).decode(Report.self)
         return SnapshotRun(report: report, pngs: out.pngs, trees: out.trees, seen: out.found, faults: out.faults)
     }
@@ -74,6 +76,7 @@ struct Run {
 struct Out {
     var shots: [String] = [], sent: [JSONValue] = [], dropped: [String] = [], times: [Double] = []
     var pngs: [String: Data] = [:], trees: [String: TreeNode] = [:], found: [Seen] = [], faults: [String] = []
+    var worn: [String: Set<String>] = [:]
 }
 
 @MainActor
@@ -83,6 +86,12 @@ final class Drawn {
     var heard: [String: (String, [String: JSONValue]?)] = [:]
     var png = Data()
     var drawnIds = DrawnIdList(blocks: [], actions: [])
+    var worn: [String: Set<String>] = [:]
+
+    func keep(worn: [String: Set<String>]) -> Color {
+        self.worn = worn
+        return .clear
+    }
 
     func keep(_ ids: [String]) -> Color {
         let of = { (kind: String) in ids.filter { $0.hasPrefix(kind) }.map { String($0.dropFirst(kind.count)) } }
