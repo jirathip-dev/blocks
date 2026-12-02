@@ -25,6 +25,7 @@ extension Snapshot {
         let view = GlanceView(block, form).frame(width: box.width, height: box.height)
             .glanceTaps(link: { _ in URL(string: "blocks://tap") }, intent: { _ in Sent() })
             .padding(margin).background(look.palette.background).environment(\.look, look)
+            .environment(\.fixedNow, try? PlanClock.standard.start())
             .environment(\.colorScheme, look.palette.dark ? .dark : .light)
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2

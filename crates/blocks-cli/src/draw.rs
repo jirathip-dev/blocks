@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::process::Command;
 
-use blocks::guard::{self, Config, Finding, Plan, Run, Seen};
+use blocks::guard::{self, Config, Finding, Plan, PlanClock, Run, Seen};
 
 use crate::files::{self, Fixture};
 use crate::theme::Worn;
@@ -31,6 +31,7 @@ fn runs<'a>(
                 kinds: config.kinds.clone(),
                 steps: vec![],
                 probes,
+                clock: PlanClock::default(),
             });
         }
     }

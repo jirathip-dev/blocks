@@ -274,6 +274,7 @@ impl Live {
             }
             Step::Answer(a) => return self.ops(&a.ops),
             Step::Shot(shot) => return self.shot(&shot.name),
+            Step::Clock(_) => return,
             Step::Type(t) => return self.type_in(&t.id, &t.text),
             Step::Scroll(on) => format!("scroll {}", on.id),
             Step::Gesture(g) => format!("gesture {}", g.id),

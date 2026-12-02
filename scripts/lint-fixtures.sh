@@ -38,6 +38,7 @@ ts)
     raw-size) want='raw `padding 6px`' ;;
     stale) want='shrink the baseline' ;;
     unknown-finish) want='`.as-tile` is no finish' ;;
+    wall-clock) want='the wall clock' ;;
     *) want=$name ;;
     esac
     expect "$name" "$code" "$out" "$f:.*$want"
@@ -51,6 +52,7 @@ swift)
     case $name in
     raw-colour) want='raw `Color.red`' ;;
     raw-size) want='raw `spacing: 6`' ;;
+    wall-clock) want='the wall clock' ;;
     stale) want='shrink the baseline' ;;
     unknown-finish) want='`.as-tile` is no finish' ;;
     *) want=$name ;;

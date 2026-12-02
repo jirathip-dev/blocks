@@ -10,7 +10,7 @@ public struct RelativeValue: View {
     }
 
     public var body: some View {
-        TimelineView(.everyMinute) { context in Text(text(context.date)) }
+        Clocked { Text(text($0)) }
     }
 }
 

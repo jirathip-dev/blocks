@@ -5882,9 +5882,34 @@
       ],
       "type": "object"
     },
-    "PlanRun": {
-      "description": "One screen drawn at one size with the app's CSS, scripts and kinds; the probes run when `probes` is set.",
+    "PlanClock": {
+      "description": "The fixed time a run is drawn at: `now` (ISO 8601) when the screen is drawn, then `elapsed` ms run on its clock before the first step; never the wall clock.",
       "properties": {
+        "elapsed": {
+          "default": 0,
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "now": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "now"
+      ],
+      "type": "object"
+    },
+    "PlanRun": {
+      "description": "One screen drawn at one size with the app's CSS, scripts and kinds at the run's fixed `clock`; the probes run when `probes` is set.",
+      "properties": {
+        "clock": {
+          "$ref": "#/$defs/PlanClock",
+          "default": {
+            "elapsed": 0,
+            "now": "2026-01-01T09:00:00Z"
+          }
+        },
         "css": {
           "items": {
             "type": "string"
@@ -7989,7 +8014,7 @@
       "type": "object"
     },
     "Step": {
-      "description": "One scripted input: by block id, a stream frame arriving, an action answered, or a shot.",
+      "description": "One scripted input: by block id, a stream frame arriving, an action answered, the clock moved, or a shot.",
       "oneOf": [
         {
           "additionalProperties": false,
@@ -8110,8 +8135,34 @@
             "slide"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "clock": {
+              "$ref": "#/$defs/StepClock"
+            }
+          },
+          "required": [
+            "clock"
+          ],
+          "type": "object"
         }
       ]
+    },
+    "StepClock": {
+      "description": "The snapshot clock moved forward by `ms`: due timers fire and the drawn time moves with it.",
+      "properties": {
+        "ms": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ms"
+      ],
+      "type": "object"
     },
     "StepFile": {
       "description": "A file picked in an upload field: its name, its size in bytes, its media type and what the handler does.",

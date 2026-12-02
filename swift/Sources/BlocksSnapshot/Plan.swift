@@ -20,6 +20,7 @@ extension Snapshot {
             var snapshot = make(r, screen, CGSize(width: sides[0], height: sides[1]))
             if let theme = plan.theme { snapshot = try snapshot.pinned(Data(contentsOf: URL(fileURLWithPath: theme.json))) }
             if let words = plan.banner { snapshot = snapshot.banner(words) }
+            if let clock = r.clock { snapshot = snapshot.clocked(clock) }
             let run = try snapshot
                 .run(r.steps, name: file.deletingPathExtension().lastPathComponent, check: r.probes)
             try run.save(to: out.appendingPathComponent(r.name))

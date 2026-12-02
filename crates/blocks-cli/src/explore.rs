@@ -5,8 +5,8 @@ use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::time::{Duration, Instant};
 
 use blocks::guard::explore::{self, Reply, Walk};
-use blocks::guard::{self, Config, Finding, Run, Seen};
-use blocks::tree::{Shot, Step};
+use blocks::guard::{self, Config, Finding, PlanClock, Run, Seen};
+use blocks::tree::{Shot, Step, Ticking};
 use blocks::{Action, Answer};
 use serde::Deserialize as _;
 use serde_json::Value;
@@ -18,6 +18,7 @@ use crate::theme::Worn;
 const BUDGET: usize = 30;
 const TRIES: usize = 40;
 const OUT: &str = "shots/explore";
+const STEP_MS: u64 = 1000;
 
 #[derive(serde::Serialize)]
 struct First<'a> {
@@ -89,21 +90,22 @@ fn walk(config: &Config, fx: &Fixture, kinds: &[&str], seed: u64) -> Result<Walk
 fn script(steps: &[Step]) -> Vec<Step> {
     let mut out = vec![];
     let mut n = 0;
-    let shot = |n: usize| {
-        Step::Shot(Shot {
+    let shot = |out: &mut Vec<Step>, n: usize| {
+        out.push(Step::Clock(Ticking { ms: STEP_MS }));
+        out.push(Step::Shot(Shot {
             name: format!("step-{n}"),
-        })
+        }));
     };
     for s in steps {
         if matches!(s, Step::Tap(_) | Step::Type(_)) {
             if n > 0 {
-                out.push(shot(n));
+                shot(&mut out, n);
             }
             n += 1;
         }
         out.push(s.clone());
     }
-    out.push(shot(n));
+    shot(&mut out, n);
     out
 }
 
@@ -141,6 +143,7 @@ fn harness(config: &Config, worn: &Worn, walks: &[Drawn], out: &str) -> Result<V
             kinds: config.kinds.clone(),
             steps: d.steps.clone(),
             probes: true,
+            clock: PlanClock::default(),
         })
         .collect();
     let mut seen: Vec<(String, Seen)> = vec![];

@@ -11,12 +11,14 @@ struct Run {
     var opened = Set<String>()
     var seen = Drawn()
     var out = Out()
+    var now: Date
     let key: String
     let check: Check?
     let draw: @MainActor (Run) -> Drawn
 
-    init(_ screen: Block, check: Check?, draw: @escaping @MainActor (Run) -> Drawn) throws {
+    init(_ screen: Block, now: Date, check: Check?, draw: @escaping @MainActor (Run) -> Drawn) throws {
         self.screen = screen
+        self.now = now
         self.key = try JSONValue(screen).id ?? ""
         self.check = check
         self.draw = draw
@@ -32,6 +34,11 @@ struct Run {
                 out.dropped.append("event \(id) \(name)")
             }
         }
+    }
+
+    mutating func tick(_ ms: UInt64) {
+        now += Double(ms) / 1000
+        redraw()
     }
 
     mutating func take(_ shot: String) throws {
