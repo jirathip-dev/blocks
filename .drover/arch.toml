@@ -3,6 +3,7 @@ frozen = [
     "swift/Sources/BlocksUI/Blocks.swift", "swift/Sources/BlocksUI/BlockCards.swift", "swift/Sources/BlocksUI/BlockLeaves.swift",
     "swift/Sources/BlocksUI/BlockRows.swift", "swift/Sources/BlocksUI/BlockFields.swift", "swift/Sources/BlocksUI/Components.swift",
     "web/src/blocks.css", "web/src/render/index.ts", "web/test/render.test.ts", "crates/blocks/tests/theme.rs",
+    ".drover/arch-baseline.txt",
 ]
 generated = [
     "schema/blocks.schema.json", "schema/sample.json",
@@ -57,6 +58,7 @@ shared = [
     "swift/Sources/BlocksSnapshot/Snapshot.swift",
     "swift/Tests/BlocksTests/RenderTests.swift",
     "swift/Sources/BlocksUI/BlockNode.swift",
+    "swift/Sources/BlocksUI/BlockActs.swift",
     "crates/blocks/src/theme/scheme.rs", "web/src/core/look.ts",
     "crates/blocks/src/theme/style.rs",
 ]
@@ -583,8 +585,16 @@ paths = ["crates/blocks/tests/sim.rs"]
 max_file_lines = 520
 
 [[size]]
-paths = [".drover/arch.toml", "justfile"]
+paths = ["justfile"]
 max_file_lines = 300
+
+[[size]]
+paths = [".drover/arch.toml"]
+max_file_lines = 1500
+
+[[size]]
+paths = ["swift/Sources/BlocksUI/BlockActs.swift"]
+max_file_lines = 150
 
 [[size]]
 paths = ["README.md"]

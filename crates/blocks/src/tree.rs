@@ -204,7 +204,14 @@ pub struct Sliding {
     pub to: serde_json::Number,
 }
 
-/// One scripted input: by block id, a stream frame arriving, an action answered, or a shot.
+/// The snapshot clock moved forward by `ms`: due timers fire and the drawn time moves with it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepClock"))]
+pub struct Ticking {
+    pub ms: u64,
+}
+
+/// One scripted input: by block id, a stream frame arriving, an action answered, the clock moved, or a shot.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "lowercase")]
@@ -219,6 +226,7 @@ pub enum Step {
     Refuse(Refusal),
     File(Picking),
     Slide(Sliding),
+    Clock(Ticking),
 }
 
 /// How long the first paint and each step took; the frame fields only where a harness draws real frames.

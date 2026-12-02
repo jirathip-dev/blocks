@@ -83,8 +83,8 @@ internal struct ComposerBlock: View {
         let since = working.since.date
         return HStack(spacing: 8) {
             Circle().fill(look.palette.foreground).frame(width: 6, height: 6)
-            TimelineView(.periodic(from: .now, by: 1)) { context in
-                let seconds = Int(max(0, context.date.timeIntervalSince(since ?? context.date)))
+            Clocked(every: 1) { now in
+                let seconds = Int(max(0, now.timeIntervalSince(since ?? now)))
                 Text("working \(seconds >= 60 ? "\(seconds / 60)m " : "")\(seconds % 60)s").ui(13, .regular, look)
             }
             Spacer(minLength: 4)

@@ -8,13 +8,13 @@ extension Column {
         kind == .money ? currency.map { Self.signs[$0] ?? $0 } : unit
     }
 
-    /// A cell as drawn text, a label's time as of now; `thai` writes a Buddhist-Era date's month in Thai.
-    internal func shown(_ c: Cell?, thai: Bool) -> String { shown(c, thai: thai) { $0.text(at: Date(), [:]) } }
+    /// A cell as drawn text, a label's time as of `now`; `thai` writes a Buddhist-Era date's month in Thai.
+    internal func shown(_ c: Cell?, thai: Bool, at now: Date) -> String { shown(c, thai: thai) { $0.text(at: now, [:]) } }
 
-    internal func before(_ a: Cell, _ b: Cell) -> Bool {
+    internal func before(_ a: Cell, _ b: Cell, at now: Date) -> Bool {
         if numeric, case .number(let x) = a, case .number(let y) = b { return x < y }
         let key = { (c: Cell) in
-            if kind == .date, case .string(let s) = c { s } else { shown(c, thai: false).lowercased() }
+            if kind == .date, case .string(let s) = c { s } else { shown(c, thai: false, at: now).lowercased() }
         }
         return key(a) < key(b)
     }
@@ -47,14 +47,14 @@ extension Blocks.Table {
         return r.map { $0 ?? .meta }
     }
 
-    internal func sorted(_ rows: [Blocks.TableRow], by s: TableOrder?) -> [Blocks.TableRow] {
+    internal func sorted(_ rows: [Blocks.TableRow], by s: TableOrder?, at now: Date) -> [Blocks.TableRow] {
         guard let s, let c = columns.first(where: { $0.id == s.by }) else { return rows }
         let by = { (run: [Blocks.TableRow]) in
             run.enumerated().sorted { x, y in
                 switch (x.element.cells[c.id], y.element.cells[c.id]) {
                 case (let a?, let b?):
                     let (p, q) = s.desc ? (b, a) : (a, b)
-                    return c.before(p, q) || (!c.before(q, p) && x.offset < y.offset)
+                    return c.before(p, q, at: now) || (!c.before(q, p, at: now) && x.offset < y.offset)
                 case (nil, nil): return x.offset < y.offset
                 case (_, let b): return b == nil
                 }
@@ -87,6 +87,7 @@ internal struct TableOrder: Equatable {
 
 internal struct TableBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.fixedNow) private var fixed
     @Environment(\.act) private var act
     @Environment(\.locale) private var locale
     @Environment(\.behaved) private var behaved
@@ -109,7 +110,7 @@ internal struct TableBlock: View {
     private var kept: [Blocks.TableRow] {
         let words = sought.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
         let hit = { (r: Blocks.TableRow) in
-            words.allSatisfy { w in cols.contains { $0.shown(r.cells[$0.id], thai: thai).lowercased().contains(w) } }
+            words.allSatisfy { w in cols.contains { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow).lowercased().contains(w) } }
         }
         let all = grid.rows(block)
         return all.enumerated().filter { i, r in r.group == true ? GridState.items(all, i).contains(where: hit) : hit(r) }.map(\.element)
@@ -117,7 +118,7 @@ internal struct TableBlock: View {
     private var ticks: [String] { kept.map(\.id).filter(ticked.contains) }
 
     internal var body: some View {
-        let rows = block.sorted(kept, by: sort)
+        let rows = block.sorted(kept, by: sort, at: fixed.orNow)
         let items = rows.filter { $0.group != true }
         VStack(alignment: .leading, spacing: 0) {
             TableBar(block: block, cols: cols, shown: items.count, sort: $sort, q: $q, hidden: $hidden, ticked: $ticked, ticks: ticks, send: send)
@@ -235,13 +236,14 @@ internal struct TableBar: View {
 
 internal struct TableCell: View {
     @Environment(\.look) private var look
+    @Environment(\.fixedNow) private var fixed
     internal let block: Blocks.Table
     internal let col: Column
     internal let cell: Cell?
     internal let thai: Bool
 
     internal var body: some View {
-        let text = col.shown(cell, thai: thai)
+        let text = col.shown(cell, thai: thai, at: fixed.orNow)
         HStack(spacing: 6) {
             if case .label(let l) = cell {
                 Text(text).ui(11, .regular, look).padding(.horizontal, 4)
@@ -370,6 +372,7 @@ internal struct TableGrid: View {
 
 internal struct TablePhone: View {
     @Environment(\.look) private var look
+    @Environment(\.fixedNow) private var fixed
     internal let block: Blocks.Table
     internal let cols: [Column]
     internal let rows: [Blocks.TableRow]
@@ -424,10 +427,10 @@ internal struct TablePhone: View {
     private func line(_ r: Blocks.TableRow, _ part: (PhonePart) -> [Column], more: Bool) -> some View {
         let sparks = part(.meta).filter { $0.kind == .spark && r.cells[$0.id] != nil }
         let meta = part(.meta).filter { r.cells[$0.id] != nil && $0.kind != .spark }
-            .map { "\($0.label) \($0.shown(r.cells[$0.id], thai: thai))" }.joined(separator: " · ")
+            .map { "\($0.label) \($0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow))" }.joined(separator: " · ")
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                Text(part(.title).first.map { $0.shown(r.cells[$0.id], thai: thai) } ?? r.id).ui(16, .regular, look)
+                Text(part(.title).first.map { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow) } ?? r.id).ui(16, .regular, look)
                 Spacer(minLength: 4)
                 ForEach(part(.tag) + part(.value), id: \.id) { c in
                     TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai).opacity(grid.waits(block, c, [r]) ? 0.5 : 1)
