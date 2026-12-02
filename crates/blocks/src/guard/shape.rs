@@ -125,7 +125,7 @@ pub struct Baseline {
     pub known: Vec<Known>,
 }
 
-/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer and the skill's examples.
+/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer, the skill's examples and the host's action handlers.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Config {
@@ -138,6 +138,7 @@ pub struct Config {
     pub answer: Option<Vec<String>>,
     pub examples: Vec<String>,
     pub theme: super::Theme,
+    pub handlers: Option<Vec<String>>,
 }
 
 /// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.

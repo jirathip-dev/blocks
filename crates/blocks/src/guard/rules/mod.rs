@@ -14,6 +14,7 @@ mod catalog_size;
 mod clipped_text;
 mod console;
 mod contrast;
+mod dead_control;
 mod depth;
 mod destructive_unconfirmed;
 mod dropped;
@@ -23,6 +24,7 @@ mod fault;
 mod fixed_width;
 mod frame_budget;
 mod glance_heavy;
+mod handlers_unlisted;
 mod island_unsized;
 mod label_empty;
 mod label_long;
@@ -74,6 +76,7 @@ pub static RULES: &[&Rule] = &[
     &clipped_text::RULE,
     &console::RULE,
     &contrast::RULE,
+    &dead_control::RULE,
     &depth::RULE,
     &destructive_unconfirmed::RULE,
     &dropped::RULE,
@@ -83,6 +86,7 @@ pub static RULES: &[&Rule] = &[
     &fixed_width::RULE,
     &frame_budget::RULE,
     &glance_heavy::RULE,
+    &handlers_unlisted::RULE,
     &island_unsized::RULE,
     &label_empty::RULE,
     &label_long::RULE,
@@ -126,6 +130,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     catalog_media::check,
     catalog_open::check,
     catalog_size::check,
+    dead_control::check,
     depth::check,
     destructive_unconfirmed::check,
     empty_state::check,

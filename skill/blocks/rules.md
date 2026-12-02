@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 6. A new error fails `blocks check`; a warning never fails.
+Guard version 7. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@ Guard version 6. A new error fails `blocks check`; a warning never fails.
 | `render/clipped-text` | error | 2 | text is cut by its box with no ellipsis | Let the text wrap, or shorten it. |
 | `render/console` | error | 1 | a console error or an uncaught exception | Fix the script error; the message is in the finding. |
 | `render/contrast` | error | 2 | text under 4.5:1 against what is drawn behind it (3:1 from 24 px, or 18.66 px bold); text over an image is skipped and counted | Use a token pair the scheme gate passes: `--fg` on `--bg`, or a tone's own pair. |
+| `lint/dead-control` | error | 7 | a button, a tappable or chevron row, a link or an act whose action is missing, blank or not one of the host's `handlers` | Send an action the host lists in `.blocks/guard.json`'s `handlers`, or give the `tap` somewhere to go; else draw it as text. |
 | `lint/depth` | error | 1 | blocks nested deeper than 6 | Flatten it: open the inner part as a sheet or a screen of its own with `tap.open`. |
 | `lint/destructive-unconfirmed` | error | 1 | a destructive button or act sends an action with no confirm | Add a `confirm` whose title names what is lost. |
 | `render/dropped` | warn | 2 | an island sent an event its `events` does not name | Name the event in the island's `events`, or stop sending it. |
@@ -29,6 +30,7 @@ Guard version 6. A new error fails `blocks check`; a warning never fails.
 | `css/fixed-width` | error | 2 | a `width` or `min-width` over 390 px | Use `max-width`, or a width in `%`. |
 | `render/frame-budget` | warn | 1 | first paint over 300 ms, or a frame over 16.7 ms | Draw fewer blocks at first: page the list, or fold the rest. |
 | `lint/glance-heavy` | warn | 5 | a glance whose JSON is over 3,000 bytes | Send fewer rows or shorter lines: a Live Activity's state is at most 4 KB, and a form draws two rows. |
+| `guard/handlers-unlisted` | warn | 7 | no `handlers` declared: `lint/dead-control` does not check that an action names a handler | List the actions the host handles in `.blocks/guard.json`'s `handlers`; a name ending in `*` is a prefix. |
 | `lint/island-unsized` | warn | 1 | an island with no size | Reserve its box with `size`, so the page does not jump when it loads. |
 | `lint/label-empty` | error | 1 | a blank button, act, chip, option or field label, row title, or message, tool or attachment name | Give it a label of one to three words. |
 | `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
@@ -844,6 +846,85 @@ Correct:
   ],
   "id": "s",
   "title": "Bad",
+  "type": "screen"
+}
+```
+
+### `lint/dead-control`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "lanes",
+      "rows": [
+        {
+          "accessory": "chevron",
+          "id": "lane",
+          "menu": [
+            {
+              "action": "retire-lane",
+              "label": "Retire"
+            }
+          ],
+          "tap": {
+            "action": ""
+          },
+          "title": "impl 415",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "approve",
+      "label": "Approve",
+      "type": "button"
+    }
+  ],
+  "id": "s",
+  "title": "Lanes",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "lanes",
+      "rows": [
+        {
+          "accessory": "chevron",
+          "id": "lane",
+          "menu": [
+            {
+              "action": "stop",
+              "label": "Stop"
+            }
+          ],
+          "tap": {
+            "action": "open-lane"
+          },
+          "title": "impl 415",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "action": "approve",
+      "id": "approve",
+      "label": "Approve",
+      "type": "button"
+    }
+  ],
+  "id": "s",
+  "title": "Lanes",
   "type": "screen"
 }
 ```
@@ -2456,4 +2537,4 @@ Correct:
 }
 ```
 
-No pair: `guard/baseline-grew`, `guard/baseline-stale`, `explore/error-screen`, `render/frame-budget`, `guard/seed-missing`, `explore/sent-differs`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes or the app's theme pin, not a screen.
+No pair: `guard/baseline-grew`, `guard/baseline-stale`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `guard/seed-missing`, `explore/sent-differs`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.

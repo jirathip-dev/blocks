@@ -35,6 +35,11 @@ Then `.blocks/guard.json`, by hand. Unknown keys are refused (exit 2), so a typo
   line and writes one `Answer` (or `{ "error": "why" }`) per line, a function of that first line and the actions so
   far. With none, each action is answered with nothing and `explore/unanswered` is skipped.
 - `examples`: fixture names `blocks skill` adds to the usage skill as examples; each must have no finding.
+- `handlers`: the actions the host handles, such as `["approve", "open-*"]`; a name ending in `*` is a prefix.
+  `lint/dead-control` refuses a button, a row with a chevron or a `tap`, a nav link or an act (`actions`, `swipe`,
+  `menu`, `button`) whose action is missing or blank, and, with `handlers` set, one that names an action not listed.
+  With none, it skips that half and `guard/handlers-unlisted` warns once. Blocks held to a catalog are left to
+  `catalog/action`.
 - `theme`: the app's pinned theme (repo, commit, sha256, brand, variant and the `css` and `json` it writes), or
   `"default"` for Blocks' default look on purpose; see `docs/theme.md`. With none, `theme/unpinned` warns and every
   shot carries a no-theme banner. The command resolves it and hands it to each harness in the plan's `theme`, and
