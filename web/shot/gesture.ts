@@ -2,7 +2,12 @@ const KEY = { left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "Arro
 
 /// Runs a `gesture` step, a pointer drag by `[dx, dy]` px, key nudges or named actions, with its action held for the next `answer` or `refuse`; or a `refuse`.
 export async function gesture(page, s) {
-  if (s.refuse) return page.evaluate(() => (window.h.wait?.(false), new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+  if (s.refuse)
+    return page.evaluate(() => {
+      const T = window.__pwClock?.builtins ?? window;
+      window.h.wait?.(false);
+      return new Promise((done) => T.requestAnimationFrame(() => T.requestAnimationFrame(done)));
+    });
   const g = s.gesture;
   if (g.grab?.column) return typed(page, g);
   const grip = page.locator(`[data-block][data-id="${g.id}"] [data-grab="${JSON.stringify(g.grab).replace(/"/g, '\\"')}"]`).first();

@@ -9,8 +9,8 @@ internal struct TextBlock: View {
         let markdown = block.markdown ?? block.text ?? ""
         let until = block.until?.date
         let footnote = block.style?.rawValue == "footnote"
-        TimelineView(.everyMinute) { context in
-            let text = Relative.filled(markdown, until: until, at: context.date)
+        Clocked { now in
+            let text = Relative.filled(markdown, until: until, at: now)
             let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
             Text((try? AttributedString(markdown: text, options: options)) ?? AttributedString(text))
                 .ui(footnote ? 12 : 16, .regular, look).foregroundStyle(footnote ? look.palette.mute : look.palette.foreground)

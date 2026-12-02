@@ -11,8 +11,8 @@ pub use pin::{Commit, Pin, Repo, Sum, Theme};
 pub use rules::RULES;
 pub use sarif::{sarif, Sarif};
 pub use shape::{
-    Baseline, Config, Finding, Held, Ignore, Ignored, Known, Outcome, Plan, PlanTheme, Reason, Rule, Run, Scope, Seen,
-    Severity,
+    Baseline, Config, Finding, Held, Ignore, Ignored, Known, Outcome, Plan, PlanClock, PlanTheme, Reason, Rule, Run,
+    Scope, Seen, Severity,
 };
 
 use crate::built::Built;

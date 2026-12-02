@@ -632,6 +632,11 @@ function choice({ b, hooks: hooks4 }) {
 // react/src/kinds/composer.ts
 import { createElement as createElement2, useContext as useContext5, useEffect as useEffect2, useLayoutEffect as useLayoutEffect2, useRef as useRef3, useState as useState5 } from "react";
 import { nonce as mint, send as upload } from "./core.js";
+
+// src/core/clock.ts
+var now = () => Date.now();
+
+// react/src/kinds/composer.ts
 var SAID = { sending: "sending\u2026", sent: "\u2713 sent", failed: "not sent" };
 function Pill({ b, post }) {
   const [, tick2] = useState5(0);
@@ -646,14 +651,14 @@ function Pill({ b, post }) {
     if (await post(stop, {})) setStopping(true);
   };
   if (!navigator.onLine) return h("div", "pill", { onClick: () => tick2((n) => n + 1) }, h("span", "r", null, "offline \xB7 tap to retry"));
-  const s = Math.max(0, Math.floor((Date.now() - Date.parse(String(b.working?.since))) / 1e3));
+  const s = Math.max(0, Math.floor((now() - Date.parse(String(b.working?.since))) / 1e3));
   const said5 = stopping ? "stopping\u2026" : `working ${s >= 60 ? `${Math.floor(s / 60)}m ` : ""}${s % 60}s`;
   return h("div", "pill", null, figure({ state: "working" }, ""), h("span", "pt", null, said5), stop && !stopping ? btn("stop", "bad", void 0, stop, { onClick: halt }) : null);
 }
 function queued({ q, text: text4 }, steer, unqueue, post, edit2) {
-  const now = btn("send now", "primary", void 0, steer, { onClick: () => void post(steer, { q }) });
+  const now2 = btn("send now", "primary", void 0, steer, { onClick: () => void post(steer, { q }) });
   const rm = btn("remove", "bad", void 0, unqueue, { onClick: () => void post(unqueue, { q }) });
-  return h("div", "qd", { key: `q${q}`, "data-q": String(q) }, h("span", "qt", null, text4), now, btn("edit", "", void 0, void 0, { onClick: edit2 }), rm);
+  return h("div", "qd", { key: `q${q}`, "data-q": String(q) }, h("span", "qt", null, text4), now2, btn("edit", "", void 0, void 0, { onClick: edit2 }), rm);
 }
 function attached(files, drop) {
   const tile = (a, i) => h("span", `tb ${a.state}`, { key: i }, a.src ? h("img", "", { alt: a.name, src: a.src }) : h("span", "", null, a.name), btn("\xD7", "", void 0, void 0, { "aria-label": `remove ${a.name}`, onClick: () => drop(a) }));
@@ -1580,7 +1585,7 @@ function media2({ b, hooks: hooks4 }) {
   const keep = useRef10(/* @__PURE__ */ new Map());
   const v = useRef10({}).current;
   const [, redraw] = useReducer((n) => n + 1, 0);
-  const [now, show] = useState12(null);
+  const [now2, show] = useState12(null);
   const [root, z] = [useRef10(null), useRef10(null)];
   const after = useRef10({});
   const k = JSON.stringify([b, v["tool"], v["into"], v["sel"], v["typing"]]);
@@ -1607,7 +1612,7 @@ function media2({ b, hooks: hooks4 }) {
     const at2 = (px, py) => [(px - r.left) / (r.width || 1), (py - r.top) / (r.height || 1)];
     return { from: at2(x, y), to: at2(x + dx, y + dy) };
   };
-  const o = { b, k, v, shown: now?.k === k ? now : null, show, reach, again, wires };
+  const o = { b, k, v, shown: now2?.k === k ? now2 : null, show, reach, again, wires };
   return h("figure", "media mkm", { ...hooks4, ref: root }, createElement12(Fragment, { key: k }, ...marked(o, c, z)));
 }
 function marked(o, c, z) {
@@ -1816,8 +1821,8 @@ function zoom(o, at2) {
       p.textContent = `${Math.round(n * 100)}%`;
     };
     zoomed(w, v, { min: 1, max: 3, apply });
-    const now = () => typeof v["zoom"] === "number" ? v["zoom"] : 1;
-    ways.forEach(([, , go2], n) => refs[n]?.current?.addEventListener("click", () => apply(v["zoom"] = Math.min(3, Math.max(1, go2(now()))))));
+    const now2 = () => typeof v["zoom"] === "number" ? v["zoom"] : 1;
+    ways.forEach(([, , go2], n) => refs[n]?.current?.addEventListener("click", () => apply(v["zoom"] = Math.min(3, Math.max(1, go2(now2()))))));
   });
   return ways.map(([t, name], n) => h("button", "", { ref: refs[n], type: "button", "aria-label": name }, t ? h("span", "", null, t) : h("span", "mkzm", { ref: pct })));
 }
@@ -2610,8 +2615,8 @@ function prose({ b, hooks: hooks4 }) {
 
 // react/src/kinds/row.ts
 import { useContext as useContext16, useRef as useRef15, useState as useState13 } from "react";
-function round2(d2, now, cx) {
-  const tap = now ? null : d2.tap ?? null;
+function round2(d2, now2, cx) {
+  const tap = now2 ? null : d2.tap ?? null;
   const url2 = urlOf(tap);
   const parts2 = [h("span", "rdn", null, d2.name), h("span", "rdu", null, d2.summary ?? ""), d2.since ? h("span", "rdt", null, ticked({ since: d2.since }, cx)) : null, tap ? h("span", "rc", null, "\u203A") : null];
   const pressed = tap && { "data-action": sends(tap), ...press(() => cx.tap(tap)) };
@@ -2621,8 +2626,8 @@ function round2(d2, now, cx) {
   const line = (t, i) => d2.state === "working" && i === lines.length - 1 ? h("div", "live", null, `\u258D ${t}`) : h("div", "", null, t);
   const lane2 = d2.lane ? [h("div", "rdh", null, [d2.lane.name, d2.lane.harness, d2.lane.model, d2.lane.host].filter(Boolean).join(" \xB7 ")), h("div", "rdo", null, ...lines.map(line))] : [];
   const link3 = links.map((k) => btn(k.label, "", urlOf(k.tap), sends(k.tap), { onClick: urlOf(k.tap) ? void 0 : () => cx.tap(k.tap) }));
-  const body2 = now && (d2.lane || d2.blocks?.length || links.length) ? h("div", "rdb", null, ...lane2, ...kids2(d2.blocks), links.length ? h("div", "rdk", null, ...link3) : null) : null;
-  return h("li", `rd ${d2.state}${now ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d2.state }), h("div", "rdx", null, l, body2));
+  const body2 = now2 && (d2.lane || d2.blocks?.length || links.length) ? h("div", "rdb", null, ...lane2, ...kids2(d2.blocks), links.length ? h("div", "rdk", null, ...link3) : null) : null;
+  return h("li", `rd ${d2.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d2.state }), h("div", "rdx", null, l, body2));
 }
 function row2({ b, hooks: hooks4 }) {
   const cx = useContext16(Cx);
@@ -2763,9 +2768,9 @@ function toggles(root, signal, open2) {
     const id = g.getAttribute("aria-controls") ?? "";
     const key3 = `sidebar:${id}`;
     const flip = () => {
-      const now = g.getAttribute("aria-expanded") !== "true";
-      g.setAttribute("aria-expanded", String(now));
-      root.querySelector(`#${CSS.escape(id)}`)?.toggleAttribute("hidden", !now);
+      const now2 = g.getAttribute("aria-expanded") !== "true";
+      g.setAttribute("aria-expanded", String(now2));
+      root.querySelector(`#${CSS.escape(id)}`)?.toggleAttribute("hidden", !now2);
       if (!open2) return;
       if (open2.has(key3)) open2.delete(key3);
       else open2.add(key3);
@@ -3045,9 +3050,9 @@ var isBlk = (v) => typeof v === "object" && v !== null;
 
 // src/core/text.ts
 function value2(v) {
-  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - Date.now()) / 6e4))}m`);
+  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - now()) / 6e4))}m`);
   if (isBlk(v) && "since" in v) {
-    const s = Math.max(0, (Date.now() - Date.parse(String(v["since"]))) / 1e3);
+    const s = Math.max(0, (now() - Date.parse(String(v["since"]))) / 1e3);
     if (v["label"] != null) return String(v["label"]).replace("{}", s < 120 ? `${Math.floor(s)}s` : s < 7200 ? `${Math.floor(s / 60)}m` : s < 172800 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`);
     return s < 60 ? "now" : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h ${Math.floor(s / 60) % 60}m` : `${Math.floor(s / 86400)}d`;
   }
@@ -3376,13 +3381,13 @@ ${pk(p)}`;
     if (!e || !gesture || v.wired.has(e)) return;
     v.wired.add(e);
     if (!field2 && e.offsetParent === null) return st.open = null, v.draw();
-    const show = (now, ch) => {
-      if (now === "previewing" && isEdit(ch)) st.typed = { ...p, value: ch.value };
-      if (now === "refused") st.no = pk(p);
-      if (now !== "previewing" && now !== "dragging") st.typed = null;
-      if (now === "dragging") st.bad.add(ik);
+    const show = (now2, ch) => {
+      if (now2 === "previewing" && isEdit(ch)) st.typed = { ...p, value: ch.value };
+      if (now2 === "refused") st.no = pk(p);
+      if (now2 !== "previewing" && now2 !== "dragging") st.typed = null;
+      if (now2 === "dragging") st.bad.add(ik);
       else st.bad.delete(ik);
-      if (now !== "pressed") v.draw();
+      if (now2 !== "pressed") v.draw();
     };
     const left = (how) => {
       st.bad.delete(ik);
@@ -3495,8 +3500,8 @@ function shows(v) {
 }
 function open(v, p, typed2 = null) {
   const td = cellAt(v, p);
-  const now = v.st.open !== null && pk(v.st.open) === pk(p);
-  if (!v.b.edit || !td || now || td.getAttribute("aria-disabled") === "true" || sent(v, p.row, p.col) !== void 0 || !grid.word(v.b, { row: p.row, column: p.col })) return;
+  const now2 = v.st.open !== null && pk(v.st.open) === pk(p);
+  if (!v.b.edit || !td || now2 || td.getAttribute("aria-disabled") === "true" || sent(v, p.row, p.col) !== void 0 || !grid.word(v.b, { row: p.row, column: p.col })) return;
   v.st.open = { ...p, typed: typed2 };
 }
 function keys2(v) {
@@ -3549,13 +3554,13 @@ ${pk({ row: r.id, col: x.id })}`);
 }
 function state2(b, st) {
   if (st.b === b) return st;
-  const now = new Map(b.rows.map((r) => [r.id, JSON.stringify(r)]));
-  if (st.seen.size && JSON.stringify([...now]) !== JSON.stringify([...st.seen])) {
-    st.changed = new Set(b.rows.filter((r) => st.seen.get(r.id) !== now.get(r.id)).map((r) => r.id));
+  const now2 = new Map(b.rows.map((r) => [r.id, JSON.stringify(r)]));
+  if (st.seen.size && JSON.stringify([...now2]) !== JSON.stringify([...st.seen])) {
+    st.changed = new Set(b.rows.filter((r) => st.seen.get(r.id) !== now2.get(r.id)).map((r) => r.id));
     st.fresh = new Set([...st.changed].filter((r) => !st.seen.has(r)));
     st.no = "";
   }
-  return Object.assign(st, { b, seen: now, gen: st.gen + 1, open: null });
+  return Object.assign(st, { b, seen: now2, gen: st.gen + 1, open: null });
 }
 var init = (b) => ({
   b: null,
@@ -3920,15 +3925,15 @@ function timeline2({ b, hooks: hooks4 }) {
 }
 function zooms(ax, px, set, wrap, grid2) {
   const fit4 = () => Math.min(48, Math.max(24, ((wrap.current?.clientWidth ?? 0) - (grid2.current?.querySelector(".tml")?.offsetWidth ?? 200)) / ax.n));
-  const now = () => px ?? fit4();
+  const now2 = () => px ?? fit4();
   const zoom3 = (name, label2, to, end) => h("button", "", { type: "button", "aria-label": name, disabled: end || void 0, onClick: () => set(to()) }, label2);
   return h(
     "div",
     "tmz",
     null,
-    zoom3("zoom out", "\u2212", () => STEPS5.find((s) => s < now()) ?? 4, px === 4),
+    zoom3("zoom out", "\u2212", () => STEPS5.find((s) => s < now2()) ?? 4, px === 4),
     zoom3("fit to width", "fit", () => null, px === null),
-    zoom3("zoom in", "+", () => [...STEPS5].reverse().find((s) => s > now()) ?? 48, px === 48)
+    zoom3("zoom in", "+", () => [...STEPS5].reverse().find((s) => s > now2()) ?? 48, px === 48)
   );
 }
 

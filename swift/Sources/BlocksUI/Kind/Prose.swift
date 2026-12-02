@@ -11,8 +11,8 @@ internal struct ProseBlock: View {
         let streaming = block.streaming == true
         Group {
             if streaming, !reduce, !look.still {
-                TimelineView(.periodic(from: .now, by: Scale.blink)) { time in
-                    parts(Int(time.date.timeIntervalSinceReferenceDate / Scale.blink) % 2 == 0 ? look.palette.foreground : .clear)
+                Clocked(every: Scale.blink) { now in
+                    parts(Int(now.timeIntervalSinceReferenceDate / Scale.blink) % 2 == 0 ? look.palette.foreground : .clear)
                 }
             } else {
                 parts(streaming ? look.palette.foreground : nil)
