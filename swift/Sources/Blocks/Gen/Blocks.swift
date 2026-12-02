@@ -2355,12 +2355,16 @@ public struct PickerField: Codable, Equatable, Sendable {
 }
 
 public struct Plan: Codable, Equatable, Sendable {
+    public var banner: String?
     public var out: String
     public var runs: [PlanRun]
+    public var theme: PlanTheme?
 
-    public init(out: String, runs: [PlanRun]) {
+    public init(banner: String? = nil, out: String, runs: [PlanRun], theme: PlanTheme? = nil) {
+        self.banner = banner
         self.out = out
         self.runs = runs
+        self.theme = theme
     }
 }
 
@@ -2383,6 +2387,16 @@ public struct PlanRun: Codable, Equatable, Sendable {
         self.scripts = scripts
         self.size = size
         self.steps = steps
+    }
+}
+
+public struct PlanTheme: Codable, Equatable, Sendable {
+    public var css: String
+    public var json: String
+
+    public init(css: String, json: String) {
+        self.css = css
+        self.json = json
     }
 }
 

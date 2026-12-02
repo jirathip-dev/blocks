@@ -248,9 +248,11 @@ export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
 
 export type PickerField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; options?: string[] | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
 
-export type Plan = { out: string; runs: PlanRun[] };
+export type Plan = { banner?: string | null; out: string; runs: PlanRun[]; theme?: PlanTheme | null };
 
 export type PlanRun = { css: string[]; kinds: string[]; name: string; probes: boolean; screen: string; scripts: string[]; size: string; steps: Step[] };
+
+export type PlanTheme = { css: string; json: string };
 
 export type Plot = { empty?: string | null; id?: string | null; peak?: Peak | null; series: Trace[]; show?: Expr | null; target?: Target | null; title: string; window?: number | null; x?: PlotAxis | null; y?: PlotAxis | null };
 

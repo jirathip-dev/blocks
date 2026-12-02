@@ -894,8 +894,10 @@ export type PickerField = {
     was?: string | null;
 };
 export type Plan = {
+    banner?: string | null;
     out: string;
     runs: PlanRun[];
+    theme?: PlanTheme | null;
 };
 export type PlanRun = {
     css: string[];
@@ -906,6 +908,10 @@ export type PlanRun = {
     scripts: string[];
     size: string;
     steps: Step[];
+};
+export type PlanTheme = {
+    css: string;
+    json: string;
 };
 export type Plot = {
     empty?: string | null;

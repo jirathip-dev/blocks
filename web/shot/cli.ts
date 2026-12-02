@@ -43,7 +43,7 @@ if (a.plan) {
     const browser = await webkit.launch();
     try {
       for (const r of plan.runs) {
-        const run = await shot({ ...r, screen: json(r.screen), name: basename(r.screen, ".json"), browser });
+        const run = await shot({ ...r, theme: plan.theme, banner: plan.banner, screen: json(r.screen), name: basename(r.screen, ".json"), browser });
         save(join(plan.out, r.name), run);
         seen.push(...run.seen.map((s) => ({ ...s, run: r.name })));
       }

@@ -35,6 +35,10 @@ Then `.blocks/guard.json`, by hand. Unknown keys are refused (exit 2), so a typo
   line and writes one `Answer` (or `{ "error": "why" }`) per line, a function of that first line and the actions so
   far. With none, each action is answered with nothing and `explore/unanswered` is skipped.
 - `examples`: fixture names `blocks skill` adds to the usage skill as examples; each must have no finding.
+- `theme`: the app's pinned theme (repo, commit, sha256, brand, variant and the `css` and `json` it writes), or
+  `"default"` for Blocks' default look on purpose; see `docs/theme.md`. With none, `theme/unpinned` warns and every
+  shot carries a no-theme banner. The command resolves it and hands it to each harness in the plan's `theme`, and
+  the banner's words in its `banner`; a harness never reads the guard file.
 
 Write each screen as `<screen>.<seed>.json` from the app's own builders over fixed data, and fail a test when a file
 is not what the builder writes today; then a changed builder is a changed file. On the adopting PR, run
@@ -52,6 +56,7 @@ is not what the builder writes today; then a changed builder is a changed file. 
 | `blocks check --replay <steps.json> [--render]` | that fixture's steps again, with their recorded answers and no answerer; exit 1 when they still fail |
 | `blocks check --tighten` | rewrite `.blocks/baseline/`: drop what is fixed, then judge again; with `--render` the drawn rules too |
 | `blocks check --shot <fixture>` | draw it at 390 and 1440 into `shots/<width>/<fixture>/`, with no probe and no verdict; repeatable |
+| `blocks theme bump <commit>` / `blocks theme write` / `blocks theme gate [<dir>]` | move the theme pin and write its outputs; write the outputs again; in a theme repo, gate every brand and variant (`docs/theme.md`) |
 | `blocks skill --to <dir>` | write the usage skill of this pin (`skill/blocks/` in the blocks repo) into `<dir>`, plus a page per `examples` fixture; exit 1 when one has a finding |
 | `--format text\|json\|sarif`, `--out <file>` | the report: text (default), one `Outcome` as JSON, or SARIF 2.1.0; to stdout unless `--out` |
 

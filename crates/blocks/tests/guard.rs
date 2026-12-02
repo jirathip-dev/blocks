@@ -36,7 +36,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         assert!((1..=VERSION).contains(&r.since), "{}: since {}", r.id, r.since);
         let (engine, name) = r.id.split_once('/').unwrap();
         assert!(
-            ["lint", "render", "css", "explore", "guard", "catalog"].contains(&engine),
+            ["lint", "render", "css", "explore", "guard", "catalog", "theme"].contains(&engine),
             "{}",
             r.id
         );
@@ -47,7 +47,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         );
         assert_eq!(guard::rule(r.id), Some(*r));
     }
-    assert_eq!(RULES.len(), 52);
+    assert_eq!(RULES.len(), 54);
     assert_eq!(guard::rule("lint/nope"), None);
 }
 
@@ -338,6 +338,8 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         "explore/unanswered",
         "explore/unstable",
         "render/frame-budget",
+        "theme/stale",
+        "theme/unpinned",
     ];
     let want: BTreeSet<&str> = RULES.iter().map(|r| r.id).filter(|id| !none.contains(id)).collect();
     assert_eq!(paired, want);

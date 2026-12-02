@@ -137,14 +137,27 @@ pub struct Config {
     pub inputs: Vec<String>,
     pub answer: Option<Vec<String>>,
     pub examples: Vec<String>,
+    pub theme: super::Theme,
 }
 
-/// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`.
+/// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Plan {
     pub out: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub theme: Option<PlanTheme>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub banner: Option<String>,
     pub runs: Vec<Run>,
+}
+
+/// The pinned theme a plan's harness wears: its `tokens.css` and its resolved JSON, two files the command wrote.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct PlanTheme {
+    pub css: String,
+    pub json: String,
 }
 
 /// One screen drawn at one size with the app's CSS, scripts and kinds; the probes run when `probes` is set.

@@ -5834,8 +5834,14 @@
       "type": "object"
     },
     "Plan": {
-      "description": "What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`.",
+      "description": "What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.",
       "properties": {
+        "banner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "out": {
           "type": "string"
         },
@@ -5844,6 +5850,16 @@
             "$ref": "#/$defs/PlanRun"
           },
           "type": "array"
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanTheme"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -5901,6 +5917,22 @@
         "kinds",
         "steps",
         "probes"
+      ],
+      "type": "object"
+    },
+    "PlanTheme": {
+      "description": "The pinned theme a plan's harness wears: its `tokens.css` and its resolved JSON, two files the command wrote.",
+      "properties": {
+        "css": {
+          "type": "string"
+        },
+        "json": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "css",
+        "json"
       ],
       "type": "object"
     },

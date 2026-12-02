@@ -4,6 +4,8 @@ import SwiftUI
 /// The tile look: square tiles on seams over a dot grid, and the build-up; `default` is the generated `blocksDefaultStyle`.
 public struct Tiles: Sendable, Equatable {
     public static let `default` = Tiles(tokens: blocksDefaultStyle)
+    /// The corner radius a style's radius 1 is, as the web's `--radius`.
+    public static let unit: CGFloat = 12
 
     public var radius: CGFloat
     public var seam: CGFloat

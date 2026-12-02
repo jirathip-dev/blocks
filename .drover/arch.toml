@@ -22,6 +22,7 @@ generated = [
     "fixtures/fields/*.json", "fixtures/fields/trees/*.json", "crates/blocks/src/catalog/cards.rs",
     "crates/blocks/src/theme/axis/mod.rs",
     "fixtures/look/worn.json",
+    "fixtures/theme-repo/gen/*",
 ]
 generate = "sh scripts/arch-gen.sh"
 shared = [
@@ -245,7 +246,7 @@ may_use = ["kind", "built", "catalog", "guard", "wire"]
 name = "guard"
 paths = ["crates/blocks/src/guard/**"]
 mods = ["crate::guard", "blocks::guard"]
-may_use = ["expr", "kind", "built", "behave", "tree", "wire", "patch", "catalog"]
+may_use = ["expr", "kind", "built", "behave", "tree", "wire", "patch", "catalog", "theme"]
 
 [[layer]]
 name = "codegen"
@@ -257,7 +258,7 @@ may_use = ["expr", "kind", "built", "wire", "patch", "diff", "shelf", "mirror", 
 name = "cli"
 paths = ["crates/blocks-cli/src/**"]
 mods = ["blocks_cli"]
-may_use = ["guard", "kind", "built", "tree", "wire", "catalog", "model"]
+may_use = ["guard", "kind", "built", "tree", "wire", "catalog", "model", "theme"]
 
 [[layer]]
 name = "desktop-words"
@@ -703,3 +704,14 @@ pattern = "patcher("
 paths = ["web/src/shell/**"]
 except = ["web/src/shell/host.ts"]
 reason = "one way to draw a screen: mount and adopt take their Ctx and their patcher from host"
+
+[[ban]]
+pattern = "\"fetch\""
+paths = ["crates/blocks-cli/src/**"]
+except = ["crates/blocks-cli/src/fetch.rs"]
+reason = "one module reaches a theme's repo: the rest ask fetch for the pinned files"
+
+[[ban]]
+pattern = "guard.json"
+paths = ["web/shot/**", "swift/Sources/BlocksSnapshot/**", "swift/Sources/blocks-snap/**"]
+reason = "a harness wears the theme its plan carries: only the command reads the pin"
