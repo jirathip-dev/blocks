@@ -17,7 +17,6 @@
 - don't push with a failing test, a sim seed that fails or a perf budget overrun (enforced by: CI test, CI perf in release)
 - don't let a stream's memory grow with its length (enforced by: CI soak)
 - don't push a workflow actionlint rejects, or run CI on a self-hosted runner (enforced by: CI actionlint, none)
-- don't push non-test, non-generated Rust, TS or Swift (or bench JS) over ci/cap.toml's line_cap, add it outside the paths the cap counts, or edit ci/cap.toml from a lane (enforced by: gatekeeper core/cap over crates/*/src, web/src, web/shot, swift/Sources, site/src and bench/; the lane hook)
 - don't add a kind without its stress fixtures: long-text, empty and many-row where the table says they apply (enforced by: a test over the generated Kind list; CI web and swift harness checks)
 - don't stress the shared host from a lane: no `yes`, `stress` or busy loops, no N parallel copies; cap the run or reproduce under load in CI (enforced by: hook HOST_STRESS)
 - don't change expr, behave, gesture, patch or mirror in one language without the cross-language fixtures passing (enforced by: CI rust test, CI web and CI swift on fixtures/protocol, fixtures/behave and fixtures/gesture with the fixed seeds per PR; CI sim nightly across the three languages, .github/workflows/sim.yml)
