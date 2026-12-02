@@ -37,12 +37,12 @@ async function open(b = block) {
     if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
     return r.fulfill({ status: 404 });
   });
-  await page.clock.install();
+  await page.clock.install({ time: 0 });
   await page.goto(BASE);
   await page.waitForFunction(() => typeof window.draw === "function");
   await page.evaluate((b) => window.draw(b), b);
   await page.locator('input[name="count"]').waitFor();
-  await page.clock.pauseAt(Date.now() + 60_000);
+  await page.clock.pauseAt(60_000);
   return { page, close: () => ctx.close() };
 }
 
