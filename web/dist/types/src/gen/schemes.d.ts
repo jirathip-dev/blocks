@@ -13,6 +13,10 @@ export declare const rules: {
         mono: string;
         serif: string;
     };
+    figures: {
+        default: string;
+        tabular: string;
+    };
     surface: {
         glass: string;
         dashed: string;

@@ -27,6 +27,7 @@ mod pack;
 mod pinned;
 mod scheme;
 mod style;
+mod typeset;
 
 pub use axis::{buttons::Buttons, fills::Fills, marks::Marks, sections::Sections, surface::Surface, AXES};
 pub use brand::{Brand, Family, Fonts, FontsOver, Name, Over, ThemeError, ThemeFormat, ThemeVariant};
@@ -37,4 +38,5 @@ pub use gate::{gate, Miss};
 pub use pack::{check_pack, Theme};
 pub use pinned::{resolve, Pinned};
 pub use scheme::{default, Hex, Mode, PerMode, Scheme, Tokens, DEFAULT_STYLE};
-pub use style::{Affix, Easing, Format, Scale, Style, StyleLabel, TypeDesign};
+pub use style::{Affix, Easing, Format, Scale, Style, StyleLabel};
+pub use typeset::{Figures, TypeDesign};
