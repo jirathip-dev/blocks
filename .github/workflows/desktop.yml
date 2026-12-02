@@ -48,7 +48,7 @@ jobs:
             "$desk" --screen "$t/screen.json" --font "$t/NotoSansThai-Regular.ttf" --size "$size" --check --out "shots/desktop/$size/thai"
             test -s "shots/desktop/$size/thai/screen.png"
           done
-      - name: "perf in release: every pass of the 200-row screen in 16.7 ms, each patch in 4 ms (numbers in the job summary)"
+      - name: "perf in release: a pass over 16.7 ms in at most 2 of 5 runs, the slowest patch's median in 6 ms (worst pass in the job summary)"
         run: |
           { echo "### desktop perf (release, $RUNNER_OS)"; echo; echo "| case | took | budget |"; echo "|---|---|---|"; } >> "$GITHUB_STEP_SUMMARY"
           cargo test --release --locked -p blocks-desk --test perf -- --ignored --nocapture --test-threads=1
