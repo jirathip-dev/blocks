@@ -27,7 +27,7 @@ window.sent = [];
 window.draw = (b) => R.boot(document.getElementById("root"), { type: "screen", id: "s", blocks: [b] }, { sent: (a) => (window.sent.push(a), true), dropped() {}, file() {} });
 </script>`;
 
-async function open() {
+async function open(b = block) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.route("**/*", (r) => {
@@ -37,10 +37,12 @@ async function open() {
     if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
     return r.fulfill({ status: 404 });
   });
+  await page.clock.install({ time: 0 });
   await page.goto(BASE);
   await page.waitForFunction(() => typeof window.draw === "function");
-  await page.evaluate((b) => window.draw(b), block);
+  await page.evaluate((b) => window.draw(b), b);
   await page.locator('input[name="count"]').waitFor();
+  await page.clock.pauseAt(60_000);
   return { page, close: () => ctx.close() };
 }
 
@@ -55,5 +57,53 @@ test("react: clearing a config field and blurring sends its empty value, null fo
   await page.locator('input[name="kept"]').focus();
   await page.locator('input[name="kept"]').blur();
   deepStrictEqual(await sent(page), [{ count: null }, { note: "" }]);
+  await close();
+});
+
+const live = { ...block, live: true };
+
+test("react: a live config field sends what is typed after the debounce, without leaving the field", async () => {
+  const { page, close } = await open(live);
+  const note = page.locator('input[name="note"]');
+  await note.fill("hiy");
+  await page.clock.runFor(200);
+  await note.press("o");
+  await page.clock.runFor(299);
+  deepStrictEqual(await sent(page), []);
+  await page.clock.runFor(1);
+  deepStrictEqual(await sent(page), [{ note: "hiyo" }]);
+  await page.fill('input[name="count"]', "7");
+  await page.clock.runFor(300);
+  deepStrictEqual(await sent(page), [{ note: "hiyo" }, { count: "7" }]);
+  await close();
+});
+
+test("react: a live config field sends a cleared value live and does not resend it on leaving", async () => {
+  const { page, close } = await open(live);
+  await page.fill('input[name="count"]', "");
+  await page.clock.runFor(300);
+  deepStrictEqual(await sent(page), [{ count: null }]);
+  await page.fill('input[name="note"]', "");
+  await page.clock.runFor(300);
+  await page.locator('input[name="note"]').blur();
+  deepStrictEqual(await sent(page), [{ count: null }, { note: "" }]);
+  await close();
+});
+
+test("react: leaving a live config field sends its unsent value at once", async () => {
+  const { page, close } = await open(live);
+  await page.fill('input[name="note"]', "now");
+  await page.locator('input[name="note"]').blur();
+  deepStrictEqual(await sent(page), [{ note: "now" }]);
+  await page.clock.runFor(1000);
+  deepStrictEqual(await sent(page), [{ note: "now" }]);
+  await close();
+});
+
+test("react: a config field without live sends nothing while typing", async () => {
+  const { page, close } = await open();
+  await page.locator('input[name="note"]').pressSequentially("yo");
+  await page.clock.runFor(1000);
+  deepStrictEqual(await sent(page), []);
   await close();
 });

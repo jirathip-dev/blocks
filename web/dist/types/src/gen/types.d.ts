@@ -441,6 +441,7 @@ export type Form = {
     action?: string | null;
     fields: Field[];
     id?: string | null;
+    live?: boolean | null;
     more?: string | null;
     show?: Expr | null;
     submit?: Submit | null;
@@ -900,7 +901,12 @@ export type Plan = {
     runs: PlanRun[];
     theme?: PlanTheme | null;
 };
+export type PlanClock = {
+    elapsed?: number | null;
+    now: string;
+};
 export type PlanRun = {
+    clock?: PlanClock | null;
     css: string[];
     kinds: string[];
     name: string;
@@ -1249,6 +1255,11 @@ export type Step = {
     file: StepFile;
 } | {
     slide: StepSlide;
+} | {
+    clock: StepClock;
+};
+export type StepClock = {
+    ms: number;
 };
 export type StepFile = {
     field: string;

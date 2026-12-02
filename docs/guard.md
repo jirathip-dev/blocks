@@ -35,6 +35,11 @@ Then `.blocks/guard.json`, by hand. Unknown keys are refused (exit 2), so a typo
   line and writes one `Answer` (or `{ "error": "why" }`) per line, a function of that first line and the actions so
   far. With none, each action is answered with nothing and `explore/unanswered` is skipped.
 - `examples`: fixture names `blocks skill` adds to the usage skill as examples; each must have no finding.
+- `handlers`: the actions the host handles, such as `["approve", "open-*"]`; a name ending in `*` is a prefix.
+  `lint/dead-control` refuses a button, a row with a chevron or a `tap`, a nav link or an act (`actions`, `swipe`,
+  `menu`, `button`) whose action is missing or blank, and, with `handlers` set, one that names an action not listed.
+  With none, it skips that half and `guard/handlers-unlisted` warns once. Blocks held to a catalog are left to
+  `catalog/action`.
 - `theme`: the app's pinned theme (repo, commit, sha256, brand, variant and the `css` and `json` it writes), or
   `"default"` for Blocks' default look on purpose; see `docs/theme.md`. With none, `theme/unpinned` warns and every
   shot carries a no-theme banner. The command resolves it and hands it to each harness in the plan's `theme`, and
@@ -138,6 +143,20 @@ screen and prints the `Seen`s of the rules it has always held (`render/tree` aga
 `no-size`, `overflow`, `overlap`); a plan's `css` and `scripts` are web only. An app with its own kinds, styles or look
 calls `Snapshot.plan(plan) { run, screen, size in … }` from `BlocksSnapshot` in its own bin and lists that bin in
 `harness`. Run it nightly first and move it onto UI-path PRs once its real time is known.
+
+### The clock
+
+Every run is drawn at a fixed time, never the wall clock. A plan run's `clock` names it: `now` (an ISO 8601 time)
+and an optional `elapsed` in ms that runs on the clock after the first paint; with no `clock` a harness draws at
+the one default, `2026-01-01T09:00:00Z`, which `blocks check` writes into every run. A `{"clock": {"ms": 60000}}`
+step moves the clock on: due timers fire and the drawn time moves with it, with no sleep. `--explore` moves it
+1000 ms before each step's shot. In WebKit `Date` is fixed at `now`; a run with an `elapsed` or a `clock` step
+also freezes timers and animation frames from the first paint, so they move only on the clock. Each shot finishes
+the CSS transitions and animations under way and holds a looping one at its start. In SwiftUI,
+`Snapshot(screen).clocked(PlanClock(now: …, elapsed: …))` draws at that time (`Snapshot.plan` reads the run's
+`clock`); `Look(still:)` still turns motion off. The renderers read the time only through the clock
+(`web/src/core/clock.ts`, the `fixedNow` environment value in SwiftUI): `web/lint.mjs` refuses `Date.now()`,
+`new Date()` and `Date()` anywhere else in `web/src`, `web/react/src` and `swift/Sources/BlocksUI`.
 
 ## A raw-UI ban, to copy
 

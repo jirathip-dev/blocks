@@ -11,15 +11,15 @@ pub use pin::{Commit, Pin, Repo, Sum, Theme};
 pub use rules::RULES;
 pub use sarif::{sarif, Sarif};
 pub use shape::{
-    Baseline, Config, Finding, Held, Ignore, Ignored, Known, Outcome, Plan, PlanTheme, Reason, Rule, Run, Scope, Seen,
-    Severity,
+    Baseline, Config, Finding, Held, Ignore, Ignored, Known, Outcome, Plan, PlanClock, PlanTheme, Reason, Rule, Run,
+    Scope, Seen, Severity,
 };
 
 use crate::built::Built;
 use crate::catalog::Catalog;
 
 /// The guard version: it moves with any new rule or tighter limit.
-pub const VERSION: u16 = 6;
+pub const VERSION: u16 = 7;
 
 /// The table row of rule `id`.
 pub fn rule(id: &str) -> Option<&'static Rule> {
@@ -28,7 +28,14 @@ pub fn rule(id: &str) -> Option<&'static Rule> {
 
 /// What `Built::check` and the `lint/` rules see on `screen`, given the app's own kinds.
 pub fn lint(screen: &Built, app: &[&str]) -> Vec<Seen> {
-    seen(&cx::Cx::new(screen, app))
+    lint_for(screen, app, None)
+}
+
+/// What `lint` sees on `screen`, holding each action to the host's `handlers` when it declares them.
+pub fn lint_for(screen: &Built, app: &[&str], handlers: Option<&[String]>) -> Vec<Seen> {
+    let mut cx = cx::Cx::new(screen, app);
+    cx.handlers = handlers;
+    seen(&cx)
 }
 
 /// What `lint` sees on `screen`, plus the `catalog/` rules; no app kinds.

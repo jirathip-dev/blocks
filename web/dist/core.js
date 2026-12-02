@@ -318,6 +318,9 @@ function view(screen2, s) {
   return v;
 }
 
+// src/core/clock.ts
+var now = () => Date.now();
+
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
 var blks = (v) => Array.isArray(v) ? v.filter(isBlk) : [];
@@ -383,9 +386,9 @@ var WORD = { working: "working", needs: "needs you", fail: "failed", done: "done
 var TONE = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
 var figured = (s) => ({ glyph: GLYPH[s] ?? "\xB7", word: WORD[s] ?? s, tone: TONE[s] ?? "mute" });
 function value(v) {
-  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - Date.now()) / 6e4))}m`);
+  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - now()) / 6e4))}m`);
   if (isBlk(v) && "since" in v) {
-    const s = Math.max(0, (Date.now() - Date.parse(String(v["since"]))) / 1e3);
+    const s = Math.max(0, (now() - Date.parse(String(v["since"]))) / 1e3);
     if (v["label"] != null) return String(v["label"]).replace("{}", s < 120 ? `${Math.floor(s)}s` : s < 7200 ? `${Math.floor(s / 60)}m` : s < 172800 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`);
     return s < 60 ? "now" : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h ${Math.floor(s / 60) % 60}m` : `${Math.floor(s / 86400)}d`;
   }
@@ -3603,6 +3606,12 @@ var defs = {
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "live": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -9527,16 +9536,16 @@ function typing(send2, busy) {
     if (q === void 0) busy(false);
     else go(q);
   };
-  const now = (q) => {
+  const now2 = (q) => {
     clearTimeout(wait);
     if (flying) next = q;
     else go(q);
   };
   const key = (q) => {
     clearTimeout(wait);
-    wait = setTimeout(() => now(q), 250);
+    wait = setTimeout(() => now2(q), 250);
   };
-  return { key, now };
+  return { key, now: now2 };
 }
 var rec2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 function text4(v) {

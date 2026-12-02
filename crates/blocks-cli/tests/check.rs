@@ -5,7 +5,7 @@ use serde_json::Value;
 
 const OK: &str = include_str!("../../../fixtures/guard/ok/ok-queue.json");
 const BAD: &str = include_str!("../../../fixtures/guard/bad/lint/title-long.json");
-const CONFIG: &str = r#"{ "screens": ["screens"], "theme": "default" }"#;
+const CONFIG: &str = r#"{ "screens": ["screens"], "theme": "default", "handlers": ["*"] }"#;
 
 struct Repo(PathBuf);
 
@@ -359,7 +359,8 @@ fn render_hands_the_harness_one_plan_and_judges_what_it_saw() {
     assert_eq!(
         runs[0],
         serde_json::json!({ "name": "a", "screen": "screens/a.json", "size": "390x844", "css": ["app.css"],
-            "scripts": [], "kinds": [], "steps": [], "probes": true })
+            "scripts": [], "kinds": [], "steps": [], "probes": true,
+            "clock": { "now": "2026-01-01T09:00:00Z", "elapsed": 0 } })
     );
     r.write(
         "seen.json",
@@ -522,9 +523,9 @@ fn explore_finds_a_bad_answer_shrinks_it_and_its_steps_json_replays_the_same_way
     assert_eq!(
         read_json(&r, steps),
         serde_json::json!([
-            { "tap": { "id": "more" } }, { "shot": { "name": "step-1" } },
+            { "tap": { "id": "more" } }, { "clock": { "ms": 1000 } }, { "shot": { "name": "step-1" } },
             { "tap": { "id": "go" } }, { "answer": { "ops": [{ "op": "merge", "id": "gone", "fields": { "title": "x" } }] } },
-            { "shot": { "name": "step-2" } }
+            { "clock": { "ms": 1000 } }, { "shot": { "name": "step-2" } }
         ])
     );
     assert_eq!(read_json(&r, "answer.first")["screen"], "screens/bad.json");
@@ -605,4 +606,77 @@ for w in a/0 bad/0; do mkdir -p "$out/$w"; echo '{ "sent": [] }' > "$out/$w/repo
         format!("step-{}", steps.iter().filter(|s| s.get("tap").is_some()).count())
     );
     assert_eq!(read_json(&r, o["new"][0]["steps"].as_str().unwrap()), run["steps"]);
+}
+
+fn findings(o: &Value, key: &str) -> Vec<(String, String, String, String)> {
+    let all = o[key].as_array().unwrap().iter();
+    all.map(|f| {
+        let s = |k: &str| f[k].as_str().unwrap().to_owned();
+        (s("rule"), s("file"), s("at"), s("message"))
+    })
+    .collect()
+}
+
+#[test]
+fn a_dead_control_is_refused_and_an_undeclared_handler_only_when_handlers_are_listed() {
+    let bad = include_str!("../../../fixtures/guard/bad/lint/dead-control.json");
+    let fixed = include_str!("../../../fixtures/guard/fixed/lint/dead-control.json");
+    let r = Repo::new("dead-control");
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default", "handlers": ["approve", "open-*", "stop"] }"#,
+    );
+    r.write("screens/bad.json", bad);
+    r.write("screens/fixed.json", fixed);
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let what = guard_what("lint/dead-control");
+    let saw = |at: &str, d: &str| {
+        let f = ("lint/dead-control", "screens/bad.json", at, format!("{what}: {d}"));
+        (f.0.to_owned(), f.1.to_owned(), f.2.to_owned(), f.3)
+    };
+    assert_eq!(
+        findings(&o, "new"),
+        [
+            saw("screen#s/list#lanes/row#lane", "a blank action"),
+            saw(
+                "screen#s/list#lanes/row#lane",
+                "`Retire`: `retire-lane`, which `handlers` does not list"
+            ),
+            saw("screen#s/button#approve", "no action"),
+        ]
+    );
+    assert!(o["new"][0]["fix"].as_str().unwrap().contains("`handlers`"), "{o}");
+    assert_eq!(findings(&o, "warned"), []);
+
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default" }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let new = findings(&o, "new");
+    assert_eq!(new.len(), 2, "{o}");
+    assert!(new.iter().all(|f| f.1 == "screens/bad.json"), "{o}");
+    let warned: Vec<(String, String)> = findings(&o, "warned").into_iter().map(|f| (f.0, f.1)).collect();
+    assert_eq!(
+        warned,
+        [("guard/handlers-unlisted".into(), ".blocks/guard.json".into())]
+    );
+
+    std::fs::remove_file(r.0.join("screens/bad.json")).unwrap();
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default", "handlers": ["approve", "open-lane", "stop"] }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(
+        (code, findings(&o, "new"), findings(&o, "warned")),
+        (0, vec![], vec![]),
+        "{o}"
+    );
+}
+
+fn guard_what(id: &str) -> &'static str {
+    blocks::guard::rule(id).unwrap().what
 }

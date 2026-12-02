@@ -125,7 +125,7 @@ pub struct Baseline {
     pub known: Vec<Known>,
 }
 
-/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer and the skill's examples.
+/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer, the skill's examples and the host's action handlers.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Config {
@@ -138,6 +138,7 @@ pub struct Config {
     pub answer: Option<Vec<String>>,
     pub examples: Vec<String>,
     pub theme: super::Theme,
+    pub handlers: Option<Vec<String>>,
 }
 
 /// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.
@@ -160,7 +161,25 @@ pub struct PlanTheme {
     pub json: String,
 }
 
-/// One screen drawn at one size with the app's CSS, scripts and kinds; the probes run when `probes` is set.
+/// The fixed time a run is drawn at: `now` (ISO 8601) when the screen is drawn, then `elapsed` ms run on its clock before the first step; never the wall clock.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct PlanClock {
+    pub now: String,
+    #[serde(default)]
+    pub elapsed: u64,
+}
+
+impl Default for PlanClock {
+    fn default() -> Self {
+        Self {
+            now: "2026-01-01T09:00:00Z".into(),
+            elapsed: 0,
+        }
+    }
+}
+
+/// One screen drawn at one size with the app's CSS, scripts and kinds at the run's fixed `clock`; the probes run when `probes` is set.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "PlanRun"))]
 pub struct Run {
@@ -172,6 +191,8 @@ pub struct Run {
     pub kinds: Vec<String>,
     pub steps: Vec<Step>,
     pub probes: bool,
+    #[serde(default)]
+    pub clock: PlanClock,
 }
 
 /// What an app holds against its findings, by fixture name: ignores, baselines, and in a PR base's baselines and fixtures.

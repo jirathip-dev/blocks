@@ -101,12 +101,14 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "form", about: "A form of fields", fields: &[
         Slot { name: "fields", ty: "Field[]", need: true, names: &["Field"], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
+        Slot { name: "live", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "more", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
     ] },
     Card { kind: "config", about: "Settings as fields", fields: &[
         Slot { name: "fields", ty: "Field[]", need: true, names: &["Field"], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
+        Slot { name: "live", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "more", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
     ] },

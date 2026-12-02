@@ -1083,14 +1083,16 @@ public struct Form: Codable, Equatable, Sendable {
     public var action: String?
     public var fields: [Field]
     public var id: String?
+    public var live: Bool?
     public var more: String?
     public var show: Expr?
     public var submit: Submit?
 
-    public init(action: String? = nil, fields: [Field], id: String? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
+    public init(action: String? = nil, fields: [Field], id: String? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
         self.action = action
         self.fields = fields
         self.id = id
+        self.live = live
         self.more = more
         self.show = show
         self.submit = submit
@@ -2370,7 +2372,18 @@ public struct Plan: Codable, Equatable, Sendable {
     }
 }
 
+public struct PlanClock: Codable, Equatable, Sendable {
+    public var elapsed: UInt64?
+    public var now: String
+
+    public init(elapsed: UInt64? = nil, now: String) {
+        self.elapsed = elapsed
+        self.now = now
+    }
+}
+
 public struct PlanRun: Codable, Equatable, Sendable {
+    public var clock: PlanClock?
     public var css: [String]
     public var kinds: [String]
     public var name: String
@@ -2380,7 +2393,8 @@ public struct PlanRun: Codable, Equatable, Sendable {
     public var size: String
     public var steps: [Step]
 
-    public init(css: [String], kinds: [String], name: String, probes: Bool, screen: String, scripts: [String], size: String, steps: [Step]) {
+    public init(clock: PlanClock? = nil, css: [String], kinds: [String], name: String, probes: Bool, screen: String, scripts: [String], size: String, steps: [Step]) {
+        self.clock = clock
         self.css = css
         self.kinds = kinds
         self.name = name
@@ -3166,6 +3180,7 @@ public indirect enum Step: Codable, Equatable, Sendable {
     case refuse(StepRefuse)
     case file(StepFile)
     case slide(StepSlide)
+    case clock(StepClock)
     case unknown(JSONValue)
 
     private struct Key: CodingKey {
@@ -3189,6 +3204,7 @@ public indirect enum Step: Codable, Equatable, Sendable {
             case "refuse": if let v = try? c.decode(StepRefuse.self, forKey: k) { self = .refuse(v); return }
             case "file": if let v = try? c.decode(StepFile.self, forKey: k) { self = .file(v); return }
             case "slide": if let v = try? c.decode(StepSlide.self, forKey: k) { self = .slide(v); return }
+            case "clock": if let v = try? c.decode(StepClock.self, forKey: k) { self = .clock(v); return }
             default: break
             }
             self = .unknown(try JSONValue(from: decoder)); return
@@ -3208,8 +3224,17 @@ public indirect enum Step: Codable, Equatable, Sendable {
         case .refuse(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("refuse"))
         case .file(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("file"))
         case .slide(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("slide"))
+        case .clock(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("clock"))
         case .unknown(let v): try v.encode(to: encoder)
         }
+    }
+}
+
+public struct StepClock: Codable, Equatable, Sendable {
+    public var ms: UInt64
+
+    public init(ms: UInt64) {
+        self.ms = ms
     }
 }
 
