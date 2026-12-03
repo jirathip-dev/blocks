@@ -1,6 +1,18 @@
 {
-  "guard": 2,
+  "guard": 8,
   "known": [
+    {
+      "rule": "lint/nesting",
+      "at": "screen#queue/card#fleet-herdsman/section#inprogress"
+    },
+    {
+      "rule": "lint/nesting",
+      "at": "screen#queue/card#fleet-herdsman/section#needs"
+    },
+    {
+      "rule": "lint/nesting",
+      "at": "screen#queue/card#fleet-herdsman/section#queued"
+    },
     {
       "rule": "render/contrast",
       "at": "screen#queue/card#fleet-herdsman/section#needs/list~0/row#q-730"

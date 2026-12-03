@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 7. A new error fails `blocks check`; a warning never fails.
+Guard version 8. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ Guard version 7. A new error fails `blocks check`; a warning never fails.
 | `lint/label-twice` | error | 1 | two buttons or acts in one group with one label and different actions | Rename one so that each says what it does. |
 | `lint/level-blocks` | warn | 1 | more than 12 blocks in one level, rows not counted | Group them into sections, or split the screen. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
+| `lint/nesting` | error | 8 | a card or section inside a card or section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
@@ -937,44 +938,38 @@ Incorrect:
 {
   "blocks": [
     {
-      "blocks": [
+      "rows": [
         {
-          "blocks": [
+          "rows": [
             {
-              "blocks": [
+              "rows": [
                 {
-                  "blocks": [
+                  "rows": [
                     {
-                      "blocks": [
+                      "rows": [
                         {
-                          "blocks": [
+                          "rows": [
                             {
                               "markdown": "Seven levels down.",
                               "type": "text"
                             }
                           ],
-                          "header": "More",
-                          "type": "section"
+                          "type": "list"
                         }
                       ],
-                      "header": "More",
-                      "type": "section"
+                      "type": "list"
                     }
                   ],
-                  "header": "More",
-                  "type": "section"
+                  "type": "list"
                 }
               ],
-              "header": "More",
-              "type": "section"
+              "type": "list"
             }
           ],
-          "header": "More",
-          "type": "section"
+          "type": "list"
         }
       ],
-      "header": "More",
-      "type": "section"
+      "type": "list"
     }
   ],
   "id": "s",
@@ -989,38 +984,33 @@ Correct:
 {
   "blocks": [
     {
-      "blocks": [
+      "rows": [
         {
-          "blocks": [
+          "rows": [
             {
-              "blocks": [
+              "rows": [
                 {
-                  "blocks": [
+                  "rows": [
                     {
-                      "blocks": [
+                      "rows": [
                         {
                           "markdown": "Six levels down.",
                           "type": "text"
                         }
                       ],
-                      "header": "More",
-                      "type": "section"
+                      "type": "list"
                     }
                   ],
-                  "header": "More",
-                  "type": "section"
+                  "type": "list"
                 }
               ],
-              "header": "More",
-              "type": "section"
+              "type": "list"
             }
           ],
-          "header": "More",
-          "type": "section"
+          "type": "list"
         }
       ],
-      "header": "More",
-      "type": "section"
+      "type": "list"
     }
   ],
   "id": "s",
@@ -1846,6 +1836,74 @@ Correct:
 
 ```css
 .b-card{transition:opacity .2s, transform .2s}
+```
+
+### `lint/nesting`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "step",
+          "subtitle": "passed",
+          "title": "Test",
+          "type": "card"
+        }
+      ],
+      "id": "run",
+      "title": "Build",
+      "type": "card"
+    },
+    {
+      "blocks": [
+        {
+          "id": "note",
+          "markdown": "Runs from the last day.",
+          "type": "text"
+        }
+      ],
+      "id": "wrap",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Runs",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "step",
+          "title": "Test",
+          "type": "row",
+          "value": "passed"
+        }
+      ],
+      "id": "run",
+      "title": "Build",
+      "type": "card"
+    },
+    {
+      "id": "note",
+      "markdown": "Runs from the last day.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Runs",
+  "type": "screen"
+}
 ```
 
 ### `render/no-name`
