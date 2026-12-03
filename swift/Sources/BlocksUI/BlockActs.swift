@@ -53,7 +53,7 @@ internal struct BlockActs: ViewModifier {
                 #if os(iOS) || os(watchOS)
                     .simultaneousGesture(drag)
                 #endif
-                .animation(.snappy(duration: 0.5 * (look.style.motion ?? 1)), value: shown)
+                .animation(.snappy(duration: 0.5 * (look.motion)), value: shown)
         }
     }
 

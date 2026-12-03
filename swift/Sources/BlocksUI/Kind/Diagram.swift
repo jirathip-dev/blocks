@@ -27,7 +27,7 @@ internal struct DiagramBlock: View {
         }
         .frame(maxWidth: .infinity).padding(.vertical, 6)
         .background(
-            look.outline ? look.palette.background : look.palette.card, in: .rect(cornerRadius: look.radius(16))
+            look.tint(look.palette.card, outline: look.palette.background), in: .rect(cornerRadius: look.radius(16))
         )
         .onChange(of: counts) { old, _ in was = old }
         .accessibilityElement(children: .contain).accessibilityLabel(block.title ?? "Workflow")
@@ -196,7 +196,7 @@ internal struct DiagramNode: View {
         }
         .lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(palette.link).padding(.horizontal, 10)
         .frame(height: height)
-        .background(look.outline ? .clear : palette.link.opacity(0.1), in: .rect(cornerRadius: look.radius(height / 2)))
+        .background(look.tint(palette.link.opacity(0.1), outline: .clear), in: .rect(cornerRadius: look.radius(height / 2)))
         .overlay(outline(look.radius(height / 2), palette.link, dash: [3, 2]))
         .accessibilityLabel("\(node?.label ?? name) \(node?.value ?? ""), opens its setting")
     }
@@ -209,7 +209,7 @@ internal struct DiagramNode: View {
         return VStack(alignment: .leading, spacing: 0) {
             Text(name).ui(12.5, .medium, look).foregroundStyle(palette.mute)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(look.label(.chip, "\(count)")).ui(look.type == .mono ? 16 : 20, count == 0 ? .medium : .bold, look)
+                LookText(.chip, "\(count)").ui(look.type == .mono ? 16 : 20, count == 0 ? .medium : .bold, look)
                     .foregroundStyle(count == 0 ? palette.mute : tint)
                 if moved, let was { Text("was \(was)").ui(10.5, .semibold, look).foregroundStyle(tint) }
                 if !moved, optional {
@@ -223,7 +223,7 @@ internal struct DiagramNode: View {
         .background(palette.background, in: .rect(cornerRadius: look.radius(12)))
         .overlay(
             outline(
-                look.radius(12), moved ? tint : ring ? palette.lead : look.outline ? palette.foreground : palette.edge,
+                look.radius(12), moved ? tint : ring ? palette.lead : look.tint(palette.edge, outline: palette.foreground),
                 width: ring ? 2 : 1)
         )
         .accessibilityLabel("\(name), \(count) issue\(count == 1 ? "" : "s")\(optional ? ", optional" : "")")

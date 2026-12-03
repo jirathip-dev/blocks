@@ -1,0 +1,60 @@
+import Blocks
+import SwiftUI
+
+extension View {
+    internal func surface(_ look: Look, radius: CGFloat = 22, interactive: Bool = false) -> some View {
+        modifier(Surfaced(look: look, radius: radius, interactive: interactive)).wears(.surface)
+    }
+
+    internal func stripe(_ look: Look, _ tint: Color) -> some View {
+        overlay(alignment: .leading) {
+            if look.style.surface == .glass {
+                RoundedRectangle(cornerRadius: look.radius(2)).fill(tint).frame(width: 3).padding(.vertical, 16)
+            }
+        }
+    }
+}
+
+internal struct Surfaced: ViewModifier {
+    internal let look: Look
+    internal let radius: CGFloat
+    internal let interactive: Bool
+
+    internal func body(content: Content) -> some View {
+        let palette = look.palette
+        if let tiles = look.tiles {
+            let tile = content.background(palette.card, in: .rect(cornerRadius: tiles.radius))
+                .overlay(RoundedRectangle(cornerRadius: tiles.radius).strokeBorder(palette.edge, lineWidth: 1))
+            if interactive { tile } else { tile.modifier(Settles(tiles: tiles)) }
+        } else {
+            surfaced(content, palette)
+        }
+    }
+
+    @ViewBuilder private func surfaced(_ content: Content, _ palette: Palette) -> some View {
+        switch look.style.surface {
+        case .dashed:
+            content.background(palette.card.opacity(0.6))
+                .overlay(Rectangle().strokeBorder(palette.edge, style: StrokeStyle(lineWidth: 1, dash: [3, 2])))
+        case .solid:
+            content.background(palette.card, in: .rect(cornerRadius: radius * 0.6))
+                .overlay(RoundedRectangle(cornerRadius: radius * 0.6).strokeBorder(palette.edge, lineWidth: 1.5))
+        case _ where look.still:
+            content.background(stillGlass(palette)).overlay(stillRim(palette))
+        default:
+            content.glassEffect(interactive ? .regular.interactive() : .regular, in: .rect(cornerRadius: radius))
+        }
+    }
+
+    private func stillGlass(_ palette: Palette) -> some View {
+        RoundedRectangle(cornerRadius: radius)
+            .fill(palette.dark ? Color.white.opacity(0.09) : Color.white.opacity(0.62))
+            .shadow(color: .black.opacity(palette.dark ? 0.35 : 0.10), radius: 10, y: 4)
+    }
+
+    private func stillRim(_ palette: Palette) -> some View {
+        let rim = [Color.white.opacity(palette.dark ? 0.28 : 0.9), .white.opacity(0.04)]
+        return RoundedRectangle(cornerRadius: radius).strokeBorder(
+            LinearGradient(colors: rim, startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
+    }
+}
