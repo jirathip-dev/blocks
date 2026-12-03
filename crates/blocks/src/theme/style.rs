@@ -2,24 +2,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::{Buttons, Fills, LabelCase, LabelRole, Marks, Sections, Surface};
-
-pick!(
-    /// The font design every label is set in.
-    pub TypeDesign { Default, Mono, Serif }
-);
-
-impl TypeDesign {
-    /// The rule this value adds to the look's CSS.
-    #[must_use]
-    pub const fn css(self) -> &'static str {
-        match self {
-            Self::Default => ":root{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}",
-            Self::Mono => "",
-            Self::Serif => ":root{font-family:ui-serif,Georgia,Cambria,serif}",
-        }
-    }
-}
+use super::{Buttons, Figures, Fills, LabelCase, LabelRole, Marks, Sections, Surface, TypeDesign};
 
 pick!(
     /// The curve every move and fade runs on.
@@ -133,7 +116,7 @@ pub struct StyleLabel {
     pub case: LabelCase,
 }
 
-/// An app's style.json: the type, spacing, radius, motion, easing, surface and button tokens a renderer reads.
+/// An app's style.json: the type, spacing, radius, motion, easing, figures, surface and button tokens a renderer reads.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(deny_unknown_fields)]
@@ -148,6 +131,8 @@ pub struct Style {
     pub motion: Scale,
     #[serde(default)]
     pub easing: Easing,
+    #[serde(default)]
+    pub figures: Figures,
     pub surface: Surface,
     pub fills: Fills,
     #[serde(default)]

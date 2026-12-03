@@ -3,13 +3,13 @@ use std::fmt;
 use std::str::FromStr;
 
 use super::{
-    Affix, Buttons, Easing, Fills, Format, LabelCase, LabelRole, Marks, Scale, Sections, Style, StyleLabel, Surface,
-    TypeDesign,
+    Affix, Buttons, Easing, Figures, Fills, Format, LabelCase, LabelRole, Marks, Scale, Sections, Style, StyleLabel,
+    Surface, TypeDesign,
 };
 
 const B64: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const STEPS: u32 = 17;
-const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2;
+const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2;
 
 /// Why a look code was refused.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -166,6 +166,7 @@ impl LookCode {
             (place(Buttons::ALL, &style.buttons), 2),
             (place(Marks::ALL, &style.marks), 2),
             (place(Sections::ALL, &style.sections), 2),
+            (place(Figures::ALL, &style.figures), 2),
         ];
         let mut n = digits.iter().rev().fold(0, |n, (d, radix)| n * radix + d);
         let mut axes = ['0'; 5];
@@ -246,6 +247,7 @@ impl FromStr for LookCode {
             buttons: pick(Buttons::ALL, &mut n)?,
             marks: pick(Marks::ALL, &mut n)?,
             sections: pick(Sections::ALL, &mut n)?,
+            figures: pick(Figures::ALL, &mut n)?,
             labels,
         };
         let look = Self::new(style, scheme)?;

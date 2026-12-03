@@ -28,6 +28,7 @@ pub fn css(schemes: &PerMode<Scheme>, style: &Style) -> String {
 
 fn axes(style: &Style) -> String {
     let mut out = style.type_.css().to_owned();
+    out.push_str(style.figures.css());
     for rule in AXES.iter().flat_map(|a| (a.of)(style)) {
         out.push_str(&rule.css());
     }

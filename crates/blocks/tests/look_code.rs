@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
 use blocks::theme::{
-    Buttons, CodeError, Easing, Fills, LabelCase, LabelRole, LookCode, Marks, Scale, SchemeName, Sections, Style,
-    StyleLabel, Surface, TypeDesign,
+    Buttons, CodeError, Easing, Figures, Fills, LabelCase, LabelRole, LookCode, Marks, Scale, SchemeName, Sections,
+    Style, StyleLabel, Surface, TypeDesign,
 };
 
 const FOUR: [(&str, &str); 4] = [
@@ -84,6 +84,12 @@ fn each_enum_axis_round_trips_every_value() {
     for v in Sections::ALL {
         round(&Style {
             sections: *v,
+            ..base.clone()
+        });
+    }
+    for v in Figures::ALL {
+        round(&Style {
+            figures: *v,
             ..base.clone()
         });
     }

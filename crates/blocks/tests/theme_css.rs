@@ -1,7 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use blocks::theme::{
-    css, default, Easing, Finish, LabelCase, LabelRole, Mode, PerMode, Scheme, Style, TypeDesign, AXES, DEFAULT_STYLE,
+    css, default, Easing, Figures, Finish, LabelCase, LabelRole, Mode, PerMode, Scheme, Style, TypeDesign, AXES,
+    DEFAULT_STYLE,
 };
 
 fn root() -> PathBuf {
@@ -59,12 +60,21 @@ fn a_serif_style_sets_labels_in_a_serif_system_stack_and_the_others_set_no_font(
 }
 
 #[test]
+fn tabular_figures_set_number_and_money_cells_tiles_and_chart_labels_and_the_default_sets_none() {
+    let ledger = css(default(), &style("fixtures/styles/ledger.json").unwrap());
+    assert!(ledger.contains(".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:tabular-nums}"));
+    let plain = css(default(), &style("fixtures/styles/still.json").unwrap());
+    assert!(!plain.contains("tabular-nums"), "{plain}");
+    assert_eq!(Figures::default(), Figures::Default);
+}
+
+#[test]
 fn css_writes_each_fixtures_css_file_for_the_default_pair_and_each_scheme_in_its_mode() {
     let mut want = vec![(
         "default".to_owned(),
         css(default(), &style_of(r#""format": 1, "type": "mono", "radius": 0"#)),
     )];
-    for name in ["filled", "modern", "still", "terminal"] {
+    for name in ["filled", "ledger", "modern", "still", "terminal"] {
         let s = style(&format!("fixtures/styles/{name}.json")).unwrap();
         want.push((format!("default-{name}"), css(default(), &s)));
     }
@@ -144,6 +154,7 @@ fn value<T: serde::Serialize>(axis: &'static str) -> impl Fn(T) -> Style {
 #[test]
 fn every_value_of_every_style_enum_writes_its_own_rule_and_nothing_else() {
     walk(TypeDesign::ALL, value("type"), |v| v.css().to_owned());
+    walk(Figures::ALL, value("figures"), |v| v.css().to_owned());
     for axis in AXES {
         walk(
             axis.values,
