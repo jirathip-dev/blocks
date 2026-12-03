@@ -5,6 +5,7 @@ extension Look {
     internal var type: TypeDesign { style.type }
     internal var square: Bool { tiles.map { $0.radius == 0 } ?? (style.radius == 0) }
     internal var motion: Double { style.motion ?? 1 }
+    internal var easing: [Double] { bezier(blocksCurves[(style.easing ?? .standard).rawValue] ?? "") }
     internal var pill: AnyShape { square ? AnyShape(Rectangle()) : AnyShape(Capsule()) }
 
     internal func radius(_ value: CGFloat, least: CGFloat = 0) -> CGFloat {
@@ -24,6 +25,7 @@ internal enum Scale {
     static let avatar: CGFloat = 28
     static let strip: CGFloat = 88
     static let fold: CGFloat = 200
+    static let toast: CGFloat = 520
     static let blink = 0.5
     static let caret = "▍"
 }

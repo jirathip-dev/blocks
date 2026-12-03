@@ -32,7 +32,7 @@ public struct Tiles: Sendable, Equatable {
         stagger = number("--stagger") / 1000
         build = number("--build") / 1000
         enter = number("--enter") / 1000
-        ease = (tokens["--ease"] ?? "").split { !"0123456789.".contains($0) }.compactMap { Double($0) }
+        ease = bezier(tokens["--ease"] ?? "")
     }
 
     /// When each of `count` tiles on the first screen starts to settle, in reading order.
@@ -41,10 +41,13 @@ public struct Tiles: Sendable, Equatable {
         return (0..<count).map { Double($0) * step }
     }
 
-    internal func curve(_ duration: Double) -> Animation {
-        ease.count == 4
-            ? .timingCurve(ease[0], ease[1], ease[2], ease[3], duration: duration) : .easeOut(duration: duration)
-    }
+    internal func curve(_ duration: Double) -> Animation { eased(ease, duration) }
+}
+
+internal func bezier(_ css: String) -> [Double] { css.split { !"0123456789.".contains($0) }.compactMap { Double($0) } }
+
+internal func eased(_ ease: [Double], _ duration: Double) -> Animation {
+    ease.count == 4 ? .timingCurve(ease[0], ease[1], ease[2], ease[3], duration: duration) : .easeOut(duration: duration)
 }
 
 extension Look {
