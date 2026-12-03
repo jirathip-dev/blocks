@@ -225,10 +225,10 @@ extension JSONValue {
     }
 
     private mutating func eachList(_ body: (inout [Self]) -> Bool) -> Bool {
-        guard case .object(var o) = self else { return false }
+        guard Block.tags.contains(type), case .object(var o) = self else { return false }
         defer { self = .object(o) }
         for key in Block.walked {
-            guard var items = o[key]?.items else { continue }
+            guard case .array(var items)? = o[key] else { continue }
             let hit = body(&items)
             o[key] = .array(items)
             if hit { return true }
