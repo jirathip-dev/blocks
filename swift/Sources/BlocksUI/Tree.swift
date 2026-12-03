@@ -68,6 +68,9 @@ internal struct Reported: ViewModifier {
                         bounds: bounds, tap: tap, children: drawn)
                 ]
             }
+            .transformPreference(WornFinishes.self) { worn in
+                if let own = worn.removeValue(forKey: "") { worn[head.type, default: []].formUnion(own) }
+            }
         } else {
             shown
         }

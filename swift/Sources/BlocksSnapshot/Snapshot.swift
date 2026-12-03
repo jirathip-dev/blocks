@@ -163,6 +163,7 @@ public struct Snapshot {
                 GeometryReader { proxy in seen.keep(blocks, proxy) }
             }
             .overlayPreferenceValue(DrawnIds.self) { ids in seen.keep(ids) }
+            .overlayPreferenceValue(WornFinishes.self) { worn in seen.keep(worn: worn) }
             .overlay(alignment: .top) { strip }
         let renderer = ImageRenderer(content: root)
         renderer.scale = 2
