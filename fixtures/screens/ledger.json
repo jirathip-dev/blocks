@@ -1,0 +1,225 @@
+{
+  "type": "screen",
+  "id": "ledger",
+  "title": "Ledger",
+  "blocks": [
+    {
+      "type": "stat",
+      "id": "totals",
+      "items": [
+        {
+          "label": "Paid",
+          "value": "฿111,111.10"
+        },
+        {
+          "label": "Due",
+          "value": "฿808,080.00",
+          "tone": "warn"
+        },
+        {
+          "label": "Invoices",
+          "value": "1,118"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "invoices",
+      "title": "Invoices",
+      "columns": [
+        {
+          "id": "inv",
+          "label": "Invoice",
+          "kind": "text",
+          "phone": "meta"
+        },
+        {
+          "id": "client",
+          "label": "Client",
+          "kind": "text",
+          "width": 18,
+          "phone": "title"
+        },
+        {
+          "id": "status",
+          "label": "Status",
+          "kind": "tone"
+        },
+        {
+          "id": "due",
+          "label": "Due",
+          "kind": "date",
+          "era": "be"
+        },
+        {
+          "id": "late",
+          "label": "Overdue",
+          "kind": "bar",
+          "unit": "days",
+          "digits": 0,
+          "max": 60,
+          "tone": "warn"
+        },
+        {
+          "id": "amount",
+          "label": "Amount",
+          "kind": "money",
+          "currency": "THB",
+          "total": "sum"
+        }
+      ],
+      "rows": [
+        {
+          "id": "INV-0133",
+          "cells": {
+            "amount": 48750,
+            "client": "Orchard Lane Clinic",
+            "due": "2026-10-18",
+            "inv": "INV-0133",
+            "late": 32,
+            "status": {
+              "text": "overdue",
+              "tone": "warn"
+            }
+          },
+          "tap": {
+            "open": "/invoice/INV-0133"
+          }
+        },
+        {
+          "id": "INV-0136",
+          "cells": {
+            "amount": 31500,
+            "client": "Bluepeak Logistics",
+            "due": "2026-11-05",
+            "inv": "INV-0136",
+            "late": 14,
+            "status": {
+              "text": "disputed",
+              "tone": "bad"
+            }
+          },
+          "tap": {
+            "open": "/invoice/INV-0136"
+          }
+        },
+        {
+          "id": "INV-0138",
+          "cells": {
+            "amount": 18000,
+            "client": "Saffron & Salt",
+            "due": "2026-11-19",
+            "inv": "INV-0138",
+            "status": {
+              "text": "sent",
+              "tone": "done"
+            }
+          },
+          "tap": {
+            "open": "/invoice/INV-0138"
+          }
+        },
+        {
+          "id": "INV-0139",
+          "cells": {
+            "amount": 15000,
+            "client": "Tidewater Bakery",
+            "due": "2026-11-26",
+            "inv": "INV-0139",
+            "status": {
+              "text": "paid",
+              "tone": "ok"
+            }
+          },
+          "tap": {
+            "open": "/invoice/INV-0139"
+          }
+        },
+        {
+          "id": "INV-0143",
+          "cells": {
+            "amount": 13500,
+            "client": "Moss Hill School",
+            "inv": "INV-0143",
+            "status": {
+              "text": "draft",
+              "tone": "mute"
+            }
+          },
+          "tap": {
+            "open": "/invoice/INV-0143"
+          }
+        }
+      ],
+      "sort": {
+        "by": "due",
+        "dir": "asc"
+      },
+      "empty": "No invoices yet.",
+      "select": {
+        "actions": [
+          {
+            "action": "remind",
+            "label": "send reminder"
+          },
+          {
+            "action": "void",
+            "label": "void",
+            "bad": true
+          }
+        ]
+      },
+      "export": [
+        "csv",
+        "xlsx"
+      ]
+    },
+    {
+      "type": "chart",
+      "id": "revenue",
+      "title": "Revenue and target",
+      "chart": "combo",
+      "x": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06"
+      ],
+      "series": [
+        {
+          "name": "Revenue",
+          "values": [
+            11100000,
+            10600000,
+            12900000,
+            11800000,
+            12200000,
+            11400000
+          ]
+        },
+        {
+          "name": "Target",
+          "values": [
+            11000000,
+            11000000,
+            12000000,
+            12000000,
+            12000000,
+            12500000
+          ],
+          "tone": "warn",
+          "as": "line"
+        }
+      ],
+      "era": "be",
+      "format": "money",
+      "currency": "THB",
+      "selected": "2024-03",
+      "tap": {
+        "action": "sales.month"
+      }
+    }
+  ]
+}

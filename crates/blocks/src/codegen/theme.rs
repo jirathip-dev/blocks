@@ -24,7 +24,7 @@ fn schemes_ts() -> serde_json::Result<String> {
          export type Scheme = {{ label: string; \"color-scheme\": Mode; tokens: Record<Token, string> }};\n\n\
          export const defaultPair: Record<Mode, Scheme> = {};\n\n\
          export const defaultStyle: Record<string, string> = {};\n\n\
-         export const rules = {{\n  type: {},\n{}}};\n\n\
+         export const rules = {{\n  type: {},\n  figures: {},\n{}}};\n\n\
          export const curves = {};\n\n\
          export const cases = {};\n\n\
          export const drawn = {};\n\n\
@@ -34,6 +34,7 @@ fn schemes_ts() -> serde_json::Result<String> {
         serde_json::to_string_pretty(theme::default())?,
         serde_json::to_string_pretty(&std::collections::BTreeMap::from(theme::DEFAULT_STYLE))?,
         table(theme::TypeDesign::ALL.iter().map(|v| (v, v.css())))?,
+        table(theme::Figures::ALL.iter().map(|v| (v, v.css())))?,
         theme::AXES
             .iter()
             .map(|a| Ok(format!("  {}: {},\n", a.name, table(a.values.iter().map(|(v, rows)| (v, rows.iter().map(|r| r.css()).collect::<String>())))?)))

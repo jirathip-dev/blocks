@@ -60,6 +60,7 @@
     "radius": 1.0,
     "motion": 1.0,
     "easing": "standard",
+    "figures": "default",
     "surface": "glass",
     "fills": "tint",
     "buttons": "plain",
