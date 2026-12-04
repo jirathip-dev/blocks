@@ -5,6 +5,9 @@ use blocks::catalog::Catalog;
 use blocks::guard::{self, Severity, RULES, VERSION};
 use blocks::Built;
 
+#[path = "guard/parity.rs"]
+mod parity;
+
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
