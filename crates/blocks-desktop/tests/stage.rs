@@ -356,6 +356,60 @@ fn an_island_is_made_once_per_block_kept_through_passes_and_ops_and_dropped_when
 }
 
 #[test]
+fn a_button_a_chip_and_a_tappable_row_ask_for_the_pointer_and_the_row_taps() {
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        {"type": "button", "id": "save", "label": "Save", "action": "save"},
+        {"type": "chips", "id": "effort", "name": "effort", "options": [{"value": "low", "label": "low"}]},
+        {"type": "list", "id": "rows", "rows": [
+            {"type": "row", "id": "build", "title": "Build", "tap": {"action": "open-build"}},
+            {"type": "row", "id": "plain", "title": "Plain"}
+        ]}
+    ]});
+    stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    let mut run = |events: Vec<egui::Event>| {
+        let input = egui::RawInput {
+            events,
+            ..Default::default()
+        };
+        let mut events = vec![];
+        let mut out = ctx.run_ui(input, |ui| events = stage.show(ui, &Kit::default(), 0.0));
+        out.textures_delta.clear();
+        (
+            stage.drawn().unwrap().hits.clone(),
+            out.platform_output.cursor_icon,
+            events,
+        )
+    };
+    let (hits, ..) = run(vec![]);
+    let centre = |id: &str| {
+        let [x, y, w, h] = hits[id].tap.unwrap_or(hits[id].rect);
+        let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(a + b / 2.0);
+        egui::pos2(mid(x, w), mid(y, h))
+    };
+    for id in ["save", "effort", "build"] {
+        run(vec![egui::Event::PointerMoved(centre(id))]);
+        let (_, cursor, _) = run(vec![]);
+        assert_eq!(cursor, egui::CursorIcon::PointingHand, "{id}");
+    }
+    run(vec![egui::Event::PointerMoved(centre("plain"))]);
+    assert_ne!(run(vec![]).1, egui::CursorIcon::PointingHand);
+    let press = |pressed| egui::Event::PointerButton {
+        pos: centre("build"),
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    run(vec![egui::Event::PointerMoved(centre("build")), press(true)]);
+    let (.., events) = run(vec![press(false)]);
+    assert!(
+        matches!(&events[..], [blocks_desktop::Event::Act(a)] if a.action == "open-build" && a.block.as_deref() == Some("build")),
+        "{events:?}"
+    );
+}
+
+#[test]
 fn markdown_text_draws_its_parts_and_a_tap_on_its_link_opens_the_url() {
     let ctx = egui::Context::default();
     ctx.enable_accesskit();

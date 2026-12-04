@@ -2,7 +2,7 @@ use blocks::theme::{default, LabelCase, LabelRole, Mode, PerMode, Scheme, Style,
 use blocks::Tone;
 use egui::emath::Numeric;
 use egui::epaint::text::{FontInsert, FontPriority, InsertFontFamily};
-use egui::{vec2, Color32, FontData, FontFamily, TextStyle, Ui};
+use egui::{vec2, Color32, CursorIcon, FontData, FontFamily, TextStyle, Ui};
 
 pub(crate) const TAP: f32 = 44.0;
 pub(crate) const FACE: f32 = 28.0;
@@ -68,6 +68,7 @@ impl Look {
         let gap = S2 * self.space();
         let s = ui.style_mut();
         s.spacing.item_spacing = vec2(gap, gap);
+        s.visuals.interact_cursor = Some(CursorIcon::PointingHand);
         for (style, font) in &mut s.text_styles {
             font.size = match style {
                 TextStyle::Heading => FS * TITLE,

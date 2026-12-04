@@ -1,5 +1,5 @@
 use blocks::{Action, Fields, Set, Tap};
-use egui::{Button, OpenUrl, Ui};
+use egui::{Button, CursorIcon, OpenUrl, Response, Ui};
 use serde_json::Value;
 
 use crate::cx::Cx;
@@ -55,6 +55,21 @@ pub(crate) fn send(cx: &mut Cx<'_>, action: &str, values: Fields) {
         values,
     };
     cx.rec.did(Did::Event(Event::Act(a)));
+}
+
+pub(crate) fn tapped(ui: &Ui, cx: &mut Cx<'_>, t: &Tap, r: &Response) {
+    if let Some(a) = &t.action {
+        cx.rec.action(a);
+    }
+    if let Some(me) = cx.me {
+        cx.rec.tap(me, r.rect, cx.on);
+    }
+    if !cx.on {
+        return;
+    }
+    if r.clone().on_hover_cursor(CursorIcon::PointingHand).clicked() {
+        tap(ui, cx, t);
+    }
 }
 
 pub(crate) fn tap(ui: &Ui, cx: &mut Cx<'_>, t: &Tap) {

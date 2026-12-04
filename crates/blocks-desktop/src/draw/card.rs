@@ -32,14 +32,7 @@ fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
         ui.horizontal_wrapped(|ui| cx.blocks(ui, b.buttons.as_deref().unwrap_or_default()));
         head.inner
     });
-    let Some(t) = &b.tap else { return };
-    if let Some(a) = &t.action {
-        cx.rec.action(a);
-    }
-    if let Some(me) = cx.me {
-        cx.rec.tap(me, r.inner.rect, cx.on);
-    }
-    if r.inner.clicked() && cx.on {
-        act::tap(ui, cx, t);
+    if let Some(t) = &b.tap {
+        act::tapped(ui, cx, t, &r.inner);
     }
 }

@@ -1,6 +1,7 @@
 use blocks::{Row, Toned};
-use egui::{RichText, Ui};
+use egui::{RichText, Role, Sense, Ui, WidgetInfo};
 
+use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
 use crate::text::shown;
@@ -10,7 +11,7 @@ pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let text = |s| shown(s, cx.values(), cx.now);
-    ui.horizontal_wrapped(|ui| {
+    let line = ui.horizontal_wrapped(|ui| {
         if let Some(f) = &b.figure {
             cx.art.figure(f, ui);
         }
@@ -27,6 +28,11 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             bidi::label(ui, RichText::new(text(&l.text)).color(look.tone(ui, l.tone.as_ref())));
         }
     });
+    if let Some(t) = &b.tap {
+        let r = ui.interact(line.response.rect, ui.scope_id().with("tap"), Sense::click());
+        r.widget_info(|| WidgetInfo::labeled(Role::Button, cx.on, &b.title));
+        act::tapped(ui, cx, t, &r);
+    }
     for r in b.rounds.iter().flatten() {
         cx.blocks(ui, r.blocks.as_deref().unwrap_or_default());
     }
