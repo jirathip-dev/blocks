@@ -1,0 +1,15 @@
+# Was egui-demo.yml. Each merge into staging: the demo builds for the desktop and its tests draw every core kind in
+# light and dark; the wasm build needs trunk and the wasm32 target, which no host has yet (a host tagged wasm).
+on = ["merge"]
+branch = ["staging"]
+
+[[step]]
+name = "native"
+needs = ["mac"]
+run = "cd demo/egui && cargo build --locked && cargo test --locked"
+
+[[step]]
+name = "wasm"
+needs = ["wasm"]
+optional = true
+run = "cd demo/egui && trunk build --release --locked --public-url /blocks/egui/ && test -s dist/index.html"

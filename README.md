@@ -40,9 +40,10 @@ Rust, node 24 and WebKit for the web gates. `./.gatekeeper/run list` names them;
   `react` (the adapter's contract), `bench` (`bench/` builds) and, on the macOS `swift` leg in CI only, `swift-lint`, `swift-test`,
   `swift-snap`, `swift-plan` and `swift-stress`
 - `just sim 2000`: random op sequences on random screens, then one seeded corpus through Rust, TS and Swift; also run
-  nightly (`.github/workflows/sim.yml`)
-- outside gatekeeper for now: `just swift` (the Swift package on a macOS host), `desktop.yml` (the desktop
-  renderer on Linux, Windows and macOS), `egui-demo.yml` and `compat.yml` (the last release against today's fixtures)
+  nightly (the `sim` pipeline)
+- outside gatekeeper: `just swift` (the Swift package on a macOS host) and drover pipelines in `.drover/pipelines/`:
+  `compat` (the last release against today's fixtures, each PR), `desktop`, `egui-demo` and `pages` (each merge into
+  staging), `sim` and `guard` (nightly) and `release` (each merge into main)
 
 ## For agents
 

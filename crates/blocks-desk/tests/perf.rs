@@ -23,13 +23,13 @@ fn report(what: &str, took: f64, budget: f64) {
 }
 
 #[test]
-#[ignore = "release only: desktop.yml's perf step"]
+#[ignore = "release only: the desktop pipeline's perf step"]
 fn the_200_row_screen_paints_every_pass_in_a_frame_and_each_patch_in_4_ms() {
     screen("Run", "build green", None, Some(PATCH_MS));
 }
 
 #[test]
-#[ignore = "release only: desktop.yml's perf step"]
+#[ignore = "release only: the desktop pipeline's perf step"]
 fn the_200_row_screen_in_thai_paints_every_pass_in_a_frame() {
     let font = std::fs::read(concat!(
         env!("CARGO_MANIFEST_DIR"),
@@ -40,7 +40,7 @@ fn the_200_row_screen_in_thai_paints_every_pass_in_a_frame() {
 }
 
 #[test]
-#[ignore = "release only: desktop.yml's perf step"]
+#[ignore = "release only: the desktop pipeline's perf step"]
 fn the_200_row_screen_right_to_left_paints_every_pass_in_a_frame() {
     screen("הזמנה", "נשלחה לפני 2 דקות", None, None);
 }

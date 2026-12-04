@@ -112,9 +112,9 @@ than a fixture's baseline, `--tighten` may record that rule's findings once.
 ```
 
 This repo checks itself: `.blocks/guard.json` points at `fixtures/screens/` and `fixtures/guard/ok/`, `just guard`
-runs in `just check`, and the `ci` job runs it with `BASE=HEAD^1` on a pull request. `guard.yml` sweeps every fixture
+runs in `just check`, and the `ci` job runs it with `BASE=HEAD^1` on a pull request. The `guard` pipeline (`.drover/pipelines/guard.toml`) sweeps every fixture
 with `--all --render` each night on macOS, the WebKit the committed baselines were drawn in, then walks them with
-`--explore` for ten minutes from the day number as the seed; a failure uploads `shots/` with its `steps.json`.
+`--explore` for ten minutes from the day number as the seed; the run keeps `shots/` with its `steps.json`.
 
 ## Catalogs
 

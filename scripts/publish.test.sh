@@ -8,7 +8,7 @@ cat > "$t/bin/npm" <<'NPM'
 #!/bin/sh
 case "$*" in
 "view @jirathip-dev/blocks@"*" version") cat "$FAKE/npm-has" 2>/dev/null || { echo "npm error code E404" >&2; exit 1; } ;;
-"publish --access public --provenance") echo "npm $*" >> "$FAKE/calls" ;;
+"publish --access public") echo "npm $*" >> "$FAKE/calls" ;;
 *) echo "fake npm: $*" >&2; exit 1 ;;
 esac
 NPM
@@ -37,7 +37,7 @@ run() {
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
 rm -f "$t/npm-has" "$t/crate-blocks" "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a fresh v3.2 failed"
-want='npm publish --access public --provenance
+want='npm publish --access public
 cargo publish -p blocks --locked
 cargo publish -p blocks-cli --locked'
 test "$(cat "$t/calls")" = "$want" || fail "fresh v3.2 published: $(cat "$t/calls" 2>/dev/null)"

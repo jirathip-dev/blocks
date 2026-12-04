@@ -1,0 +1,10 @@
+# Was guard.yml. Nightly: blocks check over every fixture, static and drawn at 390, then seeded walks for ten
+# minutes; the seed is the day number. The shots stay with the run.
+on = ["schedule"]
+every = "1d"
+
+[[step]]
+name = "sweep"
+timeout = "30m"
+run = 'npm --prefix web ci --no-audit --no-fund && cargo run -q --locked -p blocks-cli -- check --all --render --explore --seed "$(( $(date +%s) / 86400 ))" --minutes 10'
+keep = ["shots/**"]

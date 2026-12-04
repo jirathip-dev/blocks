@@ -1,0 +1,7 @@
+# Was compat.yml. At each PR head: the last release tag of this SCHEMA_VERSION and of the one before run their
+# crate's and TS protocol tests on today's fixtures/protocol (scripts/compat.sh); a version with no tag is skipped.
+on = ["head"]
+
+[[step]]
+name = "protocol"
+run = 'sh scripts/compat.sh "$PWD/target/compat"'
