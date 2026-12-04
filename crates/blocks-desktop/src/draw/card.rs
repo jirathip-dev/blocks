@@ -1,5 +1,5 @@
 use blocks::Card;
-use egui::{RichText, Sense, Ui};
+use egui::{RichText, Ui};
 
 use crate::bidi;
 use crate::act;
@@ -10,29 +10,28 @@ pub(super) const DRAW: Option<Draw<Card>> = Some(draw);
 
 fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
-    let r = look.surface(ui, b.tone.as_ref()).show(ui, |ui| {
+    look.surface(ui, b.tone.as_ref()).show(ui, |ui| {
         ui.set_width(ui.available_width());
-        let head = ui.horizontal_wrapped(|ui| {
-            let title = RichText::new(b.title.as_deref().unwrap_or_default()).strong().color(look.fg(ui));
-            let sense = if b.tap.is_some() { Sense::click() } else { Sense::hover() };
-            let t = bidi::sensing(ui, title, sense);
-            if let Some(l) = &b.badge {
-                let text = shown(&l.text, cx.values(), cx.now);
-                bidi::label(ui, RichText::new(text).color(look.tone(ui, l.tone.as_ref())));
-            }
-            if let Some(m) = &b.meta {
-                bidi::label(ui, RichText::new(shown(m, cx.values(), cx.now)).color(look.mute(ui)));
-            }
-            t
-        });
-        if let Some(s) = &b.subtitle {
-            super::row::toned(ui, cx, s);
-        }
-        cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
-        ui.horizontal_wrapped(|ui| cx.blocks(ui, b.buttons.as_deref().unwrap_or_default()));
-        head.inner
+        act::whole(ui, cx, b.tap.as_ref(), b.title.as_deref().unwrap_or_default(), |ui, cx| body(b, ui, cx));
     });
-    if let Some(t) = &b.tap {
-        act::tapped(ui, cx, t, &r.inner);
+}
+
+fn body(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    ui.horizontal_wrapped(|ui| {
+        let title = RichText::new(b.title.as_deref().unwrap_or_default()).strong().color(look.fg(ui));
+        bidi::label(ui, title);
+        if let Some(l) = &b.badge {
+            let text = shown(&l.text, cx.values(), cx.now);
+            bidi::label(ui, RichText::new(text).color(look.tone(ui, l.tone.as_ref())));
+        }
+        if let Some(m) = &b.meta {
+            bidi::label(ui, RichText::new(shown(m, cx.values(), cx.now)).color(look.mute(ui)));
+        }
+    });
+    if let Some(s) = &b.subtitle {
+        super::row::toned(ui, cx, s);
     }
+    cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+    ui.horizontal_wrapped(|ui| cx.blocks(ui, b.buttons.as_deref().unwrap_or_default()));
 }

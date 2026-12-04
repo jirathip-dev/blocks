@@ -1,0 +1,59 @@
+{
+  "type": "screen",
+  "id": "taps",
+  "title": "Threads",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "threads",
+      "rows": [
+        {
+          "type": "row",
+          "id": "thread-1",
+          "title": "Release notes",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "id": "thread-2",
+          "title": "Build failures",
+          "button": {
+            "label": "Mute",
+            "action": "mute"
+          }
+        },
+        {
+          "type": "row",
+          "id": "thread-3",
+          "title": "Old draft",
+          "swipe": [
+            {
+              "label": "Archive",
+              "action": "archive"
+            },
+            {
+              "label": "Delete",
+              "action": "delete",
+              "tone": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "id": "digest",
+      "title": "Weekly digest",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      }
+    }
+  ]
+}

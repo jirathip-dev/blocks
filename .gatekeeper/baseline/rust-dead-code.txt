@@ -3,8 +3,6 @@ crates/blocks-desktop/src/bidi.rs: pub fn caret: no other crate names it
 crates/blocks-desktop/src/bidi.rs: pub fn index_at: no other crate names it
 crates/blocks-desktop/src/bidi.rs: pub fn reads_rtl: no other crate names it
 crates/blocks-desktop/src/bidi.rs: pub fn rtl_at: no other crate names it
-crates/blocks-desktop/src/bidi.rs: pub fn sensing: no other crate names it
-crates/blocks-desktop/src/words.rs: pub fn sensing: no other crate names it
 docs/architecture/gpui/proto/gpui/Cargo.toml: unused dependency: serde_json
 site/src/kinds.rs: pub fn fallback_only: no other crate names it
 site/src/kinds.rs: pub fn kind_page: no other crate names it

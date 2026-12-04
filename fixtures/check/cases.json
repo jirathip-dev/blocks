@@ -4133,6 +4133,70 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-taps.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "threads",
+          "rows": [
+            {
+              "id": "thread-1",
+              "subtitle": "two new replies",
+              "tap": {
+                "action": "open-thread",
+                "values": {
+                  "thread": "1"
+                }
+              },
+              "title": "Release notes",
+              "type": "row"
+            },
+            {
+              "button": {
+                "action": "mute",
+                "label": "Mute"
+              },
+              "id": "thread-2",
+              "title": "Build failures",
+              "type": "row"
+            },
+            {
+              "id": "thread-3",
+              "swipe": [
+                {
+                  "action": "archive",
+                  "label": "Archive"
+                },
+                {
+                  "action": "delete",
+                  "label": "Delete",
+                  "tone": "bad"
+                }
+              ],
+              "title": "Old draft",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        },
+        {
+          "id": "digest",
+          "subtitle": "five threads moved this week",
+          "tap": {
+            "action": "open-digest"
+          },
+          "title": "Weekly digest",
+          "type": "card"
+        }
+      ],
+      "id": "taps",
+      "title": "Threads",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen.json",
     "screen": {
       "blocks": [
@@ -5135,7 +5199,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/49"
+          "/blocks/50"
         ],
         "fault": "twice",
         "id": "side"
@@ -5391,6 +5455,78 @@
           },
           "id": "side",
           "title": "Run 14 · Harbour Rd",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "threads",
+              "rows": [
+                {
+                  "id": "thread-1",
+                  "subtitle": "two new replies",
+                  "tap": {
+                    "action": "open-thread",
+                    "values": {
+                      "thread": "1"
+                    }
+                  },
+                  "title": "Release notes",
+                  "type": "row"
+                },
+                {
+                  "button": {
+                    "action": "mute",
+                    "label": "Mute"
+                  },
+                  "id": "thread-2",
+                  "title": "Build failures",
+                  "type": "row"
+                },
+                {
+                  "id": "thread-3",
+                  "swipe": [
+                    {
+                      "action": "archive",
+                      "label": "Archive"
+                    },
+                    {
+                      "action": "delete",
+                      "label": "Delete",
+                      "tone": "bad"
+                    }
+                  ],
+                  "title": "Old draft",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            },
+            {
+              "fallback": {
+                "subtitle": "five threads moved this week",
+                "tap": {
+                  "action": "open-digest"
+                },
+                "title": "Weekly digest"
+              },
+              "id": "digest",
+              "subtitle": "five threads moved this week",
+              "tap": {
+                "action": "open-digest"
+              },
+              "title": "Weekly digest",
+              "type": "card"
+            }
+          ],
+          "fallback": {
+            "title": "Threads"
+          },
+          "id": "taps",
+          "title": "Threads",
           "type": "screen"
         },
         {

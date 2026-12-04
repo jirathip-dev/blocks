@@ -1,0 +1,56 @@
+{
+  "kind": "screen",
+  "id": "taps",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Threads",
+  "children": [
+    {
+      "kind": "list",
+      "id": "threads",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "threads",
+      "children": [
+        {
+          "kind": "row",
+          "id": "thread-1",
+          "variant": null,
+          "drawn": "native",
+          "role": "button",
+          "name": "Release notes",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "thread-2",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Build failures",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "thread-3",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Old draft",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "digest",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Weekly digest",
+      "children": []
+    }
+  ]
+}

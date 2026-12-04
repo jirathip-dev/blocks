@@ -1,6 +1,7 @@
 use crate::expr::{Expr, Lit, State};
 use crate::kind::{
-    Act, Block, Button, Fields, Form, List, Locale, Pending, Row, SearchField, Section, Shown, Stat, Submit, Text,
+    Act, Block, Button, Card, Fields, Form, List, Locale, Pending, Row, SearchField, Section, Shown, Stat, Submit, Tap,
+    Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
@@ -38,7 +39,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), taps()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -91,4 +92,40 @@ fn side() -> Block {
         )),
     ];
     Block::Screen(Box::new(Screen::new().id("side").title("Run 14 · Harbour Rd").blocks(blocks)))
+}
+
+fn taps() -> Block {
+    let act = |label: &str, action: &str| Act {
+        label: label.into(),
+        action: Some(action.into()),
+        ..Act::default()
+    };
+    let tap = |action: &str| Tap {
+        action: Some(action.into()),
+        ..Tap::default()
+    };
+    let open = Tap {
+        values: Some([("thread".to_string(), "1".into())].into_iter().collect()),
+        ..tap("open-thread")
+    };
+    let delete = Act {
+        tone: Some(Tone::Bad),
+        ..act("Delete", "delete")
+    };
+    let rows = vec![
+        Row::new("Release notes")
+            .id("thread-1")
+            .subtitle(Toned::Text("two new replies".into()))
+            .tap(open),
+        Row::new("Build failures").id("thread-2").button(act("Mute", "mute")),
+        Row::new("Old draft").id("thread-3").swipe(vec![act("Archive", "archive"), delete]),
+    ];
+    let rows: Vec<Block> = rows.into_iter().map(|r| Block::Row(Box::new(r))).collect();
+    let card = Card::new()
+        .id("digest")
+        .title("Weekly digest")
+        .subtitle(Toned::Text("five threads moved this week".into()))
+        .tap(tap("open-digest"));
+    let blocks = vec![Block::List(Box::new(List::new(rows).id("threads"))), Block::Card(Box::new(card))];
+    Block::Screen(Box::new(Screen::new().id("taps").title("Threads").blocks(blocks)))
 }

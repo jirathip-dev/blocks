@@ -209,11 +209,6 @@ pub fn label(ui: &mut Ui, text: impl Into<WidgetText>) -> Response {
     show(ui, text.into(), None, None)
 }
 
-/// The same, sensing: a card's tappable title.
-pub fn sensing(ui: &mut Ui, text: impl Into<WidgetText>, sense: Sense) -> Response {
-    show(ui, text.into(), Some(sense), None)
-}
-
 /// The same as a link that opens `url`: prose's.
 pub fn link(ui: &mut Ui, text: impl Into<WidgetText>, url: &str) -> Response {
     show(ui, text.into(), Some(Sense::click()), Some(url))

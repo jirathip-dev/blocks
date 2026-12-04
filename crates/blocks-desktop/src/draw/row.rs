@@ -1,5 +1,5 @@
 use blocks::{Row, Toned};
-use egui::{RichText, Role, Sense, Ui, WidgetInfo};
+use egui::{RichText, Ui};
 
 use crate::act;
 use crate::bidi;
@@ -9,9 +9,17 @@ use crate::text::shown;
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let look = cx.look;
-    let text = |s| shown(s, cx.values(), cx.now);
-    let line = ui.horizontal_wrapped(|ui| {
+    act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, ui, cx));
+    for r in b.rounds.iter().flatten() {
+        cx.blocks(ui, r.blocks.as_deref().unwrap_or_default());
+    }
+}
+
+fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let (look, values, now) = (cx.look, cx.values(), cx.now);
+    let text = |s| shown(s, values, now);
+    ui.horizontal_wrapped(|ui| {
+        ui.set_min_width(ui.available_width());
         if let Some(f) = &b.figure {
             cx.art.figure(f, ui);
         }
@@ -27,15 +35,10 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
         if let Some(l) = &b.badge {
             bidi::label(ui, RichText::new(text(&l.text)).color(look.tone(ui, l.tone.as_ref())));
         }
+        for a in b.button.iter().chain(b.swipe.iter().flatten()) {
+            act::act(ui, cx, a);
+        }
     });
-    if let Some(t) = &b.tap {
-        let r = ui.interact(line.response.rect, ui.scope_id().with("tap"), Sense::click());
-        r.widget_info(|| WidgetInfo::labeled(Role::Button, cx.on, &b.title));
-        act::tapped(ui, cx, t, &r);
-    }
-    for r in b.rounds.iter().flatten() {
-        cx.blocks(ui, r.blocks.as_deref().unwrap_or_default());
-    }
 }
 
 pub(super) fn toned(ui: &mut Ui, cx: &Cx<'_>, s: &Toned) {

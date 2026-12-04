@@ -1,5 +1,5 @@
 use blocks::{Block, Screen};
-use egui::{Button, RichText, Ui};
+use egui::{RichText, Ui};
 
 use crate::bidi;
 use crate::act;
@@ -15,17 +15,7 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     if !acts.is_empty() {
         ui.horizontal_wrapped(|ui| {
             for a in acts {
-                let action = a.tap.as_ref().map_or(a.action.as_deref(), |t| t.action.as_deref());
-                let key = action.unwrap_or(&a.label);
-                let on = cx.act_on(action);
-                if !act::press_as(ui, cx, Some(key), on, action, Button::new(bidi::text(ui, &a.label))) {
-                    continue;
-                }
-                match (&a.tap, &a.action) {
-                    (Some(t), _) => act::tap(ui, cx, t),
-                    (None, Some(x)) => act::send(cx, x, a.values.clone().unwrap_or_default()),
-                    (None, None) => {}
-                }
+                act::act(ui, cx, a);
             }
         });
     }
