@@ -609,13 +609,18 @@ function chips({ b, hooks: hooks4 }) {
 
 // react/src/kinds/choice.ts
 import { useContext as useContext4, useState as useState4 } from "react";
+import { linkable as linkable3 } from "./core.js";
 function choice({ b, hooks: hooks4 }) {
   const cx = useContext4(Cx);
   const [v, setV] = useState4("");
   const opts2 = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
+  const tiled = b.options.some((o) => o.src != null);
   const picks = opts2.map((o) => {
     const go2 = () => void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm });
-    return btn(`${o.label}${o.value === b.recommended ? " \xB7 recommended" : ""}`, "pick", void 0, b.action, { key: o.value, name: "choice", onClick: go2 });
+    const on = o.value === b.selected;
+    const label2 = h("span", on ? "as-picked-label" : "", null, `${o.label}${o.value === b.recommended ? " \xB7 recommended" : ""}`);
+    const pressed = b.selected == null ? void 0 : String(on);
+    return h("button", on ? "pick on as-tint" : "pick", { key: o.value, type: "button", name: "choice", "data-action": b.action || void 0, "aria-pressed": pressed, onClick: go2 }, tiled ? pic(o.src) : null, label2);
   });
   const other = b.other;
   const submit = (e) => {
@@ -626,8 +631,9 @@ function choice({ b, hooks: hooks4 }) {
   const input3 = h("input", "", { name: "other", value: v, placeholder: other?.placeholder ?? "other\u2026", autoComplete: "off", "data-draft": draft, onChange: (e) => setV(e.target.value) });
   const form2 = other ? h("form", "other", { onSubmit: submit }, input3, btn("send", "", void 0, b.action, { type: "submit" })) : null;
   const d2 = b.default;
-  return h("div", "choice as-surface", hooks4, ...picks, d2 ? h("p", "m", null, ticked({ until: d2.until, label: d2.label }, cx)) : null, form2);
+  return h("div", tiled ? "choice as-surface tiles" : "choice as-surface", hooks4, ...picks, d2 ? h("p", "m", null, ticked({ until: d2.until, label: d2.label }, cx)) : null, form2);
 }
+var pic = (src) => src && linkable3(src) ? h("img", "pic", { src, alt: "", "aria-hidden": "true", loading: "lazy" }) : h("span", "pic", { "aria-hidden": "true" });
 
 // react/src/kinds/composer.ts
 import { createElement as createElement2, useContext as useContext5, useEffect as useEffect2, useLayoutEffect as useLayoutEffect2, useRef as useRef3, useState as useState5 } from "react";
@@ -1865,10 +1871,10 @@ function hero({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/images.ts
-import { linkable as linkable3 } from "./core.js";
+import { linkable as linkable4 } from "./core.js";
 function images({ b, hooks: hooks4 }) {
   const item3 = (i, n) => {
-    if (!linkable3(i.src)) return h("span", "", { key: n }, i.alt ?? "");
+    if (!linkable4(i.src)) return h("span", "", { key: n }, i.alt ?? "");
     const src = i.src.replace(/^[/]/, "");
     return h("a", "", { key: n, ...out(src) }, h("img", "", { src, alt: i.alt ?? "", loading: "lazy" }));
   };
@@ -1978,8 +1984,8 @@ function list2({ b, hooks: hooks4 }) {
 
 // react/src/kinds/message.ts
 import { useContext as useContext14 } from "react";
-import { ext, initial, linkable as linkable4, roleWord } from "./core.js";
-var image = (f) => f.src != null && linkable4(f.src);
+import { ext, initial, linkable as linkable5, roleWord } from "./core.js";
+var image = (f) => f.src != null && linkable5(f.src);
 function message({ b, hooks: hooks4 }) {
   const cx = useContext14(Cx);
   const file = (f, n) => {
@@ -1991,7 +1997,7 @@ function message({ b, hooks: hooks4 }) {
     if (url2) return h("a", cls, { ...attrs, ...out(url2) }, ...shown4);
     return h("button", cls, { ...attrs, type: "button", "data-action": sends(f.tap), onClick: () => cx.tap(f.tap) }, ...shown4);
   };
-  const face = b.role === "system" ? null : b.avatar != null && linkable4(b.avatar) ? h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true" }) : h("span", "mav ini", { "aria-hidden": "true" }, initial(b.name));
+  const face = b.role === "system" ? null : b.avatar != null && linkable5(b.avatar) ? h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true" }) : h("span", "mav ini", { "aria-hidden": "true" }, initial(b.name));
   const files = b.files ?? [];
   const images2 = files.filter(image);
   const box = files.length ? h("div", "mf b-message__files", null, images2.length ? h("div", "mfi", null, ...images2.map(file)) : null, ...files.filter((f) => !image(f)).map(file)) : null;
@@ -2318,15 +2324,15 @@ function modal2({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/nav.ts
-import { linkable as linkable5 } from "./core.js";
-var link = (l, cls = "") => h(linkable5(l.href) ? "a" : "span", cls, { href: linkable5(l.href) ? l.href : void 0, "aria-current": l.current ? "page" : void 0 }, l.label);
+import { linkable as linkable6 } from "./core.js";
+var link = (l, cls = "") => h(linkable6(l.href) ? "a" : "span", cls, { href: linkable6(l.href) ? l.href : void 0, "aria-current": l.current ? "page" : void 0 }, l.label);
 function nav({ b, hooks: hooks4 }) {
   return h("nav", "nav", hooks4, b.brand ? link(b.brand, "brand") : null, ...b.links.map((l) => link(l)));
 }
 
 // react/src/kinds/pages.ts
 import { createElement as createElement14, Fragment as Fragment2, useLayoutEffect as useLayoutEffect7, useRef as useRef14 } from "react";
-import { linkable as linkable7 } from "./core.js";
+import { linkable as linkable8 } from "./core.js";
 
 // src/gen/shapes.ts
 var kinds = {
@@ -2593,20 +2599,20 @@ function pages({ b, hooks: hooks4 }) {
   const [title, n] = [b.title || "Document", b.pages.length];
   const wide = Math.max(1, ...b.pages.map((p) => p.width));
   const bar6 = n ? [key2("\u2039", "previous page"), key2("\u203A", "next page"), h("i", "", null), key2("\u2212", "zoom out"), key2("fit", "fit to width"), key2("+", "zoom in")] : [];
-  if (b.file && linkable7(b.file)) bar6.push(...n ? [h("i", "", null)] : [], btn("pdf", "", b.file, void 0, { "aria-label": `download ${title} as PDF` }));
-  const sheet2 = (p, i) => h("figure", "dc", { style: { "--pw": p.width / wide, "--a": `${p.width} / ${p.height}` } }, h("img", "", { loading: "lazy", alt: `Page ${i + 1} of ${n}. ${p.alt}`, width: p.width, height: p.height, src: linkable7(p.src) ? p.src : "" }));
+  if (b.file && linkable8(b.file)) bar6.push(...n ? [h("i", "", null)] : [], btn("pdf", "", b.file, void 0, { "aria-label": `download ${title} as PDF` }));
+  const sheet2 = (p, i) => h("figure", "dc", { style: { "--pw": p.width / wide, "--a": `${p.width} / ${p.height}` } }, h("img", "", { loading: "lazy", alt: `Page ${i + 1} of ${n}. ${p.alt}`, width: p.width, height: p.height, src: linkable8(p.src) ? p.src : "" }));
   const body2 = n ? h("div", "dcw", { role: "region", "aria-label": `${title}, ${n} pages`, tabIndex: 0 }, h("div", "dck", null, ...b.pages.map(sheet2))) : h("div", "dce", null, "No pages yet");
   const head4 = h("div", "dch", null, h("b", "dct", null, title), h("span", "dcc", null, n ? null : "no pages"), bar6.length ? h("div", "dcb", null, ...bar6) : null);
   return h("section", "dcs", { ...hooks4, ref: root }, createElement14(Fragment2, { key: JSON.stringify(b) }, head4, b.note ? h("p", "dcn", null, b.note) : null, body2));
 }
 
 // react/src/kinds/prose.ts
-import { linkable as linkable8 } from "./core.js";
+import { linkable as linkable9 } from "./core.js";
 var MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"]];
 var spans = (ss) => ss.map((s) => {
   let n = s.text;
   for (const [tag, k] of MARKS) if (s[k]) n = h(tag, "", null, n);
-  return s.link != null && linkable8(s.link) ? h("a", "", { href: s.link }, n) : n;
+  return s.link != null && linkable9(s.link) ? h("a", "", { href: s.link }, n) : n;
 });
 var pre = (p, text4, attrs) => h("pre", "", attrs, h("code", p.lang != null ? `lang-${p.lang}` : "", null, text4));
 function code(p) {
@@ -2780,7 +2786,7 @@ function section({ b, hooks: hooks4 }) {
 
 // react/src/kinds/sidebar.ts
 import { useLayoutEffect as useLayoutEffect8, useRef as useRef17 } from "react";
-import { linkable as linkable9, sideCount, sideIcon, sideTitle } from "./core.js";
+import { linkable as linkable10, sideCount, sideIcon, sideTitle } from "./core.js";
 
 // src/sidebar.ts
 var HOVER_IN = 150;
@@ -2945,9 +2951,9 @@ var icon = (l) => {
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };
 var link2 = (l, child, cls = "sdk") => h(
-  linkable9(l.href ?? "") ? "a" : "span",
+  linkable10(l.href ?? "") ? "a" : "span",
   cls,
-  { href: linkable9(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0 },
+  { href: linkable10(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0 },
   child ? null : icon(l),
   h("span", "sdl", { title: l.label }, l.label),
   badge(l.badge)

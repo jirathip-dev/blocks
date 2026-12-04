@@ -15,14 +15,29 @@ internal struct ChoiceBlock: View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: 8) {
             if let question = block.question { Text(question).ui(15, .semibold, look) }
-            ForEach(Array(options.enumerated()), id: \.offset) { index, option in
-                let source = Source(values: option.values, confirm: Confirmation(option.confirm, label: option.label))
-                ActButton(action: block.action, source: source, values: values(option)) {
-                    CardButton(
-                        title: title(option),
-                        primary: option.value == block.recommended,
-                        tint: index == options.count - 1 && options.count > 1 ? palette.red : nil
-                    )
+            if block.options.contains(where: { $0.src != nil }) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 88))]) {
+                    ForEach(Array(options.enumerated()), id: \.offset) { _, option in
+                        pick(option) {
+                            VStack {
+                                Color.clear.aspectRatio(1, contentMode: .fit)
+                                    .overlay { Picture(src: option.src ?? "", alt: nil) }
+                                    .clipShape(.rect(cornerRadius: look.radius(12)))
+                                    .accessibilityHidden(true)
+                                CardButton(title: title(option), primary: marked(option))
+                            }
+                        }
+                    }
+                }
+            } else {
+                ForEach(Array(options.enumerated()), id: \.offset) { index, option in
+                    pick(option) {
+                        CardButton(
+                            title: title(option),
+                            primary: marked(option),
+                            tint: index == options.count - 1 && options.count > 1 ? palette.red : nil
+                        )
+                    }
                 }
             }
             if let box = block.other {
@@ -35,6 +50,16 @@ internal struct ChoiceBlock: View {
                     .ui(12, .regular, look).foregroundStyle(palette.amber)
             }
         }
+    }
+
+    private func pick<L: View>(_ option: ChoiceOption, @ViewBuilder label: () -> L) -> some View {
+        let source = Source(values: option.values, confirm: Confirmation(option.confirm, label: option.label))
+        return ActButton(action: block.action, source: source, values: values(option), label: label)
+            .accessibilityAddTraits(option.value == block.selected ? .isSelected : [])
+    }
+
+    private func marked(_ option: ChoiceOption) -> Bool {
+        option.value == (block.selected ?? block.recommended)
     }
 
     private func title(_ option: ChoiceOption) -> String {

@@ -410,10 +410,11 @@ wire! {
 }
 
 wire! {
-    /// One answer of a choice.
+    /// One answer of a choice; `src` is its picture.
     pub struct ChoiceOption {
         value: String,
         label: String,
+        src: Option<String>,
         values: Option<Fields>,
         confirm: Option<Confirm>,
     }

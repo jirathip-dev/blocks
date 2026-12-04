@@ -98,7 +98,7 @@ pub fn about(kind: &str) -> &'static str {
         "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
         "chips" => "A row of chips, one or many picked.",
         "button" => "A button that posts its action.",
-        "choice" => "A question with options and a free answer.",
+        "choice" => "A question with options and a free answer, or a grid of pictures with one selected.",
         "form" => "Fields and a submit.",
         "composer" => "A message box, its pickers and its send action.",
         "run" => "A command someone approves to run.",
@@ -398,6 +398,22 @@ fn input() -> Vec<Block> {
         placeholder: Some("other…".into()),
         r#for: None,
     });
+    let icon = |value: &str, label: &str| ChoiceOption {
+        src: Some(format!("media/{value}.svg")),
+        ..option(value, label)
+    };
+    let icons = Choice::new(
+        "set-icon",
+        vec![
+            icon("sample", "Chart"),
+            icon("page", "Page"),
+            icon("tiles", "Tiles"),
+            icon("hero-paper", "Paper"),
+        ],
+    )
+    .id("icon")
+    .question("App icon")
+    .selected("page");
     let form = Form::new(vec![
         field("name", "Name", FieldValue::Text("Ada Lovelace".into())),
         field("email", "Email", FieldValue::Text("ada@example.com".into())),
@@ -436,6 +452,7 @@ fn input() -> Vec<Block> {
         button("preview", "preview", ButtonStyle::Plain),
         button("delete", "delete", ButtonStyle::Destructive),
         b!(Choice(choice)),
+        b!(Choice(icons)),
         b!(Form(form)),
         b!(Composer(composer)),
         b!(Run(run)),

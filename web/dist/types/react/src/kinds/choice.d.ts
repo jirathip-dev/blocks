@@ -1,4 +1,4 @@
-import type { Choice } from "../../../src/core/index.ts";
+import { type Choice } from "../../../src/core/index.ts";
 import { type V } from "../draw.ts";
 export declare function choice({ b, hooks }: V<Choice>): import("react").ReactElement<{
     className: string | undefined;

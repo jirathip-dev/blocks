@@ -1,0 +1,1009 @@
+{
+  "action": "set-icon",
+  "id": "icon",
+  "options": [
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-0"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-1"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-2"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-3"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-4"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-5"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-6"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-7"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-8"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-9"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-10"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-11"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-12"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-13"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-14"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-15"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-16"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-17"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-18"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-19"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-20"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-21"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-22"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-23"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-24"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-25"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-26"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-27"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-28"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-29"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-30"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-31"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-32"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-33"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-34"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-35"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-36"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-37"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-38"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-39"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-40"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-41"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-42"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-43"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-44"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-45"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-46"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-47"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-48"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-49"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-50"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-51"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-52"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-53"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-54"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-55"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-56"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-57"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-58"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-59"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-60"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-61"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-62"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-63"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-64"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-65"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-66"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-67"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-68"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-69"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-70"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-71"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-72"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-73"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-74"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-75"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-76"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-77"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-78"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-79"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-80"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-81"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-82"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-83"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-84"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-85"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-86"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-87"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-88"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-89"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-90"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-91"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-92"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-93"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-94"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-95"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-96"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-97"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-98"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-99"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-100"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-101"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-102"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-103"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-104"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-105"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-106"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-107"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-108"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-109"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-110"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-111"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-112"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-113"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-114"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-115"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-116"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-117"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-118"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-119"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-120"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-121"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-122"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-123"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-124"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-125"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-126"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-127"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-128"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-129"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-130"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-131"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-132"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-133"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-134"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-135"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-136"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-137"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-138"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-139"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-140"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-141"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-142"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-143"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-144"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-145"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-146"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-147"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-148"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-149"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-150"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-151"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-152"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-153"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-154"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-155"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-156"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-157"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-158"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-159"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-160"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-161"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-162"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-163"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-164"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-165"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-166"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-167"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-168"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-169"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-170"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-171"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-172"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-173"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-174"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-175"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-176"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-177"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-178"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-179"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-180"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-181"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-182"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-183"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-184"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-185"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-186"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-187"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-188"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-189"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-190"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-191"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-192"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-193"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-194"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-195"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-196"
+    },
+    {
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset-197"
+    },
+    {
+      "label": "Default",
+      "src": "/media/icon-default.png",
+      "value": "default-198"
+    },
+    {
+      "label": "Dark",
+      "src": "/media/icon-dark.png",
+      "value": "dark-199"
+    }
+  ],
+  "question": "App icon",
+  "selected": "dark",
+  "type": "choice"
+}

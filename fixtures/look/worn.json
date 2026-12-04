@@ -22,7 +22,9 @@
     ],
     "choice": [
       "button",
-      "surface"
+      "picked-label",
+      "surface",
+      "tint"
     ],
     "composer": [
       "button"

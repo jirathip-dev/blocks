@@ -1,0 +1,8 @@
+{
+  "action": "set-icon",
+  "id": "icon",
+  "options": [],
+  "question": "App icon",
+  "selected": "dark",
+  "type": "choice"
+}

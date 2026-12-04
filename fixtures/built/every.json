@@ -459,6 +459,33 @@
       "type": "choice"
     },
     {
+      "action": "set-icon",
+      "fallback": {
+        "title": "App icon"
+      },
+      "id": "icon",
+      "options": [
+        {
+          "label": "Default",
+          "src": "/media/icon-default.png",
+          "value": "default"
+        },
+        {
+          "label": "Dark",
+          "src": "/media/icon-dark.png",
+          "value": "dark"
+        },
+        {
+          "label": "Sunset",
+          "src": "/media/icon-sunset.png",
+          "value": "sunset"
+        }
+      ],
+      "question": "App icon",
+      "selected": "dark",
+      "type": "choice"
+    },
+    {
       "action": "sign-up",
       "fallback": {
         "title": "form"

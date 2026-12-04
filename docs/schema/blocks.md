@@ -30,6 +30,13 @@ bounded (one point before the window kept; with no window, halved at 20,000 poin
 highest), and `diff` sends the change as `points` (stream.md). `Plot::drawn` (and its TS and Swift ports) gives every
 renderer the ranges, ticks, the points to join and the readouts.
 
+A `choice` sends its `action` with `values.choice` the tapped option's `value`. An option with a `src` (a link as
+`Built::check` allows one) makes it a grid of tiles, each the picture over its label; with none it is a column of
+buttons. `selected` names the current answer's `value`: that option is marked and says pressed, the rest say not
+pressed, and a value that names no option marks none. The app owns it: no renderer moves the mark on a tap, the
+app's next screen does (`diff` sends it as a `merge`). A client with no picture decoder (the desktop) draws the
+tiles' labels.
+
 A `composer` sends its `action` (or its `acts`' `queue` or `steer`) with `values` of the picked chips, the `text`,
 the `files` and a `nonce`: a random id, fresh for each send, that a retry of a failed send (its draft unchanged)
 repeats, so an app stores a retried send once. A new send, or an edit to the draft, gets a new one.

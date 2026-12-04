@@ -1,6 +1,6 @@
 # `choice`
 
-A question with options, a free answer and a default.
+A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.
 
 The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builders.ts`.
 
@@ -15,6 +15,7 @@ The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builde
 | `other` | `Other` | optional |
 | `question` | `string` | optional |
 | `recommended` | `string` | optional |
+| `selected` | `string` | optional |
 | `show` | `Expr` | optional |
 | `values` | `Record<string, unknown>` | optional |
 

@@ -1573,7 +1573,7 @@
     },
     "Choice": {
       "additionalProperties": true,
-      "description": "A question with options, a free answer and a default.",
+      "description": "A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.",
       "properties": {
         "action": {
           "type": "string"
@@ -1617,6 +1617,12 @@
           ]
         },
         "recommended": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selected": {
           "type": [
             "string",
             "null"
@@ -1669,7 +1675,7 @@
       "type": "object"
     },
     "ChoiceOption": {
-      "description": "One answer of a choice.",
+      "description": "One answer of a choice; `src` is its picture.",
       "properties": {
         "confirm": {
           "anyOf": [
@@ -1683,6 +1689,12 @@
         },
         "label": {
           "type": "string"
+        },
+        "src": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "value": {
           "type": "string"

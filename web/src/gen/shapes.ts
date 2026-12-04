@@ -1565,6 +1565,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "selected": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -1624,6 +1630,12 @@ export const defs: Record<string, Shape> = {
       },
       "label": {
         "type": "string"
+      },
+      "src": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "value": {
         "type": "string"

@@ -242,6 +242,7 @@ export type Choice = {
     other?: Other | null;
     question?: string | null;
     recommended?: string | null;
+    selected?: string | null;
     show?: Expr | null;
     values?: Record<string, unknown> | null;
 };
@@ -253,6 +254,7 @@ export type ChoiceDefault = {
 export type ChoiceOption = {
     confirm?: Confirm | null;
     label: string;
+    src?: string | null;
     value: string;
     values?: Record<string, unknown> | null;
 };

@@ -45,6 +45,10 @@ class Parent {
   append(...ns) {
     ns.forEach((n) => this.insertBefore(typeof n === "string" ? new Text(n) : n, null));
   }
+  prepend(...ns) {
+    const first = this.childNodes[0] ?? null;
+    ns.forEach((n) => this.insertBefore(typeof n === "string" ? new Text(n) : n, first));
+  }
   replaceChildren(...ns) {
     [...this.childNodes].forEach((n) => this.drop(n));
     this.append(...ns);

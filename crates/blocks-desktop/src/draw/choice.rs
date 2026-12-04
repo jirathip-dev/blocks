@@ -20,7 +20,12 @@ fn draw(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
         for o in opts {
             let best = Some(&o.value) == b.recommended.as_ref();
             let label = if best { format!("{} · recommended", o.label) } else { o.label.clone() };
-            if act::press(ui, cx, Some(&b.action), Button::new(bidi::text(ui, label))) {
+            let text = bidi::text(ui, label);
+            let pick = match &b.selected {
+                Some(s) => Button::selectable(*s == o.value, text),
+                None => Button::new(text),
+            };
+            if act::press(ui, cx, Some(&b.action), pick) {
                 let mut values = b.values.clone().unwrap_or_default();
                 values.extend(o.values.clone().unwrap_or_default());
                 values.insert("choice".into(), o.value.clone().into());

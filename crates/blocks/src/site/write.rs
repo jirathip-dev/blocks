@@ -62,6 +62,11 @@ pub(crate) fn sends(t: Option<&Value>) -> Option<&str> {
         .and_then(|t| get(t, "action"))
 }
 
+pub(crate) enum Pic {
+    Empty,
+    Src(String),
+}
+
 pub(crate) enum Go {
     Url(String),
     Open(String),
@@ -80,6 +85,7 @@ pub(crate) struct W<'a> {
     pub(crate) multipart: bool,
     pub(crate) listed: bool,
     pub(crate) label: &'static str,
+    pub(crate) pic: Option<Pic>,
     n: u32,
     screen: String,
     action: &'a str,
@@ -100,6 +106,7 @@ impl<'a> W<'a> {
             multipart: false,
             listed: false,
             label: "",
+            pic: None,
             n: 0,
             screen,
             action,
@@ -245,6 +252,18 @@ impl<'a> W<'a> {
         match hook {
             Some(b) => self.open_block(tag, &cls, b, &all),
             None => self.open(tag, &cls, &all),
+        }
+        match self.pic.take() {
+            Some(Pic::Src(src)) => self.open(
+                "img",
+                "pic",
+                &[("src", &src), ("alt", ""), ("aria-hidden", "true"), ("loading", "lazy")],
+            ),
+            Some(Pic::Empty) => {
+                self.open("span", "pic", &[("aria-hidden", "true")]);
+                self.close("span");
+            }
+            None => {}
         }
         let part = std::mem::take(&mut self.label);
         self.el("span", part, label);

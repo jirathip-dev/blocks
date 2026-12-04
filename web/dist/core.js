@@ -2504,6 +2504,12 @@ var defs = {
           "null"
         ]
       },
+      "selected": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -2563,6 +2569,12 @@ var defs = {
       },
       "label": {
         "type": "string"
+      },
+      "src": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "value": {
         "type": "string"

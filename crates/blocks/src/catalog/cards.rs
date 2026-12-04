@@ -89,13 +89,14 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "tone", ty: "Tone", need: false, names: &["Tone"], sends: false },
     ] },
-    Card { kind: "choice", about: "A question with options, a free answer and a default.", fields: &[
+    Card { kind: "choice", about: "A question with options, as buttons or as a grid of pictures, one of them selected", fields: &[
         Slot { name: "action", ty: "string", need: true, names: &[], sends: true },
         Slot { name: "options", ty: "ChoiceOption[]", need: true, names: &["ChoiceOption"], sends: false },
         Slot { name: "default", ty: "ChoiceDefault", need: false, names: &["ChoiceDefault"], sends: false },
         Slot { name: "other", ty: "Other", need: false, names: &["Other"], sends: false },
         Slot { name: "question", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "recommended", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "selected", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "values", ty: "{}", need: false, names: &[], sends: false },
     ] },
     Card { kind: "form", about: "A form of fields", fields: &[
@@ -405,7 +406,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "ChartKind", input: "", line: "\"bar\"|\"stacked\"|\"line\"|\"combo\"|\"donut\"", names: &[] },
     Part { name: "ChipOption", input: "", line: "{label: string, value: string}", names: &[] },
     Part { name: "ChoiceDefault", input: "", line: "{until: string, value: string, label?: string}", names: &[] },
-    Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, confirm?: Confirm, values?: {}}", names: &["Confirm"] },
+    Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, confirm?: Confirm, src?: string, values?: {}}", names: &["Confirm"] },
     Part { name: "Column", input: "", line: "{id: string, kind: ColumnKind, label: string, align?: \"start\"|\"end\", currency?: string, digits?: number, edit?: bool, era?: \"ce\"|\"be\", hide?: bool, max?: number, phone?: PhonePart, sort?: bool, tone?: Tone, total?: \"sum\"|\"avg\"|\"count\", unit?: string, width?: number}", names: &["ColumnKind", "PhonePart", "Tone"] },
     Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"", names: &[] },
     Part { name: "ComposerChip", input: "", line: "{all: string[], name: string, cur?: string}", names: &[] },

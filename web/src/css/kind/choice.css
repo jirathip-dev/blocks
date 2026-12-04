@@ -5,3 +5,7 @@ button.pick>span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:ver
 .choice{display:flex;flex-direction:column;gap:var(--s2);margin:var(--seam) 0;padding:var(--s2)}
 .other{display:flex;gap:var(--s3);align-items:center}
 .other input{flex:1}
+.choice.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--hit) * 2),1fr))}
+.tiles>:not(.pick){grid-column:1/-1}
+.tiles button.pick{flex-direction:column;align-items:stretch;gap:var(--s1);padding:var(--s1);text-align:center}
+.tiles .pic{display:block;width:100%;aspect-ratio:1;border-radius:var(--radius);background:var(--card);object-fit:cover}

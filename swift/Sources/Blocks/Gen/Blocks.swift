@@ -578,10 +578,11 @@ public struct Choice: Codable, Equatable, Sendable {
     public var other: Other?
     public var question: String?
     public var recommended: String?
+    public var selected: String?
     public var show: Expr?
     public var values: [String: JSONValue]?
 
-    public init(action: String, `default`: ChoiceDefault? = nil, id: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String, `default`: ChoiceDefault? = nil, id: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: String? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.`default` = `default`
         self.id = id
@@ -589,6 +590,7 @@ public struct Choice: Codable, Equatable, Sendable {
         self.other = other
         self.question = question
         self.recommended = recommended
+        self.selected = selected
         self.show = show
         self.values = values
     }
@@ -609,12 +611,14 @@ public struct ChoiceDefault: Codable, Equatable, Sendable {
 public struct ChoiceOption: Codable, Equatable, Sendable {
     public var confirm: Confirm?
     public var label: String
+    public var src: String?
     public var value: String
     public var values: [String: JSONValue]?
 
-    public init(confirm: Confirm? = nil, label: String, value: String, values: [String: JSONValue]? = nil) {
+    public init(confirm: Confirm? = nil, label: String, src: String? = nil, value: String, values: [String: JSONValue]? = nil) {
         self.confirm = confirm
         self.label = label
+        self.src = src
         self.value = value
         self.values = values
     }
