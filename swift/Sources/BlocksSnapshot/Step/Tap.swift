@@ -2,6 +2,9 @@ import Blocks
 
 extension Run {
     mutating func tap(_ on: StepOn) throws {
+        if let menu = on.menu {
+            return out.dropped.append("tap \(on.id) menu \(menu)" + (on.entry.map { " entry \($0)" } ?? ""))
+        }
         let json = try JSONValue(screen)
         let state = Behaviour.state(json, edits: edits)
         let block = Self.find(json, on.id)

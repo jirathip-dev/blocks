@@ -338,7 +338,7 @@ export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap 
 
 export type Stat = { id?: string | null; items?: Tile[] | null; label?: string | null; show?: Expr | null; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value?: Shown | null };
 
-export type Step = { tap: StepOn } | { type: StepType } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide } | { clock: StepClock };
+export type Step = { tap: StepOn } | { key: StepKey } | { type: StepType } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide } | { clock: StepClock };
 
 export type StepClock = { ms: number };
 
@@ -346,7 +346,9 @@ export type StepFile = { field: string; handler: Handler; mime: string; name: st
 
 export type StepGesture = { grab: unknown; id: string; reach: unknown[]; via: Via };
 
-export type StepOn = { id: string };
+export type StepKey = { key: string };
+
+export type StepOn = { entry?: string | null; id: string; menu?: string | null };
 
 export type StepRefuse = { toast: string };
 

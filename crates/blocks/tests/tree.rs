@@ -94,3 +94,35 @@ fn expect_fields_lists_each_forms_fields_native_plain_or_hidden_and_check_compar
     assert_eq!(check(Some(&drew), &want, "").len(), 1);
     assert_eq!(check(Some(&want), &want, ""), Vec::<String>::new());
 }
+
+#[test]
+fn the_menu_scripts_parse_as_steps_and_round_trip_and_pick_sent_parses_as_actions() {
+    use blocks::tree::{On, Pressing, Step};
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/menu");
+    let read = |f: &str| -> serde_json::Value {
+        serde_json::from_str(&std::fs::read_to_string(dir.join(f)).unwrap()).unwrap()
+    };
+    let mut all = vec![];
+    for f in ["open", "pick", "keys"] {
+        let json = read(&format!("{f}.steps.json"));
+        let steps: Vec<Step> = serde_json::from_value(json.clone()).unwrap();
+        assert_eq!(serde_json::to_value(&steps).unwrap(), json, "{f}");
+        all.extend(steps);
+    }
+    let entry = On {
+        id: "brakes".into(),
+        menu: Some("menu".into()),
+        entry: Some("Move down".into()),
+    };
+    assert!(all.contains(&Step::Tap(entry)));
+    assert!(all.contains(&Step::Key(Pressing {
+        key: "ArrowDown".into()
+    })));
+    let sent: Vec<blocks::Action> = serde_json::from_value(read("pick.sent.json")).unwrap();
+    let got: Vec<_> = sent.iter().map(|a| (a.block.as_deref(), a.action.as_str())).collect();
+    assert_eq!(
+        got,
+        [(None, "install"), (Some("brakes"), "down"), (Some("say"), "pick")]
+    );
+    assert_eq!(sent[2].values.get("model"), Some(&json!("sonnet")));
+}

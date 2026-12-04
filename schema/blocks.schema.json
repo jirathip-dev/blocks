@@ -8077,6 +8077,18 @@
         {
           "additionalProperties": false,
           "properties": {
+            "key": {
+              "$ref": "#/$defs/StepKey"
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
             "type": {
               "$ref": "#/$defs/StepType"
             }
@@ -8263,11 +8275,35 @@
       ],
       "type": "object"
     },
-    "StepOn": {
-      "description": "The block a tap or a scroll goes to.",
+    "StepKey": {
+      "description": "A key pressed on whatever has focus: `ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, `Escape`, `Tab` or one character.",
       "properties": {
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
+    "StepOn": {
+      "description": "The block a tap or a scroll goes to; with `menu`, that block's menu button of this name; with `entry` too, the entry of this label in that menu.",
+      "properties": {
+        "entry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "id": {
           "type": "string"
+        },
+        "menu": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [

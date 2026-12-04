@@ -30,6 +30,7 @@ mod label_empty;
 mod label_long;
 mod label_twice;
 mod level_blocks;
+mod menu_nested;
 mod motion;
 mod nav_depth;
 mod nesting;
@@ -94,6 +95,7 @@ pub static RULES: &[&Rule] = &[
     &label_long::RULE,
     &label_twice::RULE,
     &level_blocks::RULE,
+    &menu_nested::RULE,
     &motion::RULE,
     &nav_depth::RULE,
     &nesting::RULE,
@@ -145,6 +147,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     label_long::check,
     label_twice::check,
     level_blocks::check,
+    menu_nested::check,
     nav_depth::check,
     nesting::check,
     primary_twice::check,

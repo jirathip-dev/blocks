@@ -4,7 +4,7 @@ mod png;
 mod raster;
 mod stopwatch;
 
-use blocks::tree::{expect, Node, Report, Step, Timings};
+use blocks::tree::{expect, Node, On, Report, Step, Timings};
 use blocks::{apply, Block, Built, Fields, Op};
 use blocks_desktop::{bidi, kinds, Event, Island, Kit, Out, Stage};
 use egui::emath::Numeric;
@@ -276,7 +276,12 @@ impl Live {
 
     fn step(&mut self, s: &Step) {
         let dropped = match s {
-            Step::Tap(on) => return self.tap(&on.id),
+            Step::Tap(On { id, menu: None, .. }) => return self.tap(id),
+            Step::Tap(On { id, menu, entry }) => {
+                let entry = entry.as_ref().map(|e| format!(" entry {e}")).unwrap_or_default();
+                format!("tap {id} menu {}{entry}", menu.as_deref().unwrap_or_default())
+            }
+            Step::Key(k) => format!("key {}", k.key),
             Step::Frame(f) => {
                 if let Some(screen) = &f.screen {
                     self.screen = screen.clone();

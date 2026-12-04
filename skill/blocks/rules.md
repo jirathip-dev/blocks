@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 8. A new error fails `blocks check`; a warning never fails.
+Guard version 9. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -36,6 +36,7 @@ Guard version 8. A new error fails `blocks check`; a warning never fails.
 | `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
 | `lint/label-twice` | error | 1 | two buttons or acts in one group with one label and different actions | Rename one so that each says what it does. |
 | `lint/level-blocks` | warn | 1 | more than 12 blocks in one level, rows not counted | Group them into sections, or split the screen. |
+| `lint/menu-nested` | error | 9 | a menu entry with a menu of its own | List its entries in the one menu, or open a sheet with `tap.sheet`. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
 | `lint/nav-depth` | error | 8 | a 3rd navigation level: a `nav` or `sidebar` in the panel beside another, itself beside a third | Keep 2 navigation levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open`. |
 | `lint/nesting` | error | 8 | a card or section inside a card or section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
@@ -1819,6 +1820,75 @@ Correct:
   ],
   "id": "s",
   "title": "Queue",
+  "type": "screen"
+}
+```
+
+### `lint/menu-nested`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "pack",
+      "menu": [
+        {
+          "action": "rename",
+          "label": "Rename"
+        },
+        {
+          "label": "Move to",
+          "menu": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "share",
+              "label": "Shared"
+            }
+          ]
+        }
+      ],
+      "title": "Inspection pack",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Packs",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "pack",
+      "menu": [
+        {
+          "action": "rename",
+          "label": "Rename"
+        },
+        {
+          "action": "archive",
+          "label": "Move to archive"
+        },
+        {
+          "action": "share",
+          "label": "Move to shared"
+        }
+      ],
+      "title": "Inspection pack",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Packs",
   "type": "screen"
 }
 ```

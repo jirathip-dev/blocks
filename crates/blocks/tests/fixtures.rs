@@ -662,7 +662,12 @@ fn stress(table: &Value) -> Vec<(String, Value)> {
             out.push((format!("{kind}-empty"), v));
         }
         if let Some(key) = row["many"].as_str() {
-            let items = sample[key].as_array().unwrap();
+            let items: Vec<&Value> = sample[key]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|x| x["type"] != "composer")
+                .collect();
             let mut v = sample.clone();
             v[key] = (0..MANY)
                 .map(|n| {

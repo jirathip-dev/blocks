@@ -126,11 +126,22 @@ pub struct FieldNode {
     pub label: String,
 }
 
-/// The block a tap or a scroll goes to.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+/// The block a tap or a scroll goes to; with `menu`, that block's menu button of this name; with `entry` too, the entry of this label in that menu.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepOn"))]
 pub struct On {
     pub id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub menu: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entry: Option<String>,
+}
+
+/// A key pressed on whatever has focus: `ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, `Escape`, `Tab` or one character.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepKey"))]
+pub struct Pressing {
+    pub key: String,
 }
 
 /// Text typed into a block's field.
@@ -217,6 +228,7 @@ pub struct Ticking {
 #[serde(rename_all = "lowercase")]
 pub enum Step {
     Tap(On),
+    Key(Pressing),
     Type(Typing),
     Scroll(On),
     Frame(Frame),

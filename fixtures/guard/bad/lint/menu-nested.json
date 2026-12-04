@@ -1,0 +1,31 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Packs",
+  "blocks": [
+    {
+      "type": "card",
+      "id": "pack",
+      "title": "Inspection pack",
+      "menu": [
+        {
+          "label": "Rename",
+          "action": "rename"
+        },
+        {
+          "label": "Move to",
+          "menu": [
+            {
+              "label": "Archive",
+              "action": "archive"
+            },
+            {
+              "label": "Shared",
+              "action": "share"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

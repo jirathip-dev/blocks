@@ -127,6 +127,7 @@ public struct Snapshot {
             let begun = clock.now
             switch step {
             case .tap(let on): try run.tap(on)
+            case .key(let pressing): run.key(pressing)
             case .type(let typing): try run.type(typing)
             case .scroll(let on): run.scroll(on)
             case .frame(let frame): try run.frame(frame)

@@ -172,6 +172,9 @@ export function install() {
   g.Element = El;
   g.HTMLElement = El;
   g.HTMLInputElement = El;
+  g.Option = function (text = "", value = text) {
+    return Object.assign(new El("option"), { textContent: text, value });
+  };
   g.CustomEvent = class {};
   g.MutationObserver = class {
     observe() {}

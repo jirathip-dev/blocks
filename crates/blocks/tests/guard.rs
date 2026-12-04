@@ -50,7 +50,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         );
         assert_eq!(guard::rule(r.id), Some(*r));
     }
-    assert_eq!(RULES.len(), 58);
+    assert_eq!(RULES.len(), 59);
     assert_eq!(guard::rule("lint/nope"), None);
 }
 
@@ -61,7 +61,7 @@ fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
         .filter(|r| r.id.starts_with("lint/"))
         .map(|r| r.id.to_string())
         .collect();
-    assert_eq!(lint.len(), 23);
+    assert_eq!(lint.len(), 24);
     let bad: BTreeSet<String> = files("fixtures/guard/bad/lint")
         .iter()
         .map(|p| format!("lint/{}", p.file_stem().unwrap().to_string_lossy()))
@@ -380,7 +380,7 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
         judged += 1;
     }
-    assert_eq!(judged, 31);
+    assert_eq!(judged, 32);
 }
 
 #[test]
@@ -411,4 +411,15 @@ fn catalog_media_covers_a_sidebar_links_and_items_image_icon() {
     assert!(link[0].starts_with("`https://evil.example/a.svg`"), "{link:?}");
     assert_eq!(item.len(), 1, "{item:?}");
     assert!(item[0].starts_with("`data:image/svg+xml;base64,AA==`"), "{item:?}");
+}
+
+#[test]
+fn the_menus_fixture_passes_menu_nested_and_every_lint_error() {
+    let seen = guard::lint(&read(&root().join("fixtures/blocks/screen-menus.json")), &[]);
+    let errors: Vec<&str> = seen
+        .iter()
+        .filter(|s| guard::rule(&s.rule).is_some_and(|r| r.severity == Severity::Error))
+        .map(|s| s.rule.as_str())
+        .collect();
+    assert_eq!(errors, Vec::<&str>::new());
 }

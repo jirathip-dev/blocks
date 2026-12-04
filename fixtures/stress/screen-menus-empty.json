@@ -1,0 +1,40 @@
+{
+  "actions": [
+    {
+      "icon": "more",
+      "label": "Account",
+      "menu": [
+        {
+          "label": "Settings",
+          "tap": {
+            "open": "/screens/settings"
+          }
+        },
+        {
+          "action": "install",
+          "label": "Install app"
+        },
+        {
+          "action": "sign-out",
+          "confirm": {
+            "destructive": true,
+            "title": "Sign out?"
+          },
+          "label": "Sign out",
+          "tone": "bad"
+        }
+      ]
+    },
+    {
+      "action": "new",
+      "label": "New pack"
+    }
+  ],
+  "blocks": [],
+  "id": "menus",
+  "state": {
+    "archivable": false
+  },
+  "title": "Packs",
+  "type": "screen"
+}

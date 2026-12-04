@@ -184,3 +184,49 @@ fn a_busy_composer_draws_its_chips_queue_attach_and_stop_and_each_control_sends_
     );
     assert_eq!(run.report.dropped, ["tap say:stop"]);
 }
+
+fn menu_fixture(path: &str) -> serde_json::Value {
+    let at = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../fixtures")
+        .join(path);
+    serde_json::from_str(&std::fs::read_to_string(at).unwrap()).unwrap()
+}
+
+fn play_menu(script: &str) -> (Vec<Action>, Vec<String>) {
+    let screen = serde_json::from_value(menu_fixture("blocks/screen-menus.json")).unwrap();
+    let mut run = Desk::new(screen).run(&serde_json::from_value::<Vec<_>>(menu_fixture(script)).unwrap());
+    run.check(&Want::default());
+    assert!(run.faults.is_empty(), "{:?}", run.faults);
+    (run.report.sent, run.report.dropped)
+}
+
+#[test]
+fn a_menu_tap_and_a_key_step_are_dropped_until_the_desk_plays_them() {
+    let pick = [
+        "tap menus menu Account",
+        "tap menus menu Account entry Install app",
+        "tap brakes menu menu",
+        "tap brakes menu menu entry Move down",
+        "tap pack menu menu",
+        "tap pack menu menu entry Archive",
+        "tap say menu model",
+        "tap say menu model entry fable",
+        "tap say menu model",
+        "tap say menu model entry sonnet",
+    ];
+    assert_eq!(
+        play_menu("menu/pick.steps.json"),
+        (vec![], pick.map(String::from).to_vec())
+    );
+    let (sent, dropped) = play_menu("menu/keys.steps.json");
+    assert_eq!(sent, vec![]);
+    for d in [
+        "tap brakes menu menu",
+        "key ArrowDown",
+        "key Enter",
+        "key s",
+        "key Escape",
+    ] {
+        assert!(dropped.iter().any(|x| x == d), "{d}: {dropped:?}");
+    }
+}

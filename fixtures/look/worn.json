@@ -87,6 +87,7 @@
       "section-label"
     ],
     "screen": [
+      "button",
       "screen-label"
     ],
     "secret": [

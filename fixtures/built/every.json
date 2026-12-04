@@ -318,6 +318,195 @@
       "type": "screen"
     },
     {
+      "actions": [
+        {
+          "icon": "more",
+          "label": "Account",
+          "menu": [
+            {
+              "label": "Settings",
+              "tap": {
+                "open": "/screens/settings"
+              }
+            },
+            {
+              "action": "install",
+              "label": "Install app"
+            },
+            {
+              "action": "sign-out",
+              "confirm": {
+                "destructive": true,
+                "title": "Sign out?"
+              },
+              "label": "Sign out",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "action": "new",
+          "label": "New pack"
+        }
+      ],
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "modules",
+              "rows": [
+                {
+                  "button": {
+                    "action": "drop",
+                    "confirm": {
+                      "destructive": true,
+                      "title": "Remove Brakes?"
+                    },
+                    "label": "Remove",
+                    "tone": "bad"
+                  },
+                  "id": "brakes",
+                  "menu": [
+                    {
+                      "action": "up",
+                      "label": "Move up"
+                    },
+                    {
+                      "action": "down",
+                      "label": "Move down"
+                    }
+                  ],
+                  "title": "Brakes",
+                  "type": "row"
+                },
+                {
+                  "id": "lights",
+                  "menu": [
+                    {
+                      "action": "up",
+                      "label": "Move up"
+                    },
+                    {
+                      "action": "down",
+                      "label": "Move down"
+                    }
+                  ],
+                  "tap": {
+                    "open": "/screens/lights"
+                  },
+                  "title": "Lights, reflectors and every lamp fitted to the trailer",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Inspection pack"
+          },
+          "id": "pack",
+          "menu": [
+            {
+              "action": "rename",
+              "label": "Rename"
+            },
+            {
+              "action": "duplicate",
+              "label": "Duplicate"
+            },
+            {
+              "action": "archive",
+              "enabled": {
+                "get": "archivable"
+              },
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "confirm": {
+                "destructive": true,
+                "title": "Delete this pack?"
+              },
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Inspection pack",
+          "type": "card"
+        },
+        {
+          "id": "hint",
+          "markdown": "Tap outside a menu to close it.",
+          "type": "text"
+        },
+        {
+          "action": "say",
+          "acts": {
+            "model": "pick"
+          },
+          "chips": [
+            {
+              "all": [
+                "fable",
+                "opus",
+                "sonnet",
+                "haiku"
+              ],
+              "cur": "fable",
+              "name": "model"
+            },
+            {
+              "all": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "cur": null,
+              "name": "effort"
+            },
+            {
+              "all": [
+                "blocks",
+                "atlas",
+                "harbour",
+                "meridian",
+                "cobalt",
+                "juniper",
+                "saltmarsh",
+                "ledger",
+                "beacon",
+                "orchard",
+                "quarry",
+                "tidewater",
+                "the trailer inspection records for every depot in the region",
+                "lantern"
+              ],
+              "cur": "blocks",
+              "name": "project"
+            }
+          ],
+          "fallback": {
+            "title": "composer"
+          },
+          "id": "say",
+          "placeholder": "message the team",
+          "type": "composer"
+        }
+      ],
+      "fallback": {
+        "title": "Packs"
+      },
+      "id": "menus",
+      "state": {
+        "archivable": false
+      },
+      "title": "Packs",
+      "type": "screen"
+    },
+    {
       "blocks": [
         {
           "id": "modal-note",

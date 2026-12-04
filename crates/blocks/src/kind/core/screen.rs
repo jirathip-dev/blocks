@@ -1,7 +1,9 @@
+use std::collections::BTreeMap;
+
 use crate::expr::{Expr, Lit, State};
 use crate::kind::{
-    Act, Block, Button, Card, Fields, Form, List, Locale, Pending, Row, SearchField, Section, Shown, Stat, Submit, Tap,
-    Text, Tone, Toned,
+    Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, List, Locale, Pending, Row, SearchField,
+    Section, Shown, Stat, Submit, Tap, Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
@@ -39,7 +41,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side(), taps()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), taps(), menus()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -128,4 +130,123 @@ fn taps() -> Block {
         .tap(tap("open-digest"));
     let blocks = vec![Block::List(Box::new(List::new(rows).id("threads"))), Block::Card(Box::new(card))];
     Block::Screen(Box::new(Screen::new().id("taps").title("Threads").blocks(blocks)))
+}
+
+fn act(label: &str, action: &str) -> Act {
+    Act {
+        label: label.into(),
+        action: Some(action.into()),
+        ..Act::default()
+    }
+}
+
+fn bad(label: &str, action: &str, title: &str) -> Act {
+    let confirm = Confirm {
+        title: title.into(),
+        destructive: Some(true),
+        ..Confirm::default()
+    };
+    Act {
+        tone: Some(Tone::Bad),
+        confirm: Some(confirm),
+        ..act(label, action)
+    }
+}
+
+fn open(to: &str) -> Tap {
+    Tap {
+        open: Some(to.into()),
+        ..Tap::default()
+    }
+}
+
+fn pack() -> Card {
+    let archive = Act {
+        enabled: Some(Expr::Get("archivable".into())),
+        ..act("Archive", "archive")
+    };
+    let pack = vec![
+        act("Rename", "rename"),
+        act("Duplicate", "duplicate"),
+        archive,
+        bad("Delete", "delete", "Delete this pack?"),
+    ];
+    let order = || vec![act("Move up", "up"), act("Move down", "down")];
+    let rows = vec![
+        Row::new("Brakes")
+            .id("brakes")
+            .button(bad("Remove", "drop", "Remove Brakes?"))
+            .menu(order()),
+        Row::new("Lights, reflectors and every lamp fitted to the trailer")
+            .id("lights")
+            .tap(open("/screens/lights"))
+            .menu(order()),
+    ];
+    let rows: Vec<Block> = rows.into_iter().map(|r| Block::Row(Box::new(r))).collect();
+    Card::new()
+        .id("pack")
+        .title("Inspection pack")
+        .menu(pack)
+        .blocks(vec![Block::List(Box::new(List::new(rows).id("modules")))])
+}
+
+fn say() -> Composer {
+    let chip = |name: &str, cur: Option<&str>, all: &[&str]| ComposerChip {
+        name: name.into(),
+        cur: cur.map(Into::into),
+        all: all.iter().map(|a| (*a).into()).collect(),
+    };
+    let projects = [
+        "blocks",
+        "atlas",
+        "harbour",
+        "meridian",
+        "cobalt",
+        "juniper",
+        "saltmarsh",
+        "ledger",
+        "beacon",
+        "orchard",
+        "quarry",
+        "tidewater",
+        "the trailer inspection records for every depot in the region",
+        "lantern",
+    ];
+    let acts: BTreeMap<String, String> = [("model".into(), "pick".into())].into_iter().collect();
+    Composer::new("say")
+        .id("say")
+        .placeholder("message the team")
+        .acts(acts)
+        .chips(vec![
+            chip("model", Some("fable"), &["fable", "opus", "sonnet", "haiku"]),
+            chip("effort", None, &["low", "medium", "high"]),
+            chip("project", Some("blocks"), &projects),
+        ])
+}
+
+fn menus() -> Block {
+    let settings = Act {
+        label: "Settings".into(),
+        tap: Some(open("/screens/settings")),
+        ..Act::default()
+    };
+    let account = Act {
+        label: "Account".into(),
+        icon: Some("more".into()),
+        menu: Some(vec![settings, act("Install app", "install"), bad("Sign out", "sign-out", "Sign out?")]),
+        ..Act::default()
+    };
+    let state: State = [("archivable".to_string(), Lit::Bool(false))].into_iter().collect();
+    let blocks = vec![
+        Block::Card(Box::new(pack())),
+        Block::Text(Box::new(Text::new().id("hint").markdown("Tap outside a menu to close it."))),
+        Block::Composer(Box::new(say())),
+    ];
+    let screen = Screen::new()
+        .id("menus")
+        .title("Packs")
+        .state(state)
+        .actions(vec![account, act("New pack", "new")])
+        .blocks(blocks);
+    Block::Screen(Box::new(screen))
 }

@@ -1246,6 +1246,8 @@ export type Stat = {
 export type Step = {
     tap: StepOn;
 } | {
+    key: StepKey;
+} | {
     type: StepType;
 } | {
     scroll: StepOn;
@@ -1282,8 +1284,13 @@ export type StepGesture = {
     reach: unknown[];
     via: Via;
 };
+export type StepKey = {
+    key: string;
+};
 export type StepOn = {
+    entry?: string | null;
     id: string;
+    menu?: string | null;
 };
 export type StepRefuse = {
     toast: string;

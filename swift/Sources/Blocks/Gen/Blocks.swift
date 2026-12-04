@@ -3189,6 +3189,7 @@ public struct Stat: Codable, Equatable, Sendable {
 
 public indirect enum Step: Codable, Equatable, Sendable {
     case tap(StepOn)
+    case key(StepKey)
     case type(StepType)
     case scroll(StepOn)
     case frame(Frame)
@@ -3213,6 +3214,7 @@ public indirect enum Step: Codable, Equatable, Sendable {
         if let c = try? decoder.container(keyedBy: Key.self), c.allKeys.count == 1, let k = c.allKeys.first {
             switch k.stringValue {
             case "tap": if let v = try? c.decode(StepOn.self, forKey: k) { self = .tap(v); return }
+            case "key": if let v = try? c.decode(StepKey.self, forKey: k) { self = .key(v); return }
             case "type": if let v = try? c.decode(StepType.self, forKey: k) { self = .type(v); return }
             case "scroll": if let v = try? c.decode(StepOn.self, forKey: k) { self = .scroll(v); return }
             case "frame": if let v = try? c.decode(Frame.self, forKey: k) { self = .frame(v); return }
@@ -3233,6 +3235,7 @@ public indirect enum Step: Codable, Equatable, Sendable {
     public func encode(to encoder: any Encoder) throws {
         switch self {
         case .tap(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("tap"))
+        case .key(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("key"))
         case .type(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("type"))
         case .scroll(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("scroll"))
         case .frame(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("frame"))
@@ -3286,11 +3289,23 @@ public struct StepGesture: Codable, Equatable, Sendable {
     }
 }
 
-public struct StepOn: Codable, Equatable, Sendable {
-    public var id: String
+public struct StepKey: Codable, Equatable, Sendable {
+    public var key: String
 
-    public init(id: String) {
+    public init(key: String) {
+        self.key = key
+    }
+}
+
+public struct StepOn: Codable, Equatable, Sendable {
+    public var entry: String?
+    public var id: String
+    public var menu: String?
+
+    public init(entry: String? = nil, id: String, menu: String? = nil) {
+        self.entry = entry
         self.id = id
+        self.menu = menu
     }
 }
 

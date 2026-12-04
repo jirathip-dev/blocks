@@ -1,0 +1,62 @@
+[
+  {
+    "shot": {
+      "name": "closed"
+    }
+  },
+  {
+    "tap": {
+      "id": "menus",
+      "menu": "Account"
+    }
+  },
+  {
+    "shot": {
+      "name": "account"
+    }
+  },
+  {
+    "tap": {
+      "id": "pack",
+      "menu": "menu"
+    }
+  },
+  {
+    "shot": {
+      "name": "card"
+    }
+  },
+  {
+    "tap": {
+      "id": "brakes",
+      "menu": "menu"
+    }
+  },
+  {
+    "shot": {
+      "name": "row"
+    }
+  },
+  {
+    "tap": {
+      "id": "say",
+      "menu": "model"
+    }
+  },
+  {
+    "shot": {
+      "name": "model"
+    }
+  },
+  {
+    "tap": {
+      "id": "say",
+      "menu": "project"
+    }
+  },
+  {
+    "shot": {
+      "name": "project"
+    }
+  }
+]
