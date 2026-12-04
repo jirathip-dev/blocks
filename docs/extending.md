@@ -10,7 +10,37 @@ Every renderer reads the same tokens, so one change reaches the web page, the st
 
 Example: buttons look too round. Set a smaller `radius` in the app's `Style`; no kind changes.
 
-## 2. A named variant
+## 2. A finish, drawn the app's way
+
+When the look is the app's own drawing and not a value: a shader on every tile, its own button, its own label face.
+A finish is a named way the look draws a part: `surface`, `tint`, `button`, `mark` and a label for each role.
+
+- Web: style the finish's class in the app's stylesheet.
+- SwiftUI: register a style for the finish; it paints every part that wears it.
+
+The kind still lays the part out, and no kind's view is replaced.
+
+```css
+.as-surface { background: var(--panel-shader); border: none; }
+```
+
+```swift
+struct PanelSurface: FinishStyle {
+    func body(_ part: FinishPart) -> some View {
+        part.content.background(PanelShader(corner: part.radius, accent: part.tint))
+    }
+}
+
+BlocksView(screen, source: source, act: send)
+    .finishStyle(.surface, PanelSurface())
+    .finishStyle(.headerLabel, BrandLabel())
+```
+
+A finish with no style draws as before. `part.content` arrives laid out and unpainted; a label's style also gets
+its `text`, `size` and `weight`, and a ground's (`surface`, `tint`, `button`) its `radius`, `tint`, `variant` and
+`isPressed`.
+
+## 3. A named variant
 
 When no token gives the look, a design-first issue in this repo adds a name to the kind's typed list
 (`Tone`, `CardKind` and the like), drawn in every renderer in the same PR.
@@ -18,14 +48,14 @@ When no token gives the look, a design-first issue in this repo adds a name to t
 Example: a card needs a "receipt" look. The issue adds `receipt` to `CardKind`, with its design,
 and the web, site and SwiftUI renderers each draw it.
 
-## 3. A new core kind
+## 4. A new core kind
 
 When two apps need the block, or one app needs it on many screens. Design first, then one PR in this repo
 that adds the kind to every renderer (`docs/architecture/blocks/usage.md`, "A new core kind").
 
 Example: two apps each show a progress gauge. A `gauge` kind lands here, and both use it.
 
-## 4. The app's own kind, or an island
+## 5. The app's own kind, or an island
 
 For one app only. It is a box: props in, events out, and a fallback that every other client draws.
 

@@ -314,11 +314,16 @@ fn style_swift() -> Out {
     let finishes: String = theme::Finish::ALL
         .map(|f| format!("    case {} = \"{}\"\n", camel(f.name(), false), f.name()))
         .concat();
+    let variants: String = theme::Variant::ALL
+        .map(|v| format!("        case {} = \"{}\"\n", camel(v.name(), false), v.name()))
+        .concat();
     Ok(style
         + &swift_defs(&schemars::schema_for!(theme::LabelRole).to_value())?
         + "\npublic enum Finish: String, Sendable, CaseIterable {\n"
         + &finishes
-        + "}\n")
+        + "}\n\nextension Finish {\n    public enum Variant: String, Sendable, CaseIterable {\n"
+        + &variants
+        + "    }\n}\n")
 }
 
 fn layout_swift() -> Out {

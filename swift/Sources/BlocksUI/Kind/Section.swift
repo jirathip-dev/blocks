@@ -9,7 +9,7 @@ internal struct SectionBlock: View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: 6) {
             if let header = block.header {
-                LookText(.header, header).ui(12, .semibold, look)
+                LookText(.header, header, 12, .semibold)
                     .foregroundStyle(palette.mute)
             }
             BlockStack(blocks: block.blocks)

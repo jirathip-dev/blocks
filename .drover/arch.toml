@@ -319,6 +319,18 @@ except = ["swift/Sources/BlocksUI/Finish/**"]
 reason = "a kind tags a part with its finish; only Finish/ reads a style value"
 
 [[ban]]
+pattern = ".finished("
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Finish/**"]
+reason = "a kind calls its finish's helper; only Finish/ hands a part to an app's style"
+
+[[ban]]
+pattern = "partPressed"
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Finish/**"]
+reason = "a kind draws no pressed look of its own: the finish, or the app's style, does"
+
+[[ban]]
 pattern = "fetch("
 paths = ["web/src/shell/mount.ts", "web/src/shell/local.ts"]
 reason = "the shell draws what a Source hands it: only served() in shell/source.ts talks to a server"

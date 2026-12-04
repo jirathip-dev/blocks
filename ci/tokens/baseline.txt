@@ -41,7 +41,6 @@ swift/Sources/BlocksUI/Field/FieldRowView.swift lineWidth: 2
 swift/Sources/BlocksUI/Field/FieldRowView.swift minHeight: 38
 swift/Sources/BlocksUI/Field/FieldRowView.swift spacing: 2
 swift/Sources/BlocksUI/Finish/ButtonFinish.swift .padding(.horizontal, 14
-swift/Sources/BlocksUI/Finish/ButtonFinish.swift .ui(15
 swift/Sources/BlocksUI/Finish/ButtonFinish.swift .white
 swift/Sources/BlocksUI/Finish/ButtonFinish.swift Color.black
 swift/Sources/BlocksUI/Finish/ButtonFinish.swift height: 36
@@ -55,10 +54,8 @@ swift/Sources/BlocksUI/Finish/SurfaceFinish.swift lineWidth: 1.5
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift radius: 10
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift width: 3
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift y: 4
-swift/Sources/BlocksUI/Finish/TintFinish.swift radius: 99
 swift/Sources/BlocksUI/Kind/Card.swift .padding(14
 swift/Sources/BlocksUI/Kind/Card.swift .padding(14
-swift/Sources/BlocksUI/Kind/Card.swift .ui(11
 swift/Sources/BlocksUI/Kind/Card.swift .ui(11
 swift/Sources/BlocksUI/Kind/Card.swift .ui(12
 swift/Sources/BlocksUI/Kind/Card.swift .ui(13
@@ -275,7 +272,6 @@ swift/Sources/BlocksUI/Kind/Run.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Scene.swift .padding(.horizontal, 10
 swift/Sources/BlocksUI/Kind/Scene.swift .padding(.vertical, 6
 swift/Sources/BlocksUI/Kind/Scene.swift .ui(11
-swift/Sources/BlocksUI/Kind/Scene.swift .ui(12
 swift/Sources/BlocksUI/Kind/Scene.swift .ui(13
 swift/Sources/BlocksUI/Kind/Scene.swift height: 8
 swift/Sources/BlocksUI/Kind/Scene.swift spacing: 6
@@ -292,7 +288,6 @@ swift/Sources/BlocksUI/Kind/Secret.swift .ui(12
 swift/Sources/BlocksUI/Kind/Secret.swift .ui(15
 swift/Sources/BlocksUI/Kind/Secret.swift height: 38
 swift/Sources/BlocksUI/Kind/Secret.swift spacing: 10
-swift/Sources/BlocksUI/Kind/Section.swift .ui(12
 swift/Sources/BlocksUI/Kind/Section.swift .ui(12
 swift/Sources/BlocksUI/Kind/Section.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Sheet.swift .ui(16
@@ -313,7 +308,6 @@ swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
-swift/Sources/BlocksUI/Kind/Steps.swift .ui(12
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(13
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(13
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(13

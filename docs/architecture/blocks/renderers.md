@@ -37,7 +37,7 @@ each as a CSS variable; in SwiftUI they are the `Look` in the environment.
 | its variant and tone | `data-variant` (row `style`, card `kind`, button `style`, text `style`, images `size`), `data-tone` | `StyledBlock.variant`, `.tone` |
 | a part | `class="b-<kind>__<part>"`: `title`, `subtitle`, `badge`, `value`, `figure`, `actions`, as the kind lists | not exposed: the content is opaque |
 | drawn as a fallback | `data-fallback` | `StyledBlock.fallback` |
-| a finish | `class="as-<finish>"` on each part the look draws that way (`button` is the `button` and `a.btn` elements) | the finish's helper; not exposed |
+| a finish | `class="as-<finish>"` on each part the look draws that way (`button` is the `button` and `a.btn` elements) | `.finishStyle(.surface, MySurface())`: the style draws every part that wears it (`docs/architecture/finish-style/`) |
 | an app kind | `b b-app b-<kind>`, the same attributes | the same `.blockStyle("herd", …)` |
 
 ```swift

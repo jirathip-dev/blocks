@@ -29,7 +29,7 @@ internal struct StepsBlock: View {
     private func tile(@ViewBuilder _ content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if let title = block.title {
-                LookText(.section, title).ui(12, .regular, look).foregroundStyle(look.palette.mute)
+                LookText(.section, title, 12).foregroundStyle(look.palette.mute)
             }
             content()
         }

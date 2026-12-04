@@ -18,10 +18,11 @@ internal struct CardButton: View {
                 primary ? (palette.dark ? Color.black : .white) : solid ? palette.background : tint,
                 primary || solid ? tint : tint.opacity(look.tint(0.12, outline: 0))
             )
-        LookText(.button, title).ui(15, primary ? .semibold : .regular, look)
-            .foregroundStyle(ink)
+        LookText(.button, title, 15, primary ? .semibold : .regular)
             .padding(.horizontal, 14).frame(height: 36).frame(maxWidth: .infinity)
-            .background(fill, in: look.pill)
-            .accessibilityLabel(title).wears(.button)
+            .finished(.ground(.button, radius: look.pillCorner, tint: self.tint, variant: primary ? .primary : nil)) {
+                $0.foregroundStyle(ink).background(fill, in: look.pill)
+            }
+            .accessibilityLabel(title)
     }
 }

@@ -66,6 +66,14 @@ public struct Snapshot {
         wrapped { AnyView($0.blockStyle(type, style)) }
     }
 
+    /// Draws every part that wears `finish` with `style`, as `View.finishStyle` does in an app.
+    public func finishStyle<S: FinishStyle>(_ finish: Finish, _ style: S) -> Self {
+        wrapped { AnyView($0.finishStyle(finish, style)) }
+    }
+
+    /// Draws the buttons that send `acts` as held, for the harness.
+    public func held(_ acts: Set<String>) -> Self { wrapped { AnyView($0.held(acts)) } }
+
     /// Draws the app's own kinds with `blocks`, as `View.appBlocks` does in an app.
     public func appBlocks(_ blocks: AppBlocks) -> Self {
         wrapped { AnyView($0.appBlocks(blocks)) }

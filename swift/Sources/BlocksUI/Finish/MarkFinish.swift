@@ -13,6 +13,11 @@ internal struct Mark<Symbol: View>: View {
     @ViewBuilder internal let symbol: Symbol
 
     internal var body: some View {
-        Group { if look.style.marks == .text { Text(text).ui(size, weight, look) } else { symbol } }.wears(.mark)
+        let part = FinishPart.Facts.lettered(.mark, text, size, weight)
+        if look.style.marks == .text {
+            Text(text).finished(part) { $0 }.ui(size, weight, look)
+        } else {
+            symbol.finished(part) { $0 }
+        }
     }
 }

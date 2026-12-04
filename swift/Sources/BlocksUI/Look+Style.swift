@@ -27,6 +27,7 @@ internal enum Scale {
     static let fold: CGFloat = 200
     static let toast: CGFloat = 520
     static let blink = 0.5
+    static let held = 0.6
     static let caret = "▍"
 }
 

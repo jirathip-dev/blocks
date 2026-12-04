@@ -106,6 +106,19 @@ pub enum Variant {
     Primary,
 }
 
+impl Variant {
+    /// Every variant, as the Swift `Finish.Variant` lists them.
+    pub const ALL: [Self; 1] = [Self::Primary];
+
+    /// The variant's name: `primary`.
+    #[must_use]
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Primary => "primary",
+        }
+    }
+}
+
 /// Where on the part a row lands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum At {

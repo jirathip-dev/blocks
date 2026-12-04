@@ -209,7 +209,7 @@ internal struct DiagramNode: View {
         return VStack(alignment: .leading, spacing: 0) {
             Text(name).ui(12.5, .medium, look).foregroundStyle(palette.mute)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                LookText(.chip, "\(count)").ui(look.type == .mono ? 16 : 20, count == 0 ? .medium : .bold, look)
+                LookText(.chip, "\(count)", look.type == .mono ? 16 : 20, count == 0 ? .medium : .bold)
                     .foregroundStyle(count == 0 ? palette.mute : tint)
                 if moved, let was { Text("was \(was)").ui(10.5, .semibold, look).foregroundStyle(tint) }
                 if !moved, optional {

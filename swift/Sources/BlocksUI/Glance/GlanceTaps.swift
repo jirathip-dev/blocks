@@ -52,7 +52,7 @@ internal struct GlanceAct: View {
 
     private var label: some View {
         let tint = look.palette.tone(act.tone?.rawValue) ?? look.palette.link
-        return LookText(.button, act.label).ui(GlanceScale.text, .semibold, look).lineLimit(1)
+        return LookText(.button, act.label, GlanceScale.text, .semibold).lineLimit(1)
             .padding(.horizontal, GlanceScale.act).frame(height: GlanceScale.actHigh).tinted(look, tint, rim: true)
     }
 }

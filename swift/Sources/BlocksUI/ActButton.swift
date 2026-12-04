@@ -29,7 +29,7 @@ public struct ActButton<Label: View>: View {
         } label: {
             label
         }
-        .buttonStyle(.plain)
+        .pressable(sends)
         .modifier(Confirming(pending: $pending) { _ in fire() })
         .modifier(Identified(id: sends, action: true))
         .disabled(sends.map { behaved.view.acts.contains($0) || sent.contains($0) } == true)

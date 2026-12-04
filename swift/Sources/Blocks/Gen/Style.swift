@@ -154,3 +154,9 @@ public enum Finish: String, Sendable, CaseIterable {
     case pickedLabel = "picked-label"
     case screenLabel = "screen-label"
 }
+
+extension Finish {
+    public enum Variant: String, Sendable, CaseIterable {
+        case primary = "primary"
+    }
+}

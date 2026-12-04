@@ -50,8 +50,7 @@ internal struct CardBlock: View {
             if block.fold == nil || open { content(tint) }
         }
         .padding(14)
-        .surface(look, radius: 20)
-        .stripe(look, tint)
+        .surface(look, radius: 20, stripe: tint)
         .modifier(BlockActs(menu: block.menu ?? []))
     }
 
@@ -70,7 +69,7 @@ internal struct CardBlock: View {
                 } label: {
                     CardButton(title: main.label, primary: true).fixedSize()
                 }
-                .buttonStyle(.plain).modifier(Identified(id: main.action, action: true))
+                .pressable(main.action).modifier(Identified(id: main.action, action: true))
                 .disabled(pending.contains(main.action))
             }
         }
@@ -111,7 +110,7 @@ internal struct CardBlock: View {
             HStack(spacing: 6) {
                 if let kind {
                     if look.mark(true, text: false) { Image(systemName: kind.symbol).font(.system(size: 12, weight: .bold)) }
-                    LookText(.kind, kind.label).ui(11, .bold, look)
+                    LookText(.kind, kind.label, 11, .bold)
                 }
                 if let poster, let json = try? JSONValue(block) { poster(json) }
                 Spacer(minLength: 4)

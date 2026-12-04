@@ -40,7 +40,7 @@ internal struct ComposerBlock: View {
                     .background(look.palette.background).accessibilityLabel("message")
                 Button { send() } label: { CardButton(title: sendLabel, primary: true).fixedSize() }
                     .modifier(Identified(id: block.action, action: true))
-                    .buttonStyle(.plain)
+                    .pressable(block.action)
                     #if !os(watchOS)
                         .keyboardShortcut(.return, modifiers: .command)
                         .contextMenu {
