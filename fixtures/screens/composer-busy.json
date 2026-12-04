@@ -1,0 +1,19 @@
+{
+  "type": "composer",
+  "id": "say",
+  "action": "say",
+  "placeholder": "message the team",
+  "acts": {"queue": "enqueue", "steer": "steer", "unqueue": "unqueue", "stop": "stop", "attach": "attach"},
+  "chips": [
+    {"name": "agent", "cur": "claude", "all": ["claude", "codex"]},
+    {"name": "model", "cur": "opus", "all": ["opus", "sonnet", "haiku"]},
+    {"name": "effort", "cur": "high", "all": ["low", "medium", "high"]},
+    {"name": "account", "cur": null, "all": ["work", "home"]},
+    {"name": "policy", "cur": "ask", "all": ["ask", "auto"]}
+  ],
+  "queued": [
+    {"q": 1, "text": "then run the stage tests"},
+    {"q": 2, "text": "and open the PR when they pass"}
+  ],
+  "working": {"since": "2026-01-01T00:00:00Z"}
+}

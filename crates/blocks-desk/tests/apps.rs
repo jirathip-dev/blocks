@@ -145,3 +145,42 @@ fn the_check_faults_an_app_kind_s_right_to_left_text_drawn_without_bidi() {
     run.check(&blocks_desk::Want::default());
     assert!(run.faults.is_empty(), "{:?}", run.faults);
 }
+
+#[test]
+fn a_busy_composer_draws_its_chips_queue_attach_and_stop_and_each_control_sends_its_action() {
+    let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/screens/composer-busy.json");
+    let screen: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap();
+    let script = json!([
+        {"shot": {"name": "busy"}},
+        {"tap": {"id": "say:effort"}},
+        {"tap": {"id": "say:attach"}},
+        {"type": {"id": "say", "text": "hello"}},
+        {"tap": {"id": "say"}},
+        {"tap": {"id": "say:unqueue:2"}},
+        {"tap": {"id": "say:stop"}},
+        {"tap": {"id": "say:stop"}},
+        {"shot": {"name": "stopping"}}
+    ]);
+    let mut run = Desk::new(serde_json::from_value(screen).unwrap())
+        .size(1440, 900)
+        .run(&steps(script));
+    run.check(&Want::default());
+    assert!(run.faults.is_empty(), "{:?}", run.faults);
+    let sent: Vec<_> = run
+        .report
+        .sent
+        .iter()
+        .map(|a| serde_json::to_value(a).unwrap())
+        .collect();
+    let at = |action: &str, values: serde_json::Value| json!({"screen": "say", "block": "say", "action": action, "values": values});
+    assert_eq!(
+        sent,
+        [
+            json!({"screen": "say", "block": "say", "action": "attach"}),
+            at("enqueue", json!({"effort": "low", "text": "hello"})),
+            at("unqueue", json!({"q": 2})),
+            json!({"screen": "say", "block": "say", "action": "stop"}),
+        ]
+    );
+    assert_eq!(run.report.dropped, ["tap say:stop"]);
+}

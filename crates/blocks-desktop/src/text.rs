@@ -39,7 +39,7 @@ pub(crate) fn age(t: &Time, now: f64) -> String {
     }
 }
 
-fn unix(s: &str) -> Option<f64> {
+pub(crate) fn unix(s: &str) -> Option<f64> {
     let (date, time) = s.split_once('T')?;
     let mut d = date.splitn(3, '-').map(str::parse::<i32>);
     let (y, m, day) = (d.next()?.ok()?, d.next()?.ok()?, d.next()?.ok()?);
