@@ -37,6 +37,11 @@ pressed, and a value that names no option marks none. The app owns it: no render
 app's next screen does (`diff` sends it as a `merge`). A client with no picture decoder (the desktop) draws the
 tiles' labels.
 
+A picture's `src` (in `images`, `media`, a `choice` tile, a `message` file) is a `data:image/` URI, an `http(s)`
+address, or a name with no scheme: SwiftUI draws that name from the host app's bundle (an asset catalog name, or a
+file such as `icon-dark.png`), `Bundle.main` unless the app sets `.environment(\.pictureBundle, bundle)`. A source
+that draws nothing shows the alt box; the web reads a name as a relative URL, the desktop draws the label or alt.
+
 A `composer` sends its `action` (or its `acts`' `queue` or `steer`) with `values` of the picked chips, the `text`,
 the `files` and a `nonce`: a random id, fresh for each send, that a retry of a failed send (its draft unchanged)
 repeats, so an app stores a retried send once. A new send, or an edit to the draft, gets a new one.
