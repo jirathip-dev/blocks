@@ -2,28 +2,10 @@ use serde_json::{Map, Value};
 
 use super::fallback;
 use crate::site::write::{fields, sends, W};
-use crate::{Chart, ChartFormat, ChartKind, Era, Series, Tone};
+use crate::{Chart, ChartKind, Series, Tone};
 
 const H: f64 = 180.0;
 const ORDER: [&str; 5] = ["--l", "--c", "--a", "--p", "--g"];
-const EN: [&str; 12] = [
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-const TH: [&str; 12] = [
-    "ม.ค.",
-    "ก.พ.",
-    "มี.ค.",
-    "เม.ย.",
-    "พ.ค.",
-    "มิ.ย.",
-    "ก.ค.",
-    "ส.ค.",
-    "ก.ย.",
-    "ต.ค.",
-    "พ.ย.",
-    "ธ.ค.",
-];
-
 fn f(n: usize) -> f64 {
     f64::from(u32::try_from(n).unwrap_or(u32::MAX))
 }
@@ -32,59 +14,8 @@ fn num(x: f64) -> String {
     format!("{}", (x * 100.0).round() / 100.0 + 0.0)
 }
 
-fn group(v: f64, tenths: bool) -> String {
-    let scaled = (v * if tenths { 10.0 } else { 1.0 }).round();
-    let whole = if tenths { (scaled / 10.0).trunc() } else { scaled };
-    let digits = format!("{whole:.0}");
-    let mut out = String::new();
-    for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i) % 3 == 0 {
-            out.push(',');
-        }
-        out.push(c);
-    }
-    let tenth = scaled - whole * 10.0;
-    if tenths && tenth > 0.0 {
-        out.push_str(&format!(".{tenth:.0}"));
-    }
-    out
-}
 
-fn value(v: Option<f64>, c: &Chart) -> String {
-    let Some(v) = v else { return "—".into() };
-    let (sign, a, m) = (if v < 0.0 { "-" } else { "" }, v.abs(), c.money());
-    let body = match c.format.as_ref() {
-        Some(ChartFormat::Money) if a >= 1e6 => format!("{m}{}M", group(a / 1e6, true)),
-        Some(ChartFormat::Money) if a >= 1e3 => format!("{m}{}K", group(a / 1e3, false)),
-        Some(ChartFormat::Money) => format!("{m}{}", group(a, false)),
-        Some(ChartFormat::Percent) => format!("{}%", group(a, true)),
-        _ => group(a, false),
-    };
-    format!("{sign}{body}")
-}
 
-fn label(c: &Chart, x: &str, long: bool) -> String {
-    let b = x.as_bytes();
-    let shaped = b.len() == 7
-        && b.iter()
-            .enumerate()
-            .all(|(i, c)| if i == 4 { *c == b'-' } else { c.is_ascii_digit() });
-    let year = x.get(..4).and_then(|y| y.parse::<u32>().ok());
-    let month = x.get(5..).and_then(|m| m.parse::<usize>().ok());
-    let names = if c.lang.as_deref() == Some("th") { TH } else { EN };
-    let name = month.and_then(|m| names.get(m.checked_sub(1)?));
-    match (year, name) {
-        (Some(y), Some(n)) if shaped => {
-            let y = y + if c.era == Some(Era::Be) { 543 } else { 0 };
-            if long {
-                format!("{n} {y}")
-            } else {
-                format!("{n} {:02}", y % 100)
-            }
-        }
-        _ => x.into(),
-    }
-}
 
 pub(super) fn colour(tone: Option<&Tone>, i: usize) -> String {
     let token = match tone {
@@ -168,6 +99,14 @@ fn svg(c: &Chart, (lo, hi): (f64, f64)) -> String {
         ));
     }
     out + "</svg>"
+}
+
+fn value(v: Option<f64>, c: &Chart) -> String {
+    Chart::written(v, c.format.as_ref(), c.currency.as_deref())
+}
+
+fn label(c: &Chart, x: &str, long: bool) -> String {
+    Chart::month(x, long, c.lang.as_deref() == Some("th"), c.era.as_ref())
 }
 
 fn pct(share: f64) -> String {
@@ -335,32 +274,9 @@ fn xlabels(w: &mut W<'_>, c: &Chart, picked: Option<usize>) {
     w.close("div");
 }
 
-fn slices(c: &Chart) -> Vec<(String, f64, Option<Tone>)> {
-    let s = c.series.first();
-    let mut parts: Vec<(String, f64, Option<Tone>)> =
-        c.x.iter()
-            .enumerate()
-            .map(|(i, x)| (x.clone(), s.and_then(|s| at(s, i)).unwrap_or(0.0), None))
-            .collect();
-    parts.sort_by(|a, b| b.1.total_cmp(&a.1));
-    if parts.len() > 5 {
-        let rest = parts.split_off(4);
-        let other = if c.lang.as_deref() == Some("th") {
-            "อื่นๆ"
-        } else {
-            "Other"
-        };
-        parts.push((
-            format!("{other} ({})", rest.len()),
-            rest.iter().map(|p| p.1).sum(),
-            Some(Tone::Mute),
-        ));
-    }
-    parts
-}
 
 fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
-    let parts = slices(c);
+    let parts = c.slices();
     let total: f64 = parts.iter().map(|p| p.1).sum();
     let share = |v: f64| if total > 0.0 { v / total * 100.0 } else { 0.0 };
     let sel = parts.iter().find(|p| c.selected.as_ref() == Some(&p.0));

@@ -124,7 +124,7 @@ impl Look {
         color(self.tokens(ui).line.as_str())
     }
 
-    fn edge(&self, ui: &Ui) -> Color32 {
+    pub(crate) fn edge(&self, ui: &Ui) -> Color32 {
         color(self.tokens(ui).edge.as_str())
     }
 
@@ -156,6 +156,25 @@ impl Look {
             Some(Tone::Bad | Tone::Fail) => &t.r,
             Some(Tone::Mute) => &t.mute,
             _ => &t.fg,
+        };
+        color(hex.as_str())
+    }
+
+    pub(crate) fn lead(&self, ui: &Ui) -> Color32 {
+        color(self.tokens(ui).l.as_str())
+    }
+
+    pub(crate) fn series(&self, ui: &Ui, tone: Option<&Tone>, i: usize) -> Color32 {
+        let t = self.tokens(ui);
+        let order = [&t.l, &t.c, &t.a, &t.p, &t.g];
+        let hex = match tone {
+            Some(Tone::Ok) => &t.g,
+            Some(Tone::Warn) => &t.a,
+            Some(Tone::Bad) => &t.r,
+            Some(Tone::Info) => &t.c,
+            Some(Tone::Accent) => &t.p,
+            Some(Tone::Mute) => &t.mute,
+            _ => order.get(i % order.len()).copied().unwrap_or(&t.l),
         };
         color(hex.as_str())
     }
