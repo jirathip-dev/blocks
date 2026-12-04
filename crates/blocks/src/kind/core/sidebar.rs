@@ -13,11 +13,12 @@ wire! {
 }
 
 wire! {
-    /// A sidebar link: its label, page, glyph icon, badge and whether it is the current page.
+    /// A sidebar link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.
     pub struct SideLink {
         label: String,
         href: String,
         icon: Option<String>,
+        image: Option<String>,
         current: Option<bool>,
         badge: Option<SideBadge>,
     }
@@ -29,6 +30,7 @@ wire! {
         label: String,
         href: Option<String>,
         icon: Option<String>,
+        image: Option<String>,
         current: Option<bool>,
         badge: Option<SideBadge>,
         open: Option<bool>,
@@ -76,6 +78,7 @@ fn item(l: SideLink) -> SideItem {
         label: l.label,
         href: Some(l.href),
         icon: l.icon,
+        image: l.image,
         current: l.current,
         badge: l.badge,
         ..SideItem::default()
@@ -83,6 +86,10 @@ fn item(l: SideLink) -> SideItem {
 }
 
 pub(super) fn sample() -> Vec<Block> {
+    let home = SideLink {
+        image: Some("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==".into()),
+        ..page("Home", "#home")
+    };
     let inbox = SideLink {
         current: Some(true),
         badge: Some(SideBadge {
@@ -110,7 +117,7 @@ pub(super) fn sample() -> Vec<Block> {
     let groups = vec![
         SideGroup {
             title: None,
-            links: vec![item(link("Home", "⌂", "#home")), item(inbox)],
+            links: vec![item(home), item(inbox)],
         },
         SideGroup {
             title: Some("Work".into()),

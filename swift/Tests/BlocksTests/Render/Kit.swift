@@ -9,10 +9,10 @@ extension RenderTests {
     var root: URL { URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../../..") }
 
     func pixels(
-        _ view: some View, columns: ClosedRange<Double> = 0...1,
+        _ view: some View, width: CGFloat = 390, columns: ClosedRange<Double> = 0...1,
         _ match: (UInt8, UInt8, UInt8, UInt8) -> Bool = { $3 > 0 }
     ) throws -> Int {
-        let host = NSHostingView(rootView: view.frame(width: 390).environment(\.look, Look(still: true)))
+        let host = NSHostingView(rootView: view.frame(width: width).environment(\.look, Look(still: true)))
         host.frame.size = host.fittingSize
         host.layout()
         let rep = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))

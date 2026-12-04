@@ -318,9 +318,9 @@ export type SideBadge = { count: number; tone?: Tone | null };
 
 export type SideGroup = { links: SideItem[]; title?: string | null };
 
-export type SideItem = { badge?: SideBadge | null; children?: SideLink[] | null; current?: boolean | null; href?: string | null; icon?: string | null; label: string; open?: boolean | null };
+export type SideItem = { badge?: SideBadge | null; children?: SideLink[] | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; open?: boolean | null };
 
-export type SideLink = { badge?: SideBadge | null; current?: boolean | null; href: string; icon?: string | null; label: string };
+export type SideLink = { badge?: SideBadge | null; current?: boolean | null; href: string; icon?: string | null; image?: string | null; label: string };
 
 export type Sidebar = { brand?: SideLink | null; empty?: string | null; footer?: SideLink[] | null; groups: SideGroup[]; id?: string | null; label: string; show?: Expr | null };
 

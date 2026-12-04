@@ -34,7 +34,7 @@ The Rust type `Sidebar`; in TS, `sidebar(fields: Sidebar)` from `web/src/gen/bui
         {
           "label": "Home",
           "href": "#home",
-          "icon": "⌂"
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
         },
         {
           "label": "Inbox",

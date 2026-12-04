@@ -4222,7 +4222,7 @@
           "links": [
             {
               "href": "#home",
-              "icon": "⌂",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
               "label": "Home"
             },
             {
@@ -7064,7 +7064,7 @@
               "links": [
                 {
                   "href": "#home",
-                  "icon": "⌂",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
                   "label": "Home"
                 },
                 {

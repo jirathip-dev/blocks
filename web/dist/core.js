@@ -7619,6 +7619,12 @@ var defs = {
           "null"
         ]
       },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
@@ -7656,6 +7662,12 @@ var defs = {
         "type": "string"
       },
       "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
         "type": [
           "string",
           "null"

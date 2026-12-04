@@ -23,6 +23,9 @@ internal enum Scale {
     static let pad: CGFloat = 4
     static let mark: CGFloat = 3
     static let avatar: CGFloat = 28
+    static let icon: CGFloat = 24
+    static let rail: CGFloat = 64
+    static let wide: CGFloat = 600
     static let strip: CGFloat = 88
     static let fold: CGFloat = 200
     static let toast: CGFloat = 520

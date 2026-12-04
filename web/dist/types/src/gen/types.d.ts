@@ -1177,6 +1177,7 @@ export type SideItem = {
     current?: boolean | null;
     href?: string | null;
     icon?: string | null;
+    image?: string | null;
     label: string;
     open?: boolean | null;
 };
@@ -1185,6 +1186,7 @@ export type SideLink = {
     current?: boolean | null;
     href: string;
     icon?: string | null;
+    image?: string | null;
     label: string;
 };
 export type Sidebar = {

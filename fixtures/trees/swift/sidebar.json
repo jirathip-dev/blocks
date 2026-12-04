@@ -2,7 +2,7 @@
   "kind": "sidebar",
   "id": "side",
   "variant": null,
-  "drawn": "fallback",
+  "drawn": "native",
   "role": "navigation",
   "name": "main",
   "children": []

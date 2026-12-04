@@ -2947,6 +2947,7 @@ var badge = (b) => {
   return h("span", b.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown4), h("span", "b-sr", null, said5));
 };
 var icon = (l) => {
+  if (l.image) return h("img", "sdi", { src: l.image, alt: "", "aria-hidden": "true" });
   const [g, initials] = sideIcon(l);
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };

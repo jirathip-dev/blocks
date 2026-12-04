@@ -6680,6 +6680,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
@@ -6717,6 +6723,12 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       },
       "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
         "type": [
           "string",
           "null"

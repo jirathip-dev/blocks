@@ -7638,6 +7638,12 @@
             "null"
           ]
         },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "label": {
           "type": "string"
         },
@@ -7654,7 +7660,7 @@
       "type": "object"
     },
     "SideLink": {
-      "description": "A sidebar link: its label, page, glyph icon, badge and whether it is the current page.",
+      "description": "A sidebar link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -7676,6 +7682,12 @@
           "type": "string"
         },
         "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
           "type": [
             "string",
             "null"

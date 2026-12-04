@@ -140,7 +140,7 @@ with no catalog they see nothing.
 | `catalog/action` | an `action` anywhere in a block that its kind's entry does not list |
 | `catalog/input` | a form field whose type the entry's `inputs` does not list |
 | `catalog/link` | a `url`, `href` or `link` that starts with no `links` entry, or holds a space, a control or a backslash |
-| `catalog/media` | a `src`, `avatar` or `poster` that starts with no `media` entry, or holds the same |
+| `catalog/media` | a `src`, `avatar`, `poster` or sidebar `image` that starts with no `media` entry, or holds the same |
 | `catalog/open` | a tap with `open`, `sheet` or `thread` |
 | `catalog/size` | more blocks than `max.blocks` |
 

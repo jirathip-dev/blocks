@@ -3,6 +3,10 @@ use serde_json::Value;
 use crate::site::write::{get, link, list, on, shown, W};
 
 fn icon(w: &mut W<'_>, l: &Value) {
+    if let Some(src) = get(l, "image").filter(|s| !s.is_empty()) {
+        w.open("img", "sdi", &[("src", src), ("alt", ""), ("aria-hidden", "true")]);
+        return;
+    }
     let label = get(l, "label").unwrap_or_default();
     let glyph = get(l, "icon")
         .filter(|i| !i.is_empty())

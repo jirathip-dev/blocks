@@ -3019,15 +3019,17 @@ public struct SideItem: Codable, Equatable, Sendable {
     public var current: Bool?
     public var href: String?
     public var icon: String?
+    public var image: String?
     public var label: String
     public var open: Bool?
 
-    public init(badge: SideBadge? = nil, children: [SideLink]? = nil, current: Bool? = nil, href: String? = nil, icon: String? = nil, label: String, open: Bool? = nil) {
+    public init(badge: SideBadge? = nil, children: [SideLink]? = nil, current: Bool? = nil, href: String? = nil, icon: String? = nil, image: String? = nil, label: String, open: Bool? = nil) {
         self.badge = badge
         self.children = children
         self.current = current
         self.href = href
         self.icon = icon
+        self.image = image
         self.label = label
         self.open = open
     }
@@ -3038,13 +3040,15 @@ public struct SideLink: Codable, Equatable, Sendable {
     public var current: Bool?
     public var href: String
     public var icon: String?
+    public var image: String?
     public var label: String
 
-    public init(badge: SideBadge? = nil, current: Bool? = nil, href: String, icon: String? = nil, label: String) {
+    public init(badge: SideBadge? = nil, current: Bool? = nil, href: String, icon: String? = nil, image: String? = nil, label: String) {
         self.badge = badge
         self.current = current
         self.href = href
         self.icon = icon
+        self.image = image
         self.label = label
     }
 }
