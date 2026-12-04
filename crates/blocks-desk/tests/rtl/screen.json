@@ -25,6 +25,7 @@
       {"type": "prose", "id": "chat-a", "parts": [{"part": "para", "spans": [{"text": "קורא את "}, {"text": "שני", "bold": true}, {"text": " הקבצים."}]}]},
       {"type": "tool", "id": "chat-read", "name": "קריאה", "state": "done", "summary": "patch.rs, 238 שורות"}
     ]},
+    {"type": "nav", "id": "top", "brand": {"label": "בלוקים", "href": "#"}, "links": [{"label": "הזמנות", "href": "#orders", "current": true}, {"label": "لوحة", "href": "#board"}]},
     {"type": "sidebar", "id": "side", "label": "ראשי", "groups": [{"title": "עבודה", "links": [{"label": "הזמנות", "href": "#orders", "icon": "✉", "current": true, "badge": {"count": 3}}, {"label": "لوحة", "href": "#board"}]}]},
     {"type": "sheet", "id": "add", "title": "הוספת מאגר", "blocks": [{"type": "text", "id": "sheet-note", "text": "בחרו אחד"}]},
     {"type": "modal", "id": "drop", "title": "מחיקת מאגר", "blocks": [{"type": "text", "id": "drop-note", "text": "לא ניתן לבטל"}]}

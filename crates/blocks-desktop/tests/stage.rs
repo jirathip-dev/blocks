@@ -73,7 +73,7 @@ fn the_kinds_of_the_first_fourth_and_fifth_slices_are_drawn_and_the_rest_are_gap
         kinds(),
         [
             "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
-            "button", "chips", "stat", "text", "composer", "prose", "message", "tool", "sidebar"
+            "button", "chips", "stat", "text", "composer", "prose", "nav", "message", "tool", "sidebar"
         ]
     );
 }
@@ -416,6 +416,34 @@ fn a_button_a_chip_and_a_tappable_row_ask_for_the_pointer_and_the_row_taps() {
     );
 }
 
+fn frame(ctx: &egui::Context, stage: &mut Stage, events: Vec<egui::Event>) -> (TreeUpdate, Vec<egui::OutputCommand>) {
+    let input = egui::RawInput {
+        events,
+        ..Default::default()
+    };
+    let mut out = ctx.run_ui(input, |ui| {
+        stage.show(ui, &Kit::default(), 0.0);
+    });
+    out.textures_delta.clear();
+    (
+        out.platform_output.accesskit_update.unwrap(),
+        out.platform_output.commands,
+    )
+}
+
+fn click(ctx: &egui::Context, stage: &mut Stage, at: egui::accesskit::Rect) -> Vec<egui::OutputCommand> {
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+    let pos = egui::pos2(mid(at.x0, at.x1), mid(at.y0, at.y1));
+    let press = |pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    frame(ctx, stage, vec![egui::Event::PointerMoved(pos), press(true)]);
+    frame(ctx, stage, vec![press(false)]).1
+}
+
 #[test]
 fn markdown_text_draws_its_parts_and_a_tap_on_its_link_opens_the_url() {
     let ctx = egui::Context::default();
@@ -424,21 +452,7 @@ fn markdown_text_draws_its_parts_and_a_tap_on_its_link_opens_the_url() {
     let md = "# Notes\n\n- one\n- two `code`\n\n```\nfenced\n```\n\nSee [docs](https://example.com/docs).";
     let text = serde_json::json!({"type": "text", "id": "t", "markdown": md});
     stage.set(Some(&serde_json::from_value(text).unwrap()));
-    let mut run = |events: Vec<egui::Event>| {
-        let input = egui::RawInput {
-            events,
-            ..Default::default()
-        };
-        let mut out = ctx.run_ui(input, |ui| {
-            stage.show(ui, &Kit::default(), 0.0);
-        });
-        out.textures_delta.clear();
-        (
-            out.platform_output.accesskit_update.unwrap(),
-            out.platform_output.commands,
-        )
-    };
-    let (update, _) = run(vec![]);
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
     let said = labels(&update);
     for part in ["Notes", "one", "code", "fenced", "docs"] {
         assert!(said.iter().any(|l| l == part), "{part} not its own label: {said:?}");
@@ -453,16 +467,7 @@ fn markdown_text_draws_its_parts_and_a_tap_on_its_link_opens_the_url() {
         .find(|(_, n)| n.role() == egui::accesskit::Role::Link)
         .and_then(|(_, n)| n.bounds())
         .expect("a link node");
-    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
-    let pos = egui::pos2(mid(link.x0, link.x1), mid(link.y0, link.y1));
-    let press = |pressed| egui::Event::PointerButton {
-        pos,
-        button: egui::PointerButton::Primary,
-        pressed,
-        modifiers: egui::Modifiers::NONE,
-    };
-    run(vec![egui::Event::PointerMoved(pos), press(true)]);
-    let (_, commands) = run(vec![press(false)]);
+    let commands = click(&ctx, &mut stage, link);
     let opened = commands
         .iter()
         .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == "https://example.com/docs"));
@@ -556,6 +561,41 @@ fn tab_focuses_the_first_tappable_row_and_enter_sends_its_tap() {
     sent.extend(tapped(&ctx, &mut stage, vec![key(egui::Key::Enter, false)]));
     let acts: Vec<_> = sent.into_iter().map(|(_, a, _)| a).collect();
     assert_eq!(acts, ["open-thread"]);
+}
+
+#[test]
+fn a_tap_on_a_nav_link_opens_its_href_and_the_current_link_says_it_is_the_page() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    let nav = serde_json::json!({"type": "nav", "id": "n", "brand": {"label": "Blocks", "href": "/"}, "links": [
+        {"label": "Docs", "href": "https://example.com/docs", "current": true},
+        {"label": "Blog", "href": "/blog"}
+    ]});
+    stage.set(Some(&serde_json::from_value(nav).unwrap()));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let links: Vec<_> = update
+        .nodes
+        .iter()
+        .filter(|(_, n)| n.role() == egui::accesskit::Role::Link)
+        .map(|(_, n)| n)
+        .collect();
+    let named = |l: &str| {
+        *links
+            .iter()
+            .find(|n| n.value() == Some(l) || n.label() == Some(l))
+            .unwrap_or_else(|| panic!("{l}: {links:?}"))
+    };
+    assert_eq!(links.len(), 3, "{links:?}");
+    assert_eq!(named("Docs").aria_current(), Some(egui::accesskit::AriaCurrent::Page));
+    assert_eq!(named("Blog").aria_current(), None);
+    for (label, href) in [("Docs", "https://example.com/docs"), ("Blog", "/blog"), ("Blocks", "/")] {
+        let commands = click(&ctx, &mut stage, named(label).bounds().unwrap());
+        let opened = commands
+            .iter()
+            .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == href));
+        assert!(opened, "{label}: {commands:?}");
+    }
 }
 
 #[test]
