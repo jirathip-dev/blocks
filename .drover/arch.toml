@@ -293,7 +293,7 @@ may_use = ["desktop-bidi", "desktop-look", "tree"]
 name = "desktop-draw"
 paths = ["crates/blocks-desktop/src/draw/**"]
 mods = []
-may_use = ["desktop-bidi", "desktop-look", "desktop-cx"]
+may_use = ["desktop-bidi", "desktop-look", "desktop-cx", "gesture"]
 
 [[layer]]
 name = "desktop-stage"

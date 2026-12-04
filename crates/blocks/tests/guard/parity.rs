@@ -9,6 +9,7 @@ struct Renderer {
     reads: &'static [&'static str],
     shell: &'static [&'static str],
     aliases: &'static [(&'static str, &'static str)],
+    renamed: &'static [(&'static str, &'static str)],
     ext: &'static str,
 }
 
@@ -19,6 +20,7 @@ const RENDERERS: &[Renderer] = &[
         reads: &["web/src"],
         shell: &["web/src/shell"],
         aliases: &[],
+        renamed: &[],
         ext: "ts",
     },
     Renderer {
@@ -27,6 +29,7 @@ const RENDERERS: &[Renderer] = &[
         reads: &["web/react/src", "web/src/core"],
         shell: &[],
         aliases: &[],
+        renamed: &[],
         ext: "ts",
     },
     Renderer {
@@ -35,6 +38,7 @@ const RENDERERS: &[Renderer] = &[
         reads: &["swift/Sources/BlocksUI", "swift/Sources/Blocks"],
         shell: &["swift/Sources/BlocksUI/BlocksView.swift"],
         aliases: &[("form", "fields")],
+        renamed: &[],
         ext: "swift",
     },
     Renderer {
@@ -43,6 +47,7 @@ const RENDERERS: &[Renderer] = &[
         reads: &["crates/blocks-desktop/src"],
         shell: &["crates/blocks-desktop/src/stage.rs"],
         aliases: &[],
+        renamed: &[("more", "next")],
         ext: "rs",
     },
 ];
@@ -157,7 +162,13 @@ fn unread(schema: &Value, top: &Path) -> BTreeSet<Gap> {
                 }
                 src.extend(shell.iter().map(|f| std::fs::read_to_string(f).unwrap()));
             }
-            for f in fields.iter().filter(|f| !reads(&src, f)) {
+            let named = |f: &str| {
+                r.renamed
+                    .iter()
+                    .find(|n| n.0 == f)
+                    .map_or(f.to_owned(), |n| n.1.to_owned())
+            };
+            for f in fields.iter().filter(|f| !reads(&src, &named(f))) {
                 gaps.insert((r.name.to_owned(), kind.clone(), f.clone()));
             }
         }

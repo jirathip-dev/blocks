@@ -1,3 +1,5 @@
+mod table;
+
 use std::cell::Cell;
 use std::path::Path;
 use std::rc::Rc;
@@ -73,7 +75,8 @@ fn the_kinds_of_the_first_fourth_and_fifth_slices_are_drawn_and_the_rest_are_gap
         kinds(),
         [
             "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
-            "button", "chips", "stat", "text", "composer", "prose", "nav", "toast", "message", "tool", "sidebar"
+            "button", "chips", "stat", "text", "composer", "prose", "nav", "table", "toast", "message", "tool",
+            "sidebar"
         ]
     );
 }
