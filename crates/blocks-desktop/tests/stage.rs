@@ -73,7 +73,7 @@ fn the_kinds_of_the_first_fourth_and_fifth_slices_are_drawn_and_the_rest_are_gap
         kinds(),
         [
             "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
-            "button", "chips", "stat", "text", "composer", "prose", "nav", "message", "tool", "sidebar"
+            "button", "chips", "stat", "text", "composer", "prose", "nav", "toast", "message", "tool", "sidebar"
         ]
     );
 }
@@ -114,7 +114,7 @@ fn a_gap_kind_draws_its_fallback_row_then_its_blocks() {
     let tree = &stage.drawn().unwrap().tree;
     let ways: Vec<_> = tree.children.iter().map(|c| (c.kind.as_str(), c.drawn)).collect();
     assert_eq!(tree.drawn, Way::Fallback);
-    assert_eq!(ways, [("text", Way::Native), ("toast", Way::Fallback)]);
+    assert_eq!(ways, [("text", Way::Native), ("toast", Way::Native)]);
     assert!(tree.rect.unwrap()[3] > tree.children[0].rect.unwrap()[3]);
 }
 
@@ -595,6 +595,50 @@ fn a_tap_on_a_nav_link_opens_its_href_and_the_current_link_says_it_is_the_page()
             .iter()
             .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == href));
         assert!(opened, "{label}: {commands:?}");
+    }
+}
+
+#[test]
+fn a_toast_draws_its_title_and_a_click_on_its_undo_sends_the_undo_action_with_its_values() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(json("blocks/toast.json")).unwrap()));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    assert!(
+        labels(&update).iter().any(|l| l == "Archived 3 orders"),
+        "{:?}",
+        labels(&update)
+    );
+    let undo = update
+        .nodes
+        .iter()
+        .find(|(_, n)| n.author_id() == Some("action:unarchive"))
+        .and_then(|(_, n)| n.bounds())
+        .expect("an undo button");
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+    let sent = click_at(
+        &ctx,
+        &mut stage,
+        egui::pos2(mid(undo.x0, undo.x1), mid(undo.y0, undo.y1)),
+    );
+    let ids = serde_json::from_value(serde_json::json!({"ids": ["o-4821", "o-4822", "o-4825"]})).unwrap();
+    assert_eq!(sent, [("archived".to_owned(), "unarchive".to_owned(), ids)]);
+}
+
+#[test]
+fn an_empty_toast_draws_its_fallback_title_else_done() {
+    for (toast, want) in [
+        (serde_json::json!({"type": "toast", "id": "e", "title": ""}), "Done"),
+        (
+            serde_json::json!({"type": "toast", "id": "e", "title": "", "fallback": {"title": "Saved"}}),
+            "Saved",
+        ),
+    ] {
+        let mut stage = Stage::default();
+        stage.set(Some(&serde_json::from_value(toast).unwrap()));
+        let said = labels(&pass(&mut stage));
+        assert!(said.iter().any(|l| l == want), "{want}: {said:?}");
     }
 }
 
