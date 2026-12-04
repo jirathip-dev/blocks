@@ -173,6 +173,7 @@ public struct Snapshot {
             }
             .overlayPreferenceValue(DrawnIds.self) { ids in seen.keep(ids) }
             .overlayPreferenceValue(WornFinishes.self) { worn in seen.keep(worn: worn) }
+            .overlayPreferenceValue(DrawnMenus.self) { menus in seen.keep(menus: menus) }
             .overlay(alignment: .top) { strip }
         let renderer = ImageRenderer(content: root)
         renderer.scale = 2

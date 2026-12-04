@@ -106,7 +106,8 @@ internal struct CardBlock: View {
         let meta = block.meta
         let badge = block.badge
         let poster = appBlocks?.poster
-        if kind != nil || meta != nil || badge != nil || poster != nil {
+        let menu = block.menu ?? []
+        if kind != nil || meta != nil || badge != nil || poster != nil || !menu.isEmpty {
             HStack(spacing: 6) {
                 if let kind {
                     if look.mark(true, text: false) { Image(systemName: kind.symbol).font(.system(size: 12, weight: .bold)) }
@@ -119,6 +120,7 @@ internal struct CardBlock: View {
                     RelativeValue { meta.text(at: $0, behaved.view.values) }.ui(12, .regular, look)
                         .foregroundStyle(look.palette.mute)
                 }
+                MenuButton(name: "menu", said: More.said(block.title), acts: menu) { More(title: block.title) }
             }
             .foregroundStyle(tint)
         }

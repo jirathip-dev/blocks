@@ -2,9 +2,7 @@ import Blocks
 
 extension Run {
     mutating func tap(_ on: StepOn) throws {
-        if let menu = on.menu {
-            return out.dropped.append("tap \(on.id) menu \(menu)" + (on.entry.map { " entry \($0)" } ?? ""))
-        }
+        if let menu = on.menu { return pick(on, menu) }
         let json = try JSONValue(screen)
         let state = Behaviour.state(json, edits: edits)
         let block = Self.find(json, on.id)
@@ -32,6 +30,20 @@ extension Run {
             out.dropped.append("tap \(on.id)")
         }
         if !off, !set.isEmpty { redraw() }
+    }
+
+    private mutating func pick(_ on: StepOn, _ menu: String) {
+        let step = "tap \(on.id) menu \(menu)" + (on.entry.map { " entry \($0)" } ?? "")
+        guard let drawn = seen.menus["\(on.id == key ? "" : on.id) \(menu)"] else { return out.dropped.append(step) }
+        guard let label = on.entry else { return }
+        guard let entry = drawn.entries.first(where: { $0.label == label }), !entry.off else {
+            return out.dropped.append(step)
+        }
+        guard let sent = entry.sent else { return }
+        var action: [String: JSONValue] = ["screen": .string(key), "action": .string(sent.action)]
+        if let block = sent.block { action["block"] = .string(block) }
+        if !sent.values.isEmpty { action["values"] = .object(sent.values) }
+        out.sent.append(.object(action))
     }
 
     private static func folded(_ part: JSONValue) -> Bool {

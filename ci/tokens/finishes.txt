@@ -15,9 +15,13 @@ swift adds hero button-label
 swift adds lines button-label
 swift adds lines surface
 swift adds row mark
+swift adds row tint
 swift adds run button-label
 swift adds scene surface
 swift adds scene tint
+swift adds screen mark
+swift adds screen surface
+swift adds screen tint
 swift adds secret button-label
 swift adds steps surface
 swift adds web surface
@@ -40,6 +44,7 @@ swift lacks pages button
 swift lacks row button
 swift lacks row title-label
 swift lacks run surface
+swift lacks screen button
 swift lacks screen screen-label
 swift lacks secret surface
 swift lacks section button

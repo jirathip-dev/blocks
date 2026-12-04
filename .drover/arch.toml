@@ -331,6 +331,12 @@ except = ["swift/Sources/BlocksUI/Finish/**"]
 reason = "a kind calls its finish's helper; only Finish/ hands a part to an app's style"
 
 [[ban]]
+pattern = " Menu {"
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Part/**"]
+reason = "a kind hands its entries to MenuButton: only Part/ opens a menu"
+
+[[ban]]
 pattern = "partPressed"
 paths = ["swift/Sources/BlocksUI/**"]
 except = ["swift/Sources/BlocksUI/Finish/**"]

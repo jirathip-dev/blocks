@@ -87,6 +87,12 @@ final class Drawn {
     var png = Data()
     var drawnIds = DrawnIdList(blocks: [], actions: [])
     var worn: [String: Set<String>] = [:]
+    var menus: [String: DrawnMenu] = [:]
+
+    func keep(menus: [DrawnMenu]) -> Color {
+        self.menus = Dictionary(menus.map { ($0.key, $0) }) { first, _ in first }
+        return .clear
+    }
 
     func keep(worn: [String: Set<String>]) -> Color {
         self.worn = worn

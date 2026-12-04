@@ -115,22 +115,14 @@ internal struct ComposerBlock: View {
             ForEach(Array((block.chips ?? []).enumerated()), id: \.offset) { _, chip in
                 let key = chip.name
                 let cur = picks[key]?.string ?? chip.cur
-                Menu {
-                    ForEach(chip.all, id: \.self) { value in
-                        Button(value) {
-                            if let model = name("model") { post(model, [key: .string(value)]) }
-                            picks[key] = .string(value)
-                        }
-                    }
-                } label: {
-                    Text(cur.map { "\(key) \($0)" } ?? key).ui(13, .regular, look)
+                let said = cur.map { "\(key) \($0)" } ?? key
+                MenuButton(
+                    name: key, said: said, options: chip.all, checked: cur, sends: name("model"), values: block.values ?? [:]
+                ) { picks[key] = .string($0) } label: {
+                    Text(said).ui(13, .regular, look)
                         .foregroundStyle(look.palette.foreground).padding(.horizontal, 10).frame(height: 28)
                         .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
                 }
-                #if !os(watchOS)
-                    .menuIndicator(.hidden)
-                #endif
-                .buttonStyle(.plain).fixedSize()
             }
         }
     }

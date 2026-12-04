@@ -17,6 +17,7 @@ struct Check {
             try JSONValue.object(["rule": .string($0), "at": .string($1), "detail": .string($2), "shot": .string(shot)]).decode(Seen.self)
         }
         faults += probed.map { "\(shot): \($0.rule) \($0.at): \($0.detail)" }
+        faults += seen.menus.values.filter { $0.said.isEmpty }.map { "\(shot): render/no-name menu \($0.key): the menu button has no name" }
         if measure { faults += Snapshot.measure(seen.png, tree, look: look).map { "\(shot): \($0)" } }
         if let ids, ids != seen.drawnIds {
             faults.append("\(shot): drew ids \(seen.drawnIds), expected \(ids)")
