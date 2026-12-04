@@ -1,4 +1,5 @@
 use blocks::{Field, Fields, Form, Num, SecretField, SliderField};
+use egui::style::StyleModifier;
 use egui::{vec2, Button, Checkbox, ComboBox, Response, RichText, Slider, Ui};
 use serde_json::Value;
 
@@ -73,7 +74,9 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value)
             let opts = p.options.iter().flatten().filter(|o| **o != text);
             let opts: Vec<&String> = std::iter::once(&text).chain(opts).filter(|o| !o.is_empty()).collect();
             let r = ui.add_enabled_ui(on, |ui| {
-                let c = ComboBox::from_id_salt(name).selected_text(bidi::text(ui, text.as_str()));
+                let c = ComboBox::from_id_salt(name)
+                    .selected_text(bidi::text(ui, text.as_str()))
+                    .popup_style(StyleModifier::from(ui.style().as_ref().clone()));
                 c.show_ui(ui, |ui| {
                     for o in opts {
                         let t = bidi::text(ui, o);

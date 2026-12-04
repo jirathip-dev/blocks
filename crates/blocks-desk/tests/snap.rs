@@ -33,8 +33,11 @@ fn shot(sample: &str, fonts: &[&str], height: u16, mode: Mode) -> Vec<u8> {
 
 fn same(sample: &str, fonts: &[&str], height: u16) {
     for (mode, name) in [(Mode::Light, "light-390.png"), (Mode::Dark, "dark-390.png")] {
-        let want = std::fs::read(dir(sample).join(name)).unwrap();
-        assert!(shot(sample, fonts, height, mode) == want, "{sample}/{name} differs");
+        let (path, png) = (dir(sample).join(name), shot(sample, fonts, height, mode));
+        if std::env::var_os("BLESS").is_some() {
+            std::fs::write(&path, &png).unwrap();
+        }
+        assert!(std::fs::read(path).unwrap() == png, "{sample}/{name} differs");
     }
 }
 

@@ -48,8 +48,14 @@ fn shot(name: &str, mode: Mode, height: u16, font: Option<Vec<u8>>) -> Vec<u8> {
 fn same(name: &str, height: u16, font: Option<&[u8]>) {
     for (mode, file) in [(Mode::Light, "light-390.png"), (Mode::Dark, "dark-390.png")] {
         let png = shot(name, mode, height, font.map(<[u8]>::to_vec));
-        let want = std::fs::read(dir(name).join(file)).unwrap();
-        assert!(png == want, "{name}/{file} differs from the checked-in PNG");
+        let path = dir(name).join(file);
+        if std::env::var_os("BLESS").is_some() {
+            std::fs::write(&path, &png).unwrap();
+        }
+        assert!(
+            std::fs::read(path).unwrap() == png,
+            "{name}/{file} differs from the checked-in PNG"
+        );
     }
 }
 

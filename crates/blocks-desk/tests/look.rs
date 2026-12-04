@@ -1,6 +1,7 @@
 use std::collections::BTreeSet;
 use std::path::Path;
 
+use blocks::theme::{Mode, Pinned, Scale, Style};
 use blocks::Block;
 use blocks_desktop::{Kit, Look, Stage};
 use egui::epaint::text::Glyph;
@@ -112,4 +113,68 @@ fn sizes_and_the_margin_are_the_web_renderers_tokens() {
     let [x, y, ..] = tree.children[0].rect.unwrap();
     assert_eq!(x, f64::from(token(&css, "--s4")));
     assert!(y > x);
+}
+
+fn rounded(look: Look) -> Vec<(u8, Color32, Color32)> {
+    let screen: Block = serde_json::from_value(serde_json::json!({
+        "type": "screen", "id": "s", "title": "Title", "state": {"effort": "low"}, "blocks": [
+            {"type": "card", "id": "c", "title": "Card", "blocks": [
+                {"type": "chips", "id": "effort", "name": "effort", "options": [
+                    {"value": "low", "label": "low"}, {"value": "high", "label": "high"}
+                ]},
+                {"type": "form", "id": "f", "action": "send", "fields": [
+                    {"type": "text", "name": "email", "label": "Email"}
+                ]}
+            ], "buttons": [{"type": "button", "id": "b", "label": "Save", "action": "save"}]}
+        ]
+    }))
+    .unwrap();
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    stage.set(Some(&screen));
+    let kit = Kit::new(look);
+    let mut full = ctx.run_ui(RawInput::default(), |ui| {
+        stage.show(ui, &kit, 0.0);
+    });
+    full.textures_delta.clear();
+    full.shapes
+        .iter()
+        .filter_map(|c| match &c.shape {
+            Shape::Rect(r) if r.corner_radius.nw > 0 => Some((r.corner_radius.nw, r.fill, r.stroke.color)),
+            _ => None,
+        })
+        .collect()
+}
+
+fn hex(h: &str) -> Color32 {
+    Color32::from_hex(h).unwrap()
+}
+
+#[test]
+fn the_pinned_themes_radius_and_card_finish_draw_cards_buttons_chips_and_inputs() {
+    let json =
+        std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/theme-repo/gen/acme.json"))
+            .unwrap();
+    let theme = Pinned::read(&json).unwrap();
+    let look = |radius: f64| Look {
+        schemes: theme.schemes().clone(),
+        mode: Some(Mode::Light),
+        style: Some(Style {
+            radius: Scale::try_from(radius).unwrap(),
+            ..theme.style().clone()
+        }),
+        still: true,
+        ..Look::default()
+    };
+    let tokens = &theme.schemes().light.tokens;
+    let card = (hex(tokens.card.as_str()), hex(tokens.edge.as_str()));
+    for (scale, px) in [(1.0, 12), (2.0, 24)] {
+        let drawn = rounded(look(scale));
+        assert!(drawn.len() >= 4, "card, button, chip and input: {drawn:?}");
+        assert!(drawn.iter().all(|(r, ..)| *r == px), "radius {scale}: {drawn:?}");
+        let finished = drawn.iter().filter(|(_, fill, edge)| (*fill, *edge) == card).count();
+        assert!(finished >= 2, "the card and the input wear the card finish: {drawn:?}");
+    }
+    assert_eq!(rounded(look(0.0)), vec![]);
+    assert_eq!(rounded(Look::default()), vec![]);
 }

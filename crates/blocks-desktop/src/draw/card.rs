@@ -10,7 +10,7 @@ pub(super) const DRAW: Option<Draw<Card>> = Some(draw);
 
 fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
-    let r = egui::Frame::group(ui.style()).stroke((1.0, look.tone(ui, b.tone.as_ref()))).show(ui, |ui| {
+    let r = look.surface(ui, b.tone.as_ref()).show(ui, |ui| {
         ui.set_width(ui.available_width());
         let head = ui.horizontal_wrapped(|ui| {
             let title = RichText::new(b.title.as_deref().unwrap_or_default()).strong().color(look.fg(ui));
