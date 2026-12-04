@@ -12,7 +12,7 @@ npm install @jirathip-dev/blocks@<version>
 blocks = "<version>"
 ```
 
-SwiftPM pins `exact:` on the tag (`exact: "2.2.0"`). An app that needs a commit on blocks' `staging` before it is
+SwiftPM pins `exact:` on the tag (`exact: "2.3.0"`). An app that needs a commit on blocks' `staging` before it is
 released pins it instead: npm `github:jirathip-dev/blocks#<sha>`, Cargo `rev`, SwiftPM `revision`.
 
 ## Client-built from the app's own Rust
@@ -78,7 +78,7 @@ style.textContent = tiles + css(wear);
 The `publish` step reads an npm automation token as `NPM_TOKEN` and a crates.io API token (scope `publish-update`
 for `blocks` and `blocks-cli`) as `CARGO_REGISTRY_TOKEN`, each set as a drover secret of the `blocks` fleet.
 
-`v2.1` was tagged before this and is not published; the first published version is `v2.2` (`2.2.0`).
+`v2.1` was tagged before this and is not published; the first published version is `v2.2`.
 
 ## Compatibility
 

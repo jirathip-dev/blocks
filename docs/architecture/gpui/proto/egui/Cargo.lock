@@ -473,7 +473,7 @@ dependencies = [
 
 [[package]]
 name = "blocks"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -481,7 +481,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-desktop"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blocks",
  "egui",
