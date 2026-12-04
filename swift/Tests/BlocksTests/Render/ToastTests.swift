@@ -30,3 +30,14 @@ extension RenderTests {
         XCTAssertEqual(try pixels(empty), try pixels(done))
     }
 }
+
+extension RenderTests {
+    func testTheToastOverlayDrawsTheShownToastWithItsTickAndNothingOnceDismissed() throws {
+        let q = Toasts { _ in }
+        q.say(try JSONDecoder().decode(Toast.self, from: Data(#"{"title": "Archived", "tone": "ok", "undo": {"action": "unarchive"}}"#.utf8)))
+        let screen = Color.clear.frame(height: 300).toasts(q) { _ in true }
+        XCTAssertGreaterThan(try pixels(screen, try near(Look(still: true).palette.green)), 0)
+        q.dismiss()
+        XCTAssertEqual(try pixels(screen), 0)
+    }
+}

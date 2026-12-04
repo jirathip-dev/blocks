@@ -19,3 +19,5 @@ public let blocksDefaultLight = Scheme(label: "Default light", mode: .light, tok
 public let blocksDefaultDark = Scheme(label: "Default dark", mode: .dark, tokens: ["--bg": "#161616", "--card": "#1f1f1f", "--edge": "#3a3a3a", "--line": "#2a2a2a", "--scrim": "#00000099", "--fg": "#ececec", "--mute": "#a3a3a3", "--l": "#d6d6d6", "--link": "#d6d6d6", "--g": "#769672", "--a": "#c5a370", "--r": "#bb776e", "--p": "#a295bb", "--c": "#6da1a5", "--fk-l": "#d6d6d6", "--fk-p": "#b8abce", "--fk-c": "#8ab9bc", "--fk-g": "#9bb996", "--fk-a": "#d1b184"])
 
 public let blocksDefaultStyle: [String: String] = ["--radius": "0px", "--seam": "2px", "--dot-size": "2px", "--dot-gap": "16px", "--dot": "var(--edge)", "--settle": "160ms", "--rise": "8px", "--stagger": "40ms", "--build": "200ms", "--enter": "160ms", "--ease": "cubic-bezier(0.2, 0, 0, 1)"]
+
+public let blocksCurves: [String: String] = ["standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)"]

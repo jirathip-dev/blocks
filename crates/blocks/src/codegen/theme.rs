@@ -92,9 +92,15 @@ fn schemes_swift() -> serde_json::Result<String> {
         .map(|(k, v)| Ok(format!("{}: {}", q(k)?, q(v)?)))
         .collect::<serde_json::Result<Vec<_>>>()?
         .join(", ");
+    let curves = theme::Easing::ALL
+        .iter()
+        .map(|v| Ok(format!("{}: {}", serde_json::to_string(v)?, q(v.curve())?)))
+        .collect::<serde_json::Result<Vec<_>>>()?
+        .join(", ");
     out.push_str(&format!(
         "public let blocksDefaultLight = {}\n\npublic let blocksDefaultDark = {}\n\n\
-         public let blocksDefaultStyle: [String: String] = [{style}]\n",
+         public let blocksDefaultStyle: [String: String] = [{style}]\n\n\
+         public let blocksCurves: [String: String] = [{curves}]\n",
         scheme_swift(&pair.light)?,
         scheme_swift(&pair.dark)?
     ));
