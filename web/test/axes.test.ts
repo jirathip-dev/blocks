@@ -23,6 +23,7 @@ const rows = [
   ["figures tabular", { figures: "tabular" }, ".st b", "", "fontVariantNumeric", (v) => v === "tabular-nums"],
   ["easing calm", { easing: "calm" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.4, 0, 0.2, 1)"],
   ["easing bouncy", { easing: "bouncy" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.34, 1.3, 0.64, 1)"],
+  ["easing spring", { easing: "spring" }, ".b-late", "", "animationTimingFunction", (v) => v.startsWith("linear(0 0%, 0.042 5%")],
   ["label case", { labels: { header: { case: "upper" } } }, ".sec>.sh", "", "textTransform", (v) => v === "uppercase"],
   ["screen title case", { labels: { screen: { case: "as-is" } } }, ".b-screen__title", "", "textTransform", (v) => v === "none"],
   ["label prefix", { labels: { header: { prefix: "[" } } }, ".sec>.sh", "::before", "content", (v) => v === '"["'],

@@ -1,0 +1,77 @@
+{
+  "type": "screen",
+  "id": "toast-update",
+  "title": "Same-id update",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "before",
+      "header": "1 · Showing \"sync\", 1.4 s of 4 s left",
+      "blocks": [
+        {
+          "type": "toast",
+          "id": "sync-before",
+          "title": "Syncing 12 files…",
+          "tone": "working"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "same",
+      "header": "2 · \"sync\" again: updates in place, clock restarts",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "same-mid",
+          "markdown": "**⚠ STAND-IN:** cross-fade frame between 1 and 2."
+        },
+        {
+          "type": "toast",
+          "id": "sync-after",
+          "title": "Synced 12 files",
+          "tone": "ok"
+        },
+        {
+          "type": "steps",
+          "id": "clock",
+          "title": "Clock",
+          "bars": [
+            {
+              "label": "Time left",
+              "value": 100,
+              "tone": "ok",
+              "sub": "4 s, was 1.4 s; queue unchanged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "tone",
+      "header": "3 · \"sync\" turns bad: no clock, read at once",
+      "blocks": [
+        {
+          "type": "toast",
+          "id": "sync-bad",
+          "title": "Sync failed: 3 files locked",
+          "tone": "bad"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "gone",
+      "header": "4 · \"sync\" no longer showing: a new toast",
+      "blocks": [
+        {
+          "type": "toast",
+          "id": "sync-new",
+          "title": "Synced 2 files",
+          "tone": "ok"
+        }
+      ]
+    }
+  ]
+}

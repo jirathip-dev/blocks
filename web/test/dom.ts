@@ -70,7 +70,6 @@ class Parent {
 }
 
 class Frag extends Parent {}
-
 class El extends Parent {
   nodeType = 1;
   attrs = new Map();
@@ -160,6 +159,7 @@ class El extends Parent {
     return true;
   }
   focus() {}
+  closest(sel) { return this.matches(sel) ? this : (this.parentElement?.closest(sel) ?? null); }
   isEqualNode(o) {
     const same = (a, b) => (a instanceof El ? a.isEqualNode(b) : a.textContent === b?.textContent);
     const attrs = (e) => JSON.stringify([...e.attrs].sort());

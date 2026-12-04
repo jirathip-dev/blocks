@@ -1,0 +1,16 @@
+{
+  "screens": [
+    "screens"
+  ],
+  "harness": [
+    [
+      "node",
+      "--no-warnings",
+      "../../../web/shot/cli.ts"
+    ]
+  ],
+  "theme": "default",
+  "handlers": [
+    "unarchive"
+  ]
+}

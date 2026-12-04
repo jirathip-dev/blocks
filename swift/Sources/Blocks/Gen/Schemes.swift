@@ -20,4 +20,4 @@ public let blocksDefaultDark = Scheme(label: "Default dark", mode: .dark, tokens
 
 public let blocksDefaultStyle: [String: String] = ["--radius": "0px", "--seam": "2px", "--dot-size": "2px", "--dot-gap": "16px", "--dot": "var(--edge)", "--settle": "160ms", "--rise": "8px", "--stagger": "40ms", "--build": "200ms", "--enter": "160ms", "--ease": "cubic-bezier(0.2, 0, 0, 1)"]
 
-public let blocksCurves: [String: String] = ["standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)"]
+public let blocksCurves: [String: String] = ["standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)", "spring": "linear(0, 0.042, 0.141, 0.267, 0.399, 0.526, 0.639, 0.735, 0.813, 0.875, 0.922, 0.957, 0.981, 0.997, 1.007, 1.012, 1.015, 1.015, 1.014, 1.012, 1)"]

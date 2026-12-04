@@ -45,7 +45,8 @@ public struct Easing: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public static let standard = Self(rawValue: "standard")
     public static let calm = Self(rawValue: "calm")
     public static let bouncy = Self(rawValue: "bouncy")
-    public static let all: [Self] = [.standard, .calm, .bouncy]
+    public static let spring = Self(rawValue: "spring")
+    public static let all: [Self] = [.standard, .calm, .bouncy, .spring]
 }
 
 public struct Figures: RawRepresentable, Hashable, Codable, Equatable, Sendable {

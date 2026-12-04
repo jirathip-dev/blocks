@@ -6,7 +6,7 @@ use super::{Buttons, Figures, Fills, LabelCase, LabelRole, Marks, Sections, Surf
 
 pick!(
     /// The curve every move and fade runs on.
-    pub Easing { Standard, Calm, Bouncy }
+    pub Easing { Standard, Calm, Bouncy, Spring }
 );
 
 impl Easing {
@@ -17,6 +17,7 @@ impl Easing {
             Self::Standard => "cubic-bezier(0.2, 0, 0, 1)",
             Self::Calm => "cubic-bezier(0.4, 0, 0.2, 1)",
             Self::Bouncy => "cubic-bezier(0.34, 1.3, 0.64, 1)",
+            Self::Spring => "linear(0, 0.042, 0.141, 0.267, 0.399, 0.526, 0.639, 0.735, 0.813, 0.875, 0.922, 0.957, 0.981, 0.997, 1.007, 1.012, 1.015, 1.015, 1.014, 1.012, 1)",
         }
     }
 }

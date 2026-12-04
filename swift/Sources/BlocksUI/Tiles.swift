@@ -47,7 +47,11 @@ public struct Tiles: Sendable, Equatable {
 internal func bezier(_ css: String) -> [Double] { css.split { !"0123456789.".contains($0) }.compactMap { Double($0) } }
 
 internal func eased(_ ease: [Double], _ duration: Double) -> Animation {
-    ease.count == 4 ? .timingCurve(ease[0], ease[1], ease[2], ease[3], duration: duration) : .easeOut(duration: duration)
+    switch ease.count {
+    case 4: .timingCurve(ease[0], ease[1], ease[2], ease[3], duration: duration)
+    case 5...: .spring(duration: duration, bounce: 0.2)
+    default: .easeOut(duration: duration)
+    }
 }
 
 extension Look {

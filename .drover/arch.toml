@@ -552,8 +552,8 @@ reason = "no raw HTML in React either: markdown is drawn as elements"
 [[ban]]
 pattern = "setPointerCapture"
 paths = ["web/src/**"]
-except = ["web/src/gesture.ts"]
-reason = "a drag goes through gesture.ts, which runs the one gesture machine: no view writes its own"
+except = ["web/src/gesture.ts", "web/src/toasts.ts"]
+reason = "a drag goes through gesture.ts, which runs the one gesture machine: no view writes its own; a toast's swipe only dismisses it; it sends no action"
 
 [[ban]]
 pattern = ".draggable("
@@ -563,8 +563,8 @@ reason = "a drag goes through Gestured.swift, which runs the one gesture machine
 [[ban]]
 pattern = "DragGesture("
 paths = ["swift/Sources/BlocksUI/**"]
-except = ["swift/Sources/BlocksUI/Gestured.swift", "swift/Sources/BlocksUI/BlockActs.swift"]
-reason = "a drag goes through Gestured.swift; BlockActs.swift's is a row's swipe, which opens its buttons"
+except = ["swift/Sources/BlocksUI/Gestured.swift", "swift/Sources/BlocksUI/BlockActs.swift", "swift/Sources/BlocksUI/Toasts.swift"]
+reason = "a drag goes through Gestured.swift; BlockActs.swift's is a row's swipe, which opens its buttons; a toast's swipe only dismisses it; it sends no action"
 
 [[ban]]
 pattern = "MagnifyGesture("

@@ -44,6 +44,7 @@ export declare const curves: {
     standard: string;
     calm: string;
     bouncy: string;
+    spring: string;
 };
 export declare const cases: {
     "as-is": string;

@@ -131,7 +131,7 @@ var rules = {
   marks: { "symbols": "", "text": ".as-mark{width:auto;font-size:0}.as-mark::after{content:attr(data-mark);font-size:var(--fs-meta)}" },
   sections: { "title": "", "quiet": ".as-header-label{font-size:var(--fs-meta);font-weight:400}.as-section-label{font-size:var(--fs-meta);font-weight:400}" }
 };
-var curves = { "standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)" };
+var curves = { "standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)", "spring": "linear(0, 0.042, 0.141, 0.267, 0.399, 0.526, 0.639, 0.735, 0.813, 0.875, 0.922, 0.957, 0.981, 0.997, 1.007, 1.012, 1.015, 1.015, 1.014, 1.012, 1)" };
 var cases = { "as-is": "none", "lower": "lowercase", "upper": "uppercase" };
 var drawn = { "header": ".as-header-label", "section": ".as-section-label", "title": ".as-title-label", "button": ".as-button-label", "chip": ".as-chip-label", "picked": ".as-picked-label", "screen": ".as-screen-label" };
 
@@ -514,7 +514,9 @@ __export(code_exports, {
   encode: () => encode
 });
 var TYPES = ["default", "mono", "serif"];
-var EASINGS = ["standard", "calm", "bouncy"];
+var EASINGS = ["standard", "calm", "bouncy", "spring"];
+var CURVES = 3;
+var FIGURES = ["default", "tabular"];
 var SURFACES = ["glass", "dashed", "solid"];
 var FILLS = ["tint", "outline", "solid"];
 var BUTTONS = ["plain", "filled"];
@@ -523,7 +525,7 @@ var SECTIONS = ["title", "quiet"];
 var CASES = ["as-is", "lower", "upper"];
 var ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 var STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 3;
+var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 5;
 var MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 var b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var unb64 = (t) => Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -538,12 +540,14 @@ function encode(style, scheme = null) {
     [step(style.space ?? 1, "space"), 17],
     [step(style.radius ?? 0, "radius"), 17],
     [step(style.motion ?? 1, "motion"), 17],
-    [EASINGS.indexOf(style.easing ?? "standard"), 3],
+    [EASINGS.indexOf(style.easing ?? "standard") % CURVES, CURVES],
     [SURFACES.indexOf(style.surface ?? "glass"), 3],
     [FILLS.indexOf(style.fills ?? "tint"), 3],
     [BUTTONS.indexOf(style.buttons ?? "plain"), 2],
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
-    [SECTIONS.indexOf(style.sections ?? "title"), 2]
+    [SECTIONS.indexOf(style.sections ?? "title"), 2],
+    [FIGURES.indexOf(style.figures ?? "default"), 2],
+    [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2]
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes = [];
@@ -593,7 +597,20 @@ function decode(code) {
     if (v === void 0) throw new Error("not a look code");
     return v;
   };
-  const style = { type: take(TYPES), space: take(STEPS), radius: take(STEPS), motion: take(STEPS), easing: take(EASINGS), surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), labels: {} };
+  const digit = (radix) => {
+    const d = n % radix;
+    n = Math.floor(n / radix);
+    return d;
+  };
+  const type = take(TYPES);
+  const space = take(STEPS);
+  const radius = take(STEPS);
+  const motion = take(STEPS);
+  const curve = digit(CURVES);
+  const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
+  const easing = EASINGS[curve + CURVES * digit(2)];
+  if (easing === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style = { type, space, radius, motion, easing, ...rest, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));

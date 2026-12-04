@@ -18,7 +18,10 @@ internal struct ToastBlock<Parts: View>: View {
             let (tick, glyph) = mark
             HStack(spacing: Scale.pad * 2) {
                 HStack(spacing: 8) {
-                    Text(glyph).ui(13, .bold, look).foregroundStyle(tick).frame(minWidth: 16).accessibilityHidden(true)
+                    Group {
+                        if block.tone == .working { Dots() } else { Text(glyph) }
+                    }
+                    .ui(13, .bold, look).foregroundStyle(tick).frame(minWidth: 16).accessibilityHidden(true)
                     Text(block.title).ui(13, .regular, look).foregroundStyle(look.palette.foreground).lineLimit(3)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -46,4 +49,21 @@ internal struct ToastBlock<Parts: View>: View {
 
 extension ToastBlock where Parts == EmptyView {
     internal init(block: Toast) { self.init(block: block) { EmptyView() } }
+}
+
+private struct Dots: View {
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
+    var body: some View {
+        if reduce || look.motion == 0 {
+            Text("•")
+        } else {
+            PhaseAnimator([0, 1, 2]) { lit in
+                HStack(spacing: 0) {
+                    ForEach(0..<3, id: \.self) { Text("•").opacity($0 == lit ? 1 : 0.3) }
+                }
+            } animation: { _ in .linear(duration: (look.tiles ?? .default).build * look.motion) }
+        }
+    }
 }

@@ -188,3 +188,15 @@ fn a_bad_code_is_refused_with_why() {
         "an axis value this reader does not know: made by a newer blocks"
     );
 }
+
+#[test]
+fn spring_takes_a_new_top_digit_so_every_older_code_reads_the_same_and_a_spring_with_another_curve_is_newer() {
+    let style = |easing| Style { easing, ..plain() };
+    assert_eq!(
+        LookCode::new(style(Easing::Spring), None).unwrap().to_string(),
+        "13ufx6"
+    );
+    assert_eq!(LookCode::new(style(Easing::Calm), None).unwrap().to_string(), "102aal");
+    assert_eq!("13ufx6".parse::<LookCode>().unwrap().style(), &style(Easing::Spring));
+    assert_eq!("13ural".parse::<LookCode>().unwrap_err(), CodeError::Newer);
+}

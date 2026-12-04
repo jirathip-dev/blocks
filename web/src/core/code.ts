@@ -2,7 +2,9 @@ import { cases, curves, rules, type Scale } from "../gen/schemes.ts";
 
 type Case = keyof typeof cases;
 const TYPES = ["default", "mono", "serif"] as const satisfies readonly (keyof typeof rules.type)[];
-const EASINGS = ["standard", "calm", "bouncy"] as const satisfies readonly (keyof typeof curves)[];
+const EASINGS = ["standard", "calm", "bouncy", "spring"] as const satisfies readonly (keyof typeof curves)[];
+const CURVES = 3;
+const FIGURES = ["default", "tabular"] as const satisfies readonly (keyof typeof rules.figures)[];
 const SURFACES = ["glass", "dashed", "solid"] as const satisfies readonly (keyof typeof rules.surface)[];
 const FILLS = ["tint", "outline", "solid"] as const satisfies readonly (keyof typeof rules.fills)[];
 const BUTTONS = ["plain", "filled"] as const satisfies readonly (keyof typeof rules.buttons)[];
@@ -11,7 +13,7 @@ const SECTIONS = ["title", "quiet"] as const satisfies readonly (keyof typeof ru
 const CASES = ["as-is", "lower", "upper"] as const satisfies readonly Case[];
 const ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 const STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 3;
+const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 5;
 const MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 
 /// A look code's style and the scheme pair it names (null: blocks' own pair).
@@ -33,12 +35,14 @@ export function encode(style: Scale, scheme: string | null = null): string {
     [step(style.space ?? 1, "space"), 17],
     [step(style.radius ?? 0, "radius"), 17],
     [step(style.motion ?? 1, "motion"), 17],
-    [EASINGS.indexOf(style.easing ?? "standard"), 3],
+    [EASINGS.indexOf(style.easing ?? "standard") % CURVES, CURVES],
     [SURFACES.indexOf(style.surface ?? "glass"), 3],
     [FILLS.indexOf(style.fills ?? "tint"), 3],
     [BUTTONS.indexOf(style.buttons ?? "plain"), 2],
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
+    [FIGURES.indexOf(style.figures ?? "default"), 2],
+    [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2],
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes: number[] = [];
@@ -91,7 +95,20 @@ export function decode(code: string): Decoded {
     if (v === undefined) throw new Error("not a look code");
     return v;
   };
-  const style: Scale = { type: take(TYPES), space: take(STEPS), radius: take(STEPS), motion: take(STEPS), easing: take(EASINGS), surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), labels: {} };
+  const digit = (radix: number) => {
+    const d = n % radix;
+    n = Math.floor(n / radix);
+    return d;
+  };
+  const type = take(TYPES);
+  const space = take(STEPS);
+  const radius = take(STEPS);
+  const motion = take(STEPS);
+  const curve = digit(CURVES);
+  const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
+  const easing = EASINGS[curve + CURVES * digit(2)];
+  if (easing === undefined) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style: Scale = { type, space, radius, motion, easing, ...rest, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));

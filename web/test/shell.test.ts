@@ -1,5 +1,5 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import { install } from "./dom.ts";
 
 install();
@@ -147,6 +147,37 @@ test("an action posts to its source; its answer's ops patch the screen, its toas
   strictEqual(find(shown(), (x) => x.classList.contains("tsk")), undefined);
   shell.close();
   strictEqual(find(root, (x) => x.classList.contains("tsts")), undefined);
+});
+
+test("a slow action shows a pending toast from 400 ms, holds it 600 ms, then morphs it into the answer's toast", async () => {
+  const root = fresh();
+  kept.set("b:core/screens/queue", JSON.stringify(queue));
+  const shell = mount({ root, layout, url });
+  const was = g.fetch;
+  let answer;
+  g.fetch = () => new Promise((r) => (answer = () => r({ ok: true, status: 200, json: async () => ({ toast: { title: "went", tone: "ok" } }) })));
+  mock.timers.enable({ apis: ["setTimeout"] });
+  const shown = () => find(root, (x) => x.classList.contains("tst"));
+  const text = () => find(shown(), (x) => x.classList.contains("tsx"))?.textContent;
+  try {
+    byId(root, "go").onclick();
+    await new Promise((r) => setImmediate(r));
+    mock.timers.tick(399);
+    strictEqual(shown(), undefined);
+    mock.timers.tick(1);
+    const e = shown();
+    deepStrictEqual([text(), e.classList.contains("working")], ["Working…", true]);
+    mock.timers.tick(100);
+    answer();
+    await new Promise((r) => setImmediate(r));
+    strictEqual(text(), "Working…");
+    mock.timers.tick(500);
+    deepStrictEqual([shown(), text(), e.classList.contains("ok")], [e, "went", true]);
+  } finally {
+    mock.timers.reset();
+    g.fetch = was;
+    shell.close();
+  }
 });
 
 test("the menu lists the menu's screens but hidden ones, and the look sheet wears a scheme the app gave", () => {
