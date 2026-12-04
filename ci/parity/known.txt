@@ -158,8 +158,6 @@ egui card menu #486
 egui card push #492
 egui chips multi #492
 egui chips selected #492
-egui composer chips #484
-egui composer queued #484
 egui config live #492
 egui config more #492
 egui form live #492
@@ -176,7 +174,6 @@ egui modal message #492
 egui modal ok #492
 egui modal variant #492
 egui row accessory #492
-egui row button #483
 egui row changed #492
 egui row handle #492
 egui row indent #492
@@ -184,7 +181,6 @@ egui row lifted #492
 egui row menu #486
 egui row sticky #492
 egui row style #492
-egui row swipe #483
 egui screen back #480
 egui screen badge #492
 egui screen large #492
