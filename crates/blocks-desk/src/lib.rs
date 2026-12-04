@@ -1,4 +1,5 @@
 mod fit;
+mod load;
 mod png;
 mod raster;
 mod stopwatch;
@@ -163,6 +164,7 @@ impl Live {
     fn new(d: Desk) -> Self {
         let ctx = Context::default();
         ctx.global_style_mut(|s| s.animation_time = 0.0);
+        ctx.add_image_loader(std::sync::Arc::new(load::Png));
         for (i, data) in d.fonts.into_iter().enumerate() {
             let families = [FontFamily::Proportional, FontFamily::Monospace].map(|family| InsertFontFamily {
                 family,

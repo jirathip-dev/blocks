@@ -77,4 +77,5 @@ switch! {
     Timeline => timeline,
     Message => message,
     Tool => tool,
+    Sidebar => sidebar,
 }

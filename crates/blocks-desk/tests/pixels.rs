@@ -140,3 +140,51 @@ fn thai_draws_with_the_given_font_and_a_paragraph_wraps_inside_390() {
         );
     }
 }
+
+fn sidebar(home: Option<&str>, inbox: &str) -> Block {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/blocks/sidebar.json");
+    let mut side: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let links = &mut side["groups"][0]["links"];
+    assert_eq!(
+        (&links[0]["label"], &links[1]["label"]),
+        (&json!("Home"), &json!("Inbox"))
+    );
+    links[1]["icon"] = json!(inbox);
+    match home {
+        Some(src) => links[0]["image"] = json!(src),
+        None => drop(links[0].as_object_mut().unwrap().remove("image")),
+    }
+    serde_json::from_value(json!({"type": "screen", "id": "s", "blocks": [side]})).unwrap()
+}
+
+fn side_px(screen: Block) -> Vec<[u8; 4]> {
+    let s = shot(light(screen).size(1440, 900));
+    assert_eq!(find(&s.tree, "side").drawn, blocks::tree::Drawn::Native);
+    let (w, _, px) = decode(&s.png);
+    inside(&px, w, find(&s.tree, "side").rect.unwrap())
+}
+
+const FIXTURE_PNG: &str =
+    "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==";
+const PNG_BLUE: [u8; 4] = [0x1f, 0x6f, 0xeb, 255];
+
+#[test]
+fn the_sidebar_fixture_draws_its_image_icon_and_its_glyph_icons_at_1440() {
+    let png = format!("data:image/png;base64,{FIXTURE_PNG}");
+    let blue = |px: &[[u8; 4]]| px.iter().filter(|p| **p == PNG_BLUE).count();
+    let fixture = side_px(sidebar(Some(&png), "✉"));
+    let glyph = side_px(sidebar(None, "✉"));
+    assert!(blue(&fixture) >= 14 * 14, "{} blue", blue(&fixture));
+    assert!(blue(&glyph) < 14 * 14 / 2, "{} blue without the image", blue(&glyph));
+    assert_ne!(
+        side_px(sidebar(Some(&png), " ")),
+        fixture,
+        "the Inbox glyph draws nothing"
+    );
+}
+
+#[test]
+fn an_svg_icon_source_falls_back_to_the_glyph() {
+    let svg = side_px(sidebar(Some(&format!("data:image/svg+xml;base64,{FIXTURE_PNG}")), "✉"));
+    assert_eq!(svg, side_px(sidebar(None, "✉")));
+}
