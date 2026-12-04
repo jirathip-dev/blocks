@@ -355,6 +355,37 @@ fn an_island_is_made_once_per_block_kept_through_passes_and_ops_and_dropped_when
     assert_eq!(made.get(), 2);
 }
 
+fn step(
+    ctx: &egui::Context,
+    stage: &mut Stage,
+    events: Vec<egui::Event>,
+) -> (Vec<blocks_desktop::Event>, egui::CursorIcon) {
+    let input = egui::RawInput {
+        events,
+        ..Default::default()
+    };
+    let mut sent = vec![];
+    let mut out = ctx.run_ui(input, |ui| sent = stage.show(ui, &Kit::default(), 0.0));
+    out.textures_delta.clear();
+    (sent, out.platform_output.cursor_icon)
+}
+
+fn centre([x, y, w, h]: [f64; 4]) -> egui::Pos2 {
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(a + b / 2.0);
+    egui::pos2(mid(x, w), mid(y, h))
+}
+
+fn tap(ctx: &egui::Context, stage: &mut Stage, pos: egui::Pos2) -> Vec<blocks_desktop::Event> {
+    let press = |pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    step(ctx, stage, vec![egui::Event::PointerMoved(pos), press(true)]);
+    step(ctx, stage, vec![press(false)]).0
+}
+
 #[test]
 fn a_button_a_chip_and_a_tappable_row_ask_for_the_pointer_and_the_row_taps() {
     let ctx = egui::Context::default();
@@ -368,41 +399,17 @@ fn a_button_a_chip_and_a_tappable_row_ask_for_the_pointer_and_the_row_taps() {
         ]}
     ]});
     stage.set(Some(&serde_json::from_value(screen).unwrap()));
-    let mut run = |events: Vec<egui::Event>| {
-        let input = egui::RawInput {
-            events,
-            ..Default::default()
-        };
-        let mut events = vec![];
-        let mut out = ctx.run_ui(input, |ui| events = stage.show(ui, &Kit::default(), 0.0));
-        out.textures_delta.clear();
-        (
-            stage.drawn().unwrap().hits.clone(),
-            out.platform_output.cursor_icon,
-            events,
-        )
-    };
-    let (hits, ..) = run(vec![]);
-    let centre = |id: &str| {
-        let [x, y, w, h] = hits[id].tap.unwrap_or(hits[id].rect);
-        let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(a + b / 2.0);
-        egui::pos2(mid(x, w), mid(y, h))
-    };
+    step(&ctx, &mut stage, vec![]);
+    let hits = stage.drawn().unwrap().hits.clone();
+    let at = |id: &str| centre(hits[id].tap.unwrap_or(hits[id].rect));
     for id in ["save", "effort", "build"] {
-        run(vec![egui::Event::PointerMoved(centre(id))]);
-        let (_, cursor, _) = run(vec![]);
+        step(&ctx, &mut stage, vec![egui::Event::PointerMoved(at(id))]);
+        let (_, cursor) = step(&ctx, &mut stage, vec![]);
         assert_eq!(cursor, egui::CursorIcon::PointingHand, "{id}");
     }
-    run(vec![egui::Event::PointerMoved(centre("plain"))]);
-    assert_ne!(run(vec![]).1, egui::CursorIcon::PointingHand);
-    let press = |pressed| egui::Event::PointerButton {
-        pos: centre("build"),
-        button: egui::PointerButton::Primary,
-        pressed,
-        modifiers: egui::Modifiers::NONE,
-    };
-    run(vec![egui::Event::PointerMoved(centre("build")), press(true)]);
-    let (.., events) = run(vec![press(false)]);
+    step(&ctx, &mut stage, vec![egui::Event::PointerMoved(at("plain"))]);
+    assert_ne!(step(&ctx, &mut stage, vec![]).1, egui::CursorIcon::PointingHand);
+    let events = tap(&ctx, &mut stage, at("build"));
     assert!(
         matches!(&events[..], [blocks_desktop::Event::Act(a)] if a.action == "open-build" && a.block.as_deref() == Some("build")),
         "{events:?}"
@@ -460,4 +467,36 @@ fn markdown_text_draws_its_parts_and_a_tap_on_its_link_opens_the_url() {
         .iter()
         .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == "https://example.com/docs"));
     assert!(opened, "{commands:?}");
+}
+
+#[test]
+fn a_folding_sections_header_sends_fold_with_its_id_and_the_other_state_and_a_shut_one_draws_no_blocks() {
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        {"type": "section", "id": "working", "header": "Working", "fold": {"open": true},
+            "blocks": [{"type": "text", "id": "w1", "markdown": "impl 12"}]},
+        {"type": "section", "id": "needs", "header": "Needs approval", "fold": {"open": false},
+            "blocks": [{"type": "text", "id": "n1", "markdown": "ask 4"}]}
+    ]});
+    stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    step(&ctx, &mut stage, vec![]);
+    let drawn = stage.drawn().unwrap().clone();
+    let has = |id: &str| drawn.blocks.iter().any(|b| b == id);
+    assert!(has("w1") && !has("n1"), "{:?}", drawn.blocks);
+    let mut sent = vec![];
+    for id in ["working", "needs"] {
+        sent.extend(tap(&ctx, &mut stage, centre(drawn.hits[id].tap.unwrap())));
+    }
+    let fold = |block: &str, open: bool| {
+        blocks_desktop::Event::Act(blocks::Action {
+            screen: "s".into(),
+            block: Some(block.into()),
+            action: "fold".into(),
+            values: [("open".to_string(), serde_json::Value::Bool(open))]
+                .into_iter()
+                .collect(),
+        })
+    };
+    assert_eq!(sent, [fold("working", false), fold("needs", true)]);
 }

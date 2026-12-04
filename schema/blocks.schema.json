@@ -7347,13 +7347,23 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks.",
+      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.",
       "properties": {
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
           },
           "type": "array"
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "footer": {
           "type": [
@@ -7392,6 +7402,18 @@
       },
       "required": [
         "blocks"
+      ],
+      "type": "object"
+    },
+    "SectionFold": {
+      "description": "A section that folds: whether the screen draws it open; a tap on its header sends `fold` with the other state.",
+      "properties": {
+        "open": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "open"
       ],
       "type": "object"
     },

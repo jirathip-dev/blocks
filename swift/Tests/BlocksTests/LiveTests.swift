@@ -48,9 +48,9 @@ final class LiveTests: XCTestCase {
         view.subviews.flatMap { sub in (sub as? NSTextField).map { [$0] } ?? fields(sub) }
     }
 
-    private func click(_ window: NSWindow, _ frames: Frames, _ id: String) async throws {
+    private func click(_ window: NSWindow, _ frames: Frames, _ id: String, top: Bool = false) async throws {
         let rect = try XCTUnwrap(frames.all[id], "no block \(id)")
-        let at = CGPoint(x: rect.midX, y: window.frame.height - rect.midY)
+        let at = CGPoint(x: rect.midX, y: window.frame.height - (top ? rect.minY + 6 : rect.midY))
         for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
             let event = try XCTUnwrap(
                 NSEvent.mouseEvent(
@@ -104,5 +104,34 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(beside, ["/issues/12"])
         XCTAssertEqual(opened, ["/settings"])
         XCTAssertEqual(sent, ["reject"], "the pending approve does not send again")
+    }
+
+    func testAFoldingSectionsHeaderSendsFoldWithItsIdAndTheOtherStateAndAShutOneDrawsNoBlocks() async throws {
+        let screen = try block(
+            #"""
+            {"type": "screen", "id": "s", "blocks": [
+              {"type": "section", "id": "working", "header": "Working", "fold": {"open": true},
+               "blocks": [{"type": "text", "id": "w1", "markdown": "impl 12"}]},
+              {"type": "section", "id": "needs", "header": "Needs approval", "fold": {"open": false},
+               "blocks": [{"type": "text", "id": "n1", "markdown": "ask 4"}]}]}
+            """#)
+        var sent = [BlockAction]()
+        let frames = Frames()
+        let (host, window) = hosted(
+            BlocksView(screen, source: .core, act: { sent.append($0) })
+                .frame(width: 390, height: 600, alignment: .topLeading).reportsBlocks()
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks, $0) } })
+        defer { window.orderOut(nil) }
+        host.layout()
+        XCTAssertNotNil(frames.all["w1"])
+        XCTAssertNil(frames.all["n1"], "a shut section draws no blocks")
+        try await click(window, frames, "working", top: true)
+        try await click(window, frames, "needs", top: true)
+        XCTAssertEqual(
+            sent,
+            [
+                BlockAction(action: "fold", block: "working", values: ["open": .bool(false)]),
+                BlockAction(action: "fold", block: "needs", values: ["open": .bool(true)]),
+            ])
     }
 }

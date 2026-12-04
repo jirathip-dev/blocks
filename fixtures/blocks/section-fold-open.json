@@ -1,0 +1,15 @@
+{
+  "type": "section",
+  "id": "fold-open",
+  "header": "Working",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "fold-open-note",
+      "markdown": "Quiet"
+    }
+  ],
+  "fold": {
+    "open": true
+  }
+}

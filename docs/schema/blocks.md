@@ -37,6 +37,12 @@ pressed, and a value that names no option marks none. The app owns it: no render
 app's next screen does (`diff` sends it as a `merge`). A client with no picture decoder (the desktop) draws the
 tiles' labels.
 
+A `section` with `fold` folds: its header is a button that says whether it is expanded, and `fold.open` says whether
+the screen draws it open; a shut one draws its header alone. A tap on the header sends the action `fold` with `block`
+the section's `id` and `values.open` the state it asks for. The app owns it and keeps it per section id across
+launches: no renderer opens or shuts it on a tap or stores it, the app's next screen does. `Built::check` refuses a
+folding section without an `id` (`Unnamed`) or a `header` (`Shape`). A section without `fold` draws as before.
+
 A picture's `src` (in `images`, `media`, a `choice` tile, a `message` file) is a `data:image/` URI, an `http(s)`
 address, or a name with no scheme: SwiftUI draws that name from the host app's bundle (an asset catalog name, or a
 file such as `icon-dark.png`), `Bundle.main` unless the app sets `.environment(\.pictureBundle, bundle)`. A source

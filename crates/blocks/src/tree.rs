@@ -315,6 +315,7 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         (false, false) => Drawn::Fallback,
     };
     let under: Vec<&Value> = match (drawn, v.as_object()) {
+        (Drawn::Native, Some(_)) if shut(v) => vec![],
         (Drawn::Native, Some(o)) => {
             columns(v).map_or_else(|| children(o).collect(), |(m, s)| m.into_iter().chain(s).collect())
         }
@@ -342,6 +343,10 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         }),
         children: under.into_iter().map(|c| node(c, kinds, types, hide)).collect(),
     }
+}
+
+fn shut(v: &Value) -> bool {
+    text_of(v, "type") == Some("section") && v.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false))
 }
 
 fn who(n: &Node) -> String {

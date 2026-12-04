@@ -2891,19 +2891,29 @@ public struct SecretField: Codable, Equatable, Sendable {
 
 public struct Section: Codable, Equatable, Sendable {
     public var blocks: [Block]
+    public var fold: SectionFold?
     public var footer: String?
     public var header: String?
     public var id: String?
     public var show: Expr?
     public var side: Bool?
 
-    public init(blocks: [Block], footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: Bool? = nil) {
+    public init(blocks: [Block], fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: Bool? = nil) {
         self.blocks = blocks
+        self.fold = fold
         self.footer = footer
         self.header = header
         self.id = id
         self.show = show
         self.side = side
+    }
+}
+
+public struct SectionFold: Codable, Equatable, Sendable {
+    public var open: Bool
+
+    public init(open: Bool) {
+        self.open = open
     }
 }
 

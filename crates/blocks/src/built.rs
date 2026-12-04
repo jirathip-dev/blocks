@@ -227,7 +227,10 @@ impl Walk<'_> {
                     });
                 }
             }
-            None if k == "island" || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) => {
+            None if k == "island"
+                || (k == "section" && o.get("fold").is_some_and(Value::is_object))
+                || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) =>
+            {
                 self.out.push(Fault::Unnamed { kind: k.clone() });
             }
             _ => {}
@@ -318,6 +321,9 @@ impl Walk<'_> {
                     Block::Chart(c) => c.unfit(),
                     Block::Plot(p) => p.unfit(),
                     Block::Boxplot(b) => b.unfit(),
+                    Block::Section(s) if s.fold.is_some() && s.header.as_deref().is_none_or(str::is_empty) => {
+                        Some("fold is set on a section with no header to tap".into())
+                    }
                     _ => None,
                 };
                 self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));

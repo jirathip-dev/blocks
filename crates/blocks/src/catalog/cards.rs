@@ -43,8 +43,9 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "ok", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "variant", ty: "\"dialog\"|\"alert\"|\"tool\"", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "section", about: "A titled group of blocks.", fields: &[
+    Card { kind: "section", about: "A titled group of blocks", fields: &[
         Slot { name: "blocks", ty: "Block[]", need: true, names: &[], sends: false },
+        Slot { name: "fold", ty: "SectionFold", need: false, names: &["SectionFold"], sends: false },
         Slot { name: "footer", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "header", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "side", ty: "bool", need: false, names: &[], sends: false },
@@ -464,6 +465,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "SceneRow", input: "", line: "{id: string, title: string, blocked_by?: number, figure?: Figure, host?: string, needs?: number, subtitle?: string, tap?: Tap, tone?: Tone, value?: string}", names: &["Figure", "Tap", "Tone"] },
     Part { name: "SearchField", input: "search", line: "{type: \"search\", name: string, doc?: string, error?: string, filters?: string, label?: string, placeholder?: string, value?: string, was?: string}", names: &[] },
     Part { name: "SecretField", input: "secret", line: "{type: \"secret\", name: string, doc?: string, error?: string, label?: string, placeholder?: string, value?: string, was?: string}", names: &[] },
+    Part { name: "SectionFold", input: "", line: "{}", names: &[] },
     Part { name: "Series", input: "", line: "{name: string, values: number[], as?: \"bar\"|\"line\", dash?: bool, fixed?: bool, step?: number, tone?: Tone}", names: &["Tone"] },
     Part { name: "Shown", input: "", line: "string | number | Time", names: &["Time"] },
     Part { name: "SideBadge", input: "", line: "{count: number, tone?: Tone}", names: &["Tone"] },

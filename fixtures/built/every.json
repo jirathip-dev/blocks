@@ -332,6 +332,42 @@
       "type": "section"
     },
     {
+      "blocks": [
+        {
+          "id": "fold-open-note",
+          "markdown": "Quiet",
+          "type": "text"
+        }
+      ],
+      "fallback": {
+        "title": "Working"
+      },
+      "fold": {
+        "open": true
+      },
+      "header": "Working",
+      "id": "fold-open",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "fold-shut-note",
+          "markdown": "Quiet",
+          "type": "text"
+        }
+      ],
+      "fallback": {
+        "title": "Needs approval"
+      },
+      "fold": {
+        "open": false
+      },
+      "header": "Needs approval",
+      "id": "fold-shut",
+      "type": "section"
+    },
+    {
       "empty": "No rows yet.",
       "fallback": {
         "title": "list"

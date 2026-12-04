@@ -1132,11 +1132,15 @@ export type SecretField = {
 };
 export type Section = {
     blocks: Block[];
+    fold?: SectionFold | null;
     footer?: string | null;
     header?: string | null;
     id?: string | null;
     show?: Expr | null;
     side?: boolean | null;
+};
+export type SectionFold = {
+    open: boolean;
 };
 export type Seen = {
     at: string;

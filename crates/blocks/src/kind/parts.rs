@@ -410,6 +410,13 @@ wire! {
 }
 
 wire! {
+    /// A section that folds: whether the screen draws it open; a tap on its header sends `fold` with the other state.
+    pub struct SectionFold {
+        open: bool,
+    }
+}
+
+wire! {
     /// One answer of a choice; `src` is its picture.
     pub struct ChoiceOption {
         value: String,

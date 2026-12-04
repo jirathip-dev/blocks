@@ -4168,6 +4168,46 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/section-fold-open.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "fold-open-note",
+          "markdown": "Quiet",
+          "type": "text"
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "header": "Working",
+      "id": "fold-open",
+      "type": "section"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/section-fold-shut.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "fold-shut-note",
+          "markdown": "Quiet",
+          "type": "text"
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "header": "Needs approval",
+      "id": "fold-shut",
+      "type": "section"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/section.json",
     "screen": {
       "blocks": [
@@ -5095,7 +5135,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/47"
+          "/blocks/49"
         ],
         "fault": "twice",
         "id": "side"
@@ -5437,6 +5477,42 @@
           },
           "header": "Today",
           "id": "today",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "fold-open-note",
+              "markdown": "Quiet",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Working"
+          },
+          "fold": {
+            "open": true
+          },
+          "header": "Working",
+          "id": "fold-open",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "fold-shut-note",
+              "markdown": "Quiet",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Needs approval"
+          },
+          "fold": {
+            "open": false
+          },
+          "header": "Needs approval",
+          "id": "fold-shut",
           "type": "section"
         },
         {

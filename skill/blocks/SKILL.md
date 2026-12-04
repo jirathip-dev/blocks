@@ -12,7 +12,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`screen`](kinds/screen.md): A whole screen.
 - [`modal`](kinds/modal.md): A box over a screen: a dialog dragged by its header, a fixed confirm or alert, or a tool window that resizes and folds to a pill.
 - [`sheet`](kinds/sheet.md): The modal kind under its older name, drawn the same way: write `modal` in a new screen.
-- [`section`](kinds/section.md): A titled group of blocks.
+- [`section`](kinds/section.md): A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.
 - [`list`](kinds/list.md): A list of rows.
 - [`row`](kinds/row.md): One row of a list.
 - [`card`](kinds/card.md): A card: an ask, a run, a config or a proposal.

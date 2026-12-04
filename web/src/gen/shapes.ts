@@ -6458,6 +6458,16 @@ export const defs: Record<string, Shape> = {
         },
         "type": "array"
       },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "footer": {
         "type": [
           "string",
@@ -6495,6 +6505,17 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "blocks"
+    ],
+    "type": "object"
+  },
+  "SectionFold": {
+    "properties": {
+      "open": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "open"
     ],
     "type": "object"
   },

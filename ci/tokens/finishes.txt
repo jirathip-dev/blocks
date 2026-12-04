@@ -26,7 +26,9 @@ swift lacks card title-label
 swift lacks chart button
 swift lacks chips button
 swift lacks chips chip-label
+swift lacks choice picked-label
 swift lacks choice surface
+swift lacks choice tint
 swift lacks form button
 swift lacks glance title-label
 swift lacks heat button
@@ -40,6 +42,7 @@ swift lacks row title-label
 swift lacks run surface
 swift lacks screen screen-label
 swift lacks secret surface
+swift lacks section button
 swift lacks sheet button
 swift lacks sidebar button
 swift lacks steps mark

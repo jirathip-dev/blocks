@@ -19,3 +19,66 @@ fn a_row_with_rounds_writes_its_fold_open_when_the_last_round_needs_you_and_fold
     let live = site::fragment(&row("working"), "/act");
     assert!(live.starts_with("<div class=\"rr b b-row\" data-block=\"row\" data-id=\"i\" role=\"group\" aria-label=\"#23\"><div class=\"row tap\" data-id=\"i\" tabindex=\"0\" role=\"button\" aria-expanded=\"false\"><span class=\"rm\"><span class=\"rt b-row__title as-title-label\">#23</span><span class=\"rs b-row__subtitle \">review</span></span><span class=\"rc\">›</span></div></div>"), "{live}");
 }
+
+mod section {
+    use blocks::site;
+    use blocks::{Built, Fault, Screen};
+
+    fn fixture(name: &str) -> blocks::Block {
+        blocks::fixtures().into_iter().find(|(k, _)| k == name).unwrap().1
+    }
+
+    #[test]
+    fn a_folding_sections_header_posts_fold_with_its_id_and_the_other_state_and_a_shut_one_writes_its_header_alone() {
+        let screen = Screen::new()
+            .id("s")
+            .blocks(vec![fixture("section-fold-open"), fixture("section-fold-shut")]);
+        let h = site::fragment(&Built::of(&screen), "/act");
+        for (id, open, asks) in [("fold-open", "true", "false"), ("fold-shut", "false", "true")] {
+            let at = h.find(&format!("data-id=\"{id}\"")).unwrap();
+            let button = &h[at..][h[at..].find("<button").unwrap()..];
+            let button = &button[..button.find('>').unwrap()];
+            assert!(button.contains(&format!("aria-expanded=\"{open}\"")), "{button}");
+            assert!(button.contains("data-action=\"fold\""), "{button}");
+            let form = button.split("form=\"").nth(1).unwrap().split('"').next().unwrap();
+            let posted = &h[h.find(&format!("<form id=\"{form}\"")).unwrap()..];
+            let posted = &posted[..posted.find("</form>").unwrap()];
+            for want in [
+                format!("name=\"_block\" value=\"{id}\""),
+                "name=\"_action\" value=\"fold\"".into(),
+                format!("name=\"open\" value=\"{asks}\""),
+            ] {
+                assert!(posted.contains(&want), "{want} in {posted}");
+            }
+        }
+        assert!(h.contains("fold-open-note") && !h.contains("fold-shut-note"), "{h}");
+    }
+
+    #[test]
+    fn a_section_without_fold_writes_its_header_as_text_as_before() {
+        let h = site::fragment(
+            &Built::of(&Screen::new().id("s").blocks(vec![fixture("section")])),
+            "/act",
+        );
+        assert!(h.contains("<h3 class=\"sh as-header-label \">Today</h3>"), "{h}");
+        assert!(!h.contains("<button"), "{h}");
+    }
+
+    #[test]
+    fn check_refuses_a_folding_section_without_an_id_or_a_header() {
+        let faults = |v: serde_json::Value| Built::new(v).check(&[]);
+        let note = serde_json::json!([{"type": "text", "id": "n", "markdown": "x"}]);
+        assert_eq!(
+            faults(serde_json::json!({"type": "section", "header": "Working", "fold": {"open": true}, "blocks": note})),
+            vec![Fault::Unnamed { kind: "section".into() }]
+        );
+        assert_eq!(
+            faults(serde_json::json!({"type": "section", "id": "w", "fold": {"open": true}, "blocks": note})),
+            vec![Fault::Shape {
+                kind: "section".into(),
+                why: "fold is set on a section with no header to tap".into()
+            }]
+        );
+        assert_eq!(faults(serde_json::json!({"type": "section", "blocks": note})), vec![]);
+    }
+}
