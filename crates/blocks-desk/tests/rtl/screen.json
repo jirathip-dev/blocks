@@ -29,6 +29,7 @@
     ]},
     {"type": "nav", "id": "top", "brand": {"label": "בלוקים", "href": "#"}, "links": [{"label": "הזמנות", "href": "#orders", "current": true}, {"label": "لوحة", "href": "#board"}]},
     {"type": "table", "id": "bills", "title": "חשבונות", "filter": false, "columns": [{"id": "who", "label": "לקוח", "kind": "text"}, {"id": "sum", "label": "סכום", "kind": "number", "total": "sum"}], "rows": [{"id": "a", "cells": {"who": "מרפאה", "sum": 1250}}, {"id": "b", "cells": {"who": "عيادة", "sum": 300}}]},
+    {"type": "diff", "id": "edit", "file": "src/שלום.rs", "summary": "+1 −1", "hunks": [{"at": "@@ -1 +1 @@", "lines": ["-שלום", "+مرحبا"]}]},
     {"type": "toast", "id": "archived", "tone": "ok", "title": "הועברו 3 הזמנות לארכיון", "undo": {"label": "ביטול", "action": "unarchive"}},
     {"type": "sidebar", "id": "side", "label": "ראשי", "groups": [{"title": "עבודה", "links": [{"label": "הזמנות", "href": "#orders", "icon": "✉", "current": true, "badge": {"count": 3}}, {"label": "لوحة", "href": "#board"}]}]},
     {"type": "sheet", "id": "add", "title": "הוספת מאגר", "blocks": [{"type": "text", "id": "sheet-note", "text": "בחרו אחד"}]},

@@ -76,7 +76,7 @@ fn the_kinds_of_the_first_fourth_and_fifth_slices_are_drawn_and_the_rest_are_gap
         kinds(),
         [
             "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
-            "button", "chips", "stat", "text", "images", "composer", "prose", "media", "nav", "table", "toast",
+            "button", "chips", "stat", "text", "images", "diff", "composer", "prose", "media", "nav", "table", "toast",
             "message", "tool", "sidebar"
         ]
     );
@@ -644,6 +644,29 @@ fn an_empty_toast_draws_its_fallback_title_else_done() {
         let said = labels(&pass(&mut stage));
         assert!(said.iter().any(|l| l == want), "{want}: {said:?}");
     }
+}
+
+#[test]
+fn a_diff_draws_its_file_summary_hunk_heads_and_each_line_with_its_mark() {
+    let mut v = json("blocks/diff.json");
+    v["summary"] = "+1 −1".into();
+    v["hunks"][0]["lines"] = serde_json::json!(["-a", "+b", " c", ""]);
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(v).unwrap()));
+    let said = labels(&pass(&mut stage));
+    assert_eq!(stage.drawn().unwrap().tree.drawn, Way::Native);
+    let said: std::collections::BTreeSet<&str> = said.iter().map(String::as_str).collect();
+    let want = ["src/lib.rs", "+1 −1", "@@ -1 +1 @@", "-", "a", "+", "b", " ", "c", ""];
+    assert_eq!(said, want.into_iter().collect(), "{said:?}");
+}
+
+#[test]
+fn a_diff_with_no_hunks_draws_only_its_file() {
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(json("stress/diff-empty.json")).unwrap()));
+    let said = labels(&pass(&mut stage));
+    assert_eq!(stage.drawn().unwrap().tree.drawn, Way::Native);
+    assert!(!said.is_empty() && said.iter().all(|l| l == "src/lib.rs"), "{said:?}");
 }
 
 #[test]
