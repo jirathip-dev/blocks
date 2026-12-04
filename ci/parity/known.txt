@@ -162,9 +162,16 @@ egui config live #492
 egui config more #492
 egui form live #492
 egui form more #492
+egui images size #492
 egui list empty #492
 egui list more #492
 egui list reorder #492
+egui media draw #492
+egui media marks #492
+egui media move #492
+egui media remove #492
+egui media stretch #492
+egui media tools #492
 egui message avatar #543
 egui modal cancel #492
 egui modal destructive #492

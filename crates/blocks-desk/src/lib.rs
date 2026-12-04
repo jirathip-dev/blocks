@@ -16,6 +16,7 @@ use crate::raster::{Canvas, Textures};
 use crate::stopwatch::Stopwatch;
 
 const PASSES: usize = 8;
+const WAIT_MS: f64 = 5000.0;
 
 /// The name the harness's echo island is registered under.
 pub const ECHO: &str = "x-echo";
@@ -251,6 +252,15 @@ impl Live {
     fn land(&mut self) {
         self.stage.set(Some(&self.screen));
         self.passes(vec![]);
+        let clock = Stopwatch::start();
+        while self.stage.loading() > 0 && clock.ms() < WAIT_MS {
+            Stopwatch::nap();
+            self.passes(vec![]);
+        }
+        if self.stage.loading() > 0 {
+            let n = self.stage.loading();
+            self.run.faults.push(format!("{n} pictures still loading"));
+        }
     }
 
     fn ops(&mut self, ops: &[Op]) {

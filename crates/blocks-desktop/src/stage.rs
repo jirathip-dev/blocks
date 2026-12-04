@@ -14,6 +14,7 @@ use crate::draw::kinds;
 use crate::drawn::{Drawn, Rec};
 use crate::island::{Apps, Island, Live, Out, Styled};
 use crate::look::Look;
+use crate::picture::{self, Pictures};
 
 /// What an app hands every pass: its look, its art, its own kinds, its islands and its wraps.
 #[derive(Clone)]
@@ -21,6 +22,7 @@ pub struct Kit {
     look: Look,
     art: Rc<dyn Art>,
     apps: Apps,
+    pictures: Option<Pictures>,
 }
 
 /// An app kind refused because a core kind has its name.
@@ -42,6 +44,7 @@ impl Kit {
             look,
             art: Rc::new(Plain),
             apps: Apps::default(),
+            pictures: None,
         }
     }
 
@@ -50,6 +53,15 @@ impl Kit {
     pub fn art(self, art: impl Art + 'static) -> Self {
         Self {
             art: Rc::new(art),
+            ..self
+        }
+    }
+
+    /// The kit with `pictures`; without them every picture draws its label.
+    #[must_use]
+    pub fn pictures(self, pictures: Pictures) -> Self {
+        Self {
+            pictures: Some(pictures),
             ..self
         }
     }
@@ -98,6 +110,7 @@ pub struct Stage {
     state: State,
     drawn: Option<Drawn>,
     islands: Live,
+    loading: usize,
 }
 
 fn ids(n: &Node, out: &mut std::collections::BTreeSet<String>) {
@@ -165,6 +178,7 @@ impl Stage {
             look: &kit.look,
             art: kit.art.as_ref(),
             apps: &kit.apps,
+            pictures: kit.pictures.as_ref(),
             local: &h.local,
             now: unix_now,
         };
@@ -178,6 +192,7 @@ impl Stage {
         let (drawn, did) = rec.done(tree.unwrap_or_else(|| h.plan.clone()));
         let screen = h.block.id().unwrap_or_default().to_owned();
         self.drawn = Some(drawn);
+        self.loading = picture::loading(ui.ctx());
         let mut out = vec![];
         let mut changed = false;
         for d in did {
@@ -211,6 +226,11 @@ impl Stage {
     /// What the last pass drew.
     pub fn drawn(&self) -> Option<&Drawn> {
         self.drawn.as_ref()
+    }
+
+    /// How many pictures the last pass drew as placeholders.
+    pub fn loading(&self) -> usize {
+        self.loading
     }
 
     /// The screen's local state.

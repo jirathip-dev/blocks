@@ -21,6 +21,8 @@
     {"type": "config", "id": "settings", "action": "save", "fields": [{"type": "picker", "name": "lang", "label": "שפה", "options": ["עברית", "العربية"]}]},
     {"type": "secret", "id": "token", "name": "token", "action": "save-token", "label": "אסימון"},
     {"type": "run", "id": "run", "action": "approve", "command": "cargo test", "sha": "4f2a9c1", "dir": "תיקייה"},
+    {"type": "images", "id": "shots", "items": [{"src": "/media/a.png", "alt": "צילום מסך"}]},
+    {"type": "media", "id": "chart", "src": "/media/chart.png", "alt": "תרשים עמודות", "width": 320, "height": 180, "caption": "השבוע"},
     {"type": "message", "id": "chat", "role": "agent", "name": "סקאוט", "time": "14:32", "blocks": [
       {"type": "prose", "id": "chat-a", "parts": [{"part": "para", "spans": [{"text": "קורא את "}, {"text": "שני", "bold": true}, {"text": " הקבצים."}]}]},
       {"type": "tool", "id": "chat-read", "name": "קריאה", "state": "done", "summary": "patch.rs, 238 שורות"}

@@ -48,13 +48,24 @@ A kind or an island nobody registered draws its fallback. As in the HTML and Swi
 records an app kind and an island as `fallback`: the crate's tree knows only the core kinds. The harness registers
 an echo island as `x-echo`: it shows its props and a tap sends the event its `send` prop names.
 
+## Pictures
+
+An app hands the kit one function from a picture's `src`, as the screen holds it, to its bytes:
+`Kit::new(look).pictures(Pictures::new(fetch))`. The function may block: it runs on a thread the renderer starts,
+at most four at once, never on the UI thread; its timeout is the app's, and `None` means no picture. PNG, JPEG and
+WebP are decoded there and scaled down, then drawn in a message's attachments, `images`, `media` (a video's poster)
+and `choice` tiles. While a picture loads its box shows in the card colour at its size; one that fails, and every
+picture of a kit with no `Pictures`, draws the label, alt or file name as before. Decoded pictures are kept per
+`Context`, keyed by the `Pictures` and the `src`, 128 MB by default (`Pictures::budget`); the one drawn longest
+ago goes first, never one on screen. `Stage::loading` counts the placeholders of the last pass: the harness waits
+on it before a shot. The decision is in `docs/architecture/desktop-images/`.
+
 ## Kinds drawn later
 
 These core kinds draw their fallback row, then their child blocks, until a later issue draws each in its one file
 under `crates/blocks-desktop/src/draw/`:
 
 - `prose`, `hero`, `nav`
-- `images`, `media` (these need an image decoder, a dependency ask)
 - `diff`, `editor`
 - `scene`
 - `diagram`

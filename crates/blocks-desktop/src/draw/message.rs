@@ -4,6 +4,7 @@ use egui::{vec2, Align2, Button, Label, RichText, Sense, TextStyle, TextWrapMode
 use crate::{act, bidi};
 use crate::cx::{Cx, Draw};
 use crate::look::{FACE, TAP};
+use crate::picture::{Crop, Fit, Frame, Have, Size};
 
 pub(super) const DRAW: Option<Draw<Message>> = Some(draw);
 
@@ -90,9 +91,24 @@ fn head(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
 fn files(all: &[Attachment], ui: &mut Ui, cx: &mut Cx<'_>) {
     let images = all.iter().filter(|f| f.src.is_some());
     for f in images.chain(all.iter().filter(|f| f.src.is_none())) {
-        let press = Button::new(bidi::text(ui, &f.name))
-            .truncate()
-            .min_size(vec2(ui.available_width(), TAP));
+        let frame = Frame {
+            size: Size::Tall {
+                height: 2.0 * TAP,
+                most: 4.0 * TAP,
+            },
+            fit: Fit::Thumb,
+            crop: Crop::Cover,
+        };
+        let have = f.src.as_deref().map_or(Have::Missing, |src| cx.have(ui, src, &frame));
+        let size = frame.room(&have, ui.available_width());
+        let text = bidi::text(ui, &f.name);
+        let press = match have {
+            Have::Ready(t) => Button::new((frame.image(t, size), text)),
+            Have::Loading => Button::new(text).fill(cx.look.card(ui)).min_size(size),
+            Have::Missing => Button::new(text)
+                .truncate()
+                .min_size(vec2(ui.available_width(), TAP)),
+        };
         let action = f.tap.action.as_deref();
         let on = cx.act_on(action);
         if act::press_as(ui, cx, None, on, action, press) {

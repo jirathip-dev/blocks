@@ -284,22 +284,28 @@ mods = ["crate::look", "crate::art", "crate::text"]
 may_use = ["desktop-bidi"]
 
 [[layer]]
+name = "desktop-picture"
+paths = ["crates/blocks-desktop/src/picture.rs", "crates/blocks-desktop/src/picture/**"]
+mods = ["crate::picture"]
+may_use = ["desktop-look"]
+
+[[layer]]
 name = "desktop-cx"
 paths = ["crates/blocks-desktop/src/cx.rs", "crates/blocks-desktop/src/drawn.rs", "crates/blocks-desktop/src/act.rs", "crates/blocks-desktop/src/fallback.rs", "crates/blocks-desktop/src/island.rs", "crates/blocks-desktop/src/draw.rs"]
 mods = ["crate::cx", "crate::drawn", "crate::act", "crate::fallback", "crate::island", "crate::draw"]
-may_use = ["desktop-bidi", "desktop-look", "tree"]
+may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "tree"]
 
 [[layer]]
 name = "desktop-draw"
 paths = ["crates/blocks-desktop/src/draw/**"]
 mods = []
-may_use = ["desktop-bidi", "desktop-look", "desktop-cx", "gesture"]
+may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "desktop-cx", "gesture"]
 
 [[layer]]
 name = "desktop-stage"
 paths = ["crates/blocks-desktop/src/stage.rs", "crates/blocks-desktop/src/lib.rs"]
 mods = ["crate::stage", "blocks_desktop"]
-may_use = ["desktop-bidi", "desktop-look", "desktop-cx", "expr", "behave", "tree"]
+may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "desktop-cx", "expr", "behave", "tree"]
 
 [[layer]]
 name = "desk"
@@ -747,3 +753,21 @@ reason = "one module reaches a theme's repo: the rest ask fetch for the pinned f
 pattern = "guard.json"
 paths = ["web/shot/**", "swift/Sources/BlocksSnapshot/**", "swift/Sources/blocks-snap/**"]
 reason = "a harness wears the theme its plan carries: only the command reads the pin"
+
+[[ban]]
+pattern = "image::"
+paths = ["crates/*/src/**"]
+except = ["crates/blocks-desktop/src/picture/decode.rs"]
+reason = "one module knows the decoder: the rest ask picture for a texture"
+
+[[ban]]
+pattern = "thread::"
+paths = ["crates/*/src/**"]
+except = ["crates/blocks-desktop/src/picture/work.rs", "crates/blocks-desk/src/stopwatch.rs"]
+reason = "the renderer starts a thread in one module, for a picture's fetch and decode; the harness sleeps in one, while pictures load"
+
+[[ban]]
+pattern = "load_texture"
+paths = ["crates/blocks-desktop/src/**"]
+except = ["crates/blocks-desktop/src/picture/store.rs"]
+reason = "a texture is made and counted by the picture store, which bounds them"

@@ -141,6 +141,41 @@ fn thai_draws_with_the_given_font_and_a_paragraph_wraps_inside_390() {
     }
 }
 
+#[test]
+fn each_format_is_drawn_red_in_an_attachment_an_images_a_media_and_a_choice_tile() {
+    use blocks_desktop::Pictures;
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../blocks-desktop/tests/pictures");
+    for name in ["red.png", "red.jpg", "red.webp"] {
+        let src = dir.join(name).to_string_lossy().into_owned();
+        let screen: Block = serde_json::from_value(json!({"type": "screen", "id": "s", "blocks": [
+            {"type": "message", "id": "m", "role": "agent", "name": "Ann",
+             "files": [{"name": "shot", "src": src, "tap": {"url": src}}]},
+            {"type": "images", "id": "shots", "items": [{"src": src, "alt": "shot"}]},
+            {"type": "media", "id": "chart", "src": src, "alt": "chart", "width": 64, "height": 64},
+            {"type": "choice", "id": "c", "action": "pick", "options": [{"value": "a", "label": "A", "src": src}]}
+        ]}))
+        .unwrap();
+        let look = Look {
+            mode: Some(Mode::Light),
+            ..Look::default()
+        };
+        let kit = Kit::new(look).pictures(Pictures::new(|src| std::fs::read(src).ok()));
+        let steps: Vec<Step> = serde_json::from_value(json!([{"shot": {"name": "s"}}])).unwrap();
+        let mut run = Desk::new(screen).kit(kit).run(&steps);
+        run.check(&blocks_desk::Want::default());
+        assert!(run.faults.is_empty(), "{name}: {:?}", run.faults);
+        let s = run.shots.remove(0);
+        let (w, _, px) = decode(&s.png);
+        for id in ["m", "shots", "chart", "c"] {
+            let red = inside(&px, w, find(&s.tree, id).rect.unwrap())
+                .into_iter()
+                .filter(|[r, g, b, _]| *r > 200 && *g < 60 && *b < 60)
+                .count();
+            assert!(red > 400, "{name} in {id}: {red} red pixels");
+        }
+    }
+}
+
 fn sidebar(home: Option<&str>, inbox: &str) -> Block {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/blocks/sidebar.json");
     let mut side: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
