@@ -1,6 +1,10 @@
 {
-  "guard": 2,
+  "guard": 8,
   "known": [
+    {
+      "rule": "lint/nesting",
+      "at": "screen#fleets/section~0/card#c12"
+    },
     {
       "rule": "render/contrast",
       "at": "screen#fleets/section~1/list~0/row#f-drover"

@@ -76,6 +76,15 @@ with no reason).
 .blocks/baseline/<fixture>.json  { "guard", "known": [{ "rule", "at" }] }, written only by --tighten
 ```
 
+## Screen shape
+
+A screen holds to screen → section → row. Every rule's full row is in `skill/blocks/rules.md`; these two hold the shape:
+
+| Rule | What | Fix |
+|---|---|---|
+| `lint/depth` | blocks nested deeper than 6 | open the inner part as a sheet or a screen of its own with `tap.open` |
+| `lint/nesting` | a `card` or `section` inside a `card` or `section` (`card inside card`), or a wrapper with no effect: a `card` or `section` below the root with one child and no field but its `type`, `id` and `blocks` (`wrapper with no effect`) | lift the inner card or section to the screen's level; put the wrapper's one child in its place |
+
 ## The ratchet
 
 In scope, each error is ignored, known or new; a warning is printed and never fails. These fail too:
