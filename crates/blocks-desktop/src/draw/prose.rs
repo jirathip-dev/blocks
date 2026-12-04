@@ -10,19 +10,21 @@ use crate::{act, bidi};
 pub(super) const DRAW: Option<Draw<Prose>> = Some(draw);
 
 fn draw(b: &Prose, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let look = cx.look;
     let streaming = b.streaming == Some(true);
     if streaming {
         ui.ctx().accesskit_node_builder(ui.unique_id(), egui::accesskit::Node::set_busy);
     }
-    let last = b.parts.len().checked_sub(1);
-    for (i, p) in b.parts.iter().enumerate() {
-        let key =
-            b.id.as_deref()
-                .map_or_else(|| ui.scope_id().with(("fold", i)), |id| Id::unique(("fold", id, i)));
-        part(p, (i, key), ui, cx, streaming && Some(i) == last);
+    parts(&b.parts, b.id.as_deref(), &TextStyle::Body, streaming, ui, cx);
+}
+
+pub(super) fn parts(all: &[Part], id: Option<&str>, body: &TextStyle, streaming: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    let last = all.len().checked_sub(1);
+    for (i, p) in all.iter().enumerate() {
+        let key = id.map_or_else(|| ui.scope_id().with(("fold", i)), |id| Id::unique(("fold", id, i)));
+        part(p, (i, key), body, ui, cx, streaming && Some(i) == last);
     }
-    match b.parts.last() {
+    match all.last() {
         None | Some(Part::Rule) if streaming => caret(ui, look),
         None => {
             ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
@@ -31,32 +33,32 @@ fn draw(b: &Prose, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
-fn part(p: &Part, at: (usize, Id), ui: &mut Ui, cx: &mut Cx<'_>, end: bool) {
+fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_>, end: bool) {
     let look = cx.look;
     match p {
         Part::Heading { level, spans: s } => {
             let style = if *level <= 2 {
                 TextStyle::Heading
             } else {
-                TextStyle::Body
+                body.clone()
             };
             spans(ui, look, s, &style, end);
         }
-        Part::Para { spans: s } => spans(ui, look, s, &TextStyle::Body, end),
+        Part::Para { spans: s } => spans(ui, look, s, body, end),
         Part::List { ordered, items } => {
             let last = items.len().checked_sub(1);
             for (i, item) in items.iter().enumerate() {
                 let mark = if *ordered { format!("{}.", i + 1) } else { "•".into() };
                 ui.horizontal_top(|ui| {
                     bidi::label(ui, RichText::new(mark).color(look.mute(ui)));
-                    spans(ui, look, item, &TextStyle::Body, end && Some(i) == last);
+                    spans(ui, look, item, body, end && Some(i) == last);
                 });
             }
         }
         Part::Quote { spans: s } => {
             let r = ui.horizontal_top(|ui| {
                 ui.add_space(ui.spacing().indent);
-                spans(ui, look, s, &TextStyle::Body, end);
+                spans(ui, look, s, body, end);
             });
             let rect = r.response.rect;
             let x = rect.left() + MARK / 2.0;

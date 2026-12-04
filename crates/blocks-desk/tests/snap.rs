@@ -80,3 +80,26 @@ fn a_tap_opens_a_folded_code_part_and_both_states_pass_the_check() {
         "the tap left the code folded: {tall:?}"
     );
 }
+
+#[test]
+fn markdown_text_is_the_checked_in_png_at_1440() {
+    let screen = std::fs::read_to_string(dir("markdown").join("screen.json")).unwrap();
+    let look = Look {
+        mode: Some(Mode::Light),
+        still: true,
+        ..Look::default()
+    };
+    let desk = Desk::new(serde_json::from_str(&screen).unwrap())
+        .size(1440, 600)
+        .kit(Kit::new(look));
+    let steps: Vec<Step> = serde_json::from_value(json!([{"shot": {"name": "s"}}])).unwrap();
+    let mut run = desk.run(&steps);
+    run.check(&Want::default());
+    assert!(run.faults.is_empty(), "{:?}", run.faults);
+    let png = run.shots.remove(0).png;
+    let path = dir("markdown").join("light-1440.png");
+    if std::env::var_os("BLESS").is_some() {
+        std::fs::write(&path, &png).unwrap();
+    }
+    assert!(std::fs::read(path).unwrap() == png, "markdown/light-1440.png differs");
+}

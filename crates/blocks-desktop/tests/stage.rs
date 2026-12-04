@@ -354,3 +354,56 @@ fn an_island_is_made_once_per_block_kept_through_passes_and_ops_and_dropped_when
     pass_with(&mut stage, &kit, 0.0);
     assert_eq!(made.get(), 2);
 }
+
+#[test]
+fn markdown_text_draws_its_parts_and_a_tap_on_its_link_opens_the_url() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    let md = "# Notes\n\n- one\n- two `code`\n\n```\nfenced\n```\n\nSee [docs](https://example.com/docs).";
+    let text = serde_json::json!({"type": "text", "id": "t", "markdown": md});
+    stage.set(Some(&serde_json::from_value(text).unwrap()));
+    let mut run = |events: Vec<egui::Event>| {
+        let input = egui::RawInput {
+            events,
+            ..Default::default()
+        };
+        let mut out = ctx.run_ui(input, |ui| {
+            stage.show(ui, &Kit::default(), 0.0);
+        });
+        out.textures_delta.clear();
+        (
+            out.platform_output.accesskit_update.unwrap(),
+            out.platform_output.commands,
+        )
+    };
+    let (update, _) = run(vec![]);
+    let said = labels(&update);
+    for part in ["Notes", "one", "code", "fenced", "docs"] {
+        assert!(said.iter().any(|l| l == part), "{part} not its own label: {said:?}");
+    }
+    assert!(
+        !said.iter().any(|l| l.contains("# Notes") || l.contains("](")),
+        "{said:?}"
+    );
+    let link = update
+        .nodes
+        .iter()
+        .find(|(_, n)| n.role() == egui::accesskit::Role::Link)
+        .and_then(|(_, n)| n.bounds())
+        .expect("a link node");
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+    let pos = egui::pos2(mid(link.x0, link.x1), mid(link.y0, link.y1));
+    let press = |pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    run(vec![egui::Event::PointerMoved(pos), press(true)]);
+    let (_, commands) = run(vec![press(false)]);
+    let opened = commands
+        .iter()
+        .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == "https://example.com/docs"));
+    assert!(opened, "{commands:?}");
+}
