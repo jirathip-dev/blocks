@@ -152,7 +152,8 @@ fn a_busy_composer_draws_its_chips_queue_attach_and_stop_and_each_control_sends_
     let screen: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap();
     let script = json!([
         {"shot": {"name": "busy"}},
-        {"tap": {"id": "say:effort"}},
+        {"tap": {"id": "say", "menu": "effort"}},
+        {"tap": {"id": "say", "menu": "effort", "entry": "low"}},
         {"tap": {"id": "say:attach"}},
         {"type": {"id": "say", "text": "hello"}},
         {"tap": {"id": "say"}},
@@ -192,41 +193,66 @@ fn menu_fixture(path: &str) -> serde_json::Value {
     serde_json::from_str(&std::fs::read_to_string(at).unwrap()).unwrap()
 }
 
-fn play_menu(script: &str) -> (Vec<Action>, Vec<String>) {
+fn play_menu(script: &serde_json::Value) -> blocks_desk::Run {
     let screen = serde_json::from_value(menu_fixture("blocks/screen-menus.json")).unwrap();
-    let mut run = Desk::new(screen).run(&serde_json::from_value::<Vec<_>>(menu_fixture(script)).unwrap());
+    let mut run = Desk::new(screen)
+        .size(1440, 900)
+        .run(&serde_json::from_value::<Vec<_>>(script.clone()).unwrap());
     run.check(&Want::default());
     assert!(run.faults.is_empty(), "{:?}", run.faults);
-    (run.report.sent, run.report.dropped)
+    run
 }
 
 #[test]
-fn a_menu_tap_and_a_key_step_are_dropped_until_the_desk_plays_them() {
-    let pick = [
-        "tap menus menu Account",
-        "tap menus menu Account entry Install app",
-        "tap brakes menu menu",
-        "tap brakes menu menu entry Move down",
-        "tap pack menu menu",
-        "tap pack menu menu entry Archive",
-        "tap say menu model",
-        "tap say menu model entry fable",
-        "tap say menu model",
-        "tap say menu model entry sonnet",
-    ];
-    assert_eq!(
-        play_menu("menu/pick.steps.json"),
-        (vec![], pick.map(String::from).to_vec())
-    );
-    let (sent, dropped) = play_menu("menu/keys.steps.json");
-    assert_eq!(sent, vec![]);
-    for d in [
-        "tap brakes menu menu",
-        "key ArrowDown",
-        "key Enter",
-        "key s",
-        "key Escape",
-    ] {
-        assert!(dropped.iter().any(|x| x == d), "{d}: {dropped:?}");
+fn each_menu_of_the_shared_fixture_opens_on_its_own_at_1440_and_its_shots_differ_from_closed() {
+    let run = play_menu(&menu_fixture("menu/open.steps.json"));
+    assert_eq!(run.report.dropped, Vec::<String>::new());
+    let names: Vec<_> = run.shots.iter().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["closed", "account", "card", "row", "model", "project"]);
+    for (i, a) in run.shots.iter().enumerate() {
+        for b in &run.shots[i + 1..] {
+            assert_ne!(a.png, b.png, "{} and {} drew the same", a.name, b.name);
+        }
     }
+}
+
+#[test]
+fn a_pick_in_each_menu_sends_its_action_and_an_off_entry_or_the_checked_option_sends_nothing() {
+    let run = play_menu(&menu_fixture("menu/pick.steps.json"));
+    let want: Vec<Action> = serde_json::from_value(menu_fixture("menu/pick.sent.json")).unwrap();
+    assert_eq!(run.report.sent, want);
+    assert_eq!(run.report.dropped, ["tap pack menu menu entry Archive"]);
+}
+
+#[test]
+fn escape_and_a_click_outside_close_an_open_menu_so_its_entry_can_no_longer_be_picked() {
+    let menu = json!({"tap": {"id": "pack", "menu": "menu"}});
+    let rename = json!({"tap": {"id": "pack", "menu": "menu", "entry": "Rename"}});
+    let run = play_menu(&json!([
+        menu, {"key": {"key": "Escape"}}, rename,
+        menu, {"tap": {"id": "hint"}}, rename,
+        menu, rename
+    ]));
+    let sent: Vec<_> = run
+        .report
+        .sent
+        .iter()
+        .map(|a| (a.block.as_deref(), a.action.as_str()))
+        .collect();
+    assert_eq!(sent, [(Some("pack"), "rename")]);
+    let gone = "tap pack menu menu entry Rename";
+    assert_eq!(run.report.dropped, [gone, "tap hint", gone]);
+}
+
+#[test]
+fn the_arrow_keys_and_enter_pick_in_an_open_menu() {
+    let run = play_menu(&menu_fixture("menu/keys.steps.json"));
+    let sent: Vec<_> = run
+        .report
+        .sent
+        .iter()
+        .map(|a| (a.block.as_deref(), a.action.as_str()))
+        .collect();
+    assert_eq!(sent[..1], [(Some("brakes"), "up")]);
+    assert_eq!(run.report.dropped, ["tap hint"]);
 }

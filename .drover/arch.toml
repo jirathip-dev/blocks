@@ -291,8 +291,8 @@ may_use = ["desktop-look"]
 
 [[layer]]
 name = "desktop-cx"
-paths = ["crates/blocks-desktop/src/cx.rs", "crates/blocks-desktop/src/drawn.rs", "crates/blocks-desktop/src/act.rs", "crates/blocks-desktop/src/fallback.rs", "crates/blocks-desktop/src/island.rs", "crates/blocks-desktop/src/draw.rs"]
-mods = ["crate::cx", "crate::drawn", "crate::act", "crate::fallback", "crate::island", "crate::draw"]
+paths = ["crates/blocks-desktop/src/cx.rs", "crates/blocks-desktop/src/drawn.rs", "crates/blocks-desktop/src/act.rs", "crates/blocks-desktop/src/fallback.rs", "crates/blocks-desktop/src/island.rs", "crates/blocks-desktop/src/draw.rs", "crates/blocks-desktop/src/menu.rs"]
+mods = ["crate::cx", "crate::drawn", "crate::act", "crate::fallback", "crate::island", "crate::draw", "crate::menu"]
 may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "tree"]
 
 [[layer]]
@@ -312,6 +312,12 @@ name = "desk"
 paths = ["crates/blocks-desk/src/**"]
 mods = ["blocks_desk"]
 may_use = ["desktop-stage", "expr", "tree"]
+
+[[ban]]
+pattern = "Popup::"
+paths = ["crates/blocks-desktop/src/**"]
+except = ["crates/blocks-desktop/src/menu.rs"]
+reason = "a kind hands its entries to the menu part: only the part opens a popup"
 
 [[ban]]
 pattern = "popover"

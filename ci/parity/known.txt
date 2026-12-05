@@ -154,7 +154,6 @@ egui button enabled #492
 egui button style #492
 egui card fold #492
 egui card kind #492
-egui card menu #486
 egui card push #492
 egui chips multi #492
 egui chips selected #492
@@ -185,7 +184,6 @@ egui row changed #492
 egui row handle #492
 egui row indent #492
 egui row lifted #492
-egui row menu #486
 egui row sticky #492
 egui row style #492
 egui screen back #480

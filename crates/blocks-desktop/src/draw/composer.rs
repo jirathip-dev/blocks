@@ -1,12 +1,13 @@
 use std::collections::BTreeMap;
 
-use blocks::{Composer, ComposerChip, Fields, Queued};
+use blocks::{Composer, Fields, Queued};
 use egui::{vec2, Button, Key, Label, RichText, TextStyle, TextWrapMode, Ui};
 use serde_json::Value;
 
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::menu;
 use crate::text::unix;
 
 pub(super) const DRAW: Option<Draw<Composer>> = Some(draw);
@@ -164,12 +165,11 @@ fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
         let each = ((ui.available_width() - gaps) / n).floor().max(0.0);
         for c in all {
             let cur = d.picks.get(&c.name).map(String::as_str).or(c.cur.as_deref());
-            let k = key(cx, &c.name);
-            let chip = Button::new(bidi::text(ui, cur.unwrap_or(&c.name))).min_size(vec2(each, 0.0));
-            if !act::press_as(ui, cx, k.as_deref(), cx.act_on(model), model, chip) {
-                continue;
-            }
-            let Some(next) = after(c, cur) else { continue };
+            let shown = cur.map_or_else(|| c.name.clone(), |o| format!("{} {o}", c.name));
+            let chip = Button::new(bidi::text(ui, shown)).min_size(vec2(each, 0.0));
+            let on = cx.act_on(model);
+            let picked = menu::options(ui, cx, &c.name, chip, on, &c.all, cur);
+            let Some(next) = picked.filter(|p| Some(*p) != cur) else { continue };
             match model {
                 Some(a) => post(b, cx, a, Fields::from_iter([(c.name.clone(), Value::from(next))])),
                 None => {
@@ -178,10 +178,4 @@ fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
         }
     });
-}
-
-fn after<'a>(c: &'a ComposerChip, cur: Option<&str>) -> Option<&'a str> {
-    let at = c.all.iter().position(|o| Some(o.as_str()) == cur);
-    let next = at.map_or(0, |i| i + 1);
-    c.all.get(next).or(c.all.first()).map(String::as_str)
 }

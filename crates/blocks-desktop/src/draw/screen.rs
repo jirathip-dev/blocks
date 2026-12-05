@@ -2,7 +2,7 @@ use blocks::{Block, Screen};
 use egui::{RichText, Ui};
 
 use crate::bidi;
-use crate::act;
+use crate::menu;
 use crate::cx::{Cx, Draw};
 
 pub(super) const DRAW: Option<Draw<Screen>> = Some(draw);
@@ -15,7 +15,7 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     if !acts.is_empty() {
         ui.horizontal_wrapped(|ui| {
             for a in acts {
-                act::act(ui, cx, a);
+                menu::act(ui, cx, a);
             }
         });
     }

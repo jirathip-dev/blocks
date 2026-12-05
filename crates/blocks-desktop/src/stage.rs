@@ -191,6 +191,7 @@ impl Stage {
         self.islands = std::mem::take(&mut rec.islands);
         let (drawn, did) = rec.done(tree.unwrap_or_else(|| h.plan.clone()));
         let screen = h.block.id().unwrap_or_default().to_owned();
+        let own = matches!(h.block, Block::Screen(_)).then(|| screen.clone());
         self.drawn = Some(drawn);
         self.loading = picture::loading(ui.ctx());
         let mut out = vec![];
@@ -199,6 +200,9 @@ impl Stage {
             match d {
                 Did::Event(Event::Act(mut a)) => {
                     a.screen.clone_from(&screen);
+                    if a.block.is_some() && a.block == own {
+                        a.block = None;
+                    }
                     out.push(Event::Act(a));
                 }
                 Did::Event(e) => out.push(e),

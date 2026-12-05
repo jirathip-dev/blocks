@@ -47,13 +47,20 @@ pub(crate) fn press_as(
     r.clicked()
 }
 
+pub(crate) fn sends(a: &Act) -> Option<&str> {
+    a.tap.as_ref().map_or(a.action.as_deref(), |t| t.action.as_deref())
+}
+
 pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
-    let action = a.tap.as_ref().map_or(a.action.as_deref(), |t| t.action.as_deref());
+    let action = sends(a);
     let key = action.unwrap_or(&a.label);
     let on = cx.act_on(action);
-    if !press_as(ui, cx, Some(key), on, action, Button::new(bidi::text(ui, &a.label))) {
-        return;
+    if press_as(ui, cx, Some(key), on, action, Button::new(bidi::text(ui, &a.label))) {
+        run(ui, cx, a);
     }
+}
+
+pub(crate) fn run(ui: &Ui, cx: &mut Cx<'_>, a: &Act) {
     match (&a.tap, &a.action) {
         (Some(t), _) => tap(ui, cx, t),
         (None, Some(x)) => send(cx, x, a.values.clone().unwrap_or_default()),

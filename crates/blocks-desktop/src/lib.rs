@@ -7,6 +7,7 @@ mod drawn;
 mod fallback;
 mod island;
 mod look;
+mod menu;
 mod picture;
 mod stage;
 mod text;

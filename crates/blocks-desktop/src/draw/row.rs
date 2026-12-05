@@ -4,12 +4,16 @@ use egui::{RichText, Ui};
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::menu;
 use crate::text::shown;
 
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
-    act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, ui, cx));
+    let list = b.menu.as_deref().unwrap_or_default();
+    menu::beside(ui, cx, &b.title, list, |ui, cx| {
+        act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, ui, cx));
+    });
     for r in b.rounds.iter().flatten() {
         cx.blocks(ui, r.blocks.as_deref().unwrap_or_default());
     }
@@ -36,7 +40,7 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             bidi::label(ui, RichText::new(text(&l.text)).color(look.tone(ui, l.tone.as_ref())));
         }
         for a in b.button.iter().chain(b.swipe.iter().flatten()) {
-            act::act(ui, cx, a);
+            menu::act(ui, cx, a);
         }
     });
 }

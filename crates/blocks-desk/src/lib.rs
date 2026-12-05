@@ -277,11 +277,15 @@ impl Live {
     fn step(&mut self, s: &Step) {
         let dropped = match s {
             Step::Tap(On { id, menu: None, .. }) => return self.tap(id),
-            Step::Tap(On { id, menu, entry }) => {
-                let entry = entry.as_ref().map(|e| format!(" entry {e}")).unwrap_or_default();
-                format!("tap {id} menu {}{entry}", menu.as_deref().unwrap_or_default())
-            }
-            Step::Key(k) => format!("key {}", k.key),
+            Step::Tap(On {
+                id,
+                menu: Some(menu),
+                entry,
+            }) => return self.tap_menu(id, menu, entry.as_deref()),
+            Step::Key(k) => match Key::from_name(&k.key) {
+                Some(key) => return self.key(key),
+                None => format!("key {}", k.key),
+            },
             Step::Frame(f) => {
                 if let Some(screen) = &f.screen {
                     self.screen = screen.clone();
@@ -303,11 +307,35 @@ impl Live {
     }
 
     fn tap(&mut self, id: &str) {
-        let hit = self.stage.drawn().and_then(|d| d.hits.get(id));
-        match hit.filter(|h| h.live).and_then(|h| h.tap) {
-            Some(at) => self.click(at),
-            None => self.run.report.dropped.push(format!("tap {id}")),
+        let hit = self.stage.drawn().and_then(|d| d.hits.get(id)).cloned();
+        if let Some(at) = hit.as_ref().filter(|h| h.live).and_then(|h| h.tap) {
+            return self.click(at);
         }
+        self.run.report.dropped.push(format!("tap {id}"));
+        if let Some(h) = hit.filter(|_| egui::Popup::is_any_open(&self.ctx)) {
+            self.click(h.rect);
+        }
+    }
+
+    fn tap_menu(&mut self, id: &str, menu: &str, entry: Option<&str>) {
+        let hit = self.stage.drawn().and_then(|d| d.menu(id, menu, entry));
+        if let Some(at) = hit.filter(|h| h.live).and_then(|h| h.tap) {
+            return self.click(at);
+        }
+        let entry = entry.map(|e| format!(" entry {e}")).unwrap_or_default();
+        self.run.report.dropped.push(format!("tap {id} menu {menu}{entry}"));
+    }
+
+    fn key(&mut self, key: Key) {
+        let press = |pressed| egui::Event::Key {
+            key,
+            physical_key: None,
+            pressed,
+            repeat: false,
+            modifiers: Modifiers::NONE,
+        };
+        self.passes(vec![press(true)]);
+        self.passes(vec![press(false)]);
     }
 
     fn type_in(&mut self, id: &str, text: &str) {

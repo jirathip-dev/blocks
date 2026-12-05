@@ -4,6 +4,7 @@ use egui::{RichText, Ui};
 use crate::bidi;
 use crate::act;
 use crate::cx::{Cx, Draw};
+use crate::menu;
 use crate::text::shown;
 
 pub(super) const DRAW: Option<Draw<Card>> = Some(draw);
@@ -12,7 +13,10 @@ fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     look.surface(ui, b.tone.as_ref()).show(ui, |ui| {
         ui.set_width(ui.available_width());
-        act::whole(ui, cx, b.tap.as_ref(), b.title.as_deref().unwrap_or_default(), |ui, cx| body(b, ui, cx));
+        let title = b.title.as_deref().unwrap_or_default();
+        menu::beside(ui, cx, title, b.menu.as_deref().unwrap_or_default(), |ui, cx| {
+            act::whole(ui, cx, b.tap.as_ref(), title, |ui, cx| body(b, ui, cx));
+        });
     });
 }
 
