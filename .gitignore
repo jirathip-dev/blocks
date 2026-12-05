@@ -13,3 +13,9 @@ demo/egui/dist/
 out/
 DerivedData/
 *.xcresult
+/debug
+/manifest.pif
+/workspace-state.json
+/.buildSystem_debug
+/.lock
+/CACHEDIR.TAG
