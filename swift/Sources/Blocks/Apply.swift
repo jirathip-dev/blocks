@@ -163,6 +163,8 @@ extension JSONValue {
             guard grew else { throw .shape("block `\(a.id)` does not take the append") }
         case .points(let p):
             throw .shape("block `\(p.id)` does not take the points")
+        case .paint(let p):
+            throw .shape("block `\(p.id)` does not take the paint")
         case .badge(let b):
             if type == "screen", case .object(var o) = self {
                 o["badge"] = .number(Double(b.count))

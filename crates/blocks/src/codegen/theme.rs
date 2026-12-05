@@ -3,7 +3,11 @@ use std::path::Path;
 use serde_json::Value;
 
 use super::Files;
-use crate::theme;
+use crate::{theme, TermColour};
+
+fn term_colours() -> serde_json::Result<String> {
+    serde_json::to_string(&(0..=255).map(|i| TermColour::Index(i).shade()).collect::<Vec<_>>())
+}
 
 pub(super) fn files(_: &Path, _: &Value) -> std::io::Result<Files> {
     Ok(vec![
@@ -30,7 +34,8 @@ fn schemes_ts() -> serde_json::Result<String> {
          export const drawn = {};\n\n\
          type Label = {{ prefix?: string; suffix?: string; case?: keyof typeof cases }};\n\n\
          export type Axes = {{ [K in keyof typeof rules]?: keyof (typeof rules)[K] }};\n\n\
-         export type Scale = Axes & {{ space?: number; motion?: number; radius?: number; easing?: keyof typeof curves; labels?: Record<string, Label> }};\n",
+         export type Scale = Axes & {{ space?: number; motion?: number; radius?: number; easing?: keyof typeof curves; labels?: Record<string, Label> }};\n\n\
+         export const termColours: readonly string[] = {};\n",
         serde_json::to_string_pretty(theme::default())?,
         serde_json::to_string_pretty(&std::collections::BTreeMap::from(theme::DEFAULT_STYLE))?,
         table(theme::TypeDesign::ALL.iter().map(|v| (v, v.css())))?,
@@ -42,6 +47,7 @@ fn schemes_ts() -> serde_json::Result<String> {
         table(theme::Easing::ALL.iter().map(|v| (v, v.curve())))?,
         table(theme::LabelCase::ALL.iter().map(|v| (v, v.css())))?,
         table(theme::LabelRole::ALL.iter().filter_map(|r| Some((r, theme::Finish::Label(*r).selector()?))))?,
+        term_colours()?,
     ))
 }
 
@@ -100,9 +106,11 @@ fn schemes_swift() -> serde_json::Result<String> {
     out.push_str(&format!(
         "public let blocksDefaultLight = {}\n\npublic let blocksDefaultDark = {}\n\n\
          public let blocksDefaultStyle: [String: String] = [{style}]\n\n\
-         public let blocksCurves: [String: String] = [{curves}]\n",
+         public let blocksCurves: [String: String] = [{curves}]\n\n\
+         public let blocksTermColours: [String] = {}\n",
         scheme_swift(&pair.light)?,
-        scheme_swift(&pair.dark)?
+        scheme_swift(&pair.dark)?,
+        term_colours()?
     ));
     Ok(out)
 }

@@ -44,4 +44,5 @@ kinds! {
     heat { Heat(Heat) = "heat" }
     plot { Plot(Plot) = "plot" }
     glance { Glance(Glance) = "glance" }
+    terminal { Terminal(Terminal) = "terminal" }
 }

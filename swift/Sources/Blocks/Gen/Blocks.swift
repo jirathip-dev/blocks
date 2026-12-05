@@ -199,9 +199,10 @@ public enum Block: Codable, Equatable, Sendable {
     case heat(Heat)
     case plot(Plot)
     case glance(Glance)
+    case terminal(Terminal)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "sidebar", "boxplot", "heat", "plot", "glance"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "sidebar", "boxplot", "heat", "plot", "glance", "terminal"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -250,6 +251,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "heat": self = try (try? Heat(from: decoder)).map(Self.heat) ?? .appBlock(JSONValue(from: decoder))
         case "plot": self = try (try? Plot(from: decoder)).map(Self.plot) ?? .appBlock(JSONValue(from: decoder))
         case "glance": self = try (try? Glance(from: decoder)).map(Self.glance) ?? .appBlock(JSONValue(from: decoder))
+        case "terminal": self = try (try? Terminal(from: decoder)).map(Self.terminal) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -299,6 +301,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .heat(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("heat", forKey: .tag)
         case .plot(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("plot", forKey: .tag)
         case .glance(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("glance", forKey: .tag)
+        case .terminal(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("terminal", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -725,6 +728,15 @@ public struct Confirm: Codable, Equatable, Sendable {
         self.ok = ok
         self.title = title
     }
+}
+
+public struct CursorShape: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let block = Self(rawValue: "block")
+    public static let bar = Self(rawValue: "bar")
+    public static let underline = Self(rawValue: "underline")
+    public static let all: [Self] = [.block, .bar, .underline]
 }
 
 public struct DaySpan: Codable, Equatable, Sendable {
@@ -1531,6 +1543,14 @@ public struct IslandSize: Codable, Equatable, Sendable {
     }
 }
 
+public struct KeyFrom: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let keyboard = Self(rawValue: "keyboard")
+    public static let row = Self(rawValue: "row")
+    public static let all: [Self] = [.keyboard, .row]
+}
+
 public struct KeyState: Codable, Equatable, Sendable {
     public var gone: Int?
     public var k: String
@@ -2081,6 +2101,7 @@ public enum Op: Codable, Equatable, Sendable {
     case replace(OpReplace)
     case append(OpAppend)
     case points(OpPoints)
+    case paint(Paint)
     case badge(OpBadge)
     case dot(OpDot)
     case screen(OpScreen)
@@ -2097,6 +2118,7 @@ public enum Op: Codable, Equatable, Sendable {
         case "replace": self = .replace(try OpReplace(from: decoder))
         case "append": self = .append(try OpAppend(from: decoder))
         case "points": self = .points(try OpPoints(from: decoder))
+        case "paint": self = .paint(try Paint(from: decoder))
         case "badge": self = .badge(try OpBadge(from: decoder))
         case "dot": self = .dot(try OpDot(from: decoder))
         case "screen": self = .screen(try OpScreen(from: decoder))
@@ -2113,6 +2135,7 @@ public enum Op: Codable, Equatable, Sendable {
         case .replace(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("replace", forKey: .tag)
         case .append(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("append", forKey: .tag)
         case .points(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("points", forKey: .tag)
+        case .paint(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("paint", forKey: .tag)
         case .badge(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("badge", forKey: .tag)
         case .dot(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("dot", forKey: .tag)
         case .screen(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("screen", forKey: .tag)
@@ -2198,6 +2221,34 @@ public struct Pages: Codable, Equatable, Sendable {
         self.pages = pages
         self.show = show
         self.title = title
+    }
+}
+
+public struct Paint: Codable, Equatable, Sendable {
+    public var cursor: TermCursor?
+    public var drop: Int?
+    public var id: String
+    public var rows: [PaintRow]?
+    public var scrolled: [TermRow]?
+    public var size: TermSize?
+
+    public init(cursor: TermCursor? = nil, drop: Int? = nil, id: String, rows: [PaintRow]? = nil, scrolled: [TermRow]? = nil, size: TermSize? = nil) {
+        self.cursor = cursor
+        self.drop = drop
+        self.id = id
+        self.rows = rows
+        self.scrolled = scrolled
+        self.size = size
+    }
+}
+
+public struct PaintRow: Codable, Equatable, Sendable {
+    public var at: Int
+    public var runs: [TermRun]
+
+    public init(at: Int, runs: [TermRun]) {
+        self.at = at
+        self.runs = runs
     }
 }
 
@@ -3203,6 +3254,7 @@ public indirect enum Step: Codable, Equatable, Sendable {
     case tap(StepOn)
     case key(StepKey)
     case type(StepType)
+    case paste(StepPaste)
     case scroll(StepOn)
     case frame(Frame)
     case answer(Answer)
@@ -3228,6 +3280,7 @@ public indirect enum Step: Codable, Equatable, Sendable {
             case "tap": if let v = try? c.decode(StepOn.self, forKey: k) { self = .tap(v); return }
             case "key": if let v = try? c.decode(StepKey.self, forKey: k) { self = .key(v); return }
             case "type": if let v = try? c.decode(StepType.self, forKey: k) { self = .type(v); return }
+            case "paste": if let v = try? c.decode(StepPaste.self, forKey: k) { self = .paste(v); return }
             case "scroll": if let v = try? c.decode(StepOn.self, forKey: k) { self = .scroll(v); return }
             case "frame": if let v = try? c.decode(Frame.self, forKey: k) { self = .frame(v); return }
             case "answer": if let v = try? c.decode(Answer.self, forKey: k) { self = .answer(v); return }
@@ -3249,6 +3302,7 @@ public indirect enum Step: Codable, Equatable, Sendable {
         case .tap(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("tap"))
         case .key(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("key"))
         case .type(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("type"))
+        case .paste(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("paste"))
         case .scroll(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("scroll"))
         case .frame(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("frame"))
         case .answer(let v): var c = encoder.container(keyedBy: Key.self); try c.encode(v, forKey: Key("answer"))
@@ -3302,10 +3356,20 @@ public struct StepGesture: Codable, Equatable, Sendable {
 }
 
 public struct StepKey: Codable, Equatable, Sendable {
+    public var alt: Bool?
+    public var ctrl: Bool?
+    public var id: String?
     public var key: String
+    public var shift: Bool?
+    public var via: KeyFrom?
 
-    public init(key: String) {
+    public init(alt: Bool? = nil, ctrl: Bool? = nil, id: String? = nil, key: String, shift: Bool? = nil, via: KeyFrom? = nil) {
+        self.alt = alt
+        self.ctrl = ctrl
+        self.id = id
         self.key = key
+        self.shift = shift
+        self.via = via
     }
 }
 
@@ -3318,6 +3382,16 @@ public struct StepOn: Codable, Equatable, Sendable {
         self.entry = entry
         self.id = id
         self.menu = menu
+    }
+}
+
+public struct StepPaste: Codable, Equatable, Sendable {
+    public var id: String
+    public var text: String
+
+    public init(id: String, text: String) {
+        self.id = id
+        self.text = text
     }
 }
 
@@ -3522,6 +3596,190 @@ public struct Target: Codable, Equatable, Sendable {
     public init(max: Double, min: Double) {
         self.max = max
         self.min = min
+    }
+}
+
+public enum TermColour: Codable, Equatable, Sendable {
+    case int(UInt8)
+    case list([UInt8])
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? UInt8(from: decoder) { self = .int(v) } else if let v = try? [UInt8](from: decoder) { self = .list(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no TermColour")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .int(let v): try v.encode(to: encoder)
+        case .list(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public struct TermCursor: Codable, Equatable, Sendable {
+    public var col: Int
+    public var hidden: Bool?
+    public var row: Int
+    public var shape: CursorShape?
+
+    public init(col: Int, hidden: Bool? = nil, row: Int, shape: CursorShape? = nil) {
+        self.col = col
+        self.hidden = hidden
+        self.row = row
+        self.shape = shape
+    }
+}
+
+public struct TermEventText: Codable, Equatable, Sendable {
+    public var text: String
+
+    public init(text: String) {
+        self.text = text
+    }
+}
+
+public struct TermEventPaste: Codable, Equatable, Sendable {
+    public var text: String
+
+    public init(text: String) {
+        self.text = text
+    }
+}
+
+public struct TermEventResize: Codable, Equatable, Sendable {
+    public var cols: Int
+    public var rows: Int
+
+    public init(cols: Int, rows: Int) {
+        self.cols = cols
+        self.rows = rows
+    }
+}
+
+public struct TermEventFocus: Codable, Equatable, Sendable {
+
+    public init() {
+    }
+}
+
+public struct TermEventBlur: Codable, Equatable, Sendable {
+
+    public init() {
+    }
+}
+
+public enum TermEvent: Codable, Equatable, Sendable {
+    case text(TermEventText)
+    case key(TermKey)
+    case paste(TermEventPaste)
+    case resize(TermEventResize)
+    case focus(TermEventFocus)
+    case blur(TermEventBlur)
+    case unknown
+
+    private enum Tag: String, CodingKey { case tag = "on" }
+
+    public init(from decoder: any Decoder) throws {
+        switch try decoder.container(keyedBy: Tag.self).decode(String.self, forKey: .tag) {
+        case "text": self = .text(try TermEventText(from: decoder))
+        case "key": self = .key(try TermKey(from: decoder))
+        case "paste": self = .paste(try TermEventPaste(from: decoder))
+        case "resize": self = .resize(try TermEventResize(from: decoder))
+        case "focus": self = .focus(try TermEventFocus(from: decoder))
+        case "blur": self = .blur(try TermEventBlur(from: decoder))
+        default: self = .unknown
+        }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .text(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("text", forKey: .tag)
+        case .key(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("key", forKey: .tag)
+        case .paste(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("paste", forKey: .tag)
+        case .resize(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("resize", forKey: .tag)
+        case .focus(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("focus", forKey: .tag)
+        case .blur(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("blur", forKey: .tag)
+        case .unknown: var c = encoder.container(keyedBy: Tag.self); try c.encode("unknown", forKey: .tag)
+        }
+    }
+}
+
+public struct TermKey: Codable, Equatable, Sendable {
+    public var alt: Bool?
+    public var ctrl: Bool?
+    public var key: String
+    public var shift: Bool?
+
+    public init(alt: Bool? = nil, ctrl: Bool? = nil, key: String, shift: Bool? = nil) {
+        self.alt = alt
+        self.ctrl = ctrl
+        self.key = key
+        self.shift = shift
+    }
+}
+
+public struct TermRow: Codable, Equatable, Sendable {
+    public var runs: [TermRun]
+
+    public init(runs: [TermRun]) {
+        self.runs = runs
+    }
+}
+
+public struct TermRun: Codable, Equatable, Sendable {
+    public var bg: TermColour?
+    public var bold: Bool?
+    public var cells: Int?
+    public var fg: TermColour?
+    public var inverse: Bool?
+    public var italic: Bool?
+    public var link: String?
+    public var text: String
+    public var underline: Bool?
+
+    public init(bg: TermColour? = nil, bold: Bool? = nil, cells: Int? = nil, fg: TermColour? = nil, inverse: Bool? = nil, italic: Bool? = nil, link: String? = nil, text: String, underline: Bool? = nil) {
+        self.bg = bg
+        self.bold = bold
+        self.cells = cells
+        self.fg = fg
+        self.inverse = inverse
+        self.italic = italic
+        self.link = link
+        self.text = text
+        self.underline = underline
+    }
+}
+
+public struct TermSize: Codable, Equatable, Sendable {
+    public var cols: Int
+    public var rows: Int
+
+    public init(cols: Int, rows: Int) {
+        self.cols = cols
+        self.rows = rows
+    }
+}
+
+public struct Terminal: Codable, Equatable, Sendable {
+    public var cols: Int
+    public var cursor: TermCursor
+    public var earlier: Page?
+    public var history: [TermRow]?
+    public var id: String?
+    public var input: String?
+    public var rows: [TermRow]
+    public var show: Expr?
+    public var title: String
+
+    public init(cols: Int, cursor: TermCursor, earlier: Page? = nil, history: [TermRow]? = nil, id: String? = nil, input: String? = nil, rows: [TermRow], show: Expr? = nil, title: String) {
+        self.cols = cols
+        self.cursor = cursor
+        self.earlier = earlier
+        self.history = history
+        self.id = id
+        self.input = input
+        self.rows = rows
+        self.show = show
+        self.title = title
     }
 }
 

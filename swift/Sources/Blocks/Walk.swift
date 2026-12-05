@@ -1,5 +1,5 @@
 extension Block {
-    /// Applies a `points` or a block's `merge` on the typed screen, after the JSON ops before it; false when the op goes through the JSON tree.
+    /// Applies a `points`, a `paint` or a block's `merge` on the typed screen, after the JSON ops before it; false when the op goes through the JSON tree.
     package mutating func direct(_ op: Op, after tree: inout [Op]) throws(ApplyError) -> Bool {
         switch op {
         case .points(let p):
@@ -15,6 +15,20 @@ extension Block {
             }
             guard found else { throw .noBlock(p.id) }
             guard grew else { throw .shape("block `\(p.id)` does not take the points") }
+            return true
+        case .paint(let p):
+            try throughTree(tree)
+            tree = []
+            var fits = true
+            let found = try edit(p.id) { b in
+                guard case .terminal(var term) = b, term.paint(p) else {
+                    fits = false
+                    return
+                }
+                b = .terminal(term)
+            }
+            guard found else { throw .noBlock(p.id) }
+            guard fits else { throw .shape("block `\(p.id)` does not take the paint") }
             return true
         case .merge(let m):
             try throughTree(tree)

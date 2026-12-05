@@ -1,0 +1,132 @@
+{
+  "why": "drop leaves the front of history first, then the scrolled rows go on its end",
+  "block": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 4,
+    "rows": [
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      },
+      {
+        "runs": []
+      },
+      {
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 1,
+      "col": 0
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h0"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      }
+    ]
+  },
+  "op": {
+    "op": "paint",
+    "id": "term",
+    "drop": 1,
+    "scrolled": [
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "at": 0,
+        "runs": []
+      },
+      {
+        "at": 1,
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      },
+      {
+        "at": 2,
+        "runs": [
+          {
+            "text": "$"
+          }
+        ]
+      }
+    ]
+  },
+  "want": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 4,
+    "rows": [
+      {
+        "runs": []
+      },
+      {
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "$"
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 1,
+      "col": 0
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      }
+    ]
+  }
+}

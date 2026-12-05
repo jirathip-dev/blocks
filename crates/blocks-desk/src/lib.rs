@@ -286,6 +286,7 @@ impl Live {
                 Some(key) => return self.key(key),
                 None => format!("key {}", k.key),
             },
+            Step::Paste(p) => format!("paste {}", p.id),
             Step::Frame(f) => {
                 if let Some(screen) = &f.screen {
                     self.screen = screen.clone();

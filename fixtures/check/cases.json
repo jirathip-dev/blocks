@@ -5169,6 +5169,801 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/terminal-watch.json",
+    "screen": {
+      "cols": 48,
+      "cursor": {
+        "col": 0,
+        "hidden": true,
+        "row": 11
+      },
+      "earlier": {
+        "action": "earlier",
+        "cursor": "1200"
+      },
+      "history": [
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-0 v0.0.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-1 v0.1.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-2 v0.2.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-3 v0.3.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-4 v0.4.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-5 v0.5.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-6 v0.6.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-7 v0.7.0"
+            }
+          ]
+        }
+      ],
+      "id": "watch",
+      "rows": [
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-8 v0.8.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-9 v0.9.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-10 v0.10.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-11 v0.11.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-12 v0.12.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-13 v0.13.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-14 v0.14.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-15 v0.15.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-16 v0.16.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-17 v0.17.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-18 v0.18.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "    Finished "
+            },
+            {
+              "text": "dev profile in 4.2s"
+            }
+          ]
+        }
+      ],
+      "title": "Agent: build",
+      "type": "terminal"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/terminal.json",
+    "screen": {
+      "cols": 60,
+      "cursor": {
+        "col": 11,
+        "row": 8
+      },
+      "history": [
+        {
+          "runs": [
+            {
+              "text": "Last login: Sat Dec  5 09:12 on ttys001"
+            }
+          ]
+        }
+      ],
+      "id": "term",
+      "input": "type",
+      "rows": [
+        {
+          "runs": [
+            {
+              "bold": true,
+              "fg": 4,
+              "text": "~/blocks "
+            },
+            {
+              "text": "$ ls --color"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 0,
+              "text": "black "
+            },
+            {
+              "fg": 1,
+              "text": "red "
+            },
+            {
+              "fg": 2,
+              "text": "green "
+            },
+            {
+              "fg": 3,
+              "text": "yellow "
+            },
+            {
+              "fg": 4,
+              "text": "blue "
+            },
+            {
+              "fg": 5,
+              "text": "magenta "
+            },
+            {
+              "fg": 6,
+              "text": "cyan "
+            },
+            {
+              "fg": 7,
+              "text": "white "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 8,
+              "text": "black "
+            },
+            {
+              "fg": 9,
+              "text": "red "
+            },
+            {
+              "fg": 10,
+              "text": "green "
+            },
+            {
+              "fg": 11,
+              "text": "yellow "
+            },
+            {
+              "fg": 12,
+              "text": "blue "
+            },
+            {
+              "fg": 13,
+              "text": "magenta "
+            },
+            {
+              "fg": 14,
+              "text": "cyan "
+            },
+            {
+              "fg": 15,
+              "text": "white "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bold": true,
+              "text": "bold"
+            },
+            {
+              "text": " "
+            },
+            {
+              "italic": true,
+              "text": "italic"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "underline",
+              "underline": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "inverse": true,
+              "text": "inverse"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bg": 16,
+              "text": " "
+            },
+            {
+              "bg": 20,
+              "text": " "
+            },
+            {
+              "bg": 24,
+              "text": " "
+            },
+            {
+              "bg": 28,
+              "text": " "
+            },
+            {
+              "bg": 32,
+              "text": " "
+            },
+            {
+              "bg": 36,
+              "text": " "
+            },
+            {
+              "bg": 40,
+              "text": " "
+            },
+            {
+              "bg": 44,
+              "text": " "
+            },
+            {
+              "bg": 48,
+              "text": " "
+            },
+            {
+              "bg": 52,
+              "text": " "
+            },
+            {
+              "bg": 56,
+              "text": " "
+            },
+            {
+              "bg": 60,
+              "text": " "
+            },
+            {
+              "bg": 64,
+              "text": " "
+            },
+            {
+              "bg": 68,
+              "text": " "
+            },
+            {
+              "bg": 72,
+              "text": " "
+            },
+            {
+              "bg": 76,
+              "text": " "
+            },
+            {
+              "bg": 80,
+              "text": " "
+            },
+            {
+              "bg": 84,
+              "text": " "
+            },
+            {
+              "bg": 88,
+              "text": " "
+            },
+            {
+              "bg": 92,
+              "text": " "
+            },
+            {
+              "bg": 96,
+              "text": " "
+            },
+            {
+              "bg": 100,
+              "text": " "
+            },
+            {
+              "bg": 104,
+              "text": " "
+            },
+            {
+              "bg": 108,
+              "text": " "
+            },
+            {
+              "bg": 112,
+              "text": " "
+            },
+            {
+              "bg": 116,
+              "text": " "
+            },
+            {
+              "bg": 120,
+              "text": " "
+            },
+            {
+              "bg": 124,
+              "text": " "
+            },
+            {
+              "bg": 128,
+              "text": " "
+            },
+            {
+              "bg": 132,
+              "text": " "
+            },
+            {
+              "bg": 136,
+              "text": " "
+            },
+            {
+              "bg": 140,
+              "text": " "
+            },
+            {
+              "bg": 144,
+              "text": " "
+            },
+            {
+              "bg": 148,
+              "text": " "
+            },
+            {
+              "bg": 152,
+              "text": " "
+            },
+            {
+              "bg": 156,
+              "text": " "
+            },
+            {
+              "bg": 160,
+              "text": " "
+            },
+            {
+              "bg": 164,
+              "text": " "
+            },
+            {
+              "bg": 168,
+              "text": " "
+            },
+            {
+              "bg": 172,
+              "text": " "
+            },
+            {
+              "bg": 176,
+              "text": " "
+            },
+            {
+              "bg": 180,
+              "text": " "
+            },
+            {
+              "bg": 184,
+              "text": " "
+            },
+            {
+              "bg": 188,
+              "text": " "
+            },
+            {
+              "bg": 192,
+              "text": " "
+            },
+            {
+              "bg": 196,
+              "text": " "
+            },
+            {
+              "bg": 200,
+              "text": " "
+            },
+            {
+              "bg": 204,
+              "text": " "
+            },
+            {
+              "bg": 208,
+              "text": " "
+            },
+            {
+              "bg": 212,
+              "text": " "
+            },
+            {
+              "bg": 216,
+              "text": " "
+            },
+            {
+              "bg": 220,
+              "text": " "
+            },
+            {
+              "bg": 224,
+              "text": " "
+            },
+            {
+              "bg": 228,
+              "text": " "
+            },
+            {
+              "bg": 232,
+              "text": " "
+            },
+            {
+              "bg": 236,
+              "text": " "
+            },
+            {
+              "bg": 240,
+              "text": " "
+            },
+            {
+              "bg": 244,
+              "text": " "
+            },
+            {
+              "bg": 248,
+              "text": " "
+            },
+            {
+              "bg": 252,
+              "text": " "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bg": [
+                0,
+                128,
+                255
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                21,
+                128,
+                234
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                42,
+                128,
+                213
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                63,
+                128,
+                192
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                84,
+                128,
+                171
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                105,
+                128,
+                150
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                126,
+                128,
+                129
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                147,
+                128,
+                108
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                168,
+                128,
+                87
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                189,
+                128,
+                66
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                210,
+                128,
+                45
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                231,
+                128,
+                24
+              ],
+              "text": "  "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "text": "│"
+            },
+            {
+              "cells": 6,
+              "text": "日本語"
+            },
+            {
+              "text": " "
+            },
+            {
+              "cells": 4,
+              "text": "한글"
+            },
+            {
+              "text": "│"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "text": "docs: "
+            },
+            {
+              "fg": 4,
+              "link": "https://github.com/jirathip-dev/blocks",
+              "text": "github.com/jirathip-dev/blocks",
+              "underline": true
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bold": true,
+              "fg": 4,
+              "text": "~/blocks "
+            },
+            {
+              "text": "$ "
+            }
+          ]
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        }
+      ],
+      "title": "Shell",
+      "type": "terminal"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/text.json",
     "screen": {
       "id": "note",
@@ -9874,6 +10669,799 @@
           "title": "Builds",
           "type": "glance",
           "value": "4 running"
+        },
+        {
+          "cols": 60,
+          "cursor": {
+            "col": 11,
+            "row": 8
+          },
+          "fallback": {
+            "subtitle": "~/blocks $",
+            "title": "Shell"
+          },
+          "history": [
+            {
+              "runs": [
+                {
+                  "text": "Last login: Sat Dec  5 09:12 on ttys001"
+                }
+              ]
+            }
+          ],
+          "id": "term",
+          "input": "type",
+          "rows": [
+            {
+              "runs": [
+                {
+                  "bold": true,
+                  "fg": 4,
+                  "text": "~/blocks "
+                },
+                {
+                  "text": "$ ls --color"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 0,
+                  "text": "black "
+                },
+                {
+                  "fg": 1,
+                  "text": "red "
+                },
+                {
+                  "fg": 2,
+                  "text": "green "
+                },
+                {
+                  "fg": 3,
+                  "text": "yellow "
+                },
+                {
+                  "fg": 4,
+                  "text": "blue "
+                },
+                {
+                  "fg": 5,
+                  "text": "magenta "
+                },
+                {
+                  "fg": 6,
+                  "text": "cyan "
+                },
+                {
+                  "fg": 7,
+                  "text": "white "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 8,
+                  "text": "black "
+                },
+                {
+                  "fg": 9,
+                  "text": "red "
+                },
+                {
+                  "fg": 10,
+                  "text": "green "
+                },
+                {
+                  "fg": 11,
+                  "text": "yellow "
+                },
+                {
+                  "fg": 12,
+                  "text": "blue "
+                },
+                {
+                  "fg": 13,
+                  "text": "magenta "
+                },
+                {
+                  "fg": 14,
+                  "text": "cyan "
+                },
+                {
+                  "fg": 15,
+                  "text": "white "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bold": true,
+                  "text": "bold"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "italic": true,
+                  "text": "italic"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "underline",
+                  "underline": true
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "inverse": true,
+                  "text": "inverse"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bg": 16,
+                  "text": " "
+                },
+                {
+                  "bg": 20,
+                  "text": " "
+                },
+                {
+                  "bg": 24,
+                  "text": " "
+                },
+                {
+                  "bg": 28,
+                  "text": " "
+                },
+                {
+                  "bg": 32,
+                  "text": " "
+                },
+                {
+                  "bg": 36,
+                  "text": " "
+                },
+                {
+                  "bg": 40,
+                  "text": " "
+                },
+                {
+                  "bg": 44,
+                  "text": " "
+                },
+                {
+                  "bg": 48,
+                  "text": " "
+                },
+                {
+                  "bg": 52,
+                  "text": " "
+                },
+                {
+                  "bg": 56,
+                  "text": " "
+                },
+                {
+                  "bg": 60,
+                  "text": " "
+                },
+                {
+                  "bg": 64,
+                  "text": " "
+                },
+                {
+                  "bg": 68,
+                  "text": " "
+                },
+                {
+                  "bg": 72,
+                  "text": " "
+                },
+                {
+                  "bg": 76,
+                  "text": " "
+                },
+                {
+                  "bg": 80,
+                  "text": " "
+                },
+                {
+                  "bg": 84,
+                  "text": " "
+                },
+                {
+                  "bg": 88,
+                  "text": " "
+                },
+                {
+                  "bg": 92,
+                  "text": " "
+                },
+                {
+                  "bg": 96,
+                  "text": " "
+                },
+                {
+                  "bg": 100,
+                  "text": " "
+                },
+                {
+                  "bg": 104,
+                  "text": " "
+                },
+                {
+                  "bg": 108,
+                  "text": " "
+                },
+                {
+                  "bg": 112,
+                  "text": " "
+                },
+                {
+                  "bg": 116,
+                  "text": " "
+                },
+                {
+                  "bg": 120,
+                  "text": " "
+                },
+                {
+                  "bg": 124,
+                  "text": " "
+                },
+                {
+                  "bg": 128,
+                  "text": " "
+                },
+                {
+                  "bg": 132,
+                  "text": " "
+                },
+                {
+                  "bg": 136,
+                  "text": " "
+                },
+                {
+                  "bg": 140,
+                  "text": " "
+                },
+                {
+                  "bg": 144,
+                  "text": " "
+                },
+                {
+                  "bg": 148,
+                  "text": " "
+                },
+                {
+                  "bg": 152,
+                  "text": " "
+                },
+                {
+                  "bg": 156,
+                  "text": " "
+                },
+                {
+                  "bg": 160,
+                  "text": " "
+                },
+                {
+                  "bg": 164,
+                  "text": " "
+                },
+                {
+                  "bg": 168,
+                  "text": " "
+                },
+                {
+                  "bg": 172,
+                  "text": " "
+                },
+                {
+                  "bg": 176,
+                  "text": " "
+                },
+                {
+                  "bg": 180,
+                  "text": " "
+                },
+                {
+                  "bg": 184,
+                  "text": " "
+                },
+                {
+                  "bg": 188,
+                  "text": " "
+                },
+                {
+                  "bg": 192,
+                  "text": " "
+                },
+                {
+                  "bg": 196,
+                  "text": " "
+                },
+                {
+                  "bg": 200,
+                  "text": " "
+                },
+                {
+                  "bg": 204,
+                  "text": " "
+                },
+                {
+                  "bg": 208,
+                  "text": " "
+                },
+                {
+                  "bg": 212,
+                  "text": " "
+                },
+                {
+                  "bg": 216,
+                  "text": " "
+                },
+                {
+                  "bg": 220,
+                  "text": " "
+                },
+                {
+                  "bg": 224,
+                  "text": " "
+                },
+                {
+                  "bg": 228,
+                  "text": " "
+                },
+                {
+                  "bg": 232,
+                  "text": " "
+                },
+                {
+                  "bg": 236,
+                  "text": " "
+                },
+                {
+                  "bg": 240,
+                  "text": " "
+                },
+                {
+                  "bg": 244,
+                  "text": " "
+                },
+                {
+                  "bg": 248,
+                  "text": " "
+                },
+                {
+                  "bg": 252,
+                  "text": " "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bg": [
+                    0,
+                    128,
+                    255
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    21,
+                    128,
+                    234
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    42,
+                    128,
+                    213
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    63,
+                    128,
+                    192
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    84,
+                    128,
+                    171
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    105,
+                    128,
+                    150
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    126,
+                    128,
+                    129
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    147,
+                    128,
+                    108
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    168,
+                    128,
+                    87
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    189,
+                    128,
+                    66
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    210,
+                    128,
+                    45
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    231,
+                    128,
+                    24
+                  ],
+                  "text": "  "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "│"
+                },
+                {
+                  "cells": 6,
+                  "text": "日本語"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "cells": 4,
+                  "text": "한글"
+                },
+                {
+                  "text": "│"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "docs: "
+                },
+                {
+                  "fg": 4,
+                  "link": "https://github.com/jirathip-dev/blocks",
+                  "text": "github.com/jirathip-dev/blocks",
+                  "underline": true
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bold": true,
+                  "fg": 4,
+                  "text": "~/blocks "
+                },
+                {
+                  "text": "$ "
+                }
+              ]
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            }
+          ],
+          "title": "Shell",
+          "type": "terminal"
+        },
+        {
+          "cols": 48,
+          "cursor": {
+            "col": 0,
+            "hidden": true,
+            "row": 11
+          },
+          "earlier": {
+            "action": "earlier",
+            "cursor": "1200"
+          },
+          "fallback": {
+            "subtitle": "    Finished dev profile in 4.2s",
+            "title": "Agent: build"
+          },
+          "history": [
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-0 v0.0.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-1 v0.1.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-2 v0.2.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-3 v0.3.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-4 v0.4.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-5 v0.5.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-6 v0.6.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-7 v0.7.0"
+                }
+              ]
+            }
+          ],
+          "id": "watch",
+          "rows": [
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-8 v0.8.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-9 v0.9.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-10 v0.10.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-11 v0.11.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-12 v0.12.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-13 v0.13.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-14 v0.14.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-15 v0.15.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-16 v0.16.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-17 v0.17.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-18 v0.18.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "    Finished "
+                },
+                {
+                  "text": "dev profile in 4.2s"
+                }
+              ]
+            }
+          ],
+          "title": "Agent: build",
+          "type": "terminal"
         }
       ],
       "fallback": {
@@ -10370,7 +11958,7 @@
     "faults": [
       {
         "fault": "unknown",
-        "kind": "terminal"
+        "kind": "shell"
       },
       {
         "fault": "unknown",
@@ -10409,7 +11997,7 @@
         {
           "id": "terminal",
           "lines": [],
-          "type": "terminal"
+          "type": "shell"
         },
         {
           "id": "workflow",

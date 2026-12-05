@@ -142,7 +142,9 @@ export type Block = ({
     type: "plot";
 } & Plot) | ({
     type: "glance";
-} & Glance) | (AppBlock & {
+} & Glance) | ({
+    type: "terminal";
+} & Terminal) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -300,6 +302,7 @@ export type Confirm = {
     ok?: string | null;
     title: string;
 };
+export type CursorShape = "block" | "bar" | "underline";
 export type DaySpan = {
     end: string;
     id?: string | null;
@@ -619,6 +622,7 @@ export type IslandSize = {
     height?: number | null;
     width?: number | null;
 };
+export type KeyFrom = "keyboard" | "row";
 export type KeyState = {
     gone?: number | null;
     k: string;
@@ -806,7 +810,9 @@ export type Op = {
     series: string;
     x: number[];
     y: number[];
-} | {
+} | ({
+    op: "paint";
+} & Paint) | {
     op: "badge";
     count: number;
 } | {
@@ -850,6 +856,18 @@ export type Pages = {
     pages: PageImage[];
     show?: Expr | null;
     title?: string | null;
+};
+export type Paint = {
+    cursor?: TermCursor | null;
+    drop?: number | null;
+    id: string;
+    rows?: PaintRow[] | null;
+    scrolled?: TermRow[] | null;
+    size?: TermSize | null;
+};
+export type PaintRow = {
+    at: number;
+    runs: TermRun[];
 };
 export type Part = {
     part: "heading";
@@ -1253,6 +1271,8 @@ export type Step = {
 } | {
     type: StepType;
 } | {
+    paste: StepPaste;
+} | {
     scroll: StepOn;
 } | {
     frame: Frame;
@@ -1288,12 +1308,21 @@ export type StepGesture = {
     via: Via;
 };
 export type StepKey = {
+    alt?: boolean | null;
+    ctrl?: boolean | null;
+    id?: string | null;
     key: string;
+    shift?: boolean | null;
+    via?: KeyFrom | null;
 };
 export type StepOn = {
     entry?: string | null;
     id: string;
     menu?: string | null;
+};
+export type StepPaste = {
+    id: string;
+    text: string;
 };
 export type StepRefuse = {
     toast: string;
@@ -1379,6 +1408,65 @@ export type Tap = {
 export type Target = {
     max: number;
     min: number;
+};
+export type TermColour = number | number[];
+export type TermCursor = {
+    col: number;
+    hidden?: boolean | null;
+    row: number;
+    shape?: CursorShape | null;
+};
+export type TermEvent = {
+    on: "text";
+    text: string;
+} | ({
+    on: "key";
+} & TermKey) | {
+    on: "paste";
+    text: string;
+} | {
+    on: "resize";
+    cols: number;
+    rows: number;
+} | {
+    on: "focus";
+} | {
+    on: "blur";
+};
+export type TermKey = {
+    alt?: boolean | null;
+    ctrl?: boolean | null;
+    key: string;
+    shift?: boolean | null;
+};
+export type TermRow = {
+    runs: TermRun[];
+};
+export type TermRun = {
+    bg?: TermColour | null;
+    bold?: boolean | null;
+    cells?: number | null;
+    fg?: TermColour | null;
+    inverse?: boolean | null;
+    italic?: boolean | null;
+    link?: string | null;
+    text: string;
+    underline?: boolean | null;
+};
+export type TermSize = {
+    cols: number;
+    rows: number;
+};
+export type Terminal = {
+    cols: number;
+    cursor: TermCursor;
+    earlier?: Page | null;
+    history?: TermRow[] | null;
+    id?: string | null;
+    input?: string | null;
+    rows: TermRow[];
+    show?: Expr | null;
+    title: string;
 };
 export type Text = {
     center?: boolean | null;
@@ -1552,4 +1640,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance" | "terminal";

@@ -245,7 +245,8 @@
               "boxplot",
               "heat",
               "plot",
-              "glance"
+              "glance",
+              "terminal"
             ]
           },
           "type": "string"
@@ -922,6 +923,19 @@
           "properties": {
             "type": {
               "const": "glance",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Terminal",
+          "properties": {
+            "type": {
+              "const": "terminal",
               "type": "string"
             }
           },
@@ -1995,6 +2009,21 @@
         "title"
       ],
       "type": "object"
+    },
+    "CursorShape": {
+      "anyOf": [
+        {
+          "enum": [
+            "block",
+            "bar",
+            "underline"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "DaySpan": {
       "description": "What a move, a stretch or a draw gives: the bar's `id` for the first two, the `row` for a draw.",
@@ -4082,6 +4111,14 @@
       },
       "type": "object"
     },
+    "KeyFrom": {
+      "description": "Where a key press comes from: the keyboard, or the button of that name in a terminal's keys row.",
+      "enum": [
+        "keyboard",
+        "row"
+      ],
+      "type": "string"
+    },
     "KeyState": {
       "description": "A key as the server holds it: current (rev only), the ops since the rev sent, the whole screen, or gone.",
       "properties": {
@@ -5318,6 +5355,19 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/Paint",
+          "properties": {
+            "op": {
+              "const": "paint",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
           "properties": {
             "count": {
               "format": "uint64",
@@ -5564,6 +5614,80 @@
       },
       "required": [
         "pages"
+      ],
+      "type": "object"
+    },
+    "Paint": {
+      "description": "What changed in a terminal: rows that left the top, a new size, changed rows and the cursor.",
+      "properties": {
+        "cursor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermCursor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drop": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/PaintRow"
+          },
+          "type": "array"
+        },
+        "scrolled": {
+          "items": {
+            "$ref": "#/$defs/TermRow"
+          },
+          "type": "array"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermSize"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PaintRow": {
+      "description": "A row of the grid by its index, with its new runs.",
+      "properties": {
+        "at": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/TermRun"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "at",
+        "runs"
       ],
       "type": "object"
     },
@@ -8135,6 +8259,18 @@
         {
           "additionalProperties": false,
           "properties": {
+            "paste": {
+              "$ref": "#/$defs/StepPaste"
+            }
+          },
+          "required": [
+            "paste"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
             "scroll": {
               "$ref": "#/$defs/StepOn"
             }
@@ -8310,10 +8446,44 @@
       "type": "object"
     },
     "StepKey": {
-      "description": "A key pressed on whatever has focus: `ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, `Escape`, `Tab` or one character.",
+      "description": "A key pressed on whatever has focus (`ArrowDown`, `Escape`, one character), or with `id` in that terminal (a name of `TermKey::NAMED`) with its modifiers.",
       "properties": {
+        "alt": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ctrl": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "key": {
           "type": "string"
+        },
+        "shift": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "via": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KeyFrom"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -8342,6 +8512,22 @@
       },
       "required": [
         "id"
+      ],
+      "type": "object"
+    },
+    "StepPaste": {
+      "description": "Text pasted into a block, as the platform's paste hands it over.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
       ],
       "type": "object"
     },
@@ -8840,6 +9026,376 @@
       "required": [
         "min",
         "max"
+      ],
+      "type": "object"
+    },
+    "TermColour": {
+      "anyOf": [
+        {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ],
+      "description": "A colour: a palette index (0 to 15 the named colours, up to 255 the xterm palette) or `[r, g, b]`."
+    },
+    "TermCursor": {
+      "description": "Where the cursor is, from 0, how it is drawn, and whether it is.",
+      "properties": {
+        "col": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hidden": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "row": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CursorShape"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "row",
+        "col"
+      ],
+      "type": "object"
+    },
+    "TermEvent": {
+      "description": "One thing done in a terminal; its `input` action carries them in order as `values.events`.",
+      "oneOf": [
+        {
+          "properties": {
+            "on": {
+              "const": "text",
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "on",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/TermKey",
+          "properties": {
+            "on": {
+              "const": "key",
+              "type": "string"
+            }
+          },
+          "required": [
+            "on"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "on": {
+              "const": "paste",
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "on",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "cols": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "on": {
+              "const": "resize",
+              "type": "string"
+            },
+            "rows": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "on",
+            "cols",
+            "rows"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "on": {
+              "const": "focus",
+              "type": "string"
+            }
+          },
+          "required": [
+            "on"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "on": {
+              "const": "blur",
+              "type": "string"
+            }
+          },
+          "required": [
+            "on"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TermKey": {
+      "description": "A key that is no text: a name of `TermKey::NAMED` or one character, with the modifiers held.",
+      "properties": {
+        "alt": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ctrl": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "shift": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
+    "TermRow": {
+      "description": "One row of the grid, left to right; no runs is a blank row.",
+      "properties": {
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/TermRun"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "runs"
+      ],
+      "type": "object"
+    },
+    "TermRun": {
+      "description": "Cells of one row that share a pen; `cells` is their width when it is not one per character.",
+      "properties": {
+        "bg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermColour"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bold": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cells": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermColour"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inverse": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "italic": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "link": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "underline": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "TermSize": {
+      "description": "The grid's size in cells.",
+      "properties": {
+        "cols": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rows": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cols",
+        "rows"
+      ],
+      "type": "object"
+    },
+    "Terminal": {
+      "additionalProperties": true,
+      "description": "A live terminal: a grid of styled rows its source keeps, a cursor, and what is typed sent as one action.",
+      "properties": {
+        "cols": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cursor": {
+          "$ref": "#/$defs/TermCursor"
+        },
+        "earlier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Page"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/TermRow"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/TermRow"
+          },
+          "type": "array"
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "cols",
+        "rows",
+        "cursor"
       ],
       "type": "object"
     },

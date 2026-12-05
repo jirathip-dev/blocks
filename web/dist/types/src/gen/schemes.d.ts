@@ -75,4 +75,5 @@ export type Scale = Axes & {
     easing?: keyof typeof curves;
     labels?: Record<string, Label>;
 };
+export declare const termColours: readonly string[];
 export {};

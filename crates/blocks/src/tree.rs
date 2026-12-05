@@ -20,7 +20,7 @@ pub(crate) const VARIANTS: [(&str, &str); 9] = [
     ("tool", "state"),
 ];
 
-pub(crate) const ROLES: [(&str, &str); 14] = [
+pub(crate) const ROLES: [(&str, &str); 15] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -35,6 +35,7 @@ pub(crate) const ROLES: [(&str, &str); 14] = [
     ("heat", "figure"),
     ("boxplot", "figure"),
     ("glance", "status"),
+    ("terminal", "log"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",
@@ -137,11 +138,39 @@ pub struct On {
     pub entry: Option<String>,
 }
 
-/// A key pressed on whatever has focus: `ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, `Escape`, `Tab` or one character.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+/// Where a key press comes from: the keyboard, or the button of that name in a terminal's keys row.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "lowercase")]
+pub enum KeyFrom {
+    #[default]
+    Keyboard,
+    Row,
+}
+
+/// A key pressed on whatever has focus (`ArrowDown`, `Escape`, one character), or with `id` in that terminal (a name of `TermKey::NAMED`) with its modifiers.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepKey"))]
 pub struct Pressing {
     pub key: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ctrl: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alt: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shift: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub via: Option<KeyFrom>,
+}
+
+/// Text pasted into a block, as the platform's paste hands it over.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepPaste"))]
+pub struct Pasting {
+    pub id: String,
+    pub text: String,
 }
 
 /// Text typed into a block's field.
@@ -230,6 +259,7 @@ pub enum Step {
     Tap(On),
     Key(Pressing),
     Type(Typing),
+    Paste(Pasting),
     Scroll(On),
     Frame(Frame),
     Answer(Box<Answer>),

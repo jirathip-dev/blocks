@@ -3,6 +3,7 @@ import { hooks } from "../gen/hooks.ts";
 import type { Boxplot, Fallback, Plot, Table } from "../gen/types.ts";
 import { boxFallback } from "./kind/boxplot.ts";
 import { fallback as plotted } from "./kind/plot.ts";
+import { fallback as termed, isTerminal } from "./kind/terminal.ts";
 import { worked } from "./kind/table.ts";
 import { total, unit } from "./table.ts";
 
@@ -37,6 +38,7 @@ function plain(o: Obj, kind: string): Fallback {
   if (isTable(o)) return tabled(o);
   if (isPlot(o)) return plotted(o);
   if (isBoxplot(o)) return boxFallback(o);
+  if (isTerminal(o)) return termed(o);
   const subtitle = text(o, "subtitle");
   const f: Fallback = { title: NAMED.map((k) => text(o, k)).find((t) => t !== undefined) ?? kind };
   if (subtitle !== undefined) f.subtitle = subtitle;

@@ -1,0 +1,9 @@
+{
+  "kind": "terminal",
+  "id": "term",
+  "variant": null,
+  "drawn": "fallback",
+  "role": "log",
+  "name": "Shell",
+  "children": []
+}

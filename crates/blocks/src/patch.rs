@@ -351,6 +351,11 @@ pub(crate) fn apply_with(
                 Some(_) => return Err(ApplyError::Shape(format!("`{id}` is no plot"))),
                 None => return Err(no(id)),
             },
+            Op::Paint(p) => match root.find(&p.id) {
+                Some(Block::Terminal(t)) => t.paint(p).map_err(ApplyError::Shape)?,
+                Some(_) => return Err(ApplyError::Shape(format!("`{}` is no terminal", p.id))),
+                None => return Err(no(&p.id)),
+            },
             Op::Badge { count } => {
                 if let Block::Screen(s) = root {
                     s.badge = Some(*count);

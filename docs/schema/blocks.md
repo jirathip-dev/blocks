@@ -30,6 +30,17 @@ bounded (one point before the window kept; with no window, halved at 20,000 poin
 highest), and `diff` sends the change as `points` (stream.md). `Plot::drawn` (and its TS and Swift ports) gives every
 renderer the ranges, ticks, the points to join and the readouts.
 
+A `terminal` is a live screen its source keeps (`docs/architecture/terminal/`): `rows`, top down, each a list of runs
+of one pen (`fg`, `bg`, `bold`, `italic`, `underline`, `inverse`, a `link`, and `cells` when its width is not one cell
+a character), `cols` wide, a `cursor` (`row`, `col`, `shape`, `hidden`), a `title` (its accessible name), and the
+`history` above the screen that was fetched, with `earlier`, the page that fetches more. A colour 0 to 15 is a scheme
+token, 16 to 255 the xterm palette, `[r, g, b]` itself (`TermColour::shade`, a table generated for TS and Swift). With
+an `input` action, what is typed goes out as that action's `values.events`, in order: `text`, `key` (a name or one
+character, with `ctrl`, `alt`, `shift`), `paste`, `resize`, `focus`, `blur`; with none it is read-only. `paint`
+changes it (stream.md); `fit`, `typed`, `batch`, `copied` and the outbox are the rules every renderer shares, in Rust,
+TS and Swift, held together by `fixtures/terminal/`. A client with no terminal view draws the title and the cursor's
+row.
+
 A `choice` sends its `action` with `values.choice` the tapped option's `value`. An option with a `src` (a link as
 `Built::check` allows one) makes it a grid of tiles, each the picture over its label; with none it is a column of
 buttons. `selected` names the current answer's `value`: that option is marked and says pressed, the rest say not

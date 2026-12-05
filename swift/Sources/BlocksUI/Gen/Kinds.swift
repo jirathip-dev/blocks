@@ -77,11 +77,12 @@ extension Block {
         case .heat(let b): [b.title]
         case .plot(let b): [b.title]
         case .glance(let b): [b.title]
+        case .terminal(let b): [b.title]
         default: []
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -125,6 +126,7 @@ internal struct KindView: View {
         case .stat(let block): StatBlock(block: block)
         case .steps(let block): StepsBlock(block: block)
         case .table(let block): TableBlock(block: block)
+        case .terminal(let block): TerminalBlock(block: block)
         case .text(let block): TextBlock(block: block)
         case .timeline(let block): TimelineBlock(block: block)
         case .toast(let block): ToastBlock(block: block)

@@ -207,3 +207,7 @@ egui text font #492
 egui text size #492
 egui text top #492
 egui text weight #492
+swift terminal earlier #503
+swift terminal history #503
+swift terminal input #503
+swift terminal title #503

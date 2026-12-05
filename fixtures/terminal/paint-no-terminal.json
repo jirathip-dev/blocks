@@ -1,0 +1,17 @@
+{
+  "why": "the id names a block that is no terminal",
+  "block": {
+    "type": "text",
+    "id": "term",
+    "text": "hi"
+  },
+  "op": {
+    "op": "paint",
+    "id": "term",
+    "cursor": {
+      "row": 0,
+      "col": 0
+    }
+  },
+  "want": null
+}

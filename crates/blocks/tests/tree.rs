@@ -116,7 +116,8 @@ fn the_menu_scripts_parse_as_steps_and_round_trip_and_pick_sent_parses_as_action
     };
     assert!(all.contains(&Step::Tap(entry)));
     assert!(all.contains(&Step::Key(Pressing {
-        key: "ArrowDown".into()
+        key: "ArrowDown".into(),
+        ..Pressing::default()
     })));
     let sent: Vec<blocks::Action> = serde_json::from_value(read("pick.sent.json")).unwrap();
     let got: Vec<_> = sent.iter().map(|a| (a.block.as_deref(), a.action.as_str())).collect();

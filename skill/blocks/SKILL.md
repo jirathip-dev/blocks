@@ -52,6 +52,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`heat`](kinds/heat.md): A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.
 - [`plot`](kinds/plot.md): A line plot of named series over a numeric or time x: points stream in by `points`; a window, a target and a peak.
 - [`glance`](kinds/glance.md): What an island and a widget show of one thing: a head every form draws from, and each form's own part.
+- [`terminal`](kinds/terminal.md): A live terminal: a grid of styled rows its source keeps, a cursor, and what is typed sent as one action.
 
 ## More
 

@@ -60,7 +60,7 @@ impl Mender<'_> {
             self.fields(&kind, o, at);
         }
         self.names(&kind, o);
-        let table = kind == "table";
+        let table = kind == "table" || kind == "terminal";
         for key in ["blocks", "rows", "buttons"]
             .into_iter()
             .filter(|k| !table || *k != "rows")

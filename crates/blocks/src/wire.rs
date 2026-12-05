@@ -5,7 +5,7 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{Number, Value};
 
-use crate::kind::{Block, Fields, Lane, Part, Round, TableRow, Toast};
+use crate::kind::{Block, Fields, Lane, Paint, Part, Round, TableRow, Toast};
 use crate::SCHEMA_VERSION;
 
 /// What an `insert` adds: a block, a scene's lane, a row's round or a table's row.
@@ -66,6 +66,7 @@ pub enum Op {
         x: Vec<Number>,
         y: Vec<Number>,
     },
+    Paint(Paint),
     Badge {
         count: u64,
     },
@@ -195,9 +196,9 @@ pub struct OldFrame {
     pub ops: Vec<Op>,
 }
 
-/// The ops the old per-screen stream sends for `ops`: a `move` becomes a `replace` of its parent, of the root a `screen`, an `append` a `merge` of its parts, a plot's `points` one `merge` of its series; removes go first and the badge last.
+/// The ops the old per-screen stream sends for `ops`: a `move` becomes a `replace` of its parent, of the root a `screen`, an `append` a `merge` of its parts, a plot's `points` one `merge` of its series, a terminal's `paint` one `replace` of it; removes go first and the badge last.
 pub fn old(ops: Vec<Op>, new: &Block) -> Vec<Op> {
-    let (mut replaced, mut plots) = (HashSet::new(), HashSet::new());
+    let (mut replaced, mut plots, mut terms) = (HashSet::new(), HashSet::new(), HashSet::new());
     let mut out = Vec::with_capacity(ops.len());
     for op in ops {
         match op {
@@ -228,6 +229,14 @@ pub fn old(ops: Vec<Op>, new: &Block) -> Vec<Op> {
                     }),
                     Err(_) => return vec![Op::Screen { screen: new.clone() }],
                 },
+                _ => return vec![Op::Screen { screen: new.clone() }],
+            },
+            Op::Paint(p) if !terms.insert(p.id.clone()) => {}
+            Op::Paint(p) => match new.get(&p.id) {
+                Some(b @ Block::Terminal(_)) => out.push(Op::Replace {
+                    id: p.id,
+                    block: Child::Block(b.clone()),
+                }),
                 _ => return vec![Op::Screen { screen: new.clone() }],
             },
             Op::Insert { ref into, .. } if replaced.contains(into) => {}

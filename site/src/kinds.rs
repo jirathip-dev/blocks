@@ -110,6 +110,7 @@ pub fn about(kind: &str) -> &'static str {
         "web" => "A web view of a fixed height.",
         "scene" => "Workers at work, each in its state.",
         "island" => "An app's own component, its props in and events out.",
+        "terminal" => "A live terminal: rows of coloured text and a cursor in, keys, text and resizes out.",
         "table" => "Typed columns: sort, filter, totals, row select and export; rows on a phone.",
         "toast" => "A short line after an action, in a tone, with an optional undo.",
         "timeline" => "Rows of bars on a day axis: move a bar or pull an edge, by pointer, keys or VoiceOver.",
@@ -577,6 +578,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("plot"),
         picked("boxplot"),
         picked("glance"),
+        picked("terminal"),
         vec![paperwork()],
     ]
     .concat();

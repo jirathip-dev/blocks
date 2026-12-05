@@ -2394,6 +2394,7 @@ var kinds = {
   "stat": "Stat",
   "steps": "Steps",
   "table": "Table",
+  "terminal": "Terminal",
   "text": "Text",
   "timeline": "Timeline",
   "toast": "Toast",

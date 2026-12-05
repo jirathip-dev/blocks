@@ -30,7 +30,7 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (fold?.["open"] === false) return [];
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" ? "" : "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
   return lists.concat(blks(b["rounds"]).flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 

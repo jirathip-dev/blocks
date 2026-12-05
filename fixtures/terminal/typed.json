@@ -1,0 +1,147 @@
+{
+  "why": "which key press is text, which a key, which the host's own",
+  "cases": [
+    {
+      "press": {
+        "key": "a"
+      },
+      "event": {
+        "on": "text",
+        "text": "a"
+      }
+    },
+    {
+      "press": {
+        "key": "A",
+        "shift": true
+      },
+      "event": {
+        "on": "text",
+        "text": "A"
+      }
+    },
+    {
+      "press": {
+        "key": "ก"
+      },
+      "event": {
+        "on": "text",
+        "text": "ก"
+      }
+    },
+    {
+      "press": {
+        "key": "enter"
+      },
+      "event": {
+        "on": "key",
+        "key": "enter"
+      }
+    },
+    {
+      "press": {
+        "key": "up",
+        "shift": true
+      },
+      "event": {
+        "on": "key",
+        "key": "up",
+        "shift": true
+      }
+    },
+    {
+      "press": {
+        "key": "tab",
+        "shift": true
+      },
+      "event": {
+        "on": "key",
+        "key": "tab",
+        "shift": true
+      }
+    },
+    {
+      "press": {
+        "key": "f12",
+        "alt": true
+      },
+      "event": {
+        "on": "key",
+        "key": "f12",
+        "alt": true
+      }
+    },
+    {
+      "press": {
+        "key": "c",
+        "ctrl": true
+      },
+      "event": {
+        "on": "key",
+        "key": "c",
+        "ctrl": true
+      }
+    },
+    {
+      "press": {
+        "key": "C",
+        "ctrl": true,
+        "shift": true
+      },
+      "event": {
+        "on": "key",
+        "key": "c",
+        "ctrl": true,
+        "shift": true
+      }
+    },
+    {
+      "press": {
+        "key": "b",
+        "alt": true
+      },
+      "event": {
+        "on": "key",
+        "key": "b",
+        "alt": true
+      }
+    },
+    {
+      "press": {
+        "key": "∫",
+        "alt": true,
+        "apple": true
+      },
+      "event": {
+        "on": "text",
+        "text": "∫"
+      }
+    },
+    {
+      "press": {
+        "key": "v",
+        "meta": true
+      },
+      "event": null
+    },
+    {
+      "press": {
+        "key": "enter",
+        "meta": true
+      },
+      "event": null
+    },
+    {
+      "press": {
+        "key": "CapsLock"
+      },
+      "event": null
+    },
+    {
+      "press": {
+        "key": ""
+      },
+      "event": null
+    }
+  ]
+}

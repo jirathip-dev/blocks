@@ -24,7 +24,7 @@ export type Band = { blocks?: Block[] | null; header?: string | null; id: string
 
 export type Bar = { label: string; sub?: string | null; tone?: Tone | null; value: number };
 
-export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Chips) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Prose) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "sidebar" } & Sidebar) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | (AppBlock & { [key: string]: unknown });
+export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Chips) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Prose) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "sidebar" } & Sidebar) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "terminal" } & Terminal) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
 
@@ -73,6 +73,8 @@ export type Composer = { action: string; acts?: Record<string, string> | null; c
 export type ComposerChip = { all: string[]; cur?: string | null; name: string };
 
 export type Confirm = { destructive?: boolean | null; message?: string | null; ok?: string | null; title: string };
+
+export type CursorShape = "block" | "bar" | "underline";
 
 export type DaySpan = { end: string; id?: string | null; row?: string | null; start: string };
 
@@ -170,6 +172,8 @@ export type Island = { events?: string[] | null; fallback: Fallback; id?: string
 
 export type IslandSize = { aspect?: string | null; height?: number | null; width?: number | null };
 
+export type KeyFrom = "keyboard" | "row";
+
 export type KeyState = { gone?: number | null; k: string; ops?: Op[] | null; rev?: number | null; screen?: Block | null };
 
 export type Keyboard = "default" | "url" | "number";
@@ -224,7 +228,7 @@ export type Nodes = Node[] | Record<string, Node>;
 
 export type OldFrame = { ops: Op[]; seq: number };
 
-export type Op = { op: "merge"; fields: Record<string, unknown>; id: string } | { op: "insert"; after?: string | null; before?: string | null; block: Child; into: string } | { op: "move"; before?: string | null; id: string; into: string } | { op: "remove"; id: string } | { op: "replace"; block: Child; id: string } | { op: "append"; id: string; keep?: number | null; parts?: Part[] | null; text?: string | null } | { op: "points"; drop?: number | null; id: string; series: string; x: number[]; y: number[] } | { op: "badge"; count: number } | { op: "dot"; on: boolean } | { op: "screen"; screen: Block };
+export type Op = { op: "merge"; fields: Record<string, unknown>; id: string } | { op: "insert"; after?: string | null; before?: string | null; block: Child; into: string } | { op: "move"; before?: string | null; id: string; into: string } | { op: "remove"; id: string } | { op: "replace"; block: Child; id: string } | { op: "append"; id: string; keep?: number | null; parts?: Part[] | null; text?: string | null } | { op: "points"; drop?: number | null; id: string; series: string; x: number[]; y: number[] } | ({ op: "paint" } & Paint) | { op: "badge"; count: number } | { op: "dot"; on: boolean } | { op: "screen"; screen: Block };
 
 export type Other = { for?: string | null; placeholder?: string | null };
 
@@ -235,6 +239,10 @@ export type Page = { action: string; cursor: string };
 export type PageImage = { alt: string; height: number; src: string; width: number };
 
 export type Pages = { fallback?: Fallback | null; file?: string | null; id?: string | null; note?: string | null; pages: PageImage[]; show?: Expr | null; title?: string | null };
+
+export type Paint = { cursor?: TermCursor | null; drop?: number | null; id: string; rows?: PaintRow[] | null; scrolled?: TermRow[] | null; size?: TermSize | null };
+
+export type PaintRow = { at: number; runs: TermRun[] };
 
 export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; items: Span[][]; ordered: boolean } | { part: "quote"; spans: Span[] } | { part: "code"; fold?: number | null; lang?: string | null; text: string } | { part: "rule" };
 
@@ -340,7 +348,7 @@ export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap 
 
 export type Stat = { id?: string | null; items?: Tile[] | null; label?: string | null; show?: Expr | null; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value?: Shown | null };
 
-export type Step = { tap: StepOn } | { key: StepKey } | { type: StepType } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide } | { clock: StepClock };
+export type Step = { tap: StepOn } | { key: StepKey } | { type: StepType } | { paste: StepPaste } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide } | { clock: StepClock };
 
 export type StepClock = { ms: number };
 
@@ -348,9 +356,11 @@ export type StepFile = { field: string; handler: Handler; mime: string; name: st
 
 export type StepGesture = { grab: unknown; id: string; reach: unknown[]; via: Via };
 
-export type StepKey = { key: string };
+export type StepKey = { alt?: boolean | null; ctrl?: boolean | null; id?: string | null; key: string; shift?: boolean | null; via?: KeyFrom | null };
 
 export type StepOn = { entry?: string | null; id: string; menu?: string | null };
+
+export type StepPaste = { id: string; text: string };
 
 export type StepRefuse = { toast: string };
 
@@ -381,6 +391,22 @@ export type TableSort = { by: string; dir: SortDir };
 export type Tap = { action?: string | null; copy?: string | null; focus?: string | null; keep?: boolean | null; open?: string | null; set?: SetState[] | null; sheet?: string | null; thread?: string | null; url?: string | null; values?: Record<string, unknown> | null };
 
 export type Target = { max: number; min: number };
+
+export type TermColour = number | number[];
+
+export type TermCursor = { col: number; hidden?: boolean | null; row: number; shape?: CursorShape | null };
+
+export type TermEvent = { on: "text"; text: string } | ({ on: "key" } & TermKey) | { on: "paste"; text: string } | { on: "resize"; cols: number; rows: number } | { on: "focus" } | { on: "blur" };
+
+export type TermKey = { alt?: boolean | null; ctrl?: boolean | null; key: string; shift?: boolean | null };
+
+export type TermRow = { runs: TermRun[] };
+
+export type TermRun = { bg?: TermColour | null; bold?: boolean | null; cells?: number | null; fg?: TermColour | null; inverse?: boolean | null; italic?: boolean | null; link?: string | null; text: string; underline?: boolean | null };
+
+export type TermSize = { cols: number; rows: number };
+
+export type Terminal = { cols: number; cursor: TermCursor; earlier?: Page | null; history?: TermRow[] | null; id?: string | null; input?: string | null; rows: TermRow[]; show?: Expr | null; title: string };
 
 export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; show?: Expr | null; size?: number | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
 
@@ -436,4 +462,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 
 export type Working = { since: string };
 
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance" | "terminal";

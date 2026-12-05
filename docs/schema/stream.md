@@ -21,6 +21,16 @@ ops to its own view), for a plot whose series kept their names and tones in orde
 losing a front; any other change to `series` is a `merge`. `wire::old` turns a frame's `points` on one plot into one
 `merge` of its `series`. The cases and a 6 s stream are `fixtures/plot/`, outside `fixtures/protocol/`.
 
+`paint` changes a `terminal`: it drops `drop` rows from the front of its `history` and adds `scrolled` at its end,
+then with `size` takes that many columns and that many blank rows, then each of `rows` replaces the row `at` names,
+then `cursor` replaces the cursor. It counts and copies; a `drop` over the rows held, a `history` over 2,000 rows, a
+size outside 1 to 500, an `at` past the rows, a cursor off the grid or an id that is no terminal does not fit and
+changes nothing. `diff` writes one per changed terminal (an app with its source in the view's process may write it
+itself): `size` and the rows that are not blank when the grid's size changed, else each changed row; `drop` and
+`scrolled` when the old `history` less a front starts the new one, any other change to it a `merge`, and the
+`title`, `input` and `earlier` a `merge` after it. `wire::old` turns a frame's paints on one terminal into one
+`replace` of it. The cases and a 10 s stream are `fixtures/terminal/`, outside `fixtures/protocol/`.
+
 One stream per device carries every key (a screen's path) it opens. The server's `Shelf` keeps each key's rev, its
 JSON and a ring of its last 16 deltas (or 64 KB); the client's `Mirror` (the crate's, `web/src/stream.ts`'s) keeps
 the rev it holds and the screen. The stream starts with `hello` (`v`, `sid`, `epoch`, `keys`); the client answers

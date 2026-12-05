@@ -397,6 +397,15 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "trailing", ty: "GlanceSide", need: false, names: &["GlanceSide"], sends: false },
         Slot { name: "value", ty: "Shown", need: false, names: &["Shown"], sends: false },
     ] },
+    Card { kind: "terminal", about: "A live terminal", fields: &[
+        Slot { name: "cols", ty: "number", need: true, names: &[], sends: false },
+        Slot { name: "cursor", ty: "TermCursor", need: true, names: &["TermCursor"], sends: false },
+        Slot { name: "rows", ty: "TermRow[]", need: true, names: &["TermRow"], sends: false },
+        Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "earlier", ty: "Page", need: false, names: &["Page"], sends: true },
+        Slot { name: "history", ty: "TermRow[]", need: false, names: &["TermRow"], sends: false },
+        Slot { name: "input", ty: "string", need: false, names: &[], sends: false },
+    ] },
 ];
 
 #[rustfmt::skip]
@@ -483,6 +492,10 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "TableSort", input: "", line: "{by: string, dir: \"asc\"|\"desc\"}", names: &[] },
     Part { name: "Tap", input: "", line: "{action?: string, copy?: string, url?: string, values?: {}}", names: &[] },
     Part { name: "Target", input: "", line: "{max: number, min: number}", names: &[] },
+    Part { name: "TermColour", input: "", line: "number | number[]", names: &[] },
+    Part { name: "TermCursor", input: "", line: "{col: number, row: number, hidden?: bool, shape?: \"block\"|\"bar\"|\"underline\"}", names: &[] },
+    Part { name: "TermRow", input: "", line: "{runs: TermRun[]}", names: &["TermRun"] },
+    Part { name: "TermRun", input: "", line: "{text: string, bg?: TermColour, bold?: bool, cells?: number, fg?: TermColour, inverse?: bool, italic?: bool, link?: string, underline?: bool}", names: &["TermColour"] },
     Part { name: "TextField", input: "text", line: "{type: \"text\", name: string, doc?: string, error?: string, keyboard?: \"default\"|\"url\"|\"number\", label?: string, placeholder?: string, value?: FieldValue, was?: string}", names: &["FieldValue"] },
     Part { name: "Tile", input: "", line: "{label: string, value: Shown, spark?: number[], tone?: Tone, unit?: string}", names: &["Shown", "Tone"] },
     Part { name: "Time", input: "", line: "{label?: string, since?: string, until?: string}", names: &[] },

@@ -14,3 +14,4 @@ BLOCKS_GEN=1 cargo test -q --locked -p blocks --test theme_css css_writes_each_f
 BLOCKS_GEN=1 cargo test -q --locked -p blocks --test theme_brand the_goldens_are_what_css_and_json_write
 BLOCKS_GEN=1 cargo test -q --locked --manifest-path demo/client/Cargo.toml generated
 BLOCKS_GEN=1 cargo test -q --locked -p blocks --test plot generated
+BLOCKS_GEN=1 cargo test -q --locked -p blocks --test protocol terminal::generated

@@ -1,0 +1,9 @@
+{
+  "kind": "terminal",
+  "id": "watch",
+  "variant": null,
+  "drawn": "fallback",
+  "role": "log",
+  "name": "Agent: build",
+  "children": []
+}
