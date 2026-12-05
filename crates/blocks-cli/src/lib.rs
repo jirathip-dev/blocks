@@ -182,7 +182,7 @@ fn check(args: &[String]) -> Result<bool, String> {
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
     let mut found: Vec<Finding> = theme::findings(&worn)?.into_iter().chain(unlisted(&config)).collect();
     for fx in screens.values() {
-        for seen in guard::lint_for(&fx.screen, &kinds, config.handlers.as_deref()) {
+        for seen in guard::lint_for(&fx.screen, &kinds, config.handlers.as_deref(), &config.placeholders) {
             let rule = seen.rule.clone();
             found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
         }

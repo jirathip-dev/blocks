@@ -50,7 +50,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         );
         assert_eq!(guard::rule(r.id), Some(*r));
     }
-    assert_eq!(RULES.len(), 59);
+    assert_eq!(RULES.len(), 60);
     assert_eq!(guard::rule("lint/nope"), None);
 }
 
@@ -61,7 +61,7 @@ fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
         .filter(|r| r.id.starts_with("lint/"))
         .map(|r| r.id.to_string())
         .collect();
-    assert_eq!(lint.len(), 24);
+    assert_eq!(lint.len(), 25);
     let bad: BTreeSet<String> = files("fixtures/guard/bad/lint")
         .iter()
         .map(|p| format!("lint/{}", p.file_stem().unwrap().to_string_lossy()))
@@ -129,6 +129,24 @@ fn a_finding_carries_its_rules_fix_and_names_the_block_by_its_ids() {
     let json = serde_json::to_value(f).unwrap();
     assert_eq!(json["severity"], "error");
     assert_eq!(json["fix"], f.fix.as_str());
+}
+
+#[test]
+fn a_placeholder_finding_names_the_block_and_the_word() {
+    let path = root().join("fixtures/guard/bad/lint/placeholder.json");
+    let found: Vec<_> = guard::lint(&read(&path), &[])
+        .into_iter()
+        .map(|s| guard::finding(s, "placeholder.json").unwrap())
+        .collect();
+    let what = guard::rule("lint/placeholder").unwrap().what;
+    let got: Vec<_> = found.iter().map(|f| (f.at.as_str(), f.message.as_str())).collect();
+    assert_eq!(
+        got,
+        [
+            ("screen#s/text#intro", format!("{what}: `ipsum`").as_str()),
+            ("screen#s/text#intro", format!("{what}: `lorem`").as_str()),
+        ]
+    );
 }
 
 #[test]
@@ -380,7 +398,7 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
         judged += 1;
     }
-    assert_eq!(judged, 32);
+    assert_eq!(judged, 33);
 }
 
 #[test]

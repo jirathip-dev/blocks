@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 9. A new error fails `blocks check`; a warning never fails.
+Guard version 10. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -44,6 +44,7 @@ Guard version 9. A new error fails `blocks check`; a warning never fails.
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
 | `render/overlap` | error | 2 | two sibling blocks cover each other | Remove the app rule that positions the block; let the layout place it. |
+| `lint/placeholder` | error | 10 | placeholder content in a text, label, title or table cell, such as Lorem, TODO or John Doe | Write the real content; add an app's own stand-in words to `.blocks/guard.json`'s `placeholders`. |
 | `lint/primary-twice` | error | 1 | two primary buttons among one block's children, or one at the top of a screen that has done | Keep one primary action in a group; make the others `plain`. |
 | `css/private-selector` | error | 2 | an app selector names a `.b-` class that is no generated hook, or an `.as-` class that is no finish | Style a hook from the renderer contract (`.b-<kind>`, `.b-<kind>__<part>`, `.as-<finish>`, `[data-variant]`, `[data-tone]`). |
 | `css/raw-colour` | error | 2 | an app colour property set to anything but a scheme token (`var(--fg)`, `var(--card)`, …), `currentColor`, `transparent` or `inherit` | Use the scheme token for that role, or add the colour to the app's scheme so the gate checks it. |
@@ -2282,6 +2283,42 @@ Correct:
   ],
   "id": "s",
   "title": "Bad",
+  "type": "screen"
+}
+```
+
+### `lint/placeholder`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "intro",
+      "markdown": "Lorem ipsum dolor sit amet.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Invoices",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "intro",
+      "markdown": "Three invoices are due this week.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Invoices",
   "type": "screen"
 }
 ```

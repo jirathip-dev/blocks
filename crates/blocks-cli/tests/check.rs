@@ -618,6 +618,34 @@ fn findings(o: &Value, key: &str) -> Vec<(String, String, String, String)> {
 }
 
 #[test]
+fn an_apps_placeholders_in_guard_json_extend_the_built_in_words() {
+    let r = Repo::new("placeholder");
+    let screen = r#"{ "type": "screen", "id": "s", "title": "Clients", "blocks": [
+        { "type": "table", "id": "t", "columns": [{ "id": "who", "label": "Client", "kind": "text" }],
+          "rows": [{ "id": "r", "cells": { "who": "Globex Corp" } }] } ] }"#;
+    r.write("screens/a.json", screen);
+    r.write(".blocks/guard.json", CONFIG);
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!((code, findings(&o, "new")), (0, vec![]), "{o}");
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default", "handlers": ["*"], "placeholders": ["Globex Corp"] }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let what = guard_what("lint/placeholder");
+    assert_eq!(
+        findings(&o, "new"),
+        [(
+            "lint/placeholder".to_owned(),
+            "screens/a.json".to_owned(),
+            "screen#s/table#t".to_owned(),
+            format!("{what}: `globex corp`")
+        )]
+    );
+}
+
+#[test]
 fn a_dead_control_is_refused_and_an_undeclared_handler_only_when_handlers_are_listed() {
     let bad = include_str!("../../../fixtures/guard/bad/lint/dead-control.json");
     let fixed = include_str!("../../../fixtures/guard/fixed/lint/dead-control.json");

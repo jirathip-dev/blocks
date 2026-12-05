@@ -40,6 +40,9 @@ Then `.blocks/guard.json`, by hand. Unknown keys are refused (exit 2), so a typo
   `menu`, `button`) whose action is missing or blank, and, with `handlers` set, one that names an action not listed.
   With none, it skips that half and `guard/handlers-unlisted` warns once. Blocks held to a catalog are left to
   `catalog/action`.
+- `placeholders`: the app's own stand-in words, such as `["Globex"]`, added to `lint/placeholder`'s built-in list
+  (Lorem, ipsum, TODO, TBD, FIXME, xxx, asdf, foo, foobar, Acme, John Doe, Jane Doe, Example Inc). A word or phrase
+  matches whole words, in any case, in a block's text, labels, titles and table cells.
 - `theme`: the app's pinned theme (repo, commit, sha256, brand, variant and the `css` and `json` it writes), or
   `"default"` for Blocks' default look on purpose; see `docs/theme.md`. With none, `theme/unpinned` warns and every
   shot carries a no-theme banner. The command resolves it and hands it to each harness in the plan's `theme`, and
