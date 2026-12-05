@@ -36,8 +36,20 @@ internal enum Scale {
 
 extension View {
     internal func ui(_ size: CGFloat, _ weight: Font.Weight = .regular, _ look: Look) -> some View {
-        font(
-            look.family.map { .custom($0, size: size).weight(weight) }
-                ?? .system(size: size, weight: weight, design: look.type == .mono ? .monospaced : look.type == .serif ? .serif : .default))
+        font(look.font(size, weight))
+    }
+}
+
+extension SwiftUI.Text {
+    internal func ui(_ size: CGFloat, _ weight: Font.Weight = .regular, _ look: Look) -> some View {
+        let text = font(look.font(size, weight))
+        return text.modifier(MeasuredText(text: text))
+    }
+}
+
+extension Look {
+    fileprivate func font(_ size: CGFloat, _ weight: Font.Weight) -> Font {
+        family.map { .custom($0, size: size).weight(weight) }
+            ?? .system(size: size, weight: weight, design: type == .mono ? .monospaced : type == .serif ? .serif : .default)
     }
 }

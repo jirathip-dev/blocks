@@ -97,7 +97,7 @@ final class LiveTests: XCTestCase {
         let frames = Frames()
         let (host, window) = hosted(
             view.frame(width: 390, height: 600, alignment: .topLeading).reportsBlocks()
-                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks, $0) } })
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks.blocks, $0) } })
         defer { window.orderOut(nil) }
         host.layout()
         for id in ["open", "sheet", "go", "no"] { try await click(window, frames, id) }
@@ -120,7 +120,7 @@ final class LiveTests: XCTestCase {
         let (host, window) = hosted(
             BlocksView(screen, source: .core, act: { sent.append($0) })
                 .frame(width: 390, height: 600, alignment: .topLeading).reportsBlocks()
-                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks, $0) } })
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks.blocks, $0) } })
         defer { window.orderOut(nil) }
         host.layout()
         XCTAssertNotNil(frames.all["w1"])

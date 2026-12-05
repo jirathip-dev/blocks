@@ -169,7 +169,7 @@ public struct Snapshot {
         let root = view.opened(run.opened).fileRows(run.picks.rows).onFile { _, about in FileRef(about.name) }.islands(["x-echo": Self.echo]).hearsIslands { seen.heard[$0] = ($1, $2) }.reportsBlocks().background(look.palette.background).environment(\.look, look).environment(\.fixedNow, run.now)
             .environment(\.colorScheme, look.palette.dark ? .dark : .light)
             .overlayPreferenceValue(DrawnBlocks.self) { blocks in
-                GeometryReader { proxy in seen.keep(blocks, proxy) }
+                GeometryReader { proxy in seen.keep(blocks.blocks, proxy) }
             }
             .overlayPreferenceValue(DrawnIds.self) { ids in seen.keep(ids) }
             .overlayPreferenceValue(WornFinishes.self) { worn in seen.keep(worn: worn) }

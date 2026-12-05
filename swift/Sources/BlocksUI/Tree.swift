@@ -12,15 +12,8 @@ package struct DrawnBlock {
     package let name: String
     package let bounds: Anchor<CGRect>
     package let tap: BlockAction?
+    package let texts: [DrawnText]
     package let children: [DrawnBlock]
-}
-
-package struct DrawnBlocks: PreferenceKey {
-    package static var defaultValue: [DrawnBlock] { [] }
-
-    package static func reduce(value: inout [DrawnBlock], nextValue: () -> [DrawnBlock]) {
-        value.append(contentsOf: nextValue())
-    }
 }
 
 extension View {
@@ -62,11 +55,11 @@ internal struct Reported: ViewModifier {
             let id = head.id.flatMap { $0.isEmpty ? nil : $0 }
             let tap = head.source.sent(block.submit, values: block.fieldValues)
             shown.transformAnchorPreference(key: DrawnBlocks.self, value: .bounds) { drawn, bounds in
-                drawn = [
+                drawn = DrawnLayer(blocks: [
                     DrawnBlock(
                         kind: head.type, id: id, variant: variant, native: native, hidden: hidden, role: role, name: name,
-                        bounds: bounds, tap: tap, children: drawn)
-                ]
+                        bounds: bounds, tap: tap, texts: drawn.texts, children: drawn.blocks)
+                ])
             }
             .transformPreference(WornFinishes.self) { worn in
                 if let own = worn.removeValue(forKey: "") { worn[head.type, default: []].formUnion(own) }

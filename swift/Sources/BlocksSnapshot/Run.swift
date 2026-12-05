@@ -88,6 +88,7 @@ final class Drawn {
     var drawnIds = DrawnIdList(blocks: [], actions: [])
     var worn: [String: Set<String>] = [:]
     var menus: [String: DrawnMenu] = [:]
+    var texts: [[(box: CGRect, full: CGRect)]] = []
 
     func keep(menus: [DrawnMenu]) -> Color {
         self.menus = Dictionary(menus.map { ($0.key, $0) }) { first, _ in first }
@@ -106,6 +107,7 @@ final class Drawn {
     }
 
     func keep(_ blocks: [DrawnBlock], _ proxy: GeometryProxy) -> Color {
+        texts = []
         tree = blocks.first.map { node($0, proxy) } ?? .null
         return .clear
     }
@@ -113,6 +115,7 @@ final class Drawn {
     private func node(_ b: DrawnBlock, _ proxy: GeometryProxy) -> JSONValue {
         let r = proxy[b.bounds]
         if let id = b.id, let tap = b.tap, !b.hidden, taps[id] == nil { taps[id] = tap }
+        texts.append(b.texts.map { (proxy[$0.box], proxy[$0.full]) })
         return .object([
             "kind": .string(b.kind), "id": b.id.map(JSONValue.string) ?? .null,
             "variant": b.variant.map(JSONValue.string) ?? .null, "drawn": .string(b.hidden ? "hidden" : b.native ? "native" : "fallback"),
