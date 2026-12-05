@@ -206,6 +206,11 @@ extension JSONValue {
             guard let last = items.last, let spans = Self.spans(last.items, text) else { return nil }
             items[items.count - 1] = .array(spans)
             o["items"] = .array(items)
+        case "table":
+            let rows = list("rows"), row = rows.last?.items ?? list("head")
+            guard let last = row.last, let spans = Self.spans(last.items, text) else { return nil }
+            let grown = Self.array(Array(row.dropLast()) + [.array(spans)])
+            if rows.isEmpty { o["head"] = grown } else { o["rows"] = .array(Array(rows.dropLast()) + [grown]) }
         default: return nil
         }
         return .object(o)

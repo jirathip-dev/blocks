@@ -227,7 +227,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
         Slot { name: "sum", ty: "string[]", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "prose", about: "Text as a tree of headings, paragraphs, lists, quotes and code.", fields: &[
+    Card { kind: "prose", about: "Text as a tree of headings, paragraphs, lists, quotes, code and tables.", fields: &[
         Slot { name: "markdown", ty: "string", need: true, names: &[], sends: false },
     ] },
     Card { kind: "hero", about: "A page's opening", fields: &[

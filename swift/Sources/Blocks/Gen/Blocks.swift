@@ -459,6 +459,16 @@ public enum Cell: Codable, Equatable, Sendable {
     }
 }
 
+public struct CellAlign: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let auto = Self(rawValue: "auto")
+    public static let start = Self(rawValue: "start")
+    public static let center = Self(rawValue: "center")
+    public static let end = Self(rawValue: "end")
+    public static let all: [Self] = [.auto, .start, .center, .end]
+}
+
 public struct Chart: Codable, Equatable, Sendable {
     public var chart: ChartKind
     public var currency: String?
@@ -2271,12 +2281,16 @@ public struct PartPara: Codable, Equatable, Sendable {
 }
 
 public struct PartList: Codable, Equatable, Sendable {
+    public var depth: UInt8?
     public var items: [[Span]]
     public var ordered: Bool
+    public var start: UInt32?
 
-    public init(items: [[Span]], ordered: Bool) {
+    public init(depth: UInt8? = nil, items: [[Span]], ordered: Bool, start: UInt32? = nil) {
+        self.depth = depth
         self.items = items
         self.ordered = ordered
+        self.start = start
     }
 }
 
@@ -2306,6 +2320,18 @@ public struct PartRule: Codable, Equatable, Sendable {
     }
 }
 
+public struct PartTable: Codable, Equatable, Sendable {
+    public var align: [CellAlign]?
+    public var head: [[Span]]
+    public var rows: [[[Span]]]
+
+    public init(align: [CellAlign]? = nil, head: [[Span]], rows: [[[Span]]]) {
+        self.align = align
+        self.head = head
+        self.rows = rows
+    }
+}
+
 public enum Part: Codable, Equatable, Sendable {
     case heading(PartHeading)
     case para(PartPara)
@@ -2313,6 +2339,7 @@ public enum Part: Codable, Equatable, Sendable {
     case quote(PartQuote)
     case code(PartCode)
     case rule(PartRule)
+    case table(PartTable)
     case unknown
 
     private enum Tag: String, CodingKey { case tag = "part" }
@@ -2325,6 +2352,7 @@ public enum Part: Codable, Equatable, Sendable {
         case "quote": self = .quote(try PartQuote(from: decoder))
         case "code": self = .code(try PartCode(from: decoder))
         case "rule": self = .rule(try PartRule(from: decoder))
+        case "table": self = .table(try PartTable(from: decoder))
         default: self = .unknown
         }
     }
@@ -2337,6 +2365,7 @@ public enum Part: Codable, Equatable, Sendable {
         case .quote(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("quote", forKey: .tag)
         case .code(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("code", forKey: .tag)
         case .rule(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("rule", forKey: .tag)
+        case .table(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("table", forKey: .tag)
         case .unknown: var c = encoder.container(keyedBy: Tag.self); try c.encode("unknown", forKey: .tag)
         }
     }
@@ -3200,16 +3229,22 @@ public struct SortDir: RawRepresentable, Hashable, Codable, Equatable, Sendable 
 
 public struct Span: Codable, Equatable, Sendable {
     public var bold: Bool?
+    public var check: Bool?
     public var code: Bool?
+    public var image: String?
     public var italic: Bool?
     public var link: String?
+    public var strike: Bool?
     public var text: String
 
-    public init(bold: Bool? = nil, code: Bool? = nil, italic: Bool? = nil, link: String? = nil, text: String) {
+    public init(bold: Bool? = nil, check: Bool? = nil, code: Bool? = nil, image: String? = nil, italic: Bool? = nil, link: String? = nil, strike: Bool? = nil, text: String) {
         self.bold = bold
+        self.check = check
         self.code = code
+        self.image = image
         self.italic = italic
         self.link = link
+        self.strike = strike
         self.text = text
     }
 }

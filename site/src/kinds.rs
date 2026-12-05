@@ -215,6 +215,8 @@ fn words() -> Vec<Block> {
         para(vec![span("The diff is now "), bold("typed"), span(" end to end.")]),
         Part::List {
             ordered: false,
+            depth: None,
+            start: None,
             items: vec![
                 vec![span("rows keep their place")],
                 vec![span("forms check as you type")],

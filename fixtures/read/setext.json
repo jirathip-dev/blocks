@@ -1,0 +1,48 @@
+{
+  "markdown": "Title\n=====\n\nSub *title*\n---\n\n## Closed ##\n\n# Hash \\#\n\n- - -",
+  "parts": [
+    {
+      "level": 1,
+      "part": "heading",
+      "spans": [
+        {
+          "text": "Title"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "part": "heading",
+      "spans": [
+        {
+          "text": "Sub "
+        },
+        {
+          "italic": true,
+          "text": "title"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "part": "heading",
+      "spans": [
+        {
+          "text": "Closed"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "part": "heading",
+      "spans": [
+        {
+          "text": "Hash #"
+        }
+      ]
+    },
+    {
+      "part": "rule"
+    }
+  ]
+}

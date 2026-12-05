@@ -74,6 +74,22 @@ test("the patcher grows a drawn prose in place: the result is a fresh draw, and 
   ok(r.html.includes("<p>two</p>") && r.html.includes("fn a() {\n}"), r.html);
 });
 
+test("a streamed table and nested list grow in place: cell text appends to the drawn cell, a new row redraws only the table", async () => {
+  const cell = (text) => [{ text }];
+  const table = (rows) => ({ part: "table", align: ["start", "end"], head: [cell("Kind"), cell("Web")], rows });
+  const list = { part: "list", ordered: true, items: [cell("Read")] };
+  const nested = { part: "list", ordered: false, depth: 1, items: [cell("pipes")] };
+  const start = thread([{ type: "prose", id: "p", parts: [list, nested, table([[cell("table"), cell("ye")]])], streaming: true }]);
+  const r = await grown(start, [
+    [{ op: "append", id: "p", text: "s" }],
+    [{ op: "append", id: "p", keep: 2, parts: [table([[cell("table"), cell("yes")], [cell("image"), cell("n")]])] }],
+    [{ op: "append", id: "p", text: "o" }],
+  ]);
+  ok(r.same, r.html);
+  ok(r.kept, "the list before the table was drawn again");
+  ok(r.html.includes('<td data-align="end">no</td>') && r.html.includes('data-depth="1"'), r.html);
+});
+
 test("an append after a merge or an insert in one batch is drawn once, not twice", async () => {
   const para = (text) => ({ part: "para", spans: [{ text }] });
   const start = thread([{ type: "prose", id: "p", parts: [para("one")], streaming: true }]);

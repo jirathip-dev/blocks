@@ -1,0 +1,25 @@
+{
+  "markdown": "![a cat](/cat.png) and [![badge](https://img.dev/b.svg)](https://ci.dev) and ![x](javascript:alert(1))",
+  "parts": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "image": "/cat.png",
+          "text": "a cat"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "image": "https://img.dev/b.svg",
+          "link": "https://ci.dev",
+          "text": "badge"
+        },
+        {
+          "text": " and x"
+        }
+      ]
+    }
+  ]
+}

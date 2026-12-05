@@ -1,0 +1,44 @@
+{
+  "why": "a table with no rows grows its header's last cell",
+  "parts": [
+    {
+      "part": "table",
+      "head": [
+        [
+          {
+            "text": "Kind"
+          }
+        ],
+        [
+          {
+            "text": "We"
+          }
+        ]
+      ],
+      "rows": []
+    }
+  ],
+  "op": {
+    "op": "append",
+    "id": "p",
+    "text": "b"
+  },
+  "want": [
+    {
+      "part": "table",
+      "head": [
+        [
+          {
+            "text": "Kind"
+          }
+        ],
+        [
+          {
+            "text": "Web"
+          }
+        ]
+      ],
+      "rows": []
+    }
+  ]
+}

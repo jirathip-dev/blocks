@@ -200,6 +200,7 @@ export type Card = {
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 export type Cell = string | number | number[] | Label;
+export type CellAlign = "auto" | "start" | "center" | "end";
 export type Chart = {
     chart: ChartKind;
     currency?: string | null;
@@ -878,8 +879,10 @@ export type Part = {
     spans: Span[];
 } | {
     part: "list";
+    depth?: number | null;
     items: Span[][];
     ordered: boolean;
+    start?: number | null;
 } | {
     part: "quote";
     spans: Span[];
@@ -890,6 +893,11 @@ export type Part = {
     text: string;
 } | {
     part: "rule";
+} | {
+    part: "table";
+    align?: CellAlign[] | null;
+    head: Span[][];
+    rows: Span[][][];
 };
 export type Pattern = "filled" | "email" | "url" | "number";
 export type Peak = {
@@ -1243,9 +1251,12 @@ export type SliderField = {
 export type SortDir = "asc" | "desc";
 export type Span = {
     bold?: boolean | null;
+    check?: boolean | null;
     code?: boolean | null;
+    image?: string | null;
     italic?: boolean | null;
     link?: string | null;
+    strike?: boolean | null;
     text: string;
 };
 export type Stage = {

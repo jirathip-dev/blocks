@@ -1,6 +1,6 @@
 # `prose`
 
-Text as a tree of headings, paragraphs, lists, quotes and code.
+Text as a tree of headings, paragraphs, lists, quotes, code and tables.
 
 The Rust type `Prose`; in TS, `prose(fields: Prose)` from `web/src/gen/builders.ts`.
 

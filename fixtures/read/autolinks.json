@@ -1,0 +1,41 @@
+{
+  "markdown": "See https://blocks.dev/a_b. Or (www.blocks.dev) or <https://x.dev/y> or [https://kept.dev](https://kept.dev), not mid-wordhttps://no.dev",
+  "parts": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "See "
+        },
+        {
+          "link": "https://blocks.dev/a_b",
+          "text": "https://blocks.dev/a_b"
+        },
+        {
+          "text": ". Or ("
+        },
+        {
+          "link": "http://www.blocks.dev",
+          "text": "www.blocks.dev"
+        },
+        {
+          "text": ") or "
+        },
+        {
+          "link": "https://x.dev/y",
+          "text": "https://x.dev/y"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "link": "https://kept.dev",
+          "text": "https://kept.dev"
+        },
+        {
+          "text": ", not mid-wordhttps://no.dev"
+        }
+      ]
+    }
+  ]
+}

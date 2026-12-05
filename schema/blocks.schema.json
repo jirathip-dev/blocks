@@ -1336,6 +1336,22 @@
       ],
       "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, or a toned label; a missing cell is blank."
     },
+    "CellAlign": {
+      "anyOf": [
+        {
+          "enum": [
+            "auto",
+            "start",
+            "center",
+            "end"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Chart": {
       "additionalProperties": true,
       "description": "A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.",
@@ -5741,6 +5757,15 @@
         },
         {
           "properties": {
+            "depth": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
             "items": {
               "items": {
                 "items": {
@@ -5756,6 +5781,14 @@
             "part": {
               "const": "list",
               "type": "string"
+            },
+            "start": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
             }
           },
           "required": [
@@ -5823,6 +5856,47 @@
           },
           "required": [
             "part"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "align": {
+              "items": {
+                "$ref": "#/$defs/CellAlign"
+              },
+              "type": "array"
+            },
+            "head": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/Span"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "part": {
+              "const": "table",
+              "type": "string"
+            },
+            "rows": {
+              "items": {
+                "items": {
+                  "items": {
+                    "$ref": "#/$defs/Span"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "part",
+            "head",
+            "rows"
           ],
           "type": "object"
         }
@@ -6346,7 +6420,7 @@
     },
     "Prose": {
       "additionalProperties": true,
-      "description": "Text as a tree of headings, paragraphs, lists, quotes and code.",
+      "description": "Text as a tree of headings, paragraphs, lists, quotes, code and tables.",
       "properties": {
         "id": {
           "type": [
@@ -8085,9 +8159,21 @@
             "null"
           ]
         },
+        "check": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "code": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -8100,6 +8186,12 @@
         "link": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "strike": {
+          "type": [
+            "boolean",
             "null"
           ]
         },

@@ -1,0 +1,202 @@
+{
+  "markdown": "Release notes\n=============\n\nShipped ~~Friday~~ Monday, see https://blocks.dev/notes.\n\n- [x] Tables\n- [ ] Footnotes\n\n1. Read\n   - pipes\n   - rows\n2. Draw\n\n| Kind | Web | Swift | Desktop | Notes |\n|:-----|:---:|:-----:|:-------:|------:|\n| table | yes | yes | yes | scrolls sideways at 390 inside its own box |\n| image | yes | yes | yes | alt text when it cannot load |\n\n![The sample image](/media/a.png)",
+  "parts": [
+    {
+      "level": 1,
+      "part": "heading",
+      "spans": [
+        {
+          "text": "Release notes"
+        }
+      ]
+    },
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "Shipped "
+        },
+        {
+          "strike": true,
+          "text": "Friday"
+        },
+        {
+          "text": " Monday, see "
+        },
+        {
+          "link": "https://blocks.dev/notes",
+          "text": "https://blocks.dev/notes"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "items": [
+        [
+          {
+            "check": true,
+            "text": ""
+          },
+          {
+            "text": "Tables"
+          }
+        ],
+        [
+          {
+            "check": false,
+            "text": ""
+          },
+          {
+            "text": "Footnotes"
+          }
+        ]
+      ],
+      "ordered": false,
+      "part": "list"
+    },
+    {
+      "items": [
+        [
+          {
+            "text": "Read"
+          }
+        ]
+      ],
+      "ordered": true,
+      "part": "list"
+    },
+    {
+      "depth": 1,
+      "items": [
+        [
+          {
+            "text": "pipes"
+          }
+        ],
+        [
+          {
+            "text": "rows"
+          }
+        ]
+      ],
+      "ordered": false,
+      "part": "list"
+    },
+    {
+      "items": [
+        [
+          {
+            "text": "Draw"
+          }
+        ]
+      ],
+      "ordered": true,
+      "part": "list",
+      "start": 2
+    },
+    {
+      "align": [
+        "start",
+        "center",
+        "center",
+        "center",
+        "end"
+      ],
+      "head": [
+        [
+          {
+            "text": "Kind"
+          }
+        ],
+        [
+          {
+            "text": "Web"
+          }
+        ],
+        [
+          {
+            "text": "Swift"
+          }
+        ],
+        [
+          {
+            "text": "Desktop"
+          }
+        ],
+        [
+          {
+            "text": "Notes"
+          }
+        ]
+      ],
+      "part": "table",
+      "rows": [
+        [
+          [
+            {
+              "text": "table"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "scrolls sideways at 390 inside its own box"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "image"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "alt text when it cannot load"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "part": "para",
+      "spans": [
+        {
+          "image": "/media/a.png",
+          "text": "The sample image"
+        }
+      ]
+    }
+  ]
+}

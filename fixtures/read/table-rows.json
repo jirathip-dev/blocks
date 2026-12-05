@@ -1,0 +1,96 @@
+{
+  "markdown": "Before\n| Name | Qty | Note |\n|:-----|----:|:----:|\n| **pen** | 2 | a \\| b |\n| ink | 10 |\n| too | many | cells | here |\n\nAfter",
+  "parts": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "Before"
+        }
+      ]
+    },
+    {
+      "align": [
+        "start",
+        "end",
+        "center"
+      ],
+      "head": [
+        [
+          {
+            "text": "Name"
+          }
+        ],
+        [
+          {
+            "text": "Qty"
+          }
+        ],
+        [
+          {
+            "text": "Note"
+          }
+        ]
+      ],
+      "part": "table",
+      "rows": [
+        [
+          [
+            {
+              "bold": true,
+              "text": "pen"
+            }
+          ],
+          [
+            {
+              "text": "2"
+            }
+          ],
+          [
+            {
+              "text": "a | b"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "ink"
+            }
+          ],
+          [
+            {
+              "text": "10"
+            }
+          ],
+          []
+        ],
+        [
+          [
+            {
+              "text": "too"
+            }
+          ],
+          [
+            {
+              "text": "many"
+            }
+          ],
+          [
+            {
+              "text": "cells"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "After"
+        }
+      ]
+    }
+  ]
+}

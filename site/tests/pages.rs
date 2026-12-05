@@ -4,6 +4,7 @@ use std::process::Command;
 
 fn build(name: &str) -> PathBuf {
     let out = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
+    fs::remove_dir_all(&out).ok();
     let ok = Command::new(env!("CARGO_BIN_EXE_blocks-site"))
         .arg(&out)
         .status()

@@ -12,9 +12,15 @@ internal struct TextBlock: View {
         Clocked { now in
             let text = Relative.filled(markdown, until: until, at: now)
             let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-            Text((try? AttributedString(markdown: text, options: options)) ?? AttributedString(text))
+            Text((try? AttributedString(markdown: Self.linked(text), options: options)) ?? AttributedString(text))
                 .ui(footnote ? 12 : 16, .regular, look).foregroundStyle(footnote ? look.palette.mute : look.palette.foreground)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private static func linked(_ text: String) -> String {
+        text.replacing(/\[[^\]]+\]\([^)\s]+\)|<[^>\s]+>|`[^`]*`|(https?:\/\/[^\s<]*[^\s<.,;:!?)])/) { match in
+            match.output.1.map { "<\($0)>" } ?? String(match.output.0)
         }
     }
 }

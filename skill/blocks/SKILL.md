@@ -33,7 +33,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`diagram`](kinds/diagram.md): A diagram from its source, with counts and its nodes.
 - [`composer`](kinds/composer.md): A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.
 - [`lines`](kinds/lines.md): Repeating rows of fields with add and remove, running totals and a balance check.
-- [`prose`](kinds/prose.md): Text as a tree of headings, paragraphs, lists, quotes and code.
+- [`prose`](kinds/prose.md): Text as a tree of headings, paragraphs, lists, quotes, code and tables.
 - [`hero`](kinds/hero.md): A page's opening: a title, a line, a picture and its actions.
 - [`media`](kinds/media.md): A picture or a video of a known size.
 - [`nav`](kinds/nav.md): A site's link bar.

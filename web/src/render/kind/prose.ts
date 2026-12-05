@@ -1,20 +1,46 @@
 import type { Append } from "../../core/kind/prose.ts";
-import type { Part, Prose, Span } from "../../gen/types.ts";
+import type { CellAlign, Part, Prose, Span } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 
-const MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"]] as const;
+const MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"], ["s", "strike"]] as const;
 const HEADS = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
+
+const leaf = (s: Span): Node =>
+  s.image != null && linkable(s.image) ? Object.assign(el("img", "pimg"), { src: s.image, alt: s.text, loading: "lazy" }) : document.createTextNode(s.text);
 
 const spans = (ss: Span[]): Node[] =>
   ss.map((s) => {
-    let n: Node = document.createTextNode(s.text);
+    if (s.check != null) return Object.assign(el("input"), { type: "checkbox", checked: s.check, disabled: true });
+    let n = leaf(s);
     for (const [tag, k] of MARKS) if (s[k]) n = h(tag, "", n);
     return s.link != null && linkable(s.link) ? Object.assign(h("a", "", n), { href: s.link }) : n;
   });
 
 type Code = Extract<Part, { part: "code" }>;
+type List = Extract<Part, { part: "list" }>;
+type Table = Extract<Part, { part: "table" }>;
+
+const li = (i: Span[]) => (i[0]?.check != null ? h("li", "task", h("label", "", ...spans(i))) : h("li", "", ...spans(i)));
+
+function list(p: List): HTMLElement {
+  const items = p.items.map(li);
+  const e = p.ordered ? Object.assign(h("ol", "", ...items), p.start != null ? { start: p.start } : {}) : h("ul", "", ...items);
+  if (p.depth) e.dataset["depth"] = String(p.depth);
+  return e;
+}
+
+function cell(tag: "th" | "td", align: CellAlign | undefined, ss: Span[]): HTMLElement {
+  const c = h(tag, "", ...spans(ss));
+  if (align != null && align !== "auto") c.dataset["align"] = align;
+  return c;
+}
+
+function table(p: Table): HTMLElement {
+  const row = (tag: "th" | "td", cells: Span[][]) => h("tr", "", ...cells.map((c, i) => cell(tag, p.align?.[i], c)));
+  return h("div", "ptable", h("table", "", h("thead", "", row("th", p.head)), h("tbody", "", ...p.rows.map((r) => row("td", r)))));
+}
 
 const pre = (p: Code, text: string) => h("pre", "", h("code", p.lang != null ? `lang-${p.lang}` : "", text));
 
@@ -42,11 +68,13 @@ function part(p: Part, key = "", c?: Ctx): HTMLElement {
     case "quote":
       return h("blockquote", "", ...spans(p.spans));
     case "list":
-      return h(p.ordered ? "ol" : "ul", "", ...p.items.map((i) => h("li", "", ...spans(i))));
+      return list(p);
     case "code":
       return code(p, key, c);
     case "rule":
       return el("hr");
+    case "table":
+      return table(p);
   }
 }
 

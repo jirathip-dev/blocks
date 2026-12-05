@@ -44,6 +44,8 @@ export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
 export type Cell = string | number | number[] | Label;
 
+export type CellAlign = "auto" | "start" | "center" | "end";
+
 export type Chart = { chart: ChartKind; currency?: string | null; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
 
 export type ChartFormat = "count" | "money" | "percent";
@@ -244,7 +246,7 @@ export type Paint = { cursor?: TermCursor | null; drop?: number | null; id: stri
 
 export type PaintRow = { at: number; runs: TermRun[] };
 
-export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; items: Span[][]; ordered: boolean } | { part: "quote"; spans: Span[] } | { part: "code"; fold?: number | null; lang?: string | null; text: string } | { part: "rule" };
+export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; depth?: number | null; items: Span[][]; ordered: boolean; start?: number | null } | { part: "quote"; spans: Span[] } | { part: "code"; fold?: number | null; lang?: string | null; text: string } | { part: "rule" } | { part: "table"; align?: CellAlign[] | null; head: Span[][]; rows: Span[][][] };
 
 export type Pattern = "filled" | "email" | "url" | "number";
 
@@ -342,7 +344,7 @@ export type SliderField = { checks?: Check[] | null; doc?: string | null; enable
 
 export type SortDir = "asc" | "desc";
 
-export type Span = { bold?: boolean | null; code?: boolean | null; italic?: boolean | null; link?: string | null; text: string };
+export type Span = { bold?: boolean | null; check?: boolean | null; code?: boolean | null; image?: string | null; italic?: boolean | null; link?: string | null; strike?: boolean | null; text: string };
 
 export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap | null };
 

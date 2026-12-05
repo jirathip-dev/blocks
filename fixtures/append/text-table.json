@@ -1,0 +1,78 @@
+{
+  "why": "text goes on the last span of a table's last cell, the header's when it has no rows",
+  "parts": [
+    {
+      "part": "table",
+      "align": [
+        "start",
+        "end"
+      ],
+      "head": [
+        [
+          {
+            "text": "Kind"
+          }
+        ],
+        [
+          {
+            "text": "Web"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "table"
+            }
+          ],
+          [
+            {
+              "text": "ye"
+            }
+          ]
+        ]
+      ]
+    }
+  ],
+  "op": {
+    "op": "append",
+    "id": "p",
+    "text": "s"
+  },
+  "want": [
+    {
+      "part": "table",
+      "align": [
+        "start",
+        "end"
+      ],
+      "head": [
+        [
+          {
+            "text": "Kind"
+          }
+        ],
+        [
+          {
+            "text": "Web"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "table"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ]
+        ]
+      ]
+    }
+  ]
+}

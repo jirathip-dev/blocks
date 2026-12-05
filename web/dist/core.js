@@ -782,6 +782,10 @@ function fallback2(t) {
 
 // src/core/kind/prose.ts
 var tail = (spans) => spans?.[spans.length - 1];
+var added = (spans, text5) => {
+  const end = tail(spans);
+  return spans && end ? [...spans.slice(0, -1), { ...end, text: end.text + text5 }] : void 0;
+};
 function grow2(parts, op) {
   if (op.keep != null && op.keep > parts.length) return void 0;
   const out = [...parts.slice(0, op.keep ?? parts.length), ...structuredClone(op.parts ?? [])];
@@ -792,10 +796,16 @@ function grow2(parts, op) {
     out[out.length - 1] = { ...last, text: last.text + op.text };
     return out;
   }
-  const spans = last.part === "list" ? last.items[last.items.length - 1] : last.spans;
-  const end = tail(spans);
-  if (!spans || !end) return void 0;
-  const grown = [...spans.slice(0, -1), { ...end, text: end.text + op.text }];
+  if (last.part === "table") {
+    const row2 = last.rows[last.rows.length - 1] ?? last.head;
+    const cell = added(row2[row2.length - 1], op.text);
+    if (!cell) return void 0;
+    const grown2 = [...row2.slice(0, -1), cell];
+    out[out.length - 1] = last.rows.length ? { ...last, rows: [...last.rows.slice(0, -1), grown2] } : { ...last, head: grown2 };
+    return out;
+  }
+  const grown = added(last.part === "list" ? last.items[last.items.length - 1] : last.spans, op.text);
+  if (!grown) return void 0;
   out[out.length - 1] = last.part === "list" ? { ...last, items: [...last.items.slice(0, -1), grown] } : { ...last, spans: grown };
   return out;
 }
@@ -2303,6 +2313,22 @@ var defs = {
       },
       {
         "$ref": "#/$defs/Label"
+      }
+    ]
+  },
+  "CellAlign": {
+    "anyOf": [
+      {
+        "enum": [
+          "auto",
+          "start",
+          "center",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
       }
     ]
   },
@@ -5979,6 +6005,14 @@ var defs = {
       },
       {
         "properties": {
+          "depth": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "items": {
             "items": {
               "items": {
@@ -5994,6 +6028,13 @@ var defs = {
           "part": {
             "const": "list",
             "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [
@@ -6060,6 +6101,47 @@ var defs = {
         },
         "required": [
           "part"
+        ],
+        "type": "object"
+      },
+      {
+        "properties": {
+          "align": {
+            "items": {
+              "$ref": "#/$defs/CellAlign"
+            },
+            "type": "array"
+          },
+          "head": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Span"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "part": {
+            "const": "table",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/Span"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "part",
+          "head",
+          "rows"
         ],
         "type": "object"
       }
@@ -8028,9 +8110,21 @@ var defs = {
           "null"
         ]
       },
+      "check": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "code": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -8043,6 +8137,12 @@ var defs = {
       "link": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "strike": {
+        "type": [
+          "boolean",
           "null"
         ]
       },

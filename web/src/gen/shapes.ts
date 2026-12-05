@@ -1302,6 +1302,22 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "CellAlign": {
+    "anyOf": [
+      {
+        "enum": [
+          "auto",
+          "start",
+          "center",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Chart": {
     "additionalProperties": true,
     "properties": {
@@ -4975,6 +4991,14 @@ export const defs: Record<string, Shape> = {
       },
       {
         "properties": {
+          "depth": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "items": {
             "items": {
               "items": {
@@ -4990,6 +5014,13 @@ export const defs: Record<string, Shape> = {
           "part": {
             "const": "list",
             "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [
@@ -5056,6 +5087,47 @@ export const defs: Record<string, Shape> = {
         },
         "required": [
           "part"
+        ],
+        "type": "object"
+      },
+      {
+        "properties": {
+          "align": {
+            "items": {
+              "$ref": "#/$defs/CellAlign"
+            },
+            "type": "array"
+          },
+          "head": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Span"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "part": {
+            "const": "table",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/Span"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "part",
+          "head",
+          "rows"
         ],
         "type": "object"
       }
@@ -7024,9 +7096,21 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "check": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "code": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -7039,6 +7123,12 @@ export const defs: Record<string, Shape> = {
       "link": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "strike": {
+        "type": [
+          "boolean",
           "null"
         ]
       },

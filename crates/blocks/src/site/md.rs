@@ -17,7 +17,12 @@ pub(super) fn md(s: &str) -> String {
                     esc(body)
                 );
             }
-            let t = links(pairs(pairs(esc(part), "`", '`', "code"), "**", '*', "b"));
+            let t = links(pairs(
+                pairs(pairs(esc(part), "`", '`', "code"), "**", '*', "b"),
+                "~~",
+                '~',
+                "s",
+            ));
             if t.contains('\n') {
                 t.replace('\n', "<br>")
             } else {

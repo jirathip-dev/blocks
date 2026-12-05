@@ -2,8 +2,6 @@
   "markdown": "- one\n- two\n  - nested\n\n1. first\n2) second\ncontinued",
   "parts": [
     {
-      "part": "list",
-      "ordered": false,
       "items": [
         [
           {
@@ -14,17 +12,24 @@
           {
             "text": "two"
           }
-        ],
+        ]
+      ],
+      "ordered": false,
+      "part": "list"
+    },
+    {
+      "depth": 1,
+      "items": [
         [
           {
             "text": "nested"
           }
         ]
-      ]
+      ],
+      "ordered": false,
+      "part": "list"
     },
     {
-      "part": "list",
-      "ordered": true,
       "items": [
         [
           {
@@ -36,7 +41,9 @@
             "text": "second continued"
           }
         ]
-      ]
+      ],
+      "ordered": true,
+      "part": "list"
     }
   ]
 }

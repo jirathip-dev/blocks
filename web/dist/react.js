@@ -29,9 +29,9 @@ function path(n, id) {
   return null;
 }
 function stay(n, grabbed) {
-  for (const [slot, list3] of Object.entries(n.slots ?? {})) {
-    const i = list3.findIndex((k) => k.id === grabbed);
-    if (i >= 0) return move(grabbed, n.id, slot, list3[i + 1]?.id ?? null);
+  for (const [slot, list4] of Object.entries(n.slots ?? {})) {
+    const i = list4.findIndex((k) => k.id === grabbed);
+    if (i >= 0) return move(grabbed, n.id, slot, list4[i + 1]?.id ?? null);
   }
   for (const k of kids(n)) {
     const s = stay(k, grabbed);
@@ -345,10 +345,10 @@ function rules(tree, slots, name) {
     says: (_, __, c) => c.edit === "swap" ? `swapped with ${name(c.b)}` : c.edit === "move" ? `${c.before ? `before ${name(c.before)}` : "last"} in ${c.slot} of ${name(c.into)}` : c.place
   };
 }
-function wire(list3, tree, size, o, refuse, done) {
+function wire(list4, tree, size, o, refuse, done) {
   const nodes2 = read(tree);
   const name = (id) => nodes2.find(([n]) => n.id === id)?.[0].label ?? id;
-  const rows2 = new Map(Array.from(list3.children).flatMap((e) => e instanceof HTMLElement && e.dataset["id"] ? [[e.dataset["id"], e]] : []));
+  const rows2 = new Map(Array.from(list4.children).flatMap((e) => e instanceof HTMLElement && e.dataset["id"] ? [[e.dataset["id"], e]] : []));
   const r = rules(tree, o.slots, name);
   let out2 = null;
   const deliver = async (e) => {
@@ -376,7 +376,7 @@ function wire(list3, tree, size, o, refuse, done) {
     me.style.transform = `translateY(${at2.offsetTop + (at2.dataset["drop"] === "after" ? at2.offsetHeight : 0) - me.offsetTop}px)`;
   };
   const esc = (e) => e.key === "Escape" && !e.defaultPrevented && done();
-  list3.addEventListener("keydown", esc);
+  list4.addEventListener("keydown", esc);
   const added = [];
   for (const [n, depth] of nodes2) {
     const row5 = rows2.get(n.id);
@@ -396,7 +396,7 @@ function wire(list3, tree, size, o, refuse, done) {
     added.push(...Array.from(row5.children).slice(mine));
   }
   return () => {
-    list3.removeEventListener("keydown", esc);
+    list4.removeEventListener("keydown", esc);
     added.forEach((x) => x.remove());
     for (const x of rows2.values()) x.style.transform = "";
   };
@@ -1001,10 +1001,10 @@ function Scan({ x, c, attrs }) {
     go2(r);
   };
   const named4 = (k, name, f) => btn(w(k), "", void 0, void 0, { "aria-label": `${w(k)}: ${name}`, onClick: f }, off);
-  const list3 = rows2.map((r) => item(scanLine(r, w), r, w, drop, go2, kept2.current ? [named4("editPages", r.name, () => open2(true))] : []));
+  const list4 = rows2.map((r) => item(scanLine(r, w), r, w, drop, go2, kept2.current ? [named4("editPages", r.name, () => open2(true))] : []));
   const again = rows2.length ? "rescan" : "scan";
   const group2 = { role: "group", "data-field": x.name, "aria-label": label2, "aria-invalid": attrs["aria-invalid"] };
-  return h("div", "fu", group2, x.error ? h("span", "fe", null, x.error) : null, list3.length ? h("ul", "fuf", null, ...list3) : null, h("div", "fub", null, named4(again, label2, () => open2(false)), h("span", "fuh", null, scanHint(x, w, !off))));
+  return h("div", "fu", group2, x.error ? h("span", "fe", null, x.error) : null, list4.length ? h("ul", "fuf", null, ...list4) : null, h("div", "fub", null, named4(again, label2, () => open2(false)), h("span", "fuh", null, scanHint(x, w, !off))));
 }
 var scan = {
   row: " up",
@@ -2417,7 +2417,7 @@ function read3(v) {
   const k = keys3[0] ?? "";
   const a = v[k];
   const one = (x) => x === void 0 ? UNKNOWN : { [k]: x };
-  const list3 = (n) => {
+  const list4 = (n) => {
     if (!Array.isArray(a) || n !== void 0 && a.length !== n) return UNKNOWN;
     const xs = a.map(read3);
     return xs.includes(void 0) ? UNKNOWN : { [k]: xs };
@@ -2425,8 +2425,8 @@ function read3(v) {
   if (keys3.length !== 1) return UNKNOWN;
   if (k === "get") return typeof a === "string" ? v : UNKNOWN;
   if (k === "not" || k === "len") return one(read3(a));
-  if (k === "all" || k === "any" || k === "cat") return list3();
-  if (own(PAIRS, k)) return list3(PAIRS[k]);
+  if (k === "all" || k === "any" || k === "cat") return list4();
+  if (own(PAIRS, k)) return list4(PAIRS[k]);
   if (k === "is" && rec3(a) && typeof a["pattern"] === "string" && "value" in a) {
     const x = read3(a["value"]);
     return x === void 0 ? UNKNOWN : { is: { value: x, pattern: a["pattern"] } };
@@ -2629,12 +2629,25 @@ function pages({ b, hooks: hooks4 }) {
 
 // react/src/kinds/prose.ts
 import { linkable as linkable9 } from "./core.js";
-var MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"]];
+var MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"], ["s", "strike"]];
+var leaf = (s) => s.image != null && linkable9(s.image) ? h("img", "pimg", { src: s.image, alt: s.text, loading: "lazy" }) : s.text;
 var spans = (ss) => ss.map((s) => {
-  let n = s.text;
+  if (s.check != null) return h("input", "", { type: "checkbox", checked: s.check, disabled: true, readOnly: true });
+  let n = leaf(s);
   for (const [tag, k] of MARKS) if (s[k]) n = h(tag, "", null, n);
   return s.link != null && linkable9(s.link) ? h("a", "", { href: s.link }, n) : n;
 });
+var li = (i) => i[0]?.check != null ? h("li", "task", null, h("label", "", null, ...spans(i))) : h("li", "", null, ...spans(i));
+function list3(p) {
+  const depth = p.depth ? { "data-depth": String(p.depth) } : null;
+  const start2 = p.ordered && p.start != null ? { start: p.start } : null;
+  return h(p.ordered ? "ol" : "ul", "", { ...start2, ...depth }, ...p.items.map(li));
+}
+var cell = (tag, align, ss) => h(tag, "", align != null && align !== "auto" ? { "data-align": align } : null, ...spans(ss));
+function table(p) {
+  const row5 = (tag, cells) => h("tr", "", null, ...cells.map((c, i) => cell(tag, p.align?.[i], c)));
+  return h("div", "ptable", null, h("table", "", null, h("thead", "", null, row5("th", p.head)), h("tbody", "", null, ...p.rows.map((r) => row5("td", r)))));
+}
 var pre = (p, text4, attrs) => h("pre", "", attrs, h("code", p.lang != null ? `lang-${p.lang}` : "", null, text4));
 function code(p) {
   const lines = p.text.split("\n");
@@ -2653,7 +2666,9 @@ function part2(p) {
     case "quote":
       return h("blockquote", "", null, ...spans(p.spans));
     case "list":
-      return h(p.ordered ? "ol" : "ul", "", null, ...p.items.map((i) => h("li", "", null, ...spans(i))));
+      return list3(p);
+    case "table":
+      return table(p);
     case "code":
       return code(p);
     case "rule":
@@ -3089,7 +3104,7 @@ function sidebar({ b, hooks: hooks4 }) {
         "sdgr",
         { "aria-labelledby": g.title ? `${id}-t${gi}` : void 0 },
         g.title ? h("h3", "sdgt", { id: `${id}-t${gi}` }, g.title) : null,
-        h("ul", "", null, ...g.links.map((l, li) => h("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li}`) : [link2(l, false)])))
+        h("ul", "", null, ...g.links.map((l, li2) => h("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li2}`) : [link2(l, false)])))
       )
     ] : []
   );
@@ -3144,14 +3159,14 @@ function stage(s, i, n, at2, cx) {
   const x = url2 ? h("a", cls, { ...own3, ...out(url2) }, ...kids3) : h("div", cls, { ...own3, ...pressed }, ...kids3);
   return h("li", `spi ${state3}`, { "aria-current": i === at2 ? "step" : void 0 }, x);
 }
-function dots(list3, at2) {
-  const n = list3.length;
-  const cur = list3[at2];
+function dots(list4, at2) {
+  const n = list4.length;
+  const cur = list4[at2];
   const dot = (s, i) => {
     const state3 = ["done", "now", "todo"][Math.sign(i - at2) + 1] ?? "todo";
     return h("li", state3, { "aria-label": `Step ${i + 1} of ${n}: ${s.label}, ${WORD[state3]}`, "aria-current": i === at2 ? "step" : void 0 });
   };
-  return h("ol", "spo", { "aria-label": cur ? `Step ${at2 + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list3.map(dot));
+  return h("ol", "spo", { "aria-label": cur ? `Step ${at2 + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list4.map(dot));
 }
 function bar2(r) {
   const v = Math.max(0, Math.min(100, Math.round(r.value)));
@@ -3161,19 +3176,19 @@ function bar2(r) {
 }
 function steps({ b, hooks: hooks4 }) {
   const cx = useContext24(Cx);
-  const list3 = b.steps ?? [];
+  const list4 = b.steps ?? [];
   const bars = b.bars ?? [];
-  const n = list3.length;
+  const n = list4.length;
   const end = b.done ? n : -1;
-  const at2 = b.current != null ? list3.findIndex((s) => s.id === b.current) : end;
+  const at2 = b.current != null ? list4.findIndex((s) => s.id === b.current) : end;
   if (n ? at2 < 0 : !bars.length) return createElement16(Fallen, { b });
   const title = b.title ? h("div", "sh as-section-label", null, b.title) : null;
   if (!n) return h("div", "pg", hooks4, title, h("div", bars.length > 1 ? "pgl rows" : "pgl", null, ...bars.map(bar2)));
-  if (b.style === "dots") return h("div", "spd", hooks4, title, dots(list3, at2));
-  const cur = list3[at2];
+  if (b.style === "dots") return h("div", "spd", hooks4, title, dots(list4, at2));
+  const cur = list4[at2];
   const tail = cur?.sub ? ` \xB7 ${cur.sub}` : "";
   const x = cur ? [h("b", "", null, cur.label), h("span", "m", null, `step ${at2 + 1} of ${n}${tail}`)] : [h("b", "", null, "All done"), h("span", "m", null, `${n} of ${n}`)];
-  return h("div", "sp", hooks4, title, h("ol", "spl", null, ...list3.map((s, i) => stage(s, i, n, at2, cx))), h("div", "spx", { "aria-hidden": "true" }, ...x));
+  return h("div", "sp", hooks4, title, h("ol", "spl", null, ...list4.map((s, i) => stage(s, i, n, at2, cx))), h("div", "spx", { "aria-hidden": "true" }, ...x));
 }
 
 // react/src/kinds/table.ts
@@ -3412,7 +3427,7 @@ var pk = (p) => `${p.row}
 ${p.col}`;
 var isIds = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 var isEdit = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
-function cell(tag, c, part3, kids3, blank2, attrs = {}) {
+function cell2(tag, c, part3, kids3, blank2, attrs = {}) {
   const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part3}${c.width ? " w" : ""}${blank2 ? " nil" : ""}`;
   return h(tag, cls, { "data-l": c.label, ...attrs, style: c.width ? { "--w": `${c.width}ch` } : void 0 }, ...kids3);
 }
@@ -3489,7 +3504,7 @@ function head3(v, d2) {
     const label2 = [h("span", "", null, x.label), u ? h("span", "tbu", null, u) : null, h("i", "", null, on === "asc" ? "\u2191" : on === "desc" ? "\u2193" : "")];
     const cycle = () => v.st.sort = on === "desc" ? null : { by: x.id, dir: on === "asc" ? "desc" : "asc" };
     const kids3 = x.sort === false ? label2 : [h("button", "tsh", { type: "button", ...go(v, cycle) }, ...label2)];
-    return cell("th", x, "meta", kids3, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : void 0 });
+    return cell2("th", x, "meta", kids3, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : void 0 });
   });
   return h("thead", "", null, h("tr", "", null, d2.handles ? h("th", "tbg", null) : null, d2.pick ? h("th", "tbc", null, every(v, d2)) : null, ...ths));
 }
@@ -3562,7 +3577,7 @@ function group(v, d2, i) {
   const tds = d2.cols.map((x, j) => {
     const sub = j > 0 && x.total && x.total !== "count" ? total(x, items) : null;
     const wait = sub && cellRole(v.b, x) === "app" && items.some((it) => waits3(v, it));
-    return cell("td", x, d2.role[j] ?? "meta", j === 0 ? [shown2(x, r.cells[x.id]), h("span", "tbgn", null, String(items.length))] : sub ? [sub[1]] : [], j > 0 && !sub, { className: wait ? "wait" : void 0 });
+    return cell2("td", x, d2.role[j] ?? "meta", j === 0 ? [shown2(x, r.cells[x.id]), h("span", "tbgn", null, String(items.length))] : sub ? [sub[1]] : [], j > 0 && !sub, { className: wait ? "wait" : void 0 });
   });
   return h("tr", "grp", { key: r.id, "data-id": r.id }, d2.handles ? grip(v, r) : null, d2.pick ? h("td", "tbc", null) : null, ...tds);
 }
@@ -3593,7 +3608,7 @@ ${pk(p)}`) ? "bad" : ""].filter(Boolean).join(" ");
       "aria-description": k === "fx" ? "worked out" : void 0,
       "aria-busy": out2 ? "true" : void 0
     };
-    return cell("td", x, d2.role[i] ?? "meta", [...typed2 ? [h("span", "tbf", null, ...kids3)] : kids3, ...ing ? input2(v, r, x, false) : []], c === void 0, attrs);
+    return cell2("td", x, d2.role[i] ?? "meta", [...typed2 ? [h("span", "tbf", null, ...kids3)] : kids3, ...ing ? input2(v, r, x, false) : []], c === void 0, attrs);
   });
   const edit2 = d2.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named2(b, r)}`, ...go(v, () => st.sheet = r.id) }, "\u203A")) : null;
   const pick2 = d2.pick ? h("td", "tbc", null, tick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
@@ -3616,7 +3631,7 @@ function foot(v, d2) {
     const i = j + 1;
     const t = total(x, d2.items);
     const part3 = d2.role[i] === "title" ? "meta" : d2.role[i] ?? "meta";
-    return cell("td", x, part3, t ? [...t[0] ? [h("span", "agg", null, t[0]), " "] : [], t[1]] : [], !t, { className: t && wait && cellRole(v.b, x) === "app" ? "wait" : void 0 });
+    return cell2("td", x, part3, t ? [...t[0] ? [h("span", "agg", null, t[0]), " "] : [], t[1]] : [], !t, { className: t && wait && cellRole(v.b, x) === "app" ? "wait" : void 0 });
   });
   return h("tfoot", "", null, h("tr", "", null, d2.handles ? h("td", "tbg", null) : null, d2.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, "Total"), ...tds));
 }
@@ -3732,7 +3747,7 @@ var init = (b) => ({
   bad: /* @__PURE__ */ new Set(),
   fields: /* @__PURE__ */ new Map()
 });
-function table({ b, hooks: hooks4 }) {
+function table2({ b, hooks: hooks4 }) {
   const cx = useContext25(Cx);
   const live3 = useRef19(cx);
   live3.current = cx;
@@ -4118,7 +4133,7 @@ function web({ b, hooks: hooks4 }) {
 }
 
 // react/src/gen/views.ts
-var views3 = { button, card, chips, choice, composer, config, diagram, diff, editor, form, hero, images, import: import_, list: list2, media: media2, message, modal: modal2, nav, pages, prose, row: row2, run, scene, screen, secret: secret2, section, sheet: modal2, sidebar, stat, steps, table, text: text3, timeline: timeline2, tool, web };
+var views3 = { button, card, chips, choice, composer, config, diagram, diff, editor, form, hero, images, import: import_, list: list2, media: media2, message, modal: modal2, nav, pages, prose, row: row2, run, scene, screen, secret: secret2, section, sheet: modal2, sidebar, stat, steps, table: table2, text: text3, timeline: timeline2, tool, web };
 
 // react/src/island.ts
 import { createElement as createElement17, Suspense, useContext as useContext28, useLayoutEffect as useLayoutEffect11, useState as useState17 } from "react";

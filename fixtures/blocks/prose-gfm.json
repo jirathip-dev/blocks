@@ -1,0 +1,203 @@
+{
+  "type": "prose",
+  "id": "gfm",
+  "parts": [
+    {
+      "part": "heading",
+      "level": 1,
+      "spans": [
+        {
+          "text": "Release notes"
+        }
+      ]
+    },
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "Shipped "
+        },
+        {
+          "text": "Friday",
+          "strike": true
+        },
+        {
+          "text": " Monday, see "
+        },
+        {
+          "text": "https://blocks.dev/notes",
+          "link": "https://blocks.dev/notes"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "part": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "",
+            "check": true
+          },
+          {
+            "text": "Tables"
+          }
+        ],
+        [
+          {
+            "text": "",
+            "check": false
+          },
+          {
+            "text": "Footnotes"
+          }
+        ]
+      ]
+    },
+    {
+      "part": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Read"
+          }
+        ]
+      ]
+    },
+    {
+      "part": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "pipes"
+          }
+        ],
+        [
+          {
+            "text": "rows"
+          }
+        ]
+      ],
+      "depth": 1
+    },
+    {
+      "part": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Draw"
+          }
+        ]
+      ],
+      "start": 2
+    },
+    {
+      "part": "table",
+      "align": [
+        "start",
+        "center",
+        "center",
+        "center",
+        "end"
+      ],
+      "head": [
+        [
+          {
+            "text": "Kind"
+          }
+        ],
+        [
+          {
+            "text": "Web"
+          }
+        ],
+        [
+          {
+            "text": "Swift"
+          }
+        ],
+        [
+          {
+            "text": "Desktop"
+          }
+        ],
+        [
+          {
+            "text": "Notes"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "table"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "scrolls sideways at 390 inside its own box"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "image"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "yes"
+            }
+          ],
+          [
+            {
+              "text": "alt text when it cannot load"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "The sample image",
+          "image": "/media/a.png"
+        }
+      ]
+    }
+  ]
+}

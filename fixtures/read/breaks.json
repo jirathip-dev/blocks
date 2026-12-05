@@ -1,0 +1,13 @@
+{
+  "markdown": "two spaces  \nback slash\\\nsoft\nwrap",
+  "parts": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "two spaces\nback slash\nsoft wrap"
+        }
+      ]
+    }
+  ]
+}

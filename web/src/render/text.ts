@@ -14,7 +14,7 @@ export function md(s: unknown, refs = false): string {
     .map((part, i) =>
       i % 2
         ? `<div class=cb><pre>${esc(part.replace(/\n$/, ""))}</pre><button type=button class=cpy><span>copy</span></button></div>`
-        : esc(part).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(link, a).replace(/\n/g, "<br>"),
+        : esc(part).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/~~([^~]+)~~/g, "<s>$1</s>").replace(link, a).replace(/\n/g, "<br>"),
     )
     .join("");
 }
