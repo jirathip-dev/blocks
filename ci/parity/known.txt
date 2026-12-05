@@ -16,11 +16,9 @@ html island size #492
 html modal locale #492
 html pages fallback #492
 html row accessory #492
-html row button #466
 html row changed #492
 html row handle #492
 html row lifted #492
-html row menu #466
 html run until #492
 html scene load #492
 html scene repos #492
@@ -68,11 +66,9 @@ react list more #492
 react modal locale #492
 react pages fallback #492
 react row accessory #492
-react row button #466
 react row changed #492
 react row handle #492
 react row lifted #492
-react row menu #466
 react run until #492
 react scene load #492
 react scene repos #492

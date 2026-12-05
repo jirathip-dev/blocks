@@ -2,6 +2,7 @@ use serde_json::Value;
 
 mod rounds;
 
+use crate::site::menu::{menu, On};
 use crate::site::write::{badge, get, list, on, sends, shown, ticked, toned, Go, W};
 
 fn figure(w: &mut W<'_>, f: &Value) {
@@ -53,6 +54,23 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
     if let Some(v) = b.get("value").filter(|v| !v.is_null()) {
         ticked(w, "span", "rv b-row__value", Some(v));
     }
+    trail(w, b);
+}
+
+fn trail(w: &mut W<'_>, b: &Value) {
+    let button = b.get("button").filter(|a| a.is_object());
+    let acts = list(b, "menu");
+    if button.is_none() && acts.is_empty() {
+        return;
+    }
+    w.open("span", "rb b-row__trail", &[]);
+    if let Some(a) = button {
+        let cls = if get(a, "tone") == Some("bad") { "bad" } else { "" };
+        w.act(a, cls, b.get("id"), &[]);
+    }
+    let said = format!("More {}", shown(b.get("title"))).trim().to_owned();
+    menu(w, "menu", "⋯", acts, "", &On { block: b.get("id"), said: Some(&said) });
+    w.close("span");
 }
 
 pub(super) fn classes(b: &Value) -> String {

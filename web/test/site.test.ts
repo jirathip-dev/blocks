@@ -51,7 +51,7 @@ test("the static page draws a table with more as the rows it has: no loading row
   ok(!html.includes("tbmo") && !html.includes("loaded"), html);
 });
 
-const OPENED = { "screen-menus": ["Settings", "Lights, reflectors and every lamp fitted to the trailer"] };
+const OPENED = { "screen-menus": ["Settings", "Lights, reflectors and every lamp fitted to the trailer⋯Move upMove down"] };
 
 test("site and render give the same element per kind: tag, classes, hooks, role, name and text", async () => {
   const { page, close } = await open({ page: "<!doctype html><body>" });

@@ -1,6 +1,6 @@
 import { deepStrictEqual, notDeepStrictEqual, ok, strictEqual } from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -13,9 +13,10 @@ const out = mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "men
 const SIZES = ["390x844", "1440x900"];
 const ENTRIES = ["Settings", "Install app", "Sign out"];
 
-const shoot = (adapter, script, size = "390x844") => {
+const steps = (script) => at(`../../fixtures/menu/${script}.steps.json`);
+const shoot = (adapter, script, size = "390x844", path = steps(script)) => {
   const dir = join(out, `${adapter}-${script}-${size}`);
-  const r = spawnSync(process.execPath, ["--no-warnings", at("../shot/cli.ts"), "--screen", at("../../fixtures/blocks/screen-menus.json"), "--script", at(`../../fixtures/menu/${script}.steps.json`), "--adapter", adapter, "--size", size, "--out", dir], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, ["--no-warnings", at("../shot/cli.ts"), "--screen", at("../../fixtures/blocks/screen-menus.json"), "--script", path, "--adapter", adapter, "--size", size, "--out", dir], { encoding: "utf8" });
   strictEqual(r.status, 0, r.stderr);
   return { dir, report: JSON.parse(readFileSync(join(dir, "report.json"), "utf8")) };
 };
@@ -84,7 +85,7 @@ test("each entry sends its own action or tap, and the menu is closed before it r
   strictEqual(await p.evaluate(() => document.activeElement.dataset.menu), "Account");
   await p.click("[data-menu=Account]");
   await p.click("[role=menuitem] >> text=Settings");
-  deepStrictEqual(await p.evaluate(() => window.sent), [{ action: "install", values: undefined, confirm: undefined }, { tap: { open: "/screens/settings" } }]);
+  deepStrictEqual(await p.evaluate(() => window.sent), [{ action: "install", block: undefined, values: undefined, confirm: undefined }, { tap: { open: "/screens/settings" } }]);
   await p.close();
 });
 
@@ -95,7 +96,9 @@ test("the static page's menu opens with no script, its entries posting their for
   await p.click("[data-menu=Account]");
   strictEqual(await open(p), true);
   deepStrictEqual(await items(p), ENTRIES);
-  deepStrictEqual(await p.$$eval("[role=menu] button[role=menuitem]", (xs) => xs.map((x) => [x.type, x.getAttribute("data-action"), document.getElementById(x.getAttribute("form"))?.querySelector("[name=_action]").value])), [["submit", "install", "install"], ["submit", "sign-out", "sign-out"]]);
+  deepStrictEqual(await p.$$eval(".tabh [role=menu] button[role=menuitem]", (xs) => xs.map((x) => [x.type, x.getAttribute("data-action"), document.getElementById(x.getAttribute("form"))?.querySelector("[name=_action]").value])), [["submit", "install", "install"], ["submit", "sign-out", "sign-out"]]);
+  const posts = (sel) => p.$$eval(sel, (xs) => xs.map((x) => [x.textContent, ...["_block", "_action"].map((n) => document.getElementById(x.getAttribute("form"))?.querySelector(`[name=${n}]`).value)]));
+  deepStrictEqual(await posts(".b-row__trail > button[type=submit], .b-row__trail [role=menuitem]"), [["Remove", "brakes", "drop"], ["Move up", "brakes", "up"], ["Move down", "brakes", "down"], ["Move up", "lights", "up"], ["Move down", "lights", "down"]]);
   await p.close();
 });
 
@@ -109,19 +112,62 @@ test("blocks-shot opens the Account menu and shoots it closed and open, at 390 a
     }
 });
 
-test("blocks-shot picks Install app from the Account menu in HTML and React and sends what pick.sent.json names first", () => {
-  const want = JSON.parse(read("../../fixtures/menu/pick.sent.json"))[0];
+test("blocks-shot picks Install app from the Account menu and Move down from a row's in HTML and React, sending what pick.sent.json names first", () => {
+  const want = JSON.parse(read("../../fixtures/menu/pick.sent.json")).slice(0, 2);
   for (const adapter of ["html", "react"]) {
     const { report } = shoot(adapter, "pick");
-    deepStrictEqual(report.sent.map((s) => ({ screen: s.screen, action: s.action, ...(s.block ? { block: s.block } : {}) })), [want], adapter);
+    deepStrictEqual(report.sent.map((s) => ({ screen: s.screen, ...(s.block ? { block: s.block } : {}), action: s.action })), want, adapter);
     ok(!report.dropped.some((d) => d.startsWith("tap menus")), `${adapter}: ${JSON.stringify(report.dropped)}`);
   }
 });
 
-test("a row's, a card's and a chip's menu tap and a key step are still dropped in HTML and React until their slices play them", () => {
+test("a card's and a chip's menu tap and a key step are still dropped in HTML and React until their slices play them", () => {
+  const path = join(out, "keys.steps.json");
+  writeFileSync(path, JSON.stringify(JSON.parse(readFileSync(steps("keys"), "utf8")).filter((s) => s.tap?.id !== "brakes")));
   for (const adapter of ["html", "react"]) {
-    const { report } = shoot(adapter, "keys");
-    for (const d of ["tap brakes menu menu", "tap pack menu menu", "key ArrowDown", "key Enter", "key s", "key Escape"]) ok(report.dropped.includes(d), `${adapter}: ${d} in ${JSON.stringify(report.dropped)}`);
+    const { report } = shoot(adapter, "keys", "390x844", path);
+    for (const d of ["tap pack menu menu", "key ArrowDown", "key Enter", "key s", "key Escape"]) ok(report.dropped.includes(d), `${adapter}: ${d} in ${JSON.stringify(report.dropped)}`);
     deepStrictEqual(report.sent, [], adapter);
+  }
+});
+
+test("a row draws its button then its menu at its end, before a reorder handle; each sends on the row and never taps it", async () => {
+  const p = await drawn("390x844");
+  const rows = await p.$$eval(".b-list .b-row", (xs) => xs.map((x) => [x.dataset.id, x.tagName, Array.from(x.querySelector(".b-row__trail")?.children ?? []).map((c) => c.getAttribute("aria-label") ?? c.textContent)]));
+  deepStrictEqual(rows, [
+    ["brakes", "DIV", ["Remove", "More Brakes", "More Brakes"]],
+    ["lights", "DIV", ["More Lights, reflectors and every lamp fitted to the trailer", "More Lights, reflectors and every lamp fitted to the trailer"]],
+  ]);
+  await p.click("[data-id=brakes] >> text=Remove");
+  await p.click("[data-id=lights] [data-menu=menu]");
+  strictEqual(await p.$eval("[data-id=lights] [role=menu]", (m) => m.matches(":popover-open")), true);
+  strictEqual(await p.$eval("[data-id=brakes] [role=menu]", (m) => m.matches(":popover-open")), false);
+  await p.click("[data-id=lights] [role=menuitem] >> text=Move up");
+  deepStrictEqual(await p.evaluate(() => window.sent), [
+    { action: "drop", block: "brakes", values: {}, confirm: { title: "Remove Brakes?", destructive: true } },
+    { action: "up", block: "lights", values: undefined, confirm: undefined },
+  ]);
+  await p.evaluate(async () => {
+    const url = "/blocks.js";
+    const B = await import(url);
+    const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} } };
+    const list = { type: "list", id: "l", reorder: { action: "order", name: "ids" }, rows: [{ type: "row", id: "a", title: "A", handle: true, button: { label: "Remove", action: "drop" } }] };
+    document.body.replaceChildren(B.render(list, ctx));
+  });
+  deepStrictEqual(await p.$eval("[data-id=a]", (r) => Array.from(r.children).map((c) => c.className)), ["rm", "rb b-row__trail", "b-hd"]);
+  await p.close();
+});
+
+test("blocks-shot taps a row's button in HTML and React and sends its action on the row", () => {
+  const screen = join(out, "button.json");
+  const steps = join(out, "button.steps.json");
+  writeFileSync(screen, JSON.stringify({ type: "screen", id: "s", title: "S", blocks: [{ type: "list", id: "l", rows: [{ type: "row", id: "a", title: "A", button: { label: "Add", action: "add" } }] }] }));
+  writeFileSync(steps, JSON.stringify([{ tap: { id: "a" } }]));
+  for (const adapter of ["html", "react"]) {
+    const dir = join(out, `${adapter}-button`);
+    const r = spawnSync(process.execPath, ["--no-warnings", at("../shot/cli.ts"), "--screen", screen, "--script", steps, "--adapter", adapter, "--out", dir], { encoding: "utf8" });
+    strictEqual(r.status, 0, r.stderr);
+    const report = JSON.parse(readFileSync(join(dir, "report.json"), "utf8"));
+    deepStrictEqual(report.sent.map((s) => [s.screen, s.block, s.action]), [["s", "a", "add"]], adapter);
   }
 });

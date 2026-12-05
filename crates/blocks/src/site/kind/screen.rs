@@ -1,7 +1,7 @@
 use serde_json::Value;
 
 use super::kids;
-use crate::site::menu::menu;
+use crate::site::menu::{menu, On};
 use crate::site::write::{get, list, shown, W};
 use crate::tree::columns;
 
@@ -14,7 +14,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         match a.get("menu").and_then(Value::as_array) {
             Some(acts) => {
                 let label = shown(a.get("label"));
-                menu(w, &label, &label, acts, "b-screen__actions");
+                menu(w, &label, &label, acts, "b-screen__actions", &On { block: None, said: None });
             }
             None => w.act(a, "b-screen__actions", None, &[]),
         }

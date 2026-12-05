@@ -2644,86 +2644,10 @@ function prose({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/row.ts
-import { useContext as useContext16, useRef as useRef15, useState as useState13 } from "react";
-function round2(d2, now2, cx) {
-  const tap = now2 ? null : d2.tap ?? null;
-  const url2 = urlOf(tap);
-  const parts2 = [h("span", "rdn", null, d2.name), h("span", "rdu", null, d2.summary ?? ""), d2.since ? h("span", "rdt", null, ticked({ since: d2.since }, cx)) : null, tap ? h("span", "rc", null, "\u203A") : null];
-  const pressed = tap && { "data-action": sends(tap), ...press(() => cx.tap(tap)) };
-  const l = url2 ? h("a", "rdl tap", out(url2), ...parts2) : h("div", tap ? "rdl tap" : "rdl", pressed || null, ...parts2);
-  const links = d2.links ?? [];
-  const lines = d2.lane?.lines ?? [];
-  const line = (t, i) => d2.state === "working" && i === lines.length - 1 ? h("div", "live", null, `\u258D ${t}`) : h("div", "", null, t);
-  const lane2 = d2.lane ? [h("div", "rdh", null, [d2.lane.name, d2.lane.harness, d2.lane.model, d2.lane.host].filter(Boolean).join(" \xB7 ")), h("div", "rdo", null, ...lines.map(line))] : [];
-  const link3 = links.map((k) => btn(k.label, "", urlOf(k.tap), sends(k.tap), { onClick: urlOf(k.tap) ? void 0 : () => cx.tap(k.tap) }));
-  const body2 = now2 && (d2.lane || d2.blocks?.length || links.length) ? h("div", "rdb", null, ...lane2, ...kids2(d2.blocks), links.length ? h("div", "rdk", null, ...link3) : null) : null;
-  return h("li", `rd ${d2.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d2.state }), h("div", "rdx", null, l, body2));
-}
-function row2({ b, hooks: hooks4 }) {
-  const cx = useContext16(Cx);
-  const tile = useContext16(Tiles).includes(b) ? " as-surface" : "";
-  const [flip, setFlip] = useState13(false);
-  const x0 = useRef15(0);
-  const toggle2 = () => setFlip((f) => !f);
-  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
-  const rounds = b.rounds ?? [];
-  const last = rounds[rounds.length - 1];
-  const open2 = last !== void 0 && last.state === "needs" !== flip;
-  const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
-  const badge2 = b.badge ? [" ", h("span", `tag b-row__badge ${b.badge.tone ?? ""}`, null, ticked(b.badge.text, cx))] : [];
-  const main = h("span", "rm", null, h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge2, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked(sub.text, cx)) : null);
-  const parts2 = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null];
-  const id = { "data-id": b.id ?? "" };
-  if (last) {
-    const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open2), ...press(toggle2) }, ...parts2, h("span", "rc", null, "\u203A"));
-    return h("div", `rr${open2 ? " open" : ""}`, hooks4, r, open2 ? h("ol", "rds", null, ...rounds.map((d2) => round2(d2, d2 === last, cx))) : null);
-  }
-  const url2 = urlOf(b.tap);
-  const swipe2 = b.swipe ?? [];
-  const tapped = !url2 && (b.tap != null || swipe2.length > 0);
-  const own3 = { ...id, ...tapped ? { "data-action": sends(b.tap), ...press(() => b.tap ? cx.tap(b.tap) : toggle2()) } : null };
-  const rc = url2 || tapped ? `${cls} tap` : cls;
-  if (!swipe2.length) return url2 ? h("a", `${rc}${tile}`, { ...hooks4, ...own3, ...out(url2) }, ...parts2) : h("div", `${rc}${tile}`, { ...hooks4, ...own3 }, ...parts2);
-  const touch = { onTouchStart: (e) => x0.current = e.touches[0]?.clientX ?? x0.current, onTouchEnd: (e) => x0.current - (e.changedTouches[0]?.clientX ?? x0.current) > 40 && !flip && toggle2() };
-  const go2 = (s) => () => void cx.act({ action: s.action ?? "", block: b.id, values: s.values ?? {}, confirm: s.confirm });
-  const bar6 = h("div", "ra b-row__actions", { hidden: !flip }, ...swipe2.map((s) => act(s, s.tone === "bad" ? "bad" : "", cx, void 0, go2(s))));
-  return h("div", `rw${tile}`, hooks4, h("div", rc, { ...own3, ...touch }, ...parts2), bar6);
-}
-
-// react/src/kinds/run.ts
-import { useContext as useContext17 } from "react";
-function run({ b, hooks: hooks4 }) {
-  const cx = useContext17(Cx);
-  const go2 = (choice2) => () => void cx.act({ action: b.action, block: b.id, values: { choice: choice2, sha: b.sha } });
-  const meta = [b.dir, b.touches, b.sha && `sha ${b.sha}`].filter(Boolean).join(" \xB7 ");
-  const bar6 = h("div", "bar", null, ...["approve", "deny"].map((c) => btn(c, c === "deny" ? "bad" : "primary", void 0, b.action, { key: c, onClick: go2(c) })));
-  return h("div", "run as-surface", hooks4, h("pre", "cmd", null, b.command), h("p", "m", null, meta), bar6);
-}
-
-// react/src/kinds/scene.ts
-import { useContext as useContext18 } from "react";
-function lane(l, cx) {
-  const url2 = urlOf(l.tap);
-  const tap = l.tap;
-  const own3 = { "data-id": l.id, "aria-label": `${l.title}, ${l.state}` };
-  const go2 = tap && !url2 ? { ...press(() => cx.tap(tap)), "data-action": sends(tap) } : null;
-  const meta = [l.stage, l.tool, l.since ? { since: l.since } : null].filter((v) => v != null && v !== "").map((m) => ticked(m, cx));
-  const x = meta.length ? h("span", "lnx", null, ...meta.flatMap((m, i) => i ? [" \xB7 ", m] : [m])) : null;
-  const body2 = h("span", "lnb", null, h("span", "lnh", null, h("span", "lnt", null, l.title), h("span", "lns", null, l.state)), x);
-  return h(url2 ? "a" : "div", `ln ${l.state}${tap ? " tap" : ""}`, { ...own3, ...go2, ...url2 ? out(url2) : null }, h("i", "lnm", null), body2);
-}
-function scene({ b, hooks: hooks4 }) {
-  const cx = useContext18(Cx);
-  const lanes2 = b.lanes ?? [];
-  return h("div", "scn", hooks4, b.label ? h("div", "sh as-section-label", null, b.label) : null, lanes2.length ? h("ul", "scl", null, ...lanes2.map((l) => h("li", "", { key: l.id }, lane(l, cx)))) : null);
-}
-
-// react/src/kinds/screen.ts
-import { useContext as useContext20 } from "react";
-import { columns } from "./core.js";
+import { useContext as useContext17, useRef as useRef16, useState as useState13 } from "react";
 
 // react/src/menu.ts
-import { createElement as createElement15, Fragment as Fragment3, useContext as useContext19, useEffect as useEffect5, useRef as useRef16 } from "react";
+import { createElement as createElement15, Fragment as Fragment3, useContext as useContext16, useEffect as useEffect5, useRef as useRef15 } from "react";
 import { actionOf as actionOf3 } from "./core.js";
 
 // src/menu.ts
@@ -2771,29 +2695,113 @@ function wired(button3, popover) {
 }
 
 // react/src/menu.ts
-function Menu({ name, label: label2, acts: acts2, cls }) {
-  const cx = useContext19(Cx);
-  const button3 = useRef16(null);
-  const pop = useRef16(null);
+function Menu({ name, label: label2, acts: acts2, cls, on }) {
+  const cx = useContext16(Cx);
+  const button3 = useRef15(null);
+  const pop = useRef15(null);
   useEffect5(() => button3.current && pop.current ? wired(button3.current, pop.current) : void 0, []);
-  const id = popoverId(cx.screen, name);
+  const id = popoverId(cx.screen, on.block ? `${on.block}-${name}` : name);
   const rule = acts2.findIndex((a) => a.tone === "bad");
   const entry = (a, i) => {
     const k = actionOf3(a);
-    const go2 = () => a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm });
+    const go2 = () => a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", block: on.block, values: a.values, confirm: a.confirm });
     const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || void 0, onClick: urlOf(a.tap) ? void 0 : go2 }, k !== void 0 && cx.v.acts.has(k));
     return i === rule && i > 0 ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
   };
   return createElement15(
     Fragment3,
     null,
-    h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "data-menu": name }, h("span", "", null, label2)),
-    h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": label2 }, ...acts2.flatMap(entry))
+    h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", "", null, label2)),
+    h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label2 }, ...acts2.flatMap(entry))
   );
 }
-var menu = (name, label2, acts2, cls) => acts2.length ? createElement15(Menu, { key: name, name, label: label2, acts: acts2, cls }) : null;
+var menu = (name, label2, acts2, cls, on = {}) => acts2.length ? createElement15(Menu, { key: name, name, label: label2, acts: acts2, cls, on }) : null;
+
+// react/src/kinds/row.ts
+function round2(d2, now2, cx) {
+  const tap = now2 ? null : d2.tap ?? null;
+  const url2 = urlOf(tap);
+  const parts2 = [h("span", "rdn", null, d2.name), h("span", "rdu", null, d2.summary ?? ""), d2.since ? h("span", "rdt", null, ticked({ since: d2.since }, cx)) : null, tap ? h("span", "rc", null, "\u203A") : null];
+  const pressed = tap && { "data-action": sends(tap), ...press(() => cx.tap(tap)) };
+  const l = url2 ? h("a", "rdl tap", out(url2), ...parts2) : h("div", tap ? "rdl tap" : "rdl", pressed || null, ...parts2);
+  const links = d2.links ?? [];
+  const lines = d2.lane?.lines ?? [];
+  const line = (t, i) => d2.state === "working" && i === lines.length - 1 ? h("div", "live", null, `\u258D ${t}`) : h("div", "", null, t);
+  const lane2 = d2.lane ? [h("div", "rdh", null, [d2.lane.name, d2.lane.harness, d2.lane.model, d2.lane.host].filter(Boolean).join(" \xB7 ")), h("div", "rdo", null, ...lines.map(line))] : [];
+  const link3 = links.map((k) => btn(k.label, "", urlOf(k.tap), sends(k.tap), { onClick: urlOf(k.tap) ? void 0 : () => cx.tap(k.tap) }));
+  const body2 = now2 && (d2.lane || d2.blocks?.length || links.length) ? h("div", "rdb", null, ...lane2, ...kids2(d2.blocks), links.length ? h("div", "rdk", null, ...link3) : null) : null;
+  return h("li", `rd ${d2.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d2.state }), h("div", "rdx", null, l, body2));
+}
+function trail(b, cx) {
+  const more = menu("menu", "\u22EF", b.menu ?? [], "", { block: b.id, said: `More ${b.title ?? ""}`.trim() });
+  const a = b.button;
+  if (!a && !more) return null;
+  const url2 = a ? urlOf(a.tap) : void 0;
+  const go2 = (x) => () => x.tap ? cx.tap(x.tap) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm });
+  return h("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go2(a)) : null, more);
+}
+function row2({ b, hooks: hooks4 }) {
+  const cx = useContext17(Cx);
+  const tile = useContext17(Tiles).includes(b) ? " as-surface" : "";
+  const [flip, setFlip] = useState13(false);
+  const x0 = useRef16(0);
+  const toggle2 = () => setFlip((f) => !f);
+  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
+  const rounds = b.rounds ?? [];
+  const last = rounds[rounds.length - 1];
+  const open2 = last !== void 0 && last.state === "needs" !== flip;
+  const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
+  const badge2 = b.badge ? [" ", h("span", `tag b-row__badge ${b.badge.tone ?? ""}`, null, ticked(b.badge.text, cx))] : [];
+  const main = h("span", "rm", null, h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge2, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked(sub.text, cx)) : null);
+  const parts2 = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
+  const id = { "data-id": b.id ?? "" };
+  if (last) {
+    const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open2), ...press(toggle2) }, ...parts2, h("span", "rc", null, "\u203A"));
+    return h("div", `rr${open2 ? " open" : ""}`, hooks4, r, open2 ? h("ol", "rds", null, ...rounds.map((d2) => round2(d2, d2 === last, cx))) : null);
+  }
+  const url2 = urlOf(b.tap);
+  const swipe2 = b.swipe ?? [];
+  const tapped = !url2 && (b.tap != null || swipe2.length > 0);
+  const own3 = { ...id, ...tapped ? { "data-action": sends(b.tap), ...press(() => b.tap ? cx.tap(b.tap) : toggle2()) } : null };
+  const rc = url2 || tapped ? `${cls} tap` : cls;
+  if (!swipe2.length) return url2 ? h("a", `${rc}${tile}`, { ...hooks4, ...own3, ...out(url2) }, ...parts2) : h("div", `${rc}${tile}`, { ...hooks4, ...own3 }, ...parts2);
+  const touch = { onTouchStart: (e) => x0.current = e.touches[0]?.clientX ?? x0.current, onTouchEnd: (e) => x0.current - (e.changedTouches[0]?.clientX ?? x0.current) > 40 && !flip && toggle2() };
+  const go2 = (s) => () => void cx.act({ action: s.action ?? "", block: b.id, values: s.values ?? {}, confirm: s.confirm });
+  const bar6 = h("div", "ra b-row__actions", { hidden: !flip }, ...swipe2.map((s) => act(s, s.tone === "bad" ? "bad" : "", cx, void 0, go2(s))));
+  return h("div", `rw${tile}`, hooks4, h("div", rc, { ...own3, ...touch }, ...parts2), bar6);
+}
+
+// react/src/kinds/run.ts
+import { useContext as useContext18 } from "react";
+function run({ b, hooks: hooks4 }) {
+  const cx = useContext18(Cx);
+  const go2 = (choice2) => () => void cx.act({ action: b.action, block: b.id, values: { choice: choice2, sha: b.sha } });
+  const meta = [b.dir, b.touches, b.sha && `sha ${b.sha}`].filter(Boolean).join(" \xB7 ");
+  const bar6 = h("div", "bar", null, ...["approve", "deny"].map((c) => btn(c, c === "deny" ? "bad" : "primary", void 0, b.action, { key: c, onClick: go2(c) })));
+  return h("div", "run as-surface", hooks4, h("pre", "cmd", null, b.command), h("p", "m", null, meta), bar6);
+}
+
+// react/src/kinds/scene.ts
+import { useContext as useContext19 } from "react";
+function lane(l, cx) {
+  const url2 = urlOf(l.tap);
+  const tap = l.tap;
+  const own3 = { "data-id": l.id, "aria-label": `${l.title}, ${l.state}` };
+  const go2 = tap && !url2 ? { ...press(() => cx.tap(tap)), "data-action": sends(tap) } : null;
+  const meta = [l.stage, l.tool, l.since ? { since: l.since } : null].filter((v) => v != null && v !== "").map((m) => ticked(m, cx));
+  const x = meta.length ? h("span", "lnx", null, ...meta.flatMap((m, i) => i ? [" \xB7 ", m] : [m])) : null;
+  const body2 = h("span", "lnb", null, h("span", "lnh", null, h("span", "lnt", null, l.title), h("span", "lns", null, l.state)), x);
+  return h(url2 ? "a" : "div", `ln ${l.state}${tap ? " tap" : ""}`, { ...own3, ...go2, ...url2 ? out(url2) : null }, h("i", "lnm", null), body2);
+}
+function scene({ b, hooks: hooks4 }) {
+  const cx = useContext19(Cx);
+  const lanes2 = b.lanes ?? [];
+  return h("div", "scn", hooks4, b.label ? h("div", "sh as-section-label", null, b.label) : null, lanes2.length ? h("ul", "scl", null, ...lanes2.map((l) => h("li", "", { key: l.id }, lane(l, cx)))) : null);
+}
 
 // react/src/kinds/screen.ts
+import { useContext as useContext20 } from "react";
+import { columns } from "./core.js";
 var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer";
 function screen({ b, hooks: hooks4 }) {
   const cx = useContext20(Cx);

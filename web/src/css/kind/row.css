@@ -8,6 +8,7 @@
 .rs{flex-basis:100%;color:var(--mute);font-size:var(--fs-meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rs.bad{color:var(--r)}.rs.warn{color:var(--a)}
 .rv{flex:none;color:var(--mute);white-space:nowrap}
+.rb{flex:none;display:flex;align-items:center;gap:var(--s2)}
 .ra{display:flex;justify-content:flex-end;gap:var(--s3);padding:var(--s1) 0}
 .rsg{flex:none;display:inline-grid;place-items:center;width:var(--ctl)}
 .rsp{width:calc(var(--s4) + var(--s2));height:calc(var(--s4) + var(--s2));image-rendering:pixelated;shape-rendering:crispEdges}
