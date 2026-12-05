@@ -22,6 +22,7 @@ mod empty_state;
 mod error_screen;
 mod fault;
 mod fixed_width;
+mod format_mixed;
 mod frame_budget;
 mod glance_heavy;
 mod handlers_unlisted;
@@ -90,6 +91,7 @@ pub static RULES: &[&Rule] = &[
     &error_screen::RULE,
     &fault::RULE,
     &fixed_width::RULE,
+    &format_mixed::RULE,
     &frame_budget::RULE,
     &glance_heavy::RULE,
     &handlers_unlisted::RULE,
@@ -147,6 +149,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     destructive_unconfirmed::check,
     empty_state::check,
     fault::check,
+    format_mixed::check,
     glance_heavy::check,
     island_unsized::check,
     label_empty::check,

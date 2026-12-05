@@ -8,7 +8,6 @@ site/src/kinds.rs: pub fn fallback_only: no other crate names it
 site/src/kinds.rs: pub fn kind_page: no other crate names it
 site/src/live.rs: pub fn behaviours: no other crate names it
 site/src/pages.rs: pub const SWATCHES: no other crate names it
-site/src/pages.rs: pub fn numbers: no other crate names it
 site/src/play.rs: pub fn source_url: no other crate names it
 site/src/ui.rs: pub const REPO: no other crate names it
 site/src/ui.rs: pub fn link_row: no other crate names it

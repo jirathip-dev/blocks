@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 12. A new error fails `blocks check`; a warning never fails.
+Guard version 13. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@ Guard version 12. A new error fails `blocks check`; a warning never fails.
 | `explore/error-screen` | error | 1 | an answer is an error, its ops do not apply, or the screen they give has a fault | Answer with ops that apply to the screen as it is; `Built::check` the result. |
 | `lint/fault` | error | 1 | Built::check returns a fault | Build the block with its typed constructor; `Built::check` must return nothing. |
 | `css/fixed-width` | error | 2 | a `width` or `min-width` over 390 px | Use `max-width`, or a width in `%`. |
+| `lint/format-mixed` | error | 13 | two blocks on one screen write money, numbers, dates or units in different styles | Write each in one style across the screen, such as `$1,200` for money and `5 Jan 2026` for dates. |
 | `render/frame-budget` | warn | 1 | first paint over 300 ms, or a frame over 16.7 ms | Draw fewer blocks at first: page the list, or fold the rest. |
 | `lint/glance-heavy` | warn | 5 | a glance whose JSON is over 3,000 bytes | Send fewer rows or shorter lines: a Live Activity's state is at most 4 KB, and a form draws two rows. |
 | `guard/handlers-unlisted` | warn | 7 | no `handlers` declared: `lint/dead-control` does not check that an action names a handler | List the actions the host handles in `.blocks/guard.json`'s `handlers`; a name ending in `*` is a prefix. |
@@ -1214,6 +1215,62 @@ Correct:
 ```css
 .b-diagram{
   max-width:100%
+}
+```
+
+### `lint/format-mixed`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "revenue",
+      "items": [
+        {
+          "label": "Revenue",
+          "value": "$1,200"
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "id": "note",
+      "markdown": "Last month brought in USD 950.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Sales",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "revenue",
+      "items": [
+        {
+          "label": "Revenue",
+          "value": "$1,200"
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "id": "note",
+      "markdown": "Last month brought in $950.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Sales",
+  "type": "screen"
 }
 ```
 

@@ -119,10 +119,10 @@ kind! {
     }
 }
 
-const MONTHS: [&str; 12] = [
+pub(crate) const MONTHS: [&str; 12] = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
-const THAI: [&str; 12] = [
+pub(crate) const THAI: [&str; 12] = [
     "ม.ค.",
     "ก.พ.",
     "มี.ค.",
@@ -176,7 +176,7 @@ fn num(c: &Cell) -> Option<f64> {
     }
 }
 
-pub(super) fn sign(code: &str) -> Option<&'static str> {
+pub(crate) fn sign(code: &str) -> Option<&'static str> {
     [("THB", "฿"), ("USD", "$"), ("EUR", "€")]
         .into_iter()
         .find_map(|(c, s)| (c == code).then_some(s))
