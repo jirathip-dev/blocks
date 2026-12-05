@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 11. A new error fails `blocks check`; a warning never fails.
+Guard version 12. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@ Guard version 11. A new error fails `blocks check`; a warning never fails.
 | `render/frame-budget` | warn | 1 | first paint over 300 ms, or a frame over 16.7 ms | Draw fewer blocks at first: page the list, or fold the rest. |
 | `lint/glance-heavy` | warn | 5 | a glance whose JSON is over 3,000 bytes | Send fewer rows or shorter lines: a Live Activity's state is at most 4 KB, and a form draws two rows. |
 | `guard/handlers-unlisted` | warn | 7 | no `handlers` declared: `lint/dead-control` does not check that an action names a handler | List the actions the host handles in `.blocks/guard.json`'s `handlers`; a name ending in `*` is a prefix. |
+| `guard/hatch-grew` | error | 12 | an escape hatch new since base with no reason in the baseline | Draw it with core kinds, or run `blocks check --tighten` and give its `hatches` entry in the baseline a `reason`. |
 | `lint/island-unsized` | warn | 1 | an island with no size | Reserve its box with `size`, so the page does not jump when it loads. |
 | `lint/label-empty` | error | 1 | a blank button, act, chip, option or field label, row title, or message, tool or attachment name | Give it a label of one to three words. |
 | `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
@@ -1510,6 +1511,60 @@ Correct:
   ],
   "id": "s",
   "title": "Builds",
+  "type": "screen"
+}
+```
+
+### `guard/hatch-grew`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "Lanes"
+      },
+      "id": "lanes",
+      "name": "lane-list",
+      "size": {
+        "height": 240,
+        "width": 390
+      },
+      "type": "island"
+    }
+  ],
+  "id": "s",
+  "title": "Queue",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "lanes",
+      "rows": [
+        {
+          "id": "r1",
+          "title": "#159 guard lint",
+          "type": "row"
+        },
+        {
+          "id": "r2",
+          "title": "#160 blocks check",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "s",
+  "title": "Queue",
   "type": "screen"
 }
 ```

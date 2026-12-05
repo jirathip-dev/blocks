@@ -50,7 +50,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         );
         assert_eq!(guard::rule(r.id), Some(*r));
     }
-    assert_eq!(RULES.len(), 61);
+    assert_eq!(RULES.len(), 62);
     assert_eq!(guard::rule("lint/nope"), None);
 }
 
@@ -345,9 +345,7 @@ fn pairs() -> (Catalog, Vec<(String, String, String)>) {
     (catalog, pairs)
 }
 
-#[test]
-fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_each_incorrect_alone() {
-    let (catalog, pairs) = pairs();
+fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String)]) {
     let paired: BTreeSet<&str> = pairs.iter().map(|(id, _, _)| id.as_str()).collect();
     let none = [
         "guard/baseline-grew",
@@ -373,11 +371,22 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         .collect::<Vec<_>>()
         .join(", ");
     assert!(md.contains(&format!("\nNo pair: {listed}.")), "the rules with no pair");
+}
+
+fn pair_screen(half: &str) -> Built {
+    let text = half.split_once("```json\n").unwrap().1.split_once("\n```").unwrap().0;
+    Built::new(serde_json::from_str(text).unwrap())
+}
+
+#[test]
+fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_each_incorrect_alone() {
+    let (catalog, pairs) = pairs();
+    assert_every_rule_a_screen_can_hit_is_paired(&pairs);
     let mut judged = 0;
     for (id, bad, good) in &pairs {
+        let screen = pair_screen;
         let lint = |half: &str| -> BTreeSet<String> {
-            let text = half.split_once("```json\n").unwrap().1.split_once("\n```").unwrap().0;
-            let screen = Built::new(serde_json::from_str(text).unwrap());
+            let screen = screen(half);
             let seen = if id.starts_with("catalog/") {
                 guard::lint_in(&screen, &catalog)
             } else {
@@ -387,6 +396,13 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         };
         if id.starts_with("css/") {
             assert!(bad.starts_with("\n```css\n") && good.starts_with("\n```css\n"), "{id}");
+            continue;
+        }
+        if id.starts_with("guard/") {
+            assert_eq!(lint(bad), BTreeSet::new(), "{id}: Incorrect");
+            assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
+            assert!(!guard::hatches(&screen(bad), &[]).is_empty(), "{id}: Incorrect");
+            assert_eq!(guard::hatches(&screen(good), &[]), [], "{id}: Correct");
             continue;
         }
         if id.starts_with("render/") {

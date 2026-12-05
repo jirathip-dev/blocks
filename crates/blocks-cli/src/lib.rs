@@ -159,6 +159,7 @@ fn check(args: &[String]) -> Result<bool, String> {
                     .any(|p| changed.contains(p))
         });
     }
+    let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
     let mut held = Held::default();
     for (name, fx) in &screens {
         scope.fixtures.insert(name.clone(), fx.path.clone());
@@ -166,22 +167,11 @@ fn check(args: &[String]) -> Result<bool, String> {
         held.baselines.extend(files::baseline(name)?.map(|b| (name.clone(), b)));
     }
     if let Some(mb) = &base {
-        if files::at_base::<serde_json::Value>(mb, files::CONFIG)?.is_some() {
-            let mut was = BTreeMap::new();
-            for name in names {
-                was.extend(files::at_base(mb, &files::baseline_path(&name))?.map(|b| (name, b)));
-            }
-            for (name, fx) in &screens {
-                if files::at_base::<serde_json::Value>(mb, &fx.path)?.is_some() {
-                    held.on_base.insert(name.clone());
-                }
-            }
-            held.base = Some(was);
-        }
+        on_base(mb, names, &screens, &kinds, &mut held)?;
     }
-    let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
     let mut found: Vec<Finding> = theme::findings(&worn)?.into_iter().chain(unlisted(&config)).collect();
-    for fx in screens.values() {
+    for (name, fx) in &screens {
+        scope.hatches.insert(name.clone(), guard::hatches(&fx.screen, &kinds));
         for seen in guard::lint_for(&fx.screen, &kinds, config.handlers.as_deref(), &config.placeholders) {
             let rule = seen.rule.clone();
             found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
@@ -200,6 +190,31 @@ fn check(args: &[String]) -> Result<bool, String> {
         outcome = guard::judge(&found, &held, &scope);
     }
     report(&f, &outcome)
+}
+
+fn on_base(
+    mb: &str,
+    names: Vec<String>,
+    screens: &BTreeMap<String, files::Fixture>,
+    kinds: &[&str],
+    held: &mut Held,
+) -> Result<(), String> {
+    if files::at_base::<serde_json::Value>(mb, files::CONFIG)?.is_none() {
+        return Ok(());
+    }
+    let mut was = BTreeMap::new();
+    for name in names {
+        was.extend(files::at_base(mb, &files::baseline_path(&name))?.map(|b| (name, b)));
+    }
+    for (name, fx) in screens {
+        if let Some(v) = files::at_base::<serde_json::Value>(mb, &fx.path)? {
+            held.on_base.insert(name.clone());
+            held.hatched
+                .insert(name.clone(), guard::hatches(&blocks::Built::new(v), kinds));
+        }
+    }
+    held.base = Some(was);
+    Ok(())
 }
 
 fn unlisted(config: &guard::Config) -> Option<Finding> {
@@ -248,9 +263,10 @@ fn tighten(
             .filter(|f| f.file == *path)
             .cloned()
             .collect();
-        let b = guard::tighten(old.get(name), &mine, scope.rendered);
+        let hatches = scope.hatches.get(name).map_or(&[][..], Vec::as_slice);
+        let b = guard::tighten(old.get(name), &mine, hatches, scope.rendered);
         let file = files::baseline_path(name);
-        if b.known.is_empty() {
+        if b.known.is_empty() && b.hatches.is_empty() {
             files::remove(&file)?;
             continue;
         }

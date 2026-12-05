@@ -76,8 +76,12 @@ with no reason).
 ```
 .blocks/guard.json               the config, by hand
 .blocks/ignore/<fixture>.json    [{ "rule", "at", "reason" }], by hand; `at` exact or a prefix ending in "/*"
-.blocks/baseline/<fixture>.json  { "guard", "known": [{ "rule", "at" }] }, written only by --tighten
+.blocks/baseline/<fixture>.json  { "guard", "known": [{ "rule", "at" }], "hatches": { "<type>": [{ "at", "reason" }] } }, written by --tighten; a hatch's reason by hand
 ```
+
+An escape hatch is a block the guard sees only the fallback of: an `island`, a `web` view or an `app` block (a kind in
+`kinds`). `--tighten` records each fixture's hatches by type and keeps each one's `reason`. With `--base`, a hatch
+the base's fixture does not have fails `guard/hatch-grew` until its baseline entry has a `reason`, like an ignore.
 
 ## Screen shape
 
@@ -100,6 +104,7 @@ In scope, each error is ignored, known or new; a warning is printed and never fa
 | `blocks check --tighten` |
 | `guard/unused-ignore` | an ignore matches no finding | delete the ignore |
 | `guard/baseline-grew` | with `--base`, a baseline gained an entry whose rule is not newer than base's file | fix the finding, or add an ignore with a reason |
+| `guard/hatch-grew` | with `--base`, a fixture gained an island, a web view or an app block its baseline gives no `reason` | draw it with core kinds, or `--tighten` and write the entry's `reason` |
 
 A `render/` or `css/` entry or ignore goes stale only in a run with `--render`, and a tighten without it keeps them.
 A stylesheet's finding is not baselined: it is new until the rule is fixed. A fixture new on the branch has no base

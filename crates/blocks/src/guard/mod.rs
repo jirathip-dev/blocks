@@ -11,15 +11,15 @@ pub use pin::{Commit, Pin, Repo, Sum, Theme};
 pub use rules::RULES;
 pub use sarif::{sarif, Sarif};
 pub use shape::{
-    Baseline, Config, Finding, Held, Ignore, Ignored, Known, Outcome, Plan, PlanClock, PlanTheme, Reason, Rule, Run,
-    Scope, Seen, Severity,
+    Baseline, Config, Finding, Hatch, Held, Ignore, Ignored, Known, Opened, Outcome, Plan, PlanClock, PlanTheme,
+    Reason, Rule, Run, Scope, Seen, Severity,
 };
 
 use crate::built::Built;
 use crate::catalog::Catalog;
 
 /// The guard version: it moves with any new rule or tighter limit.
-pub const VERSION: u16 = 11;
+pub const VERSION: u16 = 12;
 
 /// The table row of rule `id`.
 pub fn rule(id: &str) -> Option<&'static Rule> {
@@ -37,6 +37,20 @@ pub fn lint_for(screen: &Built, app: &[&str], handlers: Option<&[String]>, place
     cx.handlers = handlers;
     cx.placeholders = placeholders;
     seen(&cx)
+}
+
+/// The escape hatches on `screen`, given the app's own kinds: each island, web view and app block, by its block.
+pub fn hatches(screen: &Built, app: &[&str]) -> Vec<(Hatch, String)> {
+    let cx = cx::Cx::new(screen, app);
+    let hatch = |kind: &str| match kind {
+        "island" => Some(Hatch::Island),
+        "web" => Some(Hatch::Web),
+        k => app.contains(&k).then_some(Hatch::App),
+    };
+    cx.blocks
+        .iter()
+        .filter_map(|b| Some((hatch(b.kind)?, b.at.clone())))
+        .collect()
 }
 
 /// What `lint` sees on `screen`, plus the `catalog/` rules; no app kinds.

@@ -5,6 +5,7 @@ use serde_json::Value;
 
 const OK: &str = include_str!("../../../fixtures/guard/ok/ok-queue.json");
 const BAD: &str = include_str!("../../../fixtures/guard/bad/lint/title-long.json");
+const FIXED: &str = include_str!("../../../fixtures/guard/fixed/lint/title-long.json");
 const CONFIG: &str = r#"{ "screens": ["screens"], "theme": "default", "handlers": ["*"] }"#;
 
 struct Repo(PathBuf);
@@ -124,7 +125,7 @@ fn a_stale_baseline_entry_fails_until_tighten_drops_it() {
     assert_eq!(r.check(&["--tighten"]).0, 0);
     r.commit("baseline");
     r.branch();
-    r.write("screens/b.json", OK);
+    r.write("screens/b.json", FIXED);
     let (code, o) = r.base();
     assert_eq!(code, 1, "{o}");
     assert_eq!(new_rules(&o), ["guard/baseline-stale screens/b.json"]);
@@ -480,6 +481,56 @@ fn a_fixture_clean_on_base_may_record_a_rule_newer_than_base_and_no_other() {
             "guard/baseline-stale screens/a.json",
             "guard/baseline-grew screens/a.json"
         ]
+    );
+}
+
+#[test]
+fn a_new_island_fails_with_no_reason_and_passes_with_one_the_baseline_keeps() {
+    let r = adopted("hatch");
+    assert_eq!(r.check(&["--tighten"]).0, 0);
+    r.commit("baseline");
+    r.branch();
+    let island = r#"{ "type": "island", "id": "lanes-map", "name": "lane-map", "size": { "width": 390, "height": 240 }, "fallback": { "title": "Fleet map" } }"#;
+    let mut a: Value = serde_json::from_str(OK).unwrap();
+    a["blocks"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::from_str(island).unwrap());
+    r.write("screens/a.json", &a.to_string());
+    let (code, o) = r.base();
+    assert_eq!(code, 1, "{o}");
+    assert_eq!(new_rules(&o), ["guard/hatch-grew screens/a.json"]);
+    assert_eq!(o["new"][0]["at"], "screen#s/island#lanes-map", "{o}");
+    assert_eq!(
+        o["new"][0]["message"],
+        format!("{}: island", guard_what("guard/hatch-grew"))
+    );
+    assert_eq!(r.check(&["--tighten"]).0, 0);
+    let path = r.0.join(".blocks/baseline/a.json");
+    let mut b: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    assert_eq!(
+        b["hatches"],
+        serde_json::json!({ "island": [{ "at": "screen#s/island#map" }, { "at": "screen#s/island#lanes-map" }] })
+    );
+    assert_eq!(r.base().0, 1, "a recorded hatch with no reason still fails");
+    let why = "the fleet map is a canvas no kind draws";
+    b["hatches"]["island"][1]["reason"] = why.into();
+    r.write(".blocks/baseline/a.json", &b.to_string());
+    let (code, o) = r.base();
+    assert_eq!(code, 0, "{o}");
+    assert_eq!(r.check(&["--tighten"]).0, 0);
+    let b: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    assert_eq!(b["hatches"]["island"][1]["reason"], why);
+    r.commit("an island, with its reason");
+    r.git(&["checkout", "-q", "main"]);
+    r.git(&["merge", "-q", "pr"]);
+    r.git(&["checkout", "-q", "-b", "pr2"]);
+    r.write("screens/a.json", &format!("{a}\n"));
+    let (code, o) = r.base();
+    assert_eq!(
+        (code, o["checked"].as_array().unwrap().len()),
+        (0, 1),
+        "a hatch on base needs no new reason: {o}"
     );
 }
 

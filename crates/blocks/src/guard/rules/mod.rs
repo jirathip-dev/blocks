@@ -25,6 +25,7 @@ mod fixed_width;
 mod frame_budget;
 mod glance_heavy;
 mod handlers_unlisted;
+mod hatch_grew;
 mod island_unsized;
 mod label_empty;
 mod label_long;
@@ -92,6 +93,7 @@ pub static RULES: &[&Rule] = &[
     &frame_budget::RULE,
     &glance_heavy::RULE,
     &handlers_unlisted::RULE,
+    &hatch_grew::RULE,
     &island_unsized::RULE,
     &label_empty::RULE,
     &label_long::RULE,

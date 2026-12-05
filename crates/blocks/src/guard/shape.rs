@@ -117,12 +117,43 @@ pub struct Known {
     pub at: String,
 }
 
-/// A fixture's known errors, written only by `tighten`, with the guard version it was written at.
+/// An escape hatch: a block the guard sees only the fallback of, an island, a web view or one of the app's own kinds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Hatch {
+    Island,
+    Web,
+    App,
+}
+
+impl Hatch {
+    /// Its name in a baseline and a finding.
+    pub fn name(self) -> &'static str {
+        match self {
+            Hatch::Island => "island",
+            Hatch::Web => "web",
+            Hatch::App => "app",
+        }
+    }
+}
+
+/// One escape hatch a baseline holds, by its block, with why it is there: one new since base needs the reason.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Opened {
+    pub at: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<Reason>,
+}
+
+/// A fixture's known errors and escape hatches by type, written by `tighten` (a hatch's reason by hand), with the guard version it was written at.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Baseline {
     pub guard: u16,
     pub known: Vec<Known>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub hatches: BTreeMap<Hatch, Vec<Opened>>,
 }
 
 /// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer, the skill's examples, the host's action handlers and the app's own placeholder words.
@@ -196,19 +227,21 @@ pub struct Run {
     pub clock: PlanClock,
 }
 
-/// What an app holds against its findings, by fixture name: ignores, baselines, and in a PR base's baselines and fixtures.
+/// What an app holds against its findings, by fixture name: ignores, baselines, and in a PR base's baselines, fixtures and their escape hatches.
 #[derive(Clone, Debug, Default)]
 pub struct Held {
     pub ignores: BTreeMap<String, Vec<Ignore>>,
     pub baselines: BTreeMap<String, Baseline>,
     pub base: Option<BTreeMap<String, Baseline>>,
     pub on_base: BTreeSet<String>,
+    pub hatched: BTreeMap<String, Vec<(Hatch, String)>>,
 }
 
-/// The fixtures judged, name to path, what was not judged with why, and whether a harness drew them.
+/// The fixtures judged, name to path, each one's escape hatches, what was not judged with why, and whether a harness drew them.
 #[derive(Clone, Debug, Default)]
 pub struct Scope {
     pub fixtures: BTreeMap<String, String>,
+    pub hatches: BTreeMap<String, Vec<(Hatch, String)>>,
     pub skipped: Vec<String>,
     pub rendered: bool,
 }

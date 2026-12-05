@@ -1,0 +1,23 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Queue",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "lanes",
+      "rows": [
+        {
+          "type": "row",
+          "id": "r1",
+          "title": "#159 guard lint"
+        },
+        {
+          "type": "row",
+          "id": "r2",
+          "title": "#160 blocks check"
+        }
+      ]
+    }
+  ]
+}
