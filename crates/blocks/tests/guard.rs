@@ -50,7 +50,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         );
         assert_eq!(guard::rule(r.id), Some(*r));
     }
-    assert_eq!(RULES.len(), 60);
+    assert_eq!(RULES.len(), 61);
     assert_eq!(guard::rule("lint/nope"), None);
 }
 
@@ -61,7 +61,7 @@ fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
         .filter(|r| r.id.starts_with("lint/"))
         .map(|r| r.id.to_string())
         .collect();
-    assert_eq!(lint.len(), 25);
+    assert_eq!(lint.len(), 26);
     let bad: BTreeSet<String> = files("fixtures/guard/bad/lint")
         .iter()
         .map(|p| format!("lint/{}", p.file_stem().unwrap().to_string_lossy()))
@@ -398,7 +398,7 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
         judged += 1;
     }
-    assert_eq!(judged, 33);
+    assert_eq!(judged, 34);
 }
 
 #[test]

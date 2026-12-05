@@ -1,6 +1,26 @@
 {
-  "guard": 2,
+  "guard": 9,
   "known": [
+    {
+      "rule": "lint/overlay-stack",
+      "at": "sheet#issue-sendmeter-12/section#history/list#history-list/row#h-1"
+    },
+    {
+      "rule": "lint/overlay-stack",
+      "at": "sheet#issue-sendmeter-12/section#history/list#history-list/row#h-3"
+    },
+    {
+      "rule": "lint/overlay-stack",
+      "at": "sheet#issue-sendmeter-12/section#lanes/list#lanes-list/row#l-sendmeter-impl-12"
+    },
+    {
+      "rule": "lint/overlay-stack",
+      "at": "sheet#issue-sendmeter-12/section#lanes/list#lanes-list/row#l-sendmeter-rev-12-r1"
+    },
+    {
+      "rule": "lint/overlay-stack",
+      "at": "sheet#issue-sendmeter-12/section#lanes/list#lanes-list/row#l-sendmeter-rev-12-r2"
+    },
     {
       "rule": "render/contrast",
       "at": "sheet#issue-sendmeter-12/section#history"

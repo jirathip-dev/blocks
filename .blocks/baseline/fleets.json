@@ -1,6 +1,10 @@
 {
-  "guard": 2,
+  "guard": 9,
   "known": [
+    {
+      "rule": "lint/overlay-stack",
+      "at": "sheet#fleets/list~0/row#add-fleet"
+    },
     {
       "rule": "render/contrast",
       "at": "sheet#fleets/button#rm-drover"

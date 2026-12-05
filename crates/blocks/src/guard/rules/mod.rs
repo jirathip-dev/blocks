@@ -38,6 +38,7 @@ mod no_name;
 mod no_size;
 mod overflow;
 mod overlap;
+mod overlay_stack;
 mod placeholder;
 mod primary_twice;
 mod private_selector;
@@ -104,6 +105,7 @@ pub static RULES: &[&Rule] = &[
     &no_size::RULE,
     &overflow::RULE,
     &overlap::RULE,
+    &overlay_stack::RULE,
     &placeholder::RULE,
     &primary_twice::RULE,
     &private_selector::RULE,
@@ -152,6 +154,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     menu_nested::check,
     nav_depth::check,
     nesting::check,
+    overlay_stack::check,
     placeholder::check,
     primary_twice::check,
     stream_no_id::check,

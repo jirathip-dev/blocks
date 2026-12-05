@@ -1,0 +1,16 @@
+{
+  "type": "sheet",
+  "id": "lane",
+  "title": "Lane",
+  "blocks": [
+    {
+      "type": "row",
+      "id": "log",
+      "title": "Build log",
+      "accessory": "chevron",
+      "tap": {
+        "sheet": "/screens/lanes/log"
+      }
+    }
+  ]
+}
