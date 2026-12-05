@@ -6,9 +6,10 @@ trap 'rm -rf "$t"' EXIT
 export HOME="$t" GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t.test GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t.test
 mkdir -p "$t/bin" "$t/repo/crates/blocks/src"
 for b in npm cargo; do
-  printf '#!/bin/sh\ncase "$*" in\n"view "*) exit 1 ;;\n*) echo "%s $*" >> "$FAKE/calls" ;;\nesac\n' "$b" > "$t/bin/$b"
+  printf '#!/bin/sh\ncase "$*" in\n"view "*) exit 1 ;;\n"run "*) cat "$FAKE/evals" ;;\n*) echo "%s $*" >> "$FAKE/calls" ;;\nesac\n' "$b" > "$t/bin/$b"
 done
 printf '#!/bin/sh\nexit 22\n' > "$t/bin/curl"
+printf '9 cases, 0 failed\n' > "$t/evals"
 chmod +x "$t/bin/npm" "$t/bin/cargo" "$t/bin/curl"
 cd "$t/repo"
 git init -q
@@ -36,6 +37,8 @@ cargo publish -p blocks-cli --locked'
 test "$(cat "$t/calls")" = "$want" || fail "first publish: $(cat "$t/calls" 2>/dev/null)"
 want="blocks v3.0 @ $(git rev-parse HEAD)
 
+Skill evals: 9 of 9 pass (100%).
+
 For apps:
 Nothing to do: no change here alters what an app sees.
 
@@ -54,8 +57,11 @@ test ! -e "$t/calls" || fail "a mismatch published: $(cat "$t/calls")"
 commit 3.1.0 3.0.0 'chore: bump Cargo.toml only (#8)'
 if run; then fail "disagreeing manifests passed the check"; fi
 commit 3.1.0 '' 'chore: release 3.1 (#9)'
+printf 'ok a\nFAIL b: no `table`\n8 cases, 2 failed\n' > "$t/evals"
 run --publish || fail "the second release failed"
 want="blocks v3.1 @ $(git rev-parse HEAD)
+
+Skill evals: 6 of 8 pass (75%).
 
 For apps:
 - schema: a new field (#7): nothing to do, the field is optional.
@@ -65,4 +71,9 @@ Since v3.0:
 - chore: bump Cargo.toml only (#8)
 - schema: a new field (#7)"
 test "$(git tag -l --format='%(contents)' v3.1)" = "$want" || fail "second notes: $(git tag -l --format='%(contents)' v3.1)"
+printf 'evals.json: no such file\n' > "$t/evals"
+commit 3.2.0 '' 'chore: release 3.2 (#10)'
+if run --publish; then fail "a release with no eval result passed"; fi
+test -z "$(git tag -l v3.2)" || fail "a release with no eval result tagged"
+grep -qx 'release: the skill evals gave no result' "$t/err.log" || fail "no eval-result line"
 echo "release tests pass"

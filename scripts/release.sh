@@ -17,7 +17,12 @@ else
   apps=$(git log --first-parent --format='%s%n%b%x1e' "$range" |
     awk 'BEGIN { RS = "\036" } { sub(/^\n+/, ""); n = split($0, l, "\n"); for (i = 2; i <= n; i++) if (l[i] ~ /^For apps: /) print "- " l[1] ": " substr(l[i], 11) }')
   list=$(git log --first-parent --format='- %s' "$range")
+  evals=$(cargo run -q --locked -p blocks-cli -- eval --skill skill/blocks/evals --replies fixtures/skill/evals/replies | tail -n 1 || true)
+  evals=$(echo "$evals" | awk '$2 == "cases," && $4 == "failed" && $1 > 0 { p = $1 - $3; printf "Skill evals: %d of %d pass (%d%%).", p, $1, p * 100 / $1 }')
+  [ -n "$evals" ] || { echo "release: the skill evals gave no result" >&2; exit 1; }
   git tag -a "$tag" -m "blocks $tag @ $sha
+
+$evals
 
 For apps:
 ${apps:-Nothing to do: no change here alters what an app sees.}
