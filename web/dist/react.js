@@ -613,9 +613,9 @@ import { linkable as linkable3 } from "./core.js";
 function choice({ b, hooks: hooks4 }) {
   const cx = useContext4(Cx);
   const [v, setV] = useState4("");
-  const opts2 = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
+  const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   const tiled = b.options.some((o) => o.src != null);
-  const picks = opts2.map((o) => {
+  const picks = opts.map((o) => {
     const go2 = () => void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm });
     const on = o.value === b.selected;
     const label2 = h("span", on ? "as-picked-label" : "", null, `${o.label}${o.value === b.recommended ? " \xB7 recommended" : ""}`);
@@ -673,8 +673,8 @@ function attached(files, drop) {
 function chips2(b, picks, pick2) {
   const all = (b.chips ?? []).map(({ name: n, ...ch }) => {
     const cur = String(picks[n] ?? ch.cur ?? "");
-    const opts2 = [...cur ? [] : [h("option", "", { key: "", value: "" }, n)], ...ch.all.map((o) => h("option", "", { key: o, value: o }, o))];
-    return h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick2(n, e.target.value) }, ...opts2);
+    const opts = [...cur ? [] : [h("option", "", { key: "", value: "" }, n)], ...ch.all.map((o) => h("option", "", { key: o, value: o }, o))];
+    return h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick2(n, e.target.value) }, ...opts);
   });
   return all.length ? h("div", "pk", null, ...all) : null;
 }
@@ -887,10 +887,23 @@ var text = { draw: (x, c, attrs) => input(x, c, attrs, false, x.placeholder ?? "
 
 // react/src/fields/picker.ts
 import { createElement as createElement4 } from "react";
-var opts = (x) => [...new Set([x.value, ...x.options ?? []].filter((o) => o != null && o !== "").map(String))];
+import { choices, segments } from "./core.js";
+var empty = (v) => v == null || v === "";
 var picker = {
-  draw: (x, c, attrs) => createElement4("select", { ...attrs, value: c.value == null || c.value === "" ? opts(x)[0] : String(c.value), onChange: (e) => c.put(e.target.value) }, ...opts(x).map((o) => createElement4("option", { key: o, value: o }, o))),
-  sent: (x, v) => v == null || v === "" ? opts(x)[0] ?? "" : v
+  group: (x) => segments(x) != null,
+  draw(x, c, attrs) {
+    const segs = segments(x);
+    if (!segs) return createElement4("select", { ...attrs, value: empty(c.value) ? choices(x)[0] : String(c.value), onChange: (e) => c.put(e.target.value) }, ...choices(x).map((o) => createElement4("option", { key: o, value: o }, o)));
+    const now2 = empty(c.value) ? String(x.value ?? "") : String(c.value);
+    const { "aria-invalid": bad, ...each } = attrs;
+    const seg = (o) => h("label", "", { key: o }, createElement4("input", { ...each, type: "radio", value: o, checked: o === now2, onChange: () => c.put(o) }), h("span", "", null, o));
+    return h("span", "sg", { "aria-invalid": bad }, h("span", "sgt", { role: "radiogroup", "aria-label": x.label ?? x.name }, ...segs.map(seg)), x.error ? h("span", "fe", null, x.error) : null);
+  },
+  sent(x, v) {
+    if (!empty(v)) return v;
+    if (!segments(x)) return choices(x)[0] ?? "";
+    return empty(x.value) ? void 0 : x.value;
+  }
 };
 
 // react/src/fields/scan.ts
@@ -956,7 +969,7 @@ function Upload({ x, c, attrs }) {
 }
 var upload2 = {
   row: " up",
-  group: true,
+  group: () => true,
   waits: true,
   draw: (x, c, attrs) => createElement5(Upload, { x, c, attrs }),
   sent: (x) => ids(held2(x))
@@ -995,7 +1008,7 @@ function Scan({ x, c, attrs }) {
 }
 var scan = {
   row: " up",
-  group: true,
+  group: () => true,
   waits: true,
   draw: (x, c, attrs) => createElement6(Scan, { x, c, attrs }),
   sent: (x) => ids2(scanHeld(x))
@@ -1051,7 +1064,7 @@ import { createElement as createElement8 } from "react";
 import { along, reads } from "./core.js";
 var slider = {
   row: " sl",
-  group: true,
+  group: () => true,
   draw(x, c, attrs) {
     const n = typeof c.value === "number" ? c.value : x.value ?? x.min;
     const [hide, t] = [{ "aria-hidden": "true" }, reads(x, n)];
@@ -1079,7 +1092,7 @@ var viewOf = (x) => views[x.type] ?? text;
 var note = (x, was) => x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""];
 function field(x, key3, cx, held3, shown4) {
   const v = viewOf(x);
-  const [cls, say2] = shown4 ?? note(v.group ? { ...x, error: null } : x, word(cx, "was"));
+  const [cls, say2] = shown4 ?? note(v.group?.(x) ? { ...x, error: null } : x, word(cx, "was"));
   const said5 = Object.prototype.hasOwnProperty.call(cx.edits, x.name) ? cx.v.says[x.name] : void 0;
   const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || void 0, "aria-invalid": x.error ? "true" : void 0 };
   const hold = (sent2, w) => {
@@ -1090,7 +1103,7 @@ function field(x, key3, cx, held3, shown4) {
   const c = { locale: cx.locale, key: key3, value: cx.state[x.name] ?? null, put: (to) => cx.put(x.name, to), screen: cx.screen, block: held3.block, file: cx.file, hold, send: held3.send && ((v2) => held3.send?.(x.name, v2)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : void 0 };
   const control = v.draw(x, c, attrs);
   const l = `fd${v.row ?? ""}${held3.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`;
-  return h(v.group ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say2)), control, said5 ? h("span", "fe", null, said5) : null);
+  return h(v.group?.(x) ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say2)), control, said5 ? h("span", "fe", null, said5) : null);
 }
 function values(fields2, sent2, cx) {
   const v = {};
@@ -1978,8 +1991,8 @@ function list2({ b, hooks: hooks4 }) {
   const s = cx.seek[b.id ?? ""];
   const rows2 = s?.q ? b.rows.filter((r) => hits(said2(r), s.q)) : b.rows;
   const none2 = s?.q && !s.n ? h("div", "lsm sm", null, fill4(word(cx, "nomatch"), { q: s.q }), " ", btn(word(cx, "clear"), "", void 0, void 0, { onClick: () => cx.put(s.name, "") })) : null;
-  const empty = !b.rows.length && b.empty ? h("p", "empty", null, b.empty) : null;
-  return h("div", "list", { ...hooks4, ref: ref3 }, empty, createElement13(Tiles.Provider, { value: rows2 }, ...kids2(rows2)), none2);
+  const empty2 = !b.rows.length && b.empty ? h("p", "empty", null, b.empty) : null;
+  return h("div", "list", { ...hooks4, ref: ref3 }, empty2, createElement13(Tiles.Provider, { value: rows2 }, ...kids2(rows2)), none2);
 }
 
 // react/src/kinds/message.ts
@@ -3420,14 +3433,14 @@ function exporter(v, d2, f) {
   return btn(label2, "", void 0, "export", { onClick: () => send3(v, "export", values2()) });
 }
 function sorter(v, d2) {
-  const opts2 = [h("option", "", { value: "" }, "sort: as sent")];
-  for (const x of d2.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts2.push(h("option", "", { value: `${x.id}:${dir}` }, `sort: ${x.label.toLowerCase()} ${dir === "asc" ? "\u2191" : "\u2193"}`));
+  const opts = [h("option", "", { value: "" }, "sort: as sent")];
+  for (const x of d2.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts.push(h("option", "", { value: `${x.id}:${dir}` }, `sort: ${x.label.toLowerCase()} ${dir === "asc" ? "\u2191" : "\u2193"}`));
   const change = (e) => {
     const [by, dir] = e.target.value.split(":");
     v.st.sort = by && (dir === "asc" || dir === "desc") ? { by, dir } : null;
     v.draw();
   };
-  return h("select", "tbs", { "aria-label": "Sort", value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts2);
+  return h("select", "tbs", { "aria-label": "Sort", value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
 }
 function bar3(v, d2) {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length;

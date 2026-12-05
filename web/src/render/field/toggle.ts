@@ -1,8 +1,8 @@
-import type { ToggleField } from "../../gen/types.ts";
+import type { Field } from "../../gen/types.ts";
 import { el } from "../dom.ts";
 import type { FieldView } from "./_view.ts";
 
-export const toggle: FieldView<ToggleField> = {
+export const toggle: FieldView<Extract<Field, { type: "toggle" }>> = {
   row: " tg",
   draw(x, c) {
     const i = Object.assign(el("input"), { type: "checkbox", checked: !!x.value });

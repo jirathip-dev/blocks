@@ -27,7 +27,7 @@ export function item(line: string, r: FileRow, w: (k: string) => string, drop: (
 
 export const upload: FieldView<UploadField> = {
   row: " up",
-  group: true,
+  group: () => true,
   draw(x, c) {
     const w = (k: string) => word(c, k);
     const box = el("div", "fu");

@@ -1,5 +1,5 @@
 use crate::kind::sample::field;
-use crate::kind::{Block, Field, Submit};
+use crate::kind::{Block, Field, FieldValue, PickerField, PickerLook, Submit};
 
 listed! { 7: Form(Form) = "form", 8: #[doc = "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only."] Config(Form) = "config" }
 
@@ -24,5 +24,22 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),
         )),
+        Block::Config(Box::new(
+            Form::new(vec![
+                segmented("mode", "Delivery", &["Pickup", "Delivery"], "Delivery"),
+                segmented("slot", "Time", &["Morning", "Noon", "Evening", "Night"], "Noon"),
+            ])
+            .id("delivery")
+            .action("set-delivery"),
+        )),
     ]
+}
+
+fn segmented(name: &str, label: &str, options: &[&str], value: &str) -> Field {
+    PickerField::new(name)
+        .label(label)
+        .look(PickerLook::Segmented)
+        .options(options.iter().map(|o| (*o).to_string()).collect::<Vec<_>>())
+        .value(FieldValue::Text(value.into()))
+        .into()
 }

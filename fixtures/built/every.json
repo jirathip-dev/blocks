@@ -813,6 +813,40 @@
       "type": "config"
     },
     {
+      "action": "set-delivery",
+      "fallback": {
+        "title": "config"
+      },
+      "fields": [
+        {
+          "as": "segmented",
+          "label": "Delivery",
+          "name": "mode",
+          "options": [
+            "Pickup",
+            "Delivery"
+          ],
+          "type": "picker",
+          "value": "Delivery"
+        },
+        {
+          "as": "segmented",
+          "label": "Time",
+          "name": "slot",
+          "options": [
+            "Morning",
+            "Noon",
+            "Evening",
+            "Night"
+          ],
+          "type": "picker",
+          "value": "Noon"
+        }
+      ],
+      "id": "delivery",
+      "type": "config"
+    },
+    {
       "action": "save-token",
       "fallback": {
         "title": "API token"

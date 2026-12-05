@@ -17,7 +17,7 @@ export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait):
 /// A field as a `.fd` label: its name and note (`shown` over it), then the control its type's view draws.
 export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]) {
   const v = viewOf(x);
-  const [cls, say] = shown ?? note(v.group ? { ...x, error: null } : x, word(cx, "was"));
+  const [cls, say] = shown ?? note(v.group?.(x) ? { ...x, error: null } : x, word(cx, "was"));
   const said = Object.prototype.hasOwnProperty.call(cx.edits, x.name) ? cx.v.says[x.name] : undefined;
   const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || undefined, "aria-invalid": x.error ? "true" : undefined };
   const hold = (sent: unknown, w: Wait) => {
@@ -28,7 +28,7 @@ export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [strin
   const c = { locale: cx.locale, key, value: cx.state[x.name] ?? null, put: (to: Lit) => cx.put(x.name, to), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
   const control = v.draw(x, c, attrs);
   const l = `fd${v.row ?? ""}${held.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`;
-  return h(v.group ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say)), control, said ? h("span", "fe", null, said) : null);
+  return h(v.group?.(x) ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say)), control, said ? h("span", "fe", null, said) : null);
 }
 
 /// The values the fields send, as an action's `values` (a toggle is a bool, an upload its ids, an empty secret is left out).

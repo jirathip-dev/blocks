@@ -2335,6 +2335,7 @@ public struct PhonePart: RawRepresentable, Hashable, Codable, Equatable, Sendabl
 }
 
 public struct PickerField: Codable, Equatable, Sendable {
+    public var `as`: PickerLook?
     public var checks: [Check]?
     public var doc: String?
     public var enabled: Expr?
@@ -2347,7 +2348,8 @@ public struct PickerField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, options: [String]? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(`as`: PickerLook? = nil, checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, options: [String]? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+        self.`as` = `as`
         self.checks = checks
         self.doc = doc
         self.enabled = enabled
@@ -2360,6 +2362,14 @@ public struct PickerField: Codable, Equatable, Sendable {
         self.value = value
         self.was = was
     }
+}
+
+public struct PickerLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let dropdown = Self(rawValue: "dropdown")
+    public static let segmented = Self(rawValue: "segmented")
+    public static let all: [Self] = [.dropdown, .segmented]
 }
 
 public struct Plan: Codable, Equatable, Sendable {

@@ -5095,6 +5095,16 @@ export const defs: Record<string, Shape> = {
   "PickerField": {
     "additionalProperties": true,
     "properties": {
+      "as": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PickerLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -5181,6 +5191,20 @@ export const defs: Record<string, Shape> = {
       "name"
     ],
     "type": "object"
+  },
+  "PickerLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "dropdown",
+          "segmented"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Plot": {
     "additionalProperties": true,

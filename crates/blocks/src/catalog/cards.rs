@@ -454,7 +454,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Peak", input: "", line: "{label: string, y: number}", names: &[] },
     Part { name: "Pending", input: "", line: "{count: string, discard: Tap, review: Tap, text: string}", names: &["Tap"] },
     Part { name: "PhonePart", input: "", line: "\"title\"|\"tag\"|\"value\"|\"meta\"|\"hide\"", names: &[] },
-    Part { name: "PickerField", input: "picker", line: "{type: \"picker\", name: string, doc?: string, error?: string, label?: string, options?: string[], value?: FieldValue, was?: string}", names: &["FieldValue"] },
+    Part { name: "PickerField", input: "picker", line: "{type: \"picker\", name: string, as?: \"dropdown\"|\"segmented\", doc?: string, error?: string, label?: string, options?: string[], value?: FieldValue, was?: string}", names: &["FieldValue"] },
     Part { name: "PlotAxis", input: "", line: "{label?: string, max?: number, min?: number, scale?: \"number\"|\"time\", unit?: string}", names: &[] },
     Part { name: "PlotBox", input: "", line: "{max: number, median: number, min: number, name: string, q1: number, q3: number, outliers?: number[], tone?: Tone}", names: &["Tone"] },
     Part { name: "Queued", input: "", line: "{q: number, text: string}", names: &[] },

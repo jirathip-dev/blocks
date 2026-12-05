@@ -9,7 +9,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 |---|---|---|---|
 | `text` | `TextField` | `value`, `placeholder`, `keyboard` | `textbox` |
 | `toggle` | `ToggleField` | `value` | `switch` |
-| `picker` | `PickerField` | `value`, `options` | `combobox` |
+| `picker` | `PickerField` | `value`, `options`, `as` (`dropdown`, `segmented`) | `combobox`; `radiogroup` when segmented |
 | `secret` | `SecretField` | `placeholder`, `set` | `textbox` |
 | `search` | `SearchField` | `value`, `placeholder`, `filters` (a list's or table's id) | `searchbox` |
 | `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `many`, `mb`, `files` | `group` |
@@ -60,6 +60,15 @@ browser's `toBlob` encodes each JPEG. One page, shutter to corrected image, has 
 document camera on an iPhone or iPad that has one, else the photo picker with Vision's rectangle and Core Image's
 perspective correction; PDFKit writes the PDF. With JS off the static page writes the browser's own image input. A
 held `file` has no pages to edit, only [remove] and [scan again].
+
+## Segmented picker
+
+A `picker` with `"as": "segmented"` and at most four options (its `options`, then its `value` if they lack it) draws
+as a segmented control: the options side by side in one rounded track, the picked one filled. It is a `radiogroup`
+named by the field's label, each segment a `radio`; the arrow keys move the pick, and it sends its value as the
+dropdown does: with the form, or at once in a `config` (and as typed with `live`). With five options or more it draws
+the dropdown. HTML, React and the static page draw it; SwiftUI, the desktop renderer and a `lines` column draw their
+usual picker.
 
 ## Slider
 

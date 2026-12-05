@@ -5,7 +5,7 @@ import type { FieldView } from "./_view.ts";
 
 export const slider: FieldView<Extract<Field, { type: "slider" }>> = {
   row: " sl",
-  group: true,
+  group: () => true,
   draw(x, c, attrs) {
     const n = typeof c.value === "number" ? c.value : (x.value ?? x.min);
     const [hide, t] = [{ "aria-hidden": "true" }, reads(x, n)];

@@ -20,7 +20,7 @@ export type FieldOut = {
 };
 export type FieldView<F = Field> = {
     row?: string;
-    group?: boolean;
+    group?(field: F): boolean;
     draw(field: F, c: FieldCtx): FieldOut;
 };
 export declare const word: (c: FieldCtx, key: string) => string;

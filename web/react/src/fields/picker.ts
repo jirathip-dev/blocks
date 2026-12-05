@@ -1,11 +1,23 @@
 import { createElement } from "react";
-import type { PickerField } from "../../../src/core/index.ts";
+import { choices, type Field, segments } from "../../../src/core/index.ts";
+import { h } from "../h.ts";
 import type { FieldView } from "./_view.ts";
 
-const opts = (x: PickerField) => [...new Set([x.value, ...(x.options ?? [])].filter((o) => o != null && o !== "").map(String))];
+const empty = (v: unknown) => v == null || v === "";
 
-export const picker: FieldView<PickerField> = {
-  draw: (x, c, attrs) =>
-    createElement("select", { ...attrs, value: c.value == null || c.value === "" ? opts(x)[0] : String(c.value), onChange: (e: { target: { value: string } }) => c.put(e.target.value) }, ...opts(x).map((o) => createElement("option", { key: o, value: o }, o))),
-  sent: (x, v) => (v == null || v === "" ? (opts(x)[0] ?? "") : v),
+export const picker: FieldView<Extract<Field, { type: "picker" }>> = {
+  group: (x) => segments(x) != null,
+  draw(x, c, attrs) {
+    const segs = segments(x);
+    if (!segs) return createElement("select", { ...attrs, value: empty(c.value) ? choices(x)[0] : String(c.value), onChange: (e: { target: { value: string } }) => c.put(e.target.value) }, ...choices(x).map((o) => createElement("option", { key: o, value: o }, o)));
+    const now = empty(c.value) ? String(x.value ?? "") : String(c.value);
+    const { "aria-invalid": bad, ...each } = attrs;
+    const seg = (o: string) => h("label", "", { key: o }, createElement("input", { ...each, type: "radio", value: o, checked: o === now, onChange: () => c.put(o) }), h("span", "", null, o));
+    return h("span", "sg", { "aria-invalid": bad }, h("span", "sgt", { role: "radiogroup", "aria-label": x.label ?? x.name }, ...segs.map(seg)), x.error ? h("span", "fe", null, x.error) : null);
+  },
+  sent(x, v) {
+    if (!empty(v)) return v;
+    if (!segments(x)) return choices(x)[0] ?? "";
+    return empty(x.value) ? undefined : x.value;
+  },
 };

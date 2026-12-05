@@ -1405,6 +1405,42 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/config-delivery.json",
+    "screen": {
+      "action": "set-delivery",
+      "fields": [
+        {
+          "as": "segmented",
+          "label": "Delivery",
+          "name": "mode",
+          "options": [
+            "Pickup",
+            "Delivery"
+          ],
+          "type": "picker",
+          "value": "Delivery"
+        },
+        {
+          "as": "segmented",
+          "label": "Time",
+          "name": "slot",
+          "options": [
+            "Morning",
+            "Noon",
+            "Evening",
+            "Night"
+          ],
+          "type": "picker",
+          "value": "Noon"
+        }
+      ],
+      "id": "delivery",
+      "type": "config"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/config.json",
     "screen": {
       "action": "save",
@@ -5389,7 +5425,7 @@
       {
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/31"
+          "/blocks/32"
         ],
         "fault": "twice",
         "id": "say"
@@ -5398,7 +5434,7 @@
         "action": "say",
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/31"
+          "/blocks/32"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -5406,7 +5442,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/51"
+          "/blocks/52"
         ],
         "fault": "twice",
         "id": "side"
@@ -6233,6 +6269,40 @@
             }
           ],
           "id": "settings",
+          "type": "config"
+        },
+        {
+          "action": "set-delivery",
+          "fallback": {
+            "title": "config"
+          },
+          "fields": [
+            {
+              "as": "segmented",
+              "label": "Delivery",
+              "name": "mode",
+              "options": [
+                "Pickup",
+                "Delivery"
+              ],
+              "type": "picker",
+              "value": "Delivery"
+            },
+            {
+              "as": "segmented",
+              "label": "Time",
+              "name": "slot",
+              "options": [
+                "Morning",
+                "Noon",
+                "Evening",
+                "Night"
+              ],
+              "type": "picker",
+              "value": "Noon"
+            }
+          ],
+          "id": "delivery",
           "type": "config"
         },
         {

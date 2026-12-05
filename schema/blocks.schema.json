@@ -5770,8 +5770,18 @@
     },
     "PickerField": {
       "additionalProperties": true,
-      "description": "One of a list of options.",
+      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control.",
       "properties": {
+        "as": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PickerLook"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -5858,6 +5868,20 @@
         "name"
       ],
       "type": "object"
+    },
+    "PickerLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "dropdown",
+            "segmented"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Plan": {
       "description": "What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.",

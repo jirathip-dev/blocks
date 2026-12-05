@@ -246,7 +246,9 @@ export type Pending = { count: string; discard: Tap; review: Tap; text: string }
 
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
 
-export type PickerField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; options?: string[] | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type PickerField = { as?: PickerLook | null; checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; options?: string[] | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+
+export type PickerLook = "dropdown" | "segmented";
 
 export type Plan = { banner?: string | null; out: string; runs: PlanRun[]; theme?: PlanTheme | null };
 

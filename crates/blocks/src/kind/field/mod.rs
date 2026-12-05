@@ -12,7 +12,8 @@ mod text;
 mod toggle;
 mod upload;
 
-pub use picker::PickerField;
+pub(crate) use picker::segments;
+pub use picker::{PickerField, PickerLook};
 pub use scan::ScanField;
 pub use search::SearchField;
 pub use secret::SecretField;

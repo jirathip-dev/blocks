@@ -294,7 +294,11 @@ fn field(f: &Value, types: &[&str], hide: &BTreeSet<String>) -> FieldNode {
     let role = known
         .filter(|_| drawn == FieldDrawn::Native)
         .and_then(|i| crate::Field::ROLES.get(i))
-        .map(|r| if check { "checkbox" } else { r });
+        .map(|r| match (check, crate::kind::segments(f).is_some()) {
+            (true, _) => "checkbox",
+            (_, true) => "radiogroup",
+            _ => r,
+        });
     FieldNode {
         name: name.into(),
         kind: kind.into(),

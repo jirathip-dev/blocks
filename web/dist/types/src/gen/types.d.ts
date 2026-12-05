@@ -885,6 +885,7 @@ export type Pending = {
 };
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
 export type PickerField = {
+    as?: PickerLook | null;
     checks?: Check[] | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -897,6 +898,7 @@ export type PickerField = {
     value?: FieldValue | null;
     was?: string | null;
 };
+export type PickerLook = "dropdown" | "segmented";
 export type Plan = {
     banner?: string | null;
     out: string;

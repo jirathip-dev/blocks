@@ -1,0 +1,2407 @@
+{
+  "action": "set-delivery",
+  "fields": [
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-0",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-0"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-1",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-1"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-2",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-2"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-3",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-3"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-4",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-4"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-5",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-5"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-6",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-6"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-7",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-7"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-8",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-8"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-9",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-9"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-10",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-10"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-11",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-11"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-12",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-12"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-13",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-13"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-14",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-14"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-15",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-15"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-16",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-16"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-17",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-17"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-18",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-18"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-19",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-19"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-20",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-20"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-21",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-21"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-22",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-22"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-23",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-23"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-24",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-24"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-25",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-25"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-26",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-26"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-27",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-27"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-28",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-28"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-29",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-29"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-30",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-30"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-31",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-31"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-32",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-32"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-33",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-33"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-34",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-34"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-35",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-35"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-36",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-36"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-37",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-37"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-38",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-38"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-39",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-39"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-40",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-40"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-41",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-41"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-42",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-42"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-43",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-43"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-44",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-44"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-45",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-45"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-46",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-46"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-47",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-47"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-48",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-48"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-49",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-49"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-50",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-50"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-51",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-51"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-52",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-52"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-53",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-53"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-54",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-54"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-55",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-55"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-56",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-56"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-57",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-57"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-58",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-58"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-59",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-59"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-60",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-60"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-61",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-61"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-62",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-62"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-63",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-63"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-64",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-64"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-65",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-65"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-66",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-66"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-67",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-67"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-68",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-68"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-69",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-69"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-70",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-70"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-71",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-71"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-72",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-72"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-73",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-73"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-74",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-74"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-75",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-75"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-76",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-76"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-77",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-77"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-78",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-78"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-79",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-79"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-80",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-80"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-81",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-81"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-82",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-82"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-83",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-83"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-84",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-84"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-85",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-85"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-86",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-86"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-87",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-87"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-88",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-88"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-89",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-89"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-90",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-90"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-91",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-91"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-92",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-92"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-93",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-93"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-94",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-94"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-95",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-95"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-96",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-96"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-97",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-97"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-98",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-98"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-99",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-99"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-100",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-100"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-101",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-101"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-102",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-102"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-103",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-103"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-104",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-104"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-105",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-105"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-106",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-106"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-107",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-107"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-108",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-108"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-109",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-109"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-110",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-110"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-111",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-111"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-112",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-112"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-113",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-113"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-114",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-114"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-115",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-115"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-116",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-116"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-117",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-117"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-118",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-118"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-119",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-119"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-120",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-120"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-121",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-121"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-122",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-122"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-123",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-123"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-124",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-124"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-125",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-125"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-126",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-126"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-127",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-127"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-128",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-128"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-129",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-129"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-130",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-130"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-131",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-131"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-132",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-132"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-133",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-133"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-134",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-134"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-135",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-135"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-136",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-136"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-137",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-137"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-138",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-138"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-139",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-139"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-140",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-140"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-141",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-141"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-142",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-142"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-143",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-143"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-144",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-144"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-145",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-145"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-146",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-146"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-147",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-147"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-148",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-148"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-149",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-149"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-150",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-150"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-151",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-151"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-152",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-152"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-153",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-153"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-154",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-154"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-155",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-155"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-156",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-156"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-157",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-157"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-158",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-158"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-159",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-159"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-160",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-160"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-161",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-161"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-162",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-162"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-163",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-163"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-164",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-164"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-165",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-165"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-166",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-166"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-167",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-167"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-168",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-168"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-169",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-169"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-170",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-170"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-171",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-171"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-172",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-172"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-173",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-173"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-174",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-174"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-175",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-175"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-176",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-176"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-177",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-177"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-178",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-178"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-179",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-179"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-180",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-180"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-181",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-181"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-182",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-182"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-183",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-183"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-184",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-184"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-185",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-185"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-186",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-186"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-187",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-187"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-188",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-188"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-189",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-189"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-190",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-190"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-191",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-191"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-192",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-192"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-193",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-193"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-194",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-194"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-195",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-195"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-196",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-196"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-197",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-197"
+    },
+    {
+      "as": "segmented",
+      "label": "Delivery",
+      "name": "mode-198",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "type": "picker",
+      "value": "Delivery-198"
+    },
+    {
+      "as": "segmented",
+      "label": "Time",
+      "name": "slot-199",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "type": "picker",
+      "value": "Noon-199"
+    }
+  ],
+  "id": "delivery",
+  "type": "config"
+}

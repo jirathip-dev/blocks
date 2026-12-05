@@ -58,8 +58,8 @@ const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", 
 export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string): Drawn {
   const fc = { locale: c.locale ?? {}, store: c.store, key, set, screen: c.screen, block, file: c.file };
   const v: FieldView = views[x.type] ?? text;
-  const [cls, say] = note(v.group ? { ...x, error: null } : x, word(fc, "was"));
-  const l = h(v.group ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
+  const [cls, say] = note(v.group?.(x) ? { ...x, error: null } : x, word(fc, "was"));
+  const l = h(v.group?.(x) ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
   const out = v.draw(x, fc);
   if (out.el instanceof HTMLInputElement || out.el instanceof HTMLSelectElement) out.el.name = x.name;
   if (x.error) out.el.setAttribute("aria-invalid", "true");

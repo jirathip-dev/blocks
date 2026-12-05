@@ -6053,6 +6053,16 @@ var defs = {
   "PickerField": {
     "additionalProperties": true,
     "properties": {
+      "as": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PickerLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -6139,6 +6149,20 @@ var defs = {
       "name"
     ],
     "type": "object"
+  },
+  "PickerLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "dropdown",
+          "segmented"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Plot": {
     "additionalProperties": true,
@@ -9667,6 +9691,16 @@ function seeks(screen2, state) {
   return out;
 }
 
+// src/core/field/picker.ts
+var SEGMENTS = 4;
+var once = (all) => [...new Set(all.filter((o) => o != null && o !== "").map(String))];
+var choices = (x) => once([x.value, ...x.options ?? []]);
+var segments = (x) => {
+  if (x.as !== "segmented") return null;
+  const all = once([...x.options ?? [], x.value]);
+  return all.length <= SEGMENTS ? all : null;
+};
+
 // src/core/field/slider.ts
 var reads = (x, n) => {
   const t = String(Number(n.toFixed(6)));
@@ -9754,6 +9788,7 @@ export {
   check,
   chips,
   choice,
+  choices,
   choose,
   columns,
   composer,
@@ -9826,6 +9861,7 @@ export {
   secret,
   section,
   seeks,
+  segments,
   send,
   share,
   sheet,
