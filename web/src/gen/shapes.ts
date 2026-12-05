@@ -7149,6 +7149,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/StepsStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": [
           "string",
@@ -7157,6 +7167,20 @@ export const defs: Record<string, Shape> = {
       }
     },
     "type": "object"
+  },
+  "StepsStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "stepper",
+          "dots"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Submit": {
     "properties": {

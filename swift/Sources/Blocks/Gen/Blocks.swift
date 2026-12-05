@@ -3353,9 +3353,10 @@ public struct Steps: Codable, Equatable, Sendable {
     public var id: String?
     public var show: Expr?
     public var steps: [Stage]?
+    public var style: StepsStyle?
     public var title: String?
 
-    public init(bars: [Bar]? = nil, current: String? = nil, done: Bool? = nil, fallback: Fallback? = nil, id: String? = nil, show: Expr? = nil, steps: [Stage]? = nil, title: String? = nil) {
+    public init(bars: [Bar]? = nil, current: String? = nil, done: Bool? = nil, fallback: Fallback? = nil, id: String? = nil, show: Expr? = nil, steps: [Stage]? = nil, style: StepsStyle? = nil, title: String? = nil) {
         self.bars = bars
         self.current = current
         self.done = done
@@ -3363,8 +3364,17 @@ public struct Steps: Codable, Equatable, Sendable {
         self.id = id
         self.show = show
         self.steps = steps
+        self.style = style
         self.title = title
     }
+}
+
+public struct StepsStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let stepper = Self(rawValue: "stepper")
+    public static let dots = Self(rawValue: "dots")
+    public static let all: [Self] = [.stepper, .dots]
 }
 
 public struct Submit: Codable, Equatable, Sendable {

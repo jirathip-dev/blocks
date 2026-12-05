@@ -1314,8 +1314,10 @@ export type Steps = {
     id?: string | null;
     show?: Expr | null;
     steps?: Stage[] | null;
+    style?: StepsStyle | null;
     title?: string | null;
 };
+export type StepsStyle = "stepper" | "dots";
 export type Submit = {
     action: string;
     label: string;

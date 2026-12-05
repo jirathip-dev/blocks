@@ -8369,7 +8369,7 @@
     },
     "Steps": {
       "additionalProperties": true,
-      "description": "A stepper of named steps with its current one, or progress bars.",
+      "description": "A stepper of named steps with its current one, or progress bars; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper).",
       "properties": {
         "bars": {
           "items": {
@@ -8427,6 +8427,16 @@
             "null"
           ]
         },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StepsStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "title": {
           "type": [
             "string",
@@ -8435,6 +8445,20 @@
         }
       },
       "type": "object"
+    },
+    "StepsStyle": {
+      "anyOf": [
+        {
+          "enum": [
+            "stepper",
+            "dots"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Submit": {
       "description": "A form's or a sheet's submit button.",

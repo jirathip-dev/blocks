@@ -358,7 +358,9 @@ export type StepSlide = { field: string; to: number };
 
 export type StepType = { id: string; text: string };
 
-export type Steps = { bars?: Bar[] | null; current?: string | null; done?: boolean | null; fallback?: Fallback | null; id?: string | null; show?: Expr | null; steps?: Stage[] | null; title?: string | null };
+export type Steps = { bars?: Bar[] | null; current?: string | null; done?: boolean | null; fallback?: Fallback | null; id?: string | null; show?: Expr | null; steps?: Stage[] | null; style?: StepsStyle | null; title?: string | null };
+
+export type StepsStyle = "stepper" | "dots";
 
 export type Submit = { action: string; label: string; off?: boolean | null; values?: Record<string, unknown> | null };
 

@@ -29,6 +29,21 @@ function stage(s: Stage, i: number, n: number, at: number, c: Ctx): HTMLElement 
   return li;
 }
 
+function dots(list: Stage[], at: number): HTMLElement {
+  const n = list.length;
+  const dot = (s: Stage, i: number) => {
+    const [cls, word] = i < at ? ["done", "done"] : i === at ? ["now", "current"] : ["todo", "to do"];
+    const li = h("li", cls);
+    li.setAttribute("aria-label", `Step ${i + 1} of ${n}: ${s.label}, ${word}`);
+    if (i === at) li.setAttribute("aria-current", "step");
+    return li;
+  };
+  const cur: Stage | undefined = list[at];
+  const ol = h("ol", "spo", ...list.map(dot));
+  ol.setAttribute("aria-label", cur ? `Step ${at + 1} of ${n}: ${cur.label}` : `All ${n} steps done`);
+  return ol;
+}
+
 function bar(r: Bar): HTMLElement {
   const v = Math.max(0, Math.min(100, Math.round(r.value)));
   const row = h("div", `pgr${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, h("span", "pgn", r.label), h("span", "pgv", `${v}%`));
@@ -47,8 +62,12 @@ export function steps(b: Steps, c: Ctx): HTMLElement {
   const n = list.length;
   const at = b.current != null ? list.findIndex((s) => s.id === b.current) : b.done ? n : -1;
   if (n ? at < 0 : !bars.length) return fallback(b, c);
-  const box = el("div", n ? "sp" : "pg");
+  const box = el("div", !n ? "pg" : b.style === "dots" ? "spd" : "sp");
   if (b.title) box.append(h("div", "sh as-section-label", b.title));
+  if (n && b.style === "dots") {
+    box.append(dots(list, at));
+    return box;
+  }
   if (!n) {
     box.append(h("div", bars.length > 1 ? "pgl rows" : "pgl", ...bars.map(bar)));
     return box;

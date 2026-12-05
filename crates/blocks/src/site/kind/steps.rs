@@ -3,13 +3,17 @@ use serde_json::Value;
 use super::fallback;
 use crate::site::write::{get, list, sends, Go, W};
 
-fn step(w: &mut W<'_>, s: &Value, i: usize, n: usize, at: usize) {
-    let label = get(s, "label").unwrap_or_default();
-    let (state, word) = match i.cmp(&at) {
+fn state(i: usize, at: usize) -> (&'static str, &'static str) {
+    match i.cmp(&at) {
         std::cmp::Ordering::Less => ("done", "done"),
         std::cmp::Ordering::Equal => ("now", "current"),
         std::cmp::Ordering::Greater => ("todo", "to do"),
-    };
+    }
+}
+
+fn step(w: &mut W<'_>, s: &Value, i: usize, n: usize, at: usize) {
+    let label = get(s, "label").unwrap_or_default();
+    let (state, word) = state(i, at);
     let tap = s.get("tap").filter(|t| state == "done" && !t.is_null());
     let go = match tap {
         Some(t) if get(t, "url").is_none() && get(t, "open").is_none() => Go::Stay,
@@ -84,6 +88,31 @@ fn stepper(w: &mut W<'_>, b: &Value, steps: &[Value], at: usize) {
     w.close("div");
 }
 
+fn dots(w: &mut W<'_>, b: &Value, steps: &[Value], at: usize) {
+    let n = steps.len();
+    w.open_block("div", "spd", b, &[]);
+    if let Some(t) = get(b, "title").filter(|t| !t.is_empty()) {
+        w.el("div", "sh as-section-label", t);
+    }
+    let name = steps.get(at).map_or_else(
+        || format!("All {n} steps done"),
+        |s| format!("Step {} of {n}: {}", at + 1, get(s, "label").unwrap_or_default()),
+    );
+    w.open("ol", "spo", &[("aria-label", &name)]);
+    for (i, s) in steps.iter().enumerate() {
+        let (state, word) = state(i, at);
+        let label = format!("Step {} of {n}: {}, {word}", i + 1, get(s, "label").unwrap_or_default());
+        let mut attrs = vec![("aria-label", label.as_str())];
+        if i == at {
+            attrs.push(("aria-current", "step"));
+        }
+        w.open("li", state, &attrs);
+        w.close("li");
+    }
+    w.close("ol");
+    w.close("div");
+}
+
 fn bar(w: &mut W<'_>, r: &Value) {
     let v = r.get("value").and_then(Value::as_u64).unwrap_or_default().min(100);
     let label = get(r, "label").unwrap_or_default();
@@ -125,6 +154,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             .map(|_| steps.len()),
     };
     match at {
+        Some(at) if !steps.is_empty() && get(b, "style") == Some("dots") => return dots(w, b, steps, at),
         Some(at) if !steps.is_empty() => return stepper(w, b, steps, at),
         _ if !steps.is_empty() || bars.is_empty() => return fallback(w, b),
         _ => {}

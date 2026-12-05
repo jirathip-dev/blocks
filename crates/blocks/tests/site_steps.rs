@@ -70,3 +70,14 @@ fn bars_write_a_clamped_progressbar_each_and_no_steps_or_no_bars_write_the_fallb
         assert!(h.contains("No steps yet"), "{h}");
     }
 }
+
+#[test]
+fn steps_with_style_dots_write_a_dot_per_step_named_by_the_current_step_and_no_label() {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/screens/steps-dots.json");
+    let screen: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let h = site::fragment(&Built::new(screen["blocks"][0].clone()), "/act");
+    assert_eq!(
+        h,
+        "<div class=\"spd b b-steps\" data-block=\"steps\" data-id=\"flow\" role=\"group\" aria-label=\"flow\"><ol class=\"spo\" aria-label=\"Step 2 of 4: Address\"><li class=\"done\" aria-label=\"Step 1 of 4: Cart, done\"></li><li class=\"now\" aria-label=\"Step 2 of 4: Address, current\" aria-current=\"step\"></li><li class=\"todo\" aria-label=\"Step 3 of 4: Payment, to do\"></li><li class=\"todo\" aria-label=\"Step 4 of 4: Review, to do\"></li></ol></div>"
+    );
+}

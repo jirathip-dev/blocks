@@ -3123,6 +3123,15 @@ function stage(s, i, n, at2, cx) {
   const x = url2 ? h("a", cls, { ...own3, ...out(url2) }, ...kids3) : h("div", cls, { ...own3, ...pressed }, ...kids3);
   return h("li", `spi ${state3}`, { "aria-current": i === at2 ? "step" : void 0 }, x);
 }
+function dots(list3, at2) {
+  const n = list3.length;
+  const cur = list3[at2];
+  const dot = (s, i) => {
+    const state3 = ["done", "now", "todo"][Math.sign(i - at2) + 1] ?? "todo";
+    return h("li", state3, { "aria-label": `Step ${i + 1} of ${n}: ${s.label}, ${WORD[state3]}`, "aria-current": i === at2 ? "step" : void 0 });
+  };
+  return h("ol", "spo", { "aria-label": cur ? `Step ${at2 + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list3.map(dot));
+}
 function bar2(r) {
   const v = Math.max(0, Math.min(100, Math.round(r.value)));
   const aria = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v), "aria-label": r.label, "aria-valuetext": r.sub ? `${v}%, ${r.sub}` : void 0 };
@@ -3139,6 +3148,7 @@ function steps({ b, hooks: hooks4 }) {
   if (n ? at2 < 0 : !bars.length) return createElement16(Fallen, { b });
   const title = b.title ? h("div", "sh as-section-label", null, b.title) : null;
   if (!n) return h("div", "pg", hooks4, title, h("div", bars.length > 1 ? "pgl rows" : "pgl", null, ...bars.map(bar2)));
+  if (b.style === "dots") return h("div", "spd", hooks4, title, dots(list3, at2));
   const cur = list3[at2];
   const tail = cur?.sub ? ` \xB7 ${cur.sub}` : "";
   const x = cur ? [h("b", "", null, cur.label), h("span", "m", null, `step ${at2 + 1} of ${n}${tail}`)] : [h("b", "", null, "All done"), h("span", "m", null, `${n} of ${n}`)];

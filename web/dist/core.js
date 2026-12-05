@@ -8107,6 +8107,16 @@ var defs = {
           "null"
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/StepsStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": [
           "string",
@@ -8115,6 +8125,20 @@ var defs = {
       }
     },
     "type": "object"
+  },
+  "StepsStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "stepper",
+          "dots"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Submit": {
     "properties": {
