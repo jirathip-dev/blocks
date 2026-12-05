@@ -1,6 +1,6 @@
 # `form`
 
-A form of fields; also the `config` kind.
+A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).
 
 The Rust type `Form`; in TS, `form(fields: Form)` from `web/src/gen/builders.ts`.
 
@@ -9,6 +9,7 @@ The Rust type `Form`; in TS, `form(fields: Form)` from `web/src/gen/builders.ts`
 | field | type | |
 |---|---|---|
 | `action` | `string` | optional |
+| `beside` | `Act` | optional |
 | `fields` | `Field[]` | required |
 | `id` | `string` | optional |
 | `live` | `boolean` | optional |

@@ -387,6 +387,9 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .form.say .fd:has(>input[type=checkbox]:not([role])){min-height:var(--hit)}
 .form.say .fk:empty{display:none}
 .card .form.say{position:static;border:0;padding:0;background:none}
+.form.say:has(>.foot){flex-wrap:wrap}
+.foot{display:flex;flex:1 0 100%;gap:var(--s3)}
+.foot>button,.foot>a.btn{flex:1 1 0;min-width:0}
 :scope{--hm1:18%;--hm2:38%;--hm3:58%;--hm5:55%}
 .heat{container-type:inline-size;padding:var(--s2) var(--s3) var(--s3);--k:var(--c);--hm-rh:calc(2 * var(--hit))}
 .heat.hk-ok{--k:var(--g)}.heat.hk-warn{--k:var(--a)}.heat.hk-bad{--k:var(--r)}.heat.hk-accent{--k:var(--p)}.heat.hk-mute{--k:var(--mute)}

@@ -2670,6 +2670,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "beside": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "fields": {
         "items": {
           "$ref": "#/$defs/Field"

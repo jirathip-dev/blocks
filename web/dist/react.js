@@ -1140,7 +1140,14 @@ function form({ b, hooks: hooks4 }) {
   const go2 = btn(busy ? "sending\u2026" : s.label, "", void 0, s.action, { "data-submit": "", onClick: send4 }, off);
   const line = bad ? word(cx, "stuck") : up ? fill3(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return h("div", "form say", { ...hooks4, "data-id": b.id ?? "", onKeyDown: enter }, ...rows2, wait, go2);
+  return h("div", "form say", { ...hooks4, "data-id": b.id ?? "", onKeyDown: enter }, ...rows2, wait, footer(b, cx, go2));
+}
+function footer(b, cx, go2, cls = "") {
+  const a = b.beside;
+  if (!a) return cls ? h("div", cls, null, go2) : go2;
+  const url2 = urlOf(a.tap);
+  const run2 = () => a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm });
+  return h("div", `${cls} foot`.trim(), null, act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : run2), go2);
 }
 
 // react/src/kinds/config.ts
@@ -1205,7 +1212,7 @@ function config({ b, hooks: hooks4 }) {
   const rows2 = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held3, notes[x.name]));
   const s = b.submit;
   const go2 = () => s && void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...values(b.fields, sent2.current, cx) } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, void 0)));
-  const bar6 = s ? h("div", "bar", null, btn(s.label, "", void 0, s.action, { onClick: go2 }, !!s.off)) : null;
+  const bar6 = s ? footer(b, cx, btn(s.label, "", void 0, s.action, { onClick: go2 }, !!s.off), "bar") : null;
   return h("div", "form cfg as-surface", { ...hooks4, ref: root, "data-id": b.id ?? "" }, ...rows2, bar6);
 }
 

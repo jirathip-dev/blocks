@@ -17,7 +17,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`row`](kinds/row.md): One row of a list.
 - [`card`](kinds/card.md): A card: an ask, a run, a config or a proposal.
 - [`choice`](kinds/choice.md): A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.
-- [`form`](kinds/form.md): A form of fields; also the `config` kind.
+- [`form`](kinds/form.md): A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).
 - [`config`](kinds/config.md): Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only.
 - [`secret`](kinds/secret.md): A secret's input: its value is never sent back.
 - [`run`](kinds/run.md): A command the owner approves to run.

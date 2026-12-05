@@ -3,3 +3,6 @@
 .form.say .fd:has(>input[type=checkbox]:not([role])){min-height:var(--hit)}
 .form.say .fk:empty{display:none}
 .card .form.say{position:static;border:0;padding:0;background:none}
+.form.say:has(>.foot){flex-wrap:wrap}
+.foot{display:flex;flex:1 0 100%;gap:var(--s3)}
+.foot>button,.foot>a.btn{flex:1 1 0;min-width:0}

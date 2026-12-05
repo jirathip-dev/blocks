@@ -1,7 +1,7 @@
-import { type KeyboardEvent, useContext, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useContext, useRef, useState } from "react";
 import { type Field, fill, type Form, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
-import { btn, type V } from "../draw.ts";
+import { act, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
 import { text } from "../fields/text.ts";
 import { views } from "../gen/fields.ts";
@@ -68,5 +68,14 @@ export function form({ b, hooks }: V<Form>) {
   const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
   const line = bad ? word(cx, "stuck") : up ? fill(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", onKeyDown: enter }, ...rows, wait, go);
+  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
+}
+
+/// The submit button, or a `.foot` of the form's `beside` act then the submit, side by side at equal width.
+export function footer(b: Form, cx: Ctx, go: ReactNode, cls = "") {
+  const a = b.beside;
+  if (!a) return cls ? h("div", cls, null, go) : go;
+  const url = urlOf(a.tap);
+  const run = () => (a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm }));
+  return h("div", `${cls} foot`.trim(), null, act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : run), go);
 }

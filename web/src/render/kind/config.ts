@@ -1,7 +1,7 @@
 import type { Form } from "../../gen/types.ts";
-import { type Drawn, field, values } from "./form.ts";
+import { type Drawn, field, footer, values } from "./form.ts";
 import { type Ctx, sent } from "../ctx.ts";
-import { btn, el, h } from "../dom.ts";
+import { btn, el } from "../dom.ts";
 
 const focused = new Set<string>();
 
@@ -33,6 +33,6 @@ export function config(b: Form, c: Ctx): HTMLElement {
   const go = btn(s.label, "", undefined, s.action);
   if (s.off) go.setAttribute("disabled", "");
   go.onclick = () => void c.act({ action: s.action, block: b.id, values: { ...s.values, ...values(all) } }, go).then((ok) => ok && sent(f, c.store));
-  f.append(h("div", "bar", go));
+  f.append(footer(b, c, go, "bar"));
   return f;
 }

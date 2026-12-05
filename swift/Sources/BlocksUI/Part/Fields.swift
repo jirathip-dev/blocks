@@ -49,10 +49,17 @@ internal struct FieldsBlock: View {
                     if let rows = uploads.wrappedValue[f.kind.name] { out[f.kind.name] = .array(rows.ids.map(JSONValue.string)) }
                 }
                 if let waits { Text(waits).ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute) }
-                ActButton(source: source, values: block.fieldValues.merging(own) { $1 }.merging(sent) { $1 }) {
-                    CardButton(title: submit.label, primary: true, tint: context.tint)
+                HStack(spacing: 10) {
+                    if let beside = block.beside {
+                        ActButton(source: Source(action: beside.action, tap: beside.tap, values: beside.values)) {
+                            CardButton(title: beside.label, tint: context.tint)
+                        }
+                    }
+                    ActButton(source: source, values: block.fieldValues.merging(own) { $1 }.merging(sent) { $1 }) {
+                        CardButton(title: submit.label, primary: true, tint: context.tint)
+                    }
+                    .disabled(block.id.map(behaved.view.disabled.contains) == true || waits != nil)
                 }
-                .disabled(block.id.map(behaved.view.disabled.contains) == true || waits != nil)
             }
         }
         .environment(\.uploads, uploads).environment(\.formId, block.id)

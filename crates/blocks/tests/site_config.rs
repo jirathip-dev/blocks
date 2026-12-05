@@ -31,3 +31,29 @@ fn a_config_writes_each_field_as_a_settings_row_with_its_note_and_a_save_bar() {
     assert!(!html.contains("value=\"hidden\""), "{html}");
     assert!(html.contains(" disabled=\"\""), "{html}");
 }
+
+fn split_form() -> serde_json::Value {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/screens/split-footer.json");
+    let screen: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    screen["blocks"][1].clone()
+}
+
+#[test]
+fn a_form_with_beside_writes_its_act_then_the_submit_in_one_foot_each_posting_its_own_action() {
+    let h = site::fragment(&Built::new(split_form()), "/act");
+    let foot = h.find("<div class=\"foot\">").unwrap_or_else(|| panic!("{h}"));
+    let reject = h.find("data-action=\"reject\"").unwrap();
+    let accept = h.find("data-action=\"accept\"").unwrap();
+    assert!(foot < reject && reject < accept, "{h}");
+    assert!(h.contains("name=\"_action\" value=\"reject\""), "{h}");
+    assert!(h.contains("name=\"_action\" value=\"accept\""), "{h}");
+}
+
+#[test]
+fn a_form_without_beside_writes_its_submit_with_no_foot() {
+    let mut b = split_form();
+    b.as_object_mut().unwrap().remove("beside");
+    let h = site::fragment(&Built::new(b), "/act");
+    assert!(!h.contains("foot"), "{h}");
+    assert!(h.contains("data-action=\"accept\""), "{h}");
+}

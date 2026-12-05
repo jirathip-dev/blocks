@@ -2853,12 +2853,22 @@
     },
     "Form": {
       "additionalProperties": true,
-      "description": "A form of fields; also the `config` kind.",
+      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).",
       "properties": {
         "action": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "beside": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Act"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "fields": {

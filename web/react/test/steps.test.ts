@@ -1,17 +1,9 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { buildSync } from "esbuild";
 import { webkit } from "playwright";
-import { reactJs } from "../../shot/shot.ts";
-import { defaultPair } from "../../src/gen/schemes.ts";
-import { css as look } from "../../src/theme.ts";
+import { fixture, paired } from "./pair.ts";
 
-const web = fileURLToPath(new URL("../../", import.meta.url));
-const html = buildSync({ stdin: { contents: 'export { render } from "./src/render/block.ts"; export { plain } from "./src/theme.ts";', resolveDir: web, loader: "ts" }, bundle: true, format: "iife", globalName: "H", write: false }).outputFiles[0].text;
-const css = readFileSync(new URL("../../dist/blocks.css", import.meta.url), "utf8");
-const screen = JSON.parse(readFileSync(new URL("../../../fixtures/screens/steps-dots.json", import.meta.url), "utf8"));
+const screen = fixture("steps-dots");
 
 async function drawn(p, s) {
   await p.evaluate((s) => {
@@ -26,12 +18,7 @@ async function drawn(p, s) {
 test("steps with style dots draw a dot per step, done, current and to do apart, no labels, named by the current step in HTML and React", async () => {
   const browser = await webkit.launch();
   try {
-  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await p.setContent("<base href=https://x.test/><div id=html></div><div id=react></div>");
-  await p.addScriptTag({ content: reactJs() });
-  await p.addScriptTag({ content: html });
-  await p.addStyleTag({ content: css });
-  await p.addStyleTag({ content: look(defaultPair.light) });
+  const p = await paired(browser);
   await drawn(p, screen);
   for (const root of ["#html", "#react"]) {
     const seen = await p.evaluate((root) => {

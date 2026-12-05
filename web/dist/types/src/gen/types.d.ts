@@ -441,6 +441,7 @@ export type FoldMain = {
 };
 export type Form = {
     action?: string | null;
+    beside?: Act | null;
     fields: Field[];
     id?: string | null;
     live?: boolean | null;

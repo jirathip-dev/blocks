@@ -172,4 +172,7 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         all.extend(values);
         act::send(cx, &s.action, all);
     }
+    if let Some(a) = &b.beside {
+        act::act(ui, cx, a);
+    }
 }

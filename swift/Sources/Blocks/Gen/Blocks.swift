@@ -1085,6 +1085,7 @@ public struct FoldMain: Codable, Equatable, Sendable {
 
 public struct Form: Codable, Equatable, Sendable {
     public var action: String?
+    public var beside: Act?
     public var fields: [Field]
     public var id: String?
     public var live: Bool?
@@ -1092,8 +1093,9 @@ public struct Form: Codable, Equatable, Sendable {
     public var show: Expr?
     public var submit: Submit?
 
-    public init(action: String? = nil, fields: [Field], id: String? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
+    public init(action: String? = nil, beside: Act? = nil, fields: [Field], id: String? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
         self.action = action
+        self.beside = beside
         self.fields = fields
         self.id = id
         self.live = live

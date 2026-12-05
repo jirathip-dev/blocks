@@ -3628,6 +3628,16 @@ var defs = {
           "null"
         ]
       },
+      "beside": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "fields": {
         "items": {
           "$ref": "#/$defs/Field"
