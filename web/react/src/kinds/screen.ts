@@ -4,13 +4,14 @@ import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { menu } from "../menu.ts";
 
 const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type === "composer";
 
 export function screen({ b, hooks }: V<Screen>) {
   const cx = useContext(Cx);
   const go = (m: NonNullable<Screen["actions"]>[number]) => () => (m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm }));
-  const acts = (b.actions ?? []).flatMap((a) => a.menu ?? [a]).map((m) => act(m, "b-screen__actions", cx, urlOf(m.tap), urlOf(m.tap) ? undefined : go(m)));
+  const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : act(a, "b-screen__actions", cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a))));
   const head = h("p", "tabh", null, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts);
   const attrs = { ...hooks, "data-id": String(b.id) };
   const bs = b.blocks ?? [];

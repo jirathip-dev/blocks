@@ -16,7 +16,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     if !acts.is_empty() {
         w.open("div", "bar b-hero__actions", &[]);
         for a in acts.iter().filter(|a| a.is_object()) {
-            w.act(a, "primary", b.get("id"));
+            w.act(a, "primary", b.get("id"), &[]);
         }
         w.close("div");
     }

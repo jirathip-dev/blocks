@@ -1,6 +1,7 @@
 use serde_json::Value;
 
 use super::kids;
+use crate::site::menu::menu;
 use crate::site::write::{get, list, shown, W};
 use crate::tree::columns;
 
@@ -10,9 +11,12 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.open("p", "tabh", &[]);
     w.el("span", "tw b-screen__title as-screen-label", &shown(b.get("title")));
     for a in list(b, "actions") {
-        let menu = a.get("menu").and_then(Value::as_array);
-        for m in menu.map_or(std::slice::from_ref(a), Vec::as_slice) {
-            w.act(m, "b-screen__actions", None);
+        match a.get("menu").and_then(Value::as_array) {
+            Some(acts) => {
+                let label = shown(a.get("label"));
+                menu(w, &label, &label, acts, "b-screen__actions");
+            }
+            None => w.act(a, "b-screen__actions", None, &[]),
         }
     }
     w.close("p");

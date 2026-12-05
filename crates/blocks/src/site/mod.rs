@@ -1,6 +1,7 @@
 mod field;
 mod kind;
 mod md;
+mod menu;
 mod page;
 mod write;
 

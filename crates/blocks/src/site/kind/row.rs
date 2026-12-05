@@ -111,7 +111,7 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
     w.open("div", "ra b-row__actions", &[("hidden", "")]);
     for s in swipe {
         let cls = if get(s, "tone") == Some("bad") { "bad" } else { "" };
-        w.act(s, cls, b.get("id"));
+        w.act(s, cls, b.get("id"), &[]);
     }
     w.close("div");
     if hooked {

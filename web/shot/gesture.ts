@@ -39,3 +39,13 @@ async function typed(page, g) {
   else await page.keyboard.press(g.via === "keys" ? "Tab" : "Enter");
   await page.evaluate(() => (window.h.hold = false));
 }
+
+/// Plays a `tap` step on a menu: its button in the block `id`, or with `entry` that entry of the open menu; what it cannot reach is reported dropped.
+export async function menuTap(page, t, dropped) {
+  const drop = () => void dropped.push(`tap ${t.id} menu ${t.menu}${t.entry ? ` entry ${t.entry}` : ""}`);
+  const button = page.locator(`[data-block][data-id="${t.id}"] [data-menu="${t.menu}"]`).first();
+  if (!(await button.count())) return drop();
+  if (!t.entry) return button.click();
+  const item = page.locator(`[id="${await button.getAttribute("popovertarget")}"]:popover-open`).getByRole("menuitem", { name: t.entry, exact: true });
+  return (await item.count()) && (await item.isEnabled()) ? item.click() : drop();
+}

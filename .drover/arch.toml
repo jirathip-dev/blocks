@@ -314,6 +314,12 @@ mods = ["blocks_desk"]
 may_use = ["desktop-stage", "expr", "tree"]
 
 [[ban]]
+pattern = "popover"
+paths = ["web/src/render/**", "web/react/src/**"]
+except = ["web/src/render/menu.ts", "web/react/src/menu.ts"]
+reason = "a kind hands its entries to the menu part: only the part writes a popover"
+
+[[ban]]
 pattern = "gen/schemes"
 paths = ["web/src/render/**", "web/react/src/**"]
 reason = "a view tags a part with its finish; only core/look.ts knows what a look does to it"

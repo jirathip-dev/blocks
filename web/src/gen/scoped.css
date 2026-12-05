@@ -22,6 +22,13 @@ input[type=checkbox]{width:var(--s4);height:var(--s4);accent-color:var(--l)}
 .fd>input[type=checkbox]:not([role]){order:-1}
 .fl{display:contents}
 .fn{display:none}
+.mnu{flex-direction:column;box-sizing:border-box;min-inline-size:calc(var(--hit) * 4);max-inline-size:min(calc(var(--hit) * 8),calc(100% - 2 * var(--s4)));max-block-size:calc(100% * .6);overflow:auto;margin:auto;padding:var(--s1) 0;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
+.mnu:popover-open{display:flex}
+@supports (position-area:block-end){.mnu{inset:auto;margin:var(--s1) 0;position-area:block-end span-inline-start;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}}
+.mnu>.mni{justify-content:flex-start;height:auto;min-height:var(--hit);max-width:none;padding:0 var(--s3);white-space:normal;text-align:start}
+.mnu>.mni::before,.mnu>.mni::after{content:none}
+.mnu>.mni:focus-visible{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}
+.mnr{display:block;margin:var(--s1) 0;border-top:1px solid var(--edge)}
 :scope{--fs:13px;--fs-meta:11px;--fs-input:16px;--ctl:28px;--hit:44px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--ring:2px;--mark:3px;--sep:1ch;--paper:#fff}
 [hidden]{display:none!important}
 :scope{background:conic-gradient(from 90deg at calc(100% - var(--dot-size)) calc(100% - var(--dot-size)),var(--dot) 25%,transparent 0) 0 0/var(--dot-gap) var(--dot-gap),var(--bg)}

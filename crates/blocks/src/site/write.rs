@@ -314,20 +314,21 @@ impl<'a> W<'a> {
         }
     }
 
-    pub(crate) fn act(&mut self, a: &Value, cls: &str, block: Option<&Value>) {
+    pub(crate) fn act(&mut self, a: &Value, cls: &str, block: Option<&Value>, at: &[(&str, &str)]) {
         let go = match (a.get("tap"), get(a, "action")) {
             (Some(t), _) => self.tap(Some(t), block),
             (None, Some(x)) => Go::Post(self.post(block, x, &fields(&[a.get("values")])), x.into()),
             (None, None) => Go::Stay,
         };
-        let off = crate::behave::sends(a).is_some_and(|k| self.view.acts.contains(k));
-        self.btn(
-            &shown(a.get("label")),
-            cls,
-            &go,
-            if off { &[("disabled", "")] } else { &[] },
-            None,
-        );
+        let mut all = at.to_vec();
+        if crate::behave::sends(a).is_some_and(|k| self.view.acts.contains(k)) {
+            all.push(("disabled", ""));
+        }
+        self.btn(&shown(a.get("label")), cls, &go, &all, None);
+    }
+
+    pub(crate) fn screen(&self) -> &str {
+        &self.screen
     }
 }
 

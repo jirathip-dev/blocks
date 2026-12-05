@@ -430,7 +430,7 @@ function Arrange(p) {
 }
 
 // react/src/view.ts
-import { createElement as createElement18, useMemo as useMemo3, useRef as useRef20, useSyncExternalStore } from "react";
+import { createElement as createElement19, useMemo as useMemo3, useRef as useRef21, useSyncExternalStore } from "react";
 import { hooks as hooks3, share } from "./core.js";
 
 // react/src/act.ts
@@ -505,7 +505,7 @@ function useCx(p, screen2) {
 }
 
 // react/src/block.ts
-import { Component, createElement as createElement17, memo, useContext as useContext28 } from "react";
+import { Component, createElement as createElement18, memo, useContext as useContext29 } from "react";
 import { hooks as hooks2, named as named3, role } from "./core.js";
 
 // react/src/draw.ts
@@ -2719,13 +2719,86 @@ function scene({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/screen.ts
-import { useContext as useContext19 } from "react";
+import { useContext as useContext20 } from "react";
 import { columns } from "./core.js";
+
+// react/src/menu.ts
+import { createElement as createElement15, Fragment as Fragment3, useContext as useContext19, useEffect as useEffect5, useRef as useRef16 } from "react";
+import { actionOf as actionOf3 } from "./core.js";
+
+// src/menu.ts
+var MOVES2 = {
+  ArrowDown: (at2, last) => at2 >= last ? 0 : at2 + 1,
+  ArrowUp: (at2, last) => at2 <= 0 ? last : at2 - 1,
+  Home: () => 0,
+  End: (_, last) => last
+};
+var popoverId = (screen2, name) => `m-${screen2}-${name}`.replace(/[^\w-]/g, "-");
+function wired(button3, popover) {
+  const items = () => Array.from(popover.querySelectorAll("[role=menuitem]")).filter((e) => !e.matches(":disabled"));
+  const toggled = () => {
+    const open2 = popover.matches(":popover-open");
+    button3.setAttribute("aria-expanded", String(open2));
+    if (open2) items()[0]?.focus();
+  };
+  const opens = (e) => {
+    if (e.key !== "ArrowDown" || popover.matches(":popover-open")) return;
+    e.preventDefault();
+    popover.showPopover();
+  };
+  const moves = (e) => {
+    const move2 = MOVES2[e.key];
+    const all = items();
+    if (!move2 || !all.length) return;
+    e.preventDefault();
+    all[move2(all.findIndex((x) => x === document.activeElement), all.length - 1)]?.focus();
+  };
+  const picks = (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem]")) return;
+    popover.hidePopover();
+    button3.focus();
+  };
+  popover.addEventListener("toggle", toggled);
+  popover.addEventListener("keydown", moves);
+  popover.addEventListener("click", picks, true);
+  button3.addEventListener("keydown", opens);
+  return () => {
+    popover.removeEventListener("toggle", toggled);
+    popover.removeEventListener("keydown", moves);
+    popover.removeEventListener("click", picks, true);
+    button3.removeEventListener("keydown", opens);
+  };
+}
+
+// react/src/menu.ts
+function Menu({ name, label: label2, acts: acts2, cls }) {
+  const cx = useContext19(Cx);
+  const button3 = useRef16(null);
+  const pop = useRef16(null);
+  useEffect5(() => button3.current && pop.current ? wired(button3.current, pop.current) : void 0, []);
+  const id = popoverId(cx.screen, name);
+  const rule = acts2.findIndex((a) => a.tone === "bad");
+  const entry = (a, i) => {
+    const k = actionOf3(a);
+    const go2 = () => a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm });
+    const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || void 0, onClick: urlOf(a.tap) ? void 0 : go2 }, k !== void 0 && cx.v.acts.has(k));
+    return i === rule && i > 0 ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
+  };
+  return createElement15(
+    Fragment3,
+    null,
+    h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "data-menu": name }, h("span", "", null, label2)),
+    h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": label2 }, ...acts2.flatMap(entry))
+  );
+}
+var menu = (name, label2, acts2, cls) => acts2.length ? createElement15(Menu, { key: name, name, label: label2, acts: acts2, cls }) : null;
+
+// react/src/kinds/screen.ts
 var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer";
 function screen({ b, hooks: hooks4 }) {
-  const cx = useContext19(Cx);
+  const cx = useContext20(Cx);
   const go2 = (m) => () => m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm });
-  const acts2 = (b.actions ?? []).flatMap((a) => a.menu ?? [a]).map((m) => act(m, "b-screen__actions", cx, urlOf(m.tap), urlOf(m.tap) ? void 0 : go2(m)));
+  const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : act(a, "b-screen__actions", cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a)));
   const head4 = h("p", "tabh", null, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts2);
   const attrs = { ...hooks4, "data-id": String(b.id) };
   const bs = b.blocks ?? [];
@@ -2752,12 +2825,12 @@ function screen({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/secret.ts
-import { useContext as useContext20, useRef as useRef16, useState as useState14 } from "react";
+import { useContext as useContext21, useRef as useRef17, useState as useState14 } from "react";
 function secret2({ b, hooks: hooks4 }) {
-  const cx = useContext20(Cx);
+  const cx = useContext21(Cx);
   const [v, setV] = useState14("");
   const [sending, setSending] = useState14(false);
-  const field2 = useRef16(null);
+  const field2 = useRef17(null);
   const send4 = () => {
     if (!v) return field2.current?.focus();
     setSending(true);
@@ -2776,11 +2849,11 @@ function secret2({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/section.ts
-import { useContext as useContext21 } from "react";
+import { useContext as useContext22 } from "react";
 var GROUP = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 var SH = { needs: "r", working: "g" };
 function section({ b, hooks: hooks4 }) {
-  const cx = useContext21(Cx);
+  const cx = useContext22(Cx);
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;
   const open2 = b.fold?.open ?? null;
@@ -2792,7 +2865,7 @@ function section({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/sidebar.ts
-import { useLayoutEffect as useLayoutEffect8, useRef as useRef17 } from "react";
+import { useLayoutEffect as useLayoutEffect8, useRef as useRef18 } from "react";
 import { linkable as linkable10, sideCount, sideIcon, sideTitle } from "./core.js";
 
 // src/sidebar.ts
@@ -2856,8 +2929,8 @@ function swipe(d2, from, signal) {
 }
 function behave(root, key3, store, open2) {
   const q = (s) => root.querySelector(s);
-  const [panel, menu2, pin] = [q(".sdp"), q(".sdm"), q(".sdpin")];
-  if (!panel || !menu2 || !pin) return () => {
+  const [panel, menu3, pin] = [q(".sdp"), q(".sdm"), q(".sdpin")];
+  if (!panel || !menu3 || !pin) return () => {
   };
   const life = new AbortController();
   const { signal } = life;
@@ -2873,7 +2946,7 @@ function behave(root, key3, store, open2) {
       delete root.dataset["pull"];
     }
     root.dataset["side"] = shown4 === "rail" && pinned ? "pinned" : shown4;
-    menu2.setAttribute("aria-expanded", String(shown4 === "drawer"));
+    menu3.setAttribute("aria-expanded", String(shown4 === "drawer"));
     pin.setAttribute("aria-pressed", String(pinned));
     pin.setAttribute("aria-label", pinned ? "unpin sidebar" : "pin sidebar");
   };
@@ -2885,7 +2958,7 @@ function behave(root, key3, store, open2) {
   const shut = () => {
     const was = shown4;
     to("rail");
-    if (was === "drawer") menu2.focus();
+    if (was === "drawer") menu3.focus();
   };
   const hover = (s, ms) => (e) => {
     const mouse = !(e instanceof PointerEvent) || e.pointerType === "mouse";
@@ -2894,7 +2967,7 @@ function behave(root, key3, store, open2) {
     clearTimeout(timer);
     timer = setTimeout(() => to(s), ms);
   };
-  on(menu2, "click", openDrawer);
+  on(menu3, "click", openDrawer);
   on(q(".sdx"), "click", shut);
   on(q(".sdscrim"), "click", shut);
   on(pin, "click", () => {
@@ -2977,7 +3050,7 @@ function parent(l, id) {
 }
 var button2 = (cls, name, ...text4) => h("button", cls, { type: "button", "aria-label": name }, ...text4.map((t) => h("span", "", null, t)));
 function sidebar({ b, hooks: hooks4 }) {
-  const ref3 = useRef17(null);
+  const ref3 = useRef18(null);
   const id = `sd-${b.id ?? "side"}`;
   useLayoutEffect8(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept) : void 0, [b]);
   const groups = b.groups.flatMap(
@@ -3012,9 +3085,9 @@ function sidebar({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/stat.ts
-import { useContext as useContext22 } from "react";
+import { useContext as useContext23 } from "react";
 function stat({ b, hooks: hooks4 }) {
-  const cx = useContext22(Cx);
+  const cx = useContext23(Cx);
   const tile = (i) => {
     const sp = i.spark ?? [];
     const hi = Math.max(1, ...sp);
@@ -3027,7 +3100,7 @@ function stat({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/steps.ts
-import { createElement as createElement15, useContext as useContext23 } from "react";
+import { createElement as createElement16, useContext as useContext24 } from "react";
 var WORD = { done: "done", now: "current", todo: "to do" };
 function stage(s, i, n, at2, cx) {
   const state3 = ["done", "now", "todo"][Math.sign(i - at2) + 1] ?? "todo";
@@ -3049,13 +3122,13 @@ function bar2(r) {
   return h("div", `pgr${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, aria, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
 }
 function steps({ b, hooks: hooks4 }) {
-  const cx = useContext23(Cx);
+  const cx = useContext24(Cx);
   const list3 = b.steps ?? [];
   const bars = b.bars ?? [];
   const n = list3.length;
   const end = b.done ? n : -1;
   const at2 = b.current != null ? list3.findIndex((s) => s.id === b.current) : end;
-  if (n ? at2 < 0 : !bars.length) return createElement15(Fallen, { b });
+  if (n ? at2 < 0 : !bars.length) return createElement16(Fallen, { b });
   const title = b.title ? h("div", "sh as-section-label", null, b.title) : null;
   if (!n) return h("div", "pg", hooks4, title, h("div", bars.length > 1 ? "pgl rows" : "pgl", null, ...bars.map(bar2)));
   const cur = list3[at2];
@@ -3065,7 +3138,7 @@ function steps({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/table.ts
-import { useContext as useContext24, useLayoutEffect as useLayoutEffect9, useReducer as useReducer2, useRef as useRef18 } from "react";
+import { useContext as useContext25, useLayoutEffect as useLayoutEffect9, useReducer as useReducer2, useRef as useRef19 } from "react";
 
 // src/core/table.ts
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
@@ -3322,7 +3395,7 @@ function tick(v, on, label2, set, mixed = false, cls = "", off = false) {
   return h("input", cls, { type: "checkbox", checked: on, disabled: off || void 0, "aria-label": label2, ref: ref3, onClick: (e) => e.stopPropagation(), onChange: change });
 }
 var every = (v, d2, cls = "") => tick(v, d2.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d2.items.map((r) => r.id) : []), d2.sel > 0 && !d2.all, cls);
-var menu = (v, name, label2) => btn(label2, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) });
+var menu2 = (v, name, label2) => btn(label2, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) });
 function exporter(v, d2, f) {
   const label2 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
   const values2 = () => ({ format: f, columns: d2.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, rows: [...v.st.sel] });
@@ -3352,11 +3425,11 @@ function bar3(v, d2) {
   if (n && !d2.sel) {
     if (b.filter !== false) out2.push(q);
     out2.push(sorter(v, d2));
-    if (b.columns.length > 2) out2.push(menu(v, "columns", st.hidden.size ? `columns \xB7 ${st.hidden.size} hidden` : "columns"));
+    if (b.columns.length > 2) out2.push(menu2(v, "columns", st.hidden.size ? `columns \xB7 ${st.hidden.size} hidden` : "columns"));
   }
   const formats = n ? b.export ?? [] : [];
   if (formats.length === 1 && formats[0]) out2.push(exporter(v, d2, formats[0]));
-  else if (formats.length) out2.push(menu(v, "export", "export"));
+  else if (formats.length) out2.push(menu2(v, "export", "export"));
   if (d2.sel) out2.push(btn("clear", "", void 0, void 0, go(v, () => st.sel.clear())));
   const menus = [];
   if (st.menu === "columns" && !d2.sel && n) {
@@ -3621,18 +3694,18 @@ var init = (b) => ({
   fields: /* @__PURE__ */ new Map()
 });
 function table({ b, hooks: hooks4 }) {
-  const cx = useContext24(Cx);
-  const live3 = useRef18(cx);
+  const cx = useContext25(Cx);
+  const live3 = useRef19(cx);
   live3.current = cx;
-  const keep = useRef18(/* @__PURE__ */ new Map());
-  const wired = useRef18(/* @__PURE__ */ new WeakSet());
-  const box = useRef18(null);
-  const kept2 = useRef18(null);
+  const keep = useRef19(/* @__PURE__ */ new Map());
+  const wired2 = useRef19(/* @__PURE__ */ new WeakSet());
+  const box = useRef19(null);
+  const kept2 = useRef19(null);
   const [, draw3] = useReducer2((n) => n + 1, 0);
   const st = state2(b, kept2.current ??= init(b));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
-  const v = { b, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), st, box, wired: wired.current, draw: draw3 };
+  const v = { b, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), st, box, wired: wired2.current, draw: draw3 };
   useLayoutEffect9(() => {
     if (!st.focus || !st.cur) return;
     st.focus = false;
@@ -3645,14 +3718,14 @@ function table({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/text.ts
-import { useContext as useContext25 } from "react";
+import { useContext as useContext26 } from "react";
 function text3({ b, hooks: hooks4 }) {
-  const cx = useContext25(Cx);
+  const cx = useContext26(Cx);
   return h("div", "txt", { ...hooks4, "data-md": b.markdown ?? "" }, ...md(b.markdown, cx.screen.startsWith("thread-")));
 }
 
 // react/src/kinds/timeline.ts
-import { useContext as useContext26, useLayoutEffect as useLayoutEffect10, useRef as useRef19, useState as useState15 } from "react";
+import { useContext as useContext27, useLayoutEffect as useLayoutEffect10, useRef as useRef20, useState as useState15 } from "react";
 
 // src/core/kind/timeline.ts
 var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -3933,12 +4006,12 @@ function rove(root) {
   };
 }
 function timeline2({ b, hooks: hooks4 }) {
-  const cx = useContext26(Cx);
-  const live3 = useRef19(cx);
+  const cx = useContext27(Cx);
+  const live3 = useRef20(cx);
   live3.current = cx;
-  const keep = useRef19(/* @__PURE__ */ new Map());
-  const done = useRef19(/* @__PURE__ */ new WeakSet());
-  const [root, wrap, grid2] = [useRef19(null), useRef19(null), useRef19(null)];
+  const keep = useRef20(/* @__PURE__ */ new Map());
+  const done = useRef20(/* @__PURE__ */ new WeakSet());
+  const [root, wrap, grid2] = [useRef20(null), useRef20(null), useRef20(null)];
   const [px, setPx] = useState15(null);
   const [f, t] = [day(b.from), day(b.to)];
   const on = b.move != null || b.stretch != null || b.draw != null;
@@ -4009,7 +4082,7 @@ function web({ b, hooks: hooks4 }) {
 var views3 = { button, card, chips, choice, composer, config, diagram, diff, editor, form, hero, images, import: import_, list: list2, media: media2, message, modal: modal2, nav, pages, prose, row: row2, run, scene, screen, secret: secret2, section, sheet: modal2, sidebar, stat, steps, table, text: text3, timeline: timeline2, tool, web };
 
 // react/src/island.ts
-import { createElement as createElement16, Suspense, useContext as useContext27, useLayoutEffect as useLayoutEffect11, useState as useState17 } from "react";
+import { createElement as createElement17, Suspense, useContext as useContext28, useLayoutEffect as useLayoutEffect11, useState as useState17 } from "react";
 function Mark({ on }) {
   useLayoutEffect11(() => {
     on(true);
@@ -4018,14 +4091,14 @@ function Mark({ on }) {
   return null;
 }
 function Isle({ b, attrs }) {
-  const cx = useContext27(Cx);
+  const cx = useContext28(Cx);
   const [live3, setLive] = useState17(false);
   const C = Object.prototype.hasOwnProperty.call(cx.islands, b.name) ? cx.islands[b.name] : void 0;
   const fallback = row4(b.fallback, cx);
   const id = b.id ?? "";
   const emit = (name, values2) => b.events?.includes(name) ? void cx.act({ action: name, block: id, values: values2 ?? {} }) : cx.report({ what: "dropped", block: id, event: name });
   const style = { overflow: "hidden", aspectRatio: b.size?.aspect ?? void 0, width: b.size?.width ?? void 0, height: b.size?.height ?? void 0 };
-  const inner = C && createElement16(Boundary, { b, report: cx.report, fallback }, createElement16(Suspense, { fallback }, createElement16(Mark, { on: setLive }), createElement16(C, { props: b.props ?? {}, emit })));
+  const inner = C && createElement17(Boundary, { b, report: cx.report, fallback }, createElement17(Suspense, { fallback }, createElement17(Mark, { on: setLive }), createElement17(C, { props: b.props ?? {}, emit })));
   return h("div", "", { ...attrs, "data-fallback": C && live3 ? void 0 : "", style }, inner || fallback);
 }
 
@@ -4060,10 +4133,10 @@ function row4(f, cx) {
 var said4 = (a, b) => b["type"] === "message" && a?.["type"] === "message" && a["role"] === b["role"] && a["name"] === b["name"];
 var kids2 = (bs) => {
   const all = Array.isArray(bs) ? bs.filter(isBlk2) : [];
-  return all.map((b, i) => createElement17(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said4(all[i - 1], b) }));
+  return all.map((b, i) => createElement18(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said4(all[i - 1], b) }));
 };
 function Fallen({ b }) {
-  const cx = useContext28(Cx);
+  const cx = useContext29(Cx);
   const f = b["fallback"] ?? { title: String(b["type"]) };
   return h("div", "", hooksOf(b, cx, true), isFallback(f) ? row4(f, cx) : null, ...kids2(b["blocks"]));
 }
@@ -4087,19 +4160,19 @@ var Boundary = class extends Component {
 };
 var own2 = (t, b, attrs) => {
   const V = views3[t];
-  return V ? createElement17(V, { b, hooks: attrs }) : void 0;
+  return V ? createElement18(V, { b, hooks: attrs }) : void 0;
 };
 function Draw({ b, cont }) {
-  const cx = useContext28(Cx);
-  if (isIsland(b)) return createElement17(Isle, { b, attrs: hooksOf(b, cx, false) });
-  if (core(b)) return own2(b.type, b, hooksOf(b, cx, false, cont)) ?? createElement17(Fallen, { b });
+  const cx = useContext29(Cx);
+  if (isIsland(b)) return createElement18(Isle, { b, attrs: hooksOf(b, cx, false) });
+  if (core(b)) return own2(b.type, b, hooksOf(b, cx, false, cont)) ?? createElement18(Fallen, { b });
   const K = cx.kinds[String(b["type"])];
   const act2 = (a) => cx.act({ ...a, block: typeof b["id"] === "string" ? b["id"] : null });
-  return K ? h("div", "", hooksOf(b, cx, false), createElement17(K, { block: { ...b, type: String(b["type"]) }, act: act2 })) : createElement17(Fallen, { b });
+  return K ? h("div", "", hooksOf(b, cx, false), createElement18(K, { block: { ...b, type: String(b["type"]) }, act: act2 })) : createElement18(Fallen, { b });
 }
 var Block = memo(function Block2({ b, cont = false }) {
-  const cx = useContext28(Cx);
-  return createElement17(Boundary, { b, report: cx.report, fallback: createElement17(Fallen, { b }) }, createElement17(Draw, { b, cont }));
+  const cx = useContext29(Cx);
+  return createElement18(Boundary, { b, report: cx.report, fallback: createElement18(Fallen, { b }) }, createElement18(Draw, { b, cont }));
 });
 
 // react/src/view.ts
@@ -4111,13 +4184,13 @@ var watch = (on) => {
   return () => m.removeEventListener("change", on);
 };
 function BlocksView(p) {
-  const last = useRef20(void 0);
+  const last = useRef21(void 0);
   const screen2 = useMemo3(() => last.current = share(last.current, p.screen), [p.screen]);
   const { cx, ask } = useCx(p, screen2);
   const dark = useSyncExternalStore(watch, () => matchMedia(DARK).matches, () => false);
   const s = p.look?.[p.mode === "dark" || p.mode !== "light" && dark ? "dark" : "light"];
   const style = s ? { ...s.tokens, colorScheme: s["color-scheme"] } : void 0;
-  return h("div", "b-view", { style }, createElement18(Cx.Provider, { value: cx }, createElement18(Block, { b: screen2 })), ask);
+  return h("div", "b-view", { style }, createElement19(Cx.Provider, { value: cx }, createElement19(Block, { b: screen2 })), ask);
 }
 export {
   Arrange,

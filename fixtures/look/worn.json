@@ -88,7 +88,8 @@
     ],
     "screen": [
       "button",
-      "screen-label"
+      "screen-label",
+      "surface"
     ],
     "secret": [
       "button",

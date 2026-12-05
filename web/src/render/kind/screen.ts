@@ -4,6 +4,7 @@ import { offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el } from "../dom.ts";
+import { menu } from "../menu.ts";
 
 export function screen(b: Screen, c: Ctx): HTMLElement {
   const s = el("div", "scr");
@@ -12,12 +13,15 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   title.append(c.theme.word(`tab-${b.id}`, b.title ?? ""));
   const head = el("p", "tabh");
   head.append(title);
-  for (const a of b.actions ?? [])
-    for (const m of a.menu ?? [a]) {
-      const x = btn(m.label, "b-screen__actions", urlOf(m.tap), sends(m.tap, m.action));
-      x.onclick = () => (m.tap ? c.tap(m.tap) : c.act({ action: m.action, values: m.values, confirm: m.confirm }, x));
-      head.append(offable(x, m));
+  for (const a of b.actions ?? []) {
+    if (a.menu) {
+      head.append(...menu(a.label, a.label, a.menu, "b-screen__actions", c));
+      continue;
     }
+    const x = btn(a.label, "b-screen__actions", urlOf(a.tap), sends(a.tap, a.action));
+    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, values: a.values, confirm: a.confirm }, x));
+    head.append(offable(x, a));
+  }
   const split = columns(b);
   if (split) {
     const [mains, side] = split;
