@@ -141,8 +141,7 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         if cx.hidden(name) {
             continue;
         }
-        let label = each!(f, x => x.label.as_deref()).unwrap_or(name);
-        bidi::label(ui, RichText::new(label).color(look.fg(ui)));
+        bidi::label(ui, RichText::new(f.label()).color(look.fg(ui)));
         let (r, v) = input(f, ui, cx, open && !cx.off(name));
         if let Some(n) = note(f, ui, cx) {
             bidi::para(ui, n);

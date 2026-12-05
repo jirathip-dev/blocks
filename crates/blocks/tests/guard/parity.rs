@@ -47,7 +47,7 @@ const RENDERERS: &[Renderer] = &[
         reads: &["crates/blocks-desktop/src"],
         shell: &["crates/blocks-desktop/src/stage.rs"],
         aliases: &[],
-        renamed: &[("more", "next"), ("move", "moves")],
+        renamed: &[("more", "next"), ("add", "adds"), ("move", "moves")],
         ext: "rs",
     },
 ];

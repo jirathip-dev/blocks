@@ -134,6 +134,24 @@ macro_rules! fields {
                     Self::Other(f) => &f.name,
                 }
             }
+
+            /// The field's label, else its name.
+            pub fn label(&self) -> &str {
+                let label = match self {
+                    $(Self::$v(f) => f.label.as_deref(),)*
+                    Self::Other(f) => f.label.as_deref(),
+                };
+                label.unwrap_or(self.name())
+            }
+
+            /// Whether `enabled` is a bare false: the field is never typed into.
+            pub fn locked(&self) -> bool {
+                let enabled = match self {
+                    $(Self::$v(f) => f.enabled.as_ref(),)*
+                    Self::Other(f) => f.enabled.as_ref(),
+                };
+                enabled == Some(&Expr::Lit(crate::expr::Lit::Bool(false)))
+            }
         }
 
         $(impl From<$t> for Field {

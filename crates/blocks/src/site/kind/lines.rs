@@ -2,41 +2,8 @@ use serde_json::Value;
 
 use crate::site::write::{fields, get, list, shown, Go, W};
 use crate::behave;
+use crate::kind::Lines;
 
-fn minor(s: &str, scale: usize) -> Option<i128> {
-    let t: String = s.chars().filter(|c| *c != ',' && !c.is_whitespace()).collect();
-    let (neg, t) = t.strip_prefix('-').map_or((false, t.as_str()), |r| (true, r));
-    let t = t.strip_prefix('+').unwrap_or(t);
-    let (int, frac) = t.split_once('.').unwrap_or((t, ""));
-    let digits = int.chars().chain(frac.chars());
-    if (int.is_empty() && frac.is_empty()) || !digits.clone().all(|c| c.is_ascii_digit()) {
-        return None;
-    }
-    let mut f = frac.chars();
-    let mut all = String::from("0");
-    all.push_str(int);
-    all.extend((0..scale).map(|_| f.next().unwrap_or('0')));
-    let up = f.next().is_some_and(|c| c >= '5');
-    let n = all.parse::<i128>().ok()?.checked_add(i128::from(up))?;
-    Some(if neg { -n } else { n })
-}
-
-fn money(m: i128, scale: usize) -> String {
-    let d = format!("{:0>w$}", m.unsigned_abs(), w = scale + 1);
-    let (int, frac) = d.split_at_checked(d.len().saturating_sub(scale)).unwrap_or((&d, ""));
-    let mut out = String::from(if m < 0 { "-" } else { "" });
-    for (i, c) in int.chars().enumerate() {
-        if i > 0 && (int.len() - i) % 3 == 0 {
-            out.push(',');
-        }
-        out.push(c);
-    }
-    if scale > 0 {
-        out.push('.');
-        out.push_str(frac);
-    }
-    out
-}
 
 fn label(c: &Value) -> String {
     get(c, "label").map_or_else(|| shown(c.get("name")), String::from)
@@ -79,8 +46,8 @@ impl Cols<'_> {
 
     fn shown(&self, r: &Value, c: &Value) -> String {
         let v = shown(Some(&self.cell(r, c)));
-        match minor(&v, self.scale) {
-            Some(m) if self.summed(c) => money(m, self.scale),
+        match Lines::minor(&v, self.scale) {
+            Some(m) if self.summed(c) => Lines::money(m, self.scale),
             _ if v.is_empty() => "—".into(),
             _ => v,
         }
@@ -92,7 +59,7 @@ impl Cols<'_> {
             Some(c) => shown(Some(&self.cell(r, c))),
             None => shown(r.get("values").and_then(|v| v.get(key))),
         });
-        each.filter_map(|v| minor(&v, self.scale)).sum()
+        each.filter_map(|v| Lines::minor(&v, self.scale)).sum()
     }
 
     fn width(&self, c: &Value) -> &'static str {
@@ -125,8 +92,8 @@ fn cell(w: &mut W<'_>, k: &Cols<'_>, at: (usize, &Value), c: &Value, err: bool, 
     let key = format!("{}.{i}.{}", shown(k.b.get("name")), name(c));
     let aria = format!("{}, line {}", label(c), i + 1);
     let raw = shown(r.get("values").and_then(|v| v.get(name(c))));
-    let value = match minor(&raw, k.scale) {
-        Some(m) if k.summed(c) => money(m, k.scale),
+    let value = match Lines::minor(&raw, k.scale) {
+        Some(m) if k.summed(c) => Lines::money(m, k.scale),
         _ => raw,
     };
     let mut attrs = vec![("name", key.as_str()), ("aria-label", aria.as_str())];
@@ -164,7 +131,7 @@ fn totals(w: &mut W<'_>, k: &Cols<'_>, fixed: bool) {
         if k.summed(c) {
             w.open("span", "num", &[]);
             w.el("span", "tk", &label(c));
-            w.el("b", "", &money(k.total(name(c)), k.scale));
+            w.el("b", "", &Lines::money(k.total(name(c)), k.scale));
             w.close("span");
         } else {
             w.el("span", if named { "" } else { "tl" }, if named { "" } else { "total" });
@@ -191,7 +158,7 @@ fn balance(w: &mut W<'_>, k: &Cols<'_>) -> bool {
         format!("balanced · {} = {}", lower(d), lower(c))
     } else {
         let short = if gap > 0 { lower(c) } else { lower(d) };
-        format!("out of balance · {short} short by {}", money(gap.abs(), k.scale))
+        format!("out of balance · {short} short by {}", Lines::money(gap.abs(), k.scale))
     };
     w.open("p", if gap == 0 { "lqb ok" } else { "lqb off" }, &[("role", "status")]);
     w.text(&say);
@@ -206,18 +173,11 @@ fn submit(w: &mut W<'_>, s: &Value, f: &str, errors: &[&Value], out: bool) {
         .collect();
     bad.sort_by_key(ToString::to_string);
     bad.dedup();
-    let fix = match bad.len() {
-        0 if errors.is_empty() => String::new(),
-        0 => "fix the error".into(),
-        1 => "fix 1 line".into(),
-        n => format!("fix {n} lines"),
-    };
-    let even = if out { "balance the entry" } else { "" };
-    let note: Vec<&str> = [fix.as_str(), even].into_iter().filter(|t| !t.is_empty()).collect();
+    let note = Lines::hold(bad.len(), !errors.is_empty(), out);
     let label = shown(s.get("label"));
     w.open("div", "ra", &[]);
     if !note.is_empty() {
-        w.el("p", "m lqw", &format!("{} to {label}", note.join(" and ")));
+        w.el("p", "m lqw", &format!("{note} to {label}"));
     }
     let off = !note.is_empty() || s.get("off") == Some(&Value::Bool(true));
     let go = Go::Post(f.into(), shown(s.get("action")));
