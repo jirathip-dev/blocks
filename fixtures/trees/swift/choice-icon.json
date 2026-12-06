@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "icon",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "App icon",
+  "children": []
+}

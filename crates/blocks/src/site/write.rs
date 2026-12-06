@@ -62,6 +62,11 @@ pub(crate) fn sends(t: Option<&Value>) -> Option<&str> {
         .and_then(|t| get(t, "action"))
 }
 
+pub(crate) enum Pic {
+    Empty,
+    Src(String),
+}
+
 pub(crate) enum Go {
     Url(String),
     Open(String),
@@ -80,6 +85,7 @@ pub(crate) struct W<'a> {
     pub(crate) multipart: bool,
     pub(crate) listed: bool,
     pub(crate) label: &'static str,
+    pub(crate) pic: Option<Pic>,
     n: u32,
     screen: String,
     action: &'a str,
@@ -100,6 +106,7 @@ impl<'a> W<'a> {
             multipart: false,
             listed: false,
             label: "",
+            pic: None,
             n: 0,
             screen,
             action,
@@ -246,6 +253,18 @@ impl<'a> W<'a> {
             Some(b) => self.open_block(tag, &cls, b, &all),
             None => self.open(tag, &cls, &all),
         }
+        match self.pic.take() {
+            Some(Pic::Src(src)) => self.open(
+                "img",
+                "pic",
+                &[("src", &src), ("alt", ""), ("aria-hidden", "true"), ("loading", "lazy")],
+            ),
+            Some(Pic::Empty) => {
+                self.open("span", "pic", &[("aria-hidden", "true")]);
+                self.close("span");
+            }
+            None => {}
+        }
         let part = std::mem::take(&mut self.label);
         self.el("span", part, label);
         self.close(tag);
@@ -295,20 +314,21 @@ impl<'a> W<'a> {
         }
     }
 
-    pub(crate) fn act(&mut self, a: &Value, cls: &str, block: Option<&Value>) {
+    pub(crate) fn act(&mut self, a: &Value, cls: &str, block: Option<&Value>, at: &[(&str, &str)]) {
         let go = match (a.get("tap"), get(a, "action")) {
             (Some(t), _) => self.tap(Some(t), block),
             (None, Some(x)) => Go::Post(self.post(block, x, &fields(&[a.get("values")])), x.into()),
             (None, None) => Go::Stay,
         };
-        let off = crate::behave::sends(a).is_some_and(|k| self.view.acts.contains(k));
-        self.btn(
-            &shown(a.get("label")),
-            cls,
-            &go,
-            if off { &[("disabled", "")] } else { &[] },
-            None,
-        );
+        let mut all = at.to_vec();
+        if crate::behave::sends(a).is_some_and(|k| self.view.acts.contains(k)) {
+            all.push(("disabled", ""));
+        }
+        self.btn(&shown(a.get("label")), cls, &go, &all, None);
+    }
+
+    pub(crate) fn screen(&self) -> &str {
+        &self.screen
     }
 }
 

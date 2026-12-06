@@ -3,6 +3,11 @@ use std::path::Path;
 use blocks::{Action, Answer, Block, Frame, Have, Hello, MediaType, Mirror, Outdated, Synced, Toast, Tone, Undo};
 use serde_json::Value;
 
+#[path = "support/stream.rs"]
+mod stream;
+#[path = "protocol/terminal.rs"]
+mod terminal;
+
 fn took<T: std::fmt::Debug>(t: T) -> Value {
     Value::String(format!("{t:?}").to_lowercase())
 }

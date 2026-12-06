@@ -1,0 +1,177 @@
+{
+  "actions": [
+    {
+      "icon": "more",
+      "label": "Account",
+      "menu": [
+        {
+          "label": "Settings",
+          "tap": {
+            "open": "/screens/settings"
+          }
+        },
+        {
+          "action": "install",
+          "label": "Install app"
+        },
+        {
+          "action": "sign-out",
+          "confirm": {
+            "destructive": true,
+            "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+          },
+          "label": "Sign out",
+          "tone": "bad"
+        }
+      ]
+    },
+    {
+      "action": "new",
+      "label": "New pack"
+    }
+  ],
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "modules",
+          "rows": [
+            {
+              "button": {
+                "action": "drop",
+                "confirm": {
+                  "destructive": true,
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                "label": "Remove",
+                "tone": "bad"
+              },
+              "id": "brakes",
+              "menu": [
+                {
+                  "action": "up",
+                  "label": "Move up"
+                },
+                {
+                  "action": "down",
+                  "label": "Move down"
+                }
+              ],
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "id": "lights",
+              "menu": [
+                {
+                  "action": "up",
+                  "label": "Move up"
+                },
+                {
+                  "action": "down",
+                  "label": "Move down"
+                }
+              ],
+              "tap": {
+                "open": "/screens/lights"
+              },
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "pack",
+      "menu": [
+        {
+          "action": "rename",
+          "label": "Rename"
+        },
+        {
+          "action": "duplicate",
+          "label": "Duplicate"
+        },
+        {
+          "action": "archive",
+          "enabled": {
+            "get": "archivable"
+          },
+          "label": "Archive"
+        },
+        {
+          "action": "delete",
+          "confirm": {
+            "destructive": true,
+            "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+          },
+          "label": "Delete",
+          "tone": "bad"
+        }
+      ],
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "card"
+    },
+    {
+      "id": "hint",
+      "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "text"
+    },
+    {
+      "action": "say",
+      "acts": {
+        "model": "pick"
+      },
+      "chips": [
+        {
+          "all": [
+            "fable",
+            "opus",
+            "sonnet",
+            "haiku"
+          ],
+          "cur": "fable",
+          "name": "model"
+        },
+        {
+          "all": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "cur": null,
+          "name": "effort"
+        },
+        {
+          "all": [
+            "blocks",
+            "atlas",
+            "harbour",
+            "meridian",
+            "cobalt",
+            "juniper",
+            "saltmarsh",
+            "ledger",
+            "beacon",
+            "orchard",
+            "quarry",
+            "tidewater",
+            "the trailer inspection records for every depot in the region",
+            "lantern"
+          ],
+          "cur": "blocks",
+          "name": "project"
+        }
+      ],
+      "id": "say",
+      "placeholder": "message the team",
+      "type": "composer"
+    }
+  ],
+  "id": "menus",
+  "state": {
+    "archivable": false
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

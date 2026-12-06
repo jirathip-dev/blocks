@@ -1,0 +1,66 @@
+{
+  "kind": "screen",
+  "id": "menus",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Packs",
+  "children": [
+    {
+      "kind": "card",
+      "id": "pack",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Inspection pack",
+      "children": [
+        {
+          "kind": "list",
+          "id": "modules",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "modules",
+          "children": [
+            {
+              "kind": "row",
+              "id": "brakes",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Brakes",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "lights",
+              "variant": null,
+              "drawn": "native",
+              "role": "button",
+              "name": "Lights, reflectors and every lamp fitted to the trailer",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "id": "hint",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "hint",
+      "children": []
+    },
+    {
+      "kind": "composer",
+      "id": "say",
+      "variant": null,
+      "drawn": "fallback",
+      "role": "group",
+      "name": "message the team",
+      "children": []
+    }
+  ]
+}

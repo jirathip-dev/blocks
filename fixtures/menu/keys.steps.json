@@ -1,0 +1,71 @@
+[
+  {
+    "shot": {
+      "name": "closed"
+    }
+  },
+  {
+    "tap": {
+      "id": "brakes",
+      "menu": "menu"
+    }
+  },
+  {
+    "key": {
+      "key": "ArrowDown"
+    }
+  },
+  {
+    "key": {
+      "key": "Enter"
+    }
+  },
+  {
+    "tap": {
+      "id": "say",
+      "menu": "model"
+    }
+  },
+  {
+    "key": {
+      "key": "s"
+    }
+  },
+  {
+    "key": {
+      "key": "Enter"
+    }
+  },
+  {
+    "tap": {
+      "id": "pack",
+      "menu": "menu"
+    }
+  },
+  {
+    "key": {
+      "key": "Escape"
+    }
+  },
+  {
+    "shot": {
+      "name": "escaped"
+    }
+  },
+  {
+    "tap": {
+      "id": "pack",
+      "menu": "menu"
+    }
+  },
+  {
+    "tap": {
+      "id": "hint"
+    }
+  },
+  {
+    "shot": {
+      "name": "outside"
+    }
+  }
+]

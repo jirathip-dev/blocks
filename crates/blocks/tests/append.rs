@@ -133,6 +133,58 @@ fn diff_streams_a_reply_as_appends_that_carry_only_what_changed() {
     );
 }
 
+const GFM: &str = "Plan:\n\n1. Read\n   - pipes\n   - [x] rows\n2. Draw\n\n\
+| Kind | Web |\n|:--|--:|\n| table | yes |\n| image | ~~no~~ yes |";
+
+#[test]
+fn a_streamed_table_and_nested_list_grow_in_place() {
+    let cuts = GFM.char_indices().map(|(i, _)| i).chain([GFM.len()]);
+    let mut was = streamed("", true);
+    let mut cell_texts = 0;
+    for at in cuts {
+        let now = streamed(&GFM[..at], true);
+        let before = Prose::read(&GFM[..at.saturating_sub(1)]).len();
+        let ops = diff(&was, &now);
+        let mut got = was.clone();
+        apply(&mut got, &ops).unwrap();
+        assert_eq!(got, now, "at {at}");
+        let last = Prose::read(&GFM[..at]).pop();
+        for op in &ops {
+            match op {
+                Op::Append { keep: None, text, .. } => {
+                    assert_ne!(text, "");
+                    cell_texts += usize::from(matches!(last, Some(Part::Table { .. })));
+                }
+                Op::Append { keep: Some(k), .. } => assert!(k + 1 >= before, "at {at}: keeps {k} of {before}"),
+                other => panic!("at {at}: {other:?}"),
+            }
+        }
+        was = now;
+    }
+    assert!(cell_texts > 5, "{cell_texts} text appends into the table's cells");
+    let Block::Section(s) = &was else { panic!() };
+    let Some(Block::Message(m)) = s.blocks.first() else {
+        panic!()
+    };
+    let Some(Block::Prose(p)) = m.blocks.as_ref().unwrap().first() else {
+        panic!()
+    };
+    assert!(
+        matches!(
+            p.parts.as_slice(),
+            [
+                Part::Para { .. },
+                Part::List { .. },
+                Part::List { depth: Some(1), .. },
+                Part::List { start: Some(2), .. },
+                Part::Table { .. }
+            ]
+        ),
+        "{:?}",
+        p.parts
+    );
+}
+
 #[test]
 fn diff_writes_text_alone_when_only_the_last_text_grew_and_merge_first() {
     let p = |t: &str| {

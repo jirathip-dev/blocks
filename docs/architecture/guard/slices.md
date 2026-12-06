@@ -35,9 +35,9 @@ counted.
 | G8: three collectors 120; the moved code is the same lines | 120 | | | 2,270 |
 | G9 | 90 | | | 2,360 |
 
-Against `ci/cap.toml`, measured at `ede5416` on 2026-11-19:
+Against the old repo-wide line cap (removed in #414), measured at `ede5416` on 2026-11-19:
 
-- The cap is 15,000 (`ci/cap.d/2026-11-19-15000.toml`); the tree counts 14,154, so 846 lines are free.
+- The cap is 15,000; the tree counts 14,154, so 846 lines are free.
 - `drover cap blocks` projects 15,991 with the open PRs, before this kit and before the nine queued issues with no PR.
 - G1 fits today. G2 alone (520) fits only if nothing else merges first. The whole kit needs about 18,500 with
   today's queue (15,991 + 2,360, plus margin). Decided (q2269): one raise to 19,000, filed by the orchestrator,

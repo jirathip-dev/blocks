@@ -40,10 +40,22 @@ swift/Sources/BlocksUI/Field/FieldRowView.swift .ui(14
 swift/Sources/BlocksUI/Field/FieldRowView.swift lineWidth: 2
 swift/Sources/BlocksUI/Field/FieldRowView.swift minHeight: 38
 swift/Sources/BlocksUI/Field/FieldRowView.swift spacing: 2
-swift/Sources/BlocksUI/Kind/Card.swift .padding(.vertical, 16
+swift/Sources/BlocksUI/Finish/ButtonFinish.swift .padding(.horizontal, 14
+swift/Sources/BlocksUI/Finish/ButtonFinish.swift .white
+swift/Sources/BlocksUI/Finish/ButtonFinish.swift Color.black
+swift/Sources/BlocksUI/Finish/ButtonFinish.swift height: 36
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .black
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .padding(.vertical, 16
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .white
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift Color.white
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift Color.white
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift Color.white
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift lineWidth: 1.5
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift radius: 10
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift width: 3
+swift/Sources/BlocksUI/Finish/SurfaceFinish.swift y: 4
 swift/Sources/BlocksUI/Kind/Card.swift .padding(14
 swift/Sources/BlocksUI/Kind/Card.swift .padding(14
-swift/Sources/BlocksUI/Kind/Card.swift .ui(11
 swift/Sources/BlocksUI/Kind/Card.swift .ui(11
 swift/Sources/BlocksUI/Kind/Card.swift .ui(12
 swift/Sources/BlocksUI/Kind/Card.swift .ui(13
@@ -55,7 +67,6 @@ swift/Sources/BlocksUI/Kind/Card.swift size: 12
 swift/Sources/BlocksUI/Kind/Card.swift spacing: 10
 swift/Sources/BlocksUI/Kind/Card.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Card.swift spacing: 8
-swift/Sources/BlocksUI/Kind/Card.swift width: 3
 swift/Sources/BlocksUI/Kind/Chart.swift .padding(12
 swift/Sources/BlocksUI/Kind/Chart.swift .padding(8
 swift/Sources/BlocksUI/Kind/Chart.swift .ui(11
@@ -261,7 +272,6 @@ swift/Sources/BlocksUI/Kind/Run.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Scene.swift .padding(.horizontal, 10
 swift/Sources/BlocksUI/Kind/Scene.swift .padding(.vertical, 6
 swift/Sources/BlocksUI/Kind/Scene.swift .ui(11
-swift/Sources/BlocksUI/Kind/Scene.swift .ui(12
 swift/Sources/BlocksUI/Kind/Scene.swift .ui(13
 swift/Sources/BlocksUI/Kind/Scene.swift height: 8
 swift/Sources/BlocksUI/Kind/Scene.swift spacing: 6
@@ -278,7 +288,6 @@ swift/Sources/BlocksUI/Kind/Secret.swift .ui(12
 swift/Sources/BlocksUI/Kind/Secret.swift .ui(15
 swift/Sources/BlocksUI/Kind/Secret.swift height: 38
 swift/Sources/BlocksUI/Kind/Secret.swift spacing: 10
-swift/Sources/BlocksUI/Kind/Section.swift .ui(12
 swift/Sources/BlocksUI/Kind/Section.swift .ui(12
 swift/Sources/BlocksUI/Kind/Section.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Sheet.swift .ui(16
@@ -299,7 +308,6 @@ swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(11
-swift/Sources/BlocksUI/Kind/Steps.swift .ui(12
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(13
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(13
 swift/Sources/BlocksUI/Kind/Steps.swift .ui(13
@@ -389,21 +397,6 @@ swift/Sources/BlocksUI/Kind/Toast.swift minWidth: 16
 swift/Sources/BlocksUI/Kind/Toast.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Toast.swift width: 3
 swift/Sources/BlocksUI/Kind/Web.swift radius: 12
-swift/Sources/BlocksUI/Look+Style.swift .black
-swift/Sources/BlocksUI/Look+Style.swift .white
-swift/Sources/BlocksUI/Look+Style.swift Color.white
-swift/Sources/BlocksUI/Look+Style.swift Color.white
-swift/Sources/BlocksUI/Look+Style.swift Color.white
-swift/Sources/BlocksUI/Look+Style.swift lineWidth: 1.5
-swift/Sources/BlocksUI/Look+Style.swift radius: 10
-swift/Sources/BlocksUI/Look+Style.swift radius: 99
-swift/Sources/BlocksUI/Look+Style.swift width: 3
-swift/Sources/BlocksUI/Look+Style.swift y: 4
-swift/Sources/BlocksUI/Part/CardButton.swift .padding(.horizontal, 14
-swift/Sources/BlocksUI/Part/CardButton.swift .ui(15
-swift/Sources/BlocksUI/Part/CardButton.swift .white
-swift/Sources/BlocksUI/Part/CardButton.swift Color.black
-swift/Sources/BlocksUI/Part/CardButton.swift height: 36
 swift/Sources/BlocksUI/Part/DoneButton.swift .ui(16
 swift/Sources/BlocksUI/Part/Fields.swift .padding(14
 swift/Sources/BlocksUI/Part/Fields.swift spacing: 10

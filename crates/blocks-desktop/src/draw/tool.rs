@@ -1,6 +1,6 @@
 use blocks::{Tone, Tool, ToolState};
 use egui::{
-    vec2, Align, Align2, Color32, Frame, Id, Label, Layout, RichText, Role, ScrollArea, Sense, Shape, Stroke,
+    vec2, Align, Align2, Color32, CursorIcon, Frame, Id, Label, Layout, RichText, Role, ScrollArea, Sense, Shape, Stroke,
     TextStyle, TextWrapMode, Ui, UiBuilder, WidgetInfo,
 };
 
@@ -92,7 +92,9 @@ fn head(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>, open: bool) -> bool {
     if !fold {
         return false;
     }
-    let r = ui.interact(rect, ui.scope_id().with("head"), Sense::click());
+    let r = ui
+        .interact(rect, ui.scope_id().with("head"), Sense::click())
+        .on_hover_cursor(CursorIcon::PointingHand);
     r.widget_info(|| WidgetInfo::selected(Role::Button, cx.on, open, &b.name));
     if let Some(me) = cx.me {
         cx.rec.tap(me, rect, cx.on);

@@ -9,10 +9,10 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 |---|---|---|---|
 | `text` | `TextField` | `value`, `placeholder`, `keyboard` | `textbox` |
 | `toggle` | `ToggleField` | `value` | `switch` |
-| `picker` | `PickerField` | `value`, `options` | `combobox` |
+| `picker` | `PickerField` | `value`, `options`, `as` (`dropdown`, `segmented`) | `combobox`; `radiogroup` when segmented |
 | `secret` | `SecretField` | `placeholder`, `set` | `textbox` |
 | `search` | `SearchField` | `value`, `placeholder`, `filters` (a list's or table's id) | `searchbox` |
-| `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `many`, `mb`, `files` | `group` |
+| `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `style` (`files`, `photo`), `many`, `mb`, `files` | `group` |
 | `scan` | `ScanField` | `max` (pages, default 20), `file` (the PDF it holds) | `group` |
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 
@@ -48,6 +48,12 @@ file is uploading or failed the form's submit is off and says why. With no handl
 static page writes the browser's own file input, and the page's form posts it as `multipart/form-data`. The desktop
 draws an upload as a text input until its own view lands.
 
+`style: "photo"` draws an upload as one take-photo button for a single photo: a tap opens the camera (the input's
+`capture`; a device with no camera picks a photo instead), the photo goes to the file handler as any file does, and the
+button gives way to its thumbnail with retake and remove. It takes images only when `accept` is unset and ignores
+`many`; progress, `mb` and errors are as above. The HTML and React renderers draw it, the static page writes a camera
+input for one image, and the desktop and SwiftUI renderers draw the normal upload field.
+
 ## Scan
 
 A scan field makes one A4 PDF from paper pages and sends it the same way: through the file handler, with
@@ -60,6 +66,15 @@ browser's `toBlob` encodes each JPEG. One page, shutter to corrected image, has 
 document camera on an iPhone or iPad that has one, else the photo picker with Vision's rectangle and Core Image's
 perspective correction; PDFKit writes the PDF. With JS off the static page writes the browser's own image input. A
 held `file` has no pages to edit, only [remove] and [scan again].
+
+## Segmented picker
+
+A `picker` with `"as": "segmented"` and at most four options (its `options`, then its `value` if they lack it) draws
+as a segmented control: the options side by side in one rounded track, the picked one filled. It is a `radiogroup`
+named by the field's label, each segment a `radio`; the arrow keys move the pick, and it sends its value as the
+dropdown does: with the form, or at once in a `config` (and as typed with `live`). With five options or more it draws
+the dropdown. HTML, React and the static page draw it; SwiftUI, the desktop renderer and a `lines` column draw their
+usual picker.
 
 ## Slider
 

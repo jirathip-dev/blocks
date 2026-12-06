@@ -3,11 +3,12 @@ integration = "staging"
 
 [budgets]
 "core/arch" = 600
+"rust/dead-code" = 180
 
 [pin]
-version = "1.0.0"
-x86_64-unknown-linux-gnu = "30554df1efc72ad32318fe778f826aea7c511fda3b0a84e02a7bd8e65c393695"
-aarch64-apple-darwin = "cc781da991cb0344cd9c7f2fc9f09f26319d93657a731d1dc3f02aa44e9e1167"
+version = "1.10.1"
+x86_64-unknown-linux-gnu = "7113cda6fa7a3943b11d80997b19a567a878abb96f8bfaf2263e9f8f7b91d408"
+aarch64-apple-darwin = "64726e38cf1a352a356dfb903704a12804114355d027ccc1fee7345b91f250a1"
 
 [ts]
 projects = ["web"]
@@ -16,8 +17,8 @@ install = "npm --prefix web ci --no-audit --no-fund"
 [legs.web]
 platform = "linux"
 
-[legs.bench]
-platform = "linux"
-
-[legs.swift]
+[legs.apple]
 platform = "macos"
+
+[docs]
+skip = [".drover/**"]

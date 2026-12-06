@@ -1,7 +1,7 @@
-import { type KeyboardEvent, useContext, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useContext, useRef, useState } from "react";
 import { type Field, fill, type Form, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
-import { btn, type V } from "../draw.ts";
+import { act, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
 import { text } from "../fields/text.ts";
 import { views } from "../gen/fields.ts";
@@ -17,7 +17,7 @@ export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait):
 /// A field as a `.fd` label: its name and note (`shown` over it), then the control its type's view draws.
 export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]) {
   const v = viewOf(x);
-  const [cls, say] = shown ?? note(v.group ? { ...x, error: null } : x, word(cx, "was"));
+  const [cls, say] = shown ?? note(v.group?.(x) ? { ...x, error: null } : x, word(cx, "was"));
   const said = Object.prototype.hasOwnProperty.call(cx.edits, x.name) ? cx.v.says[x.name] : undefined;
   const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || undefined, "aria-invalid": x.error ? "true" : undefined };
   const hold = (sent: unknown, w: Wait) => {
@@ -28,7 +28,7 @@ export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [strin
   const c = { locale: cx.locale, key, value: cx.state[x.name] ?? null, put: (to: Lit) => cx.put(x.name, to), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
   const control = v.draw(x, c, attrs);
   const l = `fd${v.row ?? ""}${held.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`;
-  return h(v.group ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say)), control, said ? h("span", "fe", null, said) : null);
+  return h(v.group?.(x) ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say)), control, said ? h("span", "fe", null, said) : null);
 }
 
 /// The values the fields send, as an action's `values` (a toggle is a bool, an upload its ids, an empty secret is left out).
@@ -68,5 +68,14 @@ export function form({ b, hooks }: V<Form>) {
   const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
   const line = bad ? word(cx, "stuck") : up ? fill(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", onKeyDown: enter }, ...rows, wait, go);
+  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
+}
+
+/// The submit button, or a `.foot` of the form's `beside` act then the submit, side by side at equal width.
+export function footer(b: Form, cx: Ctx, go: ReactNode, cls = "") {
+  const a = b.beside;
+  if (!a) return cls ? h("div", cls, null, go) : go;
+  const url = urlOf(a.tap);
+  const run = () => (a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm }));
+  return h("div", `${cls} foot`.trim(), null, act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : run), go);
 }

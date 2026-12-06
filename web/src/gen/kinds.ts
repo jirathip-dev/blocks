@@ -38,6 +38,7 @@ import { sidebar } from "../render/kind/sidebar.ts";
 import { stat } from "../render/kind/stat.ts";
 import { steps } from "../render/kind/steps.ts";
 import { table } from "../render/kind/table.ts";
+import { terminal } from "../render/kind/terminal.ts";
 import { text } from "../render/kind/text.ts";
 import { timeline } from "../render/kind/timeline.ts";
 import { toast } from "../render/kind/toast.ts";
@@ -90,6 +91,7 @@ export const R: { [K in Kind]: (b: Of<K>, c: Ctx) => HTMLElement | null } = {
   heat,
   plot,
   glance: fallback,
+  terminal,
 };
 
-export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "sidebar", "boxplot", "heat", "plot"];
+export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "sidebar", "boxplot", "heat", "plot", "terminal"];

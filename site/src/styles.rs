@@ -236,7 +236,7 @@ const PARTS: [(&str, &str, &str); 4] = [
     ("scheme", ". then a name; left out for blocks' own pair", ".console"),
 ];
 
-const ORDER: [(&str, &str); 10] = [
+const ORDER: [(&str, &str); 12] = [
     ("type", "default 0 · mono 1 · serif 2"),
     ("space", "0, 0.25, 0.5 … 4 (17 steps)"),
     ("radius", "0, 0.25, 0.5 … 4 (17 steps)"),
@@ -247,6 +247,8 @@ const ORDER: [(&str, &str); 10] = [
     ("buttons", "plain 0 · filled 1"),
     ("marks", "symbols 0 · text 1"),
     ("sections", "title 0 · quiet 1"),
+    ("figures", "default 0 · tabular 1"),
+    ("spring", "no 0 · yes 1: easing spring, its easing digit 0"),
 ];
 
 /// The look code page: its parts, the axes in order, the labels and scheme rules, the four's codes and app usage.

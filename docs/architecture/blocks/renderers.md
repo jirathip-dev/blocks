@@ -37,6 +37,7 @@ each as a CSS variable; in SwiftUI they are the `Look` in the environment.
 | its variant and tone | `data-variant` (row `style`, card `kind`, button `style`, text `style`, images `size`), `data-tone` | `StyledBlock.variant`, `.tone` |
 | a part | `class="b-<kind>__<part>"`: `title`, `subtitle`, `badge`, `value`, `figure`, `actions`, as the kind lists | not exposed: the content is opaque |
 | drawn as a fallback | `data-fallback` | `StyledBlock.fallback` |
+| a finish | `class="as-<finish>"` on each part the look draws that way (`button` is the `button` and `a.btn` elements) | `.finishStyle(.surface, MySurface())`: the style draws every part that wears it (`docs/architecture/finish-style/`) |
 | an app kind | `b b-app b-<kind>`, the same attributes | the same `.blockStyle("herd", …)` |
 
 ```swift
@@ -46,6 +47,11 @@ public struct StyledBlock { public let kind: String, id: String?, variant: Strin
 
 - The core CSS is in `@layer blocks`. An app's stylesheet is outside it, so its rule wins by the cascade.
 - A `BlockStyle` wraps the drawn content (padding, background, font, tint, shape); it cannot reach inside it.
+- The finishes are `surface`, `tint`, `button`, `mark` and a label for each role: `kind-label`, `header-label`,
+  `group-label`, `section-label`, `title-label`, `button-label`, `chip-label`, `back-label`, `said-label`,
+  `picked-label`, `screen-label` (`theme::Finish`, generated as `finishes` in `web/src/gen/hooks.ts`). An app may style
+  `.as-<finish>` from the start, so these names are public hooks under the versioning rule, as `b-<kind>` is; the
+  guard's `css/private-selector` passes them and flags any other `.as-` or `.b-` class.
 - Anything not in the table is private and may change: an element without a hook class, a view's inner layout.
 - The gate is the app's headless run with its own styles (section 6): a block squeezed to nothing, pushed off the
   screen or over its sibling fails `--check` there.

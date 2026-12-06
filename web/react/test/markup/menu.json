@@ -1,0 +1,23 @@
+[
+  {
+    "type": "screen",
+    "id": "menus",
+    "title": "Packs",
+    "state": { "installable": false },
+    "actions": [
+      {
+        "label": "Account",
+        "icon": "more",
+        "menu": [
+          { "label": "Settings", "tap": { "open": "/screens/settings" } },
+          { "label": "Help", "tap": { "url": "https://x.test/help" } },
+          { "label": "Install app", "action": "install", "enabled": { "get": "installable" } },
+          { "label": "Sign out", "action": "sign-out", "tone": "bad", "confirm": { "title": "Sign out?", "destructive": true } }
+        ]
+      },
+      { "label": "Nothing", "menu": [] },
+      { "label": "New pack", "action": "new" }
+    ],
+    "blocks": []
+  }
+]

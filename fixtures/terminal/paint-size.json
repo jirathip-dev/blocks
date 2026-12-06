@@ -1,0 +1,109 @@
+{
+  "why": "a size makes every row blank, then the rows given are painted and the cursor moves",
+  "block": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 4,
+    "rows": [
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      },
+      {
+        "runs": []
+      },
+      {
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 1,
+      "col": 0
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h0"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      }
+    ]
+  },
+  "op": {
+    "op": "paint",
+    "id": "term",
+    "size": {
+      "cols": 6,
+      "rows": 2
+    },
+    "rows": [
+      {
+        "at": 0,
+        "runs": [
+          {
+            "text": "x"
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 0,
+      "col": 1
+    }
+  },
+  "want": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 6,
+    "rows": [
+      {
+        "runs": [
+          {
+            "text": "x"
+          }
+        ]
+      },
+      {
+        "runs": []
+      }
+    ],
+    "cursor": {
+      "row": 0,
+      "col": 1
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h0"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      }
+    ]
+  }
+}

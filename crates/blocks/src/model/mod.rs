@@ -112,9 +112,13 @@ impl Refusal {
             let spans: Vec<_> = match p {
                 Part::Heading { spans, .. } | Part::Para { spans } | Part::Quote { spans } => vec![spans],
                 Part::List { items, .. } => items.iter_mut().collect(),
+                Part::Table { head, rows, .. } => head.iter_mut().chain(rows.iter_mut().flatten()).collect(),
                 Part::Code { .. } | Part::Rule => vec![],
             };
-            spans.into_iter().flatten().for_each(|s| s.link = None);
+            spans
+                .into_iter()
+                .flatten()
+                .for_each(|s| (s.link, s.image) = (None, None));
         }
         Block::Prose(Box::new(Prose::new(parts).id(format!("{prefix}.0"))))
     }

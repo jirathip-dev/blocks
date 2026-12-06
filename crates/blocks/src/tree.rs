@@ -20,7 +20,7 @@ pub(crate) const VARIANTS: [(&str, &str); 9] = [
     ("tool", "state"),
 ];
 
-pub(crate) const ROLES: [(&str, &str); 14] = [
+pub(crate) const ROLES: [(&str, &str); 15] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -35,6 +35,7 @@ pub(crate) const ROLES: [(&str, &str); 14] = [
     ("heat", "figure"),
     ("boxplot", "figure"),
     ("glance", "status"),
+    ("terminal", "log"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",
@@ -126,11 +127,50 @@ pub struct FieldNode {
     pub label: String,
 }
 
-/// The block a tap or a scroll goes to.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+/// The block a tap or a scroll goes to; with `menu`, that block's menu button of this name; with `entry` too, the entry of this label in that menu.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepOn"))]
 pub struct On {
     pub id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub menu: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entry: Option<String>,
+}
+
+/// Where a key press comes from: the keyboard, or the button of that name in a terminal's keys row.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "lowercase")]
+pub enum KeyFrom {
+    #[default]
+    Keyboard,
+    Row,
+}
+
+/// A key pressed on whatever has focus (`ArrowDown`, `Escape`, one character), or with `id` in that terminal (a name of `TermKey::NAMED`) with its modifiers.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepKey"))]
+pub struct Pressing {
+    pub key: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ctrl: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alt: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shift: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub via: Option<KeyFrom>,
+}
+
+/// Text pasted into a block, as the platform's paste hands it over.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepPaste"))]
+pub struct Pasting {
+    pub id: String,
+    pub text: String,
 }
 
 /// Text typed into a block's field.
@@ -204,13 +244,22 @@ pub struct Sliding {
     pub to: serde_json::Number,
 }
 
-/// One scripted input: by block id, a stream frame arriving, an action answered, or a shot.
+/// The snapshot clock moved forward by `ms`: due timers fire and the drawn time moves with it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "StepClock"))]
+pub struct Ticking {
+    pub ms: u64,
+}
+
+/// One scripted input: by block id, a stream frame arriving, an action answered, the clock moved, or a shot.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "lowercase")]
 pub enum Step {
     Tap(On),
+    Key(Pressing),
     Type(Typing),
+    Paste(Pasting),
     Scroll(On),
     Frame(Frame),
     Answer(Box<Answer>),
@@ -219,6 +268,7 @@ pub enum Step {
     Refuse(Refusal),
     File(Picking),
     Slide(Sliding),
+    Clock(Ticking),
 }
 
 /// How long the first paint and each step took; the frame fields only where a harness draws real frames.
@@ -274,7 +324,11 @@ fn field(f: &Value, types: &[&str], hide: &BTreeSet<String>) -> FieldNode {
     let role = known
         .filter(|_| drawn == FieldDrawn::Native)
         .and_then(|i| crate::Field::ROLES.get(i))
-        .map(|r| if check { "checkbox" } else { r });
+        .map(|r| match (check, crate::kind::segments(f).is_some()) {
+            (true, _) => "checkbox",
+            (_, true) => "radiogroup",
+            _ => r,
+        });
     FieldNode {
         name: name.into(),
         kind: kind.into(),
@@ -307,6 +361,7 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         (false, false) => Drawn::Fallback,
     };
     let under: Vec<&Value> = match (drawn, v.as_object()) {
+        (Drawn::Native, Some(_)) if shut(v) => vec![],
         (Drawn::Native, Some(o)) => {
             columns(v).map_or_else(|| children(o).collect(), |(m, s)| m.into_iter().chain(s).collect())
         }
@@ -334,6 +389,10 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         }),
         children: under.into_iter().map(|c| node(c, kinds, types, hide)).collect(),
     }
+}
+
+fn shut(v: &Value) -> bool {
+    text_of(v, "type") == Some("section") && v.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false))
 }
 
 fn who(n: &Node) -> String {

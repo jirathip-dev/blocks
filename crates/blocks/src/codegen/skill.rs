@@ -124,7 +124,7 @@ fn rules(root: &Path) -> std::io::Result<String> {
         out.push_str(&format!("\n### `{}`\n\nIncorrect:\n\n{bad}\nCorrect:\n\n{fixed}", r.id));
     }
     out.push_str(&format!(
-        "\nNo pair: {}. Each judges a baseline, an app's answerer or the time a draw takes, not a screen.\n",
+        "\nNo pair: {}. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.\n",
         none.join(", ")
     ));
     Ok(out)

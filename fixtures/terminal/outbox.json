@@ -1,0 +1,193 @@
+{
+  "why": "statechart 2: one action in flight; what is typed meanwhile waits and goes out joined when it is answered; a failure drops it",
+  "cases": [
+    {
+      "why": "one frame's events go out as one action",
+      "steps": [
+        {
+          "event": {
+            "on": "text",
+            "text": "l"
+          }
+        },
+        {
+          "event": {
+            "on": "text",
+            "text": "s"
+          }
+        },
+        {
+          "event": {
+            "on": "key",
+            "key": "enter"
+          }
+        },
+        {
+          "frame": true
+        }
+      ],
+      "sent": [
+        [
+          {
+            "on": "text",
+            "text": "ls"
+          },
+          {
+            "on": "key",
+            "key": "enter"
+          }
+        ]
+      ]
+    },
+    {
+      "why": "nothing held: a frame sends nothing",
+      "steps": [
+        {
+          "frame": true
+        },
+        {
+          "frame": true
+        }
+      ],
+      "sent": []
+    },
+    {
+      "why": "typed while one is in flight waits, and goes out when it is answered",
+      "steps": [
+        {
+          "event": {
+            "on": "text",
+            "text": "a"
+          }
+        },
+        {
+          "frame": true
+        },
+        {
+          "event": {
+            "on": "text",
+            "text": "b"
+          }
+        },
+        {
+          "event": {
+            "on": "text",
+            "text": "c"
+          }
+        },
+        {
+          "frame": true
+        },
+        {
+          "answer": "ok"
+        },
+        {
+          "answer": "ok"
+        }
+      ],
+      "sent": [
+        [
+          {
+            "on": "text",
+            "text": "a"
+          }
+        ],
+        [
+          {
+            "on": "text",
+            "text": "bc"
+          }
+        ]
+      ]
+    },
+    {
+      "why": "a failure drops what waits behind it; the next event goes out",
+      "steps": [
+        {
+          "event": {
+            "on": "text",
+            "text": "x"
+          }
+        },
+        {
+          "frame": true
+        },
+        {
+          "event": {
+            "on": "text",
+            "text": "y"
+          }
+        },
+        {
+          "answer": "failed"
+        },
+        {
+          "frame": true
+        },
+        {
+          "event": {
+            "on": "text",
+            "text": "z"
+          }
+        },
+        {
+          "frame": true
+        }
+      ],
+      "sent": [
+        [
+          {
+            "on": "text",
+            "text": "x"
+          }
+        ],
+        [
+          {
+            "on": "text",
+            "text": "z"
+          }
+        ]
+      ]
+    },
+    {
+      "why": "answered with nothing waiting: back to idle",
+      "steps": [
+        {
+          "event": {
+            "on": "text",
+            "text": "a"
+          }
+        },
+        {
+          "frame": true
+        },
+        {
+          "answer": "ok"
+        },
+        {
+          "event": {
+            "on": "text",
+            "text": "b"
+          }
+        },
+        {
+          "frame": true
+        }
+      ],
+      "sent": [
+        [
+          {
+            "on": "text",
+            "text": "a"
+          }
+        ],
+        [
+          {
+            "on": "text",
+            "text": "b"
+          }
+        ]
+      ]
+    }
+  ]
+}

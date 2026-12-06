@@ -5,18 +5,20 @@ use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::time::{Duration, Instant};
 
 use blocks::guard::explore::{self, Reply, Walk};
-use blocks::guard::{self, Config, Finding, Run, Seen};
-use blocks::tree::{Shot, Step};
+use blocks::guard::{self, Config, Finding, PlanClock, Run, Seen};
+use blocks::tree::{Shot, Step, Ticking};
 use blocks::{Action, Answer};
 use serde::Deserialize as _;
 use serde_json::Value;
 
 use super::draw;
 use crate::files::{self, Fixture};
+use crate::theme::Worn;
 
 const BUDGET: usize = 30;
 const TRIES: usize = 40;
 const OUT: &str = "shots/explore";
+const STEP_MS: u64 = 1000;
 
 #[derive(serde::Serialize)]
 struct First<'a> {
@@ -88,21 +90,22 @@ fn walk(config: &Config, fx: &Fixture, kinds: &[&str], seed: u64) -> Result<Walk
 fn script(steps: &[Step]) -> Vec<Step> {
     let mut out = vec![];
     let mut n = 0;
-    let shot = |n: usize| {
-        Step::Shot(Shot {
+    let shot = |out: &mut Vec<Step>, n: usize| {
+        out.push(Step::Clock(Ticking { ms: STEP_MS }));
+        out.push(Step::Shot(Shot {
             name: format!("step-{n}"),
-        })
+        }));
     };
     for s in steps {
         if matches!(s, Step::Tap(_) | Step::Type(_)) {
             if n > 0 {
-                out.push(shot(n));
+                shot(&mut out, n);
             }
             n += 1;
         }
         out.push(s.clone());
     }
-    out.push(shot(n));
+    shot(&mut out, n);
     out
 }
 
@@ -128,7 +131,7 @@ struct Drawn<'a> {
     file: String,
 }
 
-fn harness(config: &Config, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, String> {
+fn harness(config: &Config, worn: &Worn, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, String> {
     let runs: Vec<Run> = walks
         .iter()
         .map(|d| Run {
@@ -140,10 +143,11 @@ fn harness(config: &Config, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, 
             kinds: config.kinds.clone(),
             steps: d.steps.clone(),
             probes: true,
+            clock: PlanClock::default(),
         })
         .collect();
     let mut seen: Vec<(String, Seen)> = vec![];
-    for s in draw::draw(config, &runs, out)? {
+    for s in draw::draw(config, worn, &runs, out)? {
         seen.push((s.run.clone().unwrap_or_default(), s));
     }
     for i in 0..config.harness.len() {
@@ -170,6 +174,7 @@ fn harness(config: &Config, walks: &[Drawn], out: &str) -> Result<Vec<Finding>, 
 
 pub(crate) fn run(
     config: &Config,
+    worn: &Worn,
     screens: &BTreeMap<String, Fixture>,
     (run_seed, minutes, render): (u64, Option<u64>, bool),
     out: &mut Vec<Finding>,
@@ -227,7 +232,7 @@ pub(crate) fn run(
             });
         }
         if render && !drawn.is_empty() {
-            found.extend(harness(config, &drawn, OUT)?);
+            found.extend(harness(config, worn, &drawn, OUT)?);
         }
         if until.is_none_or(|u| Instant::now() >= u) || stuck.len() == screens.len() {
             break;
@@ -241,6 +246,7 @@ pub(crate) fn run(
 
 pub(crate) fn replay(
     config: &Config,
+    worn: &Worn,
     screens: &BTreeMap<String, Fixture>,
     file: &str,
     render: bool,
@@ -269,7 +275,7 @@ pub(crate) fn replay(
             sent: w.sent,
             file,
         };
-        found.extend(harness(config, &[d], "shots/replay")?);
+        found.extend(harness(config, worn, &[d], "shots/replay")?);
     }
     Ok((name.into(), found))
 }

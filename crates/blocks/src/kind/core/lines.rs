@@ -1,9 +1,10 @@
 use std::collections::BTreeMap;
 
+use serde_json::{Number, Value};
 
-use crate::expr::Expr;
+use crate::expr::{eval, Expr, Lit};
 use crate::kind::sample::field;
-use crate::kind::{Block, Field, Keyboard, LineItem, PickerField, RowError, Submit, TextField};
+use crate::kind::{Block, Field, Fields, Keyboard, LineItem, PickerField, RowError, Submit, TextField};
 
 listed! { 22: Lines(Lines) = "lines" }
 
@@ -27,6 +28,84 @@ kind! {
         empty: Option<String>,
         errors: Option<Vec<RowError>>,
         submit: Option<Submit>,
+    }
+}
+
+fn plain(s: &str) -> Option<f64> {
+    let t: String = s.chars().filter(|c| *c != ',' && !c.is_whitespace()).collect();
+    let body = t.strip_prefix(['+', '-']).unwrap_or(&t);
+    let (int, frac) = body.split_once('.').unwrap_or((body, ""));
+    let digits = |p: &str| p.chars().all(|c| c.is_ascii_digit());
+    (!(int.is_empty() && frac.is_empty()) && digits(int) && digits(frac)).then(|| t.parse().ok())?
+}
+
+impl Lines {
+    /// A row's value in a column: `calc`'s expression over the row's values, else the value it holds.
+    pub fn cell(&self, r: &LineItem, name: &str) -> Value {
+        match self.calc.as_ref().and_then(|c| c.get(name)) {
+            Some(e) => Self::worked(e, &r.values),
+            None => r.values.get(name).cloned().unwrap_or_default(),
+        }
+    }
+
+    /// `e` over a row's values, a number typed as text read as that number.
+    pub fn worked(e: &Expr, values: &Fields) -> Value {
+        let lit = |v: &Value| match v {
+            Value::String(s) => plain(s).and_then(Number::from_f64).map_or_else(|| Lit::Str(s.clone()), Lit::Num),
+            v => serde_json::from_value(v.clone()).unwrap_or_default(),
+        };
+        let state = values.iter().map(|(k, v)| (k.clone(), lit(v))).collect();
+        serde_json::to_value(eval(e, &state)).unwrap_or_default()
+    }
+
+    /// A decimal as a whole count of minor units, rounded half up: never a float sum.
+    pub fn minor(s: &str, scale: usize) -> Option<i128> {
+        let t: String = s.chars().filter(|c| *c != ',' && !c.is_whitespace()).collect();
+        let (neg, t) = t.strip_prefix('-').map_or((false, t.as_str()), |r| (true, r));
+        let t = t.strip_prefix('+').unwrap_or(t);
+        let (int, frac) = t.split_once('.').unwrap_or((t, ""));
+        let digits = int.chars().chain(frac.chars());
+        if (int.is_empty() && frac.is_empty()) || !digits.clone().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        let mut f = frac.chars();
+        let mut all = String::from("0");
+        all.push_str(int);
+        all.extend((0..scale).map(|_| f.next().unwrap_or('0')));
+        let up = f.next().is_some_and(|c| c >= '5');
+        let n = all.parse::<i128>().ok()?.checked_add(i128::from(up))?;
+        Some(if neg { -n } else { n })
+    }
+
+    /// Minor units as grouped money with `scale` decimals.
+    pub fn money(m: i128, scale: usize) -> String {
+        let d = format!("{:0>w$}", m.unsigned_abs(), w = scale + 1);
+        let (int, frac) = d.split_at_checked(d.len().saturating_sub(scale)).unwrap_or((&d, ""));
+        let mut out = String::from(if m < 0 { "-" } else { "" });
+        for (i, c) in int.chars().enumerate() {
+            if i > 0 && (int.len() - i) % 3 == 0 {
+                out.push(',');
+            }
+            out.push(c);
+        }
+        if scale > 0 {
+            out.push('.');
+            out.push_str(frac);
+        }
+        out
+    }
+
+    /// What holds the submit back: `bad` lines in error, any error at all, out of balance; empty when nothing.
+    pub fn hold(bad: usize, errors: bool, out: bool) -> String {
+        let fix = match bad {
+            0 if !errors => String::new(),
+            0 => "fix the error".into(),
+            1 => "fix 1 line".into(),
+            n => format!("fix {n} lines"),
+        };
+        let even = if out { "balance the entry" } else { "" };
+        let note: Vec<&str> = [fix.as_str(), even].into_iter().filter(|t| !t.is_empty()).collect();
+        note.join(" and ")
     }
 }
 

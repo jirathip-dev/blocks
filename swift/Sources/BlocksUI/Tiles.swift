@@ -4,6 +4,8 @@ import SwiftUI
 /// The tile look: square tiles on seams over a dot grid, and the build-up; `default` is the generated `blocksDefaultStyle`.
 public struct Tiles: Sendable, Equatable {
     public static let `default` = Tiles(tokens: blocksDefaultStyle)
+    /// The corner radius a style's radius 1 is, as the web's `--radius`.
+    public static let unit: CGFloat = 12
 
     public var radius: CGFloat
     public var seam: CGFloat
@@ -30,7 +32,7 @@ public struct Tiles: Sendable, Equatable {
         stagger = number("--stagger") / 1000
         build = number("--build") / 1000
         enter = number("--enter") / 1000
-        ease = (tokens["--ease"] ?? "").split { !"0123456789.".contains($0) }.compactMap { Double($0) }
+        ease = bezier(tokens["--ease"] ?? "")
     }
 
     /// When each of `count` tiles on the first screen starts to settle, in reading order.
@@ -39,9 +41,16 @@ public struct Tiles: Sendable, Equatable {
         return (0..<count).map { Double($0) * step }
     }
 
-    internal func curve(_ duration: Double) -> Animation {
-        ease.count == 4
-            ? .timingCurve(ease[0], ease[1], ease[2], ease[3], duration: duration) : .easeOut(duration: duration)
+    internal func curve(_ duration: Double) -> Animation { eased(ease, duration) }
+}
+
+internal func bezier(_ css: String) -> [Double] { css.split { !"0123456789.".contains($0) }.compactMap { Double($0) } }
+
+internal func eased(_ ease: [Double], _ duration: Double) -> Animation {
+    switch ease.count {
+    case 4: .timingCurve(ease[0], ease[1], ease[2], ease[3], duration: duration)
+    case 5...: .spring(duration: duration, bounce: 0.2)
+    default: .easeOut(duration: duration)
     }
 }
 

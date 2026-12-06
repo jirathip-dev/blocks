@@ -1,9 +1,10 @@
 use std::collections::BTreeMap;
 use std::process::Command;
 
-use blocks::guard::{self, Config, Finding, Plan, Run, Seen};
+use blocks::guard::{self, Config, Finding, Plan, PlanClock, Run, Seen};
 
 use crate::files::{self, Fixture};
+use crate::theme::Worn;
 
 pub(crate) const PHONE: &str = "390x844";
 const DESK: &str = "1440x900";
@@ -30,13 +31,14 @@ fn runs<'a>(
                 kinds: config.kinds.clone(),
                 steps: vec![],
                 probes,
+                clock: PlanClock::default(),
             });
         }
     }
     out
 }
 
-pub(crate) fn draw(config: &Config, runs: &[Run], out: &str) -> Result<Vec<Seen>, String> {
+pub(crate) fn draw(config: &Config, worn: &Worn, runs: &[Run], out: &str) -> Result<Vec<Seen>, String> {
     if config.harness.is_empty() {
         return Err(format!("{}: no `harness` to draw the screens with", files::CONFIG));
     }
@@ -46,8 +48,11 @@ pub(crate) fn draw(config: &Config, runs: &[Run], out: &str) -> Result<Vec<Seen>
         let (plan, saw) = (format!("{out}/plan.json"), format!("{out}/seen.json"));
         std::fs::create_dir_all(&out).map_err(|e| format!("{out}: {e}"))?;
         files::remove(&saw)?;
+        let (theme, banner) = worn.plan(&out)?;
         let body = crate::json(&Plan {
             out: out.clone(),
+            theme,
+            banner,
             runs: runs.to_vec(),
         })?;
         std::fs::write(&plan, body).map_err(|e| format!("{plan}: {e}"))?;
@@ -65,9 +70,13 @@ pub(crate) fn draw(config: &Config, runs: &[Run], out: &str) -> Result<Vec<Seen>
     Ok(seen)
 }
 
-pub(crate) fn render(config: &Config, screens: &BTreeMap<String, Fixture>) -> Result<Vec<Finding>, String> {
+pub(crate) fn render(
+    config: &Config,
+    worn: &Worn,
+    screens: &BTreeMap<String, Fixture>,
+) -> Result<Vec<Finding>, String> {
     let mut found = vec![];
-    for s in draw(config, &runs(config, screens, &[PHONE], true), "shots/render")? {
+    for s in draw(config, worn, &runs(config, screens, &[PHONE], true), "shots/render")? {
         let fixture = match (&s.file, s.run.as_deref().and_then(|r| screens.get(r))) {
             (Some(_), _) => "",
             (None, Some(fx)) => &fx.path,
@@ -79,7 +88,12 @@ pub(crate) fn render(config: &Config, screens: &BTreeMap<String, Fixture>) -> Re
     Ok(found)
 }
 
-pub(crate) fn shots(config: &Config, screens: &BTreeMap<String, Fixture>, names: &[String]) -> Result<String, String> {
+pub(crate) fn shots(
+    config: &Config,
+    worn: &Worn,
+    screens: &BTreeMap<String, Fixture>,
+    names: &[String],
+) -> Result<String, String> {
     let picked = names
         .iter()
         .map(|n| {
@@ -88,7 +102,7 @@ pub(crate) fn shots(config: &Config, screens: &BTreeMap<String, Fixture>, names:
                 .ok_or_else(|| format!("--shot {n}: no such fixture"))
         })
         .collect::<Result<Vec<_>, _>>()?;
-    draw(config, &runs(config, picked, &[PHONE, DESK], false), "shots")?;
+    draw(config, worn, &runs(config, picked, &[PHONE, DESK], false), "shots")?;
     Ok(names
         .iter()
         .flat_map(|n| ["390", "1440"].map(|w| format!("shots/{w}/{n}/{n}.png\n")))

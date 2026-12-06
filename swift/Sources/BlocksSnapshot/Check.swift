@@ -13,16 +13,19 @@ struct Check {
     func faults(_ seen: Drawn, _ tree: TreeNode, _ shot: String) throws -> ([Seen], [String]) {
         var faults: [String] = []
         if let expect { Self.same(expect, tree, shot, &faults) }
-        let probed = try Self.probe(tree, width).map {
+        let probed = try Self.probe(tree, seen.texts, width).map {
             try JSONValue.object(["rule": .string($0), "at": .string($1), "detail": .string($2), "shot": .string(shot)]).decode(Seen.self)
         }
-        faults += probed.map { "\(shot): \($0.rule) \($0.at): \($0.detail)" }
+        faults += probed.filter { !Self.drawn.contains($0.rule) }.map { "\(shot): \($0.rule) \($0.at): \($0.detail)" }
+        faults += seen.menus.values.filter { $0.said.isEmpty }.map { "\(shot): render/no-name menu \($0.key): the menu button has no name" }
         if measure { faults += Snapshot.measure(seen.png, tree, look: look).map { "\(shot): \($0)" } }
         if let ids, ids != seen.drawnIds {
             faults.append("\(shot): drew ids \(seen.drawnIds), expected \(ids)")
         }
         return (probed, faults)
     }
+
+    static let drawn: Set = ["render/truncated", "render/clipped-text", "render/tap-target"]
 
     private static func who(_ n: TreeNode) -> String { n.kind + (n.id.map { "#\($0)" } ?? "") }
 
@@ -43,7 +46,7 @@ struct Check {
         }
     }
 
-    private static func probe(_ tree: TreeNode, _ width: CGFloat) -> [(String, String, String)] {
+    private static func probe(_ tree: TreeNode, _ texts: [[(box: CGRect, full: CGRect)]], _ width: CGFloat) -> [(String, String, String)] {
         func walk(_ n: TreeNode, _ at: String) -> [(TreeNode, String)] {
             [(n, at)] + n.children.indices.flatMap { walk(n.children[$0], "\(at)/\(step(n.children, $0))") }
         }
@@ -69,8 +72,30 @@ struct Check {
                 }.map { ("render/overlap", "\(at)/\(step(n.children, a))", "it covers \(step(n.children, $0))") }
             }
         }
-        return unnamed + sizeless + outside + page + covered
+        let shown = zip(blocks, texts).filter { $0.0.0.drawn != .hidden }
+        return unnamed + sizeless + outside + page + covered + shown.flatMap { cut($0.0.0, $0.0.1, $0.1) }
+            + shown.compactMap { small($0.0.0, $0.0.1) }
     }
+
+    private static func cut(_ n: TreeNode, _ at: String, _ texts: [(box: CGRect, full: CGRect)]) -> [(String, String, String)] {
+        let own = rect(n)
+        let texts = texts.filter { $0.box.width > 1 && $0.box.height > 1 }
+        let truncated = texts.filter { $0.full.height > $0.box.height + 1 }.map {
+            ("render/truncated", at, "the text needs \(px($0.full.height)) px but draws in \(px($0.box.height)) px, so it ends in an ellipsis")
+        }
+        let clipped = texts.filter { $0.box.minY < own.minY - 1 || $0.box.maxY > own.maxY + 1 }.map {
+            ("render/clipped-text", at, "the text needs \(px($0.box.width)) by \(px($0.box.height)) px in a \(px(own.width)) by \(px(own.height)) px box")
+        }
+        return truncated + clipped
+    }
+
+    private static func small(_ n: TreeNode, _ at: String) -> (String, String, String)? {
+        let r = rect(n)
+        guard ["button", "link"].contains(n.role), r.width > 0, r.height > 0, r.width < 44 || r.height < 44 else { return nil }
+        return ("render/tap-target", at, "the \(n.role) is \(px(r.width)) by \(px(r.height)) px")
+    }
+
+    private static func px(_ v: CGFloat) -> String { String(format: "%g", v.rounded()) }
 
     private static func step(_ sibs: [TreeNode], _ i: Int) -> String {
         let n = sibs[i]

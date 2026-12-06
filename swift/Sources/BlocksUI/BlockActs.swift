@@ -2,9 +2,9 @@ import Blocks
 import SwiftUI
 
 internal struct BlockActs: ViewModifier {
-    @Environment(\.act) private var act
     @Environment(\.look) private var look
     @State private var pending: Source?
+    private let fire = Fire()
     @State private var open: Bool?
     internal let menu: [Act]
     internal var swipe: [Act] = []
@@ -53,7 +53,7 @@ internal struct BlockActs: ViewModifier {
                 #if os(iOS) || os(watchOS)
                     .simultaneousGesture(drag)
                 #endif
-                .animation(.snappy(duration: 0.5 * (look.style.motion ?? 1)), value: shown)
+                .animation(.snappy(duration: 0.5 * (look.motion)), value: shown)
         }
     }
 
@@ -71,13 +71,13 @@ internal struct BlockActs: ViewModifier {
         if source.confirm == nil { run(source) } else { pending = source }
     }
 
-    private func run(_ source: Source) {
-        if let action = source.sent() { act(action) }
-    }
+    private func run(_ source: Source) { fire(source) }
 }
 
-/// Acts as menu buttons, a `bad` tone destructive; `run` gets the picked one.
+/// Acts as menu buttons with their icons, a `bad` tone destructive under a rule, an act that is off disabled; `run` gets the picked one.
 public struct MenuItems: View {
+    @Environment(\.behaved) private var behaved
+    @Environment(\.pending) private var pending
     private let acts: [Act]
     private let run: (Act) -> Void
 
@@ -86,9 +86,14 @@ public struct MenuItems: View {
     }
 
     public var body: some View {
-        ForEach(Array(acts.enumerated()), id: \.offset) { _, item in
-            Button(item.label, role: item.tone?.rawValue == "bad" ? .destructive : nil) { run(item) }
-                .modifier(Identified(id: Source(item).sent()?.action, action: true))
+        let rule = acts.rule
+        ForEach(Array(acts.enumerated()), id: \.offset) { at, item in
+            if at == rule { Divider() }
+            Button(role: item.bad ? .destructive : nil) { run(item) } label: {
+                if let symbol = item.symbol { Label(item.label, systemImage: symbol) } else { Text(item.label) }
+            }
+            .disabled(item.off(behaved.view.acts, pending))
+            .modifier(Identified(id: Source(item).sent()?.action, action: true))
         }
     }
 }

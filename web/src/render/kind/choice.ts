@@ -1,14 +1,20 @@
 import type { Choice } from "../../gen/types.ts";
+import { linkable } from "../act.ts";
 import { type Ctx, draft, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { ticked } from "../text.ts";
 
 export function choice(b: Choice, c: Ctx): HTMLElement {
-  const s = el("div", "choice as-surface");
+  const tiled = b.options.some((o) => o.src != null);
+  const s = el("div", tiled ? "choice as-surface tiles" : "choice as-surface");
   const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   for (const o of opts) {
-    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, "pick", undefined, b.action);
+    const on = o.value === b.selected;
+    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, on ? "pick on as-tint" : "pick", undefined, b.action);
     x.name = "choice";
+    if (b.selected != null) x.setAttribute("aria-pressed", String(on));
+    if (on) x.firstElementChild?.classList.add("as-picked-label");
+    if (tiled) x.prepend(pic(o.src));
     x.onclick = () => c.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm }, x);
     s.append(x);
   }
@@ -32,3 +38,9 @@ export function choice(b: Choice, c: Ctx): HTMLElement {
   }
   return s;
 }
+
+const pic = (src: string | null | undefined): HTMLElement => {
+  const p = src && linkable(src) ? Object.assign(el("img", "pic"), { src, alt: "", loading: "lazy" }) : el("span", "pic");
+  p.setAttribute("aria-hidden", "true");
+  return p;
+};

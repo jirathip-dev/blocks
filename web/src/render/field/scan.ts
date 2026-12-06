@@ -7,7 +7,7 @@ import { item } from "./upload.ts";
 
 export const scan: FieldView<ScanField> = {
   row: " up",
-  group: true,
+  group: () => true,
   draw(x, c) {
     const w = (k: string) => word(c, k), label = x.label ?? x.name;
     const box = el("div", "fu");

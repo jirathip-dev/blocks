@@ -4,18 +4,18 @@ import { webkit } from "playwright";
 import { native } from "../src/gen/kinds.ts";
 import { native as drawn } from "../react/src/view.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
-import { tiles, css as wear } from "../src/theme.ts";
 import { tree } from "../src/core/tree.ts";
 import { at, blocks } from "./at.ts";
 import { leaks, pick } from "./file.ts";
-import { slide } from "./slide.ts";
-import { gesture } from "./gesture.ts";
+import { slide } from "./slide.ts"; import { keys } from "./keys.ts";
+import { gesture, menuTap } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
+import { worn } from "./worn.ts";
+import { fix, NOW, still } from "./clock.ts";
 
 const BASE = "http://blocks.test/";
 const BUDGET_MS = 16.7;
 const dist = (f) => readFileSync(new URL(`../dist/${f}`, import.meta.url));
-const LOOK = `${tiles}${wear(defaultPair.light)}@media (prefers-color-scheme: dark){${wear(defaultPair.dark)}}html{color:var(--fg)}`;
 const ECHO = `customElements.define("x-echo", class extends HTMLElement {
   set props(p) { this.textContent = JSON.stringify(p); this.dispatchEvent(new CustomEvent("blocks-event", { bubbles: true, detail: { name: "echo", values: p } })); }
 });`;
@@ -32,7 +32,7 @@ const PAGE = (css, scripts, adapter) =>
 export const sheets = (file) => PROBES.filter((p) => p.sheet).flatMap((p) => p.sheet(readFileSync(file, "utf8")).map((s) => ({ rule: p.rule, at: "", file, ...s })));
 
 function boot(screen) {
-  const B = window.B;
+  const B = window.B, T = window.__pwClock?.builtins ?? window;
   const root = document.getElementById("root");
   const h = { model: screen, sent: [], dropped: [], files: [] };
   const file = (_, a) => (h.files.push(a.name), h.handler === "fails" ? Promise.reject(new Error("refused")) : h.handler === "waits" ? new Promise(() => {}) : Promise.resolve({ id: `file-${h.files.length}`, name: a.name }));
@@ -52,7 +52,7 @@ function boot(screen) {
   h.paint = R ? () => (h.react ? h.react.set(h.model) : (h.react = R.boot(root, h.model, out))) : () => (root.replaceChildren(...[B.render(h.model, ctx)].filter(Boolean)), sync());
   h.ops = (ops) => ((h.model = (ops?.length && B.apply(h.model, ops)) || h.model), h.paint());
   h.patch = [];
-  const p = B.patcher({ root, draw: (b) => B.render(b, ctx), grow: B.grow, sync: { plot: B.plotSync }, model: () => ((h.t = performance.now()), h.model), saved: () => (sync(), h.patch.push(performance.now() - h.t)) });
+  const p = B.patcher({ root, draw: (b) => B.render(b, ctx), grow: B.grow, sync: { plot: B.plotSync, terminal: B.terminalSync }, model: () => ((h.t = T.performance.now()), h.model), saved: () => (sync(), h.patch.push(T.performance.now() - h.t)) });
   h.frame = (f) => {
     const next = f.screen ?? (f.ops?.length && B.apply(h.model, f.ops));
     if (next) h.model = next;
@@ -64,25 +64,25 @@ function boot(screen) {
     let on = true, busy = 0;
     const tick = () => {
       if (!on) return;
-      const t0 = performance.now();
-      requestAnimationFrame(tick);
+      const t0 = T.performance.now();
+      T.requestAnimationFrame(tick);
       const ch = new MessageChannel();
-      ch.port1.onmessage = () => (out.push(performance.now() - t0 + busy), (busy = 0));
+      ch.port1.onmessage = () => (out.push(T.performance.now() - t0 + busy), (busy = 0));
       ch.port2.postMessage(0);
     };
-    requestAnimationFrame(tick);
+    T.requestAnimationFrame(tick);
     return { add: (ms) => (busy += ms), stop: () => ((on = false), out.slice()) };
   };
-  const settle = (m, done) => requestAnimationFrame(() => requestAnimationFrame(() => done(m.stop())));
+  const settle = (m, done) => T.requestAnimationFrame(() => T.requestAnimationFrame(() => done(m.stop())));
   h.burst = (frames) =>
     new Promise((done) => {
       const m = h.meter(), took = [];
-      const id = setInterval(() => {
-        const t0 = performance.now();
+      const id = T.setInterval(() => {
+        const t0 = T.performance.now();
         h.frame(frames[took.length]);
-        took.push(performance.now() - t0);
+        took.push(T.performance.now() - t0);
         m.add(took.at(-1));
-        if (took.length === frames.length) clearInterval(id), settle(m, (f) => done({ took, frames: f }));
+        if (took.length === frames.length) T.clearInterval(id), settle(m, (f) => done({ took, frames: f }));
       }, 1000 / 60);
     });
   h.scroll = (id) =>
@@ -95,10 +95,10 @@ function boot(screen) {
         const y = el?.getBoundingClientRect().top;
         still = y === last ? still + 1 : 0;
         last = y;
-        if (still < 5 && ++n < 600) requestAnimationFrame(watch);
+        if (still < 5 && ++n < 600) T.requestAnimationFrame(watch);
         else settle(m, done);
       };
-      requestAnimationFrame(watch);
+      T.requestAnimationFrame(watch);
     });
   h.dump = () => B.dump(root)[0] ?? null;
   h.ids = () => ({
@@ -107,9 +107,9 @@ function boot(screen) {
   });
   root.addEventListener("redraw", h.paint);
   window.h = h;
-  const t0 = performance.now();
+  const t0 = T.performance.now();
   h.paint();
-  return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(performance.now() - t0))));
+  return new Promise((done) => T.requestAnimationFrame(() => T.requestAnimationFrame(() => done(T.performance.now() - t0))));
 }
 
 const patched = (patch) => {
@@ -117,8 +117,8 @@ const patched = (patch) => {
   return { longest_patch_ms: sorted.at(-1), p99_patch_ms: sorted[Math.ceil(sorted.length * 0.99) - 1] };
 };
 
-/// Draws `screen` in WebKit in `scheme`, runs `steps`, and gives each shot's PNG and tree, the report, what the probes saw, the failed checks and, with `look`, each shot's whole page and its finishes' rects.
-export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser }) {
+/// Draws `screen` in WebKit in `scheme` at `clock` (its `now`, then `elapsed` ms run), wearing a plan's `theme` and `banner`, runs `steps`, and gives each shot's PNG and tree, the report, what the probes saw, the failed checks and, with `look`, each shot's whole page and its finishes' rects.
+export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock = { now: NOW } }) {
   const [width, height] = size.split("x").map(Number);
   const own = browser ?? (await webkit.launch());
   const page = await own.newPage({ viewport: { width, height }, colorScheme: scheme });
@@ -129,17 +129,17 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       if (p === "") return r.fulfill({ body: PAGE(css, scripts, adapter), contentType: "text/html" });
       if (p.startsWith("js/")) return r.fulfill({ body: readFileSync(scripts[Number(p.slice(3))]), contentType: "text/javascript" });
       if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
-      if (p === "look.css") return r.fulfill({ body: LOOK, contentType: "text/css" });
+      if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
       if (p.startsWith("css/")) return r.fulfill({ body: readFileSync(css[Number(p.slice(4))]), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
       return r.fulfill({ status: 404 });
     });
     const logged = [];
     if (probes || check) page.on("pageerror", (e) => logged.push(e.message)).on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && logged.push(m.text()));
+    const painted = await fix(page, clock, steps);
     await page.goto(BASE);
     await page.waitForFunction(() => window.B);
-    const report = { shots: [], sent: [], dropped: [], timings: { first_paint_ms: await page.evaluate(boot, screen), steps_ms: [] } };
-    if (steps.some((s) => s.wait)) await page.clock.install({ time: 0 }).then(() => page.clock.pauseAt(1000));
+    const report = { shots: [], sent: [], dropped: [], timings: { first_paint_ms: await page.evaluate(boot, screen).finally(painted), steps_ms: [] } };
     const pngs = {}, trees = {}, seen = [], faults = [], frames = [], parts = {};
     const script = steps.some((s) => s.shot) ? steps : [...steps, { shot: { name } }];
     for (let i = 0; i < script.length; i++) {
@@ -160,15 +160,16 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
         return (await t.count()) ? t : on(id);
       };
       const live = async (t) => (await t.isVisible()) && (await t.isEnabled());
-      const tap = s.tap && ((await on(s.tap.id).locator("[data-submit]").count()) ? on(s.tap.id).locator("[data-submit]").first() : await hit(s.tap.id, "self::button or self::a or @role='button'"));
+      const tap = s.tap?.menu ? void (await menuTap(page, s.tap, report.dropped)) : s.tap && ((await on(s.tap.id).locator("[data-submit]").count()) ? on(s.tap.id).locator("[data-submit]").first() : await hit(s.tap.id, "self::button or self::a or self::summary or @role='button'"));
       const type = s.type && (await hit(s.type.id, "self::input or self::textarea"));
       if (tap) await ((await live(tap)) ? tap.click() : report.dropped.push(`tap ${s.tap.id}`));
-      if (type) await ((await live(type)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));
+      if (type) await ((await live(type)) && (await type.isEditable().catch(() => false)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));
       if (s.scroll) frames.push(...(await page.evaluate((id) => window.h.scroll(id), s.scroll.id)));
       if (s.answer) await page.evaluate((ops) => (window.h.ops(ops), window.h.wait?.(true)), s.answer.ops ?? []);
-      await (s.gesture || s.refuse ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.slide ? slide(page, s.slide, report.dropped) : s.wait ? page.clock.runFor(s.wait.ms) : null);
+      await (s.key || s.paste ? keys(page, s, report.dropped) : s.gesture || s.refuse ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
       if (s.shot) {
         const n = s.shot.name;
+        await still(page);
         [pngs[n], trees[n], parts[n]] = [await page.screenshot(), await page.evaluate(() => window.h.dump()), await wore(page, report, look)];
         report.shots.push(n);
         const f = await page.evaluate(() => (document.activeElement instanceof HTMLInputElement ? `${document.activeElement.name}@${document.activeElement.selectionStart}` : ""));

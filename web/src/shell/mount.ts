@@ -10,7 +10,7 @@ import { obj, type Post, posted, type Store } from "../render/ctx.ts";
 import { btn, el, h } from "../render/dom.ts";
 import { tick } from "../render/text.ts";
 import { plain, type Theme } from "../theme.ts";
-import { toasts } from "../toasts.ts";
+import { type Settle, toasts, type Undo } from "../toasts.ts";
 import { type AppBlocks, type Host, host } from "./host.ts";
 import { ALWAYS, isScreen, type Layout, type Resolved, resolved, SHEET, walk } from "./layout.ts";
 import { looks, row, wearer } from "./look.ts";
@@ -84,9 +84,11 @@ export function mount(o: Mount): { layout(next: Layout): void; close(): void } {
   };
 }
 
-const say = (s: Shell, v: View, t: Toast, first = false) => {
-  const u = t.undo;
-  s.notes.say(t, u ? (b) => act(s, v, { action: u.action, values: u.values, confirm: u.confirm }, b, true) : undefined, first);
+const say = (s: Shell, v: View, t: Toast | null | undefined, first = false, settle?: Settle) => {
+  const u = t?.undo;
+  const undo: Undo | undefined = u ? (b) => act(s, v, { action: u.action, values: u.values, confirm: u.confirm }, b, true) : undefined;
+  if (settle) settle(t ?? null, undo);
+  else if (t) s.notes.say(t, undo, first);
 };
 
 const titled = (v: View) => String(obj(v.model)["title"] ?? "") || v.path;
@@ -219,6 +221,7 @@ function tap(s: Shell, v: View, t: unknown) {
 async function act(s: Shell, v: View, a: Post, b?: HTMLElement, first = false): Promise<boolean> {
   if (isBlk(a.confirm) && !(await s.ask(a.confirm))) return false;
   b?.setAttribute("aria-busy", "true");
+  const settle = first ? undefined : s.notes.pend();
   try {
     const asked: Action = JSON.parse(posted(v.host.ctx().screen, a));
     const j = await s.live(v.source).act(v.path, asked);
@@ -229,10 +232,10 @@ async function act(s: Shell, v: View, a: Post, b?: HTMLElement, first = false): 
     }
     if (j.close && v === s.sheetView) s.sheet.close();
     if (j.open) tap(s, v, { open: j.open });
-    if (j.toast) say(s, v, j.toast, first);
+    say(s, v, j.toast, first, settle);
     return true;
   } catch (e) {
-    say(s, v, e instanceof Refused ? e.toast : { title: e instanceof Error ? e.message : String(e), tone: "bad" }, first);
+    say(s, v, e instanceof Refused ? e.toast : { title: e instanceof Error ? e.message : String(e), tone: "bad" }, first, settle);
     return false;
   } finally {
     b?.removeAttribute("aria-busy");

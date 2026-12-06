@@ -1,11 +1,14 @@
 mod draw;
 mod eval;
 mod explore;
+mod fetch;
 mod files;
 mod new;
 mod read;
 mod skill;
 mod skill_eval;
+mod sum;
+mod theme;
 
 mod gen {
     pub(crate) mod skill;
@@ -15,9 +18,9 @@ use std::collections::BTreeMap;
 use std::io::Write as _;
 use std::process::ExitCode;
 
-use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Severity};
+use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks skill --to <dir> | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default)]
 enum Format {
@@ -99,6 +102,7 @@ fn run(args: &[String]) -> Result<bool, String> {
     match args.split_first() {
         Some((cmd, rest)) if cmd == "check" => check(rest),
         Some((cmd, rest)) if cmd == "skill" => skill::run(rest),
+        Some((cmd, rest)) if cmd == "theme" => theme::run(rest),
         Some((cmd, rest)) if cmd == "new" => new::run(rest),
         Some((cmd, rest)) if cmd == "read" => read::run(rest),
         Some((cmd, [flag, rest @ ..])) if cmd == "eval" && flag == "--skill" => skill_eval::run(rest),
@@ -120,16 +124,17 @@ fn prompt(file: &str) -> Result<bool, String> {
 fn check(args: &[String]) -> Result<bool, String> {
     let f = flags(args)?;
     let config = files::config()?;
+    let worn = theme::load(&config)?;
     let mut scope = Scope {
         rendered: f.render,
         ..Scope::default()
     };
     let mut screens = files::screens(&config, &mut scope.skipped)?;
     if !f.shot.is_empty() {
-        return write(f.out.as_ref(), &draw::shots(&config, &screens, &f.shot)?).map(|()| true);
+        return write(f.out.as_ref(), &draw::shots(&config, &worn, &screens, &f.shot)?).map(|()| true);
     }
     if let Some(file) = &f.replay {
-        let (name, found) = explore::replay(&config, &screens, file, f.render)?;
+        let (name, found) = explore::replay(&config, &worn, &screens, file, f.render)?;
         scope
             .fixtures
             .extend(screens.get(&name).map(|fx| (name, fx.path.clone())));
@@ -141,11 +146,12 @@ fn check(args: &[String]) -> Result<bool, String> {
         let changed = files::changed(mb)?;
         let looks = config.css.iter().chain(&config.scripts).chain(&config.inputs);
         let redraw = f.render
-            && looks.map(|p| p.trim_end_matches('/')).any(|p| {
-                changed
-                    .iter()
-                    .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
-            });
+            && (theme::moved(mb)?
+                || looks.map(|p| p.trim_end_matches('/')).any(|p| {
+                    changed
+                        .iter()
+                        .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+                }));
         screens.retain(|name, fx| {
             redraw
                 || [fx.path.clone(), files::baseline_path(name), files::ignore_path(name)]
@@ -153,6 +159,7 @@ fn check(args: &[String]) -> Result<bool, String> {
                     .any(|p| changed.contains(p))
         });
     }
+    let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
     let mut held = Held::default();
     for (name, fx) in &screens {
         scope.fixtures.insert(name.clone(), fx.path.clone());
@@ -160,33 +167,22 @@ fn check(args: &[String]) -> Result<bool, String> {
         held.baselines.extend(files::baseline(name)?.map(|b| (name.clone(), b)));
     }
     if let Some(mb) = &base {
-        if files::at_base::<serde_json::Value>(mb, files::CONFIG)?.is_some() {
-            let mut was = BTreeMap::new();
-            for name in names {
-                was.extend(files::at_base(mb, &files::baseline_path(&name))?.map(|b| (name, b)));
-            }
-            for (name, fx) in &screens {
-                if files::at_base::<serde_json::Value>(mb, &fx.path)?.is_some() {
-                    held.on_base.insert(name.clone());
-                }
-            }
-            held.base = Some(was);
-        }
+        on_base(mb, names, &screens, &kinds, &mut held)?;
     }
-    let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
-    let mut found = vec![];
-    for fx in screens.values() {
-        for seen in guard::lint(&fx.screen, &kinds) {
+    let mut found: Vec<Finding> = theme::findings(&worn)?.into_iter().chain(unlisted(&config)).collect();
+    for (name, fx) in &screens {
+        scope.hatches.insert(name.clone(), guard::hatches(&fx.screen, &kinds));
+        for seen in guard::lint_for(&fx.screen, &kinds, config.handlers.as_deref(), &config.placeholders) {
             let rule = seen.rule.clone();
             found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
         }
     }
     if f.render {
-        found.extend(draw::render(&config, &screens)?);
+        found.extend(draw::render(&config, &worn, &screens)?);
     }
     if f.explore {
         let how = (f.seed, f.minutes, f.render);
-        explore::run(&config, &screens, how, &mut found, &mut scope.skipped)?;
+        explore::run(&config, &worn, &screens, how, &mut found, &mut scope.skipped)?;
     }
     let mut outcome = guard::judge(&found, &held, &scope);
     if f.tighten {
@@ -194,6 +190,45 @@ fn check(args: &[String]) -> Result<bool, String> {
         outcome = guard::judge(&found, &held, &scope);
     }
     report(&f, &outcome)
+}
+
+fn on_base(
+    mb: &str,
+    names: Vec<String>,
+    screens: &BTreeMap<String, files::Fixture>,
+    kinds: &[&str],
+    held: &mut Held,
+) -> Result<(), String> {
+    if files::at_base::<serde_json::Value>(mb, files::CONFIG)?.is_none() {
+        return Ok(());
+    }
+    let mut was = BTreeMap::new();
+    for name in names {
+        was.extend(files::at_base(mb, &files::baseline_path(&name))?.map(|b| (name, b)));
+    }
+    for (name, fx) in screens {
+        if let Some(v) = files::at_base::<serde_json::Value>(mb, &fx.path)? {
+            held.on_base.insert(name.clone());
+            held.hatched
+                .insert(name.clone(), guard::hatches(&blocks::Built::new(v), kinds));
+        }
+    }
+    held.base = Some(was);
+    Ok(())
+}
+
+fn unlisted(config: &guard::Config) -> Option<Finding> {
+    let seen = Seen {
+        rule: "guard/handlers-unlisted".into(),
+        at: "handlers".into(),
+        file: Some(files::CONFIG.into()),
+        ..Seen::default()
+    };
+    config
+        .handlers
+        .is_none()
+        .then(|| guard::finding(seen, files::CONFIG))
+        .flatten()
 }
 
 fn report(f: &Flags, outcome: &Outcome) -> Result<bool, String> {
@@ -228,9 +263,10 @@ fn tighten(
             .filter(|f| f.file == *path)
             .cloned()
             .collect();
-        let b = guard::tighten(old.get(name), &mine, scope.rendered);
+        let hatches = scope.hatches.get(name).map_or(&[][..], Vec::as_slice);
+        let b = guard::tighten(old.get(name), &mine, hatches, scope.rendered);
         let file = files::baseline_path(name);
-        if b.known.is_empty() {
+        if b.known.is_empty() && b.hatches.is_empty() {
             files::remove(&file)?;
             continue;
         }

@@ -17,6 +17,7 @@
 .sdk.in{color:var(--fg)}
 .sdi{flex:none;width:var(--icon);text-align:center;font-style:normal;font-size:var(--s4);line-height:1;font-variant-emoji:text}
 .sdi.av{height:var(--icon);display:flex;align-items:center;justify-content:center;border:1px solid var(--l);font-size:var(--fs-meta);font-weight:600}
+img.sdi{height:var(--icon);object-fit:contain}
 .sdl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .sdk .tag{flex:none;background:var(--card);font-weight:400}
 .sdk .tag.bad{color:var(--r)}

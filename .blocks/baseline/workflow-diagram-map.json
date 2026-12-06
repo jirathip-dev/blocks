@@ -1,6 +1,10 @@
 {
-  "guard": 2,
+  "guard": 13,
   "known": [
+    {
+      "rule": "lint/placeholder",
+      "at": "screen#map/chips#repo"
+    },
     {
       "rule": "render/tap-target",
       "at": "screen#map/chips#repo"

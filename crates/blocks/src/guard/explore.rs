@@ -83,7 +83,10 @@ impl<'a> Model<'a> {
             if self.field(b.o).is_some() {
                 out.extend(pool().map(|text| Step::Type(Typing { id: id.into(), text })));
             } else if (b.kind == "button" || tap) && (sends(b.o).is_some() || set) && !confirm {
-                out.push(Step::Tap(On { id: id.into() }));
+                out.push(Step::Tap(On {
+                    id: id.into(),
+                    ..On::default()
+                }));
             }
         }
         out
@@ -109,7 +112,7 @@ impl<'a> Model<'a> {
 
     fn step(&mut self, step: Step, answer: &mut dyn FnMut(&Action) -> Reply) {
         let id = match &step {
-            Step::Tap(On { id }) | Step::Type(Typing { id, .. }) => id.clone(),
+            Step::Tap(On { id, .. }) | Step::Type(Typing { id, .. }) => id.clone(),
             _ => return,
         };
         let Some((at, o)) = self.block(&id) else { return };

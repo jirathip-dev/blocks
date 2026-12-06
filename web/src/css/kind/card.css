@@ -9,3 +9,4 @@
 .fold{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);cursor:pointer}
 .fold .fl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fold .main{max-width:40%}
+.b-card__divider{border:0;border-top:1px solid var(--line);margin:var(--s2) 0}

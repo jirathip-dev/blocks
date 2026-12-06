@@ -4,6 +4,7 @@ import { views } from "../../gen/fields.ts";
 import type { Field, Form } from "../../gen/types.ts";
 import { type FieldView, word } from "../field/_view.ts";
 import { text } from "../field/text.ts";
+import { offable, sends, urlOf } from "../act.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 
@@ -48,8 +49,17 @@ export function form(b: Form, c: Ctx): HTMLElement {
     e.preventDefault();
     send();
   });
-  f.append(...(all.some((d) => d.busy) ? [wait] : []), go);
+  f.append(...(all.some((d) => d.busy) ? [wait] : []), footer(b, c, go));
   return f;
+}
+
+/// The submit button, or a `.foot` of the form's `beside` act then the submit, side by side at equal width.
+export function footer(b: Form, c: Ctx, go: HTMLElement, cls = ""): HTMLElement {
+  const a = b.beside;
+  if (!a) return cls ? h("div", cls, go) : go;
+  const x = btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action));
+  x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, values: a.values, confirm: a.confirm }, x));
+  return h("div", `${cls} foot`.trim(), offable(x, a), go);
 }
 
 const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""]);
@@ -58,8 +68,8 @@ const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", 
 export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string): Drawn {
   const fc = { locale: c.locale ?? {}, store: c.store, key, set, screen: c.screen, block, file: c.file };
   const v: FieldView = views[x.type] ?? text;
-  const [cls, say] = note(v.group ? { ...x, error: null } : x, word(fc, "was"));
-  const l = h(v.group ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
+  const [cls, say] = note(v.group?.(x) ? { ...x, error: null } : x, word(fc, "was"));
+  const l = h(v.group?.(x) ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
   const out = v.draw(x, fc);
   if (out.el instanceof HTMLInputElement || out.el instanceof HTMLSelectElement) out.el.name = x.name;
   if (x.error) out.el.setAttribute("aria-invalid", "true");

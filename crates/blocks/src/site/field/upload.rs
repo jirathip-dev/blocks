@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-use crate::site::write::{list, on, W};
+use crate::site::write::{get, list, on, W};
 
 const MIMES: &[(&str, &str)] = &[
     ("image", "image/*"),
@@ -9,7 +9,11 @@ const MIMES: &[(&str, &str)] = &[
 ];
 
 pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
-    let kinds: Vec<&str> = list(x, "accept").iter().filter_map(Value::as_str).collect();
+    let photo = get(x, "style") == Some("photo");
+    let mut kinds: Vec<&str> = list(x, "accept").iter().filter_map(Value::as_str).collect();
+    if photo && kinds.is_empty() {
+        kinds.push("image");
+    }
     let accept: Vec<&str> = kinds
         .iter()
         .map(|k| MIMES.iter().find(|m| m.0 == *k).map_or(*k, |m| m.1))
@@ -20,10 +24,10 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     if !accept.is_empty() {
         attrs.push(("accept", &accept));
     }
-    if on(x, "capture") {
+    if photo || on(x, "capture") {
         attrs.push(("capture", "environment"));
     }
-    if on(x, "many") {
+    if on(x, "many") && !photo {
         attrs.push(("multiple", ""));
     }
     let names: Vec<&str> = kinds

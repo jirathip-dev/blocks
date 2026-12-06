@@ -1,0 +1,56 @@
+{
+  "markdown": "- [ ] todo\n- [x] done *well*\n- [X] also\n- [link](https://a.dev) not a task\n- []not",
+  "parts": [
+    {
+      "items": [
+        [
+          {
+            "check": false,
+            "text": ""
+          },
+          {
+            "text": "todo"
+          }
+        ],
+        [
+          {
+            "check": true,
+            "text": ""
+          },
+          {
+            "text": "done "
+          },
+          {
+            "italic": true,
+            "text": "well"
+          }
+        ],
+        [
+          {
+            "check": true,
+            "text": ""
+          },
+          {
+            "text": "also"
+          }
+        ],
+        [
+          {
+            "link": "https://a.dev",
+            "text": "link"
+          },
+          {
+            "text": " not a task"
+          }
+        ],
+        [
+          {
+            "text": "[]not"
+          }
+        ]
+      ],
+      "ordered": false,
+      "part": "list"
+    }
+  ]
+}

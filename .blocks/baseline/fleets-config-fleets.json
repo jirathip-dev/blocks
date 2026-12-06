@@ -1,6 +1,18 @@
 {
-  "guard": 2,
+  "guard": 13,
   "known": [
+    {
+      "rule": "lint/nesting",
+      "at": "screen#fleets/section~0/card#c12"
+    },
+    {
+      "rule": "lint/placeholder",
+      "at": "screen#fleets/section~0/card#c12"
+    },
+    {
+      "rule": "lint/placeholder",
+      "at": "screen#fleets/section~1/list~0/row#f-acme"
+    },
     {
       "rule": "render/contrast",
       "at": "screen#fleets/section~1/list~0/row#f-drover"

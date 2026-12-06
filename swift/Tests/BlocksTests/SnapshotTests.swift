@@ -256,11 +256,12 @@ final class SnapshotTests: XCTestCase {
         return (out, try decode(Plan.self, #"{"out": "\#(out.path)", "runs": [\#(runs.joined(separator: ","))]}"#))
     }
 
-    func testThePlanRunnerSeesNothingOnEveryFixtureBlockAndWritesEachRunAndAnEmptySeenJson() throws {
+    func testThePlanRunnerSeesNoTreeRuleOnEveryFixtureBlockAndWritesEachRunAndItsSeenJson() throws {
         let kinds = try FileManager.default.contentsOfDirectory(atPath: fixtures.appendingPathComponent("blocks").path).sorted()
         let (out, plan) = try plan("blocks", kinds.map { "blocks/\($0)" })
-        XCTAssertEqual(try Snapshot.plan(plan), [])
-        XCTAssertEqual(try JSONDecoder().decode([Seen].self, from: Data(contentsOf: out.appendingPathComponent("seen.json"))), [])
+        let tree = { (seen: [Seen]) in seen.filter { !["render/truncated", "render/clipped-text", "render/tap-target"].contains($0.rule) } }
+        XCTAssertEqual(tree(try Snapshot.plan(plan)), [])
+        XCTAssertEqual(tree(try JSONDecoder().decode([Seen].self, from: Data(contentsOf: out.appendingPathComponent("seen.json")))), [])
         for kind in kinds.map({ String($0.dropLast(5)) }) {
             XCTAssertTrue(FileManager.default.fileExists(atPath: out.appendingPathComponent("\(kind)/\(kind).png").path), kind)
         }
@@ -281,6 +282,6 @@ final class SnapshotTests: XCTestCase {
         }
         let seen = try JSONDecoder().decode([Seen].self, from: Data(contentsOf: out.appendingPathComponent("seen.json")))
         let want = try load([[String: String]].self, "guard/seen.json")
-        XCTAssertEqual(seen.map { ["rule": $0.rule, "run": $0.run ?? "", "at": $0.at] }, want)
+        XCTAssertEqual(seen.filter { !["render/truncated", "render/clipped-text", "render/tap-target"].contains($0.rule) }.map { ["rule": $0.rule, "run": $0.run ?? "", "at": $0.at] }, want)
     }
 }

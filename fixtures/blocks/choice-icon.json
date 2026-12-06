@@ -1,0 +1,24 @@
+{
+  "type": "choice",
+  "id": "icon",
+  "action": "set-icon",
+  "question": "App icon",
+  "selected": "dark",
+  "options": [
+    {
+      "value": "default",
+      "label": "Default",
+      "src": "/media/icon-default.png"
+    },
+    {
+      "value": "dark",
+      "label": "Dark",
+      "src": "/media/icon-dark.png"
+    },
+    {
+      "value": "sunset",
+      "label": "Sunset",
+      "src": "/media/icon-sunset.png"
+    }
+  ]
+}

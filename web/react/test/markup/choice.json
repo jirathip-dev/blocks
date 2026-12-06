@@ -1,3 +1,5 @@
 [
-  {"type":"choice","id":"ch","action":"answer","recommended":"b","default":{"value":"b","until":"2026-11-09T09:35:00Z","label":"goes to b"},"other":{"placeholder":"say","for":"c"},"options":[{"value":"a","label":"A"},{"value":"b","label":"B"}]}
+  {"type":"choice","id":"ch","action":"answer","recommended":"b","default":{"value":"b","until":"2026-11-09T09:35:00Z","label":"goes to b"},"other":{"placeholder":"say","for":"c"},"options":[{"value":"a","label":"A"},{"value":"b","label":"B"}]},
+  {"type":"choice","id":"ic","action":"set-icon","question":"App icon","recommended":"b","selected":"b","options":[{"value":"a","label":"A","src":"https://x.test/a.png"},{"value":"b","label":"B","src":"javascript:no"},{"value":"c","label":"C"}]},
+  {"type":"choice","id":"sel","action":"go","selected":"a","options":[{"value":"a","label":"A"},{"value":"b","label":"B"}]}
 ]

@@ -1,8 +1,12 @@
 use std::path::{Path, PathBuf};
 
 use blocks::wire::old;
-use blocks::{apply, diff, ApplyError, AxisScale, Block, Built, Frame, Op, Peak, Plot, PlotAxis, Screen, Trace};
+use blocks::{apply, diff, ApplyError, AxisScale, Block, Built, Op, Peak, Plot, PlotAxis, Screen, Trace};
 use serde_json::{json, Value};
+
+#[path = "support/stream.rs"]
+mod stream;
+use stream::{generated, played, record, screen, Stream};
 
 fn dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/plot")
@@ -20,10 +24,6 @@ fn cases(prefix: &str) -> Vec<(String, Value)> {
         .collect();
     out.sort_by(|a, b| a.0.cmp(&b.0));
     out
-}
-
-fn screen(blocks: Vec<Block>) -> Block {
-    Block::Screen(Box::new(Screen::new().id("s").blocks(blocks)))
 }
 
 fn plot_in(s: &Block) -> &Plot {
@@ -78,13 +78,6 @@ fn drawn_gives_every_case_its_ranges_ticks_lines_and_readouts() {
     }
 }
 
-#[derive(serde::Serialize, serde::Deserialize, PartialEq, Debug)]
-struct Stream {
-    start: Block,
-    frames: Vec<Frame>,
-    end: Block,
-}
-
 #[test]
 fn a_thinned_line_keeps_each_columns_low_and_high_and_never_draws_over_2000_points() {
     let x: Vec<f64> = (0..20_000).map(f64::from).collect();
@@ -115,10 +108,9 @@ fn live() -> Plot {
 fn stream() -> Stream {
     let mut plot = live();
     let start = screen(vec![Block::Plot(Box::new(plot.clone()))]);
-    let (mut was, mut frames, mut best) = (start.clone(), vec![], 0.0_f64);
-    let mut sample = 0_u32;
-    for n in 1..=360_u32 {
-        while sample * 3 <= n * 4 && sample < 480 {
+    let (mut best, mut sample) = (0.0_f64, 0_u32);
+    record("/live", start, 360, |n| {
+        while sample * 3 <= u32::from(n) * 4 && sample < 480 {
             let t = f64::from(sample) / 80.0;
             let kg = ((30.0 + 12.0 * (t * 2.0).sin()) * 100.0).round() / 100.0;
             assert!(plot.push("Force", t, kg));
@@ -131,55 +123,18 @@ fn stream() -> Stream {
             }
             sample += 1;
         }
-        let now = screen(vec![Block::Plot(Box::new(plot.clone()))]);
-        let ops = diff(&was, &now);
-        let rev = u64::from(n);
-        frames.push(Frame {
-            k: "/live".into(),
-            from: Some(rev - 1),
-            rev,
-            ops: Some(ops),
-            screen: None,
-        });
-        was = now;
-    }
-    Stream {
-        start,
-        frames,
-        end: was,
-    }
-}
-
-fn written(s: &Stream) -> String {
-    let frames: Vec<String> = s
-        .frames
-        .iter()
-        .map(|f| format!("    {}", serde_json::to_string(f).unwrap()))
-        .collect();
-    format!(
-        "{{\n  \"start\": {},\n  \"frames\": [\n{}\n  ],\n  \"end\": {}\n}}\n",
-        serde_json::to_string(&s.start).unwrap(),
-        frames.join(",\n"),
-        serde_json::to_string(&s.end).unwrap()
-    )
+        screen(vec![Block::Plot(Box::new(plot.clone()))])
+    })
 }
 
 #[test]
 fn generated_stream_is_what_push_and_diff_write() {
-    let path = dir().join("stream.json");
-    let want = written(&stream());
-    if std::env::var_os("BLOCKS_GEN").is_some() {
-        std::fs::write(&path, &want).unwrap();
-    }
-    assert!(
-        std::fs::read_to_string(&path).unwrap() == want,
-        "fixtures/plot/stream.json is behind: run `just gen`"
-    );
+    generated(&dir().join("stream.json"), &stream());
 }
 
 #[test]
 fn the_stream_applies_to_its_end_screen_with_one_points_op_a_frame_and_a_bounded_series() {
-    let s: Stream = serde_json::from_str(&std::fs::read_to_string(dir().join("stream.json")).unwrap()).unwrap();
+    let s = played(&dir().join("stream.json"));
     assert_eq!(s.frames.len(), 360);
     let mut screen = s.start.clone();
     for f in &s.frames {
@@ -205,7 +160,7 @@ fn the_stream_applies_to_its_end_screen_with_one_points_op_a_frame_and_a_bounded
 
 #[test]
 fn old_turns_a_frames_points_into_one_merge_of_the_series() {
-    let s: Stream = serde_json::from_str(&std::fs::read_to_string(dir().join("stream.json")).unwrap()).unwrap();
+    let s = played(&dir().join("stream.json"));
     let mut before = s.start.clone();
     for f in s.frames.iter().take(300) {
         apply(&mut before, f.ops.as_deref().unwrap()).unwrap();

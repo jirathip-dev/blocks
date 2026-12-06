@@ -10,7 +10,7 @@ internal struct SmallForm: View {
         VStack(alignment: .leading, spacing: GlanceScale.gap) {
             HStack(spacing: GlanceScale.gap) {
                 if let figure = drawn.figure { GlanceFigure(figure: figure, size: GlanceScale.side) }
-                Text(look.label(.section, drawn.title ?? "")).ui(GlanceScale.text, .semibold, look).lineLimit(1)
+                LookText(.section, drawn.title ?? "", GlanceScale.text, .semibold).lineLimit(1)
                     .foregroundStyle(palette.mute)
             }
             if let value = drawn.value {

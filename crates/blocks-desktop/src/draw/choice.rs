@@ -1,10 +1,12 @@
 use blocks::Choice;
-use egui::{Button, RichText, Ui};
+use egui::{vec2, Button, RichText, Ui};
 use serde_json::Value;
 
 use crate::bidi;
 use crate::act;
 use crate::cx::{Cx, Draw};
+use crate::look::TAP;
+use crate::picture::{Crop, Fit, Frame, Have, Size};
 use crate::text::age;
 
 pub(super) const DRAW: Option<Draw<Choice>> = Some(draw);
@@ -20,7 +22,23 @@ fn draw(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
         for o in opts {
             let best = Some(&o.value) == b.recommended.as_ref();
             let label = if best { format!("{} · recommended", o.label) } else { o.label.clone() };
-            if act::press(ui, cx, Some(&b.action), Button::new(bidi::text(ui, label))) {
+            let text = bidi::text(ui, label);
+            let tile = Frame {
+                size: Size::Exact(vec2(2.0 * TAP, 2.0 * TAP)),
+                fit: Fit::Thumb,
+                crop: Crop::Cover,
+            };
+            let have = o.src.as_deref().map_or(Have::Missing, |src| cx.have(ui, src, &tile));
+            let size = tile.room(&have, ui.available_width());
+            let pick = match (have, &b.selected) {
+                (Have::Ready(t), Some(s)) => Button::selectable(*s == o.value, (tile.image(t, size), text)),
+                (Have::Ready(t), None) => Button::new((tile.image(t, size), text)),
+                (Have::Loading, Some(s)) => Button::selectable(*s == o.value, text).fill(look.card(ui)).min_size(size),
+                (Have::Loading, None) => Button::new(text).fill(look.card(ui)).min_size(size),
+                (Have::Missing, Some(s)) => Button::selectable(*s == o.value, text),
+                (Have::Missing, None) => Button::new(text),
+            };
+            if act::press(ui, cx, Some(&b.action), pick) {
                 let mut values = b.values.clone().unwrap_or_default();
                 values.extend(o.values.clone().unwrap_or_default());
                 values.insert("choice".into(), o.value.clone().into());

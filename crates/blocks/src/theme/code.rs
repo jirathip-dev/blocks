@@ -3,13 +3,14 @@ use std::fmt;
 use std::str::FromStr;
 
 use super::{
-    Affix, Buttons, Easing, Fills, Format, LabelCase, LabelRole, Marks, Scale, Sections, Style, StyleLabel, Surface,
-    TypeDesign,
+    Affix, Buttons, Easing, Figures, Fills, Format, LabelCase, LabelRole, Marks, Scale, Sections, Style, StyleLabel,
+    Surface, TypeDesign,
 };
 
 const B64: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const STEPS: u32 = 17;
-const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2;
+const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2 * 2;
+const CURVES: u32 = 3;
 
 /// Why a look code was refused.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -146,6 +147,12 @@ fn pick<T: Copy>(all: &[T], n: &mut u32) -> Result<T, CodeError> {
     all.get(i).copied().ok_or(CodeError::Newer)
 }
 
+fn digit(n: &mut u32, radix: u32) -> u32 {
+    let d = *n % radix;
+    *n /= radix;
+    d
+}
+
 fn scale(n: &mut u32) -> Result<Scale, CodeError> {
     let i = *n % STEPS;
     *n /= STEPS;
@@ -160,12 +167,14 @@ impl LookCode {
             (step(style.space, "space")?, STEPS),
             (step(style.radius, "radius")?, STEPS),
             (step(style.motion, "motion")?, STEPS),
-            (place(Easing::ALL, &style.easing), 3),
+            (place(Easing::ALL, &style.easing) % CURVES, CURVES),
             (place(Surface::ALL, &style.surface), 3),
             (place(Fills::ALL, &style.fills), 3),
             (place(Buttons::ALL, &style.buttons), 2),
             (place(Marks::ALL, &style.marks), 2),
             (place(Sections::ALL, &style.sections), 2),
+            (place(Figures::ALL, &style.figures), 2),
+            (place(Easing::ALL, &style.easing) / CURVES, 2),
         ];
         let mut n = digits.iter().rev().fold(0, |n, (d, radix)| n * radix + d);
         let mut axes = ['0'; 5];
@@ -234,18 +243,31 @@ impl FromStr for LookCode {
             Some(l) => unb64(l).and_then(labels).ok_or(CodeError::Labels)?,
             None => BTreeMap::new(),
         };
+        let type_ = pick(TypeDesign::ALL, &mut n)?;
+        let space = scale(&mut n)?;
+        let radius = scale(&mut n)?;
+        let motion = scale(&mut n)?;
+        let curve = digit(&mut n, CURVES);
+        let surface = pick(Surface::ALL, &mut n)?;
+        let fills = pick(Fills::ALL, &mut n)?;
+        let buttons = pick(Buttons::ALL, &mut n)?;
+        let marks = pick(Marks::ALL, &mut n)?;
+        let sections = pick(Sections::ALL, &mut n)?;
+        let figures = pick(Figures::ALL, &mut n)?;
+        let curve = usize::try_from(curve + CURVES * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
         let style = Style {
             format: Format::try_from(2).map_err(|_| CodeError::Newer)?,
-            type_: pick(TypeDesign::ALL, &mut n)?,
-            space: scale(&mut n)?,
-            radius: scale(&mut n)?,
-            motion: scale(&mut n)?,
-            easing: pick(Easing::ALL, &mut n)?,
-            surface: pick(Surface::ALL, &mut n)?,
-            fills: pick(Fills::ALL, &mut n)?,
-            buttons: pick(Buttons::ALL, &mut n)?,
-            marks: pick(Marks::ALL, &mut n)?,
-            sections: pick(Sections::ALL, &mut n)?,
+            type_,
+            space,
+            radius,
+            motion,
+            easing: Easing::ALL.get(curve).copied().ok_or(CodeError::Newer)?,
+            surface,
+            fills,
+            buttons,
+            marks,
+            sections,
+            figures,
             labels,
         };
         let look = Self::new(style, scheme)?;

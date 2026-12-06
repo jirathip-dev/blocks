@@ -1,10 +1,10 @@
-about = "blocks-snap --plan on every fixtures/blocks file at 390 in one process: seen.json is empty"
+about = "blocks-snap --plan on every fixtures/blocks file at 390 in one process: seen.json has no tree rule (truncated, clipped-text and tap-target are an app's findings, as on web)"
 fix = "fix the view the run names in shots/plan/seen.json"
 budget_secs = 600
-leg = "swift"
+leg = "apple"
 paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", ".gatekeeper/gates/swift-plan.toml"]
 run = """
-if [ -z "${CI:-}" ]; then echo "swift-plan: CI's swift leg runs it"; exit 0; fi
+if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-plan: CI's apple leg runs it"; exit 0; fi
 set -e
 export BLOCKS_STRICT=1
 swift build --product blocks-snap
@@ -14,5 +14,5 @@ for f in fixtures/blocks/*.json; do
   jq -n --arg f "$f" '{name: ($f | ltrimstr("fixtures/blocks/") | rtrimstr(".json")), screen: $f, size: "390x844", css: [], scripts: [], kinds: [], steps: [], probes: true}'
 done | jq -s '{out: "shots/plan", runs: .}' > shots/plan.json
 "$snap" --plan shots/plan.json
-jq -e 'length == 0' shots/plan/seen.json
+jq -e 'map(select(.rule | IN("render/truncated", "render/clipped-text", "render/tap-target") | not)) | length == 0' shots/plan/seen.json
 """

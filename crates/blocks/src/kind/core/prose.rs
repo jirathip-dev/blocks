@@ -11,9 +11,19 @@ wire! {
         bold: Option<bool>,
         italic: Option<bool>,
         code: Option<bool>,
+        strike: Option<bool>,
         link: Option<String>,
+        image: Option<String>,
+        check: Option<bool>,
     }
 }
+
+words!(CellAlign {
+    Auto,
+    Start,
+    Center,
+    End
+});
 
 /// One part of a prose tree.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -30,6 +40,10 @@ pub enum Part {
     List {
         ordered: bool,
         items: Vec<Vec<Span>>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        depth: Option<u8>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        start: Option<u32>,
     },
     Quote {
         spans: Vec<Span>,
@@ -38,12 +52,20 @@ pub enum Part {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         lang: Option<String>,
         text: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        fold: Option<u32>,
     },
     Rule,
+    Table {
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        align: Vec<CellAlign>,
+        head: Vec<Vec<Span>>,
+        rows: Vec<Vec<Vec<Span>>>,
+    },
 }
 
 kind! {
-    /// Text as a tree of headings, paragraphs, lists, quotes and code.
+    /// Text as a tree of headings, paragraphs, lists, quotes, code and tables.
     pub struct Prose {
         id: Option<String>,
         parts: Vec<Part>,
@@ -59,6 +81,7 @@ impl Part {
             }
             Self::List { items, .. } => items.last_mut()?.last_mut().map(|s| &mut s.text),
             Self::Code { text, .. } => Some(text),
+            Self::Table { head, rows, .. } => rows.last_mut().unwrap_or(head).last_mut()?.last_mut().map(|s| &mut s.text),
             Self::Rule => None,
         }
     }
@@ -69,7 +92,7 @@ impl Part {
 }
 
 impl Prose {
-    /// The parts of `markdown`: headings, paragraphs, lists, quotes, fenced code, rules; bold, italic, code and links.
+    /// The parts of GitHub-flavored `markdown`: headings, paragraphs, nested and task lists, quotes, fenced code, rules, tables; bold, italic, strikethrough, code, links, autolinks and images.
     #[must_use]
     pub fn read(markdown: &str) -> Vec<Part> {
         crate::kind::read::read(markdown)
@@ -116,15 +139,29 @@ pub(super) fn sample() -> Vec<Block> {
         Part::List {
             ordered: false,
             items: vec![vec![span("one")], vec![span("two")]],
+            depth: None,
+            start: None,
         },
         Part::Quote {
             spans: vec![span("Built by type.")],
         },
         Part::Code {
             lang: Some("rust".into()),
-            text: "Row::new(\"a\")".into(),
+            text: "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()".into(),
+            fold: Some(3),
         },
         Part::Rule,
     ]);
-    vec![Block::Prose(Box::new(prose.id("about")))]
+    let gfm = Prose::new(Prose::read(GFM)).id("gfm");
+    vec![Block::Prose(Box::new(prose.id("about"))), Block::Prose(Box::new(gfm))]
 }
+
+const GFM: &str = "Release notes\n=============\n\n\
+Shipped ~~Friday~~ Monday, see https://blocks.dev/notes.\n\n\
+- [x] Tables\n- [ ] Footnotes\n\n\
+1. Read\n   - pipes\n   - rows\n2. Draw\n\n\
+| Kind | Web | Swift | Desktop | Notes |\n\
+|:-----|:---:|:-----:|:-------:|------:|\n\
+| table | yes | yes | yes | scrolls sideways at 390 inside its own box |\n\
+| image | yes | yes | yes | alt text when it cannot load |\n\n\
+![The sample image](/media/a.png)";

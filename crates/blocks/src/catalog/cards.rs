@@ -2,7 +2,7 @@ use super::{Card, Part, Slot};
 
 #[rustfmt::skip]
 pub(crate) static KINDS: &[Card] = &[
-    Card { kind: "screen", about: "A whole screen.", fields: &[
+    Card { kind: "screen", about: "A whole screen", fields: &[
         Slot { name: "actions", ty: "Act[]", need: false, names: &["Act"], sends: true },
         Slot { name: "back", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "badge", ty: "number", need: false, names: &[], sends: false },
@@ -43,8 +43,9 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "ok", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "variant", ty: "\"dialog\"|\"alert\"|\"tool\"", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "section", about: "A titled group of blocks.", fields: &[
+    Card { kind: "section", about: "A titled group of blocks", fields: &[
         Slot { name: "blocks", ty: "Block[]", need: true, names: &[], sends: false },
+        Slot { name: "fold", ty: "SectionFold", need: false, names: &["SectionFold"], sends: false },
         Slot { name: "footer", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "header", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "side", ty: "bool", need: false, names: &[], sends: false },
@@ -79,6 +80,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "buttons", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "color", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "divider", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "fold", ty: "Fold", need: false, names: &["Fold"], sends: false },
         Slot { name: "kind", ty: "CardKind", need: false, names: &["CardKind"], sends: false },
         Slot { name: "menu", ty: "Act[]", need: false, names: &["Act"], sends: true },
@@ -89,24 +91,29 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "tone", ty: "Tone", need: false, names: &["Tone"], sends: false },
     ] },
-    Card { kind: "choice", about: "A question with options, a free answer and a default.", fields: &[
+    Card { kind: "choice", about: "A question with options, as buttons or as a grid of pictures, one of them selected", fields: &[
         Slot { name: "action", ty: "string", need: true, names: &[], sends: true },
         Slot { name: "options", ty: "ChoiceOption[]", need: true, names: &["ChoiceOption"], sends: false },
         Slot { name: "default", ty: "ChoiceDefault", need: false, names: &["ChoiceDefault"], sends: false },
         Slot { name: "other", ty: "Other", need: false, names: &["Other"], sends: false },
         Slot { name: "question", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "recommended", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "selected", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "values", ty: "{}", need: false, names: &[], sends: false },
     ] },
     Card { kind: "form", about: "A form of fields", fields: &[
         Slot { name: "fields", ty: "Field[]", need: true, names: &["Field"], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
+        Slot { name: "beside", ty: "Act", need: false, names: &["Act"], sends: true },
+        Slot { name: "live", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "more", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
     ] },
     Card { kind: "config", about: "Settings as fields", fields: &[
         Slot { name: "fields", ty: "Field[]", need: true, names: &["Field"], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
+        Slot { name: "beside", ty: "Act", need: false, names: &["Act"], sends: true },
+        Slot { name: "live", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "more", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
     ] },
@@ -168,10 +175,16 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "height", ty: "number", need: true, names: &[], sends: false },
         Slot { name: "src", ty: "string", need: true, names: &[], sends: false },
     ] },
-    Card { kind: "diff", about: "A file's diff.", fields: &[
+    Card { kind: "diff", about: "A file's diff", fields: &[
         Slot { name: "file", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "hunks", ty: "Hunk[]", need: true, names: &["Hunk"], sends: false },
+        Slot { name: "added", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "folded", ty: "bool", need: false, names: &[], sends: false },
+        Slot { name: "from", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "removed", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "status", ty: "DiffStatus", need: false, names: &["DiffStatus"], sends: false },
         Slot { name: "summary", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "trimmed", ty: "\"lockfile\"|\"generated\"|\"too-big\"", need: false, names: &[], sends: false },
     ] },
     Card { kind: "editor", about: "A text editor and its errors.", fields: &[
         Slot { name: "action", ty: "string", need: true, names: &[], sends: true },
@@ -221,7 +234,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
         Slot { name: "sum", ty: "string[]", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "prose", about: "Text as a tree of headings, paragraphs, lists, quotes and code.", fields: &[
+    Card { kind: "prose", about: "Text as a tree of headings, paragraphs, lists, quotes, code and tables.", fields: &[
         Slot { name: "markdown", ty: "string", need: true, names: &[], sends: false },
     ] },
     Card { kind: "hero", about: "A page's opening", fields: &[
@@ -269,11 +282,12 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "sort", ty: "TableSort", need: false, names: &["TableSort"], sends: false },
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "steps", about: "A stepper of named steps with its current one, or progress bars.", fields: &[
+    Card { kind: "steps", about: "A stepper of named steps with its current one, or progress bars", fields: &[
         Slot { name: "bars", ty: "Bar[]", need: false, names: &["Bar"], sends: false },
         Slot { name: "current", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "done", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "steps", ty: "Stage[]", need: false, names: &["Stage"], sends: false },
+        Slot { name: "style", ty: "\"stepper\"|\"dots\"", need: false, names: &[], sends: false },
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
     ] },
     Card { kind: "chart", about: "A chart of named series over x values", fields: &[
@@ -390,6 +404,15 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "trailing", ty: "GlanceSide", need: false, names: &["GlanceSide"], sends: false },
         Slot { name: "value", ty: "Shown", need: false, names: &["Shown"], sends: false },
     ] },
+    Card { kind: "terminal", about: "A live terminal", fields: &[
+        Slot { name: "cols", ty: "number", need: true, names: &[], sends: false },
+        Slot { name: "cursor", ty: "TermCursor", need: true, names: &["TermCursor"], sends: false },
+        Slot { name: "rows", ty: "TermRow[]", need: true, names: &["TermRow"], sends: false },
+        Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "earlier", ty: "Page", need: false, names: &["Page"], sends: true },
+        Slot { name: "history", ty: "TermRow[]", need: false, names: &["TermRow"], sends: false },
+        Slot { name: "input", ty: "string", need: false, names: &[], sends: false },
+    ] },
 ];
 
 #[rustfmt::skip]
@@ -403,11 +426,12 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "ChartKind", input: "", line: "\"bar\"|\"stacked\"|\"line\"|\"combo\"|\"donut\"", names: &[] },
     Part { name: "ChipOption", input: "", line: "{label: string, value: string}", names: &[] },
     Part { name: "ChoiceDefault", input: "", line: "{until: string, value: string, label?: string}", names: &[] },
-    Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, confirm?: Confirm, values?: {}}", names: &["Confirm"] },
+    Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, confirm?: Confirm, src?: string, values?: {}}", names: &["Confirm"] },
     Part { name: "Column", input: "", line: "{id: string, kind: ColumnKind, label: string, align?: \"start\"|\"end\", currency?: string, digits?: number, edit?: bool, era?: \"ce\"|\"be\", hide?: bool, max?: number, phone?: PhonePart, sort?: bool, tone?: Tone, total?: \"sum\"|\"avg\"|\"count\", unit?: string, width?: number}", names: &["ColumnKind", "PhonePart", "Tone"] },
     Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"", names: &[] },
     Part { name: "ComposerChip", input: "", line: "{all: string[], name: string, cur?: string}", names: &[] },
     Part { name: "Confirm", input: "", line: "{title: string, destructive?: bool, message?: string, ok?: string}", names: &[] },
+    Part { name: "DiffStatus", input: "", line: "\"modified\"|\"added\"|\"deleted\"|\"renamed\"|\"binary\"", names: &[] },
     Part { name: "FieldValue", input: "", line: "string | number | bool", names: &[] },
     Part { name: "Figure", input: "", line: "{act?: string, avatar?: string, coat?: string, grow?: string, icon?: string, issue?: number, load?: string, moment?: string, state?: Tone, tool?: string}", names: &["Tone"] },
     Part { name: "FileLink", input: "", line: "{name: string, src: string}", names: &[] },
@@ -423,7 +447,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "HeatRow", input: "", line: "{cells: HeatCell[], name: string}", names: &["HeatCell"] },
     Part { name: "HeatScale", input: "", line: "{max?: number, min?: number, unit?: string}", names: &[] },
     Part { name: "HeatTone", input: "", line: "\"info\"|\"ok\"|\"warn\"|\"bad\"|\"accent\"|\"mute\"", names: &[] },
-    Part { name: "Hunk", input: "", line: "{at: string, lines: string[]}", names: &[] },
+    Part { name: "Hunk", input: "", line: "{at: string, lines: string[], new?: number, old?: number}", names: &[] },
     Part { name: "Image", input: "", line: "{src: string, alt?: string, caption?: string}", names: &[] },
     Part { name: "ImportColumn", input: "", line: "{key: string, label: string, required?: bool, type?: ImportType, values?: string[]}", names: &["ImportType"] },
     Part { name: "ImportDone", input: "", line: "{count: number, file?: FileLink, left?: number}", names: &["FileLink"] },
@@ -449,7 +473,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Peak", input: "", line: "{label: string, y: number}", names: &[] },
     Part { name: "Pending", input: "", line: "{count: string, discard: Tap, review: Tap, text: string}", names: &["Tap"] },
     Part { name: "PhonePart", input: "", line: "\"title\"|\"tag\"|\"value\"|\"meta\"|\"hide\"", names: &[] },
-    Part { name: "PickerField", input: "picker", line: "{type: \"picker\", name: string, doc?: string, error?: string, label?: string, options?: string[], value?: FieldValue, was?: string}", names: &["FieldValue"] },
+    Part { name: "PickerField", input: "picker", line: "{type: \"picker\", name: string, as?: \"dropdown\"|\"segmented\", doc?: string, error?: string, label?: string, options?: string[], value?: FieldValue, was?: string}", names: &["FieldValue"] },
     Part { name: "PlotAxis", input: "", line: "{label?: string, max?: number, min?: number, scale?: \"number\"|\"time\", unit?: string}", names: &[] },
     Part { name: "PlotBox", input: "", line: "{max: number, median: number, min: number, name: string, q1: number, q3: number, outliers?: number[], tone?: Tone}", names: &["Tone"] },
     Part { name: "Queued", input: "", line: "{q: number, text: string}", names: &[] },
@@ -461,12 +485,13 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "SceneRow", input: "", line: "{id: string, title: string, blocked_by?: number, figure?: Figure, host?: string, needs?: number, subtitle?: string, tap?: Tap, tone?: Tone, value?: string}", names: &["Figure", "Tap", "Tone"] },
     Part { name: "SearchField", input: "search", line: "{type: \"search\", name: string, doc?: string, error?: string, filters?: string, label?: string, placeholder?: string, value?: string, was?: string}", names: &[] },
     Part { name: "SecretField", input: "secret", line: "{type: \"secret\", name: string, doc?: string, error?: string, label?: string, placeholder?: string, value?: string, was?: string}", names: &[] },
+    Part { name: "SectionFold", input: "", line: "{}", names: &[] },
     Part { name: "Series", input: "", line: "{name: string, values: number[], as?: \"bar\"|\"line\", dash?: bool, fixed?: bool, step?: number, tone?: Tone}", names: &["Tone"] },
     Part { name: "Shown", input: "", line: "string | number | Time", names: &["Time"] },
     Part { name: "SideBadge", input: "", line: "{count: number, tone?: Tone}", names: &["Tone"] },
     Part { name: "SideGroup", input: "", line: "{links: SideItem[], title?: string}", names: &["SideItem"] },
-    Part { name: "SideItem", input: "", line: "{label: string, badge?: SideBadge, children?: SideLink[], current?: bool, href?: string, icon?: string}", names: &["SideBadge", "SideLink"] },
-    Part { name: "SideLink", input: "", line: "{href: string, label: string, badge?: SideBadge, current?: bool, icon?: string}", names: &["SideBadge"] },
+    Part { name: "SideItem", input: "", line: "{label: string, badge?: SideBadge, children?: SideLink[], current?: bool, href?: string, icon?: string, image?: string}", names: &["SideBadge", "SideLink"] },
+    Part { name: "SideLink", input: "", line: "{href: string, label: string, badge?: SideBadge, current?: bool, icon?: string, image?: string}", names: &["SideBadge"] },
     Part { name: "SliderField", input: "slider", line: "{type: \"slider\", max: number, min: number, name: string, doc?: string, error?: string, label?: string, step?: number, unit?: string, value?: number, was?: string}", names: &[] },
     Part { name: "Stage", input: "", line: "{id: string, label: string, sub?: string, tap?: Tap}", names: &["Tap"] },
     Part { name: "Submit", input: "", line: "{action: string, label: string, off?: bool, values?: {}}", names: &[] },
@@ -475,6 +500,10 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "TableSort", input: "", line: "{by: string, dir: \"asc\"|\"desc\"}", names: &[] },
     Part { name: "Tap", input: "", line: "{action?: string, copy?: string, url?: string, values?: {}}", names: &[] },
     Part { name: "Target", input: "", line: "{max: number, min: number}", names: &[] },
+    Part { name: "TermColour", input: "", line: "number | number[]", names: &[] },
+    Part { name: "TermCursor", input: "", line: "{col: number, row: number, hidden?: bool, shape?: \"block\"|\"bar\"|\"underline\"}", names: &[] },
+    Part { name: "TermRow", input: "", line: "{runs: TermRun[]}", names: &["TermRun"] },
+    Part { name: "TermRun", input: "", line: "{text: string, bg?: TermColour, bold?: bool, cells?: number, fg?: TermColour, inverse?: bool, italic?: bool, link?: string, underline?: bool}", names: &["TermColour"] },
     Part { name: "TextField", input: "text", line: "{type: \"text\", name: string, doc?: string, error?: string, keyboard?: \"default\"|\"url\"|\"number\", label?: string, placeholder?: string, value?: FieldValue, was?: string}", names: &["FieldValue"] },
     Part { name: "Tile", input: "", line: "{label: string, value: Shown, spark?: number[], tone?: Tone, unit?: string}", names: &["Shown", "Tone"] },
     Part { name: "Time", input: "", line: "{label?: string, since?: string, until?: string}", names: &[] },
@@ -485,7 +514,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Toned", input: "", line: "string | Label", names: &["Label"] },
     Part { name: "Trace", input: "", line: "{name: string, x: number[], y: number[], tone?: Tone}", names: &["Tone"] },
     Part { name: "Undo", input: "", line: "{action: string, confirm?: Confirm, label?: string, values?: {}}", names: &["Confirm"] },
-    Part { name: "UploadField", input: "upload", line: "{type: \"upload\", name: string, accept?: (\"image\"|\"pdf\"|\"sheet\")[], capture?: bool, doc?: string, error?: string, files?: FileRef[], label?: string, many?: bool, mb?: number, was?: string}", names: &["FileRef"] },
+    Part { name: "UploadField", input: "upload", line: "{type: \"upload\", name: string, accept?: (\"image\"|\"pdf\"|\"sheet\")[], capture?: bool, doc?: string, error?: string, files?: FileRef[], label?: string, many?: bool, mb?: number, style?: \"files\"|\"photo\", was?: string}", names: &["FileRef"] },
     Part { name: "Weather", input: "", line: "{sky: \"clear\"|\"windy\"|\"fog\"|\"storm\", fog?: number, line?: string, storm?: bool, wind?: number}", names: &[] },
     Part { name: "Working", input: "", line: "{since: string}", names: &[] },
 ];

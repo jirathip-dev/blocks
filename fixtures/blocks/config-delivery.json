@@ -1,0 +1,31 @@
+{
+  "type": "config",
+  "id": "delivery",
+  "action": "set-delivery",
+  "fields": [
+    {
+      "type": "picker",
+      "name": "mode",
+      "label": "Delivery",
+      "value": "Delivery",
+      "options": [
+        "Pickup",
+        "Delivery"
+      ],
+      "as": "segmented"
+    },
+    {
+      "type": "picker",
+      "name": "slot",
+      "label": "Time",
+      "value": "Noon",
+      "options": [
+        "Morning",
+        "Noon",
+        "Evening",
+        "Night"
+      ],
+      "as": "segmented"
+    }
+  ]
+}

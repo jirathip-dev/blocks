@@ -1,0 +1,19 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Queue",
+  "blocks": [
+    {
+      "type": "island",
+      "id": "lanes",
+      "name": "lane-list",
+      "size": {
+        "width": 390,
+        "height": 240
+      },
+      "fallback": {
+        "title": "Lanes"
+      }
+    }
+  ]
+}

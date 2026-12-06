@@ -1,0 +1,19 @@
+[
+  {
+    "screen": "menus",
+    "action": "install"
+  },
+  {
+    "screen": "menus",
+    "block": "brakes",
+    "action": "down"
+  },
+  {
+    "screen": "menus",
+    "block": "say",
+    "action": "pick",
+    "values": {
+      "model": "sonnet"
+    }
+  }
+]

@@ -16,7 +16,9 @@ export function item(line: string, r: FileRow, w: (k: string) => string, drop: (
   return h("li", `fui ${r.state}`, { key: r.id ?? `${r.name}~${r.size}`, "aria-label": `${r.name}, ${line}` }, head, m, h("span", "fua", null, ...acts));
 }
 
-function Upload({ x, c, attrs }: { x: UploadField; c: FieldCx; attrs: Record<string, unknown> }) {
+function Upload({ x: field, c, attrs }: { x: UploadField; c: FieldCx; attrs: Record<string, unknown> }) {
+  const photo = field.style === "photo";
+  const x = photo ? { ...field, many: false, accept: field.accept?.length ? field.accept : ["image" as const] } : field;
   const w = (k: string) => word(c, k);
   const [rows, setRows] = useState<FileRow[]>(() => held(x));
   const live = useRef(rows);
@@ -33,7 +35,7 @@ function Upload({ x, c, attrs }: { x: UploadField; c: FieldCx; attrs: Record<str
   };
   const open = (camera: boolean) => {
     const i = input.current;
-    if (camera) i?.setAttribute("capture", "environment");
+    if (camera || photo) i?.setAttribute("capture", "environment");
     else i?.removeAttribute("capture");
     i?.click();
   };
@@ -41,6 +43,7 @@ function Upload({ x, c, attrs }: { x: UploadField; c: FieldCx; attrs: Record<str
     const files = Array.from(e.target.files ?? []);
     const next = picked(x, live.current, files, files.map((f) => f.name));
     e.target.value = "";
+    if (photo) for (const r of next.send) r.src ??= r.blob && URL.createObjectURL(r.blob);
     changed(next.rows);
     next.send.forEach(go);
   };
@@ -48,22 +51,25 @@ function Upload({ x, c, attrs }: { x: UploadField; c: FieldCx; attrs: Record<str
   const choice = pick(x, rows, w);
   const tip = hint(x, w, !!c.file);
   const off = !c.file;
+  const shot = rows.some((r) => r.state !== "refused");
+  const camera = photo ? !shot && btn(w("camera"), "fpb", undefined, undefined, { "aria-label": `${w("camera")}: ${label}`, onClick: () => open(true) }, off) : x.capture && btn(w("camera"), "fuc", undefined, undefined, { onClick: () => open(true) }, off);
+  const retake = (r: FileRow) => (photo && r.state !== "refused" ? [btn(w("retake"), "", undefined, undefined, { "aria-label": `${w("retake")} ${r.name}`, onClick: () => open(true) }, off)] : []);
   const fub = h(
     "div",
     "fub",
     null,
-    x.capture ? btn(w("camera"), "fuc", undefined, undefined, { onClick: () => open(true) }, off) : null,
-    btn(choice, "", undefined, undefined, { "aria-label": `${choice}: ${label}`, onClick: () => open(false) }, off),
+    camera || null,
+    photo ? null : btn(choice, "", undefined, undefined, { "aria-label": `${choice}: ${label}`, onClick: () => open(false) }, off),
     tip ? h("span", "fuh", null, tip) : null,
-    h("input", "", { ref: input, type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []), "aria-hidden": "true", onChange: take }),
+    h("input", "", { ref: input, type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []), capture: photo ? "environment" : undefined, "aria-hidden": "true", onChange: take }),
   );
   const named = { role: "group", "data-field": x.name, "aria-label": fill(w("files"), { label, n: rows.filter((r) => r.state !== "refused").length }), "aria-invalid": attrs["aria-invalid"] };
-  return h("div", "fu", named, x.error ? h("span", "fe", null, x.error) : null, rows.length ? h("ul", "fuf", null, ...rows.map((r) => item(status(x, r, w), r, w, drop, go))) : null, fub);
+  return h("div", photo ? "fu fp" : "fu", named, x.error ? h("span", "fe", null, x.error) : null, rows.length ? h("ul", "fuf", null, ...rows.map((r) => item(status(x, r, w), r, w, drop, go, retake(r)))) : null, fub);
 }
 
 export const upload: FieldView<UploadField> = {
   row: " up",
-  group: true,
+  group: () => true,
   waits: true,
   draw: (x, c, attrs) => createElement(Upload, { x, c, attrs }),
   sent: (x) => ids(held(x)),

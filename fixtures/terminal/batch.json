@@ -1,0 +1,139 @@
+{
+  "why": "neighbours joined: text with text; of resizes in a row, the last",
+  "cases": [
+    {
+      "in": [
+        {
+          "on": "text",
+          "text": "l"
+        },
+        {
+          "on": "text",
+          "text": "s"
+        },
+        {
+          "on": "key",
+          "key": "enter"
+        },
+        {
+          "on": "text",
+          "text": "x"
+        }
+      ],
+      "out": [
+        {
+          "on": "text",
+          "text": "ls"
+        },
+        {
+          "on": "key",
+          "key": "enter"
+        },
+        {
+          "on": "text",
+          "text": "x"
+        }
+      ]
+    },
+    {
+      "in": [
+        {
+          "on": "resize",
+          "cols": 80,
+          "rows": 24
+        },
+        {
+          "on": "resize",
+          "cols": 81,
+          "rows": 24
+        },
+        {
+          "on": "resize",
+          "cols": 82,
+          "rows": 25
+        },
+        {
+          "on": "focus"
+        }
+      ],
+      "out": [
+        {
+          "on": "resize",
+          "cols": 82,
+          "rows": 25
+        },
+        {
+          "on": "focus"
+        }
+      ]
+    },
+    {
+      "in": [
+        {
+          "on": "text",
+          "text": "a"
+        },
+        {
+          "on": "paste",
+          "text": "b"
+        },
+        {
+          "on": "text",
+          "text": "c"
+        }
+      ],
+      "out": [
+        {
+          "on": "text",
+          "text": "a"
+        },
+        {
+          "on": "paste",
+          "text": "b"
+        },
+        {
+          "on": "text",
+          "text": "c"
+        }
+      ]
+    },
+    {
+      "in": [
+        {
+          "on": "resize",
+          "cols": 80,
+          "rows": 24
+        },
+        {
+          "on": "text",
+          "text": "a"
+        },
+        {
+          "on": "resize",
+          "cols": 90,
+          "rows": 24
+        }
+      ],
+      "out": [
+        {
+          "on": "resize",
+          "cols": 80,
+          "rows": 24
+        },
+        {
+          "on": "text",
+          "text": "a"
+        },
+        {
+          "on": "resize",
+          "cols": 90,
+          "rows": 24
+        }
+      ]
+    },
+    {
+      "in": [],
+      "out": []
+    }
+  ]
+}

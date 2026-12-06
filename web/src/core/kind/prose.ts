@@ -4,6 +4,11 @@ export type Append = Extract<Op, { op: "append" }>;
 
 const tail = (spans: Span[] | undefined): Span | undefined => spans?.[spans.length - 1];
 
+const added = (spans: Span[] | undefined, text: string): Span[] | undefined => {
+  const end = tail(spans);
+  return spans && end ? [...spans.slice(0, -1), { ...end, text: end.text + text }] : undefined;
+};
+
 /// Grows `parts` by an `append` as the crate's `Prose::grow` does: keep, then parts, then text on the last part; undefined when it does not fit.
 export function grow(parts: Part[], op: Append): Part[] | undefined {
   if (op.keep != null && op.keep > parts.length) return undefined;
@@ -15,10 +20,16 @@ export function grow(parts: Part[], op: Append): Part[] | undefined {
     out[out.length - 1] = { ...last, text: last.text + op.text };
     return out;
   }
-  const spans = last.part === "list" ? last.items[last.items.length - 1] : last.spans;
-  const end = tail(spans);
-  if (!spans || !end) return undefined;
-  const grown = [...spans.slice(0, -1), { ...end, text: end.text + op.text }];
+  if (last.part === "table") {
+    const row = last.rows[last.rows.length - 1] ?? last.head;
+    const cell = added(row[row.length - 1], op.text);
+    if (!cell) return undefined;
+    const grown = [...row.slice(0, -1), cell];
+    out[out.length - 1] = last.rows.length ? { ...last, rows: [...last.rows.slice(0, -1), grown] } : { ...last, head: grown };
+    return out;
+  }
+  const grown = added(last.part === "list" ? last.items[last.items.length - 1] : last.spans, op.text);
+  if (!grown) return undefined;
   out[out.length - 1] = last.part === "list" ? { ...last, items: [...last.items.slice(0, -1), grown] } : { ...last, spans: grown };
   return out;
 }

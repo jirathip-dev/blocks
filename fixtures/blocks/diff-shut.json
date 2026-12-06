@@ -1,0 +1,20 @@
+{
+  "type": "diff",
+  "id": "shut",
+  "file": "docs/diff.md",
+  "hunks": [
+    {
+      "at": "@@ -0,0 +1,2 @@",
+      "lines": [
+        "+# Diff",
+        "+Each file folds."
+      ],
+      "old": 0,
+      "new": 1
+    }
+  ],
+  "status": "added",
+  "added": 2,
+  "removed": 0,
+  "folded": true
+}

@@ -11,6 +11,7 @@ use crate::draw;
 use crate::drawn::{spot, Rec};
 use crate::island::{tone, Apps, Styled};
 use crate::look::Look;
+use crate::picture::{self, Frame, Have, Pictures};
 
 pub(crate) type Draw<T> = fn(&T, &mut Ui, &mut Cx<'_>);
 
@@ -29,6 +30,7 @@ pub(crate) struct Ground<'a> {
     pub(crate) look: &'a Look,
     pub(crate) art: &'a dyn Art,
     pub(crate) apps: &'a Apps,
+    pub(crate) pictures: Option<&'a Pictures>,
     pub(crate) local: &'a Local,
     pub(crate) now: f64,
 }
@@ -37,6 +39,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) look: &'a Look,
     pub(crate) art: &'a dyn Art,
     pub(crate) apps: &'a Apps,
+    pictures: Option<&'a Pictures>,
     pub(crate) now: f64,
     pub(crate) rec: &'a mut Rec,
     pub(crate) me: Option<&'a str>,
@@ -81,6 +84,7 @@ impl<'a> Cx<'a> {
             look: g.look,
             art: g.art,
             apps: g.apps,
+            pictures: g.pictures,
             now: g.now,
             rec,
             me: None,
@@ -103,9 +107,23 @@ impl<'a> Cx<'a> {
             look: self.look,
             art: self.art,
             apps: self.apps,
+            pictures: self.pictures,
             local: self.local,
             now: self.now,
         }
+    }
+
+    pub(crate) fn have(&self, ui: &Ui, src: &str, frame: &Frame) -> Have {
+        picture::have(ui, self.pictures, src, frame)
+    }
+
+    pub(crate) fn picture(&self, ui: &mut Ui, src: &str, name: &str, frame: &Frame) -> bool {
+        let have = self.have(ui, src, frame);
+        if matches!(have, Have::Missing) {
+            return false;
+        }
+        picture::boxed(ui, self.look, &have, frame, name);
+        true
     }
 
     pub(crate) fn value(&self, key: &str) -> Option<&'a str> {

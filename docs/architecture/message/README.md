@@ -31,7 +31,7 @@ Open questions: (1) one cap raise for them (292 lines left)? (2) the op and the 
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under `ci/cap.toml`: 41,208 of 41,500 today (`drover cap blocks`).
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 41,208 of 41,500 today (`drover cap blocks`).
 
 | | Slice | Builds | Needs the design | Counted | After |
 |---|---|---|---|---|---|

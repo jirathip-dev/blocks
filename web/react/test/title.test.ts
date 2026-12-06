@@ -1,6 +1,6 @@
-import { deepStrictEqual } from "node:assert/strict";
+import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildSync } from "esbuild";
 import { webkit } from "playwright";
@@ -34,4 +34,61 @@ test("a screen title keeps its case in the markup and the look sets it: lowercas
   deepStrictEqual(await titles(css(defaultPair)), ["delivery · trips", "delivery · trips"]);
   deepStrictEqual(await titles(css(defaultPair, { labels: { screen: { case: "as-is" } } })), ["Delivery · Trips", "Delivery · Trips"]);
   await browser.close();
+});
+
+const fixture = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/screen-bar.json", import.meta.url), "utf8"));
+let shared;
+before(async () => (shared = await webkit.launch()));
+after(() => shared.close());
+
+async function open(width, height) {
+  const p = await shared.newPage({ viewport: { width, height } });
+  await p.setContent("<style id=sheet></style><div id=html></div><div id=react></div>");
+  await p.addScriptTag({ content: reactJs() });
+  await p.addScriptTag({ content: html });
+  await p.evaluate((s) => {
+    document.getElementById("sheet").textContent = s;
+    window.sent = [];
+  }, sheet + css(defaultPair));
+  return p;
+}
+
+async function boot(p, b, drawn) {
+  await p.evaluate((b) => window.R.boot(document.getElementById("react"), b, { sent: (a) => (window.sent.push(a.action), true), dropped: () => {} }), b);
+  await p.locator(`#react [data-id="${drawn}"]`).waitFor();
+}
+
+for (const [width, height] of [
+  [390, 844],
+  [1440, 900],
+]) {
+  test(`React at ${width} draws back, title and actions as one bar that sends each act and stays at the top while the blocks scroll`, async () => {
+    const p = await open(width, height);
+    await boot(p, fixture, "stop-1");
+    const bar = p.locator("#react .tabh");
+    deepStrictEqual(await bar.locator(":scope > *").evaluateAll((es) => es.map((e) => e.textContent)), ["‹ Runs", "Run 14", "Call", "Report"]);
+    for (const k of ["back", "call", "report"]) await bar.locator(`[data-act="${k}"]`).click();
+    deepStrictEqual(await p.evaluate(() => window.sent), ["back", "call", "report"]);
+    await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const at = await p.evaluate(() => ({ y: window.scrollY, bar: document.querySelector("#react .tabh").getBoundingClientRect().top, first: document.querySelector('#react [data-id="stop-1"]').getBoundingClientRect().bottom }));
+    ok(at.y > 0, `the page scrolled: ${JSON.stringify(at)}`);
+    strictEqual(at.bar, 0);
+    ok(at.first < 0, `the first stop scrolled away under the bar: ${JSON.stringify(at)}`);
+    await p.close();
+  });
+}
+
+test("a screen with no title, back or actions draws no bar in React or HTML", async () => {
+  const p = await open(390, 844);
+  const b = { type: "screen", id: "bare", blocks: [{ type: "text", id: "t", markdown: "hi" }] };
+  await boot(p, b, "t");
+  await p.evaluate((b) => {
+    const ctx = { screen: "bare", act: async () => true, tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() };
+    document.getElementById("html").replaceChildren(window.H.render(b, ctx));
+  }, b);
+  deepStrictEqual(await p.evaluate(() => ["#html", "#react"].map((r) => [document.querySelectorAll(`${r} .tabh`).length, document.querySelectorAll(`${r} [data-id="t"]`).length])), [
+    [0, 1],
+    [0, 1],
+  ]);
+  await p.close();
 });

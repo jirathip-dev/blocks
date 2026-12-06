@@ -22,7 +22,9 @@
     ],
     "choice": [
       "button",
-      "surface"
+      "picked-label",
+      "surface",
+      "tint"
     ],
     "composer": [
       "button"
@@ -85,13 +87,16 @@
       "section-label"
     ],
     "screen": [
-      "screen-label"
+      "button",
+      "screen-label",
+      "surface"
     ],
     "secret": [
       "button",
       "surface"
     ],
     "section": [
+      "button",
       "header-label"
     ],
     "sheet": [
@@ -111,6 +116,7 @@
     "table": [
       "surface"
     ],
+    "terminal": [],
     "text": [],
     "timeline": [],
     "toast": [],

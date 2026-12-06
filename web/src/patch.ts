@@ -57,6 +57,7 @@ function one(v: View, op: Op, model: Block): void {
   if (host && op.op !== "move") return redraw(host);
   switch (op.op) {
     case "points":
+    case "paint":
       return void v.late.add(op.id);
     case "merge": {
       const el = node(v.root, op.id);

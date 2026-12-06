@@ -332,7 +332,7 @@ const COOEE: &[&str] = &[
     "word",
     "countdown",
     "avatars",
-    "terminal",
+    "shell",
     "workflow",
     "routines",
     "places",
@@ -375,11 +375,11 @@ fn every_golden_parses_with_no_fault() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-const KINDS: [&str; 43] = [
+const KINDS: [&str; 44] = [
     "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
     "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "prose",
     "hero", "media", "nav", "island", "lines", "steps", "table", "chart", "toast", "pages", "timeline", "import",
-    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance",
+    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal",
 ];
 
 #[test]
@@ -662,7 +662,12 @@ fn stress(table: &Value) -> Vec<(String, Value)> {
             out.push((format!("{kind}-empty"), v));
         }
         if let Some(key) = row["many"].as_str() {
-            let items = sample[key].as_array().unwrap();
+            let items: Vec<&Value> = sample[key]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|x| x["type"] != "composer")
+                .collect();
             let mut v = sample.clone();
             v[key] = (0..MANY)
                 .map(|n| {

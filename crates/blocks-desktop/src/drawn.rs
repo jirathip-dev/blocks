@@ -24,6 +24,18 @@ pub struct Hit {
     pub live: bool,
 }
 
+impl Drawn {
+    /// Where block `id`'s menu button `menu` was drawn, or with `entry` that entry of its open menu.
+    pub fn menu(&self, id: &str, menu: &str, entry: Option<&str>) -> Option<&Hit> {
+        self.hits.get(&menu_key(id, menu, entry))
+    }
+}
+
+pub(crate) fn menu_key(id: &str, menu: &str, entry: Option<&str>) -> String {
+    let entry = entry.map(|e| format!(" entry {e}")).unwrap_or_default();
+    format!("{id} menu {menu}{entry}")
+}
+
 #[derive(Default)]
 pub(crate) struct Rec {
     blocks: Vec<String>,

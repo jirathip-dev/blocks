@@ -3,10 +3,10 @@ fix = "fix the adapter or the tree the test names; rerun just gen when a generat
 budget_secs = 600
 leg = "web"
 setup = ["node"]
-paths = ["web/**", "fixtures/**", ".gatekeeper/gates/react.toml"]
+paths = ["web/**", "fixtures/append/**", "fixtures/blocks/**", "fixtures/css/**", "fixtures/fields/**", "fixtures/gesture/**", "fixtures/ids/**", "fixtures/layouts/**", "fixtures/screens/**", "fixtures/trees/react/**", ".gatekeeper/gates/react.toml"]
 run = """
 set -e
 npm --prefix web ci --no-audit --no-fund
-if [ "${CI:-}" = true ]; then npx --prefix web playwright install --with-deps webkit; fi
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
 npm --prefix web run test:react
 """

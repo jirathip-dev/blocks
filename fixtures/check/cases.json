@@ -1348,6 +1348,35 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-icon.json",
+    "screen": {
+      "action": "set-icon",
+      "id": "icon",
+      "options": [
+        {
+          "label": "Default",
+          "src": "/media/icon-default.png",
+          "value": "default"
+        },
+        {
+          "label": "Dark",
+          "src": "/media/icon-dark.png",
+          "value": "dark"
+        },
+        {
+          "label": "Sunset",
+          "src": "/media/icon-sunset.png",
+          "value": "sunset"
+        }
+      ],
+      "question": "App icon",
+      "selected": "dark",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice.json",
     "screen": {
       "action": "answer",
@@ -1376,6 +1405,42 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/config-delivery.json",
+    "screen": {
+      "action": "set-delivery",
+      "fields": [
+        {
+          "as": "segmented",
+          "label": "Delivery",
+          "name": "mode",
+          "options": [
+            "Pickup",
+            "Delivery"
+          ],
+          "type": "picker",
+          "value": "Delivery"
+        },
+        {
+          "as": "segmented",
+          "label": "Time",
+          "name": "slot",
+          "options": [
+            "Morning",
+            "Noon",
+            "Evening",
+            "Night"
+          ],
+          "type": "picker",
+          "value": "Noon"
+        }
+      ],
+      "id": "delivery",
+      "type": "config"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/config.json",
     "screen": {
       "action": "save",
@@ -1399,6 +1464,103 @@
       "source": "[*] --> a\na --> b",
       "title": "Flow",
       "type": "diagram"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/diff-lockfile.json",
+    "screen": {
+      "added": 1,
+      "file": "Cargo.lock",
+      "hunks": [
+        {
+          "at": "@@ -1 +1 @@",
+          "lines": [
+            "-a",
+            "+b"
+          ]
+        }
+      ],
+      "id": "lockfile",
+      "removed": 1,
+      "trimmed": "lockfile",
+      "type": "diff"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/diff-renamed.json",
+    "screen": {
+      "added": 3,
+      "file": "src/draw.rs",
+      "folded": false,
+      "from": "src/old.rs",
+      "hunks": [
+        {
+          "at": "@@ -10,14 +10,14 @@ fn draw(b: &Diff) {",
+          "lines": [
+            "-    let wide = 1;",
+            "+    let wide = ui.available_width();",
+            "     let k1 = 1;",
+            "     let k2 = 2;",
+            "     let k3 = 3;",
+            "     let k4 = 4;",
+            "     let k5 = 5;",
+            "     let k6 = 6;",
+            "     let k7 = 7;",
+            "     let k8 = 8;",
+            "     let k9 = 9;",
+            "     let k10 = 10;",
+            "     let k11 = 11;",
+            "     let k12 = 12;",
+            "-    wide",
+            "+    wide.max(1.0)"
+          ],
+          "new": 10,
+          "old": 10
+        },
+        {
+          "at": "@@ -40,2 +40,3 @@ fn hunk() {",
+          "lines": [
+            "     let pad = 2;",
+            "+    let gap = 4;",
+            " }"
+          ],
+          "new": 40,
+          "old": 40
+        }
+      ],
+      "id": "renamed",
+      "removed": 2,
+      "status": "renamed",
+      "type": "diff"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/diff-shut.json",
+    "screen": {
+      "added": 2,
+      "file": "docs/diff.md",
+      "folded": true,
+      "hunks": [
+        {
+          "at": "@@ -0,0 +1,2 @@",
+          "lines": [
+            "+# Diff",
+            "+Each file folds."
+          ],
+          "new": 1,
+          "old": 0
+        }
+      ],
+      "id": "shut",
+      "removed": 0,
+      "status": "added",
+      "type": "diff"
     }
   },
   {
@@ -3811,6 +3973,214 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/prose-gfm.json",
+    "screen": {
+      "id": "gfm",
+      "parts": [
+        {
+          "level": 1,
+          "part": "heading",
+          "spans": [
+            {
+              "text": "Release notes"
+            }
+          ]
+        },
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Shipped "
+            },
+            {
+              "strike": true,
+              "text": "Friday"
+            },
+            {
+              "text": " Monday, see "
+            },
+            {
+              "link": "https://blocks.dev/notes",
+              "text": "https://blocks.dev/notes"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "items": [
+            [
+              {
+                "check": true,
+                "text": ""
+              },
+              {
+                "text": "Tables"
+              }
+            ],
+            [
+              {
+                "check": false,
+                "text": ""
+              },
+              {
+                "text": "Footnotes"
+              }
+            ]
+          ],
+          "ordered": false,
+          "part": "list"
+        },
+        {
+          "items": [
+            [
+              {
+                "text": "Read"
+              }
+            ]
+          ],
+          "ordered": true,
+          "part": "list"
+        },
+        {
+          "depth": 1,
+          "items": [
+            [
+              {
+                "text": "pipes"
+              }
+            ],
+            [
+              {
+                "text": "rows"
+              }
+            ]
+          ],
+          "ordered": false,
+          "part": "list"
+        },
+        {
+          "items": [
+            [
+              {
+                "text": "Draw"
+              }
+            ]
+          ],
+          "ordered": true,
+          "part": "list",
+          "start": 2
+        },
+        {
+          "align": [
+            "start",
+            "center",
+            "center",
+            "center",
+            "end"
+          ],
+          "head": [
+            [
+              {
+                "text": "Kind"
+              }
+            ],
+            [
+              {
+                "text": "Web"
+              }
+            ],
+            [
+              {
+                "text": "Swift"
+              }
+            ],
+            [
+              {
+                "text": "Desktop"
+              }
+            ],
+            [
+              {
+                "text": "Notes"
+              }
+            ]
+          ],
+          "part": "table",
+          "rows": [
+            [
+              [
+                {
+                  "text": "table"
+                }
+              ],
+              [
+                {
+                  "text": "yes"
+                }
+              ],
+              [
+                {
+                  "text": "yes"
+                }
+              ],
+              [
+                {
+                  "text": "yes"
+                }
+              ],
+              [
+                {
+                  "text": "scrolls sideways at 390 inside its own box"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "image"
+                }
+              ],
+              [
+                {
+                  "text": "yes"
+                }
+              ],
+              [
+                {
+                  "text": "yes"
+                }
+              ],
+              [
+                {
+                  "text": "yes"
+                }
+              ],
+              [
+                {
+                  "text": "alt text when it cannot load"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "part": "para",
+          "spans": [
+            {
+              "image": "/media/a.png",
+              "text": "The sample image"
+            }
+          ]
+        }
+      ],
+      "type": "prose"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/prose.json",
     "screen": {
       "id": "about",
@@ -3861,9 +4231,10 @@
           ]
         },
         {
+          "fold": 3,
           "lang": "rust",
           "part": "code",
-          "text": "Row::new(\"a\")"
+          "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
         },
         {
           "part": "rule"
@@ -3912,6 +4283,155 @@
         }
       ],
       "type": "scene"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-bar.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "call",
+          "label": "Call"
+        },
+        {
+          "action": "report",
+          "label": "Report"
+        }
+      ],
+      "back": "Runs",
+      "blocks": [
+        {
+          "id": "stops",
+          "rows": [
+            {
+              "id": "stop-1",
+              "title": "Stop 1 · Harbour Rd 2",
+              "type": "row"
+            },
+            {
+              "id": "stop-2",
+              "title": "Stop 2 · Harbour Rd 4",
+              "type": "row"
+            },
+            {
+              "id": "stop-3",
+              "title": "Stop 3 · Harbour Rd 6",
+              "type": "row"
+            },
+            {
+              "id": "stop-4",
+              "title": "Stop 4 · Harbour Rd 8",
+              "type": "row"
+            },
+            {
+              "id": "stop-5",
+              "title": "Stop 5 · Harbour Rd 10",
+              "type": "row"
+            },
+            {
+              "id": "stop-6",
+              "title": "Stop 6 · Harbour Rd 12",
+              "type": "row"
+            },
+            {
+              "id": "stop-7",
+              "title": "Stop 7 · Harbour Rd 14",
+              "type": "row"
+            },
+            {
+              "id": "stop-8",
+              "title": "Stop 8 · Harbour Rd 16",
+              "type": "row"
+            },
+            {
+              "id": "stop-9",
+              "title": "Stop 9 · Harbour Rd 18",
+              "type": "row"
+            },
+            {
+              "id": "stop-10",
+              "title": "Stop 10 · Harbour Rd 20",
+              "type": "row"
+            },
+            {
+              "id": "stop-11",
+              "title": "Stop 11 · Harbour Rd 22",
+              "type": "row"
+            },
+            {
+              "id": "stop-12",
+              "title": "Stop 12 · Harbour Rd 24",
+              "type": "row"
+            },
+            {
+              "id": "stop-13",
+              "title": "Stop 13 · Harbour Rd 26",
+              "type": "row"
+            },
+            {
+              "id": "stop-14",
+              "title": "Stop 14 · Harbour Rd 28",
+              "type": "row"
+            },
+            {
+              "id": "stop-15",
+              "title": "Stop 15 · Harbour Rd 30",
+              "type": "row"
+            },
+            {
+              "id": "stop-16",
+              "title": "Stop 16 · Harbour Rd 32",
+              "type": "row"
+            },
+            {
+              "id": "stop-17",
+              "title": "Stop 17 · Harbour Rd 34",
+              "type": "row"
+            },
+            {
+              "id": "stop-18",
+              "title": "Stop 18 · Harbour Rd 36",
+              "type": "row"
+            },
+            {
+              "id": "stop-19",
+              "title": "Stop 19 · Harbour Rd 38",
+              "type": "row"
+            },
+            {
+              "id": "stop-20",
+              "title": "Stop 20 · Harbour Rd 40",
+              "type": "row"
+            },
+            {
+              "id": "stop-21",
+              "title": "Stop 21 · Harbour Rd 42",
+              "type": "row"
+            },
+            {
+              "id": "stop-22",
+              "title": "Stop 22 · Harbour Rd 44",
+              "type": "row"
+            },
+            {
+              "id": "stop-23",
+              "title": "Stop 23 · Harbour Rd 46",
+              "type": "row"
+            },
+            {
+              "id": "stop-24",
+              "title": "Stop 24 · Harbour Rd 48",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "bar",
+      "title": "Run 14",
+      "type": "screen"
     }
   },
   {
@@ -3978,6 +4498,188 @@
       ],
       "id": "hub",
       "title": "Apps",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-menus.json",
+    "screen": {
+      "actions": [
+        {
+          "icon": "more",
+          "label": "Account",
+          "menu": [
+            {
+              "label": "Settings",
+              "tap": {
+                "open": "/screens/settings"
+              }
+            },
+            {
+              "action": "install",
+              "label": "Install app"
+            },
+            {
+              "action": "sign-out",
+              "confirm": {
+                "destructive": true,
+                "title": "Sign out?"
+              },
+              "label": "Sign out",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "action": "new",
+          "label": "New pack"
+        }
+      ],
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "modules",
+              "rows": [
+                {
+                  "button": {
+                    "action": "drop",
+                    "confirm": {
+                      "destructive": true,
+                      "title": "Remove Brakes?"
+                    },
+                    "label": "Remove",
+                    "tone": "bad"
+                  },
+                  "id": "brakes",
+                  "menu": [
+                    {
+                      "action": "up",
+                      "label": "Move up"
+                    },
+                    {
+                      "action": "down",
+                      "label": "Move down"
+                    }
+                  ],
+                  "title": "Brakes",
+                  "type": "row"
+                },
+                {
+                  "id": "lights",
+                  "menu": [
+                    {
+                      "action": "up",
+                      "label": "Move up"
+                    },
+                    {
+                      "action": "down",
+                      "label": "Move down"
+                    }
+                  ],
+                  "tap": {
+                    "open": "/screens/lights"
+                  },
+                  "title": "Lights, reflectors and every lamp fitted to the trailer",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "id": "pack",
+          "menu": [
+            {
+              "action": "rename",
+              "label": "Rename"
+            },
+            {
+              "action": "duplicate",
+              "label": "Duplicate"
+            },
+            {
+              "action": "archive",
+              "enabled": {
+                "get": "archivable"
+              },
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "confirm": {
+                "destructive": true,
+                "title": "Delete this pack?"
+              },
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Inspection pack",
+          "type": "card"
+        },
+        {
+          "id": "hint",
+          "markdown": "Tap outside a menu to close it.",
+          "type": "text"
+        },
+        {
+          "action": "say",
+          "acts": {
+            "model": "pick"
+          },
+          "chips": [
+            {
+              "all": [
+                "fable",
+                "opus",
+                "sonnet",
+                "haiku"
+              ],
+              "cur": "fable",
+              "name": "model"
+            },
+            {
+              "all": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "cur": null,
+              "name": "effort"
+            },
+            {
+              "all": [
+                "blocks",
+                "atlas",
+                "harbour",
+                "meridian",
+                "cobalt",
+                "juniper",
+                "saltmarsh",
+                "ledger",
+                "beacon",
+                "orchard",
+                "quarry",
+                "tidewater",
+                "the trailer inspection records for every depot in the region",
+                "lantern"
+              ],
+              "cur": "blocks",
+              "name": "project"
+            }
+          ],
+          "id": "say",
+          "placeholder": "message the team",
+          "type": "composer"
+        }
+      ],
+      "id": "menus",
+      "state": {
+        "archivable": false
+      },
+      "title": "Packs",
       "type": "screen"
     }
   },
@@ -4103,6 +4805,70 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-taps.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "threads",
+          "rows": [
+            {
+              "id": "thread-1",
+              "subtitle": "two new replies",
+              "tap": {
+                "action": "open-thread",
+                "values": {
+                  "thread": "1"
+                }
+              },
+              "title": "Release notes",
+              "type": "row"
+            },
+            {
+              "button": {
+                "action": "mute",
+                "label": "Mute"
+              },
+              "id": "thread-2",
+              "title": "Build failures",
+              "type": "row"
+            },
+            {
+              "id": "thread-3",
+              "swipe": [
+                {
+                  "action": "archive",
+                  "label": "Archive"
+                },
+                {
+                  "action": "delete",
+                  "label": "Delete",
+                  "tone": "bad"
+                }
+              ],
+              "title": "Old draft",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        },
+        {
+          "id": "digest",
+          "subtitle": "five threads moved this week",
+          "tap": {
+            "action": "open-digest"
+          },
+          "title": "Weekly digest",
+          "type": "card"
+        }
+      ],
+      "id": "taps",
+      "title": "Threads",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen.json",
     "screen": {
       "blocks": [
@@ -4133,6 +4899,46 @@
       "label": "API token",
       "name": "token",
       "type": "secret"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/section-fold-open.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "fold-open-note",
+          "markdown": "Quiet",
+          "type": "text"
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "header": "Working",
+      "id": "fold-open",
+      "type": "section"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/section-fold-shut.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "fold-shut-note",
+          "markdown": "Quiet",
+          "type": "text"
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "header": "Needs approval",
+      "id": "fold-shut",
+      "type": "section"
     }
   },
   {
@@ -4192,7 +4998,7 @@
           "links": [
             {
               "href": "#home",
-              "icon": "⌂",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
               "label": "Home"
             },
             {
@@ -4817,6 +5623,801 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/terminal-watch.json",
+    "screen": {
+      "cols": 48,
+      "cursor": {
+        "col": 0,
+        "hidden": true,
+        "row": 11
+      },
+      "earlier": {
+        "action": "earlier",
+        "cursor": "1200"
+      },
+      "history": [
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-0 v0.0.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-1 v0.1.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-2 v0.2.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-3 v0.3.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-4 v0.4.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-5 v0.5.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-6 v0.6.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-7 v0.7.0"
+            }
+          ]
+        }
+      ],
+      "id": "watch",
+      "rows": [
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-8 v0.8.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-9 v0.9.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-10 v0.10.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-11 v0.11.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-12 v0.12.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-13 v0.13.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-14 v0.14.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 3,
+              "text": "     warning "
+            },
+            {
+              "text": "crate-15 v0.15.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-16 v0.16.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-17 v0.17.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "   Compiling "
+            },
+            {
+              "text": "crate-18 v0.18.0"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 2,
+              "text": "    Finished "
+            },
+            {
+              "text": "dev profile in 4.2s"
+            }
+          ]
+        }
+      ],
+      "title": "Agent: build",
+      "type": "terminal"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/terminal.json",
+    "screen": {
+      "cols": 60,
+      "cursor": {
+        "col": 11,
+        "row": 8
+      },
+      "history": [
+        {
+          "runs": [
+            {
+              "text": "Last login: Sat Dec  5 09:12 on ttys001"
+            }
+          ]
+        }
+      ],
+      "id": "term",
+      "input": "type",
+      "rows": [
+        {
+          "runs": [
+            {
+              "bold": true,
+              "fg": 4,
+              "text": "~/blocks "
+            },
+            {
+              "text": "$ ls --color"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 0,
+              "text": "black "
+            },
+            {
+              "fg": 1,
+              "text": "red "
+            },
+            {
+              "fg": 2,
+              "text": "green "
+            },
+            {
+              "fg": 3,
+              "text": "yellow "
+            },
+            {
+              "fg": 4,
+              "text": "blue "
+            },
+            {
+              "fg": 5,
+              "text": "magenta "
+            },
+            {
+              "fg": 6,
+              "text": "cyan "
+            },
+            {
+              "fg": 7,
+              "text": "white "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "fg": 8,
+              "text": "black "
+            },
+            {
+              "fg": 9,
+              "text": "red "
+            },
+            {
+              "fg": 10,
+              "text": "green "
+            },
+            {
+              "fg": 11,
+              "text": "yellow "
+            },
+            {
+              "fg": 12,
+              "text": "blue "
+            },
+            {
+              "fg": 13,
+              "text": "magenta "
+            },
+            {
+              "fg": 14,
+              "text": "cyan "
+            },
+            {
+              "fg": 15,
+              "text": "white "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bold": true,
+              "text": "bold"
+            },
+            {
+              "text": " "
+            },
+            {
+              "italic": true,
+              "text": "italic"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "underline",
+              "underline": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "inverse": true,
+              "text": "inverse"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bg": 16,
+              "text": " "
+            },
+            {
+              "bg": 20,
+              "text": " "
+            },
+            {
+              "bg": 24,
+              "text": " "
+            },
+            {
+              "bg": 28,
+              "text": " "
+            },
+            {
+              "bg": 32,
+              "text": " "
+            },
+            {
+              "bg": 36,
+              "text": " "
+            },
+            {
+              "bg": 40,
+              "text": " "
+            },
+            {
+              "bg": 44,
+              "text": " "
+            },
+            {
+              "bg": 48,
+              "text": " "
+            },
+            {
+              "bg": 52,
+              "text": " "
+            },
+            {
+              "bg": 56,
+              "text": " "
+            },
+            {
+              "bg": 60,
+              "text": " "
+            },
+            {
+              "bg": 64,
+              "text": " "
+            },
+            {
+              "bg": 68,
+              "text": " "
+            },
+            {
+              "bg": 72,
+              "text": " "
+            },
+            {
+              "bg": 76,
+              "text": " "
+            },
+            {
+              "bg": 80,
+              "text": " "
+            },
+            {
+              "bg": 84,
+              "text": " "
+            },
+            {
+              "bg": 88,
+              "text": " "
+            },
+            {
+              "bg": 92,
+              "text": " "
+            },
+            {
+              "bg": 96,
+              "text": " "
+            },
+            {
+              "bg": 100,
+              "text": " "
+            },
+            {
+              "bg": 104,
+              "text": " "
+            },
+            {
+              "bg": 108,
+              "text": " "
+            },
+            {
+              "bg": 112,
+              "text": " "
+            },
+            {
+              "bg": 116,
+              "text": " "
+            },
+            {
+              "bg": 120,
+              "text": " "
+            },
+            {
+              "bg": 124,
+              "text": " "
+            },
+            {
+              "bg": 128,
+              "text": " "
+            },
+            {
+              "bg": 132,
+              "text": " "
+            },
+            {
+              "bg": 136,
+              "text": " "
+            },
+            {
+              "bg": 140,
+              "text": " "
+            },
+            {
+              "bg": 144,
+              "text": " "
+            },
+            {
+              "bg": 148,
+              "text": " "
+            },
+            {
+              "bg": 152,
+              "text": " "
+            },
+            {
+              "bg": 156,
+              "text": " "
+            },
+            {
+              "bg": 160,
+              "text": " "
+            },
+            {
+              "bg": 164,
+              "text": " "
+            },
+            {
+              "bg": 168,
+              "text": " "
+            },
+            {
+              "bg": 172,
+              "text": " "
+            },
+            {
+              "bg": 176,
+              "text": " "
+            },
+            {
+              "bg": 180,
+              "text": " "
+            },
+            {
+              "bg": 184,
+              "text": " "
+            },
+            {
+              "bg": 188,
+              "text": " "
+            },
+            {
+              "bg": 192,
+              "text": " "
+            },
+            {
+              "bg": 196,
+              "text": " "
+            },
+            {
+              "bg": 200,
+              "text": " "
+            },
+            {
+              "bg": 204,
+              "text": " "
+            },
+            {
+              "bg": 208,
+              "text": " "
+            },
+            {
+              "bg": 212,
+              "text": " "
+            },
+            {
+              "bg": 216,
+              "text": " "
+            },
+            {
+              "bg": 220,
+              "text": " "
+            },
+            {
+              "bg": 224,
+              "text": " "
+            },
+            {
+              "bg": 228,
+              "text": " "
+            },
+            {
+              "bg": 232,
+              "text": " "
+            },
+            {
+              "bg": 236,
+              "text": " "
+            },
+            {
+              "bg": 240,
+              "text": " "
+            },
+            {
+              "bg": 244,
+              "text": " "
+            },
+            {
+              "bg": 248,
+              "text": " "
+            },
+            {
+              "bg": 252,
+              "text": " "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bg": [
+                0,
+                128,
+                255
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                21,
+                128,
+                234
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                42,
+                128,
+                213
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                63,
+                128,
+                192
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                84,
+                128,
+                171
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                105,
+                128,
+                150
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                126,
+                128,
+                129
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                147,
+                128,
+                108
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                168,
+                128,
+                87
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                189,
+                128,
+                66
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                210,
+                128,
+                45
+              ],
+              "text": "  "
+            },
+            {
+              "bg": [
+                231,
+                128,
+                24
+              ],
+              "text": "  "
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "text": "│"
+            },
+            {
+              "cells": 6,
+              "text": "日本語"
+            },
+            {
+              "text": " "
+            },
+            {
+              "cells": 4,
+              "text": "한글"
+            },
+            {
+              "text": "│"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "text": "docs: "
+            },
+            {
+              "fg": 4,
+              "link": "https://github.com/jirathip-dev/blocks",
+              "text": "github.com/jirathip-dev/blocks",
+              "underline": true
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "bold": true,
+              "fg": 4,
+              "text": "~/blocks "
+            },
+            {
+              "text": "$ "
+            }
+          ]
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        },
+        {
+          "runs": []
+        }
+      ],
+      "title": "Shell",
+      "type": "terminal"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/text.json",
     "screen": {
       "id": "note",
@@ -5064,11 +6665,40 @@
     "faults": [
       {
         "at": [
+          "/blocks/0/blocks/0",
+          "/blocks/4/blocks/1"
+        ],
+        "fault": "twice",
+        "id": "hint"
+      },
+      {
+        "at": [
+          "/blocks/4/blocks/2",
+          "/blocks/36"
+        ],
+        "fault": "twice",
+        "id": "say"
+      },
+      {
+        "action": "say",
+        "at": [
+          "/blocks/4/blocks/2",
+          "/blocks/36"
+        ],
+        "block": "say",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
           "/blocks/2",
-          "/blocks/46"
+          "/blocks/57"
         ],
         "fault": "twice",
         "id": "side"
+      },
+      {
+        "fault": "state",
+        "key": "archivable"
       },
       {
         "fault": "state",
@@ -5326,6 +6956,417 @@
         {
           "blocks": [
             {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "threads",
+              "rows": [
+                {
+                  "id": "thread-1",
+                  "subtitle": "two new replies",
+                  "tap": {
+                    "action": "open-thread",
+                    "values": {
+                      "thread": "1"
+                    }
+                  },
+                  "title": "Release notes",
+                  "type": "row"
+                },
+                {
+                  "button": {
+                    "action": "mute",
+                    "label": "Mute"
+                  },
+                  "id": "thread-2",
+                  "title": "Build failures",
+                  "type": "row"
+                },
+                {
+                  "id": "thread-3",
+                  "swipe": [
+                    {
+                      "action": "archive",
+                      "label": "Archive"
+                    },
+                    {
+                      "action": "delete",
+                      "label": "Delete",
+                      "tone": "bad"
+                    }
+                  ],
+                  "title": "Old draft",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            },
+            {
+              "fallback": {
+                "subtitle": "five threads moved this week",
+                "tap": {
+                  "action": "open-digest"
+                },
+                "title": "Weekly digest"
+              },
+              "id": "digest",
+              "subtitle": "five threads moved this week",
+              "tap": {
+                "action": "open-digest"
+              },
+              "title": "Weekly digest",
+              "type": "card"
+            }
+          ],
+          "fallback": {
+            "title": "Threads"
+          },
+          "id": "taps",
+          "title": "Threads",
+          "type": "screen"
+        },
+        {
+          "actions": [
+            {
+              "icon": "more",
+              "label": "Account",
+              "menu": [
+                {
+                  "label": "Settings",
+                  "tap": {
+                    "open": "/screens/settings"
+                  }
+                },
+                {
+                  "action": "install",
+                  "label": "Install app"
+                },
+                {
+                  "action": "sign-out",
+                  "confirm": {
+                    "destructive": true,
+                    "title": "Sign out?"
+                  },
+                  "label": "Sign out",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "action": "new",
+              "label": "New pack"
+            }
+          ],
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "modules",
+                  "rows": [
+                    {
+                      "button": {
+                        "action": "drop",
+                        "confirm": {
+                          "destructive": true,
+                          "title": "Remove Brakes?"
+                        },
+                        "label": "Remove",
+                        "tone": "bad"
+                      },
+                      "id": "brakes",
+                      "menu": [
+                        {
+                          "action": "up",
+                          "label": "Move up"
+                        },
+                        {
+                          "action": "down",
+                          "label": "Move down"
+                        }
+                      ],
+                      "title": "Brakes",
+                      "type": "row"
+                    },
+                    {
+                      "id": "lights",
+                      "menu": [
+                        {
+                          "action": "up",
+                          "label": "Move up"
+                        },
+                        {
+                          "action": "down",
+                          "label": "Move down"
+                        }
+                      ],
+                      "tap": {
+                        "open": "/screens/lights"
+                      },
+                      "title": "Lights, reflectors and every lamp fitted to the trailer",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "fallback": {
+                "title": "Inspection pack"
+              },
+              "id": "pack",
+              "menu": [
+                {
+                  "action": "rename",
+                  "label": "Rename"
+                },
+                {
+                  "action": "duplicate",
+                  "label": "Duplicate"
+                },
+                {
+                  "action": "archive",
+                  "enabled": {
+                    "get": "archivable"
+                  },
+                  "label": "Archive"
+                },
+                {
+                  "action": "delete",
+                  "confirm": {
+                    "destructive": true,
+                    "title": "Delete this pack?"
+                  },
+                  "label": "Delete",
+                  "tone": "bad"
+                }
+              ],
+              "title": "Inspection pack",
+              "type": "card"
+            },
+            {
+              "id": "hint",
+              "markdown": "Tap outside a menu to close it.",
+              "type": "text"
+            },
+            {
+              "action": "say",
+              "acts": {
+                "model": "pick"
+              },
+              "chips": [
+                {
+                  "all": [
+                    "fable",
+                    "opus",
+                    "sonnet",
+                    "haiku"
+                  ],
+                  "cur": "fable",
+                  "name": "model"
+                },
+                {
+                  "all": [
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "cur": null,
+                  "name": "effort"
+                },
+                {
+                  "all": [
+                    "blocks",
+                    "atlas",
+                    "harbour",
+                    "meridian",
+                    "cobalt",
+                    "juniper",
+                    "saltmarsh",
+                    "ledger",
+                    "beacon",
+                    "orchard",
+                    "quarry",
+                    "tidewater",
+                    "the trailer inspection records for every depot in the region",
+                    "lantern"
+                  ],
+                  "cur": "blocks",
+                  "name": "project"
+                }
+              ],
+              "fallback": {
+                "title": "composer"
+              },
+              "id": "say",
+              "placeholder": "message the team",
+              "type": "composer"
+            }
+          ],
+          "fallback": {
+            "title": "Packs"
+          },
+          "id": "menus",
+          "state": {
+            "archivable": false
+          },
+          "title": "Packs",
+          "type": "screen"
+        },
+        {
+          "actions": [
+            {
+              "action": "call",
+              "label": "Call"
+            },
+            {
+              "action": "report",
+              "label": "Report"
+            }
+          ],
+          "back": "Runs",
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "stops",
+              "rows": [
+                {
+                  "id": "stop-1",
+                  "title": "Stop 1 · Harbour Rd 2",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-2",
+                  "title": "Stop 2 · Harbour Rd 4",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-3",
+                  "title": "Stop 3 · Harbour Rd 6",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-4",
+                  "title": "Stop 4 · Harbour Rd 8",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-5",
+                  "title": "Stop 5 · Harbour Rd 10",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-6",
+                  "title": "Stop 6 · Harbour Rd 12",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-7",
+                  "title": "Stop 7 · Harbour Rd 14",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-8",
+                  "title": "Stop 8 · Harbour Rd 16",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-9",
+                  "title": "Stop 9 · Harbour Rd 18",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-10",
+                  "title": "Stop 10 · Harbour Rd 20",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-11",
+                  "title": "Stop 11 · Harbour Rd 22",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-12",
+                  "title": "Stop 12 · Harbour Rd 24",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-13",
+                  "title": "Stop 13 · Harbour Rd 26",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-14",
+                  "title": "Stop 14 · Harbour Rd 28",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-15",
+                  "title": "Stop 15 · Harbour Rd 30",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-16",
+                  "title": "Stop 16 · Harbour Rd 32",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-17",
+                  "title": "Stop 17 · Harbour Rd 34",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-18",
+                  "title": "Stop 18 · Harbour Rd 36",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-19",
+                  "title": "Stop 19 · Harbour Rd 38",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-20",
+                  "title": "Stop 20 · Harbour Rd 40",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-21",
+                  "title": "Stop 21 · Harbour Rd 42",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-22",
+                  "title": "Stop 22 · Harbour Rd 44",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-23",
+                  "title": "Stop 23 · Harbour Rd 46",
+                  "type": "row"
+                },
+                {
+                  "id": "stop-24",
+                  "title": "Stop 24 · Harbour Rd 48",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Run 14"
+          },
+          "id": "bar",
+          "title": "Run 14",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
               "id": "modal-note",
               "markdown": "Pick a name",
               "type": "text"
@@ -5407,6 +7448,42 @@
           },
           "header": "Today",
           "id": "today",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "fold-open-note",
+              "markdown": "Quiet",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Working"
+          },
+          "fold": {
+            "open": true
+          },
+          "header": "Working",
+          "id": "fold-open",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "fold-shut-note",
+              "markdown": "Quiet",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Needs approval"
+          },
+          "fold": {
+            "open": false
+          },
+          "header": "Needs approval",
+          "id": "fold-shut",
           "type": "section"
         },
         {
@@ -5537,6 +7614,33 @@
           "type": "choice"
         },
         {
+          "action": "set-icon",
+          "fallback": {
+            "title": "App icon"
+          },
+          "id": "icon",
+          "options": [
+            {
+              "label": "Default",
+              "src": "/media/icon-default.png",
+              "value": "default"
+            },
+            {
+              "label": "Dark",
+              "src": "/media/icon-dark.png",
+              "value": "dark"
+            },
+            {
+              "label": "Sunset",
+              "src": "/media/icon-sunset.png",
+              "value": "sunset"
+            }
+          ],
+          "question": "App icon",
+          "selected": "dark",
+          "type": "choice"
+        },
+        {
           "action": "sign-up",
           "fallback": {
             "title": "form"
@@ -5564,6 +7668,40 @@
             }
           ],
           "id": "settings",
+          "type": "config"
+        },
+        {
+          "action": "set-delivery",
+          "fallback": {
+            "title": "config"
+          },
+          "fields": [
+            {
+              "as": "segmented",
+              "label": "Delivery",
+              "name": "mode",
+              "options": [
+                "Pickup",
+                "Delivery"
+              ],
+              "type": "picker",
+              "value": "Delivery"
+            },
+            {
+              "as": "segmented",
+              "label": "Time",
+              "name": "slot",
+              "options": [
+                "Morning",
+                "Noon",
+                "Evening",
+                "Night"
+              ],
+              "type": "picker",
+              "value": "Noon"
+            }
+          ],
+          "id": "delivery",
           "type": "config"
         },
         {
@@ -5665,6 +7803,97 @@
             }
           ],
           "id": "change",
+          "type": "diff"
+        },
+        {
+          "added": 3,
+          "fallback": {
+            "title": "src/draw.rs"
+          },
+          "file": "src/draw.rs",
+          "folded": false,
+          "from": "src/old.rs",
+          "hunks": [
+            {
+              "at": "@@ -10,14 +10,14 @@ fn draw(b: &Diff) {",
+              "lines": [
+                "-    let wide = 1;",
+                "+    let wide = ui.available_width();",
+                "     let k1 = 1;",
+                "     let k2 = 2;",
+                "     let k3 = 3;",
+                "     let k4 = 4;",
+                "     let k5 = 5;",
+                "     let k6 = 6;",
+                "     let k7 = 7;",
+                "     let k8 = 8;",
+                "     let k9 = 9;",
+                "     let k10 = 10;",
+                "     let k11 = 11;",
+                "     let k12 = 12;",
+                "-    wide",
+                "+    wide.max(1.0)"
+              ],
+              "new": 10,
+              "old": 10
+            },
+            {
+              "at": "@@ -40,2 +40,3 @@ fn hunk() {",
+              "lines": [
+                "     let pad = 2;",
+                "+    let gap = 4;",
+                " }"
+              ],
+              "new": 40,
+              "old": 40
+            }
+          ],
+          "id": "renamed",
+          "removed": 2,
+          "status": "renamed",
+          "type": "diff"
+        },
+        {
+          "added": 1,
+          "fallback": {
+            "title": "Cargo.lock"
+          },
+          "file": "Cargo.lock",
+          "hunks": [
+            {
+              "at": "@@ -1 +1 @@",
+              "lines": [
+                "-a",
+                "+b"
+              ]
+            }
+          ],
+          "id": "lockfile",
+          "removed": 1,
+          "trimmed": "lockfile",
+          "type": "diff"
+        },
+        {
+          "added": 2,
+          "fallback": {
+            "title": "docs/diff.md"
+          },
+          "file": "docs/diff.md",
+          "folded": true,
+          "hunks": [
+            {
+              "at": "@@ -0,0 +1,2 @@",
+              "lines": [
+                "+# Diff",
+                "+Each file folds."
+              ],
+              "new": 1,
+              "old": 0
+            }
+          ],
+          "id": "shut",
+          "removed": 0,
+          "status": "added",
           "type": "diff"
         },
         {
@@ -5848,12 +8077,219 @@
               ]
             },
             {
+              "fold": 3,
               "lang": "rust",
               "part": "code",
-              "text": "Row::new(\"a\")"
+              "text": "Row::new(\"a\")\n    .title(\"A\")\n    .subtitle(\"B\")\n    .badge(\"new\")\n    .chevron()"
             },
             {
               "part": "rule"
+            }
+          ],
+          "type": "prose"
+        },
+        {
+          "fallback": {
+            "title": "prose"
+          },
+          "id": "gfm",
+          "parts": [
+            {
+              "level": 1,
+              "part": "heading",
+              "spans": [
+                {
+                  "text": "Release notes"
+                }
+              ]
+            },
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Shipped "
+                },
+                {
+                  "strike": true,
+                  "text": "Friday"
+                },
+                {
+                  "text": " Monday, see "
+                },
+                {
+                  "link": "https://blocks.dev/notes",
+                  "text": "https://blocks.dev/notes"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "items": [
+                [
+                  {
+                    "check": true,
+                    "text": ""
+                  },
+                  {
+                    "text": "Tables"
+                  }
+                ],
+                [
+                  {
+                    "check": false,
+                    "text": ""
+                  },
+                  {
+                    "text": "Footnotes"
+                  }
+                ]
+              ],
+              "ordered": false,
+              "part": "list"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "text": "Read"
+                  }
+                ]
+              ],
+              "ordered": true,
+              "part": "list"
+            },
+            {
+              "depth": 1,
+              "items": [
+                [
+                  {
+                    "text": "pipes"
+                  }
+                ],
+                [
+                  {
+                    "text": "rows"
+                  }
+                ]
+              ],
+              "ordered": false,
+              "part": "list"
+            },
+            {
+              "items": [
+                [
+                  {
+                    "text": "Draw"
+                  }
+                ]
+              ],
+              "ordered": true,
+              "part": "list",
+              "start": 2
+            },
+            {
+              "align": [
+                "start",
+                "center",
+                "center",
+                "center",
+                "end"
+              ],
+              "head": [
+                [
+                  {
+                    "text": "Kind"
+                  }
+                ],
+                [
+                  {
+                    "text": "Web"
+                  }
+                ],
+                [
+                  {
+                    "text": "Swift"
+                  }
+                ],
+                [
+                  {
+                    "text": "Desktop"
+                  }
+                ],
+                [
+                  {
+                    "text": "Notes"
+                  }
+                ]
+              ],
+              "part": "table",
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "table"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "scrolls sideways at 390 inside its own box"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "image"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "alt text when it cannot load"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "image": "/media/a.png",
+                  "text": "The sample image"
+                }
+              ]
             }
           ],
           "type": "prose"
@@ -7006,7 +9442,7 @@
               "links": [
                 {
                   "href": "#home",
-                  "icon": "⌂",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
                   "label": "Home"
                 },
                 {
@@ -9134,6 +11570,799 @@
           "title": "Builds",
           "type": "glance",
           "value": "4 running"
+        },
+        {
+          "cols": 60,
+          "cursor": {
+            "col": 11,
+            "row": 8
+          },
+          "fallback": {
+            "subtitle": "~/blocks $",
+            "title": "Shell"
+          },
+          "history": [
+            {
+              "runs": [
+                {
+                  "text": "Last login: Sat Dec  5 09:12 on ttys001"
+                }
+              ]
+            }
+          ],
+          "id": "term",
+          "input": "type",
+          "rows": [
+            {
+              "runs": [
+                {
+                  "bold": true,
+                  "fg": 4,
+                  "text": "~/blocks "
+                },
+                {
+                  "text": "$ ls --color"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 0,
+                  "text": "black "
+                },
+                {
+                  "fg": 1,
+                  "text": "red "
+                },
+                {
+                  "fg": 2,
+                  "text": "green "
+                },
+                {
+                  "fg": 3,
+                  "text": "yellow "
+                },
+                {
+                  "fg": 4,
+                  "text": "blue "
+                },
+                {
+                  "fg": 5,
+                  "text": "magenta "
+                },
+                {
+                  "fg": 6,
+                  "text": "cyan "
+                },
+                {
+                  "fg": 7,
+                  "text": "white "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 8,
+                  "text": "black "
+                },
+                {
+                  "fg": 9,
+                  "text": "red "
+                },
+                {
+                  "fg": 10,
+                  "text": "green "
+                },
+                {
+                  "fg": 11,
+                  "text": "yellow "
+                },
+                {
+                  "fg": 12,
+                  "text": "blue "
+                },
+                {
+                  "fg": 13,
+                  "text": "magenta "
+                },
+                {
+                  "fg": 14,
+                  "text": "cyan "
+                },
+                {
+                  "fg": 15,
+                  "text": "white "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bold": true,
+                  "text": "bold"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "italic": true,
+                  "text": "italic"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "underline",
+                  "underline": true
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "inverse": true,
+                  "text": "inverse"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bg": 16,
+                  "text": " "
+                },
+                {
+                  "bg": 20,
+                  "text": " "
+                },
+                {
+                  "bg": 24,
+                  "text": " "
+                },
+                {
+                  "bg": 28,
+                  "text": " "
+                },
+                {
+                  "bg": 32,
+                  "text": " "
+                },
+                {
+                  "bg": 36,
+                  "text": " "
+                },
+                {
+                  "bg": 40,
+                  "text": " "
+                },
+                {
+                  "bg": 44,
+                  "text": " "
+                },
+                {
+                  "bg": 48,
+                  "text": " "
+                },
+                {
+                  "bg": 52,
+                  "text": " "
+                },
+                {
+                  "bg": 56,
+                  "text": " "
+                },
+                {
+                  "bg": 60,
+                  "text": " "
+                },
+                {
+                  "bg": 64,
+                  "text": " "
+                },
+                {
+                  "bg": 68,
+                  "text": " "
+                },
+                {
+                  "bg": 72,
+                  "text": " "
+                },
+                {
+                  "bg": 76,
+                  "text": " "
+                },
+                {
+                  "bg": 80,
+                  "text": " "
+                },
+                {
+                  "bg": 84,
+                  "text": " "
+                },
+                {
+                  "bg": 88,
+                  "text": " "
+                },
+                {
+                  "bg": 92,
+                  "text": " "
+                },
+                {
+                  "bg": 96,
+                  "text": " "
+                },
+                {
+                  "bg": 100,
+                  "text": " "
+                },
+                {
+                  "bg": 104,
+                  "text": " "
+                },
+                {
+                  "bg": 108,
+                  "text": " "
+                },
+                {
+                  "bg": 112,
+                  "text": " "
+                },
+                {
+                  "bg": 116,
+                  "text": " "
+                },
+                {
+                  "bg": 120,
+                  "text": " "
+                },
+                {
+                  "bg": 124,
+                  "text": " "
+                },
+                {
+                  "bg": 128,
+                  "text": " "
+                },
+                {
+                  "bg": 132,
+                  "text": " "
+                },
+                {
+                  "bg": 136,
+                  "text": " "
+                },
+                {
+                  "bg": 140,
+                  "text": " "
+                },
+                {
+                  "bg": 144,
+                  "text": " "
+                },
+                {
+                  "bg": 148,
+                  "text": " "
+                },
+                {
+                  "bg": 152,
+                  "text": " "
+                },
+                {
+                  "bg": 156,
+                  "text": " "
+                },
+                {
+                  "bg": 160,
+                  "text": " "
+                },
+                {
+                  "bg": 164,
+                  "text": " "
+                },
+                {
+                  "bg": 168,
+                  "text": " "
+                },
+                {
+                  "bg": 172,
+                  "text": " "
+                },
+                {
+                  "bg": 176,
+                  "text": " "
+                },
+                {
+                  "bg": 180,
+                  "text": " "
+                },
+                {
+                  "bg": 184,
+                  "text": " "
+                },
+                {
+                  "bg": 188,
+                  "text": " "
+                },
+                {
+                  "bg": 192,
+                  "text": " "
+                },
+                {
+                  "bg": 196,
+                  "text": " "
+                },
+                {
+                  "bg": 200,
+                  "text": " "
+                },
+                {
+                  "bg": 204,
+                  "text": " "
+                },
+                {
+                  "bg": 208,
+                  "text": " "
+                },
+                {
+                  "bg": 212,
+                  "text": " "
+                },
+                {
+                  "bg": 216,
+                  "text": " "
+                },
+                {
+                  "bg": 220,
+                  "text": " "
+                },
+                {
+                  "bg": 224,
+                  "text": " "
+                },
+                {
+                  "bg": 228,
+                  "text": " "
+                },
+                {
+                  "bg": 232,
+                  "text": " "
+                },
+                {
+                  "bg": 236,
+                  "text": " "
+                },
+                {
+                  "bg": 240,
+                  "text": " "
+                },
+                {
+                  "bg": 244,
+                  "text": " "
+                },
+                {
+                  "bg": 248,
+                  "text": " "
+                },
+                {
+                  "bg": 252,
+                  "text": " "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bg": [
+                    0,
+                    128,
+                    255
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    21,
+                    128,
+                    234
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    42,
+                    128,
+                    213
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    63,
+                    128,
+                    192
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    84,
+                    128,
+                    171
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    105,
+                    128,
+                    150
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    126,
+                    128,
+                    129
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    147,
+                    128,
+                    108
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    168,
+                    128,
+                    87
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    189,
+                    128,
+                    66
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    210,
+                    128,
+                    45
+                  ],
+                  "text": "  "
+                },
+                {
+                  "bg": [
+                    231,
+                    128,
+                    24
+                  ],
+                  "text": "  "
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "│"
+                },
+                {
+                  "cells": 6,
+                  "text": "日本語"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "cells": 4,
+                  "text": "한글"
+                },
+                {
+                  "text": "│"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "docs: "
+                },
+                {
+                  "fg": 4,
+                  "link": "https://github.com/jirathip-dev/blocks",
+                  "text": "github.com/jirathip-dev/blocks",
+                  "underline": true
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "bold": true,
+                  "fg": 4,
+                  "text": "~/blocks "
+                },
+                {
+                  "text": "$ "
+                }
+              ]
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            },
+            {
+              "runs": []
+            }
+          ],
+          "title": "Shell",
+          "type": "terminal"
+        },
+        {
+          "cols": 48,
+          "cursor": {
+            "col": 0,
+            "hidden": true,
+            "row": 11
+          },
+          "earlier": {
+            "action": "earlier",
+            "cursor": "1200"
+          },
+          "fallback": {
+            "subtitle": "    Finished dev profile in 4.2s",
+            "title": "Agent: build"
+          },
+          "history": [
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-0 v0.0.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-1 v0.1.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-2 v0.2.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-3 v0.3.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-4 v0.4.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-5 v0.5.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-6 v0.6.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-7 v0.7.0"
+                }
+              ]
+            }
+          ],
+          "id": "watch",
+          "rows": [
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-8 v0.8.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-9 v0.9.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-10 v0.10.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-11 v0.11.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-12 v0.12.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-13 v0.13.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-14 v0.14.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 3,
+                  "text": "     warning "
+                },
+                {
+                  "text": "crate-15 v0.15.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-16 v0.16.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-17 v0.17.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "   Compiling "
+                },
+                {
+                  "text": "crate-18 v0.18.0"
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "fg": 2,
+                  "text": "    Finished "
+                },
+                {
+                  "text": "dev profile in 4.2s"
+                }
+              ]
+            }
+          ],
+          "title": "Agent: build",
+          "type": "terminal"
         }
       ],
       "fallback": {
@@ -9630,7 +12859,7 @@
     "faults": [
       {
         "fault": "unknown",
-        "kind": "terminal"
+        "kind": "shell"
       },
       {
         "fault": "unknown",
@@ -9669,7 +12898,7 @@
         {
           "id": "terminal",
           "lines": [],
-          "type": "terminal"
+          "type": "shell"
         },
         {
           "id": "workflow",

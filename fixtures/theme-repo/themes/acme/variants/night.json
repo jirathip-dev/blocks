@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "brand": "acme",
+  "label": "Acme night",
+  "colours": {
+    "dark": {
+      "--l": "#9ad1ff",
+      "--fk-l": "#9ad1ff"
+    }
+  },
+  "radius": 0.5
+}

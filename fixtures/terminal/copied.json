@@ -1,0 +1,94 @@
+{
+  "why": "from one place to another, row by row: trailing blanks dropped, rows joined by a newline; a wide character is in its column",
+  "rows": [
+    {
+      "runs": [
+        {
+          "text": "ab"
+        },
+        {
+          "text": "cd  ",
+          "fg": 1
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "text": "│"
+        },
+        {
+          "text": "日本",
+          "cells": 4
+        },
+        {
+          "text": "│"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "text": "xyz   "
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "from": {
+        "row": 0,
+        "col": 1
+      },
+      "to": {
+        "row": 0,
+        "col": 3
+      },
+      "out": "bc"
+    },
+    {
+      "from": {
+        "row": 0,
+        "col": 2
+      },
+      "to": {
+        "row": 2,
+        "col": 2
+      },
+      "out": "cd\n│日本│\nxy"
+    },
+    {
+      "from": {
+        "row": 2,
+        "col": 2
+      },
+      "to": {
+        "row": 0,
+        "col": 2
+      },
+      "out": "cd\n│日本│\nxy"
+    },
+    {
+      "from": {
+        "row": 1,
+        "col": 3
+      },
+      "to": {
+        "row": 1,
+        "col": 6
+      },
+      "out": "本│"
+    },
+    {
+      "from": {
+        "row": 2,
+        "col": 0
+      },
+      "to": {
+        "row": 2,
+        "col": 99
+      },
+      "out": "xyz"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ function badge(b: SideBadge | null | undefined): HTMLElement[] {
 }
 
 const icon = (l: SideLink | SideItem) => {
+  if (l.image) return hidden(Object.assign(el("img", "sdi"), { src: l.image, alt: "" }));
   const [g, initials] = sideIcon(l);
   return hidden(h("i", initials ? "sdi av" : "sdi", g));
 };

@@ -13,6 +13,10 @@ export declare const rules: {
         mono: string;
         serif: string;
     };
+    figures: {
+        default: string;
+        tabular: string;
+    };
     surface: {
         glass: string;
         dashed: string;
@@ -40,6 +44,7 @@ export declare const curves: {
     standard: string;
     calm: string;
     bouncy: string;
+    spring: string;
 };
 export declare const cases: {
     "as-is": string;
@@ -70,4 +75,5 @@ export type Scale = Axes & {
     easing?: keyof typeof curves;
     labels?: Record<string, Label>;
 };
+export declare const termColours: readonly string[];
 export {};

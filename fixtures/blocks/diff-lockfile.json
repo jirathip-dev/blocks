@@ -1,0 +1,17 @@
+{
+  "type": "diff",
+  "id": "lockfile",
+  "file": "Cargo.lock",
+  "hunks": [
+    {
+      "at": "@@ -1 +1 @@",
+      "lines": [
+        "-a",
+        "+b"
+      ]
+    }
+  ],
+  "added": 1,
+  "removed": 1,
+  "trimmed": "lockfile"
+}

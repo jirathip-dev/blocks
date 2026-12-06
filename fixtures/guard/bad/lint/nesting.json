@@ -1,0 +1,31 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Runs",
+  "blocks": [
+    {
+      "type": "card",
+      "id": "run",
+      "title": "Build",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "step",
+          "title": "Test",
+          "subtitle": "passed"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "wrap",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "note",
+          "markdown": "Runs from the last day."
+        }
+      ]
+    }
+  ]
+}

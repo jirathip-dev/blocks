@@ -14,6 +14,7 @@ mod catalog_size;
 mod clipped_text;
 mod console;
 mod contrast;
+mod dead_control;
 mod depth;
 mod destructive_unconfirmed;
 mod dropped;
@@ -21,18 +22,26 @@ mod empty_state;
 mod error_screen;
 mod fault;
 mod fixed_width;
+mod format_mixed;
 mod frame_budget;
 mod glance_heavy;
+mod handlers_unlisted;
+mod hatch_grew;
 mod island_unsized;
 mod label_empty;
 mod label_long;
 mod label_twice;
 mod level_blocks;
+mod menu_nested;
 mod motion;
+mod nav_depth;
+mod nesting;
 mod no_name;
 mod no_size;
 mod overflow;
 mod overlap;
+mod overlay_stack;
+mod placeholder;
 mod primary_twice;
 mod private_selector;
 mod raw_colour;
@@ -43,6 +52,8 @@ mod summary_long;
 mod tap_empty;
 mod tap_target;
 mod text_wall;
+mod theme_stale;
+mod theme_unpinned;
 mod title_long;
 mod tree;
 mod truncated;
@@ -72,6 +83,7 @@ pub static RULES: &[&Rule] = &[
     &clipped_text::RULE,
     &console::RULE,
     &contrast::RULE,
+    &dead_control::RULE,
     &depth::RULE,
     &destructive_unconfirmed::RULE,
     &dropped::RULE,
@@ -79,18 +91,26 @@ pub static RULES: &[&Rule] = &[
     &error_screen::RULE,
     &fault::RULE,
     &fixed_width::RULE,
+    &format_mixed::RULE,
     &frame_budget::RULE,
     &glance_heavy::RULE,
+    &handlers_unlisted::RULE,
+    &hatch_grew::RULE,
     &island_unsized::RULE,
     &label_empty::RULE,
     &label_long::RULE,
     &label_twice::RULE,
     &level_blocks::RULE,
+    &menu_nested::RULE,
     &motion::RULE,
+    &nav_depth::RULE,
+    &nesting::RULE,
     &no_name::RULE,
     &no_size::RULE,
     &overflow::RULE,
     &overlap::RULE,
+    &overlay_stack::RULE,
+    &placeholder::RULE,
     &primary_twice::RULE,
     &private_selector::RULE,
     &raw_colour::RULE,
@@ -101,6 +121,8 @@ pub static RULES: &[&Rule] = &[
     &tap_empty::RULE,
     &tap_target::RULE,
     &text_wall::RULE,
+    &theme_stale::RULE,
+    &theme_unpinned::RULE,
     &title_long::RULE,
     &tree::RULE,
     &truncated::RULE,
@@ -122,16 +144,23 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     catalog_media::check,
     catalog_open::check,
     catalog_size::check,
+    dead_control::check,
     depth::check,
     destructive_unconfirmed::check,
     empty_state::check,
     fault::check,
+    format_mixed::check,
     glance_heavy::check,
     island_unsized::check,
     label_empty::check,
     label_long::check,
     label_twice::check,
     level_blocks::check,
+    menu_nested::check,
+    nav_depth::check,
+    nesting::check,
+    overlay_stack::check,
+    placeholder::check,
     primary_twice::check,
     stream_no_id::check,
     summary_long::check,

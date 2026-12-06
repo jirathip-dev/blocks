@@ -1,9 +1,28 @@
 use serde_json::Value;
 
-use crate::site::write::{list, shown, W};
+use crate::site::write::{get, list, shown, W};
 
 pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     let value = shown(x.get("value"));
+    if let Some(all) = crate::kind::segments(x) {
+        let label = get(x, "label").or_else(|| get(x, "name")).unwrap_or_default();
+        w.open("span", "sg", &[]);
+        w.open("span", "sgt", &[("role", "radiogroup"), ("aria-label", label)]);
+        for o in &all {
+            let mut at = attrs.to_vec();
+            at.extend([("type", "radio"), ("value", o.as_str())]);
+            if *o == value {
+                at.push(("checked", ""));
+            }
+            w.open("label", "", &[]);
+            w.open("input", "", &at);
+            w.el("span", "", o);
+            w.close("label");
+        }
+        w.close("span");
+        w.close("span");
+        return;
+    }
     w.open("select", "", attrs);
     let mut seen: Vec<String> = vec![];
     for o in std::iter::once(x.get("value")).chain(list(x, "options").iter().map(Some)) {

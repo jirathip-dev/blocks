@@ -245,7 +245,8 @@
               "boxplot",
               "heat",
               "plot",
-              "glance"
+              "glance",
+              "terminal"
             ]
           },
           "type": "string"
@@ -489,7 +490,7 @@
         },
         {
           "$ref": "#/$defs/Form",
-          "description": "Settings as fields: the form kind under its settings name.",
+          "description": "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only.",
           "properties": {
             "type": {
               "const": "config",
@@ -931,6 +932,19 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/Terminal",
+          "properties": {
+            "type": {
+              "const": "terminal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
           "$ref": "#/$defs/AppBlock"
         }
       ],
@@ -1149,7 +1163,7 @@
     },
     "Card": {
       "additionalProperties": true,
-      "description": "A card: an ask, a run, a config or a proposal.",
+      "description": "A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -1182,6 +1196,12 @@
         "color": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -1321,6 +1341,22 @@
         }
       ],
       "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, or a toned label; a missing cell is blank."
+    },
+    "CellAlign": {
+      "anyOf": [
+        {
+          "enum": [
+            "auto",
+            "start",
+            "center",
+            "end"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Chart": {
       "additionalProperties": true,
@@ -1573,7 +1609,7 @@
     },
     "Choice": {
       "additionalProperties": true,
-      "description": "A question with options, a free answer and a default.",
+      "description": "A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.",
       "properties": {
         "action": {
           "type": "string"
@@ -1617,6 +1653,12 @@
           ]
         },
         "recommended": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selected": {
           "type": [
             "string",
             "null"
@@ -1669,7 +1711,7 @@
       "type": "object"
     },
     "ChoiceOption": {
-      "description": "One answer of a choice.",
+      "description": "One answer of a choice; `src` is its picture.",
       "properties": {
         "confirm": {
           "anyOf": [
@@ -1683,6 +1725,12 @@
         },
         "label": {
           "type": "string"
+        },
+        "src": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "value": {
           "type": "string"
@@ -1984,6 +2032,21 @@
       ],
       "type": "object"
     },
+    "CursorShape": {
+      "anyOf": [
+        {
+          "enum": [
+            "block",
+            "bar",
+            "underline"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "DaySpan": {
       "description": "What a move, a stretch or a draw gives: the bar's `id` for the first two, the `row` for a draw.",
       "properties": {
@@ -2074,10 +2137,30 @@
     },
     "Diff": {
       "additionalProperties": true,
-      "description": "A file's diff.",
+      "description": "A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.",
       "properties": {
+        "added": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "file": {
           "type": "string"
+        },
+        "folded": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "hunks": {
           "items": {
@@ -2091,10 +2174,28 @@
             "null"
           ]
         },
+        "removed": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "show": {
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiffStatus"
             },
             {
               "type": "null"
@@ -2106,6 +2207,16 @@
             "string",
             "null"
           ]
+        },
+        "trimmed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiffTrim"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -2113,6 +2224,38 @@
         "hunks"
       ],
       "type": "object"
+    },
+    "DiffStatus": {
+      "anyOf": [
+        {
+          "enum": [
+            "modified",
+            "added",
+            "deleted",
+            "renamed",
+            "binary"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "DiffTrim": {
+      "anyOf": [
+        {
+          "enum": [
+            "lockfile",
+            "generated",
+            "too-big"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Editor": {
       "additionalProperties": true,
@@ -2841,12 +2984,22 @@
     },
     "Form": {
       "additionalProperties": true,
-      "description": "A form of fields; also the `config` kind.",
+      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).",
       "properties": {
         "action": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "beside": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Act"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "fields": {
@@ -2858,6 +3011,12 @@
         "id": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "live": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -3546,7 +3705,7 @@
       "type": "object"
     },
     "Hunk": {
-      "description": "One hunk of a diff.",
+      "description": "One hunk of a diff: its `@@` line, its lines, and the old and new line numbers it starts at.",
       "properties": {
         "at": {
           "type": "string"
@@ -3556,6 +3715,22 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "new": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "old": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
         }
       },
       "required": [
@@ -4053,6 +4228,14 @@
         }
       },
       "type": "object"
+    },
+    "KeyFrom": {
+      "description": "Where a key press comes from: the keyboard, or the button of that name in a terminal's keys row.",
+      "enum": [
+        "keyboard",
+        "row"
+      ],
+      "type": "string"
     },
     "KeyState": {
       "description": "A key as the server holds it: current (rev only), the ops since the rev sent, the whole screen, or gone.",
@@ -5290,6 +5473,19 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/Paint",
+          "properties": {
+            "op": {
+              "const": "paint",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
           "properties": {
             "count": {
               "format": "uint64",
@@ -5539,6 +5735,80 @@
       ],
       "type": "object"
     },
+    "Paint": {
+      "description": "What changed in a terminal: rows that left the top, a new size, changed rows and the cursor.",
+      "properties": {
+        "cursor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermCursor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drop": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/PaintRow"
+          },
+          "type": "array"
+        },
+        "scrolled": {
+          "items": {
+            "$ref": "#/$defs/TermRow"
+          },
+          "type": "array"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermSize"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PaintRow": {
+      "description": "A row of the grid by its index, with its new runs.",
+      "properties": {
+        "at": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/TermRun"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "at",
+        "runs"
+      ],
+      "type": "object"
+    },
     "Part": {
       "description": "One part of a prose tree.",
       "oneOf": [
@@ -5589,6 +5859,15 @@
         },
         {
           "properties": {
+            "depth": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
             "items": {
               "items": {
                 "items": {
@@ -5604,6 +5883,14 @@
             "part": {
               "const": "list",
               "type": "string"
+            },
+            "start": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
             }
           },
           "required": [
@@ -5634,6 +5921,14 @@
         },
         {
           "properties": {
+            "fold": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
             "lang": {
               "type": [
                 "string",
@@ -5663,6 +5958,47 @@
           },
           "required": [
             "part"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "align": {
+              "items": {
+                "$ref": "#/$defs/CellAlign"
+              },
+              "type": "array"
+            },
+            "head": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/Span"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "part": {
+              "const": "table",
+              "type": "string"
+            },
+            "rows": {
+              "items": {
+                "items": {
+                  "items": {
+                    "$ref": "#/$defs/Span"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "part",
+            "head",
+            "rows"
           ],
           "type": "object"
         }
@@ -5744,8 +6080,18 @@
     },
     "PickerField": {
       "additionalProperties": true,
-      "description": "One of a list of options.",
+      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control.",
       "properties": {
+        "as": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PickerLook"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -5833,9 +6179,29 @@
       ],
       "type": "object"
     },
+    "PickerLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "dropdown",
+            "segmented"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Plan": {
-      "description": "What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`.",
+      "description": "What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.",
       "properties": {
+        "banner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "out": {
           "type": "string"
         },
@@ -5844,6 +6210,16 @@
             "$ref": "#/$defs/PlanRun"
           },
           "type": "array"
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanTheme"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -5852,9 +6228,34 @@
       ],
       "type": "object"
     },
-    "PlanRun": {
-      "description": "One screen drawn at one size with the app's CSS, scripts and kinds; the probes run when `probes` is set.",
+    "PlanClock": {
+      "description": "The fixed time a run is drawn at: `now` (ISO 8601) when the screen is drawn, then `elapsed` ms run on its clock before the first step; never the wall clock.",
       "properties": {
+        "elapsed": {
+          "default": 0,
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "now": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "now"
+      ],
+      "type": "object"
+    },
+    "PlanRun": {
+      "description": "One screen drawn at one size with the app's CSS, scripts and kinds at the run's fixed `clock`; the probes run when `probes` is set.",
+      "properties": {
+        "clock": {
+          "$ref": "#/$defs/PlanClock",
+          "default": {
+            "elapsed": 0,
+            "now": "2026-01-01T09:00:00Z"
+          }
+        },
         "css": {
           "items": {
             "type": "string"
@@ -5901,6 +6302,22 @@
         "kinds",
         "steps",
         "probes"
+      ],
+      "type": "object"
+    },
+    "PlanTheme": {
+      "description": "The pinned theme a plan's harness wears: its `tokens.css` and its resolved JSON, two files the command wrote.",
+      "properties": {
+        "css": {
+          "type": "string"
+        },
+        "json": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "css",
+        "json"
       ],
       "type": "object"
     },
@@ -6105,7 +6522,7 @@
     },
     "Prose": {
       "additionalProperties": true,
-      "description": "Text as a tree of headings, paragraphs, lists, quotes and code.",
+      "description": "Text as a tree of headings, paragraphs, lists, quotes, code and tables.",
       "properties": {
         "id": {
           "type": [
@@ -6862,7 +7279,7 @@
     },
     "Screen": {
       "additionalProperties": true,
-      "description": "A whole screen.",
+      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; the Swift views and the desktop draw the title and actions and leave Back to the host app.",
       "properties": {
         "actions": {
           "items": {
@@ -7264,13 +7681,23 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks.",
+      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.",
       "properties": {
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
           },
           "type": "array"
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "footer": {
           "type": [
@@ -7309,6 +7736,18 @@
       },
       "required": [
         "blocks"
+      ],
+      "type": "object"
+    },
+    "SectionFold": {
+      "description": "A section that folds: whether the screen draws it open; a tap on its header sends `fold` with the other state.",
+      "properties": {
+        "open": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "open"
       ],
       "type": "object"
     },
@@ -7555,6 +7994,12 @@
             "null"
           ]
         },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "label": {
           "type": "string"
         },
@@ -7571,7 +8016,7 @@
       "type": "object"
     },
     "SideLink": {
-      "description": "A sidebar link: its label, page, glyph icon, badge and whether it is the current page.",
+      "description": "A sidebar link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -7593,6 +8038,12 @@
           "type": "string"
         },
         "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
           "type": [
             "string",
             "null"
@@ -7810,9 +8261,21 @@
             "null"
           ]
         },
+        "check": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "code": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -7825,6 +8288,12 @@
         "link": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "strike": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -7943,7 +8412,7 @@
       "type": "object"
     },
     "Step": {
-      "description": "One scripted input: by block id, a stream frame arriving, an action answered, or a shot.",
+      "description": "One scripted input: by block id, a stream frame arriving, an action answered, the clock moved, or a shot.",
       "oneOf": [
         {
           "additionalProperties": false,
@@ -7960,12 +8429,36 @@
         {
           "additionalProperties": false,
           "properties": {
+            "key": {
+              "$ref": "#/$defs/StepKey"
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
             "type": {
               "$ref": "#/$defs/StepType"
             }
           },
           "required": [
             "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "paste": {
+              "$ref": "#/$defs/StepPaste"
+            }
+          },
+          "required": [
+            "paste"
           ],
           "type": "object"
         },
@@ -8064,8 +8557,34 @@
             "slide"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "clock": {
+              "$ref": "#/$defs/StepClock"
+            }
+          },
+          "required": [
+            "clock"
+          ],
+          "type": "object"
         }
       ]
+    },
+    "StepClock": {
+      "description": "The snapshot clock moved forward by `ms`: due timers fire and the drawn time moves with it.",
+      "properties": {
+        "ms": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ms"
+      ],
+      "type": "object"
     },
     "StepFile": {
       "description": "A file picked in an upload field: its name, its size in bytes, its media type and what the handler does.",
@@ -8120,15 +8639,89 @@
       ],
       "type": "object"
     },
-    "StepOn": {
-      "description": "The block a tap or a scroll goes to.",
+    "StepKey": {
+      "description": "A key pressed on whatever has focus (`ArrowDown`, `Escape`, one character), or with `id` in that terminal (a name of `TermKey::NAMED`) with its modifiers.",
       "properties": {
+        "alt": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ctrl": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "shift": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "via": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KeyFrom"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
+    "StepOn": {
+      "description": "The block a tap or a scroll goes to; with `menu`, that block's menu button of this name; with `entry` too, the entry of this label in that menu.",
+      "properties": {
+        "entry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "id": {
           "type": "string"
+        },
+        "menu": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
         "id"
+      ],
+      "type": "object"
+    },
+    "StepPaste": {
+      "description": "Text pasted into a block, as the platform's paste hands it over.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
       ],
       "type": "object"
     },
@@ -8190,7 +8783,7 @@
     },
     "Steps": {
       "additionalProperties": true,
-      "description": "A stepper of named steps with its current one, or progress bars.",
+      "description": "A stepper of named steps with its current one, or progress bars; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper).",
       "properties": {
         "bars": {
           "items": {
@@ -8248,6 +8841,16 @@
             "null"
           ]
         },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StepsStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "title": {
           "type": [
             "string",
@@ -8256,6 +8859,20 @@
         }
       },
       "type": "object"
+    },
+    "StepsStyle": {
+      "anyOf": [
+        {
+          "enum": [
+            "stepper",
+            "dots"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Submit": {
       "description": "A form's or a sheet's submit button.",
@@ -8603,6 +9220,376 @@
       "required": [
         "min",
         "max"
+      ],
+      "type": "object"
+    },
+    "TermColour": {
+      "anyOf": [
+        {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ],
+      "description": "A colour: a palette index (0 to 15 the named colours, up to 255 the xterm palette) or `[r, g, b]`."
+    },
+    "TermCursor": {
+      "description": "Where the cursor is, from 0, how it is drawn, and whether it is.",
+      "properties": {
+        "col": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hidden": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "row": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CursorShape"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "row",
+        "col"
+      ],
+      "type": "object"
+    },
+    "TermEvent": {
+      "description": "One thing done in a terminal; its `input` action carries them in order as `values.events`.",
+      "oneOf": [
+        {
+          "properties": {
+            "on": {
+              "const": "text",
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "on",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/TermKey",
+          "properties": {
+            "on": {
+              "const": "key",
+              "type": "string"
+            }
+          },
+          "required": [
+            "on"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "on": {
+              "const": "paste",
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "on",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "cols": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "on": {
+              "const": "resize",
+              "type": "string"
+            },
+            "rows": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "on",
+            "cols",
+            "rows"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "on": {
+              "const": "focus",
+              "type": "string"
+            }
+          },
+          "required": [
+            "on"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "on": {
+              "const": "blur",
+              "type": "string"
+            }
+          },
+          "required": [
+            "on"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TermKey": {
+      "description": "A key that is no text: a name of `TermKey::NAMED` or one character, with the modifiers held.",
+      "properties": {
+        "alt": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ctrl": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "shift": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
+    "TermRow": {
+      "description": "One row of the grid, left to right; no runs is a blank row.",
+      "properties": {
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/TermRun"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "runs"
+      ],
+      "type": "object"
+    },
+    "TermRun": {
+      "description": "Cells of one row that share a pen; `cells` is their width when it is not one per character.",
+      "properties": {
+        "bg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermColour"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bold": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cells": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TermColour"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inverse": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "italic": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "link": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "underline": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "TermSize": {
+      "description": "The grid's size in cells.",
+      "properties": {
+        "cols": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rows": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cols",
+        "rows"
+      ],
+      "type": "object"
+    },
+    "Terminal": {
+      "additionalProperties": true,
+      "description": "A live terminal: a grid of styled rows its source keeps, a cursor, and what is typed sent as one action.",
+      "properties": {
+        "cols": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cursor": {
+          "$ref": "#/$defs/TermCursor"
+        },
+        "earlier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Page"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/TermRow"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/TermRow"
+          },
+          "type": "array"
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "cols",
+        "rows",
+        "cursor"
       ],
       "type": "object"
     },
@@ -9541,7 +10528,7 @@
     },
     "UploadField": {
       "additionalProperties": true,
-      "description": "Files or photos: each picked file goes to the app's file handler, and the field sends their ids.",
+      "description": "Files or photos: each picked file goes to the app's file handler, and the field sends their ids; `style` \"photo\" draws one take-photo button that opens the camera and then shows the photo with retake and remove (the desktop and `SwiftUI` renderers draw the normal upload field).",
       "properties": {
         "accept": {
           "items": {
@@ -9637,6 +10624,16 @@
             }
           ]
         },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UploadStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "was": {
           "type": [
             "string",
@@ -9648,6 +10645,20 @@
         "name"
       ],
       "type": "object"
+    },
+    "UploadStyle": {
+      "anyOf": [
+        {
+          "enum": [
+            "files",
+            "photo"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Via": {
       "description": "How a scripted gesture comes in: a pointer, the keys, or a named accessibility action.",

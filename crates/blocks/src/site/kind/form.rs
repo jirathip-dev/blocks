@@ -24,8 +24,18 @@ pub(super) fn form_of(w: &mut W<'_>, b: &Value, cls: &str, bar: bool) {
         crate::site::field::field(w, x, tie);
     }
     if let (Some(s), Some(f)) = (submit, f) {
-        if bar {
-            w.open("div", "bar", &[]);
+        let beside = b.get("beside").filter(|a| a.is_object());
+        let foot = match (bar, beside.is_some()) {
+            (true, true) => "bar foot",
+            (true, false) => "bar",
+            (false, true) => "foot",
+            (false, false) => "",
+        };
+        if !foot.is_empty() {
+            w.open("div", foot, &[]);
+        }
+        if let Some(a) = beside {
+            w.act(a, if get(a, "tone") == Some("bad") { "bad" } else { "" }, None, &[]);
         }
         let off: &[(&str, &str)] = if bar && on(s, "off") { &[("disabled", "")] } else { &[] };
         w.btn(
@@ -35,7 +45,7 @@ pub(super) fn form_of(w: &mut W<'_>, b: &Value, cls: &str, bar: bool) {
             off,
             None,
         );
-        if bar {
+        if !foot.is_empty() {
             w.close("div");
         }
     }

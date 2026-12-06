@@ -117,15 +117,46 @@ pub struct Known {
     pub at: String,
 }
 
-/// A fixture's known errors, written only by `tighten`, with the guard version it was written at.
+/// An escape hatch: a block the guard sees only the fallback of, an island, a web view or one of the app's own kinds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Hatch {
+    Island,
+    Web,
+    App,
+}
+
+impl Hatch {
+    /// Its name in a baseline and a finding.
+    pub fn name(self) -> &'static str {
+        match self {
+            Hatch::Island => "island",
+            Hatch::Web => "web",
+            Hatch::App => "app",
+        }
+    }
+}
+
+/// One escape hatch a baseline holds, by its block, with why it is there: one new since base needs the reason.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Opened {
+    pub at: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<Reason>,
+}
+
+/// A fixture's known errors and escape hatches by type, written by `tighten` (a hatch's reason by hand), with the guard version it was written at.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Baseline {
     pub guard: u16,
     pub known: Vec<Known>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub hatches: BTreeMap<Hatch, Vec<Opened>>,
 }
 
-/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer and the skill's examples.
+/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer, the skill's examples, the host's action handlers and the app's own placeholder words.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Config {
@@ -137,17 +168,50 @@ pub struct Config {
     pub inputs: Vec<String>,
     pub answer: Option<Vec<String>>,
     pub examples: Vec<String>,
+    pub theme: super::Theme,
+    pub handlers: Option<Vec<String>>,
+    pub placeholders: Vec<String>,
 }
 
-/// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`.
+/// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Plan {
     pub out: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub theme: Option<PlanTheme>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub banner: Option<String>,
     pub runs: Vec<Run>,
 }
 
-/// One screen drawn at one size with the app's CSS, scripts and kinds; the probes run when `probes` is set.
+/// The pinned theme a plan's harness wears: its `tokens.css` and its resolved JSON, two files the command wrote.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct PlanTheme {
+    pub css: String,
+    pub json: String,
+}
+
+/// The fixed time a run is drawn at: `now` (ISO 8601) when the screen is drawn, then `elapsed` ms run on its clock before the first step; never the wall clock.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct PlanClock {
+    pub now: String,
+    #[serde(default)]
+    pub elapsed: u64,
+}
+
+impl Default for PlanClock {
+    fn default() -> Self {
+        Self {
+            now: "2026-01-01T09:00:00Z".into(),
+            elapsed: 0,
+        }
+    }
+}
+
+/// One screen drawn at one size with the app's CSS, scripts and kinds at the run's fixed `clock`; the probes run when `probes` is set.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "PlanRun"))]
 pub struct Run {
@@ -159,21 +223,25 @@ pub struct Run {
     pub kinds: Vec<String>,
     pub steps: Vec<Step>,
     pub probes: bool,
+    #[serde(default)]
+    pub clock: PlanClock,
 }
 
-/// What an app holds against its findings, by fixture name: ignores, baselines, and in a PR base's baselines and fixtures.
+/// What an app holds against its findings, by fixture name: ignores, baselines, and in a PR base's baselines, fixtures and their escape hatches.
 #[derive(Clone, Debug, Default)]
 pub struct Held {
     pub ignores: BTreeMap<String, Vec<Ignore>>,
     pub baselines: BTreeMap<String, Baseline>,
     pub base: Option<BTreeMap<String, Baseline>>,
     pub on_base: BTreeSet<String>,
+    pub hatched: BTreeMap<String, Vec<(Hatch, String)>>,
 }
 
-/// The fixtures judged, name to path, what was not judged with why, and whether a harness drew them.
+/// The fixtures judged, name to path, each one's escape hatches, what was not judged with why, and whether a harness drew them.
 #[derive(Clone, Debug, Default)]
 pub struct Scope {
     pub fixtures: BTreeMap<String, String>,
+    pub hatches: BTreeMap<String, Vec<(Hatch, String)>>,
     pub skipped: Vec<String>,
     pub rendered: bool,
 }

@@ -10,7 +10,7 @@ kinds! {
     row { Row(Row) = "row" }
     card { Card(Card) = "card" }
     choice { Choice(Choice) = "choice" }
-    form { Form(Form) = "form", #[doc = "Settings as fields: the form kind under its settings name."] Config(Form) = "config" }
+    form { Form(Form) = "form", #[doc = "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only."] Config(Form) = "config" }
     secret { Secret(Secret) = "secret" }
     run { Run(Run) = "run" }
     button { Button(Button) = "button" }
@@ -44,4 +44,5 @@ kinds! {
     heat { Heat(Heat) = "heat" }
     plot { Plot(Plot) = "plot" }
     glance { Glance(Glance) = "glance" }
+    terminal { Terminal(Terminal) = "terminal" }
 }

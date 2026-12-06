@@ -1,0 +1,5207 @@
+{
+  "blocks": [
+    {
+      "id": "threads-0",
+      "rows": [
+        {
+          "id": "thread-1-0",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-0",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-0",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-1",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-2",
+      "rows": [
+        {
+          "id": "thread-1-2",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-2",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-2",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-3",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-4",
+      "rows": [
+        {
+          "id": "thread-1-4",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-4",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-4",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-5",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-6",
+      "rows": [
+        {
+          "id": "thread-1-6",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-6",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-6",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-7",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-8",
+      "rows": [
+        {
+          "id": "thread-1-8",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-8",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-8",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-9",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-10",
+      "rows": [
+        {
+          "id": "thread-1-10",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-10",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-10",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-11",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-12",
+      "rows": [
+        {
+          "id": "thread-1-12",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-12",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-12",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-13",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-14",
+      "rows": [
+        {
+          "id": "thread-1-14",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-14",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-14",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-15",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-16",
+      "rows": [
+        {
+          "id": "thread-1-16",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-16",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-16",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-17",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-18",
+      "rows": [
+        {
+          "id": "thread-1-18",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-18",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-18",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-19",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-20",
+      "rows": [
+        {
+          "id": "thread-1-20",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-20",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-20",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-21",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-22",
+      "rows": [
+        {
+          "id": "thread-1-22",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-22",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-22",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-23",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-24",
+      "rows": [
+        {
+          "id": "thread-1-24",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-24",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-24",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-25",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-26",
+      "rows": [
+        {
+          "id": "thread-1-26",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-26",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-26",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-27",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-28",
+      "rows": [
+        {
+          "id": "thread-1-28",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-28",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-28",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-29",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-30",
+      "rows": [
+        {
+          "id": "thread-1-30",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-30",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-30",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-31",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-32",
+      "rows": [
+        {
+          "id": "thread-1-32",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-32",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-32",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-33",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-34",
+      "rows": [
+        {
+          "id": "thread-1-34",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-34",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-34",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-35",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-36",
+      "rows": [
+        {
+          "id": "thread-1-36",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-36",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-36",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-37",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-38",
+      "rows": [
+        {
+          "id": "thread-1-38",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-38",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-38",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-39",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-40",
+      "rows": [
+        {
+          "id": "thread-1-40",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-40",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-40",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-41",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-42",
+      "rows": [
+        {
+          "id": "thread-1-42",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-42",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-42",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-43",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-44",
+      "rows": [
+        {
+          "id": "thread-1-44",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-44",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-44",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-45",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-46",
+      "rows": [
+        {
+          "id": "thread-1-46",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-46",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-46",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-47",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-48",
+      "rows": [
+        {
+          "id": "thread-1-48",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-48",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-48",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-49",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-50",
+      "rows": [
+        {
+          "id": "thread-1-50",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-50",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-50",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-51",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-52",
+      "rows": [
+        {
+          "id": "thread-1-52",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-52",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-52",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-53",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-54",
+      "rows": [
+        {
+          "id": "thread-1-54",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-54",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-54",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-55",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-56",
+      "rows": [
+        {
+          "id": "thread-1-56",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-56",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-56",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-57",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-58",
+      "rows": [
+        {
+          "id": "thread-1-58",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-58",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-58",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-59",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-60",
+      "rows": [
+        {
+          "id": "thread-1-60",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-60",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-60",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-61",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-62",
+      "rows": [
+        {
+          "id": "thread-1-62",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-62",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-62",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-63",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-64",
+      "rows": [
+        {
+          "id": "thread-1-64",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-64",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-64",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-65",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-66",
+      "rows": [
+        {
+          "id": "thread-1-66",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-66",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-66",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-67",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-68",
+      "rows": [
+        {
+          "id": "thread-1-68",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-68",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-68",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-69",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-70",
+      "rows": [
+        {
+          "id": "thread-1-70",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-70",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-70",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-71",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-72",
+      "rows": [
+        {
+          "id": "thread-1-72",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-72",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-72",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-73",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-74",
+      "rows": [
+        {
+          "id": "thread-1-74",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-74",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-74",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-75",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-76",
+      "rows": [
+        {
+          "id": "thread-1-76",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-76",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-76",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-77",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-78",
+      "rows": [
+        {
+          "id": "thread-1-78",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-78",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-78",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-79",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-80",
+      "rows": [
+        {
+          "id": "thread-1-80",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-80",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-80",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-81",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-82",
+      "rows": [
+        {
+          "id": "thread-1-82",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-82",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-82",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-83",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-84",
+      "rows": [
+        {
+          "id": "thread-1-84",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-84",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-84",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-85",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-86",
+      "rows": [
+        {
+          "id": "thread-1-86",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-86",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-86",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-87",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-88",
+      "rows": [
+        {
+          "id": "thread-1-88",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-88",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-88",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-89",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-90",
+      "rows": [
+        {
+          "id": "thread-1-90",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-90",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-90",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-91",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-92",
+      "rows": [
+        {
+          "id": "thread-1-92",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-92",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-92",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-93",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-94",
+      "rows": [
+        {
+          "id": "thread-1-94",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-94",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-94",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-95",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-96",
+      "rows": [
+        {
+          "id": "thread-1-96",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-96",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-96",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-97",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-98",
+      "rows": [
+        {
+          "id": "thread-1-98",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-98",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-98",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-99",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-100",
+      "rows": [
+        {
+          "id": "thread-1-100",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-100",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-100",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-101",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-102",
+      "rows": [
+        {
+          "id": "thread-1-102",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-102",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-102",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-103",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-104",
+      "rows": [
+        {
+          "id": "thread-1-104",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-104",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-104",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-105",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-106",
+      "rows": [
+        {
+          "id": "thread-1-106",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-106",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-106",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-107",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-108",
+      "rows": [
+        {
+          "id": "thread-1-108",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-108",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-108",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-109",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-110",
+      "rows": [
+        {
+          "id": "thread-1-110",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-110",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-110",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-111",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-112",
+      "rows": [
+        {
+          "id": "thread-1-112",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-112",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-112",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-113",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-114",
+      "rows": [
+        {
+          "id": "thread-1-114",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-114",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-114",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-115",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-116",
+      "rows": [
+        {
+          "id": "thread-1-116",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-116",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-116",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-117",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-118",
+      "rows": [
+        {
+          "id": "thread-1-118",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-118",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-118",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-119",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-120",
+      "rows": [
+        {
+          "id": "thread-1-120",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-120",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-120",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-121",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-122",
+      "rows": [
+        {
+          "id": "thread-1-122",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-122",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-122",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-123",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-124",
+      "rows": [
+        {
+          "id": "thread-1-124",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-124",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-124",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-125",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-126",
+      "rows": [
+        {
+          "id": "thread-1-126",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-126",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-126",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-127",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-128",
+      "rows": [
+        {
+          "id": "thread-1-128",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-128",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-128",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-129",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-130",
+      "rows": [
+        {
+          "id": "thread-1-130",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-130",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-130",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-131",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-132",
+      "rows": [
+        {
+          "id": "thread-1-132",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-132",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-132",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-133",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-134",
+      "rows": [
+        {
+          "id": "thread-1-134",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-134",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-134",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-135",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-136",
+      "rows": [
+        {
+          "id": "thread-1-136",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-136",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-136",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-137",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-138",
+      "rows": [
+        {
+          "id": "thread-1-138",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-138",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-138",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-139",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-140",
+      "rows": [
+        {
+          "id": "thread-1-140",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-140",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-140",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-141",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-142",
+      "rows": [
+        {
+          "id": "thread-1-142",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-142",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-142",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-143",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-144",
+      "rows": [
+        {
+          "id": "thread-1-144",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-144",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-144",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-145",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-146",
+      "rows": [
+        {
+          "id": "thread-1-146",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-146",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-146",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-147",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-148",
+      "rows": [
+        {
+          "id": "thread-1-148",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-148",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-148",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-149",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-150",
+      "rows": [
+        {
+          "id": "thread-1-150",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-150",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-150",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-151",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-152",
+      "rows": [
+        {
+          "id": "thread-1-152",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-152",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-152",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-153",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-154",
+      "rows": [
+        {
+          "id": "thread-1-154",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-154",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-154",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-155",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-156",
+      "rows": [
+        {
+          "id": "thread-1-156",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-156",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-156",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-157",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-158",
+      "rows": [
+        {
+          "id": "thread-1-158",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-158",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-158",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-159",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-160",
+      "rows": [
+        {
+          "id": "thread-1-160",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-160",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-160",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-161",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-162",
+      "rows": [
+        {
+          "id": "thread-1-162",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-162",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-162",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-163",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-164",
+      "rows": [
+        {
+          "id": "thread-1-164",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-164",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-164",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-165",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-166",
+      "rows": [
+        {
+          "id": "thread-1-166",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-166",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-166",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-167",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-168",
+      "rows": [
+        {
+          "id": "thread-1-168",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-168",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-168",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-169",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-170",
+      "rows": [
+        {
+          "id": "thread-1-170",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-170",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-170",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-171",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-172",
+      "rows": [
+        {
+          "id": "thread-1-172",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-172",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-172",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-173",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-174",
+      "rows": [
+        {
+          "id": "thread-1-174",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-174",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-174",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-175",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-176",
+      "rows": [
+        {
+          "id": "thread-1-176",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-176",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-176",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-177",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-178",
+      "rows": [
+        {
+          "id": "thread-1-178",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-178",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-178",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-179",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-180",
+      "rows": [
+        {
+          "id": "thread-1-180",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-180",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-180",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-181",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-182",
+      "rows": [
+        {
+          "id": "thread-1-182",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-182",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-182",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-183",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-184",
+      "rows": [
+        {
+          "id": "thread-1-184",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-184",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-184",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-185",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-186",
+      "rows": [
+        {
+          "id": "thread-1-186",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-186",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-186",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-187",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-188",
+      "rows": [
+        {
+          "id": "thread-1-188",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-188",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-188",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-189",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-190",
+      "rows": [
+        {
+          "id": "thread-1-190",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-190",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-190",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-191",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-192",
+      "rows": [
+        {
+          "id": "thread-1-192",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-192",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-192",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-193",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-194",
+      "rows": [
+        {
+          "id": "thread-1-194",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-194",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-194",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-195",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-196",
+      "rows": [
+        {
+          "id": "thread-1-196",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-196",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-196",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-197",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    },
+    {
+      "id": "threads-198",
+      "rows": [
+        {
+          "id": "thread-1-198",
+          "subtitle": "two new replies",
+          "tap": {
+            "action": "open-thread",
+            "values": {
+              "thread": "1"
+            }
+          },
+          "title": "Release notes",
+          "type": "row"
+        },
+        {
+          "button": {
+            "action": "mute",
+            "label": "Mute"
+          },
+          "id": "thread-2-198",
+          "title": "Build failures",
+          "type": "row"
+        },
+        {
+          "id": "thread-3-198",
+          "swipe": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "delete",
+              "label": "Delete",
+              "tone": "bad"
+            }
+          ],
+          "title": "Old draft",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "digest-199",
+      "subtitle": "five threads moved this week",
+      "tap": {
+        "action": "open-digest"
+      },
+      "title": "Weekly digest",
+      "type": "card"
+    }
+  ],
+  "id": "taps",
+  "title": "Threads",
+  "type": "screen"
+}

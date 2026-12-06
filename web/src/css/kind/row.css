@@ -8,6 +8,7 @@
 .rs{flex-basis:100%;color:var(--mute);font-size:var(--fs-meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rs.bad{color:var(--r)}.rs.warn{color:var(--a)}
 .rv{flex:none;color:var(--mute);white-space:nowrap}
+.rb{flex:none;display:flex;align-items:center;gap:var(--s2)}
 .ra{display:flex;justify-content:flex-end;gap:var(--s3);padding:var(--s1) 0}
 .rsg{flex:none;display:inline-grid;place-items:center;width:var(--ctl)}
 .rsp{width:calc(var(--s4) + var(--s2));height:calc(var(--s4) + var(--s2));image-rendering:pixelated;shape-rendering:crispEdges}
@@ -32,7 +33,7 @@
 .rdb{display:flex;flex-direction:column;gap:var(--s2);margin:var(--s1) 0 var(--s1);padding:var(--s2) var(--s3);border:1px solid var(--edge);border-radius:var(--radius,0);background:var(--bg)}
 .rd.needs .rdb{box-shadow:inset 3px 0 0 var(--a)}
 .rdh{color:var(--mute);font-size:var(--fs-meta)}
-.rdo{margin:0;padding:0;font:var(--fs-meta)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.rdo{margin:0;padding:0;font:var(--fs-meta)/1.5 var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--mute)}
 .rdo>div{white-space:pre;overflow:hidden;text-overflow:ellipsis}
 .rdo .live{color:var(--fk-g)}
 .rdk{display:flex;flex-wrap:wrap;gap:var(--s2)}

@@ -1,6 +1,6 @@
 # `screen`
 
-A whole screen.
+A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; the Swift views and the desktop draw the title and actions and leave Back to the host app.
 
 The Rust type `Screen`; in TS, `screen(fields: Screen)` from `web/src/gen/builders.ts`.
 

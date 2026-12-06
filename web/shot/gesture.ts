@@ -2,7 +2,12 @@ const KEY = { left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "Arro
 
 /// Runs a `gesture` step, a pointer drag by `[dx, dy]` px, key nudges or named actions, with its action held for the next `answer` or `refuse`; or a `refuse`.
 export async function gesture(page, s) {
-  if (s.refuse) return page.evaluate(() => window.h.wait?.(false));
+  if (s.refuse)
+    return page.evaluate(() => {
+      const T = window.__pwClock?.builtins ?? window;
+      window.h.wait?.(false);
+      return new Promise((done) => T.requestAnimationFrame(() => T.requestAnimationFrame(done)));
+    });
   const g = s.gesture;
   if (g.grab?.column) return typed(page, g);
   const grip = page.locator(`[data-block][data-id="${g.id}"] [data-grab="${JSON.stringify(g.grab).replace(/"/g, '\\"')}"]`).first();
@@ -33,4 +38,14 @@ async function typed(page, g) {
   if (g.via === "action") await input.evaluate((e) => e.blur());
   else await page.keyboard.press(g.via === "keys" ? "Tab" : "Enter");
   await page.evaluate(() => (window.h.hold = false));
+}
+
+/// Plays a `tap` step on a menu: its button in the block `id`, or with `entry` that entry of the open menu; what it cannot reach is reported dropped.
+export async function menuTap(page, t, dropped) {
+  const drop = () => void dropped.push(`tap ${t.id} menu ${t.menu}${t.entry ? ` entry ${t.entry}` : ""}`);
+  const button = page.locator(`xpath=//*[@data-menu="${t.menu}"][ancestor::*[@data-block][1][@data-id="${t.id}"]]`).first();
+  if (!(await button.count())) return drop();
+  if (!t.entry) return button.click();
+  const item = page.locator(`[id="${await button.getAttribute("popovertarget")}"]:popover-open`).getByRole("menuitem", { name: t.entry, exact: true });
+  return (await item.count()) && (await item.isEnabled()) ? item.click() : drop();
 }

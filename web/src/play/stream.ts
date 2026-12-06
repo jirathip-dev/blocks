@@ -1,6 +1,6 @@
 import type { Block, Op } from "../gen/types.ts";
 import type { Ctx } from "../render/ctx.ts";
-import { apply, grow, patcher, plain, plotSync, render } from "../shell.ts";
+import { apply, grow, patcher, plain, plotSync, render, terminalSync } from "../shell.ts";
 
 const isRec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const isBlock = (v: unknown): v is Block => isRec(v) && typeof v["type"] === "string";
@@ -19,7 +19,7 @@ class Stream extends HTMLElement {
     const draw = (b: Block) => render(b, ctx);
     const root = document.createElement("div");
     let [model, at] = [start, 0];
-    const p = patcher({ root, model: () => model, draw, grow, sync: { plot: plotSync } });
+    const p = patcher({ root, model: () => model, draw, grow, sync: { plot: plotSync, terminal: terminalSync } });
     root.replaceChildren(...[draw(model)].filter((e) => e !== null));
     this.replaceChildren(root);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

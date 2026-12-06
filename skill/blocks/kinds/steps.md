@@ -1,6 +1,6 @@
 # `steps`
 
-A stepper of named steps with its current one, or progress bars.
+A stepper of named steps with its current one, or progress bars; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
 
 The Rust type `Steps`; in TS, `steps(fields: Steps)` from `web/src/gen/builders.ts`.
 
@@ -15,6 +15,7 @@ The Rust type `Steps`; in TS, `steps(fields: Steps)` from `web/src/gen/builders.
 | `id` | `string` | optional |
 | `show` | `Expr` | optional |
 | `steps` | `Stage[]` | optional |
+| `style` | `StepsStyle` | optional |
 | `title` | `string` | optional |
 
 ## A sample

@@ -13,7 +13,7 @@ macro_rules! core {
     };
 }
 
-const CRATE: [(&str, &str); 14] = [
+const CRATE: [(&str, &str); 15] = [
     core!("chart"),
     core!("import"),
     core!("lines"),
@@ -28,6 +28,7 @@ const CRATE: [(&str, &str); 14] = [
     core!("plot"),
     core!("boxplot"),
     core!("glance"),
+    core!("terminal"),
 ];
 
 /// The lines of a source file that build a block: the whole `fn` its id is written in, numbered from 1.

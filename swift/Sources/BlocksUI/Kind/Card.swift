@@ -50,12 +50,7 @@ internal struct CardBlock: View {
             if block.fold == nil || open { content(tint) }
         }
         .padding(14)
-        .surface(look, radius: 20)
-        .overlay(alignment: .leading) {
-            if look.glass {
-                RoundedRectangle(cornerRadius: look.radius(2)).fill(tint).frame(width: 3).padding(.vertical, 16)
-            }
-        }
+        .surface(look, radius: 20, stripe: tint)
         .modifier(BlockActs(menu: block.menu ?? []))
     }
 
@@ -74,7 +69,7 @@ internal struct CardBlock: View {
                 } label: {
                     CardButton(title: main.label, primary: true).fixedSize()
                 }
-                .buttonStyle(.plain).modifier(Identified(id: main.action, action: true))
+                .pressable(main.action).modifier(Identified(id: main.action, action: true))
                 .disabled(pending.contains(main.action))
             }
         }
@@ -101,6 +96,11 @@ internal struct CardBlock: View {
                 ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) }
             }
         }
+        if block.divider == true, block.title != nil || block.badge != nil || block.subtitle != nil,
+            !(block.blocks ?? []).isEmpty
+        {
+            Rectangle().fill(look.palette.line).frame(height: 1)
+        }
         BlockStack(blocks: block.blocks ?? []).environment(
             \.card, CardContext(poster: context.poster, tint: tint)
         ).environment(\.onSurface, true)
@@ -111,11 +111,12 @@ internal struct CardBlock: View {
         let meta = block.meta
         let badge = block.badge
         let poster = appBlocks?.poster
-        if kind != nil || meta != nil || badge != nil || poster != nil {
+        let menu = block.menu ?? []
+        if kind != nil || meta != nil || badge != nil || poster != nil || !menu.isEmpty {
             HStack(spacing: 6) {
                 if let kind {
-                    if !look.textMarks { Image(systemName: kind.symbol).font(.system(size: 12, weight: .bold)) }
-                    Text(look.label(.kind, kind.label)).ui(11, .bold, look)
+                    if look.mark(true, text: false) { Image(systemName: kind.symbol).font(.system(size: 12, weight: .bold)) }
+                    LookText(.kind, kind.label, 11, .bold)
                 }
                 if let poster, let json = try? JSONValue(block) { poster(json) }
                 Spacer(minLength: 4)
@@ -124,6 +125,7 @@ internal struct CardBlock: View {
                     RelativeValue { meta.text(at: $0, behaved.view.values) }.ui(12, .regular, look)
                         .foregroundStyle(look.palette.mute)
                 }
+                MenuButton(name: "menu", said: More.said(block.title), acts: menu) { More(title: block.title) }
             }
             .foregroundStyle(tint)
         }

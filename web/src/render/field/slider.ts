@@ -6,7 +6,7 @@ import type { FieldView } from "./_view.ts";
 
 export const slider: FieldView<Extract<Field, { type: "slider" }>> = {
   row: " sl",
-  group: true,
+  group: () => true,
   draw(x, c) {
     const box = el("div", "fs");
     box.dataset["field"] = x.name;

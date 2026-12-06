@@ -1,0 +1,24 @@
+{
+  "action": "set-icon",
+  "id": "icon",
+  "options": [
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "/media/icon-default.png",
+      "value": "default"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "/media/icon-dark.png",
+      "value": "dark"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "/media/icon-sunset.png",
+      "value": "sunset"
+    }
+  ],
+  "question": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "selected": "dark",
+  "type": "choice"
+}

@@ -1,6 +1,7 @@
 import { hosts, walked } from "../gen/hooks.ts";
 import type { Block, Op } from "../gen/types.ts";
 import { grow as points } from "./kind/plot.ts";
+import { isTerminal, paint } from "./kind/terminal.ts";
 import { grow } from "./kind/prose.ts";
 
 export type Rec = { [key: string]: unknown };
@@ -43,6 +44,20 @@ function place(root: Rec, into: string, child: unknown, before?: string | null, 
   return true;
 }
 
+function grows(root: Rec, op: Extract<Op, { op: "append" | "points" | "paint" }>): boolean {
+  const t = get(root, op.id);
+  if (!t) return false;
+  if (op.op === "paint") return isTerminal(t) && paint(t, op);
+  if (op.op === "append") {
+    const parts = t["type"] === "prose" && Array.isArray(t["parts"]) ? grow(t["parts"], op) : undefined;
+    if (parts) t["parts"] = parts;
+    return parts !== undefined;
+  }
+  const series = t["type"] === "plot" && Array.isArray(t["series"]) ? points(t["series"], op) : undefined;
+  if (series) t["series"] = series;
+  return series !== undefined;
+}
+
 /// Applies `ops` to a copy of `screen` as the crate's `apply` does; undefined when one does not fit or is unknown.
 export function apply(screen: Block, ops: Op[]): Block | undefined {
   let out = structuredClone(screen);
@@ -78,20 +93,11 @@ export function apply(screen: Block, ops: Op[]): Block | undefined {
       case "screen":
         out = structuredClone(op.screen);
         break;
-      case "append": {
-        const t = get(root, op.id);
-        const parts = t?.["type"] === "prose" && Array.isArray(t["parts"]) ? grow(t["parts"], op) : undefined;
-        if (!t || !parts) return undefined;
-        t["parts"] = parts;
+      case "append":
+      case "points":
+      case "paint":
+        if (!grows(root, op)) return undefined;
         break;
-      }
-      case "points": {
-        const t = get(root, op.id);
-        const series = t?.["type"] === "plot" && Array.isArray(t["series"]) ? points(t["series"], op) : undefined;
-        if (!t || !series) return undefined;
-        t["series"] = series;
-        break;
-      }
       case "badge":
         if (root["type"] === "screen") root["badge"] = op.count;
         break;

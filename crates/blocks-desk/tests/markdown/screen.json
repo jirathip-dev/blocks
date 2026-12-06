@@ -1,0 +1,13 @@
+{
+  "type": "screen",
+  "id": "reply",
+  "title": "Reply",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "answer",
+      "markdown": "# Release notes\n\nThe build is **green** and *ready*; run `just gen` first.\n\n- Fixed the parser\n- Added a `--check` flag\n\n```sh\njust gen\ncargo test -p blocks\n```\n\nSee [the changelog](https://example.com/changelog) for more."
+    },
+    {"type": "text", "id": "plain", "text": "Plain text stays one label."}
+  ]
+}

@@ -40,7 +40,7 @@ internal struct ComposerBlock: View {
                     .background(look.palette.background).accessibilityLabel("message")
                 Button { send() } label: { CardButton(title: sendLabel, primary: true).fixedSize() }
                     .modifier(Identified(id: block.action, action: true))
-                    .buttonStyle(.plain)
+                    .pressable(block.action)
                     #if !os(watchOS)
                         .keyboardShortcut(.return, modifiers: .command)
                         .contextMenu {
@@ -83,8 +83,8 @@ internal struct ComposerBlock: View {
         let since = working.since.date
         return HStack(spacing: 8) {
             Circle().fill(look.palette.foreground).frame(width: 6, height: 6)
-            TimelineView(.periodic(from: .now, by: 1)) { context in
-                let seconds = Int(max(0, context.date.timeIntervalSince(since ?? context.date)))
+            Clocked(every: 1) { now in
+                let seconds = Int(max(0, now.timeIntervalSince(since ?? now)))
                 Text("working \(seconds >= 60 ? "\(seconds / 60)m " : "")\(seconds % 60)s").ui(13, .regular, look)
             }
             Spacer(minLength: 4)
@@ -115,22 +115,14 @@ internal struct ComposerBlock: View {
             ForEach(Array((block.chips ?? []).enumerated()), id: \.offset) { _, chip in
                 let key = chip.name
                 let cur = picks[key]?.string ?? chip.cur
-                Menu {
-                    ForEach(chip.all, id: \.self) { value in
-                        Button(value) {
-                            if let model = name("model") { post(model, [key: .string(value)]) }
-                            picks[key] = .string(value)
-                        }
-                    }
-                } label: {
-                    Text(cur.map { "\(key) \($0)" } ?? key).ui(13, .regular, look)
+                let said = cur.map { "\(key) \($0)" } ?? key
+                MenuButton(
+                    name: key, said: said, options: chip.all, checked: cur, sends: name("model"), values: block.values ?? [:]
+                ) { picks[key] = .string($0) } label: {
+                    Text(said).ui(13, .regular, look)
                         .foregroundStyle(look.palette.foreground).padding(.horizontal, 10).frame(height: 28)
                         .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
                 }
-                #if !os(watchOS)
-                    .menuIndicator(.hidden)
-                #endif
-                .buttonStyle(.plain).fixedSize()
             }
         }
     }

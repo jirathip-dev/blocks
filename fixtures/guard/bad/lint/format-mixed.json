@@ -1,0 +1,22 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Sales",
+  "blocks": [
+    {
+      "type": "stat",
+      "id": "revenue",
+      "items": [
+        {
+          "label": "Revenue",
+          "value": "$1,200"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "markdown": "Last month brought in USD 950."
+    }
+  ]
+}

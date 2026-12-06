@@ -42,7 +42,7 @@ gaps found, each S5 issue naming every baseline line as close or keep for the ow
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under `ci/cap.toml`: 26,191 of 44,000 at `a9b4866` (`drover cap
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 26,191 of 44,000 at `a9b4866` (`drover cap
 blocks`). S2 and S3 change no pixel; their PR bodies carry the run that proves it (`adr.md` part 6).
 
 | | Slice | Builds | Counted lines | After |

@@ -163,6 +163,8 @@ extension JSONValue {
             guard grew else { throw .shape("block `\(a.id)` does not take the append") }
         case .points(let p):
             throw .shape("block `\(p.id)` does not take the points")
+        case .paint(let p):
+            throw .shape("block `\(p.id)` does not take the paint")
         case .badge(let b):
             if type == "screen", case .object(var o) = self {
                 o["badge"] = .number(Double(b.count))
@@ -204,6 +206,11 @@ extension JSONValue {
             guard let last = items.last, let spans = Self.spans(last.items, text) else { return nil }
             items[items.count - 1] = .array(spans)
             o["items"] = .array(items)
+        case "table":
+            let rows = list("rows"), row = rows.last?.items ?? list("head")
+            guard let last = row.last, let spans = Self.spans(last.items, text) else { return nil }
+            let grown = Self.array(Array(row.dropLast()) + [.array(spans)])
+            if rows.isEmpty { o["head"] = grown } else { o["rows"] = .array(Array(rows.dropLast()) + [grown]) }
         default: return nil
         }
         return .object(o)
@@ -225,10 +232,10 @@ extension JSONValue {
     }
 
     private mutating func eachList(_ body: (inout [Self]) -> Bool) -> Bool {
-        guard case .object(var o) = self else { return false }
+        guard Block.tags.contains(type), case .object(var o) = self else { return false }
         defer { self = .object(o) }
         for key in Block.walked {
-            guard var items = o[key]?.items else { continue }
+            guard case .array(var items)? = o[key] else { continue }
             let hit = body(&items)
             o[key] = .array(items)
             if hit { return true }

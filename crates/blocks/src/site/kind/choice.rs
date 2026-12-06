@@ -1,18 +1,37 @@
 use serde_json::Value;
 
-use crate::site::write::{fields, get, list, one, shown, ticked, Go, W};
+use crate::site::write::{fields, get, link, list, one, shown, ticked, Go, Pic, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    w.open_block("div", "choice as-surface", b, &[]);
     let rec = b.get("recommended");
+    let sel = b.get("selected").filter(|s| !s.is_null());
     let mut opts: Vec<&Value> = list(b, "options").iter().filter(|o| o.is_object()).collect();
+    let tiled = opts.iter().any(|o| o.get("src").is_some_and(|s| !s.is_null()));
+    let cls = if tiled {
+        "choice as-surface tiles"
+    } else {
+        "choice as-surface"
+    };
+    w.open_block("div", cls, b, &[]);
     opts.sort_by_key(|o| o.get("value") != rec || rec.is_none());
     let action = shown(b.get("action"));
     for o in opts {
         let v = fields(&[b.get("values"), o.get("values"), Some(&one("choice", o.get("value")))]);
         let mine = rec.is_some() && o.get("value") == rec;
         let label = format!("{}{}", shown(o.get("label")), if mine { " · recommended" } else { "" });
-        w.submit(&label, "pick", b.get("id"), &action, &v, &[]);
+        let on = sel.is_some() && o.get("value") == sel;
+        let pressed: Vec<(&str, &str)> = sel
+            .map(|_| ("aria-pressed", if on { "true" } else { "false" }))
+            .into_iter()
+            .collect();
+        if on {
+            w.label = "as-picked-label";
+        }
+        if tiled {
+            w.pic = Some(link(o, "src").map_or(Pic::Empty, |s| Pic::Src(s.into())));
+        }
+        let cls = if on { "pick on as-tint" } else { "pick" };
+        w.submit(&label, cls, b.get("id"), &action, &v, &pressed);
     }
     if let Some(d) = b.get("default").filter(|d| d.is_object()) {
         let t = fields(&[Some(&one("until", d.get("until"))), Some(&one("label", d.get("label")))]);

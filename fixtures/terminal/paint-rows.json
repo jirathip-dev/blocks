@@ -1,0 +1,115 @@
+{
+  "why": "each entry replaces its row; the rest stay",
+  "block": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 4,
+    "rows": [
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      },
+      {
+        "runs": []
+      },
+      {
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 1,
+      "col": 0
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h0"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      }
+    ]
+  },
+  "op": {
+    "op": "paint",
+    "id": "term",
+    "rows": [
+      {
+        "at": 1,
+        "runs": [
+          {
+            "text": "$ ls",
+            "bold": true
+          }
+        ]
+      }
+    ]
+  },
+  "want": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 4,
+    "rows": [
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "$ ls",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 1,
+      "col": 0
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h0"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      }
+    ]
+  }
+}

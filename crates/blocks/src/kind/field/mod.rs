@@ -12,14 +12,15 @@ mod text;
 mod toggle;
 mod upload;
 
-pub use picker::PickerField;
+pub(crate) use picker::segments;
+pub use picker::{PickerField, PickerLook};
 pub use scan::ScanField;
 pub use search::SearchField;
 pub use secret::SecretField;
 pub use slider::{Num, SliderField};
 pub use text::TextField;
 pub use toggle::{ToggleField, ToggleLook};
-pub use upload::{Accept, FileRef, UploadField};
+pub use upload::{Accept, FileRef, UploadField, UploadStyle};
 
 /// One word a field draws itself: its key, then English and Thai.
 pub type Word = (&'static str, &'static str, &'static str);

@@ -5,6 +5,9 @@ use blocks::catalog::Catalog;
 use blocks::guard::{self, Severity, RULES, VERSION};
 use blocks::Built;
 
+#[path = "guard/parity.rs"]
+mod parity;
+
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
@@ -36,7 +39,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         assert!((1..=VERSION).contains(&r.since), "{}: since {}", r.id, r.since);
         let (engine, name) = r.id.split_once('/').unwrap();
         assert!(
-            ["lint", "render", "css", "explore", "guard", "catalog"].contains(&engine),
+            ["lint", "render", "css", "explore", "guard", "catalog", "theme"].contains(&engine),
             "{}",
             r.id
         );
@@ -47,7 +50,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         );
         assert_eq!(guard::rule(r.id), Some(*r));
     }
-    assert_eq!(RULES.len(), 52);
+    assert_eq!(RULES.len(), 63);
     assert_eq!(guard::rule("lint/nope"), None);
 }
 
@@ -58,7 +61,7 @@ fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
         .filter(|r| r.id.starts_with("lint/"))
         .map(|r| r.id.to_string())
         .collect();
-    assert_eq!(lint.len(), 20);
+    assert_eq!(lint.len(), 27);
     let bad: BTreeSet<String> = files("fixtures/guard/bad/lint")
         .iter()
         .map(|p| format!("lint/{}", p.file_stem().unwrap().to_string_lossy()))
@@ -129,10 +132,28 @@ fn a_finding_carries_its_rules_fix_and_names_the_block_by_its_ids() {
 }
 
 #[test]
+fn a_placeholder_finding_names_the_block_and_the_word() {
+    let path = root().join("fixtures/guard/bad/lint/placeholder.json");
+    let found: Vec<_> = guard::lint(&read(&path), &[])
+        .into_iter()
+        .map(|s| guard::finding(s, "placeholder.json").unwrap())
+        .collect();
+    let what = guard::rule("lint/placeholder").unwrap().what;
+    let got: Vec<_> = found.iter().map(|f| (f.at.as_str(), f.message.as_str())).collect();
+    assert_eq!(
+        got,
+        [
+            ("screen#s/text#intro", format!("{what}: `ipsum`").as_str()),
+            ("screen#s/text#intro", format!("{what}: `lorem`").as_str()),
+        ]
+    );
+}
+
+#[test]
 fn a_block_with_no_id_is_named_by_its_place_among_its_kind() {
     let path = root().join("fixtures/guard/bad/lint/depth.json");
     let at: Vec<String> = guard::lint(&read(&path), &[]).into_iter().map(|s| s.at).collect();
-    let deep = "screen#s/section~0/section~0/section~0/section~0/section~0/section~0/text~0";
+    let deep = "screen#s/list~0/list~0/list~0/list~0/list~0/list~0/text~0";
     assert_eq!(at, [deep]);
     let level = root().join("fixtures/guard/bad/lint/level-blocks.json");
     let mut built = read(&level).value().clone();
@@ -324,13 +345,12 @@ fn pairs() -> (Catalog, Vec<(String, String, String)>) {
     (catalog, pairs)
 }
 
-#[test]
-fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_each_incorrect_alone() {
-    let (catalog, pairs) = pairs();
+fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String)]) {
     let paired: BTreeSet<&str> = pairs.iter().map(|(id, _, _)| id.as_str()).collect();
     let none = [
         "guard/baseline-grew",
         "guard/baseline-stale",
+        "guard/handlers-unlisted",
         "guard/seed-missing",
         "guard/unused-ignore",
         "explore/error-screen",
@@ -338,6 +358,8 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         "explore/unanswered",
         "explore/unstable",
         "render/frame-budget",
+        "theme/stale",
+        "theme/unpinned",
     ];
     let want: BTreeSet<&str> = RULES.iter().map(|r| r.id).filter(|id| !none.contains(id)).collect();
     assert_eq!(paired, want);
@@ -349,11 +371,22 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         .collect::<Vec<_>>()
         .join(", ");
     assert!(md.contains(&format!("\nNo pair: {listed}.")), "the rules with no pair");
+}
+
+fn pair_screen(half: &str) -> Built {
+    let text = half.split_once("```json\n").unwrap().1.split_once("\n```").unwrap().0;
+    Built::new(serde_json::from_str(text).unwrap())
+}
+
+#[test]
+fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_each_incorrect_alone() {
+    let (catalog, pairs) = pairs();
+    assert_every_rule_a_screen_can_hit_is_paired(&pairs);
     let mut judged = 0;
     for (id, bad, good) in &pairs {
+        let screen = pair_screen;
         let lint = |half: &str| -> BTreeSet<String> {
-            let text = half.split_once("```json\n").unwrap().1.split_once("\n```").unwrap().0;
-            let screen = Built::new(serde_json::from_str(text).unwrap());
+            let screen = screen(half);
             let seen = if id.starts_with("catalog/") {
                 guard::lint_in(&screen, &catalog)
             } else {
@@ -365,6 +398,13 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
             assert!(bad.starts_with("\n```css\n") && good.starts_with("\n```css\n"), "{id}");
             continue;
         }
+        if id.starts_with("guard/") {
+            assert_eq!(lint(bad), BTreeSet::new(), "{id}: Incorrect");
+            assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
+            assert!(!guard::hatches(&screen(bad), &[]).is_empty(), "{id}: Incorrect");
+            assert_eq!(guard::hatches(&screen(good), &[]), [], "{id}: Correct");
+            continue;
+        }
         if id.starts_with("render/") {
             assert!(bad.starts_with("\n```json\n"), "{id}");
             assert_eq!(lint(good), BTreeSet::new(), "{id}");
@@ -374,5 +414,87 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
         judged += 1;
     }
-    assert_eq!(judged, 28);
+    assert_eq!(judged, 35);
+}
+
+#[test]
+fn catalog_media_covers_a_sidebar_links_and_items_image_icon() {
+    let json = std::fs::read_to_string(root().join("fixtures/guard/bad/catalog.json")).unwrap();
+    let catalog = Catalog::read(&json).unwrap();
+    let media = |link: &str, item: &str| {
+        let screen = Built::new(
+            serde_json::from_value(serde_json::json!({
+                "type": "screen", "id": "s", "title": "Agents",
+                "blocks": [{"type": "sidebar", "id": "side", "label": "agents",
+                    "groups": [{"links": [{"label": "Scout", "href": "#scout", "image": item}]}],
+                    "footer": [{"label": "Mira", "href": "#mira", "image": link}]}]
+            }))
+            .unwrap(),
+        );
+        guard::lint_in(&screen, &catalog)
+            .into_iter()
+            .filter(|s| s.rule == "catalog/media")
+            .map(|s| s.detail)
+            .collect::<Vec<_>>()
+    };
+    let ok = "https://cdn.example/a.svg";
+    assert_eq!(media(ok, ok), Vec::<String>::new());
+    let link = media("https://evil.example/a.svg", ok);
+    let item = media(ok, "data:image/svg+xml;base64,AA==");
+    assert_eq!(link.len(), 1, "{link:?}");
+    assert!(link[0].starts_with("`https://evil.example/a.svg`"), "{link:?}");
+    assert_eq!(item.len(), 1, "{item:?}");
+    assert!(item[0].starts_with("`data:image/svg+xml;base64,AA==`"), "{item:?}");
+}
+
+#[test]
+fn the_menus_fixture_passes_menu_nested_and_every_lint_error() {
+    let seen = guard::lint(&read(&root().join("fixtures/blocks/screen-menus.json")), &[]);
+    let errors: Vec<&str> = seen
+        .iter()
+        .filter(|s| guard::rule(&s.rule).is_some_and(|r| r.severity == Severity::Error))
+        .map(|s| s.rule.as_str())
+        .collect();
+    assert_eq!(errors, Vec::<&str>::new());
+}
+
+#[test]
+fn format_mixed_names_both_blocks_for_money_and_for_dates() {
+    let mixed = |screen: &Built| -> Vec<(String, String)> {
+        guard::lint(screen, &[])
+            .into_iter()
+            .filter(|s| s.rule == "lint/format-mixed")
+            .map(|s| (s.at, s.detail))
+            .collect()
+    };
+    let money = read(&root().join("fixtures/guard/bad/lint/format-mixed.json"));
+    assert_eq!(
+        mixed(&money),
+        [(
+            "screen#s/text#note".to_string(),
+            "money: `$1,200` in screen#s/stat#revenue, `USD 950` in screen#s/text#note".to_string()
+        )]
+    );
+    assert_eq!(
+        mixed(&read(&root().join("fixtures/guard/fixed/lint/format-mixed.json"))),
+        []
+    );
+    let dates = |paid: &str| {
+        Built::new(serde_json::json!({
+            "type": "screen", "id": "s", "title": "Invoice",
+            "blocks": [
+                {"type": "text", "id": "due", "markdown": "Due 5 Jan 2026."},
+                {"type": "text", "id": "paid", "markdown": paid}
+            ]
+        }))
+    };
+    assert_eq!(
+        mixed(&dates("Paid on 2026-01-03.")),
+        [(
+            "screen#s/text#paid".to_string(),
+            "dates: `5 Jan 2026` in screen#s/text#due, `2026-01-03` in screen#s/text#paid".to_string()
+        )]
+    );
+    assert_eq!(mixed(&dates("Paid on 03/01/2026.")).len(), 1);
+    assert_eq!(mixed(&dates("Paid on 3 Jan 2026.")), []);
 }

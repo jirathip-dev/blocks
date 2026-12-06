@@ -14,25 +14,35 @@ internal struct RowBlock: View {
         Group {
             if !rounds.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
-                    Button {
-                        open = !unfolded
-                    } label: {
-                        line
+                    HStack(spacing: 0) {
+                        Button {
+                            open = !unfolded
+                        } label: {
+                            line(more: false)
+                        }
+                        .buttonStyle(.plain)
+                        more
                     }
-                    .buttonStyle(.plain)
                     if unfolded { RoundsView(rounds: rounds) }
                 }
             } else if block.tap == nil {
-                line
+                line(more: true)
             } else {
                 let confirm = Confirmation(nil, label: nil, destructive: block.style?.rawValue == "destructive")
-                ActButton(source: Source(tap: block.tap, confirm: confirm)) { line }
+                HStack(spacing: 0) {
+                    ActButton(source: Source(tap: block.tap, confirm: confirm)) { line(more: false) }
+                    more
+                }
             }
         }
         .modifier(BlockActs(menu: block.menu ?? [], swipe: block.swipe ?? []))
     }
 
-    private var line: some View {
+    private var more: some View {
+        MenuButton(name: "menu", said: More.said(block.title), acts: block.menu ?? []) { More(title: block.title) }
+    }
+
+    private func line(more drawn: Bool) -> some View {
         let palette = look.palette
         let subtitle: (text: Shown, tone: Tone?)? =
             switch unfolded ? nil : block.subtitle {
@@ -61,6 +71,7 @@ internal struct RowBlock: View {
                 RelativeValue { value.text(at: $0, behaved.view.values) }.ui(13, .regular, look).foregroundStyle(palette.mute)
             }
             if let button = block.button { RowButton(button: button) }
+            if drawn { more }
             trailing
         }
         .padding(.leading, CGFloat(block.indent ?? 0) * 18).padding(.horizontal, 12).frame(minHeight: 44)
@@ -113,9 +124,7 @@ internal struct RowButton: View {
     internal var body: some View {
         let tint = look.palette.tone(button.tone?.rawValue) ?? look.palette.link
         ActButton(source: Source(button)) {
-            Text(button.label).ui(13, .semibold, look).foregroundStyle(look.solid ? look.palette.background : tint)
-                .padding(.horizontal, 12).frame(minHeight: 30)
-                .background(look.outline ? Color.clear : tint.opacity(look.solid ? 1 : 0.16), in: look.pill)
+            Text(button.label).ui(13, .semibold, look).padding(.horizontal, 12).frame(minHeight: 30).tinted(look, tint)
         }
     }
 }

@@ -1,0 +1,53 @@
+{
+  "type": "screen",
+  "id": "drop",
+  "title": "Stop 3 of 8",
+  "blocks": [
+    {
+      "type": "card",
+      "id": "stop",
+      "title": "Harbour Rd 14",
+      "subtitle": "Unload 12 crates at the back door"
+    },
+    {
+      "type": "form",
+      "id": "proof",
+      "fields": [
+        {
+          "type": "text",
+          "name": "signed",
+          "label": "Signed by",
+          "checks": [
+            {
+              "ok": {
+                "lt": [
+                  1,
+                  {
+                    "len": {
+                      "get": "signed"
+                    }
+                  }
+                ]
+              },
+              "say": "write the full name"
+            }
+          ]
+        }
+      ],
+      "beside": {
+        "label": "Reject the delivery and return every crate",
+        "action": "reject",
+        "values": {
+          "stop": "3"
+        }
+      },
+      "submit": {
+        "label": "Accept",
+        "action": "accept",
+        "values": {
+          "stop": "3"
+        }
+      }
+    }
+  ]
+}

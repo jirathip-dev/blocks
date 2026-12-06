@@ -1,0 +1,11 @@
+# Was pages.yml's build job. Each merge into staging builds the showcase site and checks it in WebKit (same PNG and
+# tree before and after blocks.js, links, the look sheet). The egui demo's wasm build is egui-demo's `wasm` step.
+# The deploy to GitHub Pages has no home off GitHub, so no step publishes the site.
+on = ["merge"]
+branch = ["staging"]
+
+[[step]]
+name = "site"
+run = 'cargo run -q --locked -p blocks-site -- _site && npm --prefix web ci --no-audit --no-fund && cd web && SITE="$OLDPWD/_site" SHOTS="$OLDPWD/shots" node --no-warnings --test test/pages/showcase.test.ts'
+keep = ["shots/**"]
+

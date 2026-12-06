@@ -2,6 +2,7 @@
 public struct Style: Codable, Equatable, Sendable {
     public var buttons: Buttons?
     public var easing: Easing?
+    public var figures: Figures?
     public var fills: Fills
     public var format: UInt8
     public var labels: [String: StyleLabel]
@@ -13,9 +14,10 @@ public struct Style: Codable, Equatable, Sendable {
     public var surface: Surface
     public var type: TypeDesign
 
-    public init(buttons: Buttons? = nil, easing: Easing? = nil, fills: Fills, format: UInt8, labels: [String: StyleLabel], marks: Marks, motion: Double? = nil, radius: Double, sections: Sections, space: Double? = nil, surface: Surface, type: TypeDesign) {
+    public init(buttons: Buttons? = nil, easing: Easing? = nil, figures: Figures? = nil, fills: Fills, format: UInt8, labels: [String: StyleLabel], marks: Marks, motion: Double? = nil, radius: Double, sections: Sections, space: Double? = nil, surface: Surface, type: TypeDesign) {
         self.buttons = buttons
         self.easing = easing
+        self.figures = figures
         self.fills = fills
         self.format = format
         self.labels = labels
@@ -43,7 +45,16 @@ public struct Easing: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public static let standard = Self(rawValue: "standard")
     public static let calm = Self(rawValue: "calm")
     public static let bouncy = Self(rawValue: "bouncy")
-    public static let all: [Self] = [.standard, .calm, .bouncy]
+    public static let spring = Self(rawValue: "spring")
+    public static let all: [Self] = [.standard, .calm, .bouncy, .spring]
+}
+
+public struct Figures: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let `default` = Self(rawValue: "default")
+    public static let tabular = Self(rawValue: "tabular")
+    public static let all: [Self] = [.`default`, .tabular]
 }
 
 public struct Fills: RawRepresentable, Hashable, Codable, Equatable, Sendable {
@@ -143,4 +154,10 @@ public enum Finish: String, Sendable, CaseIterable {
     case saidLabel = "said-label"
     case pickedLabel = "picked-label"
     case screenLabel = "screen-label"
+}
+
+extension Finish {
+    public enum Variant: String, Sendable, CaseIterable {
+        case primary = "primary"
+    }
 }

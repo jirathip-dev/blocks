@@ -65,7 +65,7 @@ function sentOnce(top: Obj): Obj {
 }
 
 function placed(o: Obj): [string, unknown][] {
-  const lists: [string, unknown][] = LISTS.filter((k) => (o["type"] !== "table" || k !== "rows") && k in o).map((k) => [k, o[k]]);
+  const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at, l]) => (Array.isArray(l) ? l.map((v, i): [string, unknown] => [`${at}/${i}`, v]) : []));

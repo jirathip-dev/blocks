@@ -16,6 +16,14 @@ const code = [
   [/\bexport\s+default\b/, "a default export"],
 ];
 
+const clocks = new Set(["web/src/core/clock.ts", "swift/Sources/BlocksUI/Part/Clocked.swift"]);
+const wall = /\bDate\.now\b|\bnew\s+Date\s*\(\s*\)|(?<![\w.])Date\(\s*\)/;
+
+function wallClock(path, src) {
+  if (clocks.has(relative(root, resolve(path)))) return [];
+  return src.split("\n").flatMap((l, n) => (wall.test(l) ? [`${path}:${n + 1}: the wall clock (\`Date.now()\`, \`new Date()\`, \`Date()\`): read the time through the clock`] : []));
+}
+
 const files = (p) =>
   statSync(p).isDirectory() ? readdirSync(p).flatMap((f) => files(join(p, f))) : /\.(ts|css|swift)$/.test(p) ? [p] : [];
 
@@ -88,7 +96,7 @@ function lintCss(path, src) {
 
 function lint(path) {
   const src = readFileSync(path, "utf8");
-  if (path.endsWith(".swift")) return lintTokens(path, src);
+  if (path.endsWith(".swift")) return [...lintTokens(path, src), ...wallClock(path, src)];
   if (path.endsWith(".css")) return [...lintCss(path, src), ...lintTokens(path, src)];
   let js;
   try {
@@ -108,7 +116,7 @@ function lint(path) {
   src.split("\n").forEach((l, n) => {
     for (const [re, what] of code) if (re.test(l)) bad.push(`${path}:${n + 1}: ${what}`);
   });
-  return bad;
+  return [...bad, ...wallClock(path, src)];
 }
 
 const bad = process.argv.slice(2).flatMap(files).flatMap(lint);

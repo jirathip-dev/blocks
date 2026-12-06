@@ -7,7 +7,7 @@ public enum PlanError: Error, Equatable, Sendable {
 }
 
 extension Snapshot {
-    /// Draws every run of `plan` with the snapshot `make` builds of its screen and size (the app's own look and views), saves each under `<out>/<run>` and what the tree rules saw as `<out>/seen.json`.
+    /// Draws every run of `plan` with the snapshot `make` builds of its screen and size (the app's own look and views), wearing the plan's theme and banner, saves each under `<out>/<run>` and what the tree rules saw as `<out>/seen.json`.
     @discardableResult
     public static func plan(_ plan: Plan, make: (PlanRun, Block, CGSize) -> Snapshot = { Snapshot($1, size: $2) }) throws -> [Seen] {
         let out = URL(fileURLWithPath: plan.out)
@@ -17,7 +17,11 @@ extension Snapshot {
             guard sides.count == 2 else { throw PlanError.size(r.size) }
             let file = URL(fileURLWithPath: r.screen)
             let screen = try JSONDecoder().decode(Block.self, from: Data(contentsOf: file))
-            let run = try make(r, screen, CGSize(width: sides[0], height: sides[1]))
+            var snapshot = make(r, screen, CGSize(width: sides[0], height: sides[1]))
+            if let theme = plan.theme { snapshot = try snapshot.pinned(Data(contentsOf: URL(fileURLWithPath: theme.json))) }
+            if let words = plan.banner { snapshot = snapshot.banner(words) }
+            if let clock = r.clock { snapshot = snapshot.clocked(clock) }
+            let run = try snapshot
                 .run(r.steps, name: file.deletingPathExtension().lastPathComponent, check: r.probes)
             try run.save(to: out.appendingPathComponent(r.name))
             seen += run.seen.map {

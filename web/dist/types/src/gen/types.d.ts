@@ -142,7 +142,9 @@ export type Block = ({
     type: "plot";
 } & Plot) | ({
     type: "glance";
-} & Glance) | (AppBlock & {
+} & Glance) | ({
+    type: "terminal";
+} & Terminal) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -184,6 +186,7 @@ export type Card = {
     blocks?: Block[] | null;
     buttons?: Block[] | null;
     color?: string | null;
+    divider?: boolean | null;
     fold?: Fold | null;
     id?: string | null;
     kind?: CardKind | null;
@@ -198,6 +201,7 @@ export type Card = {
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 export type Cell = string | number | number[] | Label;
+export type CellAlign = "auto" | "start" | "center" | "end";
 export type Chart = {
     chart: ChartKind;
     currency?: string | null;
@@ -242,6 +246,7 @@ export type Choice = {
     other?: Other | null;
     question?: string | null;
     recommended?: string | null;
+    selected?: string | null;
     show?: Expr | null;
     values?: Record<string, unknown> | null;
 };
@@ -253,6 +258,7 @@ export type ChoiceDefault = {
 export type ChoiceOption = {
     confirm?: Confirm | null;
     label: string;
+    src?: string | null;
     value: string;
     values?: Record<string, unknown> | null;
 };
@@ -298,6 +304,7 @@ export type Confirm = {
     ok?: string | null;
     title: string;
 };
+export type CursorShape = "block" | "bar" | "underline";
 export type DaySpan = {
     end: string;
     id?: string | null;
@@ -314,12 +321,20 @@ export type Diagram = {
     title?: string | null;
 };
 export type Diff = {
+    added?: number | null;
     file: string;
+    folded?: boolean | null;
+    from?: string | null;
     hunks: Hunk[];
     id?: string | null;
+    removed?: number | null;
     show?: Expr | null;
+    status?: DiffStatus | null;
     summary?: string | null;
+    trimmed?: DiffTrim | null;
 };
+export type DiffStatus = "modified" | "added" | "deleted" | "renamed" | "binary";
+export type DiffTrim = "lockfile" | "generated" | "too-big";
 export type Editor = {
     action: string;
     errors?: LineError[] | null;
@@ -439,8 +454,10 @@ export type FoldMain = {
 };
 export type Form = {
     action?: string | null;
+    beside?: Act | null;
     fields: Field[];
     id?: string | null;
+    live?: boolean | null;
     more?: string | null;
     show?: Expr | null;
     submit?: Submit | null;
@@ -539,6 +556,8 @@ export type Hero = {
 export type Hunk = {
     at: string;
     lines: string[];
+    new?: number | null;
+    old?: number | null;
 };
 export type Image = {
     alt?: string | null;
@@ -615,6 +634,7 @@ export type IslandSize = {
     height?: number | null;
     width?: number | null;
 };
+export type KeyFrom = "keyboard" | "row";
 export type KeyState = {
     gone?: number | null;
     k: string;
@@ -802,7 +822,9 @@ export type Op = {
     series: string;
     x: number[];
     y: number[];
-} | {
+} | ({
+    op: "paint";
+} & Paint) | {
     op: "badge";
     count: number;
 } | {
@@ -847,6 +869,18 @@ export type Pages = {
     show?: Expr | null;
     title?: string | null;
 };
+export type Paint = {
+    cursor?: TermCursor | null;
+    drop?: number | null;
+    id: string;
+    rows?: PaintRow[] | null;
+    scrolled?: TermRow[] | null;
+    size?: TermSize | null;
+};
+export type PaintRow = {
+    at: number;
+    runs: TermRun[];
+};
 export type Part = {
     part: "heading";
     level: number;
@@ -856,17 +890,25 @@ export type Part = {
     spans: Span[];
 } | {
     part: "list";
+    depth?: number | null;
     items: Span[][];
     ordered: boolean;
+    start?: number | null;
 } | {
     part: "quote";
     spans: Span[];
 } | {
     part: "code";
+    fold?: number | null;
     lang?: string | null;
     text: string;
 } | {
     part: "rule";
+} | {
+    part: "table";
+    align?: CellAlign[] | null;
+    head: Span[][];
+    rows: Span[][][];
 };
 export type Pattern = "filled" | "email" | "url" | "number";
 export type Peak = {
@@ -881,6 +923,7 @@ export type Pending = {
 };
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
 export type PickerField = {
+    as?: PickerLook | null;
     checks?: Check[] | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -893,11 +936,19 @@ export type PickerField = {
     value?: FieldValue | null;
     was?: string | null;
 };
+export type PickerLook = "dropdown" | "segmented";
 export type Plan = {
+    banner?: string | null;
     out: string;
     runs: PlanRun[];
+    theme?: PlanTheme | null;
+};
+export type PlanClock = {
+    elapsed?: number | null;
+    now: string;
 };
 export type PlanRun = {
+    clock?: PlanClock | null;
     css: string[];
     kinds: string[];
     name: string;
@@ -906,6 +957,10 @@ export type PlanRun = {
     scripts: string[];
     size: string;
     steps: Step[];
+};
+export type PlanTheme = {
+    css: string;
+    json: string;
 };
 export type Plot = {
     empty?: string | null;
@@ -1117,11 +1172,15 @@ export type SecretField = {
 };
 export type Section = {
     blocks: Block[];
+    fold?: SectionFold | null;
     footer?: string | null;
     header?: string | null;
     id?: string | null;
     show?: Expr | null;
     side?: boolean | null;
+};
+export type SectionFold = {
+    open: boolean;
 };
 export type Seen = {
     at: string;
@@ -1162,6 +1221,7 @@ export type SideItem = {
     current?: boolean | null;
     href?: string | null;
     icon?: string | null;
+    image?: string | null;
     label: string;
     open?: boolean | null;
 };
@@ -1170,6 +1230,7 @@ export type SideLink = {
     current?: boolean | null;
     href: string;
     icon?: string | null;
+    image?: string | null;
     label: string;
 };
 export type Sidebar = {
@@ -1201,9 +1262,12 @@ export type SliderField = {
 export type SortDir = "asc" | "desc";
 export type Span = {
     bold?: boolean | null;
+    check?: boolean | null;
     code?: boolean | null;
+    image?: string | null;
     italic?: boolean | null;
     link?: string | null;
+    strike?: boolean | null;
     text: string;
 };
 export type Stage = {
@@ -1225,7 +1289,11 @@ export type Stat = {
 export type Step = {
     tap: StepOn;
 } | {
+    key: StepKey;
+} | {
     type: StepType;
+} | {
+    paste: StepPaste;
 } | {
     scroll: StepOn;
 } | {
@@ -1242,6 +1310,11 @@ export type Step = {
     file: StepFile;
 } | {
     slide: StepSlide;
+} | {
+    clock: StepClock;
+};
+export type StepClock = {
+    ms: number;
 };
 export type StepFile = {
     field: string;
@@ -1256,8 +1329,22 @@ export type StepGesture = {
     reach: unknown[];
     via: Via;
 };
+export type StepKey = {
+    alt?: boolean | null;
+    ctrl?: boolean | null;
+    id?: string | null;
+    key: string;
+    shift?: boolean | null;
+    via?: KeyFrom | null;
+};
 export type StepOn = {
+    entry?: string | null;
     id: string;
+    menu?: string | null;
+};
+export type StepPaste = {
+    id: string;
+    text: string;
 };
 export type StepRefuse = {
     toast: string;
@@ -1281,8 +1368,10 @@ export type Steps = {
     id?: string | null;
     show?: Expr | null;
     steps?: Stage[] | null;
+    style?: StepsStyle | null;
     title?: string | null;
 };
+export type StepsStyle = "stepper" | "dots";
 export type Submit = {
     action: string;
     label: string;
@@ -1341,6 +1430,65 @@ export type Tap = {
 export type Target = {
     max: number;
     min: number;
+};
+export type TermColour = number | number[];
+export type TermCursor = {
+    col: number;
+    hidden?: boolean | null;
+    row: number;
+    shape?: CursorShape | null;
+};
+export type TermEvent = {
+    on: "text";
+    text: string;
+} | ({
+    on: "key";
+} & TermKey) | {
+    on: "paste";
+    text: string;
+} | {
+    on: "resize";
+    cols: number;
+    rows: number;
+} | {
+    on: "focus";
+} | {
+    on: "blur";
+};
+export type TermKey = {
+    alt?: boolean | null;
+    ctrl?: boolean | null;
+    key: string;
+    shift?: boolean | null;
+};
+export type TermRow = {
+    runs: TermRun[];
+};
+export type TermRun = {
+    bg?: TermColour | null;
+    bold?: boolean | null;
+    cells?: number | null;
+    fg?: TermColour | null;
+    inverse?: boolean | null;
+    italic?: boolean | null;
+    link?: string | null;
+    text: string;
+    underline?: boolean | null;
+};
+export type TermSize = {
+    cols: number;
+    rows: number;
+};
+export type Terminal = {
+    cols: number;
+    cursor: TermCursor;
+    earlier?: Page | null;
+    history?: TermRow[] | null;
+    id?: string | null;
+    input?: string | null;
+    rows: TermRow[];
+    show?: Expr | null;
+    title: string;
 };
 export type Text = {
     center?: boolean | null;
@@ -1494,8 +1642,10 @@ export type UploadField = {
     name: string;
     open?: boolean | null;
     show?: Expr | null;
+    style?: UploadStyle | null;
     was?: string | null;
 };
+export type UploadStyle = "files" | "photo";
 export type Via = "pointer" | "keys" | "action";
 export type Weather = {
     fog?: number | null;
@@ -1514,4 +1664,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance" | "terminal";

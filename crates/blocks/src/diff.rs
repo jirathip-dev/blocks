@@ -119,6 +119,14 @@ fn block_ops(old: &Block, new: &Block, id: &str) -> Option<Vec<Op>> {
             }
             None => vec![],
         },
+        (Block::Terminal(a), Block::Terminal(b)) => {
+            let paint = a.painted(b, id, &mut fields).map(Op::Paint);
+            let merge = (!fields.is_empty()).then(|| Op::Merge {
+                id: id.into(),
+                fields: std::mem::take(&mut fields),
+            });
+            paint.into_iter().chain(merge).collect()
+        }
         _ => vec![],
     };
     let merge = (!fields.is_empty()).then(|| Op::Merge { id: id.into(), fields });

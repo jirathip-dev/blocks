@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 5. A new error fails `blocks check`; a warning never fails.
+Guard version 13. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -14,12 +14,13 @@ Guard version 5. A new error fails `blocks check`; a warning never fails.
 | `catalog/input` | error | 4 | a form field of a type its catalog entry does not list | Use only the field types the finding lists for this form. |
 | `catalog/kind` | error | 4 | a block of a kind its catalog does not name | Use only the kinds the catalog names, listed in the finding. |
 | `catalog/link` | error | 4 | a `url`, `href` or `link`, or a link in `markdown` or `text`, that starts with none of its catalog's `links` | Start a link with one of the starts the finding lists, or write it as text. |
-| `catalog/media` | error | 4 | a `src`, `avatar` or `poster` that starts with none of its catalog's `media` | Load a file only from a start the finding lists; else describe it in text. |
+| `catalog/media` | error | 4 | a `src`, `avatar`, `poster` or sidebar `image` that starts with none of its catalog's `media` | Load a file only from a start the finding lists; else describe it in text. |
 | `catalog/open` | error | 4 | a tap with `open`, `sheet` or `thread` in a block held to a catalog | Send an action instead; the app opens the screen. |
 | `catalog/size` | error | 4 | more blocks than its catalog's `max.blocks` | Say it in fewer blocks. |
 | `render/clipped-text` | error | 2 | text is cut by its box with no ellipsis | Let the text wrap, or shorten it. |
 | `render/console` | error | 1 | a console error or an uncaught exception | Fix the script error; the message is in the finding. |
 | `render/contrast` | error | 2 | text under 4.5:1 against what is drawn behind it (3:1 from 24 px, or 18.66 px bold); text over an image is skipped and counted | Use a token pair the scheme gate passes: `--fg` on `--bg`, or a tone's own pair. |
+| `lint/dead-control` | error | 7 | a button, a tappable or chevron row, a link or an act whose action is missing, blank or not one of the host's `handlers` | Send an action the host lists in `.blocks/guard.json`'s `handlers`, or give the `tap` somewhere to go; else draw it as text. |
 | `lint/depth` | error | 1 | blocks nested deeper than 6 | Flatten it: open the inner part as a sheet or a screen of its own with `tap.open`. |
 | `lint/destructive-unconfirmed` | error | 1 | a destructive button or act sends an action with no confirm | Add a `confirm` whose title names what is lost. |
 | `render/dropped` | warn | 2 | an island sent an event its `events` does not name | Name the event in the island's `events`, or stop sending it. |
@@ -27,20 +28,28 @@ Guard version 5. A new error fails `blocks check`; a warning never fails.
 | `explore/error-screen` | error | 1 | an answer is an error, its ops do not apply, or the screen they give has a fault | Answer with ops that apply to the screen as it is; `Built::check` the result. |
 | `lint/fault` | error | 1 | Built::check returns a fault | Build the block with its typed constructor; `Built::check` must return nothing. |
 | `css/fixed-width` | error | 2 | a `width` or `min-width` over 390 px | Use `max-width`, or a width in `%`. |
+| `lint/format-mixed` | error | 13 | two blocks on one screen write money, numbers, dates or units in different styles | Write each in one style across the screen, such as `$1,200` for money and `5 Jan 2026` for dates. |
 | `render/frame-budget` | warn | 1 | first paint over 300 ms, or a frame over 16.7 ms | Draw fewer blocks at first: page the list, or fold the rest. |
 | `lint/glance-heavy` | warn | 5 | a glance whose JSON is over 3,000 bytes | Send fewer rows or shorter lines: a Live Activity's state is at most 4 KB, and a form draws two rows. |
+| `guard/handlers-unlisted` | warn | 7 | no `handlers` declared: `lint/dead-control` does not check that an action names a handler | List the actions the host handles in `.blocks/guard.json`'s `handlers`; a name ending in `*` is a prefix. |
+| `guard/hatch-grew` | error | 12 | an escape hatch new since base with no reason in the baseline | Draw it with core kinds, or run `blocks check --tighten` and give its `hatches` entry in the baseline a `reason`. |
 | `lint/island-unsized` | warn | 1 | an island with no size | Reserve its box with `size`, so the page does not jump when it loads. |
 | `lint/label-empty` | error | 1 | a blank button, act, chip, option or field label, row title, or message, tool or attachment name | Give it a label of one to three words. |
 | `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
 | `lint/label-twice` | error | 1 | two buttons or acts in one group with one label and different actions | Rename one so that each says what it does. |
 | `lint/level-blocks` | warn | 1 | more than 12 blocks in one level, rows not counted | Group them into sections, or split the screen. |
+| `lint/menu-nested` | error | 9 | a menu entry with a menu of its own | List its entries in the one menu, or open a sheet with `tap.sheet`. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
+| `lint/nav-depth` | error | 8 | a 3rd navigation level: a `nav` or `sidebar` in the panel beside another, itself beside a third | Keep 2 navigation levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open`. |
+| `lint/nesting` | error | 8 | a card or section inside a card or section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
 | `render/overlap` | error | 2 | two sibling blocks cover each other | Remove the app rule that positions the block; let the layout place it. |
+| `lint/overlay-stack` | error | 11 | a control inside a modal or sheet whose `tap.sheet` opens another overlay; not a `tap.open` screen, an action that closes it or a destructive `confirm` | Keep one overlay deep: open the next part as a screen with `tap.open`, or send an action that closes this overlay first. |
+| `lint/placeholder` | error | 10 | placeholder content in a text, label, title or table cell, such as Lorem, TODO or John Doe | Write the real content; add an app's own stand-in words to `.blocks/guard.json`'s `placeholders`. |
 | `lint/primary-twice` | error | 1 | two primary buttons among one block's children, or one at the top of a screen that has done | Keep one primary action in a group; make the others `plain`. |
-| `css/private-selector` | error | 2 | an app selector names a `.b-` class that is no generated hook | Style a hook from the renderer contract (`.b-<kind>`, `.b-<kind>__<part>`, `[data-variant]`, `[data-tone]`). |
+| `css/private-selector` | error | 2 | an app selector names a `.b-` class that is no generated hook, or an `.as-` class that is no finish | Style a hook from the renderer contract (`.b-<kind>`, `.b-<kind>__<part>`, `.as-<finish>`, `[data-variant]`, `[data-tone]`). |
 | `css/raw-colour` | error | 2 | an app colour property set to anything but a scheme token (`var(--fg)`, `var(--card)`, …), `currentColor`, `transparent` or `inherit` | Use the scheme token for that role, or add the colour to the app's scheme so the gate checks it. |
 | `guard/seed-missing` | warn | 1 | a screen with a list has no `empty` fixture, or no `long` one | Add the fixture from the app's fixture writer. |
 | `explore/sent-differs` | error | 1 | the renderer sent other actions than the screen declares for the step | Send the action from the block that declares it; an app view posts through the `act` it is handed. |
@@ -49,6 +58,8 @@ Guard version 5. A new error fails `blocks check`; a warning never fails.
 | `lint/tap-empty` | error | 3 | an attachment whose tap opens nothing | Give its `tap` a `url`, an `open`, a `sheet` or an `action`. |
 | `render/tap-target` | error | 2 | a control under 44 by 44 px; a link inside running text is exempt | Give the control at least 44 px each way: use the kind's own button, or drop the app rule that shrinks it. |
 | `lint/text-wall` | warn | 1 | a text block's markdown over 600 characters | Use `prose`, or split it under section headers. |
+| `theme/stale` | error | 6 | a generated theme file is not what the pinned theme writes | Run `blocks theme write` and commit the result; never edit the file. |
+| `theme/unpinned` | warn | 6 | no theme pinned: the screens are drawn in Blocks' default look | Pin the app's theme (docs/theme.md), or set `"theme": "default"` to keep Blocks' default. |
 | `lint/title-long` | error | 1 | a title, header or question over 60 characters | Shorten it to 60 characters or fewer; move the detail to `subtitle` or to a `text` block. |
 | `render/tree` | error | 2 | the drawn tree is not the one the crate expects: a block missing, or a fallback where a view was expected | Register the kind's view, or send a kind this renderer draws. |
 | `render/truncated` | warn | 2 | a title or label ends in an ellipsis | Shorten it, or let it take two lines. |
@@ -846,6 +857,85 @@ Correct:
 }
 ```
 
+### `lint/dead-control`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "lanes",
+      "rows": [
+        {
+          "accessory": "chevron",
+          "id": "lane",
+          "menu": [
+            {
+              "action": "retire-lane",
+              "label": "Retire"
+            }
+          ],
+          "tap": {
+            "action": ""
+          },
+          "title": "impl 415",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "id": "approve",
+      "label": "Approve",
+      "type": "button"
+    }
+  ],
+  "id": "s",
+  "title": "Lanes",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "lanes",
+      "rows": [
+        {
+          "accessory": "chevron",
+          "id": "lane",
+          "menu": [
+            {
+              "action": "stop",
+              "label": "Stop"
+            }
+          ],
+          "tap": {
+            "action": "open-lane"
+          },
+          "title": "impl 415",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    },
+    {
+      "action": "approve",
+      "id": "approve",
+      "label": "Approve",
+      "type": "button"
+    }
+  ],
+  "id": "s",
+  "title": "Lanes",
+  "type": "screen"
+}
+```
+
 ### `lint/depth`
 
 Incorrect:
@@ -854,44 +944,38 @@ Incorrect:
 {
   "blocks": [
     {
-      "blocks": [
+      "rows": [
         {
-          "blocks": [
+          "rows": [
             {
-              "blocks": [
+              "rows": [
                 {
-                  "blocks": [
+                  "rows": [
                     {
-                      "blocks": [
+                      "rows": [
                         {
-                          "blocks": [
+                          "rows": [
                             {
                               "markdown": "Seven levels down.",
                               "type": "text"
                             }
                           ],
-                          "header": "More",
-                          "type": "section"
+                          "type": "list"
                         }
                       ],
-                      "header": "More",
-                      "type": "section"
+                      "type": "list"
                     }
                   ],
-                  "header": "More",
-                  "type": "section"
+                  "type": "list"
                 }
               ],
-              "header": "More",
-              "type": "section"
+              "type": "list"
             }
           ],
-          "header": "More",
-          "type": "section"
+          "type": "list"
         }
       ],
-      "header": "More",
-      "type": "section"
+      "type": "list"
     }
   ],
   "id": "s",
@@ -906,38 +990,33 @@ Correct:
 {
   "blocks": [
     {
-      "blocks": [
+      "rows": [
         {
-          "blocks": [
+          "rows": [
             {
-              "blocks": [
+              "rows": [
                 {
-                  "blocks": [
+                  "rows": [
                     {
-                      "blocks": [
+                      "rows": [
                         {
                           "markdown": "Six levels down.",
                           "type": "text"
                         }
                       ],
-                      "header": "More",
-                      "type": "section"
+                      "type": "list"
                     }
                   ],
-                  "header": "More",
-                  "type": "section"
+                  "type": "list"
                 }
               ],
-              "header": "More",
-              "type": "section"
+              "type": "list"
             }
           ],
-          "header": "More",
-          "type": "section"
+          "type": "list"
         }
       ],
-      "header": "More",
-      "type": "section"
+      "type": "list"
     }
   ],
   "id": "s",
@@ -1136,6 +1215,62 @@ Correct:
 ```css
 .b-diagram{
   max-width:100%
+}
+```
+
+### `lint/format-mixed`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "revenue",
+      "items": [
+        {
+          "label": "Revenue",
+          "value": "$1,200"
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "id": "note",
+      "markdown": "Last month brought in USD 950.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Sales",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "revenue",
+      "items": [
+        {
+          "label": "Revenue",
+          "value": "$1,200"
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "id": "note",
+      "markdown": "Last month brought in $950.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Sales",
+  "type": "screen"
 }
 ```
 
@@ -1433,6 +1568,60 @@ Correct:
   ],
   "id": "s",
   "title": "Builds",
+  "type": "screen"
+}
+```
+
+### `guard/hatch-grew`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "Lanes"
+      },
+      "id": "lanes",
+      "name": "lane-list",
+      "size": {
+        "height": 240,
+        "width": 390
+      },
+      "type": "island"
+    }
+  ],
+  "id": "s",
+  "title": "Queue",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "lanes",
+      "rows": [
+        {
+          "id": "r1",
+          "title": "#159 guard lint",
+          "type": "row"
+        },
+        {
+          "id": "r2",
+          "title": "#160 blocks check",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "s",
+  "title": "Queue",
   "type": "screen"
 }
 ```
@@ -1749,6 +1938,75 @@ Correct:
 }
 ```
 
+### `lint/menu-nested`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "pack",
+      "menu": [
+        {
+          "action": "rename",
+          "label": "Rename"
+        },
+        {
+          "label": "Move to",
+          "menu": [
+            {
+              "action": "archive",
+              "label": "Archive"
+            },
+            {
+              "action": "share",
+              "label": "Shared"
+            }
+          ]
+        }
+      ],
+      "title": "Inspection pack",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Packs",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "pack",
+      "menu": [
+        {
+          "action": "rename",
+          "label": "Rename"
+        },
+        {
+          "action": "archive",
+          "label": "Move to archive"
+        },
+        {
+          "action": "share",
+          "label": "Move to shared"
+        }
+      ],
+      "title": "Inspection pack",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Packs",
+  "type": "screen"
+}
+```
+
 ### `css/motion`
 
 Incorrect:
@@ -1763,6 +2021,221 @@ Correct:
 
 ```css
 .b-card{transition:opacity .2s, transform .2s}
+```
+
+### `lint/nav-depth`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "label": "Home"
+            },
+            {
+              "current": true,
+              "href": "#orders",
+              "label": "Orders"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "sidebar"
+    },
+    {
+      "blocks": [
+        {
+          "id": "views",
+          "links": [
+            {
+              "current": true,
+              "href": "#open",
+              "label": "Open"
+            },
+            {
+              "href": "#done",
+              "label": "Done"
+            }
+          ],
+          "type": "nav"
+        },
+        {
+          "blocks": [
+            {
+              "id": "sort",
+              "links": [
+                {
+                  "current": true,
+                  "href": "#newest",
+                  "label": "Newest"
+                },
+                {
+                  "href": "#oldest",
+                  "label": "Oldest"
+                }
+              ],
+              "type": "nav"
+            },
+            {
+              "markdown": "Three orders wait to ship.",
+              "type": "text"
+            }
+          ],
+          "id": "open",
+          "title": "Open",
+          "type": "modal"
+        }
+      ],
+      "header": "Orders",
+      "id": "orders",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Orders",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "label": "Home"
+            },
+            {
+              "current": true,
+              "href": "#orders",
+              "label": "Orders"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "sidebar"
+    },
+    {
+      "blocks": [
+        {
+          "id": "views",
+          "links": [
+            {
+              "current": true,
+              "href": "#open",
+              "label": "Open"
+            },
+            {
+              "href": "#done",
+              "label": "Done"
+            }
+          ],
+          "type": "nav"
+        },
+        {
+          "blocks": [
+            {
+              "markdown": "Three orders wait to ship.",
+              "type": "text"
+            }
+          ],
+          "id": "open",
+          "title": "Open",
+          "type": "modal"
+        }
+      ],
+      "header": "Orders",
+      "id": "orders",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Orders",
+  "type": "screen"
+}
+```
+
+### `lint/nesting`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "step",
+          "subtitle": "passed",
+          "title": "Test",
+          "type": "card"
+        }
+      ],
+      "id": "run",
+      "title": "Build",
+      "type": "card"
+    },
+    {
+      "blocks": [
+        {
+          "id": "note",
+          "markdown": "Runs from the last day.",
+          "type": "text"
+        }
+      ],
+      "id": "wrap",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Runs",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "step",
+          "title": "Test",
+          "type": "row",
+          "value": "passed"
+        }
+      ],
+      "id": "run",
+      "title": "Build",
+      "type": "card"
+    },
+    {
+      "id": "note",
+      "markdown": "Runs from the last day.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Runs",
+  "type": "screen"
+}
 ```
 
 ### `render/no-name`
@@ -1927,6 +2400,86 @@ Correct:
 }
 ```
 
+### `lint/overlay-stack`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "accessory": "chevron",
+      "id": "log",
+      "tap": {
+        "sheet": "/screens/lanes/log"
+      },
+      "title": "Build log",
+      "type": "row"
+    }
+  ],
+  "id": "lane",
+  "title": "Lane",
+  "type": "sheet"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "accessory": "chevron",
+      "id": "log",
+      "tap": {
+        "open": "/screens/lanes/log"
+      },
+      "title": "Build log",
+      "type": "row"
+    }
+  ],
+  "id": "lane",
+  "title": "Lane",
+  "type": "sheet"
+}
+```
+
+### `lint/placeholder`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "intro",
+      "markdown": "Lorem ipsum dolor sit amet.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Invoices",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "intro",
+      "markdown": "Three invoices are due this week.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Invoices",
+  "type": "screen"
+}
+```
+
 ### `lint/primary-twice`
 
 Incorrect:
@@ -2001,14 +2554,16 @@ Incorrect:
 
 ```css
 .b-card{color:var(--fg)}
-/* .b-nope{} */
+/* .b-nope{} .as-nope{} */
 .b-card__title, .b-card__nope{color:var(--fg)}
+.as-surface, .as-title-label{color:var(--fg)}
 ```
 
 Correct:
 
 ```css
 .b-card__title{color:var(--fg)}
+.as-surface, .as-title-label{color:var(--fg)}
 ```
 
 ### `css/raw-colour`
@@ -2452,4 +3007,4 @@ Correct:
 }
 ```
 
-No pair: `guard/baseline-grew`, `guard/baseline-stale`, `explore/error-screen`, `render/frame-budget`, `guard/seed-missing`, `explore/sent-differs`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer or the time a draw takes, not a screen.
+No pair: `guard/baseline-grew`, `guard/baseline-stale`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `guard/seed-missing`, `explore/sent-differs`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.

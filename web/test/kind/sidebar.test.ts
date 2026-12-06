@@ -134,6 +134,24 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 
+  test(`${adapter}: an image icon and a glyph icon both draw at the icon size in the rail at 1440 and in the drawer at 390, named by the label`, async () => {
+    const icons = async (page) => {
+      const box = (name) => page.getByRole("link", { name, exact: true }).locator(".sdi").evaluate((e) => {
+        const r = e.getBoundingClientRect();
+        return [e.tagName, e.getAttribute("aria-hidden"), e.tagName === "IMG" ? e.complete && e.naturalWidth > 0 : e.textContent, Math.round(r.width), r.height > 0 && r.right <= e.closest(".sdp").getBoundingClientRect().right];
+      });
+      return [await box("Home"), await box("Alerts 3 need attention")];
+    };
+    const rail = await open(1440, adapter);
+    deepStrictEqual(await icons(rail), [["IMG", "true", true, 24, true], ["I", "true", "⚑", 24, true]]);
+    await rail.close();
+    const phone = await open(390, adapter);
+    await phone.getByRole("button", { name: "menu", exact: true }).click();
+    strictEqual(await state(phone), "drawer");
+    deepStrictEqual(await icons(phone), [["IMG", "true", true, 24, true], ["I", "true", "⚑", 24, true]]);
+    await phone.close();
+  });
+
   test(`${adapter}: at 390 a swipe from the left edge follows the finger and opens past a third or on a flick; a swipe left shuts it`, async () => {
     const page = await open(390, adapter);
     const drag = async (sel, xs, ms) => {

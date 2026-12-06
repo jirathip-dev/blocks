@@ -2,6 +2,15 @@
 check:
     ./.gatekeeper/run check
 
+# `blocks check` on the screens .blocks/guard.json names (drover's UI check): INTEGRATION set checks only what changed since origin/$INTEGRATION, GUARD_OUT set writes the JSON outcome there.
+guard:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    args=(check)
+    if [ -n "${INTEGRATION:-}" ]; then args+=(--base "origin/$INTEGRATION"); fi
+    if [ -n "${GUARD_OUT:-}" ]; then args+=(--format json --out "$GUARD_OUT"); fi
+    exec cargo run -q --locked -p blocks-cli --bin blocks -- "${args[@]}"
+
 # Every generated file (.drover/arch.toml `generated`) from the Rust types; arch-check fails on a difference.
 gen:
     sh scripts/gen.sh
@@ -20,12 +29,12 @@ sim n="500":
 web-install:
     npm --prefix web ci --no-audit --no-fund
 
-# The token lint on the SwiftUI views (ci/tokens), then the Swift package's tests, warnings as errors; macOS only (CI's swift leg).
+# The token lint on the SwiftUI views (ci/tokens), then the Swift package's tests, warnings as errors; macOS only (CI's apple leg).
 swift:
     #!/usr/bin/env bash
     set -euo pipefail
     node --no-warnings web/lint.mjs swift/Sources/BlocksUI
-    if [ "$(uname)" != Darwin ]; then echo "swift: macOS only, skipped (CI's swift leg runs it)"; exit 0; fi
+    if [ "$(uname)" != Darwin ]; then echo "swift: macOS only, skipped (CI's apple leg runs it)"; exit 0; fi
     BLOCKS_STRICT=1 swift test
 
 # The 200-row screen in blocks, React and topcoat in headless WebKit (docs/bench.md); writes bench/results.json and docs/bench-blocks.json.

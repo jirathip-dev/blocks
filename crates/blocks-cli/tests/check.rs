@@ -5,7 +5,8 @@ use serde_json::Value;
 
 const OK: &str = include_str!("../../../fixtures/guard/ok/ok-queue.json");
 const BAD: &str = include_str!("../../../fixtures/guard/bad/lint/title-long.json");
-const CONFIG: &str = r#"{ "screens": ["screens"] }"#;
+const FIXED: &str = include_str!("../../../fixtures/guard/fixed/lint/title-long.json");
+const CONFIG: &str = r#"{ "screens": ["screens"], "theme": "default", "handlers": ["*"] }"#;
 
 struct Repo(PathBuf);
 
@@ -124,7 +125,7 @@ fn a_stale_baseline_entry_fails_until_tighten_drops_it() {
     assert_eq!(r.check(&["--tighten"]).0, 0);
     r.commit("baseline");
     r.branch();
-    r.write("screens/b.json", OK);
+    r.write("screens/b.json", FIXED);
     let (code, o) = r.base();
     assert_eq!(code, 1, "{o}");
     assert_eq!(new_rules(&o), ["guard/baseline-stale screens/b.json"]);
@@ -359,7 +360,8 @@ fn render_hands_the_harness_one_plan_and_judges_what_it_saw() {
     assert_eq!(
         runs[0],
         serde_json::json!({ "name": "a", "screen": "screens/a.json", "size": "390x844", "css": ["app.css"],
-            "scripts": [], "kinds": [], "steps": [], "probes": true })
+            "scripts": [], "kinds": [], "steps": [], "probes": true,
+            "clock": { "now": "2026-01-01T09:00:00Z", "elapsed": 0 } })
     );
     r.write(
         "seen.json",
@@ -482,6 +484,56 @@ fn a_fixture_clean_on_base_may_record_a_rule_newer_than_base_and_no_other() {
     );
 }
 
+#[test]
+fn a_new_island_fails_with_no_reason_and_passes_with_one_the_baseline_keeps() {
+    let r = adopted("hatch");
+    assert_eq!(r.check(&["--tighten"]).0, 0);
+    r.commit("baseline");
+    r.branch();
+    let island = r#"{ "type": "island", "id": "lanes-map", "name": "lane-map", "size": { "width": 390, "height": 240 }, "fallback": { "title": "Fleet map" } }"#;
+    let mut a: Value = serde_json::from_str(OK).unwrap();
+    a["blocks"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::from_str(island).unwrap());
+    r.write("screens/a.json", &a.to_string());
+    let (code, o) = r.base();
+    assert_eq!(code, 1, "{o}");
+    assert_eq!(new_rules(&o), ["guard/hatch-grew screens/a.json"]);
+    assert_eq!(o["new"][0]["at"], "screen#s/island#lanes-map", "{o}");
+    assert_eq!(
+        o["new"][0]["message"],
+        format!("{}: island", guard_what("guard/hatch-grew"))
+    );
+    assert_eq!(r.check(&["--tighten"]).0, 0);
+    let path = r.0.join(".blocks/baseline/a.json");
+    let mut b: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    assert_eq!(
+        b["hatches"],
+        serde_json::json!({ "island": [{ "at": "screen#s/island#map" }, { "at": "screen#s/island#lanes-map" }] })
+    );
+    assert_eq!(r.base().0, 1, "a recorded hatch with no reason still fails");
+    let why = "the fleet map is a canvas no kind draws";
+    b["hatches"]["island"][1]["reason"] = why.into();
+    r.write(".blocks/baseline/a.json", &b.to_string());
+    let (code, o) = r.base();
+    assert_eq!(code, 0, "{o}");
+    assert_eq!(r.check(&["--tighten"]).0, 0);
+    let b: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    assert_eq!(b["hatches"]["island"][1]["reason"], why);
+    r.commit("an island, with its reason");
+    r.git(&["checkout", "-q", "main"]);
+    r.git(&["merge", "-q", "pr"]);
+    r.git(&["checkout", "-q", "-b", "pr2"]);
+    r.write("screens/a.json", &format!("{a}\n"));
+    let (code, o) = r.base();
+    assert_eq!(
+        (code, o["checked"].as_array().unwrap().len()),
+        (0, 1),
+        "a hatch on base needs no new reason: {o}"
+    );
+}
+
 const EXPLORE: &str = include_str!("../../../fixtures/guard/bad/explore/error-screen.json");
 const ANSWER: &str = r#"read -r first; echo "$first" > answer.first; [ -n "$REPLY_WITH" ] || REPLY_WITH='{}'
 while read -r line; do
@@ -522,9 +574,9 @@ fn explore_finds_a_bad_answer_shrinks_it_and_its_steps_json_replays_the_same_way
     assert_eq!(
         read_json(&r, steps),
         serde_json::json!([
-            { "tap": { "id": "more" } }, { "shot": { "name": "step-1" } },
+            { "tap": { "id": "more" } }, { "clock": { "ms": 1000 } }, { "shot": { "name": "step-1" } },
             { "tap": { "id": "go" } }, { "answer": { "ops": [{ "op": "merge", "id": "gone", "fields": { "title": "x" } }] } },
-            { "shot": { "name": "step-2" } }
+            { "clock": { "ms": 1000 } }, { "shot": { "name": "step-2" } }
         ])
     );
     assert_eq!(read_json(&r, "answer.first")["screen"], "screens/bad.json");
@@ -605,4 +657,105 @@ for w in a/0 bad/0; do mkdir -p "$out/$w"; echo '{ "sent": [] }' > "$out/$w/repo
         format!("step-{}", steps.iter().filter(|s| s.get("tap").is_some()).count())
     );
     assert_eq!(read_json(&r, o["new"][0]["steps"].as_str().unwrap()), run["steps"]);
+}
+
+fn findings(o: &Value, key: &str) -> Vec<(String, String, String, String)> {
+    let all = o[key].as_array().unwrap().iter();
+    all.map(|f| {
+        let s = |k: &str| f[k].as_str().unwrap().to_owned();
+        (s("rule"), s("file"), s("at"), s("message"))
+    })
+    .collect()
+}
+
+#[test]
+fn an_apps_placeholders_in_guard_json_extend_the_built_in_words() {
+    let r = Repo::new("placeholder");
+    let screen = r#"{ "type": "screen", "id": "s", "title": "Clients", "blocks": [
+        { "type": "table", "id": "t", "columns": [{ "id": "who", "label": "Client", "kind": "text" }],
+          "rows": [{ "id": "r", "cells": { "who": "Globex Corp" } }] } ] }"#;
+    r.write("screens/a.json", screen);
+    r.write(".blocks/guard.json", CONFIG);
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!((code, findings(&o, "new")), (0, vec![]), "{o}");
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default", "handlers": ["*"], "placeholders": ["Globex Corp"] }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let what = guard_what("lint/placeholder");
+    assert_eq!(
+        findings(&o, "new"),
+        [(
+            "lint/placeholder".to_owned(),
+            "screens/a.json".to_owned(),
+            "screen#s/table#t".to_owned(),
+            format!("{what}: `globex corp`")
+        )]
+    );
+}
+
+#[test]
+fn a_dead_control_is_refused_and_an_undeclared_handler_only_when_handlers_are_listed() {
+    let bad = include_str!("../../../fixtures/guard/bad/lint/dead-control.json");
+    let fixed = include_str!("../../../fixtures/guard/fixed/lint/dead-control.json");
+    let r = Repo::new("dead-control");
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default", "handlers": ["approve", "open-*", "stop"] }"#,
+    );
+    r.write("screens/bad.json", bad);
+    r.write("screens/fixed.json", fixed);
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let what = guard_what("lint/dead-control");
+    let saw = |at: &str, d: &str| {
+        let f = ("lint/dead-control", "screens/bad.json", at, format!("{what}: {d}"));
+        (f.0.to_owned(), f.1.to_owned(), f.2.to_owned(), f.3)
+    };
+    assert_eq!(
+        findings(&o, "new"),
+        [
+            saw("screen#s/list#lanes/row#lane", "a blank action"),
+            saw(
+                "screen#s/list#lanes/row#lane",
+                "`Retire`: `retire-lane`, which `handlers` does not list"
+            ),
+            saw("screen#s/button#approve", "no action"),
+        ]
+    );
+    assert!(o["new"][0]["fix"].as_str().unwrap().contains("`handlers`"), "{o}");
+    assert_eq!(findings(&o, "warned"), []);
+
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default" }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let new = findings(&o, "new");
+    assert_eq!(new.len(), 2, "{o}");
+    assert!(new.iter().all(|f| f.1 == "screens/bad.json"), "{o}");
+    let warned: Vec<(String, String)> = findings(&o, "warned").into_iter().map(|f| (f.0, f.1)).collect();
+    assert_eq!(
+        warned,
+        [("guard/handlers-unlisted".into(), ".blocks/guard.json".into())]
+    );
+
+    std::fs::remove_file(r.0.join("screens/bad.json")).unwrap();
+    r.write(
+        ".blocks/guard.json",
+        r#"{ "screens": ["screens"], "theme": "default", "handlers": ["approve", "open-lane", "stop"] }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(
+        (code, findings(&o, "new"), findings(&o, "warned")),
+        (0, vec![], vec![]),
+        "{o}"
+    );
+}
+
+fn guard_what(id: &str) -> &'static str {
+    blocks::guard::rule(id).unwrap().what
 }

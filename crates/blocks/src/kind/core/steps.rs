@@ -1,15 +1,20 @@
+use serde::{Deserialize, Serialize};
+
 use crate::kind::{Bar, Block, Fallback, Stage, Tap};
 
 listed! { 29: Steps(Steps) = "steps" }
 
+words!(StepsStyle { Stepper, Dots });
+
 kind! {
-    /// A stepper of named steps with its current one, or progress bars.
+    /// A stepper of named steps with its current one, or progress bars; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
     pub struct Steps {
         id: Option<String>,
         title: Option<String>,
         steps: Option<Vec<Stage>>,
         current: Option<String>,
         done: Option<bool>,
+        style: Option<StepsStyle>,
         bars: Option<Vec<Bar>>,
         fallback: Option<Fallback>,
     }

@@ -9,7 +9,11 @@ internal struct StepsBlock: View {
         let steps = block.steps ?? []
         let bars = block.bars ?? []
         if !steps.isEmpty, let at = place(steps) {
-            tile { stepper(steps, at) }
+            if block.style == .dots {
+                dots(steps, at)
+            } else {
+                tile { stepper(steps, at) }
+            }
         } else if steps.isEmpty, !bars.isEmpty {
             tile { VStack(spacing: 12) { ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in meter(bar) } } }
         } else {
@@ -29,12 +33,32 @@ internal struct StepsBlock: View {
     private func tile(@ViewBuilder _ content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if let title = block.title {
-                Text(look.label(.section, title)).ui(12, .regular, look).foregroundStyle(look.palette.mute)
+                LookText(.section, title, 12).foregroundStyle(look.palette.mute)
             }
             content()
         }
         .padding(12).frame(maxWidth: .infinity, alignment: .leading)
         .surface(look, radius: 16)
+    }
+
+    private func dots(_ steps: [Stage], _ at: Int) -> some View {
+        let palette = look.palette
+        let name = at < steps.count ? "Step \(at + 1) of \(steps.count): \(steps[at].label)" : "All \(steps.count) steps done"
+        return HStack(spacing: Token.s2) {
+            if let title = block.title {
+                LookText(.section, title, 12).foregroundStyle(palette.mute)
+            }
+            HStack(spacing: Token.s2) {
+                ForEach(Array(steps.indices), id: \.self) { index in
+                    Capsule().fill(index <= at ? palette.lead : palette.background)
+                        .overlay(Capsule().strokeBorder(index <= at ? palette.lead : palette.edge, lineWidth: 1))
+                        .frame(width: index == at ? Token.s4 : Token.s2, height: Token.s2)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(name)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder private func stepper(_ steps: [Stage], _ at: Int) -> some View {

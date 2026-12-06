@@ -47,7 +47,12 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)]) {
         if on(x, "open") { " open" } else { "" },
     );
     let hidden = w.view.hidden.contains(&name);
-    w.open("label", &row, if hidden { &[("hidden", "")] } else { &[] });
+    let tag = if crate::kind::segments(x).is_some() {
+        "div"
+    } else {
+        "label"
+    };
+    w.open(tag, &row, if hidden { &[("hidden", "")] } else { &[] });
     w.open("span", "fl", &[]);
     w.el(
         "span",
@@ -65,5 +70,5 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)]) {
         attrs.push(("autofocus", ""));
     }
     view(w, x, &attrs);
-    w.close("label");
+    w.close(tag);
 }

@@ -61,25 +61,10 @@ internal struct ScreenBlock: View {
 internal struct ToolbarItemView: View {
     internal let item: Act
 
-    private var symbol: String {
-        let symbols = [
-            "plus": "plus", "gear": "gearshape", "share": "square.and.arrow.up", "info": "info.circle",
-            "filter": "line.3.horizontal.decrease", "more": "ellipsis",
-        ]
-        return symbols[item.icon ?? ""] ?? "ellipsis"
-    }
-
     internal var body: some View {
-        let icon = RoundButton(symbol: symbol, ascii: item.label, size: 36).accessibilityLabel(item.label)
+        let icon = RoundButton(symbol: item.symbol ?? "ellipsis", ascii: item.label, size: 36).accessibilityLabel(item.label)
         if let menu = item.menu {
-            Menu {
-                ForEach(Array(menu.enumerated()), id: \.offset) { _, entry in
-                    ActButton(source: Source(entry)) { Text(entry.label) }
-                }
-            } label: {
-                icon
-            }
-            .buttonStyle(.plain)
+            MenuButton(name: item.label, said: item.label, acts: menu) { icon }.environment(\.actionBlock, nil)
         } else {
             ActButton(source: Source(item)) { icon }
         }

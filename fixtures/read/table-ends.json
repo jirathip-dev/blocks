@@ -1,0 +1,43 @@
+{
+  "markdown": "| a | b |\n| - | - |\n| 1 | 2 |\n# Next",
+  "parts": [
+    {
+      "head": [
+        [
+          {
+            "text": "a"
+          }
+        ],
+        [
+          {
+            "text": "b"
+          }
+        ]
+      ],
+      "part": "table",
+      "rows": [
+        [
+          [
+            {
+              "text": "1"
+            }
+          ],
+          [
+            {
+              "text": "2"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "level": 1,
+      "part": "heading",
+      "spans": [
+        {
+          "text": "Next"
+        }
+      ]
+    }
+  ]
+}

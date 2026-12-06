@@ -140,3 +140,86 @@ fn thai_draws_with_the_given_font_and_a_paragraph_wraps_inside_390() {
         );
     }
 }
+
+#[test]
+fn each_format_is_drawn_red_in_an_attachment_an_images_a_media_and_a_choice_tile() {
+    use blocks_desktop::Pictures;
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../blocks-desktop/tests/pictures");
+    for name in ["red.png", "red.jpg", "red.webp"] {
+        let src = dir.join(name).to_string_lossy().into_owned();
+        let screen: Block = serde_json::from_value(json!({"type": "screen", "id": "s", "blocks": [
+            {"type": "message", "id": "m", "role": "agent", "name": "Ann",
+             "files": [{"name": "shot", "src": src, "tap": {"url": src}}]},
+            {"type": "images", "id": "shots", "items": [{"src": src, "alt": "shot"}]},
+            {"type": "media", "id": "chart", "src": src, "alt": "chart", "width": 64, "height": 64},
+            {"type": "choice", "id": "c", "action": "pick", "options": [{"value": "a", "label": "A", "src": src}]}
+        ]}))
+        .unwrap();
+        let look = Look {
+            mode: Some(Mode::Light),
+            ..Look::default()
+        };
+        let kit = Kit::new(look).pictures(Pictures::new(|src| std::fs::read(src).ok()));
+        let steps: Vec<Step> = serde_json::from_value(json!([{"shot": {"name": "s"}}])).unwrap();
+        let mut run = Desk::new(screen).kit(kit).run(&steps);
+        run.check(&blocks_desk::Want::default());
+        assert!(run.faults.is_empty(), "{name}: {:?}", run.faults);
+        let s = run.shots.remove(0);
+        let (w, _, px) = decode(&s.png);
+        for id in ["m", "shots", "chart", "c"] {
+            let red = inside(&px, w, find(&s.tree, id).rect.unwrap())
+                .into_iter()
+                .filter(|[r, g, b, _]| *r > 200 && *g < 60 && *b < 60)
+                .count();
+            assert!(red > 400, "{name} in {id}: {red} red pixels");
+        }
+    }
+}
+
+fn sidebar(home: Option<&str>, inbox: &str) -> Block {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/blocks/sidebar.json");
+    let mut side: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let links = &mut side["groups"][0]["links"];
+    assert_eq!(
+        (&links[0]["label"], &links[1]["label"]),
+        (&json!("Home"), &json!("Inbox"))
+    );
+    links[1]["icon"] = json!(inbox);
+    match home {
+        Some(src) => links[0]["image"] = json!(src),
+        None => drop(links[0].as_object_mut().unwrap().remove("image")),
+    }
+    serde_json::from_value(json!({"type": "screen", "id": "s", "blocks": [side]})).unwrap()
+}
+
+fn side_px(screen: Block) -> Vec<[u8; 4]> {
+    let s = shot(light(screen).size(1440, 900));
+    assert_eq!(find(&s.tree, "side").drawn, blocks::tree::Drawn::Native);
+    let (w, _, px) = decode(&s.png);
+    inside(&px, w, find(&s.tree, "side").rect.unwrap())
+}
+
+const FIXTURE_PNG: &str =
+    "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==";
+const PNG_BLUE: [u8; 4] = [0x1f, 0x6f, 0xeb, 255];
+
+#[test]
+fn the_sidebar_fixture_draws_its_image_icon_and_its_glyph_icons_at_1440() {
+    let png = format!("data:image/png;base64,{FIXTURE_PNG}");
+    let blue = |px: &[[u8; 4]]| px.iter().filter(|p| **p == PNG_BLUE).count();
+    let fixture = side_px(sidebar(Some(&png), "✉"));
+    let glyph = side_px(sidebar(None, "✉"));
+    assert!(blue(&fixture) >= 14 * 14, "{} blue", blue(&fixture));
+    assert!(blue(&glyph) < 14 * 14 / 2, "{} blue without the image", blue(&glyph));
+    assert_ne!(
+        side_px(sidebar(Some(&png), " ")),
+        fixture,
+        "the Inbox glyph draws nothing"
+    );
+}
+
+#[test]
+fn an_svg_icon_source_falls_back_to_the_glyph() {
+    let svg = side_px(sidebar(Some(&format!("data:image/svg+xml;base64,{FIXTURE_PNG}")), "✉"));
+    assert_eq!(svg, side_px(sidebar(None, "✉")));
+}

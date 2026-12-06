@@ -30,6 +30,35 @@ bounded (one point before the window kept; with no window, halved at 20,000 poin
 highest), and `diff` sends the change as `points` (stream.md). `Plot::drawn` (and its TS and Swift ports) gives every
 renderer the ranges, ticks, the points to join and the readouts.
 
+A `terminal` is a live screen its source keeps (`docs/architecture/terminal/`): `rows`, top down, each a list of runs
+of one pen (`fg`, `bg`, `bold`, `italic`, `underline`, `inverse`, a `link`, and `cells` when its width is not one cell
+a character), `cols` wide, a `cursor` (`row`, `col`, `shape`, `hidden`), a `title` (its accessible name), and the
+`history` above the screen that was fetched, with `earlier`, the page that fetches more. A colour 0 to 15 is a scheme
+token, 16 to 255 the xterm palette, `[r, g, b]` itself (`TermColour::shade`, a table generated for TS and Swift). With
+an `input` action, what is typed goes out as that action's `values.events`, in order: `text`, `key` (a name or one
+character, with `ctrl`, `alt`, `shift`), `paste`, `resize`, `focus`, `blur`; with none it is read-only. `paint`
+changes it (stream.md); `fit`, `typed`, `batch`, `copied` and the outbox are the rules every renderer shares, in Rust,
+TS and Swift, held together by `fixtures/terminal/`. A client with no terminal view draws the title and the cursor's
+row.
+
+A `choice` sends its `action` with `values.choice` the tapped option's `value`. An option with a `src` (a link as
+`Built::check` allows one) makes it a grid of tiles, each the picture over its label; with none it is a column of
+buttons. `selected` names the current answer's `value`: that option is marked and says pressed, the rest say not
+pressed, and a value that names no option marks none. The app owns it: no renderer moves the mark on a tap, the
+app's next screen does (`diff` sends it as a `merge`). A client with no picture decoder (the desktop) draws the
+tiles' labels.
+
+A `section` with `fold` folds: its header is a button that says whether it is expanded, and `fold.open` says whether
+the screen draws it open; a shut one draws its header alone. A tap on the header sends the action `fold` with `block`
+the section's `id` and `values.open` the state it asks for. The app owns it and keeps it per section id across
+launches: no renderer opens or shuts it on a tap or stores it, the app's next screen does. `Built::check` refuses a
+folding section without an `id` (`Unnamed`) or a `header` (`Shape`). A section without `fold` draws as before.
+
+A picture's `src` (in `images`, `media`, a `choice` tile, a `message` file) is a `data:image/` URI, an `http(s)`
+address, or a name with no scheme: SwiftUI draws that name from the host app's bundle (an asset catalog name, or a
+file such as `icon-dark.png`), `Bundle.main` unless the app sets `.environment(\.pictureBundle, bundle)`. A source
+that draws nothing shows the alt box; the web reads a name as a relative URL, the desktop draws the label or alt.
+
 A `composer` sends its `action` (or its `acts`' `queue` or `steer`) with `values` of the picked chips, the `text`,
 the `files` and a `nonce`: a random id, fresh for each send, that a retry of a failed send (its draft unchanged)
 repeats, so an app stores a retried send once. A new send, or an edit to the draft, gets a new one.

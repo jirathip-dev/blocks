@@ -1,0 +1,97 @@
+{
+  "markdown": "1. a\n   - b\n     1. c\n   - d\n2. e\n\n- loose\n\n- still one list\n\n3. starts at three\n4. four",
+  "parts": [
+    {
+      "items": [
+        [
+          {
+            "text": "a"
+          }
+        ]
+      ],
+      "ordered": true,
+      "part": "list"
+    },
+    {
+      "depth": 1,
+      "items": [
+        [
+          {
+            "text": "b"
+          }
+        ]
+      ],
+      "ordered": false,
+      "part": "list"
+    },
+    {
+      "depth": 2,
+      "items": [
+        [
+          {
+            "text": "c"
+          }
+        ]
+      ],
+      "ordered": true,
+      "part": "list"
+    },
+    {
+      "depth": 1,
+      "items": [
+        [
+          {
+            "text": "d"
+          }
+        ]
+      ],
+      "ordered": false,
+      "part": "list"
+    },
+    {
+      "items": [
+        [
+          {
+            "text": "e"
+          }
+        ]
+      ],
+      "ordered": true,
+      "part": "list",
+      "start": 2
+    },
+    {
+      "items": [
+        [
+          {
+            "text": "loose"
+          }
+        ],
+        [
+          {
+            "text": "still one list"
+          }
+        ]
+      ],
+      "ordered": false,
+      "part": "list"
+    },
+    {
+      "items": [
+        [
+          {
+            "text": "starts at three"
+          }
+        ],
+        [
+          {
+            "text": "four"
+          }
+        ]
+      ],
+      "ordered": true,
+      "part": "list",
+      "start": 3
+    }
+  ]
+}

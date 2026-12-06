@@ -1,0 +1,19 @@
+{
+  "kind": "section",
+  "id": "fold-open",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Working",
+  "children": [
+    {
+      "kind": "text",
+      "id": "fold-open-note",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "fold-open-note",
+      "children": []
+    }
+  ]
+}

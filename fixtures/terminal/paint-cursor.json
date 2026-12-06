@@ -1,0 +1,107 @@
+{
+  "why": "a cursor alone moves the cursor and changes no row",
+  "block": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 4,
+    "rows": [
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      },
+      {
+        "runs": []
+      },
+      {
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 1,
+      "col": 0
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h0"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      }
+    ]
+  },
+  "op": {
+    "op": "paint",
+    "id": "term",
+    "cursor": {
+      "row": 2,
+      "col": 3,
+      "shape": "bar",
+      "hidden": true
+    }
+  },
+  "want": {
+    "type": "terminal",
+    "id": "term",
+    "title": "Shell",
+    "cols": 4,
+    "rows": [
+      {
+        "runs": [
+          {
+            "text": "ab"
+          }
+        ]
+      },
+      {
+        "runs": []
+      },
+      {
+        "runs": [
+          {
+            "text": "cd",
+            "fg": 2
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "row": 2,
+      "col": 3,
+      "shape": "bar",
+      "hidden": true
+    },
+    "history": [
+      {
+        "runs": [
+          {
+            "text": "h0"
+          }
+        ]
+      },
+      {
+        "runs": [
+          {
+            "text": "h1"
+          }
+        ]
+      }
+    ]
+  }
+}

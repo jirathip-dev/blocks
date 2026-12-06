@@ -1,4 +1,5 @@
 import type { Section } from "../../gen/types.ts";
+import { acts } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
@@ -10,11 +11,21 @@ export function section(b: Section, c: Ctx): HTMLElement {
   const s = el("section", "sec");
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;
+  const open = b.fold?.open ?? null;
   if (b.header) {
     const head = el("h3", `sh as-header-label ${SH[k] ?? ""}`);
-    head.append(c.theme.word(k, b.header));
+    const said = c.theme.word(k, b.header);
+    if (open === null) head.append(said);
+    else {
+      const flip = acts(Object.assign(el("button", "sf"), { type: "button" }), "fold");
+      flip.setAttribute("aria-expanded", String(open));
+      flip.append(h("span", "", said));
+      flip.onclick = () => c.act({ action: "fold", block: b.id, values: { open: !open } }, flip);
+      head.append(flip);
+    }
     s.append(head);
   }
+  if (open === false) return s;
   s.append(...kids(b.blocks, c));
   if (b.footer) s.append(h("p", "m foot", b.footer));
   return s;

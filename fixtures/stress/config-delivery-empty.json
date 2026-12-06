@@ -1,0 +1,6 @@
+{
+  "action": "set-delivery",
+  "fields": [],
+  "id": "delivery",
+  "type": "config"
+}

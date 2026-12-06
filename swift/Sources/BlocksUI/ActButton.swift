@@ -3,15 +3,10 @@ import SwiftUI
 
 /// A tapped act: confirms if asked, sets local state, then follows the tap's link, thread or sheet, or sends its action.
 public struct ActButton<Label: View>: View {
-    @Environment(\.act) private var act
     @Environment(\.behaved) private var behaved
-    @Environment(\.edit) private var edit
-    @Environment(\.openURL) private var openURL
-    @Environment(\.openThread) private var openThread
-    @Environment(\.open) private var open
-    @Environment(\.openBeside) private var openBeside
     @Environment(\.pending) private var sent
     @State private var pending: Source?
+    private let fire = Fire()
     private let action: String?
     private let source: Source
     private let values: [String: JSONValue]
@@ -25,12 +20,12 @@ public struct ActButton<Label: View>: View {
 
     public var body: some View {
         Button {
-            if source.confirm == nil { fire() } else { pending = source }
+            if source.confirm == nil { fire(source, action: action, values: values) } else { pending = source }
         } label: {
             label
         }
-        .buttonStyle(.plain)
-        .modifier(Confirming(pending: $pending) { _ in fire() })
+        .pressable(sends)
+        .modifier(Confirming(pending: $pending) { _ in fire(source, action: action, values: values) })
         .modifier(Identified(id: sends, action: true))
         .disabled(sends.map { behaved.view.acts.contains($0) || sent.contains($0) } == true)
         .opacity(sends.map(sent.contains) == true ? 0.5 : 1)
@@ -40,8 +35,20 @@ public struct ActButton<Label: View>: View {
         let tap = source.tap
         return tap?.url ?? tap?.thread ?? tap?.open ?? tap?.sheet == nil ? source.sent(action)?.action : nil
     }
+}
 
-    private func fire() {
+/// What a tapped act does: sets local state, then follows its link, thread or sheet, or sends its action.
+@MainActor
+internal struct Fire: DynamicProperty {
+    @Environment(\.act) private var act
+    @Environment(\.behaved) private var behaved
+    @Environment(\.edit) private var edit
+    @Environment(\.openURL) private var openURL
+    @Environment(\.openThread) private var openThread
+    @Environment(\.open) private var open
+    @Environment(\.openBeside) private var openBeside
+
+    internal func callAsFunction(_ source: Source, action: String? = nil, values: [String: JSONValue] = [:]) {
         let tap = source.tap
         let set = Behaviour.tap(tap?.set ?? [], state: behaved.state)
         if !set.isEmpty { edit(set) }

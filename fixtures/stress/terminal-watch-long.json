@@ -1,0 +1,239 @@
+{
+  "cols": 48,
+  "cursor": {
+    "col": 0,
+    "hidden": true,
+    "row": 11
+  },
+  "earlier": {
+    "action": "earlier",
+    "cursor": "1200"
+  },
+  "history": [
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-0 v0.0.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-1 v0.1.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-2 v0.2.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 3,
+          "text": "     warning "
+        },
+        {
+          "text": "crate-3 v0.3.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-4 v0.4.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-5 v0.5.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-6 v0.6.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 3,
+          "text": "     warning "
+        },
+        {
+          "text": "crate-7 v0.7.0"
+        }
+      ]
+    }
+  ],
+  "id": "watch",
+  "rows": [
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-8 v0.8.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-9 v0.9.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-10 v0.10.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 3,
+          "text": "     warning "
+        },
+        {
+          "text": "crate-11 v0.11.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-12 v0.12.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-13 v0.13.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-14 v0.14.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 3,
+          "text": "     warning "
+        },
+        {
+          "text": "crate-15 v0.15.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-16 v0.16.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-17 v0.17.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "   Compiling "
+        },
+        {
+          "text": "crate-18 v0.18.0"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "fg": 2,
+          "text": "    Finished "
+        },
+        {
+          "text": "dev profile in 4.2s"
+        }
+      ]
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "terminal"
+}

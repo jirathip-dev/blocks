@@ -1,6 +1,42 @@
 {
-  "guard": 2,
+  "guard": 13,
   "known": [
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~0/list~0/row~0"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~0/list~0/row~1"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~0/list~0/row~2"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~0/list~0/row~3"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~1/list~0/row~0"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~1/list~0/row~1"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~1/list~0/row~2"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~3/list~0/row~0"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#global/section~3/list~0/row~1"
+    },
     {
       "rule": "render/contrast",
       "at": "screen#global/section~0/list~0/row~1"

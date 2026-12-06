@@ -48,9 +48,10 @@ var hooks = {
   boxplot: { variant: null, parts: ["title"] },
   heat: { variant: null, parts: ["title"] },
   plot: { variant: null, parts: ["title"] },
-  glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] }
+  glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
+  terminal: { variant: null, parts: ["title"] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
 var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
@@ -124,15 +125,17 @@ var defaultStyle = {
 };
 var rules = {
   type: { "default": ':root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}', "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}" },
+  figures: { "default": "", "tabular": ".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:tabular-nums}" },
   surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
   buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}' },
   marks: { "symbols": "", "text": ".as-mark{width:auto;font-size:0}.as-mark::after{content:attr(data-mark);font-size:var(--fs-meta)}" },
   sections: { "title": "", "quiet": ".as-header-label{font-size:var(--fs-meta);font-weight:400}.as-section-label{font-size:var(--fs-meta);font-weight:400}" }
 };
-var curves = { "standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)" };
+var curves = { "standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)", "spring": "linear(0, 0.042, 0.141, 0.267, 0.399, 0.526, 0.639, 0.735, 0.813, 0.875, 0.922, 0.957, 0.981, 0.997, 1.007, 1.012, 1.015, 1.015, 1.014, 1.012, 1)" };
 var cases = { "as-is": "none", "lower": "lowercase", "upper": "uppercase" };
 var drawn = { "header": ".as-header-label", "section": ".as-section-label", "title": ".as-title-label", "button": ".as-button-label", "chip": ".as-chip-label", "picked": ".as-picked-label", "screen": ".as-screen-label" };
+var termColours = ["--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "--mute", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "#000000", "#00005f", "#000087", "#0000af", "#0000d7", "#0000ff", "#005f00", "#005f5f", "#005f87", "#005faf", "#005fd7", "#005fff", "#008700", "#00875f", "#008787", "#0087af", "#0087d7", "#0087ff", "#00af00", "#00af5f", "#00af87", "#00afaf", "#00afd7", "#00afff", "#00d700", "#00d75f", "#00d787", "#00d7af", "#00d7d7", "#00d7ff", "#00ff00", "#00ff5f", "#00ff87", "#00ffaf", "#00ffd7", "#00ffff", "#5f0000", "#5f005f", "#5f0087", "#5f00af", "#5f00d7", "#5f00ff", "#5f5f00", "#5f5f5f", "#5f5f87", "#5f5faf", "#5f5fd7", "#5f5fff", "#5f8700", "#5f875f", "#5f8787", "#5f87af", "#5f87d7", "#5f87ff", "#5faf00", "#5faf5f", "#5faf87", "#5fafaf", "#5fafd7", "#5fafff", "#5fd700", "#5fd75f", "#5fd787", "#5fd7af", "#5fd7d7", "#5fd7ff", "#5fff00", "#5fff5f", "#5fff87", "#5fffaf", "#5fffd7", "#5fffff", "#870000", "#87005f", "#870087", "#8700af", "#8700d7", "#8700ff", "#875f00", "#875f5f", "#875f87", "#875faf", "#875fd7", "#875fff", "#878700", "#87875f", "#878787", "#8787af", "#8787d7", "#8787ff", "#87af00", "#87af5f", "#87af87", "#87afaf", "#87afd7", "#87afff", "#87d700", "#87d75f", "#87d787", "#87d7af", "#87d7d7", "#87d7ff", "#87ff00", "#87ff5f", "#87ff87", "#87ffaf", "#87ffd7", "#87ffff", "#af0000", "#af005f", "#af0087", "#af00af", "#af00d7", "#af00ff", "#af5f00", "#af5f5f", "#af5f87", "#af5faf", "#af5fd7", "#af5fff", "#af8700", "#af875f", "#af8787", "#af87af", "#af87d7", "#af87ff", "#afaf00", "#afaf5f", "#afaf87", "#afafaf", "#afafd7", "#afafff", "#afd700", "#afd75f", "#afd787", "#afd7af", "#afd7d7", "#afd7ff", "#afff00", "#afff5f", "#afff87", "#afffaf", "#afffd7", "#afffff", "#d70000", "#d7005f", "#d70087", "#d700af", "#d700d7", "#d700ff", "#d75f00", "#d75f5f", "#d75f87", "#d75faf", "#d75fd7", "#d75fff", "#d78700", "#d7875f", "#d78787", "#d787af", "#d787d7", "#d787ff", "#d7af00", "#d7af5f", "#d7af87", "#d7afaf", "#d7afd7", "#d7afff", "#d7d700", "#d7d75f", "#d7d787", "#d7d7af", "#d7d7d7", "#d7d7ff", "#d7ff00", "#d7ff5f", "#d7ff87", "#d7ffaf", "#d7ffd7", "#d7ffff", "#ff0000", "#ff005f", "#ff0087", "#ff00af", "#ff00d7", "#ff00ff", "#ff5f00", "#ff5f5f", "#ff5f87", "#ff5faf", "#ff5fd7", "#ff5fff", "#ff8700", "#ff875f", "#ff8787", "#ff87af", "#ff87d7", "#ff87ff", "#ffaf00", "#ffaf5f", "#ffaf87", "#ffafaf", "#ffafd7", "#ffafff", "#ffd700", "#ffd75f", "#ffd787", "#ffd7af", "#ffd7d7", "#ffd7ff", "#ffff00", "#ffff5f", "#ffff87", "#ffffaf", "#ffffd7", "#ffffff", "#080808", "#121212", "#1c1c1c", "#262626", "#303030", "#3a3a3a", "#444444", "#4e4e4e", "#585858", "#626262", "#6c6c6c", "#767676", "#808080", "#8a8a8a", "#949494", "#9e9e9e", "#a8a8a8", "#b2b2b2", "#bcbcbc", "#c6c6c6", "#d0d0d0", "#dadada", "#e4e4e4", "#eeeeee"];
 
 // src/core/gesture.ts
 var WORDS = ["reorder", "move", "stretch", "edit", "draw", "remove"];
@@ -317,6 +320,9 @@ function view(screen2, s) {
   return v;
 }
 
+// src/core/clock.ts
+var now = () => Date.now();
+
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
 var blks = (v) => Array.isArray(v) ? v.filter(isBlk) : [];
@@ -334,9 +340,11 @@ function columns(b) {
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn2 === "hidden") return [];
+  const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
+  if (fold?.["open"] === false) return [];
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" ? "" : "rows", "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
   return lists.concat(blks(b["rounds"]).flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function role(b, kind) {
@@ -353,8 +361,8 @@ function node(v, kinds3, state) {
   const field = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
   const variant = field ? str(b, field) : null;
   const shown2 = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state) : true;
-  const off = shown2 === null || shown2 === false;
-  const drawn2 = off ? "hidden" : kinds3.includes(kind) ? "native" : "fallback";
+  const off2 = shown2 === null || shown2 === false;
+  const drawn2 = off2 ? "hidden" : kinds3.includes(kind) ? "native" : "fallback";
   return { kind, id: str(b, "id"), variant, drawn: drawn2, role: role(b, kind), name: named2(b, kind), children: under(b, drawn2).map((c) => node(c, kinds3, state)) };
 }
 function tree(screen2, kinds3, state) {
@@ -382,9 +390,9 @@ var WORD = { working: "working", needs: "needs you", fail: "failed", done: "done
 var TONE = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
 var figured = (s) => ({ glyph: GLYPH[s] ?? "\xB7", word: WORD[s] ?? s, tone: TONE[s] ?? "mute" });
 function value(v) {
-  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - Date.now()) / 6e4))}m`);
+  if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - now()) / 6e4))}m`);
   if (isBlk(v) && "since" in v) {
-    const s = Math.max(0, (Date.now() - Date.parse(String(v["since"]))) / 1e3);
+    const s = Math.max(0, (now() - Date.parse(String(v["since"]))) / 1e3);
     if (v["label"] != null) return String(v["label"]).replace("{}", s < 120 ? `${Math.floor(s)}s` : s < 7200 ? `${Math.floor(s / 60)}m` : s < 172800 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`);
     return s < 60 ? "now" : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h ${Math.floor(s / 60) % 60}m` : `${Math.floor(s / 86400)}d`;
   }
@@ -508,7 +516,9 @@ __export(code_exports, {
   encode: () => encode
 });
 var TYPES = ["default", "mono", "serif"];
-var EASINGS = ["standard", "calm", "bouncy"];
+var EASINGS = ["standard", "calm", "bouncy", "spring"];
+var CURVES = 3;
+var FIGURES = ["default", "tabular"];
 var SURFACES = ["glass", "dashed", "solid"];
 var FILLS = ["tint", "outline", "solid"];
 var BUTTONS = ["plain", "filled"];
@@ -517,7 +527,7 @@ var SECTIONS = ["title", "quiet"];
 var CASES = ["as-is", "lower", "upper"];
 var ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 var STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 3;
+var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 5;
 var MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 var b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var unb64 = (t) => Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -532,12 +542,14 @@ function encode(style, scheme = null) {
     [step(style.space ?? 1, "space"), 17],
     [step(style.radius ?? 0, "radius"), 17],
     [step(style.motion ?? 1, "motion"), 17],
-    [EASINGS.indexOf(style.easing ?? "standard"), 3],
+    [EASINGS.indexOf(style.easing ?? "standard") % CURVES, CURVES],
     [SURFACES.indexOf(style.surface ?? "glass"), 3],
     [FILLS.indexOf(style.fills ?? "tint"), 3],
     [BUTTONS.indexOf(style.buttons ?? "plain"), 2],
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
-    [SECTIONS.indexOf(style.sections ?? "title"), 2]
+    [SECTIONS.indexOf(style.sections ?? "title"), 2],
+    [FIGURES.indexOf(style.figures ?? "default"), 2],
+    [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2]
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes = [];
@@ -587,7 +599,20 @@ function decode(code) {
     if (v === void 0) throw new Error("not a look code");
     return v;
   };
-  const style = { type: take(TYPES), space: take(STEPS), radius: take(STEPS), motion: take(STEPS), easing: take(EASINGS), surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), labels: {} };
+  const digit = (radix) => {
+    const d = n % radix;
+    n = Math.floor(n / radix);
+    return d;
+  };
+  const type = take(TYPES);
+  const space = take(STEPS);
+  const radius = take(STEPS);
+  const motion = take(STEPS);
+  const curve = digit(CURVES);
+  const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
+  const easing = EASINGS[curve + CURVES * digit(2)];
+  if (easing === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style = { type, space, radius, motion, easing, ...rest, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));
@@ -642,6 +667,7 @@ var boxplot = (fields) => ({ type: "boxplot", ...fields });
 var heat = (fields) => ({ type: "heat", ...fields });
 var plot = (fields) => ({ type: "plot", ...fields });
 var glance = (fields) => ({ type: "glance", ...fields });
+var terminal = (fields) => ({ type: "terminal", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -716,8 +742,50 @@ function fallback(p) {
   return lines2.length ? { title: p.title, subtitle: lines2.join(", ") } : { title: p.title };
 }
 
+// src/core/kind/terminal.ts
+var HISTORY = 2e3;
+var MOST = 500;
+var sized = (n) => Number.isInteger(n) && n >= 1 && n <= MOST;
+var off = (c, cols, rows) => !(c.row >= 0 && c.row < rows && c.col >= 0 && c.col < cols);
+var isTerminal = (b) => b["type"] === "terminal" && typeof b["cols"] === "number" && Array.isArray(b["rows"]) && typeof b["cursor"] === "object";
+function fits(t, p) {
+  const held2 = t.history?.length ?? 0;
+  const drop = p.drop ?? 0;
+  if (drop < 0 || drop > held2 || held2 - drop + (p.scrolled?.length ?? 0) > HISTORY) return false;
+  if (p.size && !(sized(p.size.cols) && sized(p.size.rows))) return false;
+  const [cols, rows] = p.size ? [p.size.cols, p.size.rows] : [t.cols, t.rows.length];
+  return !(p.rows ?? []).some((r) => !(r.at >= 0 && r.at < rows)) && !off(p.cursor ?? t.cursor, cols, rows);
+}
+function paint(t, p) {
+  if (!fits(t, p)) return false;
+  const drop = p.drop ?? 0;
+  const scrolled = p.scrolled ?? [];
+  if (drop > 0 || scrolled.length > 0) {
+    const h = t.history ?? [];
+    h.splice(0, drop);
+    h.push(...structuredClone(scrolled));
+    t.history = h;
+  }
+  if (p.size) {
+    t.cols = p.size.cols;
+    t.rows = Array.from({ length: p.size.rows }, () => ({ runs: [] }));
+  }
+  for (const r of p.rows ?? []) t.rows[r.at] = { runs: structuredClone(r.runs) };
+  if (p.cursor) t.cursor = structuredClone(p.cursor);
+  return true;
+}
+var line = (r) => (r?.runs ?? []).map((x) => x.text).join("").replace(/ +$/, "");
+function fallback2(t) {
+  const sub = line(t.rows[t.cursor.row]) || [...t.rows].reverse().map(line).find((s) => s !== "");
+  return sub ? { title: t.title, subtitle: sub } : { title: t.title };
+}
+
 // src/core/kind/prose.ts
 var tail = (spans) => spans?.[spans.length - 1];
+var added = (spans, text5) => {
+  const end = tail(spans);
+  return spans && end ? [...spans.slice(0, -1), { ...end, text: end.text + text5 }] : void 0;
+};
 function grow2(parts, op) {
   if (op.keep != null && op.keep > parts.length) return void 0;
   const out = [...parts.slice(0, op.keep ?? parts.length), ...structuredClone(op.parts ?? [])];
@@ -728,10 +796,16 @@ function grow2(parts, op) {
     out[out.length - 1] = { ...last, text: last.text + op.text };
     return out;
   }
-  const spans = last.part === "list" ? last.items[last.items.length - 1] : last.spans;
-  const end = tail(spans);
-  if (!spans || !end) return void 0;
-  const grown = [...spans.slice(0, -1), { ...end, text: end.text + op.text }];
+  if (last.part === "table") {
+    const row2 = last.rows[last.rows.length - 1] ?? last.head;
+    const cell = added(row2[row2.length - 1], op.text);
+    if (!cell) return void 0;
+    const grown2 = [...row2.slice(0, -1), cell];
+    out[out.length - 1] = last.rows.length ? { ...last, rows: [...last.rows.slice(0, -1), grown2] } : { ...last, head: grown2 };
+    return out;
+  }
+  const grown = added(last.part === "list" ? last.items[last.items.length - 1] : last.spans, op.text);
+  if (!grown) return void 0;
   out[out.length - 1] = last.part === "list" ? { ...last, items: [...last.items.slice(0, -1), grown] } : { ...last, spans: grown };
   return out;
 }
@@ -770,6 +844,19 @@ function place(root, into, child, before2, after) {
   list3.splice(b >= 0 ? b : a >= 0 ? a + 1 : list3.length, 0, child);
   return true;
 }
+function grows(root, op) {
+  const t = get(root, op.id);
+  if (!t) return false;
+  if (op.op === "paint") return isTerminal(t) && paint(t, op);
+  if (op.op === "append") {
+    const parts = t["type"] === "prose" && Array.isArray(t["parts"]) ? grow2(t["parts"], op) : void 0;
+    if (parts) t["parts"] = parts;
+    return parts !== void 0;
+  }
+  const series = t["type"] === "plot" && Array.isArray(t["series"]) ? grow(t["series"], op) : void 0;
+  if (series) t["series"] = series;
+  return series !== void 0;
+}
 function apply(screen2, ops) {
   let out = structuredClone(screen2);
   for (const op of ops) {
@@ -804,20 +891,11 @@ function apply(screen2, ops) {
       case "screen":
         out = structuredClone(op.screen);
         break;
-      case "append": {
-        const t = get(root, op.id);
-        const parts = t?.["type"] === "prose" && Array.isArray(t["parts"]) ? grow2(t["parts"], op) : void 0;
-        if (!t || !parts) return void 0;
-        t["parts"] = parts;
+      case "append":
+      case "points":
+      case "paint":
+        if (!grows(root, op)) return void 0;
         break;
-      }
-      case "points": {
-        const t = get(root, op.id);
-        const series = t?.["type"] === "plot" && Array.isArray(t["series"]) ? grow(t["series"], op) : void 0;
-        if (!t || !series) return void 0;
-        t["series"] = series;
-        break;
-      }
       case "badge":
         if (root["type"] === "screen") root["badge"] = op.count;
         break;
@@ -841,6 +919,45 @@ var initial = (name) => [...name.trim()][0] ?? "";
 var sideTitle = (b) => [...b.groups.flatMap((g) => g.links.flatMap((l) => [l, ...l.children ?? []])), ...b.footer ?? []].find((l) => l.current)?.label ?? b.brand?.label ?? b.label;
 var sideIcon = (l) => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/.test(l.icon ?? "")];
 var sideCount = (b) => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
+
+// src/core/kind/diff.ts
+var RUN = 8;
+var KEEP = 3;
+var STATUS = { added: "added", deleted: "deleted", renamed: "renamed", binary: "binary" };
+var TRIM = { lockfile: "lockfile", generated: "generated", "too-big": "too big" };
+function diffMark(line2) {
+  if (line2.startsWith("+")) return "add";
+  return line2.startsWith("-") ? "del" : "ctx";
+}
+function diffHead(b) {
+  const tags = [STATUS[b.status ?? ""], TRIM[b.trimmed ?? ""]].filter((t) => t != null);
+  const counts = [];
+  if (b.added != null) counts.push(["add", `+${b.added}`]);
+  if (b.removed != null) counts.push(["del", `\u2212${b.removed}`]);
+  return { file: b.from != null ? `${b.from} \u2192 ${b.file}` : b.file, tags, counts, hunks: b.trimmed == null && b.hunks.length > 0 };
+}
+function diffNumbers(old, now2, lines2) {
+  if (old == null && now2 == null) return null;
+  let [o, n] = [old ?? null, now2 ?? null];
+  return lines2.map((l) => {
+    const c = l.charAt(0);
+    const [onOld, onNew] = [c !== "+" && c !== "\\", c !== "-" && c !== "\\"];
+    const at2 = [onOld && o != null ? String(o) : "", onNew && n != null ? String(n) : ""];
+    if (onOld && o != null) o += 1;
+    if (onNew && n != null) n += 1;
+    return at2;
+  });
+}
+function diffFolds(lines2) {
+  const out = [];
+  let start2 = 0;
+  [...lines2, "+"].forEach((l, i) => {
+    if (!/^[-+\\]/.test(l)) return;
+    if (i - start2 > RUN) out.push([start2 + KEEP, i - KEEP]);
+    start2 = i + 1;
+  });
+  return out;
+}
 
 // src/core/kind/boxplot.ts
 var close = (v) => Math.abs(v - Math.round(v)) < 1e-6;
@@ -898,6 +1015,7 @@ function plain2(o, kind) {
   if (isTable(o)) return tabled(o);
   if (isPlot(o)) return fallback(o);
   if (isBoxplot(o)) return boxFallback(o);
+  if (isTerminal(o)) return fallback2(o);
   const subtitle = text3(o, "subtitle");
   const f = { title: NAMED.map((k) => text3(o, k)).find((t) => t !== void 0) ?? kind };
   if (subtitle !== void 0) f.subtitle = subtitle;
@@ -977,6 +1095,7 @@ var kinds = {
   "stat": "Stat",
   "steps": "Steps",
   "table": "Table",
+  "terminal": "Terminal",
   "text": "Text",
   "timeline": "Timeline",
   "toast": "Toast",
@@ -1170,7 +1289,8 @@ var defs = {
             "boxplot",
             "heat",
             "plot",
-            "glance"
+            "glance",
+            "terminal"
           ]
         },
         "type": "string"
@@ -1850,6 +1970,19 @@ var defs = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Terminal",
+        "properties": {
+          "type": {
+            "const": "terminal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/AppBlock"
       }
     ]
@@ -2086,6 +2219,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {
@@ -2219,6 +2358,22 @@ var defs = {
       },
       {
         "$ref": "#/$defs/Label"
+      }
+    ]
+  },
+  "CellAlign": {
+    "anyOf": [
+      {
+        "enum": [
+          "auto",
+          "start",
+          "center",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
       }
     ]
   },
@@ -2500,6 +2655,12 @@ var defs = {
           "null"
         ]
       },
+      "selected": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -2559,6 +2720,12 @@ var defs = {
       },
       "label": {
         "type": "string"
+      },
+      "src": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "value": {
         "type": "string"
@@ -2854,6 +3021,21 @@ var defs = {
     ],
     "type": "object"
   },
+  "CursorShape": {
+    "anyOf": [
+      {
+        "enum": [
+          "block",
+          "bar",
+          "underline"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Diagram": {
     "additionalProperties": true,
     "properties": {
@@ -2916,8 +3098,27 @@ var defs = {
   "Diff": {
     "additionalProperties": true,
     "properties": {
+      "added": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "file": {
         "type": "string"
+      },
+      "folded": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "hunks": {
         "items": {
@@ -2931,10 +3132,27 @@ var defs = {
           "null"
         ]
       },
+      "removed": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiffStatus"
           },
           {
             "type": "null"
@@ -2946,6 +3164,16 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "trimmed": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiffTrim"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
@@ -2953,6 +3181,38 @@ var defs = {
       "hunks"
     ],
     "type": "object"
+  },
+  "DiffStatus": {
+    "anyOf": [
+      {
+        "enum": [
+          "modified",
+          "added",
+          "deleted",
+          "renamed",
+          "binary"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "DiffTrim": {
+    "anyOf": [
+      {
+        "enum": [
+          "lockfile",
+          "generated",
+          "too-big"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Editor": {
     "additionalProperties": true,
@@ -3593,6 +3853,16 @@ var defs = {
           "null"
         ]
       },
+      "beside": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "fields": {
         "items": {
           "$ref": "#/$defs/Field"
@@ -3602,6 +3872,12 @@ var defs = {
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "live": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -4185,6 +4461,20 @@ var defs = {
           "type": "string"
         },
         "type": "array"
+      },
+      "new": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "old": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "required": [
@@ -5852,6 +6142,14 @@ var defs = {
       },
       {
         "properties": {
+          "depth": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "items": {
             "items": {
               "items": {
@@ -5867,6 +6165,13 @@ var defs = {
           "part": {
             "const": "list",
             "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [
@@ -5897,6 +6202,13 @@ var defs = {
       },
       {
         "properties": {
+          "fold": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "lang": {
             "type": [
               "string",
@@ -5926,6 +6238,47 @@ var defs = {
         },
         "required": [
           "part"
+        ],
+        "type": "object"
+      },
+      {
+        "properties": {
+          "align": {
+            "items": {
+              "$ref": "#/$defs/CellAlign"
+            },
+            "type": "array"
+          },
+          "head": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Span"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "part": {
+            "const": "table",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/Span"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "part",
+          "head",
+          "rows"
         ],
         "type": "object"
       }
@@ -6005,6 +6358,16 @@ var defs = {
   "PickerField": {
     "additionalProperties": true,
     "properties": {
+      "as": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PickerLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -6091,6 +6454,20 @@ var defs = {
       "name"
     ],
     "type": "object"
+  },
+  "PickerLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "dropdown",
+          "segmented"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Plot": {
     "additionalProperties": true,
@@ -7368,6 +7745,16 @@ var defs = {
         },
         "type": "array"
       },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "footer": {
         "type": [
           "string",
@@ -7405,6 +7792,17 @@ var defs = {
     },
     "required": [
       "blocks"
+    ],
+    "type": "object"
+  },
+  "SectionFold": {
+    "properties": {
+      "open": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "open"
     ],
     "type": "object"
   },
@@ -7590,6 +7988,12 @@ var defs = {
           "null"
         ]
       },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
@@ -7627,6 +8031,12 @@ var defs = {
         "type": "string"
       },
       "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
         "type": [
           "string",
           "null"
@@ -7837,9 +8247,21 @@ var defs = {
           "null"
         ]
       },
+      "check": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "code": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -7852,6 +8274,12 @@ var defs = {
       "link": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "strike": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8026,6 +8454,16 @@ var defs = {
           "null"
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/StepsStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": [
           "string",
@@ -8034,6 +8472,20 @@ var defs = {
       }
     },
     "type": "object"
+  },
+  "StepsStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "stepper",
+          "dots"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Submit": {
     "properties": {
@@ -8337,6 +8789,213 @@ var defs = {
     "required": [
       "min",
       "max"
+    ],
+    "type": "object"
+  },
+  "TermColour": {
+    "anyOf": [
+      {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      {
+        "items": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+      }
+    ]
+  },
+  "TermCursor": {
+    "properties": {
+      "col": {
+        "maximum": 65535,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "hidden": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "row": {
+        "maximum": 65535,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "shape": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CursorShape"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "row",
+      "col"
+    ],
+    "type": "object"
+  },
+  "TermRow": {
+    "properties": {
+      "runs": {
+        "items": {
+          "$ref": "#/$defs/TermRun"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "runs"
+    ],
+    "type": "object"
+  },
+  "TermRun": {
+    "properties": {
+      "bg": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TermColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "bold": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "cells": {
+        "maximum": 65535,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "fg": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TermColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "inverse": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "italic": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "link": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": "string"
+      },
+      "underline": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
+  "Terminal": {
+    "additionalProperties": true,
+    "properties": {
+      "cols": {
+        "maximum": 65535,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "cursor": {
+        "$ref": "#/$defs/TermCursor"
+      },
+      "earlier": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Page"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "history": {
+        "items": {
+          "$ref": "#/$defs/TermRow"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "input": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/TermRow"
+        },
+        "type": "array"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "cols",
+      "rows",
+      "cursor"
     ],
     "type": "object"
   },
@@ -9226,6 +9885,16 @@ var defs = {
           }
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/UploadStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "was": {
         "type": [
           "string",
@@ -9237,6 +9906,20 @@ var defs = {
       "name"
     ],
     "type": "object"
+  },
+  "UploadStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "files",
+          "photo"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Weather": {
     "properties": {
@@ -9334,26 +10017,26 @@ var linkable = (url2) => {
   return at2 < 0 || ["http", "https", "mailto"].includes(head.slice(0, at2).toLowerCase());
 };
 var typed = (t, v) => t === "null" ? v === null : t === "array" ? Array.isArray(v) : t === "object" ? isObj3(v) : t === "integer" ? Number.isInteger(v) : typeof v === t;
-function fits(s, v) {
+function fits2(s, v) {
   if (typeof s === "boolean") return s;
-  if (s.$ref !== void 0 && !fits(defs[s.$ref.replace("#/$defs/", "")] ?? false, v)) return false;
+  if (s.$ref !== void 0 && !fits2(defs[s.$ref.replace("#/$defs/", "")] ?? false, v)) return false;
   if (s.type !== void 0 && ![s.type].flat().some((t) => typed(t, v))) return false;
   if ("const" in s && s.const !== v) return false;
   if (s.enum && !s.enum.includes(v)) return false;
-  if (s.not !== void 0 && fits(s.not, v)) return false;
+  if (s.not !== void 0 && fits2(s.not, v)) return false;
   const alts = s.anyOf ?? s.oneOf;
-  if (alts && !alts.some((a) => fits(a, v))) return false;
+  if (alts && !alts.some((a) => fits2(a, v))) return false;
   if (typeof v === "number" && (v < (s.minimum ?? -Infinity) || v > (s.maximum ?? Infinity))) return false;
   if (Array.isArray(v)) {
     if (v.length < (s.minItems ?? 0) || v.length > (s.maxItems ?? Infinity)) return false;
     const items = s.items;
-    return items === void 0 || v.every((x) => fits(items, x));
+    return items === void 0 || v.every((x) => fits2(items, x));
   }
   if (!isObj3(v)) return true;
   if (s.required?.some((k) => !(k in v))) return false;
   return Object.entries(v).every(([k, x]) => {
     const p = s.properties?.[k] ?? s.additionalProperties;
-    return p === void 0 || fits(p, x);
+    return p === void 0 || fits2(p, x);
   });
 }
 function shallow(o) {
@@ -9374,7 +10057,7 @@ function sentOnce(top) {
   return v;
 }
 function placed(o) {
-  const lists = LISTS2.filter((k) => (o["type"] !== "table" || k !== "rows") && k in o).map((k) => [k, o[k]]);
+  const lists = LISTS2.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj3(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
@@ -9414,8 +10097,8 @@ var Walk = class {
       if (first !== void 0) this.out.push({ fault: "twice", id, at: [first, at2] });
     } else if (kind === "island" || WORDS.some((w) => isObj3(v[w]))) this.out.push({ fault: "unnamed", kind });
     const core = KINDS2.includes(kind);
-    const fallback2 = isObj3(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
-    if ((kind === "island" || this.app.includes(kind) && !core) && !fallback2) this.out.push({ fault: "bare", kind, id: id ?? "" });
+    const fallback3 = isObj3(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
+    if ((kind === "island" || this.app.includes(kind) && !core) && !fallback3) this.out.push({ fault: "bare", kind, id: id ?? "" });
     if (core) {
       const inner = id || scope;
       const top = shallow(v);
@@ -9447,7 +10130,7 @@ var Walk = class {
   }
   core(kind, o, top) {
     const def = defs[kinds[kind] ?? ""];
-    if (!fits({ $ref: "#/$defs/Block" }, top) || typeof def !== "object") {
+    if (!fits2({ $ref: "#/$defs/Block" }, top) || typeof def !== "object") {
       this.out.push({ fault: "shape", kind, why: "a block that does not fit its kind" });
     } else {
       const known = def.properties ?? {};
@@ -9519,16 +10202,16 @@ function typing(send2, busy) {
     if (q === void 0) busy(false);
     else go(q);
   };
-  const now = (q) => {
+  const now2 = (q) => {
     clearTimeout(wait);
     if (flying) next = q;
     else go(q);
   };
   const key = (q) => {
     clearTimeout(wait);
-    wait = setTimeout(() => now(q), 250);
+    wait = setTimeout(() => now2(q), 250);
   };
-  return { key, now };
+  return { key, now: now2 };
 }
 var rec2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 function text4(v) {
@@ -9562,6 +10245,16 @@ function seeks(screen2, state) {
   return out;
 }
 
+// src/core/field/picker.ts
+var SEGMENTS = 4;
+var once = (all) => [...new Set(all.filter((o) => o != null && o !== "").map(String))];
+var choices = (x) => once([x.value, ...x.options ?? []]);
+var segments = (x) => {
+  if (x.as !== "segmented") return null;
+  const all = once([...x.options ?? [], x.value]);
+  return all.length <= SEGMENTS ? all : null;
+};
+
 // src/core/field/slider.ts
 var reads = (x, n) => {
   const t = String(Number(n.toFixed(6)));
@@ -9583,7 +10276,7 @@ function refused(x, name, mime, size) {
   if (kinds3.length && !kinds3.some((k) => (OWN[k] ?? ((_, m) => m === k))(name, mime))) return "type";
   return x.mb != null && size > x.mb * 1048576 ? "size" : void 0;
 }
-var sized = (n) => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+var sized2 = (n) => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
 var kinds2 = (x, w) => (x.accept ?? []).map((a) => w(a) || a).join(w("or"));
 function hint(x, w, on) {
   if (!on) return w("off");
@@ -9597,9 +10290,9 @@ function pick(x, rows, w) {
 }
 function status(x, r, w) {
   if (r.state === "uploading") return fill2(w("uploading"), { p: Math.round(r.part * 100) });
-  if (r.state === "failed") return `${w("failed")} \xB7 ${sized(r.size)}`;
-  if (r.state === "refused") return r.why === "size" ? fill2(w("tooBig"), { size: sized(r.size), mb: x.mb }) : fill2(w("onlyType"), { types: kinds2(x, w) });
-  return r.size ? sized(r.size) : "";
+  if (r.state === "failed") return `${w("failed")} \xB7 ${sized2(r.size)}`;
+  if (r.state === "refused") return r.why === "size" ? fill2(w("tooBig"), { size: sized2(r.size), mb: x.mb }) : fill2(w("onlyType"), { types: kinds2(x, w) });
+  return r.size ? sized2(r.size) : "";
 }
 var held = (x) => (x.files ?? []).map((f) => ({ name: f.name ?? f.id, size: 0, mime: "", state: "done", part: 1, id: f.id, src: f.src ?? void 0 }));
 var ids = (rows) => rows.flatMap((r) => r.state === "done" && r.id != null ? [r.id] : []);
@@ -9649,6 +10342,7 @@ export {
   check,
   chips,
   choice,
+  choices,
   choose,
   columns,
   composer,
@@ -9659,6 +10353,10 @@ export {
   defaultStyle,
   diagram,
   diff,
+  diffFolds,
+  diffHead,
+  diffMark,
+  diffNumbers,
   drawn,
   editor,
   evaluate,
@@ -9721,6 +10419,7 @@ export {
   secret,
   section,
   seeks,
+  segments,
   send,
   share,
   sheet,
@@ -9728,12 +10427,14 @@ export {
   sideIcon,
   sideTitle,
   sidebar,
-  sized,
+  sized2 as sized,
   start,
   stat,
   status,
   steps,
   table,
+  termColours,
+  terminal,
   text2 as text,
   tiles,
   timeline,

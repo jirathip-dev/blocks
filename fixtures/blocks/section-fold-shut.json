@@ -1,0 +1,15 @@
+{
+  "type": "section",
+  "id": "fold-shut",
+  "header": "Needs approval",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "fold-shut-note",
+      "markdown": "Quiet"
+    }
+  ],
+  "fold": {
+    "open": false
+  }
+}

@@ -77,6 +77,7 @@ public struct Look: Sendable {
     public var style: Style
     public var still: Bool
     public var tiles: Tiles?
+    public var family: String?
 
     public init(palette: Palette = .defaultDark, style: Style = .bundled, still: Bool = false, tiles: Tiles? = .default) {
         self.palette = palette

@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{linkable, Block, Boxplot, Fallback, Fields, Plot, Screen, Steps, Table, Tap};
+use crate::kind::{linkable, Block, Boxplot, Fallback, Fields, Plot, Screen, Steps, Table, Tap, Terminal};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -63,7 +63,7 @@ const DRAWN: [&str; 3] = ["row", "text", "island"];
 const LINKS: [&str; 5] = ["url", "href", "link", "open", "src"];
 
 fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
-    let rows = kind(o) != "table";
+    let rows = !matches!(kind(o), "table" | "terminal");
     let lists = LISTS
         .iter()
         .filter(move |k| rows || **k != "rows")
@@ -81,7 +81,7 @@ fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
 pub(crate) fn children(o: &Fields) -> impl Iterator<Item = &Value> {
     let rounds = o.get("rounds").and_then(Value::as_array).into_iter().flatten();
     let in_rounds = rounds.filter_map(|r| r.get("blocks"));
-    let rows = kind(o) != "table";
+    let rows = !matches!(kind(o), "table" | "terminal");
     LISTS
         .iter()
         .filter(move |k| rows || **k != "rows")
@@ -107,6 +107,10 @@ fn plain(o: &Fields) -> Fallback {
     let boxplot = (kind(o) == "boxplot").then(|| serde_json::from_value::<Boxplot>(Value::Object(o.clone())).ok());
     if let Some(b) = boxplot.flatten() {
         return b.fallback();
+    }
+    let terminal = (kind(o) == "terminal").then(|| serde_json::from_value::<Terminal>(Value::Object(o.clone())).ok());
+    if let Some(t) = terminal.flatten() {
+        return t.fallback();
     }
     let text = |k: &str| o.get(k).and_then(Value::as_str).filter(|s| !s.is_empty());
     let named = [
@@ -160,7 +164,11 @@ pub(crate) fn shallow(o: &Fields) -> Value {
         };
         Value::Object(o.iter().map(field).collect())
     }
-    bare(o, &LISTS, true)
+    let cut: Vec<&str> = LISTS
+        .into_iter()
+        .filter(|k| kind(o) != "terminal" || *k != "rows")
+        .collect();
+    bare(o, &cut, true)
 }
 
 fn sent_once(top: &Value) -> Option<Value> {
@@ -227,7 +235,10 @@ impl Walk<'_> {
                     });
                 }
             }
-            None if k == "island" || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) => {
+            None if k == "island"
+                || (k == "section" && o.get("fold").is_some_and(Value::is_object))
+                || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) =>
+            {
                 self.out.push(Fault::Unnamed { kind: k.clone() });
             }
             _ => {}
@@ -318,6 +329,10 @@ impl Walk<'_> {
                     Block::Chart(c) => c.unfit(),
                     Block::Plot(p) => p.unfit(),
                     Block::Boxplot(b) => b.unfit(),
+                    Block::Terminal(t) => t.unfit(),
+                    Block::Section(s) if s.fold.is_some() && s.header.as_deref().is_none_or(str::is_empty) => {
+                        Some("fold is set on a section with no header to tap".into())
+                    }
                     _ => None,
                 };
                 self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));

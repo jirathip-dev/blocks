@@ -1,0 +1,25 @@
+{
+  "markdown": "~~gone~~ and **~~both~~**, not ~~ spaced ~~ or ~one~",
+  "parts": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "strike": true,
+          "text": "gone"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "bold": true,
+          "strike": true,
+          "text": "both"
+        },
+        {
+          "text": ", not ~~ spaced ~~ or ~one~"
+        }
+      ]
+    }
+  ]
+}

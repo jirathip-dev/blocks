@@ -3,86 +3,77 @@ set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
-mkdir -p "$t/bin" "$t/crates/blocks/src"
-printf 'pub const SCHEMA_VERSION: u8 = 3;\n' > "$t/crates/blocks/src/lib.rs"
-cat > "$t/bin/gh" <<'GH'
-#!/bin/sh
-case "$*" in
-*actions/runs*) cat "$FAKE/runs" ;;
-*matching-refs*) cat "$FAKE/refs" ;;
-*releases/latest*) cat "$FAKE/latest" 2>/dev/null || { echo '{"message":"Not Found","status":"404"}'; echo 'gh: Not Found (HTTP 404)' >&2; exit 1; } ;;
-*compare/v3.1...abc*) cat "$FAKE/subjects" ;;
-*commits\?sha=abc*) cat "$FAKE/subjects" 2>/dev/null || true ;;
-"pr view "*) cat "$FAKE/pr-$3" ;;
-"release create"*) echo "$*" >> "$FAKE/created" ;;
-*) echo "fake gh: $*" >&2; exit 1 ;;
-esac
-GH
-chmod +x "$t/bin/gh"
-run() {
-  printf '%b' "$1" > "$t/runs"
-  printf '%b' "$2" > "$t/refs"
-  rm -f "$t/created" "$t/latest" "$t/subjects"
-  [ -z "${3:-}" ] || printf '%s\n' "$3" > "$t/latest"
-  [ -z "${4:-}" ] || printf '%b' "$4" > "$t/subjects"
-  printf '[workspace.package]\nversion = "%s"\n' "${ver:-3.0.0}" > "$t/Cargo.toml"
-  printf '{\n  "version": "%s",\n}\n' "${npm:-${ver:-3.0.0}}" > "$t/package.json"
-  (cd "$t" && FAKE="$t" PATH="$t/bin:$PATH" REPO=o/blocks SHA=abc sh "$here/scripts/release.sh" > "$t/out.log")
-  cat "$t/created" 2>/dev/null || true
+export HOME="$t" GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t.test GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t.test
+mkdir -p "$t/bin" "$t/repo/crates/blocks/src"
+for b in npm cargo; do
+  printf '#!/bin/sh\ncase "$*" in\n"view "*) exit 1 ;;\n"run "*) cat "$FAKE/evals" ;;\n*) echo "%s $*" >> "$FAKE/calls" ;;\nesac\n' "$b" > "$t/bin/$b"
+done
+printf '#!/bin/sh\nexit 22\n' > "$t/bin/curl"
+printf '9 cases, 0 failed\n' > "$t/evals"
+chmod +x "$t/bin/npm" "$t/bin/cargo" "$t/bin/curl"
+cd "$t/repo"
+git init -q
+printf 'pub const SCHEMA_VERSION: u8 = 3;\n' > crates/blocks/src/lib.rs
+commit() {
+  printf '[workspace.package]\nversion = "%s"\n' "$1" > Cargo.toml
+  printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n}\n' "${2:-$1}" > package.json
+  git add -A
+  git commit -q --allow-empty -m "$3"
 }
-green='ci completed success\nswift completed success\ndesktop completed success\ncompat completed success\n'
-got=$(run "$green" '' | head -n 1)
-test "$got" = "release create v3.0 -R o/blocks --target abc --title v3.0 --notes blocks v3.0 @ abc" || { echo "first tag: got: $got" >&2; exit 1; }
-ver=3.2.0
-got=$(run "$green" 'refs/tags/v3.0 s0\nrefs/tags/v3.1 s1\n' | head -n 1)
-test "$got" = "release create v3.2 -R o/blocks --target abc --title v3.2 --notes blocks v3.2 @ abc" || { echo "next tag: got: $got" >&2; exit 1; }
-got=$(run "$green" 'refs/tags/v3.0 abc\n')
-test -z "$got" || { echo "tagged twice: $got" >&2; exit 1; }
-got=$(run 'ci completed success\nswift completed failure\n' '')
-test -z "$got" || { echo "a red push published: $got" >&2; exit 1; }
-got=$(run 'ci completed success\ncompat in_progress \n' '')
-test -z "$got" || { echo "a pending push published: $got" >&2; exit 1; }
-got=$(run 'ci completed failure\nswift completed success\n' '')
-test -z "$got" || { echo "a red ci published: $got" >&2; exit 1; }
-printf 'schema: a new field (#7)\r\n## Summary\r\nx\r\n\r\n## For humans\r\n\r\nScreens may carry a badge.\r\n\r\nFor apps: nothing to do, the field is optional.\r\n' > "$t/pr-7"
-printf 'docs: a typo (#9)\n## For humans\n\nA typo is fixed.\n## Tests\nnone\n' > "$t/pr-9"
-got=$(run "$green" 'refs/tags/v3.0 s0\nrefs/tags/v3.1 s1\n' v3.1 'schema: a new field (#7)\nMerge branch staging\ndocs: a typo (#8) (#9)\n')
-want='release create v3.2 -R o/blocks --target abc --title v3.2 --notes blocks v3.2 @ abc
+run() {
+  rm -f "$t/calls"
+  FAKE="$t" PATH="$t/bin:$PATH" sh "$here/scripts/release.sh" "$@" > "$t/out.log" 2> "$t/err.log"
+}
+fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
+commit 3.0.0 '' 'docs: a typo (#1)'
+run || fail "the first check failed"
+grep -qx "release: $(git rev-parse HEAD) would be tagged v3.0" "$t/out.log" || fail "the check named no tag"
+test -z "$(git tag -l)" || fail "the check tagged"
+run --publish || fail "the first release failed"
+test "$(git tag -l)" = v3.0 || fail "first tag: $(git tag -l)"
+want='npm publish --access public
+cargo publish -p blocks --locked
+cargo publish -p blocks-cli --locked'
+test "$(cat "$t/calls")" = "$want" || fail "first publish: $(cat "$t/calls" 2>/dev/null)"
+want="blocks v3.0 @ $(git rev-parse HEAD)
 
-## For apps
+Skill evals: 9 of 9 pass (100%).
 
-- #7 schema: a new field (#7): nothing to do, the field is optional.
+For apps:
+Nothing to do: no change here alters what an app sees.
 
-## Pull requests since v3.1
+Since the start:
+- docs: a typo (#1)"
+test "$(git tag -l --format='%(contents)' v3.0)" = "$want" || fail "first notes: $(git tag -l --format='%(contents)' v3.0)"
+run --publish || fail "a second run at a tagged commit failed"
+test "$(git tag -l)" = v3.0 || fail "tagged twice: $(git tag -l)"
+grep -q 'is tagged v3.0 already' "$t/out.log" || fail "no already-tagged line"
+test -s "$t/calls" || fail "a rerun did not publish the tag again"
+commit 3.0.0 '' "$(printf 'schema: a new field (#7)\n\nScreens may carry a badge.\nFor apps: nothing to do, the field is optional.')"
+if run --publish; then fail "a version mismatch released"; fi
+test "$(git tag -l)" = v3.0 || fail "a version mismatch tagged: $(git tag -l)"
+grep -qx 'publish: v3.1 needs version 3.1.0; Cargo.toml has 3.0.0, package.json has 3.0.0' "$t/err.log" || fail "no mismatch line"
+test ! -e "$t/calls" || fail "a mismatch published: $(cat "$t/calls")"
+commit 3.1.0 3.0.0 'chore: bump Cargo.toml only (#8)'
+if run; then fail "disagreeing manifests passed the check"; fi
+commit 3.1.0 '' 'chore: release 3.1 (#9)'
+printf 'ok a\nFAIL b: no `table`\n8 cases, 2 failed\n' > "$t/evals"
+run --publish || fail "the second release failed"
+want="blocks v3.1 @ $(git rev-parse HEAD)
 
-### #7 schema: a new field (#7)
+Skill evals: 6 of 8 pass (75%).
 
-Screens may carry a badge.
+For apps:
+- schema: a new field (#7): nothing to do, the field is optional.
 
-For apps: nothing to do, the field is optional.
-
-### #9 docs: a typo (#9)
-
-A typo is fixed.'
-test "$got" = "$want" || { printf 'notes: got:\n%s\n' "$got" >&2; exit 1; }
-ver=3.0.0
-got=$(run "$green" '' '' 'schema: a new field (#7)\nMerge branch staging\n')
-want='release create v3.0 -R o/blocks --target abc --title v3.0 --notes blocks v3.0 @ abc
-
-## For apps
-
-- #7 schema: a new field (#7): nothing to do, the field is optional.
-
-## Pull requests since the start
-
-### #7 schema: a new field (#7)
-
-Screens may carry a badge.
-
-For apps: nothing to do, the field is optional.'
-test "$got" = "$want" || { printf 'no latest release: got:\n%s\n' "$got" >&2; exit 1; }
-ver=3.2.0 npm=3.1.0
-if got=$(run "$green" 'refs/tags/v3.0 s0\nrefs/tags/v3.1 s1\n' 2> "$t/err.log"); then echo "a version mismatch tagged: $got" >&2; exit 1; fi
-test ! -e "$t/created" || { echo "a version mismatch made a release" >&2; exit 1; }
-grep -qx 'publish: v3.2 needs version 3.2.0; Cargo.toml has 3.2.0, package.json has 3.1.0' "$t/err.log" || { echo "mismatch line: $(cat "$t/err.log")" >&2; exit 1; }
+Since v3.0:
+- chore: release 3.1 (#9)
+- chore: bump Cargo.toml only (#8)
+- schema: a new field (#7)"
+test "$(git tag -l --format='%(contents)' v3.1)" = "$want" || fail "second notes: $(git tag -l --format='%(contents)' v3.1)"
+printf 'evals.json: no such file\n' > "$t/evals"
+commit 3.2.0 '' 'chore: release 3.2 (#10)'
+if run --publish; then fail "a release with no eval result passed"; fi
+test -z "$(git tag -l v3.2)" || fail "a release with no eval result tagged"
+grep -qx 'release: the skill evals gave no result' "$t/err.log" || fail "no eval-result line"
 echo "release tests pass"

@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use egui::epaint::ClippedShape;
 use egui::text::{LayoutJob, TextWrapping};
-use egui::{FontSelection, Galley, Id, Label, Rect, Response, Sense, Shape, Ui, Vec2, WidgetText};
+use egui::{FontSelection, Galley, Id, Label, Rect, Response, Shape, Ui, Vec2, WidgetText};
 use unicode_bidi::{bidi_class, BidiClass, BidiInfo, Level};
 
 pub use edit::{area, edit, hidden};
@@ -131,15 +131,6 @@ pub fn para(ui: &mut Ui, t: impl Into<WidgetText>) -> Response {
     match laid(ui, &t, Fit::Column) {
         Some(g) => ui.add(Label::new(g).selectable(false)),
         None => words::label(ui, t),
-    }
-}
-
-/// A label that senses `sense`: a card's tappable title.
-pub fn sensing(ui: &mut Ui, t: impl Into<WidgetText>, sense: Sense) -> Response {
-    let t = t.into();
-    match laid(ui, &t, Fit::Own) {
-        Some(g) => ui.add(Label::new(g).selectable(false).sense(sense)),
-        None => words::sensing(ui, t, sense),
     }
 }
 

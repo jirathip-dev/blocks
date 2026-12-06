@@ -6,8 +6,8 @@ internal struct RelativeText: View {
     internal let until: Date?
 
     internal var body: some View {
-        TimelineView(.everyMinute) { context in
-            Text(Relative.filled(template, until: until, at: context.date))
+        Clocked { now in
+            Text(Relative.filled(template, until: until, at: now))
         }
     }
 }

@@ -11,12 +11,14 @@ struct Run {
     var opened = Set<String>()
     var seen = Drawn()
     var out = Out()
+    var now: Date
     let key: String
     let check: Check?
     let draw: @MainActor (Run) -> Drawn
 
-    init(_ screen: Block, check: Check?, draw: @escaping @MainActor (Run) -> Drawn) throws {
+    init(_ screen: Block, now: Date, check: Check?, draw: @escaping @MainActor (Run) -> Drawn) throws {
         self.screen = screen
+        self.now = now
         self.key = try JSONValue(screen).id ?? ""
         self.check = check
         self.draw = draw
@@ -25,6 +27,7 @@ struct Run {
 
     mutating func redraw() {
         seen = draw(self)
+        out.worn.merge(seen.worn) { $0.union($1) }
         for (id, (name, values)) in seen.heard.sorted(by: { $0.key < $1.key }) {
             if let values {
                 out.sent.append(.object(["screen": .string(key), "action": .string(name), "block": .string(id), "values": .object(values)]))
@@ -32,6 +35,11 @@ struct Run {
                 out.dropped.append("event \(id) \(name)")
             }
         }
+    }
+
+    mutating func tick(_ ms: UInt64) {
+        now += Double(ms) / 1000
+        redraw()
     }
 
     mutating func take(_ shot: String) throws {
@@ -50,6 +58,7 @@ struct Run {
             "shots": .array(out.shots.map(JSONValue.string)), "sent": .array(out.sent),
             "dropped": .array(out.dropped.map(JSONValue.string)),
             "timings": .object(["first_paint_ms": .number(paint), "steps_ms": .array(out.times.map(JSONValue.number))]),
+            "worn": .object(out.worn.mapValues { .array($0.sorted().map(JSONValue.string)) }),
         ]).decode(Report.self)
         return SnapshotRun(report: report, pngs: out.pngs, trees: out.trees, seen: out.found, faults: out.faults)
     }
@@ -67,6 +76,7 @@ struct Run {
 struct Out {
     var shots: [String] = [], sent: [JSONValue] = [], dropped: [String] = [], times: [Double] = []
     var pngs: [String: Data] = [:], trees: [String: TreeNode] = [:], found: [Seen] = [], faults: [String] = []
+    var worn: [String: Set<String>] = [:]
 }
 
 @MainActor
@@ -76,6 +86,19 @@ final class Drawn {
     var heard: [String: (String, [String: JSONValue]?)] = [:]
     var png = Data()
     var drawnIds = DrawnIdList(blocks: [], actions: [])
+    var worn: [String: Set<String>] = [:]
+    var menus: [String: DrawnMenu] = [:]
+    var texts: [[(box: CGRect, full: CGRect)]] = []
+
+    func keep(menus: [DrawnMenu]) -> Color {
+        self.menus = Dictionary(menus.map { ($0.key, $0) }) { first, _ in first }
+        return .clear
+    }
+
+    func keep(worn: [String: Set<String>]) -> Color {
+        self.worn = worn
+        return .clear
+    }
 
     func keep(_ ids: [String]) -> Color {
         let of = { (kind: String) in ids.filter { $0.hasPrefix(kind) }.map { String($0.dropFirst(kind.count)) } }
@@ -84,6 +107,7 @@ final class Drawn {
     }
 
     func keep(_ blocks: [DrawnBlock], _ proxy: GeometryProxy) -> Color {
+        texts = []
         tree = blocks.first.map { node($0, proxy) } ?? .null
         return .clear
     }
@@ -91,6 +115,7 @@ final class Drawn {
     private func node(_ b: DrawnBlock, _ proxy: GeometryProxy) -> JSONValue {
         let r = proxy[b.bounds]
         if let id = b.id, let tap = b.tap, !b.hidden, taps[id] == nil { taps[id] = tap }
+        texts.append(b.texts.map { (proxy[$0.box], proxy[$0.full]) })
         return .object([
             "kind": .string(b.kind), "id": b.id.map(JSONValue.string) ?? .null,
             "variant": b.variant.map(JSONValue.string) ?? .null, "drawn": .string(b.hidden ? "hidden" : b.native ? "native" : "fallback"),

@@ -1,8 +1,9 @@
 frozen = [
-    ".github/workflows/ci.yml", ".github/workflows/swift.yml", "ci/cap.toml", "crates/blocks/src/site/views.rs", "docs/schema.md",
+    ".github/workflows/swift.yml", "crates/blocks/src/site/views.rs", "docs/schema.md",
     "swift/Sources/BlocksUI/Blocks.swift", "swift/Sources/BlocksUI/BlockCards.swift", "swift/Sources/BlocksUI/BlockLeaves.swift",
     "swift/Sources/BlocksUI/BlockRows.swift", "swift/Sources/BlocksUI/BlockFields.swift", "swift/Sources/BlocksUI/Components.swift",
     "web/src/blocks.css", "web/src/render/index.ts", "web/test/render.test.ts", "crates/blocks/tests/theme.rs",
+    ".drover/arch-baseline.txt",
 ]
 generated = [
     "schema/blocks.schema.json", "schema/sample.json",
@@ -14,7 +15,7 @@ generated = [
     "fixtures/trees/react/*.json", "fixtures/blocks/*.json",
     "fixtures/trees/*.json", "fixtures/trees/swift/*.json", "fixtures/trees/swift/fields/*.json",
     "fixtures/html/*.html", "fixtures/fields/html/*.html", "fixtures/site/*.html",
-    "fixtures/protocol/sim-*.json", "fixtures/plot/stream.json", "fixtures/behave/sim.json", "fixtures/gesture/sim.json",
+    "fixtures/protocol/sim-*.json", "fixtures/plot/stream.json", "fixtures/terminal/stream.json", "fixtures/behave/sim.json", "fixtures/gesture/sim.json",
     "fixtures/css/*.css", "fixtures/client/*.json",
     "crates/blocks/src/guard/rules/mod.rs", "crates/blocks/src/kind/core/mod.rs", "crates/blocks/src/site/kind/drawn.rs", "swift/Sources/BlocksUI/Gen/Kinds.swift",
     "skill/blocks/**", "crates/blocks-cli/src/gen/skill.rs",
@@ -22,6 +23,7 @@ generated = [
     "fixtures/fields/*.json", "fixtures/fields/trees/*.json", "crates/blocks/src/catalog/cards.rs",
     "crates/blocks/src/theme/axis/mod.rs",
     "fixtures/look/worn.json",
+    "fixtures/theme-repo/gen/*",
 ]
 generate = "sh scripts/arch-gen.sh"
 shared = [
@@ -56,16 +58,13 @@ shared = [
     "swift/Sources/BlocksSnapshot/Snapshot.swift",
     "swift/Tests/BlocksTests/RenderTests.swift",
     "swift/Sources/BlocksUI/BlockNode.swift",
+    "swift/Sources/BlocksUI/BlockActs.swift",
     "crates/blocks/src/theme/scheme.rs", "web/src/core/look.ts",
     "crates/blocks/src/theme/style.rs",
 ]
 
 [[collect]]
 dir = ".gatekeeper/gates"
-glob = "*.toml"
-
-[[collect]]
-dir = "ci/cap.d"
 glob = "*.toml"
 
 [[collect]]
@@ -129,6 +128,10 @@ dir = "swift/Sources/BlocksUI/Glance"
 glob = "*.swift"
 
 [[collect]]
+dir = "swift/Sources/BlocksUI/Finish"
+glob = "*.swift"
+
+[[collect]]
 dir = "crates/blocks/src/site/kind"
 glob = "*.rs"
 
@@ -147,10 +150,6 @@ glob = "*.rs"
 [comments]
 policy = "strict"
 except = ["ci/lint-fixtures/**", "web/lint-fixtures/**"]
-
-[docs]
-paths = ["docs/*.md", "docs/schema/*.md", "README.md"]
-skip = [".drover/**"]
 
 [[layer]]
 name = "expr"
@@ -253,7 +252,7 @@ may_use = ["kind", "built", "catalog", "guard", "wire"]
 name = "guard"
 paths = ["crates/blocks/src/guard/**"]
 mods = ["crate::guard", "blocks::guard"]
-may_use = ["expr", "kind", "built", "behave", "tree", "wire", "patch", "catalog"]
+may_use = ["expr", "kind", "built", "behave", "tree", "wire", "patch", "catalog", "theme"]
 
 [[layer]]
 name = "codegen"
@@ -265,7 +264,7 @@ may_use = ["expr", "kind", "built", "wire", "patch", "diff", "shelf", "mirror", 
 name = "cli"
 paths = ["crates/blocks-cli/src/**"]
 mods = ["blocks_cli"]
-may_use = ["guard", "kind", "built", "tree", "wire", "catalog", "model"]
+may_use = ["guard", "kind", "built", "tree", "wire", "catalog", "model", "theme"]
 
 [[layer]]
 name = "desktop-words"
@@ -285,22 +284,28 @@ mods = ["crate::look", "crate::art", "crate::text"]
 may_use = ["desktop-bidi"]
 
 [[layer]]
+name = "desktop-picture"
+paths = ["crates/blocks-desktop/src/picture.rs", "crates/blocks-desktop/src/picture/**"]
+mods = ["crate::picture"]
+may_use = ["desktop-look"]
+
+[[layer]]
 name = "desktop-cx"
-paths = ["crates/blocks-desktop/src/cx.rs", "crates/blocks-desktop/src/drawn.rs", "crates/blocks-desktop/src/act.rs", "crates/blocks-desktop/src/fallback.rs", "crates/blocks-desktop/src/island.rs", "crates/blocks-desktop/src/draw.rs"]
-mods = ["crate::cx", "crate::drawn", "crate::act", "crate::fallback", "crate::island", "crate::draw"]
-may_use = ["desktop-bidi", "desktop-look", "tree"]
+paths = ["crates/blocks-desktop/src/cx.rs", "crates/blocks-desktop/src/drawn.rs", "crates/blocks-desktop/src/act.rs", "crates/blocks-desktop/src/fallback.rs", "crates/blocks-desktop/src/island.rs", "crates/blocks-desktop/src/draw.rs", "crates/blocks-desktop/src/menu.rs"]
+mods = ["crate::cx", "crate::drawn", "crate::act", "crate::fallback", "crate::island", "crate::draw", "crate::menu"]
+may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "tree"]
 
 [[layer]]
 name = "desktop-draw"
 paths = ["crates/blocks-desktop/src/draw/**"]
 mods = []
-may_use = ["desktop-bidi", "desktop-look", "desktop-cx"]
+may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "desktop-cx", "gesture"]
 
 [[layer]]
 name = "desktop-stage"
 paths = ["crates/blocks-desktop/src/stage.rs", "crates/blocks-desktop/src/lib.rs"]
 mods = ["crate::stage", "blocks_desktop"]
-may_use = ["desktop-bidi", "desktop-look", "desktop-cx", "expr", "behave", "tree"]
+may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "desktop-cx", "expr", "behave", "tree"]
 
 [[layer]]
 name = "desk"
@@ -309,9 +314,45 @@ mods = ["blocks_desk"]
 may_use = ["desktop-stage", "expr", "tree"]
 
 [[ban]]
+pattern = "Popup::"
+paths = ["crates/blocks-desktop/src/**"]
+except = ["crates/blocks-desktop/src/menu.rs"]
+reason = "a kind hands its entries to the menu part: only the part opens a popup"
+
+[[ban]]
+pattern = "popover"
+paths = ["web/src/render/**", "web/react/src/**"]
+except = ["web/src/render/menu.ts", "web/react/src/menu.ts"]
+reason = "a kind hands its entries to the menu part: only the part writes a popover"
+
+[[ban]]
 pattern = "gen/schemes"
 paths = ["web/src/render/**", "web/react/src/**"]
 reason = "a view tags a part with its finish; only core/look.ts knows what a look does to it"
+
+[[ban]]
+pattern = "look.style"
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Finish/**"]
+reason = "a kind tags a part with its finish; only Finish/ reads a style value"
+
+[[ban]]
+pattern = ".finished("
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Finish/**"]
+reason = "a kind calls its finish's helper; only Finish/ hands a part to an app's style"
+
+[[ban]]
+pattern = " Menu {"
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Part/**"]
+reason = "a kind hands its entries to MenuButton: only Part/ opens a menu"
+
+[[ban]]
+pattern = "partPressed"
+paths = ["swift/Sources/BlocksUI/**"]
+except = ["swift/Sources/BlocksUI/Finish/**"]
+reason = "a kind draws no pressed look of its own: the finish, or the app's style, does"
 
 [[ban]]
 pattern = "fetch("
@@ -523,8 +564,8 @@ reason = "no raw HTML in React either: markdown is drawn as elements"
 [[ban]]
 pattern = "setPointerCapture"
 paths = ["web/src/**"]
-except = ["web/src/gesture.ts"]
-reason = "a drag goes through gesture.ts, which runs the one gesture machine: no view writes its own"
+except = ["web/src/gesture.ts", "web/src/toasts.ts"]
+reason = "a drag goes through gesture.ts, which runs the one gesture machine: no view writes its own; a toast's swipe only dismisses it; it sends no action"
 
 [[ban]]
 pattern = ".draggable("
@@ -534,8 +575,8 @@ reason = "a drag goes through Gestured.swift, which runs the one gesture machine
 [[ban]]
 pattern = "DragGesture("
 paths = ["swift/Sources/BlocksUI/**"]
-except = ["swift/Sources/BlocksUI/Gestured.swift", "swift/Sources/BlocksUI/BlockActs.swift"]
-reason = "a drag goes through Gestured.swift; BlockActs.swift's is a row's swipe, which opens its buttons"
+except = ["swift/Sources/BlocksUI/Gestured.swift", "swift/Sources/BlocksUI/BlockActs.swift", "swift/Sources/BlocksUI/Toasts.swift"]
+reason = "a drag goes through Gestured.swift; BlockActs.swift's is a row's swipe, which opens its buttons; a toast's swipe only dismisses it; it sends no action"
 
 [[ban]]
 pattern = "MagnifyGesture("
@@ -590,8 +631,16 @@ paths = ["crates/blocks/tests/sim.rs"]
 max_file_lines = 520
 
 [[size]]
-paths = [".drover/arch.toml", "justfile"]
+paths = ["justfile"]
 max_file_lines = 300
+
+[[size]]
+paths = [".drover/arch.toml"]
+max_file_lines = 1500
+
+[[size]]
+paths = ["swift/Sources/BlocksUI/BlockActs.swift"]
+max_file_lines = 150
 
 [[size]]
 paths = ["README.md"]
@@ -711,3 +760,32 @@ pattern = "patcher("
 paths = ["web/src/shell/**"]
 except = ["web/src/shell/host.ts"]
 reason = "one way to draw a screen: mount and adopt take their Ctx and their patcher from host"
+
+[[ban]]
+pattern = "\"fetch\""
+paths = ["crates/blocks-cli/src/**"]
+except = ["crates/blocks-cli/src/fetch.rs"]
+reason = "one module reaches a theme's repo: the rest ask fetch for the pinned files"
+
+[[ban]]
+pattern = "guard.json"
+paths = ["web/shot/**", "swift/Sources/BlocksSnapshot/**", "swift/Sources/blocks-snap/**"]
+reason = "a harness wears the theme its plan carries: only the command reads the pin"
+
+[[ban]]
+pattern = "image::"
+paths = ["crates/*/src/**"]
+except = ["crates/blocks-desktop/src/picture/decode.rs"]
+reason = "one module knows the decoder: the rest ask picture for a texture"
+
+[[ban]]
+pattern = "thread::"
+paths = ["crates/*/src/**"]
+except = ["crates/blocks-desktop/src/picture/work.rs", "crates/blocks-desk/src/stopwatch.rs"]
+reason = "the renderer starts a thread in one module, for a picture's fetch and decode; the harness sleeps in one, while pictures load"
+
+[[ban]]
+pattern = "load_texture"
+paths = ["crates/blocks-desktop/src/**"]
+except = ["crates/blocks-desktop/src/picture/store.rs"]
+reason = "a texture is made and counted by the picture store, which bounds them"

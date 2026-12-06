@@ -1,6 +1,6 @@
 # `config`
 
-Settings as fields: the form kind under its settings name.
+Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only.
 
 The Rust type `Form`; in TS, `config(fields: Form)` from `web/src/gen/builders.ts`.
 
@@ -9,8 +9,10 @@ The Rust type `Form`; in TS, `config(fields: Form)` from `web/src/gen/builders.t
 | field | type | |
 |---|---|---|
 | `action` | `string` | optional |
+| `beside` | `Act` | optional |
 | `fields` | `Field[]` | required |
 | `id` | `string` | optional |
+| `live` | `boolean` | optional |
 | `more` | `string` | optional |
 | `show` | `Expr` | optional |
 | `submit` | `Submit` | optional |

@@ -6,7 +6,7 @@ import { defaultPair } from "../src/gen/schemes.ts";
 import { css } from "../src/core/index.ts";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-const body = ["card", "section", "steps", "button", "screen"].map((k) => read(`../../fixtures/html/${k}.html`)).join("") + '<i class="b-late"></i><button class="b b-button primary"><span>Drive now</span></button>';
+const body = ["card", "section", "steps", "button", "screen", "stat"].map((k) => read(`../../fixtures/html/${k}.html`)).join("") + '<i class="b-late"></i><button class="b b-button primary"><span>Drive now</span></button>';
 const sheet = read("../dist/blocks.css");
 
 const rows = [
@@ -20,8 +20,10 @@ const rows = [
   ["button label case", { labels: { button: { case: "as-is" } } }, ".b-button>span", "", "textTransform", (v) => v === "none"],
   ["marks", { marks: "text" }, ".spi.done .spm", "::after", "content", (v) => v === '"done"'],
   ["sections", { sections: "quiet" }, ".sec>.sh", "", "fontSize", (v) => v === "11px"],
+  ["figures tabular", { figures: "tabular" }, ".st b", "", "fontVariantNumeric", (v) => v === "tabular-nums"],
   ["easing calm", { easing: "calm" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.4, 0, 0.2, 1)"],
   ["easing bouncy", { easing: "bouncy" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.34, 1.3, 0.64, 1)"],
+  ["easing spring", { easing: "spring" }, ".b-late", "", "animationTimingFunction", (v) => v.startsWith("linear(0 0%, 0.042 5%")],
   ["label case", { labels: { header: { case: "upper" } } }, ".sec>.sh", "", "textTransform", (v) => v === "uppercase"],
   ["screen title case", { labels: { screen: { case: "as-is" } } }, ".b-screen__title", "", "textTransform", (v) => v === "none"],
   ["label prefix", { labels: { header: { prefix: "[" } } }, ".sec>.sh", "::before", "content", (v) => v === '"["'],
@@ -57,7 +59,7 @@ test("each style axis changes what the tiles draw, from the default look", async
 });
 
 test("an axis adds no animation or transition: motion stays the --motion scaled transforms and fades", () => {
-  const all = { easing: "bouncy", type: "default", radius: 2, surface: "dashed", fills: "outline", buttons: "filled", marks: "text", sections: "quiet", labels: { header: { prefix: "[" } } };
+  const all = { easing: "bouncy", type: "default", figures: "tabular", radius: 2, surface: "dashed", fills: "outline", buttons: "filled", marks: "text", sections: "quiet", labels: { header: { prefix: "[" } } };
   const text = css(defaultPair, all);
   strictEqual(/animation|transition|(?<!-)transform/.test(text), false, text);
 });

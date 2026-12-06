@@ -1,21 +1,33 @@
-use serde_json::Value;
+use serde_json::{Map, Value};
 
 use super::kids;
+use crate::site::menu::{menu, On};
 use crate::site::write::{get, list, shown, W};
 use crate::tree::columns;
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let split = columns(b);
     w.open_block("div", if split.is_some() { "scr split" } else { "scr" }, b, &[]);
-    w.open("p", "tabh", &[]);
-    w.el("span", "tw b-screen__title as-screen-label", &shown(b.get("title")));
-    for a in list(b, "actions") {
-        let menu = a.get("menu").and_then(Value::as_array);
-        for m in menu.map_or(std::slice::from_ref(a), Vec::as_slice) {
-            w.act(m, "b-screen__actions", None);
+    let back = get(b, "back").filter(|t| !t.is_empty());
+    let acts = list(b, "actions");
+    if get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() {
+        w.open("p", "tabh", &[]);
+        if let Some(back) = back {
+            let act = Map::from_iter([("label".into(), format!("‹ {back}").into()), ("action".into(), "back".into())]);
+            w.act(&Value::Object(act), "b-back", None, &[]);
         }
+        w.el("span", "tw b-screen__title as-screen-label", &shown(b.get("title")));
+        for a in acts {
+            match a.get("menu").and_then(Value::as_array) {
+                Some(acts) => {
+                    let label = shown(a.get("label"));
+                    menu(w, &label, &label, acts, "b-screen__actions", &On { block: None, said: None });
+                }
+                None => w.act(a, "b-screen__actions", None, &[]),
+            }
+        }
+        w.close("p");
     }
-    w.close("p");
     if let Some((main, side)) = split {
         let main: Vec<Value> = main.into_iter().cloned().collect();
         let side: Vec<Value> = side.into_iter().cloned().collect();

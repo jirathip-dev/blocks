@@ -1,0 +1,9 @@
+{
+  "kind": "diff",
+  "id": "renamed",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "src/draw.rs",
+  "children": []
+}

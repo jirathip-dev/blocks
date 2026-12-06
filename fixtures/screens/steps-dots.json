@@ -1,0 +1,31 @@
+{
+  "type": "screen",
+  "id": "checkout",
+  "title": "Delivery",
+  "blocks": [
+    {
+      "type": "steps",
+      "id": "flow",
+      "style": "dots",
+      "current": "address",
+      "steps": [
+        {
+          "id": "cart",
+          "label": "Cart"
+        },
+        {
+          "id": "address",
+          "label": "Address"
+        },
+        {
+          "id": "payment",
+          "label": "Payment"
+        },
+        {
+          "id": "review",
+          "label": "Review"
+        }
+      ]
+    }
+  ]
+}

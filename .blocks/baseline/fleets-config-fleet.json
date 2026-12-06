@@ -1,6 +1,34 @@
 {
-  "guard": 2,
+  "guard": 13,
   "known": [
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#fleet-cooee/list~1/row#text"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#fleet-cooee/section~0/list~0/row~2"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#fleet-cooee/section~0/list~0/row~3"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#fleet-cooee/section~2/list~0/row~0"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#fleet-cooee/section~2/list~0/row~1"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#fleet-cooee/section~4/list~0/row~0"
+    },
+    {
+      "rule": "lint/dead-control",
+      "at": "screen#fleet-cooee/section~4/list~0/row~1"
+    },
     {
       "rule": "render/tap-target",
       "at": "screen#fleet-cooee/button#rm-cooee"

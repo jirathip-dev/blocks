@@ -1,9 +1,10 @@
 import { columns } from "../../core/tree.ts";
-import type { Screen } from "../../gen/types.ts";
+import type { Act, Screen } from "../../gen/types.ts";
 import { offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el } from "../dom.ts";
+import { menu } from "../menu.ts";
 
 export function screen(b: Screen, c: Ctx): HTMLElement {
   const s = el("div", "scr");
@@ -11,13 +12,15 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   const title = el("span", "tw b-screen__title as-screen-label");
   title.append(c.theme.word(`tab-${b.id}`, b.title ?? ""));
   const head = el("p", "tabh");
+  const button = (a: Act, cls: string) => {
+    const x = btn(a.label, cls, urlOf(a.tap), sends(a.tap, a.action));
+    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, values: a.values, confirm: a.confirm }, x));
+    return offable(x, a);
+  };
+  if (b.back) head.append(button({ label: `‹ ${b.back}`, action: "back" }, "b-back"));
   head.append(title);
-  for (const a of b.actions ?? [])
-    for (const m of a.menu ?? [a]) {
-      const x = btn(m.label, "b-screen__actions", urlOf(m.tap), sends(m.tap, m.action));
-      x.onclick = () => (m.tap ? c.tap(m.tap) : c.act({ action: m.action, values: m.values, confirm: m.confirm }, x));
-      head.append(offable(x, m));
-    }
+  for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c) : [button(a, "b-screen__actions")]));
+  const bar = b.title || b.back || b.actions?.length ? [head] : [];
   const split = columns(b);
   if (split) {
     const [mains, side] = split;
@@ -30,10 +33,10 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
     const cols = el("div", "scr-cols");
     cols.append(main, col);
     s.classList.add("split");
-    s.append(head, cols);
+    s.append(...bar, cols);
     return s;
   }
-  s.append(head, ...kids(b.blocks, c));
+  s.append(...bar, ...kids(b.blocks, c));
   if (b.focus) {
     const m = el("div", "msgs");
     m.append(...Array.from(s.children).filter((e) => !e.matches(".row.sticky, .cmp")));

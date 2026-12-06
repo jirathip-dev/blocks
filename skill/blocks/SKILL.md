@@ -9,16 +9,16 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 
 ## Kinds
 
-- [`screen`](kinds/screen.md): A whole screen.
+- [`screen`](kinds/screen.md): A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; the Swift views and the desktop draw the title and actions and leave Back to the host app.
 - [`modal`](kinds/modal.md): A box over a screen: a dialog dragged by its header, a fixed confirm or alert, or a tool window that resizes and folds to a pill.
 - [`sheet`](kinds/sheet.md): The modal kind under its older name, drawn the same way: write `modal` in a new screen.
-- [`section`](kinds/section.md): A titled group of blocks.
+- [`section`](kinds/section.md): A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.
 - [`list`](kinds/list.md): A list of rows.
 - [`row`](kinds/row.md): One row of a list.
-- [`card`](kinds/card.md): A card: an ask, a run, a config or a proposal.
-- [`choice`](kinds/choice.md): A question with options, a free answer and a default.
-- [`form`](kinds/form.md): A form of fields; also the `config` kind.
-- [`config`](kinds/config.md): Settings as fields: the form kind under its settings name.
+- [`card`](kinds/card.md): A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.
+- [`choice`](kinds/choice.md): A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.
+- [`form`](kinds/form.md): A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).
+- [`config`](kinds/config.md): Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only.
 - [`secret`](kinds/secret.md): A secret's input: its value is never sent back.
 - [`run`](kinds/run.md): A command the owner approves to run.
 - [`button`](kinds/button.md): A button.
@@ -27,19 +27,19 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`text`](kinds/text.md): Text: markdown, or a plain styled line.
 - [`images`](kinds/images.md): A strip of images.
 - [`web`](kinds/web.md): A web view of a fixed height.
-- [`diff`](kinds/diff.md): A file's diff.
+- [`diff`](kinds/diff.md): A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.
 - [`editor`](kinds/editor.md): A text editor and its errors.
 - [`scene`](kinds/scene.md): Lanes at work.
 - [`diagram`](kinds/diagram.md): A diagram from its source, with counts and its nodes.
 - [`composer`](kinds/composer.md): A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.
 - [`lines`](kinds/lines.md): Repeating rows of fields with add and remove, running totals and a balance check.
-- [`prose`](kinds/prose.md): Text as a tree of headings, paragraphs, lists, quotes and code.
+- [`prose`](kinds/prose.md): Text as a tree of headings, paragraphs, lists, quotes, code and tables.
 - [`hero`](kinds/hero.md): A page's opening: a title, a line, a picture and its actions.
 - [`media`](kinds/media.md): A picture or a video of a known size.
 - [`nav`](kinds/nav.md): A site's link bar.
 - [`island`](kinds/island.md): A client component the app hosts: its props in, its named events out.
 - [`table`](kinds/table.md): A data table: typed columns, rows by id, sort, filter, totals, row select and export.
-- [`steps`](kinds/steps.md): A stepper of named steps with its current one, or progress bars.
+- [`steps`](kinds/steps.md): A stepper of named steps with its current one, or progress bars; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
 - [`chart`](kinds/chart.md): A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.
 - [`toast`](kinds/toast.md): A short line after an action, in a tone, with an optional undo: an answer's toast, or drawn where it sits.
 - [`pages`](kinds/pages.md): A document as the app's server drew it, one picture a page: paged and zoomed in the view, with its PDF.
@@ -52,6 +52,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`heat`](kinds/heat.md): A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.
 - [`plot`](kinds/plot.md): A line plot of named series over a numeric or time x: points stream in by `points`; a window, a target and a peak.
 - [`glance`](kinds/glance.md): What an island and a widget show of one thing: a head every form draws from, and each form's own part.
+- [`terminal`](kinds/terminal.md): A live terminal: a grid of styled rows its source keeps, a cursor, and what is typed sent as one action.
 
 ## More
 

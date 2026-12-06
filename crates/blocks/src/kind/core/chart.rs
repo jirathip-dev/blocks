@@ -76,6 +76,46 @@ pub struct PointReach {
     pub steps: i32,
 }
 
+const EN: [&str; 12] = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+const TH: [&str; 12] = [
+    "ม.ค.",
+    "ก.พ.",
+    "มี.ค.",
+    "เม.ย.",
+    "พ.ค.",
+    "มิ.ย.",
+    "ก.ค.",
+    "ส.ค.",
+    "ก.ย.",
+    "ต.ค.",
+    "พ.ย.",
+    "ธ.ค.",
+];
+
+fn prefix(currency: Option<&str>) -> String {
+    currency.map_or_else(String::new, |c| super::table::sign(c).map_or_else(|| format!("{c} "), Into::into))
+}
+
+fn group(v: f64, tenths: bool) -> String {
+    let scaled = (v * if tenths { 10.0 } else { 1.0 }).round();
+    let whole = if tenths { (scaled / 10.0).trunc() } else { scaled };
+    let digits = format!("{whole:.0}");
+    let mut out = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    let tenth = scaled - whole * 10.0;
+    if tenths && tenth > 0.0 {
+        out.push_str(&format!(".{tenth:.0}"));
+    }
+    out
+}
+
 pub(super) fn nice(v: f64) -> f64 {
     if v <= 0.0 {
         return 1.0;
@@ -192,9 +232,72 @@ impl Chart {
     /// What a money chart writes before a value: the currency's sign (`THB` is ฿), else its code and a space.
     #[must_use]
     pub fn money(&self) -> String {
-        self.currency
-            .as_deref()
-            .map_or_else(String::new, |c| super::table::sign(c).map_or_else(|| format!("{c} "), Into::into))
+        prefix(self.currency.as_deref())
+    }
+
+    /// How a chart writes a value in its format and currency: ฿1.4M, ฿950K, 12.5%, 1,200; a missing one is a dash.
+    #[must_use]
+    pub fn written(v: Option<f64>, format: Option<&ChartFormat>, currency: Option<&str>) -> String {
+        let Some(v) = v else { return "—".into() };
+        let (sign, a, m) = (if v < 0.0 { "-" } else { "" }, v.abs(), prefix(currency));
+        let body = match format {
+            Some(ChartFormat::Money) if a >= 1e6 => format!("{m}{}M", group(a / 1e6, true)),
+            Some(ChartFormat::Money) if a >= 1e3 => format!("{m}{}K", group(a / 1e3, false)),
+            Some(ChartFormat::Money) => format!("{m}{}", group(a, false)),
+            Some(ChartFormat::Percent) => format!("{}%", group(a, true)),
+            _ => group(a, false),
+        };
+        format!("{sign}{body}")
+    }
+
+    /// How a chart labels an x: a `YYYY-MM` is its month in Thai or English and its year in the era, two digits when short.
+    #[must_use]
+    pub fn month(x: &str, long: bool, thai: bool, era: Option<&Era>) -> String {
+        let shaped = x.len() == 7
+            && x.char_indices()
+                .all(|(i, c)| if i == 4 { c == '-' } else { c.is_ascii_digit() });
+        let year = x.get(..4).and_then(|y| y.parse::<u32>().ok());
+        let month = x.get(5..).and_then(|m| m.parse::<usize>().ok());
+        let names = if thai { TH } else { EN };
+        let name = month.and_then(|m| names.get(m.checked_sub(1)?));
+        match (year, name) {
+            (Some(y), Some(n)) if shaped => {
+                let y = y + if era == Some(&Era::Be) { 543 } else { 0 };
+                if long {
+                    format!("{n} {y}")
+                } else {
+                    format!("{n} {:02}", y % 100)
+                }
+            }
+            _ => x.into(),
+        }
+    }
+
+    /// A donut's slices from its first series, largest first; past five, the rest fold into one mute `Other (n)`.
+    #[must_use]
+    pub fn slices(&self) -> Vec<(String, f64, Option<Tone>)> {
+        let s = self.series.first();
+        let mut parts: Vec<(String, f64, Option<Tone>)> = self
+            .x
+            .iter()
+            .enumerate()
+            .map(|(i, x)| (x.clone(), s.and_then(|s| s.values.get(i)?.as_f64()).unwrap_or(0.0), None))
+            .collect();
+        parts.sort_by(|a, b| b.1.total_cmp(&a.1));
+        if parts.len() > 5 {
+            let rest = parts.split_off(4);
+            let other = if self.lang.as_deref() == Some("th") {
+                "อื่นๆ"
+            } else {
+                "Other"
+            };
+            parts.push((
+                format!("{other} ({})", rest.len()),
+                rest.iter().map(|p| p.1).sum(),
+                Some(Tone::Mute),
+            ));
+        }
+        parts
     }
 
     /// A value at its series' step precision: ฿1.35M for a 50K step, where the chart shows ฿1.4M.

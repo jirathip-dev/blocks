@@ -98,7 +98,7 @@ pub fn about(kind: &str) -> &'static str {
         "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
         "chips" => "A row of chips, one or many picked.",
         "button" => "A button that posts its action.",
-        "choice" => "A question with options and a free answer.",
+        "choice" => "A question with options and a free answer, or a grid of pictures with one selected.",
         "form" => "Fields and a submit.",
         "composer" => "A message box, its pickers and its send action.",
         "run" => "A command someone approves to run.",
@@ -110,6 +110,7 @@ pub fn about(kind: &str) -> &'static str {
         "web" => "A web view of a fixed height.",
         "scene" => "Workers at work, each in its state.",
         "island" => "An app's own component, its props in and events out.",
+        "terminal" => "A live terminal: rows of coloured text and a cursor in, keys, text and resizes out.",
         "table" => "Typed columns: sort, filter, totals, row select and export; rows on a phone.",
         "toast" => "A short line after an action, in a tone, with an optional undo.",
         "timeline" => "Rows of bars on a day axis: move a bar or pull an edge, by pointer, keys or VoiceOver.",
@@ -214,6 +215,8 @@ fn words() -> Vec<Block> {
         para(vec![span("The diff is now "), bold("typed"), span(" end to end.")]),
         Part::List {
             ordered: false,
+            depth: None,
+            start: None,
             items: vec![
                 vec![span("rows keep their place")],
                 vec![span("forms check as you type")],
@@ -398,6 +401,22 @@ fn input() -> Vec<Block> {
         placeholder: Some("other…".into()),
         r#for: None,
     });
+    let icon = |value: &str, label: &str| ChoiceOption {
+        src: Some(format!("media/{value}.svg")),
+        ..option(value, label)
+    };
+    let icons = Choice::new(
+        "set-icon",
+        vec![
+            icon("sample", "Chart"),
+            icon("page", "Page"),
+            icon("tiles", "Tiles"),
+            icon("hero-paper", "Paper"),
+        ],
+    )
+    .id("icon")
+    .question("App icon")
+    .selected("page");
     let form = Form::new(vec![
         field("name", "Name", FieldValue::Text("Ada Lovelace".into())),
         field("email", "Email", FieldValue::Text("ada@example.com".into())),
@@ -436,6 +455,7 @@ fn input() -> Vec<Block> {
         button("preview", "preview", ButtonStyle::Plain),
         button("delete", "delete", ButtonStyle::Destructive),
         b!(Choice(choice)),
+        b!(Choice(icons)),
         b!(Form(form)),
         b!(Composer(composer)),
         b!(Run(run)),
@@ -458,6 +478,8 @@ fn others() -> Vec<Block> {
     .action("save-settings");
     let hunk = Hunk {
         at: "@@ -12,3 +12,4 @@".into(),
+        old: Some(12),
+        new: Some(12),
         lines: vec![
             " fn total(rows: &[Row]) -> u64 {".into(),
             "-    rows.len()".into(),
@@ -560,6 +582,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("plot"),
         picked("boxplot"),
         picked("glance"),
+        picked("terminal"),
         vec![paperwork()],
     ]
     .concat();

@@ -3,6 +3,7 @@ import { acts, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, href } from "../dom.ts";
+import { menu } from "../menu.ts";
 import { ticked, tone } from "../text.ts";
 
 const press = (e: HTMLElement, go: () => void) => {
@@ -50,6 +51,20 @@ function round(d: Round, now: boolean, c: Ctx): HTMLElement {
   return h("li", `rd ${d.state}${now ? " now" : ""}`, m, x);
 }
 
+function trail(b: Row, c: Ctx): HTMLElement[] {
+  const a = b.button;
+  const out = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
+  if (a) {
+    const x = btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action));
+    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, block: b.id, values: a.values ?? {}, confirm: a.confirm }, x));
+    out.unshift(offable(x, a));
+  }
+  if (!out.length) return [];
+  const t = h("span", "rb b-row__trail", ...out);
+  t.onclick = (e) => e.stopPropagation();
+  return [t];
+}
+
 export function row(b: Row, c: Ctx): HTMLElement {
   const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
   const rounds = b.rounds ?? [];
@@ -64,7 +79,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const main = h("span", "rm", h("span", "rt b-row__title as-title-label", b.title ?? ""));
   if (badge) main.append(" ", h("span", `tag b-row__badge ${badge.tone ?? ""}`, ticked(badge.text)));
   if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, ticked(sub.text)));
-  r.replaceChildren(...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []));
+  r.replaceChildren(...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...trail(b, c));
   if (rounds.length) {
     r.classList.add("tap");
     r.setAttribute("aria-expanded", String(open));

@@ -26,6 +26,7 @@ const badge = (b: SideBadge | null | undefined) => {
 };
 
 const icon = (l: SideLink | SideItem) => {
+  if (l.image) return h("img", "sdi", { src: l.image, alt: "", "aria-hidden": "true" });
   const [g, initials] = sideIcon(l);
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };

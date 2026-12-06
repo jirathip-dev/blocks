@@ -4,29 +4,23 @@
   "title": "Queue",
   "blocks": [
     {
-      "type": "section",
-      "header": "More",
-      "blocks": [
+      "type": "list",
+      "rows": [
         {
-          "type": "section",
-          "header": "More",
-          "blocks": [
+          "type": "list",
+          "rows": [
             {
-              "type": "section",
-              "header": "More",
-              "blocks": [
+              "type": "list",
+              "rows": [
                 {
-                  "type": "section",
-                  "header": "More",
-                  "blocks": [
+                  "type": "list",
+                  "rows": [
                     {
-                      "type": "section",
-                      "header": "More",
-                      "blocks": [
+                      "type": "list",
+                      "rows": [
                         {
-                          "type": "section",
-                          "header": "More",
-                          "blocks": [
+                          "type": "list",
+                          "rows": [
                             {
                               "type": "text",
                               "markdown": "Seven levels down."

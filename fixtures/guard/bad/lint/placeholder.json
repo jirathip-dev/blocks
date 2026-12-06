@@ -1,0 +1,12 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Invoices",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "intro",
+      "markdown": "Lorem ipsum dolor sit amet."
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 mod fit;
+mod load;
 mod png;
 mod raster;
 mod stopwatch;
 
-use blocks::tree::{expect, Node, Report, Step, Timings};
+use blocks::tree::{expect, Node, On, Report, Step, Timings};
 use blocks::{apply, Block, Built, Fields, Op};
 use blocks_desktop::{bidi, kinds, Event, Island, Kit, Out, Stage};
 use egui::emath::Numeric;
@@ -15,6 +16,7 @@ use crate::raster::{Canvas, Textures};
 use crate::stopwatch::Stopwatch;
 
 const PASSES: usize = 8;
+const WAIT_MS: f64 = 5000.0;
 
 /// The name the harness's echo island is registered under.
 pub const ECHO: &str = "x-echo";
@@ -163,6 +165,7 @@ impl Live {
     fn new(d: Desk) -> Self {
         let ctx = Context::default();
         ctx.global_style_mut(|s| s.animation_time = 0.0);
+        ctx.add_image_loader(std::sync::Arc::new(load::Png));
         for (i, data) in d.fonts.into_iter().enumerate() {
             let families = [FontFamily::Proportional, FontFamily::Monospace].map(|family| InsertFontFamily {
                 family,
@@ -249,6 +252,15 @@ impl Live {
     fn land(&mut self) {
         self.stage.set(Some(&self.screen));
         self.passes(vec![]);
+        let clock = Stopwatch::start();
+        while self.stage.loading() > 0 && clock.ms() < WAIT_MS {
+            Stopwatch::nap();
+            self.passes(vec![]);
+        }
+        if self.stage.loading() > 0 {
+            let n = self.stage.loading();
+            self.run.faults.push(format!("{n} pictures still loading"));
+        }
     }
 
     fn ops(&mut self, ops: &[Op]) {
@@ -264,7 +276,17 @@ impl Live {
 
     fn step(&mut self, s: &Step) {
         let dropped = match s {
-            Step::Tap(on) => return self.tap(&on.id),
+            Step::Tap(On { id, menu: None, .. }) => return self.tap(id),
+            Step::Tap(On {
+                id,
+                menu: Some(menu),
+                entry,
+            }) => return self.tap_menu(id, menu, entry.as_deref()),
+            Step::Key(k) => match Key::from_name(&k.key) {
+                Some(key) => return self.key(key),
+                None => format!("key {}", k.key),
+            },
+            Step::Paste(p) => format!("paste {}", p.id),
             Step::Frame(f) => {
                 if let Some(screen) = &f.screen {
                     self.screen = screen.clone();
@@ -274,6 +296,7 @@ impl Live {
             }
             Step::Answer(a) => return self.ops(&a.ops),
             Step::Shot(shot) => return self.shot(&shot.name),
+            Step::Clock(_) => return,
             Step::Type(t) => return self.type_in(&t.id, &t.text),
             Step::Scroll(on) => format!("scroll {}", on.id),
             Step::Gesture(g) => format!("gesture {}", g.id),
@@ -285,11 +308,35 @@ impl Live {
     }
 
     fn tap(&mut self, id: &str) {
-        let hit = self.stage.drawn().and_then(|d| d.hits.get(id));
-        match hit.filter(|h| h.live).and_then(|h| h.tap) {
-            Some(at) => self.click(at),
-            None => self.run.report.dropped.push(format!("tap {id}")),
+        let hit = self.stage.drawn().and_then(|d| d.hits.get(id)).cloned();
+        if let Some(at) = hit.as_ref().filter(|h| h.live).and_then(|h| h.tap) {
+            return self.click(at);
         }
+        self.run.report.dropped.push(format!("tap {id}"));
+        if let Some(h) = hit.filter(|_| egui::Popup::is_any_open(&self.ctx)) {
+            self.click(h.rect);
+        }
+    }
+
+    fn tap_menu(&mut self, id: &str, menu: &str, entry: Option<&str>) {
+        let hit = self.stage.drawn().and_then(|d| d.menu(id, menu, entry));
+        if let Some(at) = hit.filter(|h| h.live).and_then(|h| h.tap) {
+            return self.click(at);
+        }
+        let entry = entry.map(|e| format!(" entry {e}")).unwrap_or_default();
+        self.run.report.dropped.push(format!("tap {id} menu {menu}{entry}"));
+    }
+
+    fn key(&mut self, key: Key) {
+        let press = |pressed| egui::Event::Key {
+            key,
+            physical_key: None,
+            pressed,
+            repeat: false,
+            modifiers: Modifiers::NONE,
+        };
+        self.passes(vec![press(true)]);
+        self.passes(vec![press(false)]);
     }
 
     fn type_in(&mut self, id: &str, text: &str) {

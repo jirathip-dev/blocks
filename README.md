@@ -22,7 +22,7 @@ harnesses (`docs/architecture/blocks/migration.md`). Install: `npm install @jira
 ## Non-goals
 
 - No drover or cooee imports. They depend on blocks, never the other way.
-- No transport: no tokio, HTTP or sockets. Streams are carried by drover and cooee.
+- No transport: no tokio, HTTP or sockets. Streams are carried by drover and cooee; the command fetches a pinned theme with git.
 - No named colour scheme or theme pack: those live in jirathip-dev/swag, which an app pins beside blocks.
 
 ## Gates
@@ -31,18 +31,19 @@ harnesses (`docs/architecture/blocks/migration.md`). Install: `npm install @jira
 done`; the wrapper fetches the pinned gatekeeper (`.gatekeeper/config.toml`), so only the repo's toolchains are needed:
 Rust, node 24 and WebKit for the web gates. `./.gatekeeper/run list` names them; `--gate <id>` reruns one.
 
-- gatekeeper's packs: `core` (pin, arch-check on `.drover/arch.toml`, the line cap in `ci/cap.toml`, the rules file,
+- gatekeeper's packs: `core` (pin, arch-check on `.drover/arch.toml`, the rules file,
   actionlint, the dependency list in `.gatekeeper/deps.toml`), `rust` (fmt, clippy pedantic and the banned APIs, the
   lint floor and its fixtures, cargo-deny) and `ts` (tsc strict, oxlint, knip; their old findings in
   `.gatekeeper/baseline/`, which only shrinks)
 - `.gatekeeper/gates/`, blocks' own: `test`, `gen` (in CI; core/arch runs the generator on a lane), `guard` (`blocks check`), `perf` and `soak` in release, `no-egui` (the
   `blocks` crate's tree), `for-apps`, `package` (one version, the npm tarball's and the crates' files against `ci/package/`, publint and attw), `web` (`web/lint.mjs`, the node tests, the lint fixtures, the token baseline),
-  `react` (the adapter's contract), `bench` (`bench/` builds) and, on the macOS `swift` leg in CI only, `swift-lint`, `swift-test`,
+  `react` (the adapter's contract) and, on the macOS `swift` leg in CI only, `swift-lint`, `swift-test`,
   `swift-snap`, `swift-plan` and `swift-stress`
 - `just sim 2000`: random op sequences on random screens, then one seeded corpus through Rust, TS and Swift; also run
-  nightly (`.github/workflows/sim.yml`)
-- outside gatekeeper for now: `just swift` (the Swift package on a macOS host), `desktop.yml` (the desktop
-  renderer on Linux, Windows and macOS), `egui-demo.yml` and `compat.yml` (the last release against today's fixtures)
+  nightly (the `sim` pipeline)
+- outside gatekeeper: `just swift` (the Swift package on a macOS host) and drover pipelines in `.drover/pipelines/`:
+  `compat` (the last release against today's fixtures, each PR), `bench`, `desktop`, `egui-demo` and `pages` (each merge into
+  staging), `sim` and `guard` (nightly) and `release` (each merge into main)
 
 ## For agents
 

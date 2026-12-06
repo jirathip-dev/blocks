@@ -23,6 +23,8 @@ pub(super) struct Cx<'a> {
     pub(super) screen: &'a Built,
     pub(super) app: &'a [&'a str],
     pub(super) catalog: Option<&'a Catalog>,
+    pub(super) handlers: Option<&'a [String]>,
+    pub(super) placeholders: &'a [String],
     pub(super) blocks: Vec<Node<'a>>,
 }
 
@@ -112,6 +114,8 @@ impl<'a> Cx<'a> {
             screen,
             app,
             catalog: None,
+            handlers: None,
+            placeholders: &[],
             blocks: vec![],
         };
         if let Some(o) = screen.value().as_object() {
