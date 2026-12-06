@@ -28,7 +28,7 @@ generated = [
 generate = "sh scripts/arch-gen.sh"
 shared = [
     "crates/blocks/src/lib.rs", "crates/*/tests/support/**",
-    "crates/blocks/src/codegen/mod.rs", "crates/blocks/tests/sim.rs",
+    "crates/blocks/src/codegen/mod.rs", "crates/blocks/src/codegen/swift.rs", "crates/blocks/tests/sim.rs",
     "web/src/patch.ts", "web/test/patch.test.ts",
     "web/test/dom.ts", "web/shot/shot.ts",
     ".drover/arch.toml",
@@ -752,7 +752,7 @@ except = ["crates/blocks-desktop/src/bidi.rs", "crates/blocks-desktop/src/words.
 reason = "a link is bidi::link, which puts right-to-left text in visual order and breaks Thai between words"
 
 [[size]]
-paths = ["web/src/shell.ts"]
+paths = ["web/src/shell.ts", "crates/blocks/src/codegen/swift.rs"]
 max_file_lines = 40
 
 [[ban]]
