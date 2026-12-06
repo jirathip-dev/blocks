@@ -26,11 +26,11 @@ pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
     }
     axes.sort();
     let mut mods: Vec<&str> = axes.iter().map(|(_, m)| m.as_str()).collect();
-    let list = mods.iter().map(|m| format!("{m}::AXIS")).collect::<Vec<_>>().join(", ");
+    let list: String = mods.iter().map(|m| format!("    {m}::AXIS,\n")).collect();
     mods.sort_unstable();
     let mods: String = mods.iter().map(|m| format!("pub(super) mod {m};\n")).collect();
     let text = format!(
-        "use super::Axis;\n\n{mods}\n/// Every axis that restyles a part, in the order `Style` lists them.\npub const AXES: [Axis; {}] = [{list}];\n",
+        "use super::Axis;\n\n{mods}\n/// Every axis, in the order `Style` lists them.\npub const AXES: [Axis; {}] = [\n{list}];\n",
         axes.len()
     );
     Ok(vec![(format!("{DIR}/mod.rs"), text)])

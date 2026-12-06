@@ -1,5 +1,5 @@
 use super::finish::write;
-use super::{At, Finish, PerMode, Scheme, Style, AXES, DEFAULT_STYLE};
+use super::{At, Finish, On, PerMode, Scheme, Style, AXES, DEFAULT_STYLE};
 
 fn vars(s: &Scheme) -> String {
     s.tokens
@@ -27,13 +27,9 @@ pub fn css(schemes: &PerMode<Scheme>, style: &Style) -> String {
 }
 
 fn axes(style: &Style) -> String {
-    let mut out = style.type_.css().to_owned();
-    out.push_str(style.figures.css());
-    for rule in AXES.iter().flat_map(|a| (a.of)(style)) {
-        out.push_str(&rule.css());
-    }
+    let mut out: String = AXES.iter().flat_map(|a| (a.of)(style)).map(|rule| rule.css()).collect();
     for (role, label) in &style.labels {
-        let on = Finish::Label(*role);
+        let on = On::Finish(Finish::Label(*role));
         out.push_str(&write(on, At::Part, &format!("text-transform:{}", label.case.css())));
         for (at, affix) in [(At::Before, &label.prefix), (At::After, &label.suffix)] {
             let text = String::from(affix.clone());

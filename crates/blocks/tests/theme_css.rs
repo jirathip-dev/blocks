@@ -153,8 +153,6 @@ fn value<T: serde::Serialize>(axis: &'static str) -> impl Fn(T) -> Style {
 
 #[test]
 fn every_value_of_every_style_enum_writes_its_own_rule_and_nothing_else() {
-    walk(TypeDesign::ALL, value("type"), |v| v.css().to_owned());
-    walk(Figures::ALL, value("figures"), |v| v.css().to_owned());
     for axis in AXES {
         walk(
             axis.values,

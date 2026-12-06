@@ -143,10 +143,37 @@ impl At {
     }
 }
 
-/// One row of a style value: declarations on a finish.
+/// What a row lands on: the parts that wear a finish, the whole page, or every block of the named kinds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum On {
+    Finish(Finish),
+    Page,
+    Kinds(&'static [&'static str]),
+}
+
+impl On {
+    /// The finish this row restyles; `None` on the page or on kinds.
+    #[must_use]
+    pub const fn finish(self) -> Option<Finish> {
+        match self {
+            Self::Finish(f) => Some(f),
+            Self::Page | Self::Kinds(_) => None,
+        }
+    }
+
+    fn selector(self) -> Option<String> {
+        match self {
+            Self::Finish(f) => f.selector().map(str::to_owned),
+            Self::Page => Some(":root".to_owned()),
+            Self::Kinds(kinds) => Some(kinds.iter().map(|k| format!(".b-{k}")).collect::<Vec<_>>().join(",")),
+        }
+    }
+}
+
+/// One row of a style value: declarations on a finish, the page or some kinds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Rule {
-    pub on: Finish,
+    pub on: On,
     pub at: At,
     pub put: &'static str,
 }
@@ -155,7 +182,31 @@ impl Rule {
     /// A row on the part itself.
     #[must_use]
     pub const fn on(on: Finish, put: &'static str) -> Self {
-        Self { on, at: At::Part, put }
+        Self {
+            on: On::Finish(on),
+            at: At::Part,
+            put,
+        }
+    }
+
+    /// A row on the whole page.
+    #[must_use]
+    pub const fn page(put: &'static str) -> Self {
+        Self {
+            on: On::Page,
+            at: At::Part,
+            put,
+        }
+    }
+
+    /// A row on every block of the named kinds.
+    #[must_use]
+    pub const fn kinds(kinds: &'static [&'static str], put: &'static str) -> Self {
+        Self {
+            on: On::Kinds(kinds),
+            at: At::Part,
+            put,
+        }
     }
 
     /// The same row at `at`.
@@ -171,7 +222,7 @@ impl Rule {
     }
 }
 
-pub(super) fn write(on: Finish, at: At, put: &str) -> String {
+pub(super) fn write(on: On, at: At, put: &str) -> String {
     let Some(selector) = on.selector() else {
         return String::new();
     };

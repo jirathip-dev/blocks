@@ -74,9 +74,13 @@ pub(super) fn file(out: &Files) -> std::io::Result<(String, String)> {
     let mut values: BTreeMap<_, BTreeMap<_, _>> = AXES
         .iter()
         .map(|a| {
-            let all = names(a.values.iter().flat_map(|(_, rows)| rows.iter().map(|r| r.on)));
+            let all = names(
+                a.values
+                    .iter()
+                    .flat_map(|(_, rows)| rows.iter().filter_map(|r| r.on.finish())),
+            );
             let each = a.values.iter().enumerate().map(|(i, (v, rows))| {
-                let own = names(rows.iter().map(|r| r.on));
+                let own = names(rows.iter().filter_map(|r| r.on.finish()));
                 (*v, if i > 0 && own.is_empty() { all.clone() } else { own })
             });
             (a.name, each.collect())

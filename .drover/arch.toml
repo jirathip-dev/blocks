@@ -44,6 +44,7 @@ shared = [
     "web/test/shot.test.ts",
     "web/react/test/markup.test.ts",
     "site/src/main.rs",
+    "crates/blocks/src/codegen/theme.rs",
     "site/tests/pages.rs",
     "crates/blocks-desk/tests/desk.rs",
     "crates/blocks-desktop/src/stage.rs",
@@ -667,7 +668,7 @@ paths = ["swift/Sources/BlocksUI/AppBlocks.swift", "swift/Sources/BlocksUI/Block
 max_file_lines = 100
 
 [[size]]
-paths = ["web/react/test/markup.test.ts"]
+paths = ["web/react/test/markup.test.ts", "crates/blocks/src/codegen/theme.rs"]
 max_file_lines = 120
 
 [[size]]

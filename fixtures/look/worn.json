@@ -135,6 +135,10 @@
       ],
       "plain": []
     },
+    "figures": {
+      "default": [],
+      "tabular": []
+    },
     "fills": {
       "outline": [
         "tint"
@@ -200,6 +204,11 @@
       "solid": [
         "surface"
       ]
+    },
+    "type": {
+      "default": [],
+      "mono": [],
+      "serif": []
     }
   }
 }
