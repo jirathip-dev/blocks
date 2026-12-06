@@ -12,3 +12,13 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .dfl.add{box-shadow:inset 3px 0 0 var(--g)}.dfl.del{box-shadow:inset 3px 0 0 var(--r)}
 .dfm{font-style:normal;font-weight:700;user-select:none}
 .dfl.add .dfm{color:var(--fk-g)}.dfl.del .dfm{color:var(--r)}
+.dft{color:var(--mute);font-size:var(--fs-meta);border:1px solid var(--line);padding:0 var(--s1);white-space:nowrap}
+.dfc{display:inline-flex;gap:var(--s1);font-size:var(--fs-meta);white-space:nowrap}
+.dfc i{font-style:normal}.dfc .add{color:var(--fk-g)}.dfc .del{color:var(--r)}
+.dfn{display:inline-block;min-width:calc(var(--s4) * 2);padding-right:var(--s2);text-align:right;font-style:normal;color:var(--mute);user-select:none}
+.dfd>summary,.dfz{cursor:pointer;list-style:none}
+.dfd>summary::-webkit-details-marker,.dfz::-webkit-details-marker{display:none}
+.dfd>summary::before{content:"▾";color:var(--mute)}
+.dfd:not([open])>summary::before{content:"▸"}
+.dfz{color:var(--mute);padding:var(--s1) var(--s3) var(--s1) calc(var(--s3) + var(--s1));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dfu[open]>.dfz{display:none}

@@ -7,7 +7,6 @@ web/react/src/kinds/chips.ts: eslint(no-nested-ternary): Do not nest ternary exp
 web/react/src/kinds/composer.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/react/src/kinds/composer.ts: unicorn(no-useless-undefined): Do not use useless `undefined`.
 web/react/src/kinds/config.ts: unicorn(no-useless-undefined): Do not use useless `undefined`.
-web/react/src/kinds/diff.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/react/src/kinds/form.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/react/src/kinds/form.ts: unicorn(no-useless-undefined): Do not use useless `undefined`.
 web/react/src/kinds/media.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
@@ -56,7 +55,6 @@ web/src/render/field/_input.ts: eslint(no-nested-ternary): Do not nest ternary e
 web/src/render/kind/chart.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/src/render/kind/chips.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/src/render/kind/composer.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
-web/src/render/kind/diff.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/src/render/kind/form.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/src/render/kind/lines.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/src/render/kind/prose.ts: eslint(no-nested-ternary): Do not nest ternary expressions.

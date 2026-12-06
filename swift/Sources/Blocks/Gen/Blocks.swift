@@ -786,19 +786,51 @@ public struct Diagram: Codable, Equatable, Sendable {
 }
 
 public struct Diff: Codable, Equatable, Sendable {
+    public var added: UInt32?
     public var file: String
+    public var folded: Bool?
+    public var from: String?
     public var hunks: [Hunk]
     public var id: String?
+    public var removed: UInt32?
     public var show: Expr?
+    public var status: DiffStatus?
     public var summary: String?
+    public var trimmed: DiffTrim?
 
-    public init(file: String, hunks: [Hunk], id: String? = nil, show: Expr? = nil, summary: String? = nil) {
+    public init(added: UInt32? = nil, file: String, folded: Bool? = nil, from: String? = nil, hunks: [Hunk], id: String? = nil, removed: UInt32? = nil, show: Expr? = nil, status: DiffStatus? = nil, summary: String? = nil, trimmed: DiffTrim? = nil) {
+        self.added = added
         self.file = file
+        self.folded = folded
+        self.from = from
         self.hunks = hunks
         self.id = id
+        self.removed = removed
         self.show = show
+        self.status = status
         self.summary = summary
+        self.trimmed = trimmed
     }
+}
+
+public struct DiffStatus: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let modified = Self(rawValue: "modified")
+    public static let added = Self(rawValue: "added")
+    public static let deleted = Self(rawValue: "deleted")
+    public static let renamed = Self(rawValue: "renamed")
+    public static let binary = Self(rawValue: "binary")
+    public static let all: [Self] = [.modified, .added, .deleted, .renamed, .binary]
+}
+
+public struct DiffTrim: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let lockfile = Self(rawValue: "lockfile")
+    public static let generated = Self(rawValue: "generated")
+    public static let tooBig = Self(rawValue: "too-big")
+    public static let all: [Self] = [.lockfile, .generated, .tooBig]
 }
 
 public struct Editor: Codable, Equatable, Sendable {
@@ -1363,10 +1395,14 @@ public struct Hero: Codable, Equatable, Sendable {
 public struct Hunk: Codable, Equatable, Sendable {
     public var at: String
     public var lines: [String]
+    public var new: UInt32?
+    public var old: UInt32?
 
-    public init(at: String, lines: [String]) {
+    public init(at: String, lines: [String], new: UInt32? = nil, old: UInt32? = nil) {
         self.at = at
         self.lines = lines
+        self.new = new
+        self.old = old
     }
 }
 

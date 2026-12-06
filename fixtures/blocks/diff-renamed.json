@@ -1,0 +1,45 @@
+{
+  "type": "diff",
+  "id": "renamed",
+  "file": "src/draw.rs",
+  "hunks": [
+    {
+      "at": "@@ -10,14 +10,14 @@ fn draw(b: &Diff) {",
+      "lines": [
+        "-    let wide = 1;",
+        "+    let wide = ui.available_width();",
+        "     let k1 = 1;",
+        "     let k2 = 2;",
+        "     let k3 = 3;",
+        "     let k4 = 4;",
+        "     let k5 = 5;",
+        "     let k6 = 6;",
+        "     let k7 = 7;",
+        "     let k8 = 8;",
+        "     let k9 = 9;",
+        "     let k10 = 10;",
+        "     let k11 = 11;",
+        "     let k12 = 12;",
+        "-    wide",
+        "+    wide.max(1.0)"
+      ],
+      "old": 10,
+      "new": 10
+    },
+    {
+      "at": "@@ -40,2 +40,3 @@ fn hunk() {",
+      "lines": [
+        "     let pad = 2;",
+        "+    let gap = 4;",
+        " }"
+      ],
+      "old": 40,
+      "new": 40
+    }
+  ],
+  "status": "renamed",
+  "from": "src/old.rs",
+  "added": 3,
+  "removed": 2,
+  "folded": false
+}

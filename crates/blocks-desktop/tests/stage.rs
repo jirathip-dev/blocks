@@ -774,3 +774,40 @@ fn a_folding_sections_header_sends_fold_with_its_id_and_the_other_state_and_a_sh
     };
     assert_eq!(sent, [fold("working", false), fold("needs", true)]);
 }
+
+#[test]
+fn a_diff_draws_its_status_counts_and_numbers_opens_a_folded_run_on_a_click_and_its_header_folds_it() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut lines = vec!["-x".to_string(), "+y".to_string()];
+    lines.extend((0..12).map(|i| format!(" k{i}")));
+    let v = serde_json::json!({"type": "diff", "id": "d", "file": "b.rs", "from": "a.rs", "status": "renamed", "added": 1, "removed": 1,
+        "folded": false, "hunks": [{"at": "@@ -7,13 +9,13 @@", "old": 7, "new": 9, "lines": lines}]});
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(v).unwrap()));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let said = labels(&update);
+    for want in ["renamed", "+1", "−1", "7", "9", "k2"] {
+        assert!(said.iter().any(|l| l.trim() == want), "{want}: {said:?}");
+    }
+    assert!(!said.iter().any(|l| l == "k3"), "{said:?}");
+    let node = |u: &TreeUpdate, name: &str| {
+        u.nodes
+            .iter()
+            .find(|(_, n)| n.value() == Some(name) || n.label() == Some(name))
+            .and_then(|(_, n)| n.bounds())
+            .unwrap_or_else(|| panic!("{name}"))
+    };
+    click(&ctx, &mut stage, node(&update, "6 unchanged lines"));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let said = labels(&update);
+    assert!(
+        said.iter().any(|l| l == "k3") && !said.iter().any(|l| l == "6 unchanged lines"),
+        "{said:?}"
+    );
+    click(&ctx, &mut stage, node(&update, "▾ a.rs → b.rs"));
+    let update = frame(&ctx, &mut stage, vec![]).0;
+    node(&update, "▸ a.rs → b.rs");
+    let said = labels(&update);
+    assert!(!said.iter().any(|l| l == "k0"), "{said:?}");
+}

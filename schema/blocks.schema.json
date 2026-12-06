@@ -2137,10 +2137,30 @@
     },
     "Diff": {
       "additionalProperties": true,
-      "description": "A file's diff.",
+      "description": "A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.",
       "properties": {
+        "added": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "file": {
           "type": "string"
+        },
+        "folded": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "hunks": {
           "items": {
@@ -2154,10 +2174,28 @@
             "null"
           ]
         },
+        "removed": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "show": {
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiffStatus"
             },
             {
               "type": "null"
@@ -2169,6 +2207,16 @@
             "string",
             "null"
           ]
+        },
+        "trimmed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiffTrim"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -2176,6 +2224,38 @@
         "hunks"
       ],
       "type": "object"
+    },
+    "DiffStatus": {
+      "anyOf": [
+        {
+          "enum": [
+            "modified",
+            "added",
+            "deleted",
+            "renamed",
+            "binary"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "DiffTrim": {
+      "anyOf": [
+        {
+          "enum": [
+            "lockfile",
+            "generated",
+            "too-big"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Editor": {
       "additionalProperties": true,
@@ -3625,7 +3705,7 @@
       "type": "object"
     },
     "Hunk": {
-      "description": "One hunk of a diff.",
+      "description": "One hunk of a diff: its `@@` line, its lines, and the old and new line numbers it starts at.",
       "properties": {
         "at": {
           "type": "string"
@@ -3635,6 +3715,22 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "new": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "old": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
         }
       },
       "required": [

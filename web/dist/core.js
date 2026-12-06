@@ -920,6 +920,45 @@ var sideTitle = (b) => [...b.groups.flatMap((g) => g.links.flatMap((l) => [l, ..
 var sideIcon = (l) => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/.test(l.icon ?? "")];
 var sideCount = (b) => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
 
+// src/core/kind/diff.ts
+var RUN = 8;
+var KEEP = 3;
+var STATUS = { added: "added", deleted: "deleted", renamed: "renamed", binary: "binary" };
+var TRIM = { lockfile: "lockfile", generated: "generated", "too-big": "too big" };
+function diffMark(line2) {
+  if (line2.startsWith("+")) return "add";
+  return line2.startsWith("-") ? "del" : "ctx";
+}
+function diffHead(b) {
+  const tags = [STATUS[b.status ?? ""], TRIM[b.trimmed ?? ""]].filter((t) => t != null);
+  const counts = [];
+  if (b.added != null) counts.push(["add", `+${b.added}`]);
+  if (b.removed != null) counts.push(["del", `\u2212${b.removed}`]);
+  return { file: b.from != null ? `${b.from} \u2192 ${b.file}` : b.file, tags, counts, hunks: b.trimmed == null && b.hunks.length > 0 };
+}
+function diffNumbers(old, now2, lines2) {
+  if (old == null && now2 == null) return null;
+  let [o, n] = [old ?? null, now2 ?? null];
+  return lines2.map((l) => {
+    const c = l.charAt(0);
+    const [onOld, onNew] = [c !== "+" && c !== "\\", c !== "-" && c !== "\\"];
+    const at2 = [onOld && o != null ? String(o) : "", onNew && n != null ? String(n) : ""];
+    if (onOld && o != null) o += 1;
+    if (onNew && n != null) n += 1;
+    return at2;
+  });
+}
+function diffFolds(lines2) {
+  const out = [];
+  let start2 = 0;
+  [...lines2, "+"].forEach((l, i) => {
+    if (!/^[-+\\]/.test(l)) return;
+    if (i - start2 > RUN) out.push([start2 + KEEP, i - KEEP]);
+    start2 = i + 1;
+  });
+  return out;
+}
+
 // src/core/kind/boxplot.ts
 var close = (v) => Math.abs(v - Math.round(v)) < 1e-6;
 var decimals2 = (v) => [0, 1].find((d) => close(v * 10 ** d)) ?? 2;
@@ -3059,8 +3098,27 @@ var defs = {
   "Diff": {
     "additionalProperties": true,
     "properties": {
+      "added": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "file": {
         "type": "string"
+      },
+      "folded": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "hunks": {
         "items": {
@@ -3074,10 +3132,27 @@ var defs = {
           "null"
         ]
       },
+      "removed": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiffStatus"
           },
           {
             "type": "null"
@@ -3089,6 +3164,16 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "trimmed": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiffTrim"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
@@ -3096,6 +3181,38 @@ var defs = {
       "hunks"
     ],
     "type": "object"
+  },
+  "DiffStatus": {
+    "anyOf": [
+      {
+        "enum": [
+          "modified",
+          "added",
+          "deleted",
+          "renamed",
+          "binary"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "DiffTrim": {
+    "anyOf": [
+      {
+        "enum": [
+          "lockfile",
+          "generated",
+          "too-big"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Editor": {
     "additionalProperties": true,
@@ -4344,6 +4461,20 @@ var defs = {
           "type": "string"
         },
         "type": "array"
+      },
+      "new": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "old": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "required": [
@@ -10198,6 +10329,10 @@ export {
   defaultStyle,
   diagram,
   diff,
+  diffFolds,
+  diffHead,
+  diffMark,
+  diffNumbers,
   drawn,
   editor,
   evaluate,

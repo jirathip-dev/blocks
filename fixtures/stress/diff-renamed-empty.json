@@ -1,0 +1,11 @@
+{
+  "added": 3,
+  "file": "src/draw.rs",
+  "folded": false,
+  "from": "src/old.rs",
+  "hunks": [],
+  "id": "renamed",
+  "removed": 2,
+  "status": "renamed",
+  "type": "diff"
+}

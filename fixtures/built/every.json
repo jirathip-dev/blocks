@@ -1098,6 +1098,97 @@
       "type": "diff"
     },
     {
+      "added": 3,
+      "fallback": {
+        "title": "src/draw.rs"
+      },
+      "file": "src/draw.rs",
+      "folded": false,
+      "from": "src/old.rs",
+      "hunks": [
+        {
+          "at": "@@ -10,14 +10,14 @@ fn draw(b: &Diff) {",
+          "lines": [
+            "-    let wide = 1;",
+            "+    let wide = ui.available_width();",
+            "     let k1 = 1;",
+            "     let k2 = 2;",
+            "     let k3 = 3;",
+            "     let k4 = 4;",
+            "     let k5 = 5;",
+            "     let k6 = 6;",
+            "     let k7 = 7;",
+            "     let k8 = 8;",
+            "     let k9 = 9;",
+            "     let k10 = 10;",
+            "     let k11 = 11;",
+            "     let k12 = 12;",
+            "-    wide",
+            "+    wide.max(1.0)"
+          ],
+          "new": 10,
+          "old": 10
+        },
+        {
+          "at": "@@ -40,2 +40,3 @@ fn hunk() {",
+          "lines": [
+            "     let pad = 2;",
+            "+    let gap = 4;",
+            " }"
+          ],
+          "new": 40,
+          "old": 40
+        }
+      ],
+      "id": "renamed",
+      "removed": 2,
+      "status": "renamed",
+      "type": "diff"
+    },
+    {
+      "added": 1,
+      "fallback": {
+        "title": "Cargo.lock"
+      },
+      "file": "Cargo.lock",
+      "hunks": [
+        {
+          "at": "@@ -1 +1 @@",
+          "lines": [
+            "-a",
+            "+b"
+          ]
+        }
+      ],
+      "id": "lockfile",
+      "removed": 1,
+      "trimmed": "lockfile",
+      "type": "diff"
+    },
+    {
+      "added": 2,
+      "fallback": {
+        "title": "docs/diff.md"
+      },
+      "file": "docs/diff.md",
+      "folded": true,
+      "hunks": [
+        {
+          "at": "@@ -0,0 +1,2 @@",
+          "lines": [
+            "+# Diff",
+            "+Each file folds."
+          ],
+          "new": 1,
+          "old": 0
+        }
+      ],
+      "id": "shut",
+      "removed": 0,
+      "status": "added",
+      "type": "diff"
+    },
+    {
       "action": "save-notes",
       "fallback": {
         "title": "notes"

@@ -1,0 +1,9 @@
+{
+  "kind": "diff",
+  "id": "lockfile",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Cargo.lock",
+  "children": []
+}

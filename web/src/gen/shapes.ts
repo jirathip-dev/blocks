@@ -2045,8 +2045,27 @@ export const defs: Record<string, Shape> = {
   "Diff": {
     "additionalProperties": true,
     "properties": {
+      "added": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "file": {
         "type": "string"
+      },
+      "folded": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "hunks": {
         "items": {
@@ -2060,10 +2079,27 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "removed": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiffStatus"
           },
           {
             "type": "null"
@@ -2075,6 +2111,16 @@ export const defs: Record<string, Shape> = {
           "string",
           "null"
         ]
+      },
+      "trimmed": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiffTrim"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
@@ -2082,6 +2128,38 @@ export const defs: Record<string, Shape> = {
       "hunks"
     ],
     "type": "object"
+  },
+  "DiffStatus": {
+    "anyOf": [
+      {
+        "enum": [
+          "modified",
+          "added",
+          "deleted",
+          "renamed",
+          "binary"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "DiffTrim": {
+    "anyOf": [
+      {
+        "enum": [
+          "lockfile",
+          "generated",
+          "too-big"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Editor": {
     "additionalProperties": true,
@@ -3330,6 +3408,20 @@ export const defs: Record<string, Shape> = {
           "type": "string"
         },
         "type": "array"
+      },
+      "new": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "old": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "required": [

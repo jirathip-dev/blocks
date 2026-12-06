@@ -1,6 +1,6 @@
 # `diff`
 
-A file's diff.
+A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.
 
 The Rust type `Diff`; in TS, `diff(fields: Diff)` from `web/src/gen/builders.ts`.
 
@@ -8,11 +8,17 @@ The Rust type `Diff`; in TS, `diff(fields: Diff)` from `web/src/gen/builders.ts`
 
 | field | type | |
 |---|---|---|
+| `added` | `number` | optional |
 | `file` | `string` | required |
+| `folded` | `boolean` | optional |
+| `from` | `string` | optional |
 | `hunks` | `Hunk[]` | required |
 | `id` | `string` | optional |
+| `removed` | `number` | optional |
 | `show` | `Expr` | optional |
+| `status` | `DiffStatus` | optional |
 | `summary` | `string` | optional |
+| `trimmed` | `DiffTrim` | optional |
 
 ## A sample
 

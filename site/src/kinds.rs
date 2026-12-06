@@ -478,6 +478,8 @@ fn others() -> Vec<Block> {
     .action("save-settings");
     let hunk = Hunk {
         at: "@@ -12,3 +12,4 @@".into(),
+        old: Some(12),
+        new: Some(12),
         lines: vec![
             " fn total(rows: &[Row]) -> u64 {".into(),
             "-    rows.len()".into(),

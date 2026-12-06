@@ -321,12 +321,20 @@ export type Diagram = {
     title?: string | null;
 };
 export type Diff = {
+    added?: number | null;
     file: string;
+    folded?: boolean | null;
+    from?: string | null;
     hunks: Hunk[];
     id?: string | null;
+    removed?: number | null;
     show?: Expr | null;
+    status?: DiffStatus | null;
     summary?: string | null;
+    trimmed?: DiffTrim | null;
 };
+export type DiffStatus = "modified" | "added" | "deleted" | "renamed" | "binary";
+export type DiffTrim = "lockfile" | "generated" | "too-big";
 export type Editor = {
     action: string;
     errors?: LineError[] | null;
@@ -548,6 +556,8 @@ export type Hero = {
 export type Hunk = {
     at: string;
     lines: string[];
+    new?: number | null;
+    old?: number | null;
 };
 export type Image = {
     alt?: string | null;

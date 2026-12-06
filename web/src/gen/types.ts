@@ -82,7 +82,11 @@ export type DaySpan = { end: string; id?: string | null; row?: string | null; st
 
 export type Diagram = { counts?: Record<string, number> | null; id?: string | null; nodes?: Nodes | null; selected?: string | null; show?: Expr | null; source: string; title?: string | null };
 
-export type Diff = { file: string; hunks: Hunk[]; id?: string | null; show?: Expr | null; summary?: string | null };
+export type Diff = { added?: number | null; file: string; folded?: boolean | null; from?: string | null; hunks: Hunk[]; id?: string | null; removed?: number | null; show?: Expr | null; status?: DiffStatus | null; summary?: string | null; trimmed?: DiffTrim | null };
+
+export type DiffStatus = "modified" | "added" | "deleted" | "renamed" | "binary";
+
+export type DiffTrim = "lockfile" | "generated" | "too-big";
 
 export type Editor = { action: string; errors?: LineError[] | null; first?: number | null; id?: string | null; name: string; show?: Expr | null; text: string };
 
@@ -148,7 +152,7 @@ export type Hello = { epoch: string; keys: number; sid: string; v: number };
 
 export type Hero = { actions?: Act[] | null; id?: string | null; media?: Media | null; show?: Expr | null; subtitle?: string | null; title: string };
 
-export type Hunk = { at: string; lines: string[] };
+export type Hunk = { at: string; lines: string[]; new?: number | null; old?: number | null };
 
 export type Image = { alt?: string | null; caption?: string | null; src: string };
 

@@ -493,10 +493,12 @@ wire! {
 }
 
 wire! {
-    /// One hunk of a diff.
+    /// One hunk of a diff: its `@@` line, its lines, and the old and new line numbers it starts at.
     pub struct Hunk {
         at: String,
         lines: Vec<String>,
+        old: Option<u32>,
+        new: Option<u32>,
     }
 }
 
