@@ -12,6 +12,8 @@ struct Run {
     var seen = Drawn()
     var out = Out()
     var now: Date
+    let terms = TermDesk()
+    let acts = Acts()
     let key: String
     let check: Check?
     let draw: @MainActor (Run) -> Drawn
@@ -39,7 +41,20 @@ struct Run {
 
     mutating func tick(_ ms: UInt64) {
         now += Double(ms) / 1000
+        terms.elapse(Int(ms))
+        flush()
         redraw()
+    }
+
+    func typing(_ id: String?) -> TermTyping? { id.flatMap(terms.drawn).flatMap { $0.typed ? $0 : nil } }
+
+    mutating func flush() {
+        terms.frame()
+        for a in acts.take() {
+            var action: [String: JSONValue] = ["screen": .string(key), "action": .string(a.action), "values": .object(a.values)]
+            if let block = a.block { action["block"] = .string(block) }
+            out.sent.append(.object(action))
+        }
     }
 
     mutating func take(_ shot: String) throws {
@@ -70,6 +85,18 @@ struct Run {
         let kids = b.list("blocks") + b.list("rows") + b.list("buttons") + b.list("rounds").flatMap { $0.list("blocks") }
         for kid in kids { if let found = first(kid, hit) { return found } }
         return nil
+    }
+}
+
+@MainActor
+final class Acts {
+    private var sent: [BlockAction] = []
+
+    func keep(_ a: BlockAction) { sent.append(a) }
+
+    func take() -> [BlockAction] {
+        defer { sent = [] }
+        return sent
     }
 }
 
