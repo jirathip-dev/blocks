@@ -1,0 +1,7 @@
+{
+  "action": "open-app",
+  "id": "apps",
+  "options": [],
+  "question": "Apps",
+  "type": "choice"
+}

@@ -1,0 +1,1458 @@
+{
+  "action": "open-app",
+  "id": "apps",
+  "options": [
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-0"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-1"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-2"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-3"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-4"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-5"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-6"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-7"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-8"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-9"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-10"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-11"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-12"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-13"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-14"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-15"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-16"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-17"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-18"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-19"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-20"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-21"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-22"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-23"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-24"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-25"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-26"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-27"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-28"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-29"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-30"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-31"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-32"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-33"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-34"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-35"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-36"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-37"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-38"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-39"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-40"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-41"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-42"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-43"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-44"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-45"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-46"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-47"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-48"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-49"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-50"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-51"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-52"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-53"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-54"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-55"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-56"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-57"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-58"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-59"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-60"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-61"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-62"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-63"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-64"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-65"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-66"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-67"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-68"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-69"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-70"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-71"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-72"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-73"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-74"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-75"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-76"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-77"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-78"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-79"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-80"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-81"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-82"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-83"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-84"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-85"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-86"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-87"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-88"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-89"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-90"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-91"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-92"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-93"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-94"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-95"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-96"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-97"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-98"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-99"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-100"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-101"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-102"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-103"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-104"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-105"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-106"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-107"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-108"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-109"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-110"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-111"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-112"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-113"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-114"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-115"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-116"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-117"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-118"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-119"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-120"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-121"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-122"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-123"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-124"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-125"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-126"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-127"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-128"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-129"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-130"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-131"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-132"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-133"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-134"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-135"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-136"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-137"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-138"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-139"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-140"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-141"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-142"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-143"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-144"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-145"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-146"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-147"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-148"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-149"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-150"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-151"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-152"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-153"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-154"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-155"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-156"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-157"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-158"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-159"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-160"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-161"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-162"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-163"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-164"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-165"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-166"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-167"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-168"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-169"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-170"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-171"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-172"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-173"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-174"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-175"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-176"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-177"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-178"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-179"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-180"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-181"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-182"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-183"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-184"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-185"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-186"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-187"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-188"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-189"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-190"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-191"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-192"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-193"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-194"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-195"
+    },
+    {
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail-196"
+    },
+    {
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files-197"
+    },
+    {
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar-198"
+    },
+    {
+      "label": "People",
+      "src": "/media/icon-people.png",
+      "value": "people-199"
+    }
+  ],
+  "question": "Apps",
+  "type": "choice"
+}

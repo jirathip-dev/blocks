@@ -64,7 +64,7 @@ export type Choice = { action: string; default?: ChoiceDefault | null; id?: stri
 
 export type ChoiceDefault = { label?: string | null; until: string; value: string };
 
-export type ChoiceOption = { confirm?: Confirm | null; label: string; src?: string | null; value: string; values?: Record<string, unknown> | null };
+export type ChoiceOption = { confirm?: Confirm | null; label: string; src?: string | null; tap?: Tap | null; value: string; values?: Record<string, unknown> | null };
 
 export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; phone?: PhonePart | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 

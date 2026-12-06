@@ -933,6 +933,46 @@
       "type": "choice"
     },
     {
+      "action": "open-app",
+      "fallback": {
+        "title": "Apps"
+      },
+      "id": "apps",
+      "options": [
+        {
+          "label": "Mail",
+          "src": "/media/icon-mail.png",
+          "tap": {
+            "url": "https://mail.example.com"
+          },
+          "value": "mail"
+        },
+        {
+          "label": "Files",
+          "src": "/media/icon-files.png",
+          "tap": {
+            "url": "https://files.example.com"
+          },
+          "value": "files"
+        },
+        {
+          "label": "Calendar",
+          "src": "/media/icon-calendar.png",
+          "tap": {
+            "url": "https://calendar.example.com"
+          },
+          "value": "calendar"
+        },
+        {
+          "label": "People",
+          "src": "/media/icon-people.png",
+          "value": "people"
+        }
+      ],
+      "question": "Apps",
+      "type": "choice"
+    },
+    {
       "action": "sign-up",
       "fallback": {
         "title": "form"

@@ -53,8 +53,10 @@ internal struct ChoiceBlock: View {
     }
 
     private func pick<L: View>(_ option: ChoiceOption, @ViewBuilder label: () -> L) -> some View {
-        let source = Source(values: option.values, confirm: Confirmation(option.confirm, label: option.label))
-        return ActButton(action: block.action, source: source, values: values(option), label: label)
+        let confirm = Confirmation(option.confirm, label: option.label)
+        let own = option.tap == nil
+        let source = own ? Source(values: option.values, confirm: confirm) : Source(tap: option.tap, confirm: nil)
+        return ActButton(action: own ? block.action : nil, source: source, values: own ? values(option) : [:], label: label)
             .accessibilityAddTraits(option.value == block.selected ? .isSelected : [])
     }
 

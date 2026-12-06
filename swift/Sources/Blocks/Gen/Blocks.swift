@@ -630,13 +630,15 @@ public struct ChoiceOption: Codable, Equatable, Sendable {
     public var confirm: Confirm?
     public var label: String
     public var src: String?
+    public var tap: Tap?
     public var value: String
     public var values: [String: JSONValue]?
 
-    public init(confirm: Confirm? = nil, label: String, src: String? = nil, value: String, values: [String: JSONValue]? = nil) {
+    public init(confirm: Confirm? = nil, label: String, src: String? = nil, tap: Tap? = nil, value: String, values: [String: JSONValue]? = nil) {
         self.confirm = confirm
         self.label = label
         self.src = src
+        self.tap = tap
         self.value = value
         self.values = values
     }

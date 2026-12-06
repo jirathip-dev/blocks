@@ -1,5 +1,5 @@
 import type { Choice } from "../../gen/types.ts";
-import { linkable } from "../act.ts";
+import { linkable, sends, urlOf } from "../act.ts";
 import { type Ctx, draft, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { ticked } from "../text.ts";
@@ -10,12 +10,12 @@ export function choice(b: Choice, c: Ctx): HTMLElement {
   const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   for (const o of opts) {
     const on = o.value === b.selected;
-    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, on ? "pick on as-tint" : "pick", undefined, b.action);
+    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, on ? "pick on as-tint" : "pick", urlOf(o.tap), sends(o.tap, b.action));
     x.name = "choice";
     if (b.selected != null) x.setAttribute("aria-pressed", String(on));
     if (on) x.firstElementChild?.classList.add("as-picked-label");
     if (tiled) x.prepend(pic(o.src));
-    x.onclick = () => c.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm }, x);
+    x.onclick = () => (o.tap ? c.tap(o.tap) : c.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm }, x));
     s.append(x);
   }
   const dflt = b.default;

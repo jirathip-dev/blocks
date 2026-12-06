@@ -46,3 +46,21 @@ test("a tap on a tile sends the choice's action naming the picked option, and th
   deepStrictEqual(pressed(e), ["false", "true", "false"]);
   strictEqual(pressed(render({ ...b, selected: "default" }, ctx())).join(), "true,false,false");
 });
+
+test("a launcher's tile with a tap url is a link out, a tile with a tap action runs that tap, and a tile with neither sends the choice's action", async () => {
+  const posts = [];
+  const taps = [];
+  const b = { ...fixture("choice-apps"), options: [...fixture("choice-apps").options, { value: "report", label: "Report", src: "/media/r.png", tap: { action: "new-report", values: { kind: "week" } } }] };
+  const e = render(b, ctx({ act: async (a) => (posts.push(a), true), tap: (t) => taps.push(t) }));
+  ok(e.classList.contains("tiles"));
+  const tiles = all(e).filter((x) => x.classList.contains("pick"));
+  deepStrictEqual(tiles.map((x) => [x.tagName, x.textContent]), [["A", "Mail"], ["A", "Files"], ["A", "Calendar"], ["BUTTON", "People"], ["BUTTON", "Report"]]);
+  deepStrictEqual([tiles[0].href, tiles[0].target], ["https://mail.example.com", "_blank"]);
+  deepStrictEqual(tiles.map((x) => x.getAttribute("aria-pressed")), [null, null, null, null, null]);
+  strictEqual(tiles[4].dataset.action, "new-report");
+  tiles[4].onclick();
+  tiles[3].onclick();
+  await new Promise((r) => setImmediate(r));
+  deepStrictEqual(taps, [{ action: "new-report", values: { kind: "week" } }]);
+  deepStrictEqual(posts, [{ action: "open-app", block: "apps", values: { choice: "people" }, confirm: undefined }]);
+});

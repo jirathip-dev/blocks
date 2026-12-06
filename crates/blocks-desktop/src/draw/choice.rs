@@ -38,7 +38,13 @@ fn draw(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
                 (Have::Missing, Some(s)) => Button::selectable(*s == o.value, text),
                 (Have::Missing, None) => Button::new(text),
             };
-            if act::press(ui, cx, Some(&b.action), pick) {
+            let tap = o.tap.as_ref();
+            if !act::press(ui, cx, tap.map_or(Some(b.action.as_str()), |t| t.action.as_deref()), pick) {
+                continue;
+            }
+            if let Some(t) = tap {
+                act::tap(ui, cx, t);
+            } else {
                 let mut values = b.values.clone().unwrap_or_default();
                 values.extend(o.values.clone().unwrap_or_default());
                 values.insert("choice".into(), o.value.clone().into());
@@ -54,6 +60,10 @@ fn draw(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
         };
         bidi::label(ui, RichText::new(age(&t, cx.now)).color(look.mute(ui)));
     }
+    other(b, ui, cx);
+}
+
+fn other(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
     let Some(other) = &b.other else { return };
     let id = ui.scope_id().with("other");
     let mut text: String = ui.data_mut(|d| d.get_temp(id)).unwrap_or_default();

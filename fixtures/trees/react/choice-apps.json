@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "apps",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Apps",
+  "children": []
+}

@@ -2768,6 +2768,16 @@ var defs = {
           "null"
         ]
       },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "value": {
         "type": "string"
       },

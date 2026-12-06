@@ -1,4 +1,4 @@
-use crate::kind::{Block, ChoiceDefault, ChoiceOption, Fields, Other};
+use crate::kind::{Block, ChoiceDefault, ChoiceOption, Fields, Other, Tap};
 
 listed! { 6: Choice(Choice) = "choice" }
 
@@ -42,6 +42,20 @@ pub(super) fn sample() -> Vec<Block> {
         icon("dark", "Dark"),
         icon("sunset", "Sunset"),
     ];
+    let app = |value: &str, label: &str, tap: Tap| ChoiceOption {
+        tap: Some(tap),
+        ..icon(value, label)
+    };
+    let url = |u: &str| Tap {
+        url: Some(u.into()),
+        ..Tap::default()
+    };
+    let apps = vec![
+        app("mail", "Mail", url("https://mail.example.com")),
+        app("files", "Files", url("https://files.example.com")),
+        app("calendar", "Calendar", url("https://calendar.example.com")),
+        icon("people", "People"),
+    ];
     vec![
         Block::Choice(Box::new(
             Choice::new("answer", vec![option]).id("ask").question("Merge it?"),
@@ -52,5 +66,6 @@ pub(super) fn sample() -> Vec<Block> {
                 .question("App icon")
                 .selected("dark"),
         )),
+        Block::Choice(Box::new(Choice::new("open-app", apps).id("apps").question("Apps"))),
     ]
 }

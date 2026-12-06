@@ -417,13 +417,14 @@ wire! {
 }
 
 wire! {
-    /// One answer of a choice; `src` is its picture.
+    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.
     pub struct ChoiceOption {
         value: String,
         label: String,
         src: Option<String>,
         values: Option<Fields>,
         confirm: Option<Confirm>,
+        tap: Option<Tap>,
     }
 }
 

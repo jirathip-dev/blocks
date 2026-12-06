@@ -617,11 +617,15 @@ function choice({ b, hooks: hooks4 }) {
   const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   const tiled = b.options.some((o) => o.src != null);
   const picks = opts.map((o) => {
-    const go2 = () => void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm });
+    const url2 = urlOf(o.tap);
+    const go2 = () => o.tap ? cx.tap(o.tap) : void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm });
     const on = o.value === b.selected;
     const label2 = h("span", on ? "as-picked-label" : "", null, `${o.label}${o.value === b.recommended ? " \xB7 recommended" : ""}`);
     const pressed2 = b.selected == null ? void 0 : String(on);
-    return h("button", on ? "pick on as-tint" : "pick", { key: o.value, type: "button", name: "choice", "data-action": b.action || void 0, "aria-pressed": pressed2, onClick: go2 }, tiled ? pic(o.src) : null, label2);
+    const cls = on ? "pick on as-tint" : "pick";
+    const face2 = tiled ? pic(o.src) : null;
+    if (url2) return h("a", `btn ${cls}`, { key: o.value, "aria-pressed": pressed2, ...out(url2) }, face2, label2);
+    return h("button", cls, { key: o.value, type: "button", name: "choice", "data-action": sends(o.tap, b.action) || void 0, "aria-pressed": pressed2, onClick: go2 }, face2, label2);
   });
   const other = b.other;
   const submit = (e) => {

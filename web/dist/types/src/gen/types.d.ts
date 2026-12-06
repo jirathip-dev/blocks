@@ -261,6 +261,7 @@ export type ChoiceOption = {
     confirm?: Confirm | null;
     label: string;
     src?: string | null;
+    tap?: Tap | null;
     value: string;
     values?: Record<string, unknown> | null;
 };

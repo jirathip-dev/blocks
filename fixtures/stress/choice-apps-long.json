@@ -1,0 +1,37 @@
+{
+  "action": "open-app",
+  "id": "apps",
+  "options": [
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      },
+      "value": "mail"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      },
+      "value": "files"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      },
+      "value": "calendar"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "/media/icon-people.png",
+      "value": "people"
+    }
+  ],
+  "question": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "choice"
+}

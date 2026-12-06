@@ -1689,6 +1689,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "value": {
         "type": "string"
       },

@@ -811,3 +811,38 @@ fn a_diff_draws_its_status_counts_and_numbers_opens_a_folded_run_on_a_click_and_
     let said = labels(&update);
     assert!(!said.iter().any(|l| l == "k0"), "{said:?}");
 }
+
+#[test]
+fn a_launcher_tile_with_a_tap_url_opens_it_and_one_without_sends_the_choice_action() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [json("blocks/choice-apps.json")]});
+    stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let tile = |name: &str| {
+        update
+            .nodes
+            .iter()
+            .find(|(_, n)| n.role() == egui::accesskit::Role::Button && n.label() == Some(name))
+            .and_then(|(_, n)| n.bounds())
+            .unwrap_or_else(|| panic!("{name} in {:?}", labels(&update)))
+    };
+    let (mail, people) = (tile("Mail"), tile("People"));
+    let commands = click(&ctx, &mut stage, mail);
+    let opened = commands
+        .iter()
+        .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == "https://mail.example.com"));
+    assert!(opened, "{commands:?}");
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+    let sent = click_at(
+        &ctx,
+        &mut stage,
+        egui::pos2(mid(people.x0, people.x1), mid(people.y0, people.y1)),
+    );
+    let [(block, action, values)] = &sent[..] else {
+        panic!("{sent:?}")
+    };
+    assert_eq!((block.as_str(), action.as_str()), ("apps", "open-app"));
+    assert_eq!(values["choice"], "people");
+}

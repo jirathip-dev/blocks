@@ -58,7 +58,8 @@ A `choice` sends its `action` with `values.choice` the tapped option's `value`. 
 buttons. `selected` names the current answer's `value`: that option is marked and says pressed, the rest say not
 pressed, and a value that names no option marks none. The app owns it: no renderer moves the mark on a tap, the
 app's next screen does (`diff` sends it as a `merge`). A client with no picture decoder (the desktop) draws the
-tiles' labels.
+tiles' labels. An option with a `tap` runs that tap instead (a `url` opens, an `action` sends its own `values`): a
+grid of such tiles with no `selected` is a launcher (`fixtures/blocks/choice-apps.json`).
 
 A `section` with `fold` folds: its header is a button that says whether it is expanded, and `fold.open` says whether
 the screen draws it open; a shut one draws its header alone. A tap on the header sends the action `fold` with `block`

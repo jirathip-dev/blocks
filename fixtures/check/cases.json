@@ -1348,6 +1348,48 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-apps.json",
+    "screen": {
+      "action": "open-app",
+      "id": "apps",
+      "options": [
+        {
+          "label": "Mail",
+          "src": "/media/icon-mail.png",
+          "tap": {
+            "url": "https://mail.example.com"
+          },
+          "value": "mail"
+        },
+        {
+          "label": "Files",
+          "src": "/media/icon-files.png",
+          "tap": {
+            "url": "https://files.example.com"
+          },
+          "value": "files"
+        },
+        {
+          "label": "Calendar",
+          "src": "/media/icon-calendar.png",
+          "tap": {
+            "url": "https://calendar.example.com"
+          },
+          "value": "calendar"
+        },
+        {
+          "label": "People",
+          "src": "/media/icon-people.png",
+          "value": "people"
+        }
+      ],
+      "question": "Apps",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice-icon.json",
     "screen": {
       "action": "set-icon",
@@ -6793,7 +6835,7 @@
       {
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/36"
+          "/blocks/37"
         ],
         "fault": "twice",
         "id": "say"
@@ -6802,7 +6844,7 @@
         "action": "say",
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/36"
+          "/blocks/37"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -6810,7 +6852,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/58"
+          "/blocks/59"
         ],
         "fault": "twice",
         "id": "side"
@@ -7757,6 +7799,46 @@
           ],
           "question": "App icon",
           "selected": "dark",
+          "type": "choice"
+        },
+        {
+          "action": "open-app",
+          "fallback": {
+            "title": "Apps"
+          },
+          "id": "apps",
+          "options": [
+            {
+              "label": "Mail",
+              "src": "/media/icon-mail.png",
+              "tap": {
+                "url": "https://mail.example.com"
+              },
+              "value": "mail"
+            },
+            {
+              "label": "Files",
+              "src": "/media/icon-files.png",
+              "tap": {
+                "url": "https://files.example.com"
+              },
+              "value": "files"
+            },
+            {
+              "label": "Calendar",
+              "src": "/media/icon-calendar.png",
+              "tap": {
+                "url": "https://calendar.example.com"
+              },
+              "value": "calendar"
+            },
+            {
+              "label": "People",
+              "src": "/media/icon-people.png",
+              "value": "people"
+            }
+          ],
+          "question": "Apps",
           "type": "choice"
         },
         {

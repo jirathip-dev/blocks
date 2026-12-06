@@ -1725,7 +1725,7 @@
       "type": "object"
     },
     "ChoiceOption": {
-      "description": "One answer of a choice; `src` is its picture.",
+      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.",
       "properties": {
         "confirm": {
           "anyOf": [
@@ -1744,6 +1744,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "value": {

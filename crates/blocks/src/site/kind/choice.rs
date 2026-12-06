@@ -31,18 +31,29 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             w.pic = Some(link(o, "src").map_or(Pic::Empty, |s| Pic::Src(s.into())));
         }
         let cls = if on { "pick on as-tint" } else { "pick" };
-        w.submit(&label, cls, b.get("id"), &action, &v, &pressed);
+        match o.get("tap") {
+            Some(t) => {
+                let go = w.tap(Some(t), b.get("id"));
+                w.btn(&label, cls, &go, &pressed, None);
+            }
+            None => w.submit(&label, cls, b.get("id"), &action, &v, &pressed),
+        }
     }
     if let Some(d) = b.get("default").filter(|d| d.is_object()) {
         let t = fields(&[Some(&one("until", d.get("until"))), Some(&one("label", d.get("label")))]);
         ticked(w, "p", "m", Some(&Value::Object(t)));
     }
+    other(w, b, &action);
+    w.close("div");
+}
+
+fn other(w: &mut W<'_>, b: &Value, action: &str) {
     if let Some(other) = b.get("other").filter(|o| o.is_object()) {
         let v = fields(&[
             b.get("values"),
             Some(&one("choice", Some(&Value::from(shown(other.get("for")))))),
         ]);
-        let f = w.post(b.get("id"), &action, &v);
+        let f = w.post(b.get("id"), action, &v);
         let hint = get(other, "placeholder").unwrap_or("other…");
         w.open("form", "other", &[]);
         w.open(
@@ -55,8 +66,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
                 ("form", &f),
             ],
         );
-        w.btn("send", "", &Go::Post(f, action.clone()), &[], None);
+        w.btn("send", "", &Go::Post(f, action.into()), &[], None);
         w.close("form");
     }
-    w.close("div");
 }
