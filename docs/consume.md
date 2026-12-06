@@ -56,13 +56,17 @@ style.textContent = tiles + css(wear);
 - The tag is the version: `v<S>.<n>` needs the workspace `version` in `Cargo.toml` and `package.json`'s `version` at
   `<S>.<n>.0`, bumped together in the commit that is released; else `release.sh` tags nothing and fails, naming the
   version it wanted and each file's. The `package` gate fails a PR whose two versions disagree.
-- Then the run waits for the owner's run card. The approved `publish` step (`scripts/release.sh --publish`) tags the
-  commit in the forge (the mirror push carries the tag) and publishes the tagged files: `npm publish --access public`
-  (the committed `web/dist`, no rebuild), then `cargo publish` of `blocks` and `blocks-cli` (`scripts/publish.sh`),
-  with the `NPM_TOKEN` and `CARGO_REGISTRY_TOKEN` secrets. A version already on a registry is skipped with a log
-  line. `blocks-desk`, `blocks-desktop` and `blocks-site` are not published.
-- A failed or partial publish is run again by rerunning the release run: a tagged commit is not tagged again, and
-  what is published already is skipped.
+- Then the run waits for the owner's run card: the owner approves the tag. The approved `tag` step
+  (`scripts/release.sh --tag`) tags the commit in the forge and publishes nothing; the mirror push carries the tag to
+  GitLab.
+- GitLab CI publishes it: the `release` job in `.gitlab-ci.yml` runs only on tag pipelines. It runs
+  `scripts/publish.sh --check` on the tag, then `scripts/publish.sh`: `npm publish --access public` (the committed
+  `web/dist`, no rebuild) through npm's trusted publisher, then `cargo publish` of `blocks` and `blocks-cli` with a
+  short-lived token crates.io's trusted publishing gives for the job's ID token. No registry token is stored anywhere.
+  A version already on a registry is skipped with a log line. `blocks-desk`, `blocks-desktop` and `blocks-site` are
+  not published.
+- A failed or partial publish is run again by retrying the GitLab tag pipeline's `release` job: what is published
+  already is skipped. Rerunning the local release run does not tag a tagged commit again.
 - Each package holds only its files: the npm tarball `package.json`, `README.md`, `LICENSE` and `web/dist`'s listed
   files; each crate its `Cargo.toml`, `src/`, `README.md` and `LICENSE` (blocks-cli also its `templates/`). The lists
   are `ci/package/*.txt`; the `package` gate packs all three on every PR and fails on a file outside or missing from
@@ -71,12 +75,13 @@ style.textContent = tiles + css(wear);
   (`git tag -l 'v*' -n99`). Each tag's message opens with a "For apps" section: every `For apps:` line of the
   commits merged since the previous tag, so an app owner reads only that. Below it, each commit's subject.
 - A PR that touches a path in `ci/for-apps.paths` (the schema, the wire, a generated builder or type, the look)
-  carries a `For apps:` line in its body; `ci.yml` fails it without one (`scripts/for-apps.sh`).
+  carries a `For apps:` line in its body; CI fails it without one (`scripts/for-apps.sh`).
 
 ## Registry setup (the owner, once)
 
-The `publish` step reads an npm automation token as `NPM_TOKEN` and a crates.io API token (scope `publish-update`
-for `blocks` and `blocks-cli`) as `CARGO_REGISTRY_TOKEN`, each set as a drover secret of the `blocks` fleet.
+The owner adds a GitLab trusted publisher on each registry, for the GitLab project `guyjrt/blocks` and the CI file
+`.gitlab-ci.yml`, no environment: on crates.io for `blocks` and for `blocks-cli` (each crate's Settings → Trusted
+Publishing), on npm for `@jirathip-dev/blocks` (the package's Settings → Trusted Publisher → GitLab CI/CD).
 
 `v2.1` was tagged before this and is not published; the first published version is `v2.2`.
 
@@ -88,6 +93,6 @@ row of the versioning table (`docs/schema.md`): `unknown-kind`, `unknown-field`,
 `version-before`, `version-app`, `version-server`. A version with no tag yet is skipped.
 
 `sh scripts/release.test.sh` checks the tag rule, the version refusal and the notes in a scratch git repo;
-`sh scripts/publish.test.sh` checks the tag→version rule, the mismatch refusal and the already-published no-op with
-stand-in `npm`, `cargo` and `curl`; `sh scripts/for-apps.test.sh` checks
+`sh scripts/publish.test.sh` checks the tag→version rule, the mismatch refusal, the crates.io token exchange and the
+already-published no-op with stand-in `npm`, `cargo` and `curl`; `sh scripts/for-apps.test.sh` checks
 the For apps rule.
