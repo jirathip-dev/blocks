@@ -1,0 +1,11 @@
+{
+  "format": 2,
+  "type": "default",
+  "radius": 1,
+  "page": "plain",
+  "surface": "glass",
+  "fills": "tint",
+  "marks": "symbols",
+  "sections": "title",
+  "labels": {}
+}

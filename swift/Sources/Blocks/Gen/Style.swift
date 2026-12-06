@@ -8,13 +8,14 @@ public struct Style: Codable, Equatable, Sendable {
     public var labels: [String: StyleLabel]
     public var marks: Marks
     public var motion: Double?
+    public var page: Backdrop?
     public var radius: Double
     public var sections: Sections
     public var space: Double?
     public var surface: Surface
     public var type: TypeDesign
 
-    public init(buttons: Buttons? = nil, easing: Easing? = nil, figures: Figures? = nil, fills: Fills, format: UInt8, labels: [String: StyleLabel], marks: Marks, motion: Double? = nil, radius: Double, sections: Sections, space: Double? = nil, surface: Surface, type: TypeDesign) {
+    public init(buttons: Buttons? = nil, easing: Easing? = nil, figures: Figures? = nil, fills: Fills, format: UInt8, labels: [String: StyleLabel], marks: Marks, motion: Double? = nil, page: Backdrop? = nil, radius: Double, sections: Sections, space: Double? = nil, surface: Surface, type: TypeDesign) {
         self.buttons = buttons
         self.easing = easing
         self.figures = figures
@@ -23,12 +24,21 @@ public struct Style: Codable, Equatable, Sendable {
         self.labels = labels
         self.marks = marks
         self.motion = motion
+        self.page = page
         self.radius = radius
         self.sections = sections
         self.space = space
         self.surface = surface
         self.type = type
     }
+}
+
+public struct Backdrop: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let dots = Self(rawValue: "dots")
+    public static let plain = Self(rawValue: "plain")
+    public static let all: [Self] = [.dots, .plain]
 }
 
 public struct Buttons: RawRepresentable, Hashable, Codable, Equatable, Sendable {

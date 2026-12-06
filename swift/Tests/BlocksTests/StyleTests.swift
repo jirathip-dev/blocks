@@ -13,9 +13,11 @@ final class StyleTests: XCTestCase {
 
     func testEveryGoodStyleFixtureDecodes() throws {
         let names = try FileManager.default.contentsOfDirectory(atPath: dir.path).filter { $0.hasSuffix(".json") }
-        XCTAssertEqual(names.sorted(), ["filled.json", "ledger.json", "modern.json", "still.json", "terminal.json"])
+        XCTAssertEqual(names.sorted(), ["filled.json", "ledger.json", "modern.json", "plain-page.json", "still.json", "terminal.json"])
         XCTAssertEqual(try style("ledger").figures, .tabular)
         XCTAssertNil(try style("still").figures)
+        XCTAssertEqual(try style("plain-page").page, .plain)
+        XCTAssertNil(try style("still").page)
         let filled = try style("filled")
         XCTAssertEqual(filled.buttons, .filled)
         XCTAssertEqual(filled.labels["button"]?.apply("Drive now"), "Drive now")

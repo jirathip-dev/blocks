@@ -17,6 +17,10 @@ export declare const rules: {
         default: string;
         tabular: string;
     };
+    page: {
+        dots: string;
+        plain: string;
+    };
     surface: {
         glass: string;
         dashed: string;

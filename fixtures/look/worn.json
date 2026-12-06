@@ -189,6 +189,10 @@
         "mark"
       ]
     },
+    "page": {
+      "dots": [],
+      "plain": []
+    },
     "sections": {
       "quiet": [
         "header-label",

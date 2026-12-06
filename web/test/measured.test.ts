@@ -13,6 +13,7 @@ import { defaultPair } from "../src/gen/schemes.ts";
 const file = (p) => fileURLToPath(new URL(p, import.meta.url));
 const kinds = JSON.parse(readFileSync(file("../../fixtures/look/kinds.json"), "utf8"));
 const still = file("../../fixtures/styles/still-tiles.css");
+const plain = file("../../fixtures/css/default-plain-page.css");
 const worn = JSON.parse(readFileSync(file("../../fixtures/look/worn.json"), "utf8"));
 const gaps = readFileSync(file("../../ci/tokens/finishes.txt"), "utf8").split("\n").filter((l) => l.startsWith("web value "));
 const scratch = () => mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "finish-"));
@@ -34,10 +35,10 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-test("the kinds page measures as its scheme and tile tokens say, in both schemes, square and rounded, at 390 and 1440", async () => {
+test("the kinds page measures as its scheme and tile tokens say, in both schemes, square, rounded and on a plain page, at 390 and 1440", async () => {
   for (const scheme of ["light", "dark"])
     for (const size of ["390x844", "1440x900"])
-      for (const css of [[], [still]]) deepStrictEqual((await looks(css, scheme, size)).faults, [], `${scheme} ${size} ${css}`);
+      for (const css of [[], [still], [plain]]) deepStrictEqual((await looks(css, scheme, size)).faults, [], `${scheme} ${size} ${css}`);
 });
 
 test("a forced defect fails the fact it breaks: a seam set to 0, a rounded corner, a wrong fill, a missing grid", async () => {

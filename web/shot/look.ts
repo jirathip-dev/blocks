@@ -37,12 +37,12 @@ const box = (n) => {
 };
 const rows = (n) => (n.children.filter((c) => c.kind === "row").length > 1 ? n.children.filter((c) => c.kind === "row") : n.children.map(rows).find(Boolean));
 
-/// The facts a look's tokens promise, measured on a kinds page's rects and its PNG at `scale`: seam, corner, edge, fill, page and dot grid.
+/// The facts a look's tokens promise, measured on a kinds page's rects and its PNG at `scale`: seam, corner, edge, fill, page and dot grid, none on a plain page.
 export function measure(png, tree, colours, style, scale = 1) {
   const at = pixels(png);
   const [seam, radius, size, gap] = TOKENS.slice(0, 4).map((k) => parseFloat(style[k]));
-  const dot = rgb(style["--dot"].replace(/^var\((--[\w-]+)\)$/, (_, k) => colours[k]));
   const [bg, card, edge] = ["--bg", "--card", "--edge"].map((k) => rgb(colours[k]));
+  const dot = style["--dot"] === "transparent" ? bg : rgb(style["--dot"].replace(/^var\((--[\w-]+)\)$/, (_, k) => colours[k]));
   const ground = (x, y) => (x % gap >= gap - size && y % gap >= gap - size ? dot : bg);
   const tiles = rows(tree), [s0, s1] = tree.children.map(box);
   if (!tiles || !s1) return ["look: no two sibling rows and two sections to measure"];

@@ -74,6 +74,7 @@ export const defaultStyle: Record<string, string> = {
 export const rules = {
   type: { "default": ":root{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}", "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}" },
   figures: { "default": "", "tabular": ".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:tabular-nums}" },
+  page: { "dots": "", "plain": ":root{--dot:transparent}" },
   surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
   buttons: { "plain": "", "filled": "button::before,a.btn::before{content:none}button::after,a.btn::after{content:\"\"}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}" },

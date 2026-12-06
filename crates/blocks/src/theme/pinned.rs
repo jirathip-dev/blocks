@@ -4,8 +4,8 @@ use serde::{Deserialize, Serialize};
 
 use super::brand::over;
 use super::{
-    gate, Brand, Buttons, Easing, Family, Figures, Fills, FontsOver, Format, Marks, Mode, Name, Over, PerMode, Scale,
-    Scheme, Sections, Style, Surface, ThemeError, ThemeFormat, ThemeVariant, Tokens, TypeDesign,
+    gate, Backdrop, Brand, Buttons, Easing, Family, Figures, Fills, FontsOver, Format, Marks, Mode, Name, Over,
+    PerMode, Scale, Scheme, Sections, Style, Surface, ThemeError, ThemeFormat, ThemeVariant, Tokens, TypeDesign,
 };
 
 const CODE: &str = "ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -90,6 +90,7 @@ pub fn resolve(brand: Brand, under: &Name, variant: Option<ThemeVariant>) -> Res
         motion: Scale::default(),
         easing: Easing::default(),
         figures: Figures::default(),
+        page: Backdrop::default(),
         surface: Surface::default(),
         fills: Fills::default(),
         buttons: Buttons::default(),

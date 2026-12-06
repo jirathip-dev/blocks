@@ -3,13 +3,13 @@ use std::fmt;
 use std::str::FromStr;
 
 use super::{
-    Affix, Buttons, Easing, Figures, Fills, Format, LabelCase, LabelRole, Marks, Scale, Sections, Style, StyleLabel,
-    Surface, TypeDesign,
+    Affix, Backdrop, Buttons, Easing, Figures, Fills, Format, LabelCase, LabelRole, Marks, Scale, Sections, Style,
+    StyleLabel, Surface, TypeDesign,
 };
 
 const B64: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const STEPS: u32 = 17;
-const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2 * 2;
+const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2 * 2 * 2;
 const CURVES: u32 = 3;
 
 /// Why a look code was refused.
@@ -175,6 +175,7 @@ impl LookCode {
             (place(Sections::ALL, &style.sections), 2),
             (place(Figures::ALL, &style.figures), 2),
             (place(Easing::ALL, &style.easing) / CURVES, 2),
+            (place(Backdrop::ALL, &style.page), 2),
         ];
         let mut n = digits.iter().rev().fold(0, |n, (d, radix)| n * radix + d);
         let mut axes = ['0'; 5];
@@ -255,6 +256,7 @@ impl FromStr for LookCode {
         let sections = pick(Sections::ALL, &mut n)?;
         let figures = pick(Figures::ALL, &mut n)?;
         let curve = usize::try_from(curve + CURVES * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
+        let page = pick(Backdrop::ALL, &mut n)?;
         let style = Style {
             format: Format::try_from(2).map_err(|_| CodeError::Newer)?,
             type_,
@@ -268,6 +270,7 @@ impl FromStr for LookCode {
             marks,
             sections,
             figures,
+            page,
             labels,
         };
         let look = Self::new(style, scheme)?;

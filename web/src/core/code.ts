@@ -5,6 +5,7 @@ const TYPES = ["default", "mono", "serif"] as const satisfies readonly (keyof ty
 const EASINGS = ["standard", "calm", "bouncy", "spring"] as const satisfies readonly (keyof typeof curves)[];
 const CURVES = 3;
 const FIGURES = ["default", "tabular"] as const satisfies readonly (keyof typeof rules.figures)[];
+const PAGES = ["dots", "plain"] as const satisfies readonly (keyof typeof rules.page)[];
 const SURFACES = ["glass", "dashed", "solid"] as const satisfies readonly (keyof typeof rules.surface)[];
 const FILLS = ["tint", "outline", "solid"] as const satisfies readonly (keyof typeof rules.fills)[];
 const BUTTONS = ["plain", "filled"] as const satisfies readonly (keyof typeof rules.buttons)[];
@@ -13,7 +14,7 @@ const SECTIONS = ["title", "quiet"] as const satisfies readonly (keyof typeof ru
 const CASES = ["as-is", "lower", "upper"] as const satisfies readonly Case[];
 const ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 const STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 5;
+const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 6;
 const MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 
 /// A look code's style and the scheme pair it names (null: blocks' own pair).
@@ -43,6 +44,7 @@ export function encode(style: Scale, scheme: string | null = null): string {
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
     [FIGURES.indexOf(style.figures ?? "default"), 2],
     [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2],
+    [PAGES.indexOf(style.page ?? "dots"), 2],
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes: number[] = [];
@@ -108,7 +110,8 @@ export function decode(code: string): Decoded {
   const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
   const easing = EASINGS[curve + CURVES * digit(2)];
   if (easing === undefined) throw new Error("an axis value this reader does not know: made by a newer blocks");
-  const style: Scale = { type, space, radius, motion, easing, ...rest, labels: {} };
+  const page = take(PAGES);
+  const style: Scale = { type, space, radius, motion, easing, ...rest, page, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));

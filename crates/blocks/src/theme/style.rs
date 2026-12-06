@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::{Buttons, Figures, Fills, LabelCase, LabelRole, Marks, Sections, Surface, TypeDesign};
+use super::{Backdrop, Buttons, Figures, Fills, LabelCase, LabelRole, Marks, Sections, Surface, TypeDesign};
 
 pick!(
     /// The curve every move and fade runs on.
@@ -117,7 +117,7 @@ pub struct StyleLabel {
     pub case: LabelCase,
 }
 
-/// An app's style.json: the type, spacing, radius, motion, easing, figures, surface and button tokens a renderer reads.
+/// An app's style.json: the type, spacing, radius, motion, easing, figures, page, surface and button tokens a renderer reads.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(deny_unknown_fields)]
@@ -134,6 +134,8 @@ pub struct Style {
     pub easing: Easing,
     #[serde(default)]
     pub figures: Figures,
+    #[serde(default)]
+    pub page: Backdrop,
     pub surface: Surface,
     pub fills: Fills,
     #[serde(default)]

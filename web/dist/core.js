@@ -127,6 +127,7 @@ var defaultStyle = {
 var rules = {
   type: { "default": ':root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}', "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}" },
   figures: { "default": "", "tabular": ".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:tabular-nums}" },
+  page: { "dots": "", "plain": ":root{--dot:transparent}" },
   surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
   buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}' },
@@ -520,6 +521,7 @@ var TYPES = ["default", "mono", "serif"];
 var EASINGS = ["standard", "calm", "bouncy", "spring"];
 var CURVES = 3;
 var FIGURES = ["default", "tabular"];
+var PAGES = ["dots", "plain"];
 var SURFACES = ["glass", "dashed", "solid"];
 var FILLS = ["tint", "outline", "solid"];
 var BUTTONS = ["plain", "filled"];
@@ -528,7 +530,7 @@ var SECTIONS = ["title", "quiet"];
 var CASES = ["as-is", "lower", "upper"];
 var ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 var STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 5;
+var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 6;
 var MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 var b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var unb64 = (t) => Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -550,7 +552,8 @@ function encode(style, scheme = null) {
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
     [FIGURES.indexOf(style.figures ?? "default"), 2],
-    [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2]
+    [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2],
+    [PAGES.indexOf(style.page ?? "dots"), 2]
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes = [];
@@ -613,7 +616,8 @@ function decode(code) {
   const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
   const easing = EASINGS[curve + CURVES * digit(2)];
   if (easing === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
-  const style = { type, space, radius, motion, easing, ...rest, labels: {} };
+  const page = take(PAGES);
+  const style = { type, space, radius, motion, easing, ...rest, page, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));

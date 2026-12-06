@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use blocks::theme::{
-    css, default, Easing, Figures, Finish, LabelCase, LabelRole, Mode, PerMode, Scheme, Style, TypeDesign, AXES,
-    DEFAULT_STYLE,
+    css, default, Backdrop, Easing, Figures, Finish, LabelCase, LabelRole, Mode, PerMode, Scheme, Style, TypeDesign,
+    AXES, DEFAULT_STYLE,
 };
 
 fn root() -> PathBuf {
@@ -69,12 +69,22 @@ fn tabular_figures_set_number_and_money_cells_tiles_and_chart_labels_and_the_def
 }
 
 #[test]
+fn a_plain_page_makes_the_dot_grid_transparent_after_the_tiles_and_the_default_page_keeps_it() {
+    let plain = css(default(), &style("fixtures/styles/plain-page.json").unwrap());
+    let tiles = plain.find("--dot:var(--edge);").unwrap();
+    assert!(plain.rfind(":root{--dot:transparent}").unwrap() > tiles, "{plain}");
+    let dots = css(default(), &style("fixtures/styles/ledger.json").unwrap());
+    assert!(!dots.contains("--dot:transparent"), "{dots}");
+    assert_eq!(Backdrop::default(), Backdrop::Dots);
+}
+
+#[test]
 fn css_writes_each_fixtures_css_file_for_the_default_pair_and_each_scheme_in_its_mode() {
     let mut want = vec![(
         "default".to_owned(),
         css(default(), &style_of(r#""format": 1, "type": "mono", "radius": 0"#)),
     )];
-    for name in ["filled", "ledger", "modern", "still", "terminal"] {
+    for name in ["filled", "ledger", "modern", "plain-page", "still", "terminal"] {
         let s = style(&format!("fixtures/styles/{name}.json")).unwrap();
         want.push((format!("default-{name}"), css(default(), &s)));
     }

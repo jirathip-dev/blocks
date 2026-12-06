@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
 use blocks::theme::{
-    Buttons, CodeError, Easing, Figures, Fills, LabelCase, LabelRole, LookCode, Marks, Scale, SchemeName, Sections,
-    Style, StyleLabel, Surface, TypeDesign,
+    Backdrop, Buttons, CodeError, Easing, Figures, Fills, LabelCase, LabelRole, LookCode, Marks, Scale, SchemeName,
+    Sections, Style, StyleLabel, Surface, TypeDesign,
 };
 
 const FOUR: [(&str, &str); 4] = [
@@ -90,6 +90,12 @@ fn each_enum_axis_round_trips_every_value() {
     for v in Figures::ALL {
         round(&Style {
             figures: *v,
+            ..base.clone()
+        });
+    }
+    for v in Backdrop::ALL {
+        round(&Style {
+            page: *v,
             ..base.clone()
         });
     }
@@ -199,4 +205,15 @@ fn spring_takes_a_new_top_digit_so_every_older_code_reads_the_same_and_a_spring_
     assert_eq!(LookCode::new(style(Easing::Calm), None).unwrap().to_string(), "102aal");
     assert_eq!("13ufx6".parse::<LookCode>().unwrap().style(), &style(Easing::Spring));
     assert_eq!("13ural".parse::<LookCode>().unwrap_err(), CodeError::Newer);
+}
+
+#[test]
+fn a_plain_page_takes_a_new_top_digit_so_every_older_code_reads_with_the_dot_grid() {
+    let style = Style {
+        page: Backdrop::Plain,
+        ..plain()
+    };
+    assert_eq!(LookCode::new(style.clone(), None).unwrap().to_string(), "17mwx6");
+    assert_eq!("17mwx6".parse::<LookCode>().unwrap().style(), &style);
+    assert_eq!(plain().page, Backdrop::Dots);
 }

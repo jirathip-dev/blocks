@@ -61,6 +61,7 @@
     "motion": 1.0,
     "easing": "standard",
     "figures": "default",
+    "page": "dots",
     "surface": "glass",
     "fills": "tint",
     "buttons": "plain",
