@@ -38,4 +38,29 @@ extension RenderTests {
         XCTAssertGreaterThanOrEqual(try pixels(rail(side), width: 1440, blue), icon, "the sample's image link in the rail")
         XCTAssertGreaterThanOrEqual(try pixels(drawer(side), blue), icon, "the sample's image link in the drawer")
     }
+
+    func testAScreensPinnedSidebarDrawsLabelledAt1440UntilTheUsersOwnPinAndStaysTheBarAt390() throws {
+        guard case .sidebar(let plain) = try fixture("sidebar") else { return XCTFail("not a sidebar") }
+        var asks = plain
+        asks.pinned = true
+        let key = "sidebar:side"
+        UserDefaults.standard.removeObject(forKey: key)
+        defer { UserDefaults.standard.removeObject(forKey: key) }
+        let grounds = [0xff, 0xf6, 0x1f, 0x16]
+        let ink = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in
+            a > 200 && !grounds.contains { n in [r, g, b].allSatisfy { abs(Int($0) - n) < 4 } }
+        }
+        let labels = (64.0 / 1440)...(224.0 / 1440)
+        let wide = { (s: Sidebar) in try self.pixels(BlocksView(.sidebar(s), source: .core), width: 1440, columns: labels, ink) }
+        let phone = { (s: Sidebar) in try self.pixels(BlocksView(.sidebar(s), source: .core), ink) }
+
+        let rail = try wide(plain)
+        let pinned = try wide(asks)
+        XCTAssertGreaterThan(pinned, rail + 500, "the screen's pin draws the labels beside the icons")
+        XCTAssertEqual(try phone(asks), try phone(plain), "the phone keeps its bar")
+        UserDefaults.standard.set("0", forKey: key)
+        XCTAssertEqual(try wide(asks), rail, "a stored unpin beats the screen")
+        UserDefaults.standard.set("1", forKey: key)
+        XCTAssertEqual(try wide(plain), pinned, "a stored pin beats its absence")
+    }
 }

@@ -360,6 +360,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "brand", ty: "SideLink", need: false, names: &["SideLink"], sends: false },
         Slot { name: "empty", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "footer", ty: "SideLink[]", need: false, names: &["SideLink"], sends: false },
+        Slot { name: "pinned", ty: "bool", need: false, names: &[], sends: false },
     ] },
     Card { kind: "boxplot", about: "A box plot", fields: &[
         Slot { name: "axis", ty: "string", need: true, names: &[], sends: false },

@@ -1,6 +1,6 @@
 # `sidebar`
 
-A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.
+A side navigation: an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin.
 
 The Rust type `Sidebar`; in TS, `sidebar(fields: Sidebar)` from `web/src/gen/builders.ts`.
 
@@ -14,6 +14,7 @@ The Rust type `Sidebar`; in TS, `sidebar(fields: Sidebar)` from `web/src/gen/bui
 | `groups` | `SideGroup[]` | required |
 | `id` | `string` | optional |
 | `label` | `string` | required |
+| `pinned` | `boolean` | optional |
 | `show` | `Expr` | optional |
 
 ## A sample

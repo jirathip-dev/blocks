@@ -346,7 +346,7 @@ export type SideItem = { badge?: SideBadge | null; children?: SideLink[] | null;
 
 export type SideLink = { badge?: SideBadge | null; current?: boolean | null; href: string; icon?: string | null; image?: string | null; label: string };
 
-export type Sidebar = { brand?: SideLink | null; empty?: string | null; footer?: SideLink[] | null; groups: SideGroup[]; id?: string | null; label: string; show?: Expr | null };
+export type Sidebar = { brand?: SideLink | null; empty?: string | null; footer?: SideLink[] | null; groups: SideGroup[]; id?: string | null; label: string; pinned?: boolean | null; show?: Expr | null };
 
 export type Sky = "clear" | "windy" | "fog" | "storm";
 

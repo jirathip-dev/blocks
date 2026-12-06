@@ -28,7 +28,7 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-async function open(width, adapter) {
+async function open(width, adapter, screen = SCREEN, kept = null) {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
   await page.route("**/*", (r) => {
@@ -41,7 +41,8 @@ async function open(width, adapter) {
   await page.goto(BASE);
   await page.waitForFunction(() => window.B);
   await page.clock.pauseAt(new Date("2026-01-01T01:00:00Z"));
-  await page.evaluate(boot, [SCREEN, adapter]);
+  if (kept !== null) await page.evaluate((v) => localStorage.setItem("sidebar-pin:side", v), kept);
+  await page.evaluate(boot, [screen, adapter]);
   return page;
 }
 
@@ -89,7 +90,41 @@ for (const adapter of ["html", "react"]) {
     deepStrictEqual([await state(page), await left(page, ".list")], ["pinned", 232], "pinned from the first paint after a reload");
     await page.locator(".sdpin").click();
     deepStrictEqual([await state(page), await left(page, ".list")], ["rail", 72]);
-    strictEqual(await page.evaluate(() => localStorage.getItem("sidebar-pin:side")), null);
+    strictEqual(await page.evaluate(() => localStorage.getItem("sidebar-pin:side")), "0");
+    await page.close();
+  });
+
+  test(`${adapter}: a screen's pinned sidebar starts pinned at 1440 with labels in view until the user's own pin, and stays the drawer at 390`, async () => {
+    const asks = { ...SCREEN, blocks: [{ ...side, pinned: true }, SCREEN.blocks[1]] };
+    let page = await open(1440, adapter, asks);
+    deepStrictEqual([await state(page), await width(page), await left(page, ".list")], ["pinned", 224, 232]);
+    ok(await page.isVisible(".sdp .sdgt"), "group titles show");
+    ok((await page.$eval(".sdp [aria-current=page] .sdl", (e) => e.getBoundingClientRect().width)) > 20, "labels show");
+    await page.locator(".sdpin").click();
+    deepStrictEqual([await state(page), await left(page, ".list"), await page.evaluate(() => localStorage.getItem("sidebar-pin:side"))], ["rail", 72, "0"]);
+    await page.close();
+    page = await open(1440, adapter, asks, "0");
+    deepStrictEqual([await state(page), await width(page), await left(page, ".list")], ["rail", 64, 72], "a stored unpin beats the screen");
+    await page.close();
+    page = await open(1440, adapter, SCREEN, "1");
+    deepStrictEqual([await state(page), await left(page, ".list")], ["pinned", 232], "a stored pin beats its absence");
+    await page.close();
+    const phone = async (screen) => {
+      const p = await open(390, adapter, screen);
+      const seen = [await left(p, ".list"), await p.isVisible(".sdp"), await p.isVisible(".sdm"), await p.isVisible(".sdpin")];
+      await p.close();
+      return seen;
+    };
+    const plain = await phone(SCREEN);
+    deepStrictEqual(plain.slice(1), [false, true, false]);
+    deepStrictEqual(await phone(asks), plain, "the phone keeps its drawer, shut");
+  });
+
+  test(`${adapter}: each rail link, group, brand and footer link carries its label as its tooltip`, async () => {
+    const page = await open(1440, adapter);
+    const titles = await page.$$eval(".sdp :is(a, button).sdk", (es) => es.map((e) => e.getAttribute("title")));
+    deepStrictEqual(titles, ["Workspace", "Home", "Inbox", "Projects", "Spring launch", "Archive", "Alerts", "Settings"]);
+    strictEqual(await page.locator(".sdl[title]").count(), 0);
     await page.close();
   });
 

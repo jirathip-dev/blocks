@@ -8254,6 +8254,12 @@ var defs = {
       "label": {
         "type": "string"
       },
+      "pinned": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {

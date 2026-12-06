@@ -47,7 +47,7 @@ wire! {
 }
 
 kind! {
-    /// A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.
+    /// A side navigation: an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin.
     pub struct Sidebar {
         id: Option<String>,
         label: String,
@@ -55,6 +55,7 @@ kind! {
         groups: Vec<SideGroup>,
         footer: Option<Vec<SideLink>>,
         empty: Option<String>,
+        pinned: Option<bool>,
     }
 }
 

@@ -28,13 +28,20 @@ internal struct SidebarBlock: View {
     @Environment(\.folds) private var folds
     @Environment(\.open) private var open
     @Environment(\.openURL) private var openURL
+    @AppStorage private var stored: String?
     internal let block: Sidebar
 
+    internal init(block: Sidebar) {
+        self.block = block
+        _stored = AppStorage("sidebar:\(block.id ?? "side")")
+    }
+
     private var key: String { "sidebar:\(block.id ?? "side")" }
+    private var pinned: Bool { stored.map { $0 == "1" } ?? (block.pinned == true) }
 
     internal var body: some View {
         ViewThatFits(in: .horizontal) {
-            column(labels: false).frame(width: Scale.rail).background(look.palette.card)
+            column(labels: pinned, pin: true).frame(width: pinned ? Scale.side : Scale.rail).background(look.palette.card)
                 .frame(minWidth: Scale.wide, maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 0) {
                 bar
@@ -59,9 +66,19 @@ internal struct SidebarBlock: View {
         .padding(.horizontal, Token.s2).background(look.palette.card)
     }
 
-    private func column(labels: Bool) -> some View {
+    private func column(labels: Bool, pin: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let brand = block.brand { row(Entry(brand), labels: labels).bold() }
+            (labels ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))) {
+                if let brand = block.brand { row(Entry(brand), labels: labels).bold() }
+                if pin {
+                    Button { stored = pinned ? "0" : "1" } label: {
+                        Text(pinned ? "unpin" : "pin").ui(Token.meta, .regular, look).foregroundStyle(look.palette.lead)
+                    }
+                    .buttonStyle(.plain).frame(minWidth: 44, minHeight: 44).padding(.horizontal, Token.s2)
+                    .accessibilityLabel(pinned ? "unpin sidebar" : "pin sidebar")
+                    .accessibilityAddTraits(pinned ? .isSelected : [])
+                }
+            }
             if block.groups.allSatisfy(\.links.isEmpty) {
                 Text(block.empty ?? "No pages yet").ui(Token.fs, .regular, look).foregroundStyle(look.palette.mute)
                     .padding(Token.s2)

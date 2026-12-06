@@ -49,7 +49,7 @@ internal struct FieldsBlock: View {
                     if let rows = uploads.wrappedValue[f.kind.name] { out[f.kind.name] = .array(rows.ids.map(JSONValue.string)) }
                 }
                 if let waits { Text(waits).ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute) }
-                HStack(spacing: 10) {
+                HStack(spacing: Token.s2) {
                     if let beside = block.beside {
                         ActButton(source: Source(action: beside.action, tap: beside.tap, values: beside.values)) {
                             CardButton(title: beside.label, tint: context.tint)

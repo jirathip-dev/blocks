@@ -8199,7 +8199,7 @@
     },
     "Sidebar": {
       "additionalProperties": true,
-      "description": "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.",
+      "description": "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin.",
       "properties": {
         "brand": {
           "anyOf": [
@@ -8240,6 +8240,12 @@
         },
         "label": {
           "type": "string"
+        },
+        "pinned": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "show": {
           "anyOf": [

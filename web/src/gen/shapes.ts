@@ -7175,6 +7175,12 @@ export const defs: Record<string, Shape> = {
       "label": {
         "type": "string"
       },
+      "pinned": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {

@@ -19,16 +19,11 @@ const icon = (l: SideLink | SideItem) => {
   return hidden(h("i", initials ? "sdi av" : "sdi", g));
 };
 
-function label(text: string): HTMLElement {
-  const s = h("span", "sdl", text);
-  s.title = text;
-  return s;
-}
-
 function link(l: SideLink | SideItem, child: boolean): HTMLElement {
   const a = linkable(l.href ?? "") ? Object.assign(el("a", "sdk"), { href: l.href ?? "" }) : el("span", "sdk");
   if (l.current) a.setAttribute("aria-current", "page");
-  a.append(...(child ? [] : [icon(l)]), label(l.label), ...badge(l.badge));
+  a.title = l.label;
+  a.append(...(child ? [] : [icon(l)]), h("span", "sdl", l.label), ...badge(l.badge));
   return a;
 }
 
@@ -61,7 +56,7 @@ export function sidebar(b: Sidebar, c: Ctx): HTMLElement {
   panel.append(h("div", "sdh", ...brand, button("sdpin", "pin sidebar", "pin", "unpin"), button("sdx", "close menu", "×")), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
   if (b.footer?.length) panel.append(h("div", "sdf", h("ul", "", ...b.footer.map((l) => h("li", "", link(l, false))))));
   root.append(menu, h("span", "sdn", sideTitle(b)), hidden(el("div", "sdscrim")), hidden(el("div", "sdedge")), panel);
-  behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, c.open);
+  behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, c.open);
   return root;
 }
 
@@ -69,7 +64,7 @@ function parent(l: SideItem, id: string, c: Ctx): HTMLElement[] {
   const kids = l.children ?? [];
   const key = `sidebar:${id}`;
   const inner = kids.some((k) => k.current);
-  const btn = Object.assign(h("button", inner ? "sdk in" : "sdk", icon(l), label(l.label), ...badge(l.badge), hidden(h("i", "sdc", "▸"))), { type: "button" as const });
+  const btn = Object.assign(h("button", inner ? "sdk in" : "sdk", icon(l), h("span", "sdl", l.label), ...badge(l.badge), hidden(h("i", "sdc", "▸"))), { type: "button" as const, title: l.label });
   btn.setAttribute("aria-controls", id);
   const sub = h("ul", "sdsub", ...kids.map((k) => h("li", "", link(k, true))));
   sub.id = id;

@@ -35,9 +35,9 @@ const link = (l: SideLink | SideItem, child: boolean, cls = "sdk") =>
   h(
     linkable(l.href ?? "") ? "a" : "span",
     cls,
-    { href: linkable(l.href ?? "") ? (l.href ?? undefined) : undefined, "aria-current": l.current ? "page" : undefined },
+    { href: linkable(l.href ?? "") ? (l.href ?? undefined) : undefined, "aria-current": l.current ? "page" : undefined, title: l.label },
     child ? null : icon(l),
-    h("span", "sdl", { title: l.label }, l.label),
+    h("span", "sdl", null, l.label),
     badge(l.badge),
   );
 
@@ -46,7 +46,7 @@ function parent(l: SideItem, id: string) {
   const inner = kids.some((k) => k.current);
   const open = l.open === true || inner;
   return [
-    h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open) }, icon(l), h("span", "sdl", { title: l.label }, l.label), badge(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "▸")),
+    h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open), title: l.label }, icon(l), h("span", "sdl", null, l.label), badge(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "▸")),
     h("ul", "sdsub", { key: "u", id, hidden: !open || undefined }, ...kids.map((k) => h("li", "", null, link(k, true)))),
   ];
 }
@@ -56,7 +56,7 @@ const button = (cls: string, name: string, ...text: string[]) => h("button", cls
 export function sidebar({ b, hooks }: V<Sidebar>) {
   const ref = useRef<HTMLDivElement>(null);
   const id = `sd-${b.id ?? "side"}`;
-  useLayoutEffect(() => (ref.current ? behave(ref.current, `sidebar-pin:${b.id ?? "side"}`, kept) : undefined), [b]);
+  useLayoutEffect(() => (ref.current ? behave(ref.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true) : undefined), [b]);
   const groups = b.groups.flatMap((g, gi) =>
     g.links.length
       ? [

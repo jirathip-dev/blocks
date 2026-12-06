@@ -21,10 +21,7 @@ fn inner(w: &mut W<'_>, l: &Value, child: bool) {
     if !child {
         icon(w, l);
     }
-    let label = get(l, "label").unwrap_or_default();
-    w.open("span", "sdl", &[("title", label)]);
-    w.text(label);
-    w.close("span");
+    w.el("span", "sdl", get(l, "label").unwrap_or_default());
     let Some(b) = l.get("badge").filter(|b| b.is_object()) else {
         return;
     };
@@ -43,6 +40,7 @@ fn side_link(w: &mut W<'_>, l: &Value, cls: &str, child: bool) {
     let href = link(l, "href");
     let tag = if href.is_some() { "a" } else { "span" };
     let mut at: Vec<(&str, &str)> = href.map(|h| ("href", h)).into_iter().collect();
+    at.push(("title", get(l, "label").unwrap_or_default()));
     if on(l, "current") {
         at.push(("aria-current", "page"));
     }
@@ -58,7 +56,7 @@ fn item(w: &mut W<'_>, l: &Value) {
         let current = kids.iter().any(|k| on(k, "current"));
         let open: &[(&str, &str)] = if on(l, "open") || current { &[("open", "")] } else { &[] };
         w.open("details", "", open);
-        w.open("summary", if current { "sdk in" } else { "sdk" }, &[]);
+        w.open("summary", if current { "sdk in" } else { "sdk" }, &[("title", get(l, "label").unwrap_or_default())]);
         inner(w, l, false);
         w.open("i", "sdc", &[("aria-hidden", "true")]);
         w.text("▸");
@@ -84,7 +82,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let pages = groups.iter().flat_map(|g| list(g, "links")).flat_map(|l| std::iter::once(l).chain(list(l, "children")));
     let here = pages.chain(list(b, "footer")).find(|l| on(l, "current"));
     let title = here.or_else(|| b.get("brand")).and_then(|l| get(l, "label")).or_else(|| get(b, "label"));
-    w.open_block("div", "sd", b, &[("data-side", "rail")]);
+    w.open_block("div", "sd", b, &[("data-side", if on(b, "pinned") { "pinned" } else { "rail" })]);
     let to = format!("#{id}");
     w.open("a", "sdm", &[("href", &to), ("aria-label", "menu"), ("aria-controls", &id)]);
     w.el("span", "", "≡");

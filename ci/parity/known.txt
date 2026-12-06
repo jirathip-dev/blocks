@@ -201,6 +201,7 @@ egui sheet locale #492
 egui sheet message #492
 egui sheet ok #492
 egui sheet variant #492
+egui sidebar pinned #492
 egui text center #492
 egui text font #492
 egui text size #492

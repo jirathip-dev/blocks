@@ -3249,15 +3249,17 @@ public struct Sidebar: Codable, Equatable, Sendable {
     public var groups: [SideGroup]
     public var id: String?
     public var label: String
+    public var pinned: Bool?
     public var show: Expr?
 
-    public init(brand: SideLink? = nil, empty: String? = nil, footer: [SideLink]? = nil, groups: [SideGroup], id: String? = nil, label: String, show: Expr? = nil) {
+    public init(brand: SideLink? = nil, empty: String? = nil, footer: [SideLink]? = nil, groups: [SideGroup], id: String? = nil, label: String, pinned: Bool? = nil, show: Expr? = nil) {
         self.brand = brand
         self.empty = empty
         self.footer = footer
         self.groups = groups
         self.id = id
         self.label = label
+        self.pinned = pinned
         self.show = show
     }
 }

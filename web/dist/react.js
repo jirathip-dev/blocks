@@ -3095,7 +3095,7 @@ function swipe(d2, from, signal) {
     go2({ on: "press" });
   };
 }
-function behave(root, key3, store, open2) {
+function behave(root, key3, store, asked, open2) {
   const q = (s) => root.querySelector(s);
   const [panel, menu3, pin] = [q(".sdp"), q(".sdm"), q(".sdpin")];
   if (!panel || !menu3 || !pin) return () => {
@@ -3103,7 +3103,8 @@ function behave(root, key3, store, open2) {
   const life = new AbortController();
   const { signal } = life;
   const on = (e, type, f) => e?.addEventListener(type, f, { signal });
-  let pinned = store.get(key3) === "1";
+  const kept2 = store.get(key3);
+  let pinned = kept2 === null ? asked : kept2 === "1";
   let shown4 = "rail";
   let timer;
   const to = (s) => {
@@ -3140,7 +3141,7 @@ function behave(root, key3, store, open2) {
   on(q(".sdscrim"), "click", shut);
   on(pin, "click", () => {
     pinned = !pinned;
-    store.put(key3, pinned ? "1" : null);
+    store.put(key3, pinned ? "1" : "0");
     to("rail");
   });
   on(panel, "pointerenter", hover("open", HOVER_IN));
@@ -3202,9 +3203,9 @@ var icon = (l) => {
 var link2 = (l, child, cls = "sdk") => h(
   linkable10(l.href ?? "") ? "a" : "span",
   cls,
-  { href: linkable10(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0 },
+  { href: linkable10(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0, title: l.label },
   child ? null : icon(l),
-  h("span", "sdl", { title: l.label }, l.label),
+  h("span", "sdl", null, l.label),
   badge(l.badge)
 );
 function parent(l, id) {
@@ -3212,7 +3213,7 @@ function parent(l, id) {
   const inner = kids3.some((k) => k.current);
   const open2 = l.open === true || inner;
   return [
-    h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open2) }, icon(l), h("span", "sdl", { title: l.label }, l.label), badge(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "\u25B8")),
+    h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open2), title: l.label }, icon(l), h("span", "sdl", null, l.label), badge(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "\u25B8")),
     h("ul", "sdsub", { key: "u", id, hidden: !open2 || void 0 }, ...kids3.map((k) => h("li", "", null, link2(k, true))))
   ];
 }
@@ -3220,7 +3221,7 @@ var button2 = (cls, name, ...text4) => h("button", cls, { type: "button", "aria-
 function sidebar({ b, hooks: hooks4 }) {
   const ref3 = useRef18(null);
   const id = `sd-${b.id ?? "side"}`;
-  useLayoutEffect8(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept) : void 0, [b]);
+  useLayoutEffect8(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true) : void 0, [b]);
   const groups = b.groups.flatMap(
     (g, gi) => g.links.length ? [
       h(

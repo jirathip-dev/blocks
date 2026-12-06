@@ -38,6 +38,10 @@ where the marks would. `Built::check` refuses a value or mark over 100, marks th
 more than five marks or three sides. Its face is the `gauge` finish (`docs/architecture/gauge/`). A client with no
 gauge view draws the title over the reading and each side's.
 
+A `sidebar` with `pinned` starts pinned on wide screens: labels and group titles in view, the page pushed aside. The
+user's own pin or unpin, kept by the client under the sidebar's id, wins once set; a phone keeps its drawer. Each
+link's label is its tooltip in the icon rail.
+
 A `terminal` is a live screen its source keeps (`docs/architecture/terminal/`): `rows`, top down, each a list of runs
 of one pen (`fg`, `bg`, `bold`, `italic`, `underline`, `inverse`, a `link`, and `cells` when its width is not one cell
 a character), `cols` wide, a `cursor` (`row`, `col`, `shape`, `hidden`), a `title` (its accessible name), and the

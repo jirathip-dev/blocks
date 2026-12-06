@@ -1262,6 +1262,7 @@ export type Sidebar = {
     groups: SideGroup[];
     id?: string | null;
     label: string;
+    pinned?: boolean | null;
     show?: Expr | null;
 };
 export type Sky = "clear" | "windy" | "fog" | "storm";

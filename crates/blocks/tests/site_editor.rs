@@ -20,3 +20,26 @@ fn editor_numbers_lines_from_first_and_marks_errors_on_and_off_the_excerpt() {
         )
     );
 }
+
+#[test]
+fn a_sidebar_the_screen_pins_is_written_pinned_and_each_link_carries_its_label_as_a_tooltip() {
+    let side = |pinned: serde_json::Value| {
+        site::fragment(
+            &Built::new(
+                serde_json::json!({"type": "sidebar", "id": "side", "label": "main", "pinned": pinned,
+                "groups": [{"links": [{"label": "Home", "href": "#home", "icon": "⌂"},
+                    {"label": "Projects", "icon": "◆", "children": [{"label": "Archive", "href": "#archive"}]}]}]}),
+            ),
+            "/act",
+        )
+    };
+    assert!(side(serde_json::json!(true)).contains("data-side=\"pinned\""));
+    let rail = side(serde_json::Value::Null);
+    assert!(rail.contains("data-side=\"rail\""), "{rail}");
+    assert!(
+        rail.contains("<a class=\"sdk\" href=\"#home\" title=\"Home\">"),
+        "{rail}"
+    );
+    assert!(rail.contains("<summary class=\"sdk\" title=\"Projects\">"), "{rail}");
+    assert!(!rail.contains("<span class=\"sdl\" title="), "{rail}");
+}

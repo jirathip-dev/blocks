@@ -65,15 +65,16 @@ function swipe(d: Drawer, from: number, signal: AbortSignal) {
   };
 }
 
-/// Runs a drawn sidebar under `root`: hover and focus open the rail, pin pushes the page and is kept in `store` under `key`, the phone drawer opens by its button or an edge swipe; returns its undo.
-export function behave(root: HTMLElement, key: string, store: Store, open?: Set<string>): () => void {
+/// Runs a drawn sidebar under `root`: hover and focus open the rail, pin pushes the page and is kept in `store` under `key` (the screen's `asked` pin until then), the phone drawer opens by its button or an edge swipe; returns its undo.
+export function behave(root: HTMLElement, key: string, store: Store, asked: boolean, open?: Set<string>): () => void {
   const q = (s: string) => root.querySelector<HTMLElement>(s);
   const [panel, menu, pin] = [q(".sdp"), q(".sdm"), q(".sdpin")];
   if (!panel || !menu || !pin) return () => {};
   const life = new AbortController();
   const { signal } = life;
   const on = <K extends keyof HTMLElementEventMap>(e: HTMLElement | null, type: K, f: (ev: HTMLElementEventMap[K]) => void) => e?.addEventListener(type, f, { signal });
-  let pinned = store.get(key) === "1";
+  const kept = store.get(key);
+  let pinned = kept === null ? asked : kept === "1";
   let shown: Shown = "rail";
   let timer: ReturnType<typeof setTimeout> | undefined;
   const to = (s: Shown) => {
@@ -110,7 +111,7 @@ export function behave(root: HTMLElement, key: string, store: Store, open?: Set<
   on(q(".sdscrim"), "click", shut);
   on(pin, "click", () => {
     pinned = !pinned;
-    store.put(key, pinned ? "1" : null);
+    store.put(key, pinned ? "1" : "0");
     to("rail");
   });
   on(panel, "pointerenter", hover("open", HOVER_IN));
