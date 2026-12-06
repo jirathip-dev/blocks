@@ -1166,6 +1166,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {

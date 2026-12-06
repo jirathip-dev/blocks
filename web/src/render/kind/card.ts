@@ -36,6 +36,7 @@ export function card(b: Card, c: Ctx): HTMLElement {
     const s = tone(b.subtitle);
     k.append(h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), ticked(s.text)));
   }
+  if (b.divider && (b.title || b.badge || b.subtitle) && b.blocks?.length) k.append(el("hr", "b-card__divider"));
   k.append(...kids(b.blocks, c));
   const buttons = b.buttons ?? [];
   if (buttons.length) {

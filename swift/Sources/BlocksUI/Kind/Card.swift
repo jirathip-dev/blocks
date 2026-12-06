@@ -96,6 +96,11 @@ internal struct CardBlock: View {
                 ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) }
             }
         }
+        if block.divider == true, block.title != nil || block.badge != nil || block.subtitle != nil,
+            !(block.blocks ?? []).isEmpty
+        {
+            Rectangle().fill(look.palette.line).frame(height: 1)
+        }
         BlockStack(blocks: block.blocks ?? []).environment(
             \.card, CardContext(poster: context.poster, tint: tint)
         ).environment(\.onSurface, true)

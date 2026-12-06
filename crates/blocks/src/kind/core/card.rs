@@ -3,7 +3,7 @@ use crate::kind::{Act, Block, CardKind, Fold, Label, Row, Shown, Stat, Tap, Time
 listed! { 5: Card(Card) = "card" }
 
 kind! {
-    /// A card: an ask, a run, a config or a proposal.
+    /// A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.
     pub struct Card {
         id: Option<String>,
         kind: Option<CardKind>,
@@ -13,6 +13,7 @@ kind! {
         subtitle: Option<Toned>,
         meta: Option<Shown>,
         badge: Option<Label>,
+        divider: Option<bool>,
         buttons: Option<Vec<Block>>,
         tap: Option<Tap>,
         push: Option<bool>,

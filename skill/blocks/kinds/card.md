@@ -1,6 +1,6 @@
 # `card`
 
-A card: an ask, a run, a config or a proposal.
+A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.
 
 The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`.
 
@@ -12,6 +12,7 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
 | `blocks` | `Block[]` | optional |
 | `buttons` | `Block[]` | optional |
 | `color` | `string` | optional |
+| `divider` | `boolean` | optional |
 | `fold` | `Fold` | optional |
 | `id` | `string` | optional |
 | `kind` | `CardKind` | optional |

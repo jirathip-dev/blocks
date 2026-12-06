@@ -186,6 +186,7 @@ export type Card = {
     blocks?: Block[] | null;
     buttons?: Block[] | null;
     color?: string | null;
+    divider?: boolean | null;
     fold?: Fold | null;
     id?: string | null;
     kind?: CardKind | null;

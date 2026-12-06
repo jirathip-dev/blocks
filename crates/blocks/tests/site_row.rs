@@ -1,5 +1,6 @@
 use blocks::site;
 use blocks::Built;
+use serde_json::Value;
 
 #[test]
 fn a_row_with_rounds_writes_its_fold_open_when_the_last_round_needs_you_and_folded_otherwise() {
@@ -81,4 +82,39 @@ mod section {
         );
         assert_eq!(faults(serde_json::json!({"type": "section", "blocks": note})), vec![]);
     }
+}
+
+fn cards() -> Vec<Value> {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/screens/card-divider.json");
+    let screen: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    screen["blocks"].as_array().unwrap().clone()
+}
+
+fn rules(card: Value) -> usize {
+    site::fragment(&Built::new(card), "/act")
+        .matches("<hr class=\"b-card__divider\">")
+        .count()
+}
+
+#[test]
+fn a_card_with_divider_writes_one_line_between_its_header_and_its_blocks() {
+    let lined = cards()[0].clone();
+    let h = site::fragment(&Built::new(lined), "/act");
+    let rule = h.find("<hr class=\"b-card__divider\">").expect(&h);
+    assert!(h.find("b-card__subtitle").unwrap() < rule, "{h}");
+    assert!(rule < h.find("data-id=\"lined-to\"").unwrap(), "{h}");
+    assert_eq!(h.matches("b-card__divider").count(), 1, "{h}");
+}
+
+#[test]
+fn a_card_without_divider_or_without_blocks_or_without_a_header_writes_no_line() {
+    let [_, plain, bare] = <[Value; 3]>::try_from(cards()).unwrap();
+    assert_eq!(rules(plain.clone()), 0);
+    assert_eq!(rules(bare), 0);
+    let mut headless = plain;
+    headless["divider"] = Value::Bool(true);
+    for k in ["title", "subtitle", "badge"] {
+        headless.as_object_mut().unwrap().remove(k);
+    }
+    assert_eq!(rules(headless), 0);
 }

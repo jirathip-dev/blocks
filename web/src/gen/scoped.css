@@ -76,6 +76,7 @@ code{color:var(--l)}
 .fold{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);cursor:pointer}
 .fold .fl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fold .main{max-width:40%}
+.b-card__divider{border:0;border-top:1px solid var(--line);margin:var(--s2) 0}
 .chart{container-type:inline-size;padding:var(--s2) var(--s3) var(--s3)}
 .chart .cht{font-weight:600}
 .chl{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s4);margin:var(--s1) 0 var(--s2);font-size:var(--fs-meta);color:var(--mute)}

@@ -2180,6 +2180,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {

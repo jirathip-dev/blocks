@@ -1163,7 +1163,7 @@
     },
     "Card": {
       "additionalProperties": true,
-      "description": "A card: an ask, a run, a config or a proposal.",
+      "description": "A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -1196,6 +1196,12 @@
         "color": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },

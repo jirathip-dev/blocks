@@ -36,6 +36,11 @@ fn body(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
     if let Some(s) = &b.subtitle {
         super::row::toned(ui, cx, s);
     }
-    cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+    let blocks = b.blocks.as_deref().unwrap_or_default();
+    let headed = b.title.is_some() || b.badge.is_some() || b.subtitle.is_some();
+    if b.divider == Some(true) && headed && !blocks.is_empty() {
+        ui.separator();
+    }
+    cx.blocks(ui, blocks);
     ui.horizontal_wrapped(|ui| cx.blocks(ui, b.buttons.as_deref().unwrap_or_default()));
 }

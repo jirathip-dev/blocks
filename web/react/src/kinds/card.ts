@@ -25,5 +25,6 @@ export function card({ b, hooks }: V<Card>) {
   const bar = buttons.length ? h("div", "bar b-card__actions", null, ...kids(buttons)) : null;
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
   const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), null, ticked(s.text, cx)) : null;
-  return h("div", cls, attrs, line, head, sub, ...kids(b.blocks), bar);
+  const rule = b.divider && (b.title || b.badge || b.subtitle) && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
+  return h("div", cls, attrs, line, head, sub, rule, ...kids(b.blocks), bar);
 }

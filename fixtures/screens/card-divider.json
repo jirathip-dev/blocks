@@ -1,0 +1,37 @@
+{
+  "type": "screen",
+  "id": "deliveries",
+  "title": "Deliveries",
+  "blocks": [
+    {
+      "type": "card",
+      "id": "lined",
+      "title": "Order 1042",
+      "subtitle": "Out for delivery",
+      "badge": {"text": "On time", "tone": "ok"},
+      "divider": true,
+      "blocks": [
+        {"type": "row", "id": "lined-to", "title": "Deliver to", "value": "12 Sukhumvit Rd"},
+        {"type": "row", "id": "lined-eta", "title": "Arrives", "value": "14:20"}
+      ]
+    },
+    {
+      "type": "card",
+      "id": "plain",
+      "title": "Order 1043",
+      "subtitle": "Packing",
+      "badge": {"text": "Late", "tone": "warn"},
+      "blocks": [
+        {"type": "row", "id": "plain-to", "title": "Deliver to", "value": "8 Silom Rd"},
+        {"type": "row", "id": "plain-eta", "title": "Arrives", "value": "16:05"}
+      ]
+    },
+    {
+      "type": "card",
+      "id": "bare",
+      "title": "Order 1044",
+      "subtitle": "Delivered",
+      "divider": true
+    }
+  ]
+}

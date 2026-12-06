@@ -397,6 +397,7 @@ public struct Card: Codable, Equatable, Sendable {
     public var blocks: [Block]?
     public var buttons: [Block]?
     public var color: String?
+    public var divider: Bool?
     public var fold: Fold?
     public var id: String?
     public var kind: CardKind?
@@ -409,11 +410,12 @@ public struct Card: Codable, Equatable, Sendable {
     public var title: String?
     public var tone: Tone?
 
-    public init(badge: Label? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, color: String? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+    public init(badge: Label? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, color: String? = nil, divider: Bool? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
         self.badge = badge
         self.blocks = blocks
         self.buttons = buttons
         self.color = color
+        self.divider = divider
         self.fold = fold
         self.id = id
         self.kind = kind
