@@ -4395,9 +4395,10 @@ function tool({ b, hooks: hooks4 }) {
   const [open2, setOpen] = useState16(false);
   const attrs = { ...hooks4, ...b.state === "running" ? { "aria-busy": "true" } : null };
   const parts2 = [h("i", "tog", { key: "g", "aria-hidden": "true" }, glyph(b.state)), h("span", "ton b-tool__name", { key: "n" }, b.name), h("span", "tos b-tool__summary", { key: "s" }, b.summary ?? "")];
-  if (b.body == null) return h("div", "tol", attrs, h("div", "toh", null, ...parts2));
+  if (b.body == null && b.blocks == null) return h("div", "tol", attrs, h("div", "toh", null, ...parts2));
   const head4 = h("button", "toh", { type: "button", "aria-label": b.name, "aria-expanded": String(open2), onClick: () => setOpen((o) => !o) }, ...parts2, h("span", "toc", { key: "c" }, "\u203A"));
-  return h("div", "tol has", attrs, head4, h("pre", "tob b-tool__body", { hidden: !open2 || void 0 }, b.body));
+  const body2 = b.body != null ? h("pre", "tob b-tool__body", { key: "b" }, b.body) : null;
+  return h("div", "tol has", attrs, head4, open2 ? h("div", "tov", { key: "v" }, body2, ...kids2(b.blocks)) : null);
 }
 
 // react/src/kinds/web.ts

@@ -239,6 +239,188 @@ fn done(mut d: Diff) -> Diff {
     d
 }
 
+const CONTEXT: usize = 3;
+const BOUND: usize = 1000;
+const NO_NEWLINE: &str = "\\ No newline at end of file";
+
+type Line<'a> = (&'a str, bool);
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Edit {
+    Same,
+    Gone,
+    Added,
+}
+
+impl Diff {
+    /// The diff of `file` from `before` to `after`, as git shows it: 3 lines of context and its added and removed counts.
+    #[must_use]
+    pub fn between(file: impl Into<String>, before: &str, after: &str) -> Self {
+        let (a, b) = (lines(before), lines(after));
+        let steps = steps(&a, &b, &edits(&a, &b));
+        let mut diff = Self::new(file, hunks(&steps));
+        let added = steps.iter().filter(|s| s.0 == Edit::Added).count();
+        let removed = steps.iter().filter(|s| s.0 == Edit::Gone).count();
+        diff.added = Some(u32::try_from(added).unwrap_or(u32::MAX));
+        diff.removed = Some(u32::try_from(removed).unwrap_or(u32::MAX));
+        diff
+    }
+}
+
+fn lines(text: &str) -> Vec<Line<'_>> {
+    text.split_inclusive('\n')
+        .map(|l| l.strip_suffix('\n').map_or((l, false), |t| (t, true)))
+        .collect()
+}
+
+fn edits(a: &[Line<'_>], b: &[Line<'_>]) -> Vec<Edit> {
+    let head = a.iter().zip(b).take_while(|(x, y)| x == y).count();
+    let (a, b) = (a.get(head..).unwrap_or_default(), b.get(head..).unwrap_or_default());
+    let tail = a.iter().rev().zip(b.iter().rev()).take_while(|(x, y)| x == y).count();
+    let (a, b) = (
+        a.get(..a.len() - tail).unwrap_or_default(),
+        b.get(..b.len() - tail).unwrap_or_default(),
+    );
+    let middle = shortest(a, b).unwrap_or_else(|| {
+        let gone = std::iter::repeat_n(Edit::Gone, a.len());
+        gone.chain(std::iter::repeat_n(Edit::Added, b.len())).collect()
+    });
+    let same = |n| std::iter::repeat_n(Edit::Same, n);
+    same(head).chain(middle).chain(same(tail)).collect()
+}
+
+fn shortest<T: PartialEq>(a: &[T], b: &[T]) -> Option<Vec<Edit>> {
+    let (n, m) = (a.len(), b.len());
+    let mut trace: Vec<Vec<Option<(usize, bool)>>> = Vec::new();
+    for d in 0..=BOUND.min(n + m) {
+        let mut row = Vec::with_capacity(d + 1);
+        for i in 0..=d {
+            let point = match trace.last() {
+                None => Some((0, false)),
+                Some(prev) => {
+                    let down = prev.get(i).copied().flatten().map(|p| p.0).filter(|x| x + d - 2 * i <= m);
+                    let right = i.checked_sub(1).and_then(|j| prev.get(j).copied().flatten()).map(|p| p.0 + 1);
+                    match (down, right.filter(|x| *x <= n)) {
+                        (Some(x), Some(r)) if x >= r => Some((x, true)),
+                        (_, Some(r)) => Some((r, false)),
+                        (Some(x), None) => Some((x, true)),
+                        (None, None) => None,
+                    }
+                }
+            };
+            let point = point.map(|(mut x, down)| {
+                let mut y = x + d - 2 * i;
+                while x < n && y < m && a.get(x) == b.get(y) {
+                    x += 1;
+                    y += 1;
+                }
+                (x, down)
+            });
+            row.push(point);
+            if point.is_some_and(|(x, _)| x == n && x + d - 2 * i == m) {
+                trace.push(row);
+                return back(&trace, i);
+            }
+        }
+        trace.push(row);
+    }
+    None
+}
+
+fn back(trace: &[Vec<Option<(usize, bool)>>], mut i: usize) -> Option<Vec<Edit>> {
+    let mut out = Vec::new();
+    for d in (0..trace.len()).rev() {
+        let (x, down) = trace.get(d)?.get(i).copied().flatten()?;
+        let Some(prev) = d.checked_sub(1).and_then(|p| trace.get(p)) else {
+            out.extend(std::iter::repeat_n(Edit::Same, x));
+            break;
+        };
+        let from = if down { i } else { i.checked_sub(1)? };
+        let (px, _) = prev.get(from).copied().flatten()?;
+        let moved = if down { px } else { px + 1 };
+        out.extend(std::iter::repeat_n(Edit::Same, x.checked_sub(moved)?));
+        out.push(if down { Edit::Added } else { Edit::Gone });
+        i = from;
+    }
+    out.reverse();
+    Some(out)
+}
+
+fn steps<'a>(a: &[Line<'a>], b: &[Line<'a>], edits: &[Edit]) -> Vec<(Edit, Line<'a>)> {
+    let (mut x, mut y) = (a.iter(), b.iter());
+    edits
+        .iter()
+        .filter_map(|e| {
+            let line = match e {
+                Edit::Same => {
+                    y.next();
+                    x.next()
+                }
+                Edit::Gone => x.next(),
+                Edit::Added => y.next(),
+            };
+            line.map(|l| (*e, *l))
+        })
+        .collect()
+}
+
+fn hunks(steps: &[(Edit, Line<'_>)]) -> Vec<Hunk> {
+    let changed: Vec<usize> = (0..steps.len())
+        .filter(|i| steps.get(*i).is_some_and(|s| s.0 != Edit::Same))
+        .collect();
+    let mut groups: Vec<(usize, usize)> = Vec::new();
+    for c in changed {
+        match groups.last_mut() {
+            Some(g) if c - g.1 <= 2 * CONTEXT + 1 => g.1 = c,
+            _ => groups.push((c, c)),
+        }
+    }
+    groups
+        .into_iter()
+        .map(|(first, last)| {
+            let lo = first.saturating_sub(CONTEXT);
+            let hi = (last + CONTEXT + 1).min(steps.len());
+            let before = steps.get(..lo).unwrap_or_default();
+            let shown = steps.get(lo..hi).unwrap_or_default();
+            let count = |e: Edit| shown.iter().filter(|s| s.0 != e).count();
+            let start = |e: Edit| before.iter().filter(|s| s.0 != e).count() + 1;
+            let (old, new) = (
+                span(start(Edit::Added), count(Edit::Added)),
+                span(start(Edit::Gone), count(Edit::Gone)),
+            );
+            let at = format!("@@ -{} +{} @@", old.1, new.1);
+            let mut lines = Vec::new();
+            for (e, (text, end)) in shown {
+                let sign = match e {
+                    Edit::Same => ' ',
+                    Edit::Gone => '-',
+                    Edit::Added => '+',
+                };
+                lines.push(format!("{sign}{text}"));
+                if !end {
+                    lines.push(NO_NEWLINE.into());
+                }
+            }
+            Hunk {
+                at,
+                lines,
+                old: Some(old.0),
+                new: Some(new.0),
+            }
+        })
+        .collect()
+}
+
+fn span(start: usize, count: usize) -> (u32, String) {
+    let at = if count == 0 { 0 } else { u32::try_from(start).unwrap_or(u32::MAX) };
+    let text = match count {
+        0 => "0,0".into(),
+        1 => at.to_string(),
+        _ => format!("{at},{count}"),
+    };
+    (at, text)
+}
+
 pub(super) fn sample() -> Vec<Block> {
     let hunk = Hunk {
         at: "@@ -1 +1 @@".into(),

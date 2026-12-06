@@ -392,7 +392,11 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
 }
 
 fn shut(v: &Value) -> bool {
-    text_of(v, "type") == Some("section") && v.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false))
+    match text_of(v, "type") {
+        Some("tool") => true,
+        Some("section") => v.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false)),
+        _ => false,
+    }
 }
 
 fn who(n: &Node) -> String {

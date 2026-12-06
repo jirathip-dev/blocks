@@ -448,7 +448,7 @@ export type Tone = "ok" | "warn" | "bad" | "info" | "mute" | "accent" | "working
 
 export type Toned = string | Label;
 
-export type Tool = { body?: string | null; id?: string | null; name: string; show?: Expr | null; state: ToolState; summary?: string | null };
+export type Tool = { blocks?: Block[] | null; body?: string | null; id?: string | null; name: string; show?: Expr | null; state: ToolState; summary?: string | null };
 
 export type ToolState = "running" | "done" | "failed";
 

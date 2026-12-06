@@ -54,7 +54,7 @@ var hooks = {
 };
 var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
-var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
+var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
 var finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
 
@@ -342,7 +342,7 @@ function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn2 === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
-  if (fold?.["open"] === false) return [];
+  if (b["type"] === "tool" || fold?.["open"] === false) return [];
   const split = columns(b);
   if (split) return split.flat();
   const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
@@ -9814,6 +9814,15 @@ var defs = {
   "Tool": {
     "additionalProperties": true,
     "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "body": {
         "type": [
           "string",

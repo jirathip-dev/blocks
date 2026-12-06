@@ -2713,6 +2713,40 @@
       "type": "tool"
     },
     {
+      "blocks": [
+        {
+          "added": 1,
+          "fallback": {
+            "title": "src/run.rs"
+          },
+          "file": "src/run.rs",
+          "hunks": [
+            {
+              "at": "@@ -1 +1 @@",
+              "lines": [
+                "-fn main() {}",
+                "+fn main() { warm(); }"
+              ],
+              "new": 1,
+              "old": 1
+            }
+          ],
+          "id": "tool-edit-diff",
+          "removed": 1,
+          "type": "diff"
+        }
+      ],
+      "body": "The file has been updated.",
+      "fallback": {
+        "title": "Edit"
+      },
+      "id": "tool-edit",
+      "name": "Edit",
+      "state": "done",
+      "summary": "src/run.rs",
+      "type": "tool"
+    },
+    {
       "brand": {
         "href": "#home",
         "icon": "◈",

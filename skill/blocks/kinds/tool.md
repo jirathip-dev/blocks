@@ -1,6 +1,6 @@
 # `tool`
 
-One tool call: its name, a one-line summary, its state, and a body shown when it is opened.
+One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.
 
 The Rust type `Tool`; in TS, `tool(fields: Tool)` from `web/src/gen/builders.ts`.
 
@@ -8,6 +8,7 @@ The Rust type `Tool`; in TS, `tool(fields: Tool)` from `web/src/gen/builders.ts`
 
 | field | type | |
 |---|---|---|
+| `blocks` | `Block[]` | optional |
 | `body` | `string` | optional |
 | `id` | `string` | optional |
 | `name` | `string` | required |

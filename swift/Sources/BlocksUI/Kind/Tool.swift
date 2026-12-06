@@ -13,10 +13,15 @@ internal struct ToolBlock: View {
         let palette = look.palette
         let failed = block.state == .failed
         VStack(alignment: .leading, spacing: 0) {
-            if let text = block.body {
+            if block.body != nil || block.blocks != nil {
                 Button { folds.flip(key) } label: { head(chevron: true) }
                     .buttonStyle(.plain).accessibilityLabel(block.name).accessibilityValue(open ? "expanded" : "collapsed")
-                if open { shown(text) }
+                if open {
+                    if let text = block.body { shown(text) }
+                    if let blocks = block.blocks {
+                        BlockStack(blocks: blocks).padding(Token.s2 + Scale.pad)
+                    }
+                }
             } else {
                 head(chevron: false)
             }

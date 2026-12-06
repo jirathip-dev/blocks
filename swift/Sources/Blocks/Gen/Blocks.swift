@@ -4175,6 +4175,7 @@ public enum Toned: Codable, Equatable, Sendable {
 }
 
 public struct Tool: Codable, Equatable, Sendable {
+    public var blocks: [Block]?
     public var body: String?
     public var id: String?
     public var name: String
@@ -4182,7 +4183,8 @@ public struct Tool: Codable, Equatable, Sendable {
     public var state: ToolState
     public var summary: String?
 
-    public init(body: String? = nil, id: String? = nil, name: String, show: Expr? = nil, state: ToolState, summary: String? = nil) {
+    public init(blocks: [Block]? = nil, body: String? = nil, id: String? = nil, name: String, show: Expr? = nil, state: ToolState, summary: String? = nil) {
+        self.blocks = blocks
         self.body = body
         self.id = id
         self.name = name

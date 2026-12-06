@@ -351,6 +351,7 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "tool", about: "One tool call", fields: &[
         Slot { name: "name", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "state", ty: "\"running\"|\"done\"|\"failed\"", need: true, names: &[], sends: false },
+        Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "body", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "summary", ty: "string", need: false, names: &[], sends: false },
     ] },

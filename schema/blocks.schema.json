@@ -10447,8 +10447,17 @@
     },
     "Tool": {
       "additionalProperties": true,
-      "description": "One tool call: its name, a one-line summary, its state, and a body shown when it is opened.",
+      "description": "One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.",
       "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "body": {
           "type": [
             "string",

@@ -27,7 +27,7 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
-  if (fold?.["open"] === false) return [];
+  if (b["type"] === "tool" || fold?.["open"] === false) return [];
   const split = columns(b);
   if (split) return split.flat();
   const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));

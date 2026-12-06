@@ -8735,6 +8735,15 @@ export const defs: Record<string, Shape> = {
   "Tool": {
     "additionalProperties": true,
     "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "body": {
         "type": [
           "string",

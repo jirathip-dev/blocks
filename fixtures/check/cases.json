@@ -6726,6 +6726,39 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/tool-tool-edit.json",
+    "screen": {
+      "blocks": [
+        {
+          "added": 1,
+          "file": "src/run.rs",
+          "hunks": [
+            {
+              "at": "@@ -1 +1 @@",
+              "lines": [
+                "-fn main() {}",
+                "+fn main() { warm(); }"
+              ],
+              "new": 1,
+              "old": 1
+            }
+          ],
+          "id": "tool-edit-diff",
+          "removed": 1,
+          "type": "diff"
+        }
+      ],
+      "body": "The file has been updated.",
+      "id": "tool-edit",
+      "name": "Edit",
+      "state": "done",
+      "summary": "src/run.rs",
+      "type": "tool"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/tool.json",
     "screen": {
       "id": "tool",
@@ -6777,7 +6810,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/57"
+          "/blocks/58"
         ],
         "fault": "twice",
         "id": "side"
@@ -9504,6 +9537,40 @@
           "name": "Test",
           "state": "running",
           "summary": "cargo test -p blocks",
+          "type": "tool"
+        },
+        {
+          "blocks": [
+            {
+              "added": 1,
+              "fallback": {
+                "title": "src/run.rs"
+              },
+              "file": "src/run.rs",
+              "hunks": [
+                {
+                  "at": "@@ -1 +1 @@",
+                  "lines": [
+                    "-fn main() {}",
+                    "+fn main() { warm(); }"
+                  ],
+                  "new": 1,
+                  "old": 1
+                }
+              ],
+              "id": "tool-edit-diff",
+              "removed": 1,
+              "type": "diff"
+            }
+          ],
+          "body": "The file has been updated.",
+          "fallback": {
+            "title": "Edit"
+          },
+          "id": "tool-edit",
+          "name": "Edit",
+          "state": "done",
+          "summary": "src/run.rs",
           "type": "tool"
         },
         {

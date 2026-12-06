@@ -18,7 +18,7 @@ fn draw(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
     let key =
         b.id.as_deref()
             .map_or_else(|| ui.scope_id().with("open"), |id| Id::unique(("tool-open", id)));
-    let open = b.body.is_some() && ui.data(|d| d.get_temp::<bool>(key)).unwrap_or_default();
+    let open = (b.body.is_some() || b.blocks.is_some()) && ui.data(|d| d.get_temp::<bool>(key)).unwrap_or_default();
     if b.state == ToolState::Running {
         ui.ctx().accesskit_node_builder(ui.unique_id(), egui::accesskit::Node::set_busy);
     }
@@ -33,19 +33,22 @@ fn draw(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
             ui.data_mut(|d| d.insert_temp(key, !open));
             ui.ctx().request_repaint();
         }
-        let Some(body) = b.body.as_deref().filter(|_| open) else {
+        if !open {
             return;
-        };
-        let tall = ui.text_style_height(&TextStyle::Monospace) * LINES;
-        Frame::group(ui.style())
-            .fill(look.card(ui))
-            .stroke(Stroke::NONE)
-            .show(ui, |ui| {
-                ui.set_width(ui.available_width());
-                ScrollArea::both().id_salt("body").max_height(tall).show(ui, |ui| {
-                    bidi::label(ui, RichText::new(body).monospace().color(look.fg(ui)));
+        }
+        if let Some(body) = b.body.as_deref() {
+            let tall = ui.text_style_height(&TextStyle::Monospace) * LINES;
+            Frame::group(ui.style())
+                .fill(look.card(ui))
+                .stroke(Stroke::NONE)
+                .show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    ScrollArea::both().id_salt("body").max_height(tall).show(ui, |ui| {
+                        bidi::label(ui, RichText::new(body).monospace().color(look.fg(ui)));
+                    });
                 });
-            });
+        }
+        cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
     });
 }
 
@@ -59,7 +62,7 @@ fn head(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>, open: bool) -> bool {
         ToolState::Other(_) => Some(Tone::Mute),
     };
     let toned = look.tone(ui, tone.as_ref());
-    let fold = b.body.is_some();
+    let fold = b.body.is_some() || b.blocks.is_some();
     let quiet = |ui: &mut Ui, t: RichText| {
         ui.style_mut().wrap_mode = Some(TextWrapMode::Truncate);
         let t = bidi::text(ui, t);

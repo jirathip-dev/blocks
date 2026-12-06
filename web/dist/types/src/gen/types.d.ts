@@ -1617,6 +1617,7 @@ export type ToggleLook = "switch" | "check";
 export type Tone = "ok" | "warn" | "bad" | "info" | "mute" | "accent" | "working" | "needs" | "done" | "fail" | "idle";
 export type Toned = string | Label;
 export type Tool = {
+    blocks?: Block[] | null;
     body?: string | null;
     id?: string | null;
     name: string;

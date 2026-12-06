@@ -56,7 +56,7 @@ const OPENED = { "screen-menus": ["Settings", "Lights, reflectors and every lamp
 test("site and render give the same element per kind: tag, classes, hooks, role, name and text", async () => {
   const { page, close } = await open({ page: "<!doctype html><body>" });
   const kinds = readdirSync(at("../../fixtures/blocks/")).map((f) => f.replace(/\.json$/, ""));
-  strictEqual(kinds.length, 74);
+  strictEqual(kinds.length, 75);
   for (const k of kinds) {
     const [written, drawn] = await page.evaluate(
       async ([html, b]) => {
@@ -79,7 +79,8 @@ test("site and render give the same element per kind: tag, classes, hooks, role,
             }));
         const t = document.createElement("template");
         t.innerHTML = html;
-        const ctx = { screen: String(b.id ?? ""), act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} } };
+        const opened = new (class extends Set { has(k) { return k.startsWith("tool:") || super.has(k); } })();
+        const ctx = { screen: String(b.id ?? ""), act: async () => true, tap: () => {}, open: opened, theme: B.plain, store: { get: () => null, put: () => {} } };
         const still = (e) => (e.querySelectorAll("[data-tick]").forEach((x) => (x.textContent = JSON.stringify(Object.entries(JSON.parse(x.dataset.tick)).sort()))), e);
         return [sig(still(t.content.querySelector("[data-block]"))), sig(still(B.render(b, ctx)))];
       },

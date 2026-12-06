@@ -85,6 +85,10 @@ extension Block {
             self = .appBlock(.null)
             defer { self = .message(b) }
             return try walk(&b.blocks)
+        case .tool(var b):
+            self = .appBlock(.null)
+            defer { self = .tool(b) }
+            return try walk(&b.blocks)
         case .row(var b):
             guard var rounds = b.rounds else { return false }
             self = .appBlock(.null)

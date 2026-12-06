@@ -79,13 +79,14 @@ pub(crate) enum Spot<'a> {
 }
 
 #[cfg(any(test, feature = "schema"))]
-pub(crate) const HOSTS: [(&str, &str); 10] = [
+pub(crate) const HOSTS: [(&str, &str); 11] = [
     ("screen", "blocks"),
     ("modal", "blocks"),
     ("sheet", "blocks"),
     ("section", "blocks"),
     ("card", "blocks"),
     ("message", "blocks"),
+    ("tool", "blocks"),
     ("list", "rows"),
     ("scene", "lanes"),
     ("row", "rounds"),
@@ -111,6 +112,7 @@ impl Block {
             Self::List(b) => Some(&b.rows),
             Self::Card(b) => b.blocks.as_ref(),
             Self::Message(b) => b.blocks.as_ref(),
+            Self::Tool(b) => b.blocks.as_ref(),
             _ => None,
         }
     }
@@ -124,6 +126,7 @@ impl Block {
             (Self::List(a), Self::List(o)) => a.rows.clone_from(&o.rows),
             (Self::Card(a), Self::Card(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Message(a), Self::Message(o)) => a.blocks.clone_from(&o.blocks),
+            (Self::Tool(a), Self::Tool(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Prose(a), Self::Prose(o)) => a.parts.clone_from(&o.parts),
             _ => {}
         }
@@ -146,6 +149,7 @@ impl Block {
             Self::List(b) => Kids::Blocks(&mut b.rows),
             Self::Card(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Message(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
+            Self::Tool(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Scene(b) => Kids::Lanes(b.lanes.get_or_insert_with(Vec::new)),
             Self::Row(b) => Kids::Rounds(b.rounds.get_or_insert_with(Vec::new)),
             Self::Table(b) => Kids::Rows(&mut b.rows),
@@ -161,6 +165,7 @@ impl Block {
             Self::List(b) => vec![&mut b.rows],
             Self::Card(b) => b.blocks.iter_mut().chain(b.buttons.iter_mut()).collect(),
             Self::Message(b) => b.blocks.iter_mut().collect(),
+            Self::Tool(b) => b.blocks.iter_mut().collect(),
             Self::Row(b) => b
                 .rounds
                 .iter_mut()
