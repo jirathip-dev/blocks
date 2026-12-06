@@ -78,4 +78,5 @@ switch! {
     Message => message,
     Tool => tool,
     Sidebar => sidebar,
+    Terminal => terminal,
 }

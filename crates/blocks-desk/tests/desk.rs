@@ -443,3 +443,6 @@ fn a_composer_sends_what_was_typed_with_its_values_and_queues_while_a_turn_works
     let [busy] = sent(true).try_into().unwrap();
     assert_eq!(busy.action, "enqueue");
 }
+
+#[path = "desk/terminal.rs"]
+mod terminal;

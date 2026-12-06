@@ -34,6 +34,7 @@
     {"type": "diff", "id": "edit", "file": "src/שלום.rs", "summary": "+1 −1", "hunks": [{"at": "@@ -1 +1 @@", "lines": ["-שלום", "+مرحبا"]}]},
     {"type": "toast", "id": "archived", "tone": "ok", "title": "הועברו 3 הזמנות לארכיון", "undo": {"label": "ביטול", "action": "unarchive"}},
     {"type": "sidebar", "id": "side", "label": "ראשי", "groups": [{"title": "עבודה", "links": [{"label": "הזמנות", "href": "#orders", "icon": "✉", "current": true, "badge": {"count": 3}}, {"label": "لوحة", "href": "#board"}]}]},
+    {"type": "terminal", "id": "shell", "title": "מסוף", "cols": 40, "rows": [{"runs": [{"text": "$ ", "fg": 4}, {"text": "echo שלום"}]}, {"runs": [{"text": "שלום", "fg": 2}]}], "cursor": {"row": 1, "col": 4}, "input": "type"},
     {"type": "sheet", "id": "add", "title": "הוספת מאגר", "blocks": [{"type": "text", "id": "sheet-note", "text": "בחרו אחד"}]},
     {"type": "modal", "id": "drop", "title": "מחיקת מאגר", "blocks": [{"type": "text", "id": "drop-note", "text": "לא ניתן לבטל"}]}
   ]

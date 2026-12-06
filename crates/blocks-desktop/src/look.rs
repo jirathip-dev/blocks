@@ -10,7 +10,7 @@ pub(crate) const MARK: f32 = 3.0;
 const FS: f32 = 13.0;
 const FS_META: f32 = 11.0;
 const S2: f32 = 8.0;
-const S4: f32 = 16.0;
+pub(crate) const S4: f32 = 16.0;
 const RADIUS: f32 = 12.0;
 const TITLE: f32 = 1.7;
 
@@ -142,6 +142,23 @@ impl Look {
             .fill(self.card(ui))
             .stroke((width, edge))
             .corner_radius(self.radius())
+    }
+
+    pub(crate) fn shade(&self, ui: &Ui, shade: &str) -> Color32 {
+        let t = self.tokens(ui);
+        let hex = match shade {
+            "--bg" => &t.bg,
+            "--fg" => &t.fg,
+            "--mute" => &t.mute,
+            "--link" => &t.link,
+            "--r" => &t.r,
+            "--g" => &t.g,
+            "--a" => &t.a,
+            "--p" => &t.p,
+            "--c" => &t.c,
+            _ => return color(shade),
+        };
+        color(hex.as_str())
     }
 
     pub(crate) fn link(&self, ui: &Ui) -> Color32 {
