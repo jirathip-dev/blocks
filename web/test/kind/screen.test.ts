@@ -23,7 +23,7 @@ test("a screen with no side section, only side sections or a focus draws one col
     { blocks: [sec("a", true), sec("b", true)] },
     { focus: true, blocks: [sec("a", true), sec("b")] },
   ]) {
-    const e = render({ type: "screen", id: "s", ...s }, ctx());
+    const e = render({ type: "screen", id: "s", title: "S", ...s }, ctx());
     strictEqual(e.classList.contains("split"), false);
     deepStrictEqual(ids(e).slice(1), s.focus ? [] : ["a", "b"]);
   }

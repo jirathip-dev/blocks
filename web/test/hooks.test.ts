@@ -10,7 +10,7 @@ const gaps = ["island", "glance", "terminal"];
 
 test("every fixture is drawn with its hooks, natively or as its fallback", () => {
   const kinds = readdirSync(dir).map((f) => f.replace(/\.json$/, ""));
-  strictEqual(kinds.length, 67);
+  strictEqual(kinds.length, 68);
   for (const kind of kinds) {
     const b = fixture(kind);
     const e = render(b, ctx());

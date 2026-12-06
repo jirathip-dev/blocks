@@ -2842,8 +2842,10 @@ var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer
 function screen({ b, hooks: hooks4 }) {
   const cx = useContext20(Cx);
   const go2 = (m) => () => m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm });
-  const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : act(a, "b-screen__actions", cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a)));
-  const head4 = h("p", "tabh", null, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts2);
+  const button3 = (a, cls) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a));
+  const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : button3(a, "b-screen__actions"));
+  const back = b.back ? button3({ label: `\u2039 ${b.back}`, action: "back" }, "b-back") : null;
+  const head4 = b.title || back || acts2.length ? h("p", "tabh", null, back, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts2) : null;
   const attrs = { ...hooks4, "data-id": String(b.id) };
   const bs = b.blocks ?? [];
   const split = columns(b);

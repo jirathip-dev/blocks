@@ -2,7 +2,7 @@ use super::{Card, Part, Slot};
 
 #[rustfmt::skip]
 pub(crate) static KINDS: &[Card] = &[
-    Card { kind: "screen", about: "A whole screen.", fields: &[
+    Card { kind: "screen", about: "A whole screen", fields: &[
         Slot { name: "actions", ty: "Act[]", need: false, names: &["Act"], sends: true },
         Slot { name: "back", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "badge", ty: "number", need: false, names: &[], sends: false },

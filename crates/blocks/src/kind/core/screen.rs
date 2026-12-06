@@ -9,7 +9,7 @@ use crate::kind::{
 listed! { 0: Screen(Screen) = "screen" }
 
 kind! {
-    /// A whole screen.
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; the Swift views and the desktop draw the title and actions and leave Back to the host app.
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -41,7 +41,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side(), taps(), menus()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), taps(), menus(), bar()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -130,6 +130,18 @@ fn taps() -> Block {
         .tap(tap("open-digest"));
     let blocks = vec![Block::List(Box::new(List::new(rows).id("threads"))), Block::Card(Box::new(card))];
     Block::Screen(Box::new(Screen::new().id("taps").title("Threads").blocks(blocks)))
+}
+
+fn bar() -> Block {
+    let stops = (1..=24).map(|n| Block::Row(Box::new(Row::new(format!("Stop {n} · Harbour Rd {}", n * 2)).id(format!("stop-{n}")))));
+    let blocks = vec![Block::List(Box::new(List::new(stops.collect::<Vec<_>>()).id("stops")))];
+    let screen = Screen::new()
+        .id("bar")
+        .title("Run 14")
+        .back("Runs")
+        .actions(vec![act("Call", "call"), act("Report", "report")])
+        .blocks(blocks);
+    Block::Screen(Box::new(screen))
 }
 
 fn act(label: &str, action: &str) -> Act {

@@ -1,0 +1,236 @@
+{
+  "kind": "screen",
+  "id": "bar",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Run 14",
+  "children": [
+    {
+      "kind": "list",
+      "id": "stops",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "stops",
+      "children": [
+        {
+          "kind": "row",
+          "id": "stop-1",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 1 · Harbour Rd 2",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-2",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 2 · Harbour Rd 4",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-3",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 3 · Harbour Rd 6",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-4",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 4 · Harbour Rd 8",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-5",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 5 · Harbour Rd 10",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-6",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 6 · Harbour Rd 12",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-7",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 7 · Harbour Rd 14",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-8",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 8 · Harbour Rd 16",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-9",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 9 · Harbour Rd 18",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-10",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 10 · Harbour Rd 20",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-11",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 11 · Harbour Rd 22",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-12",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 12 · Harbour Rd 24",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-13",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 13 · Harbour Rd 26",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-14",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 14 · Harbour Rd 28",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-15",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 15 · Harbour Rd 30",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-16",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 16 · Harbour Rd 32",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-17",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 17 · Harbour Rd 34",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-18",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 18 · Harbour Rd 36",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-19",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 19 · Harbour Rd 38",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-20",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 20 · Harbour Rd 40",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-21",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 21 · Harbour Rd 42",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-22",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 22 · Harbour Rd 44",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-23",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 23 · Harbour Rd 46",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "stop-24",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Stop 24 · Harbour Rd 48",
+          "children": []
+        }
+      ]
+    }
+  ]
+}
