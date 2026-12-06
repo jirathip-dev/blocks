@@ -6875,7 +6875,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list.",
+      "description": "One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -6891,6 +6891,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bar": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bar"
             },
             {
               "type": "null"

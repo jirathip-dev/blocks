@@ -68,6 +68,7 @@ internal struct RowBlock: View {
                         palette.tone(subtitle.tone?.rawValue) ?? palette.mute
                     ).lineLimit(1)
                 }
+                if let bar = block.bar { RowBar(bar: bar).padding(.top, Scale.pad) }
             }
             Spacer(minLength: 4)
             if let badge = block.badge { Pill(badge: badge) }
@@ -118,6 +119,32 @@ internal struct Figure: View {
             Circle().fill(palette.tone(figure.state?.rawValue) ?? palette.mute).frame(width: 10, height: 10).frame(
                 width: 28)
         }
+    }
+}
+
+internal struct RowBar: View {
+    @Environment(\.look) private var look
+    internal let bar: Bar
+
+    internal var body: some View {
+        let palette = look.palette
+        let value = min(Int(bar.value), 100)
+        let tone = value == 0 ? nil : palette.tone(bar.tone?.rawValue)
+        GeometryReader { size in
+            let fill = size.size.width * CGFloat(value) / 100
+            ZStack(alignment: .leading) {
+                Rectangle().fill(palette.line)
+                Rectangle().fill(palette.lead).frame(width: fill)
+                if let tone {
+                    Rectangle().fill(tone).frame(width: Scale.mark, height: Token.s2).offset(x: max(fill - Scale.mark, 0))
+                }
+            }
+        }
+        .frame(height: Scale.pad)
+        .animation(look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion), value: value)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(bar.label)
+        .accessibilityValue(bar.sub.map { "\(value)%, \($0)" } ?? "\(value)%")
     }
 }
 

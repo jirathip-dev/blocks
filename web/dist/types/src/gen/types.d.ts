@@ -1056,6 +1056,7 @@ export type RoundLane = {
 export type Row = {
     accessory?: Accessory | null;
     badge?: Label | null;
+    bar?: Bar | null;
     button?: Act | null;
     changed?: boolean | null;
     figure?: Figure | null;

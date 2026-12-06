@@ -5913,6 +5913,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "bar": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Bar"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "button": {
         "anyOf": [
           {

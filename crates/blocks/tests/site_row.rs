@@ -118,3 +118,42 @@ fn a_card_without_divider_or_without_blocks_or_without_a_header_writes_no_line()
     }
     assert_eq!(rules(headless), 0);
 }
+
+fn bars() -> Value {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/screens/row-bar.json");
+    serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+}
+
+fn case(id: &str) -> String {
+    let screen = bars();
+    let row = screen["blocks"][0]["blocks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["id"] == id)
+        .unwrap()
+        .clone();
+    site::fragment(&Built::new(row), "/act")
+}
+
+#[test]
+fn a_row_bar_writes_a_clamped_progressbar_after_the_title_and_subtitle_inside_the_text_column_and_no_text() {
+    let h = case("warn");
+    let bar = "<span class=\"rpg warn\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"28\" aria-label=\"Late progress\" aria-valuetext=\"28%, 2 of 7 merged\" style=\"--v:28\"><b></b></span></span>";
+    let at = h.find(bar).expect(&h);
+    assert!(h.find("b-row__subtitle").unwrap() < at, "{h}");
+    assert!(at < h.find("rv b-row__value").unwrap(), "{h}");
+    assert!(
+        !h.contains("28%</") && !h.contains(">2 of 7 merged<"),
+        "the bar draws no text: {h}"
+    );
+    assert!(case("over").contains("<span class=\"rpg working\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" aria-label=\"Over progress\" style=\"--v:100\"><b></b></span>"));
+    assert!(case("idle").contains("<span class=\"rpg idle zero\" role=\"progressbar\""));
+    assert!(case("bare").contains("<span class=\"rpg\" role=\"progressbar\""));
+}
+
+#[test]
+fn a_row_without_bar_writes_no_progressbar() {
+    let h = case("none");
+    assert!(!h.contains("rpg") && !h.contains("progressbar"), "{h}");
+}

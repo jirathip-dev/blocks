@@ -5,6 +5,7 @@ import type { Ctx } from "../ctx.ts";
 import { btn, el, h, href } from "../dom.ts";
 import { menu } from "../menu.ts";
 import { ticked, tone } from "../text.ts";
+import { meter, percent } from "./steps.ts";
 
 const press = (e: HTMLElement, go: () => void) => {
   e.tabIndex = 0;
@@ -79,6 +80,11 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const main = h("span", "rm", h("span", "rt b-row__title as-title-label", b.title ?? ""));
   if (badge) main.append(" ", h("span", `tag b-row__badge ${badge.tone ?? ""}`, ticked(badge.text)));
   if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, ticked(sub.text)));
+  if (b.bar) {
+    const x = meter("span", "rpg", b.bar, el("b"));
+    x.setAttribute("style", `--v:${percent(b.bar)}`);
+    main.append(x);
+  }
   r.replaceChildren(...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...trail(b, c));
   if (rounds.length) {
     r.classList.add("tap");

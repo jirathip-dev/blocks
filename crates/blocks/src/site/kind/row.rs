@@ -50,6 +50,12 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
             if sub.is_object() { sub.get("text") } else { Some(sub) },
         );
     }
+    if let Some(r) = b.get("bar").filter(|r| r.is_object()) {
+        let v = format!("--v:{}", super::steps::value(r));
+        super::steps::meter(w, "span", "rpg", r, &[("style", &v)]);
+        w.el("b", "", "");
+        w.close("span");
+    }
     w.close("span");
     if let Some(v) = b.get("value").filter(|v| !v.is_null()) {
         ticked(w, "span", "rv b-row__value", Some(v));

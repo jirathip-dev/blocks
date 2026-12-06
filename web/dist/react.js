@@ -2749,7 +2749,7 @@ function prose({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/row.ts
-import { useContext as useContext17, useRef as useRef16, useState as useState13 } from "react";
+import { useContext as useContext18, useRef as useRef16, useState as useState13 } from "react";
 
 // react/src/menu.ts
 import { createElement as createElement15, Fragment as Fragment3, useContext as useContext16, useEffect as useEffect5, useRef as useRef15 } from "react";
@@ -2822,6 +2822,59 @@ function Menu({ name, label: label2, acts: acts2, cls, on }) {
 }
 var menu = (name, label2, acts2, cls, on = {}) => acts2.length ? createElement15(Menu, { key: name, name, label: label2, acts: acts2, cls, on }) : null;
 
+// react/src/kinds/steps.ts
+import { createElement as createElement16, useContext as useContext17 } from "react";
+var WORD = { done: "done", now: "current", todo: "to do" };
+function stage(s, i, n, at2, cx) {
+  const state3 = ["done", "now", "todo"][Math.sign(i - at2) + 1] ?? "todo";
+  const tap = state3 === "done" ? s.tap ?? null : null;
+  const url2 = urlOf(tap);
+  const own3 = { "aria-label": `${s.label}, step ${i + 1} of ${n}, ${WORD[state3]}`, title: s.label };
+  const mark = h("span", "spr", { "aria-hidden": "true" }, i < at2 ? h("i", "spm as-mark as-tint", { "data-mark": "done" }, "\u2713") : h("i", "spm", null, String(i + 1)), h("span", "spk", null));
+  const sub = s.sub || (i === at2 ? `step ${i + 1} of ${n}` : "");
+  const kids3 = [mark, h("span", "spn", null, s.label), sub ? h("span", "sps", null, sub) : null];
+  const pressed = tap && !url2 ? { "data-action": sends(tap), ...press(() => cx.tap(tap)) } : null;
+  const cls = tap ? "spc tap" : "spc";
+  const x = url2 ? h("a", cls, { ...own3, ...out(url2) }, ...kids3) : h("div", cls, { ...own3, ...pressed }, ...kids3);
+  return h("li", `spi ${state3}`, { "aria-current": i === at2 ? "step" : void 0 }, x);
+}
+function dots(list4, at2) {
+  const n = list4.length;
+  const cur = list4[at2];
+  const dot = (s, i) => {
+    const state3 = ["done", "now", "todo"][Math.sign(i - at2) + 1] ?? "todo";
+    return h("li", state3, { "aria-label": `Step ${i + 1} of ${n}: ${s.label}, ${WORD[state3]}`, "aria-current": i === at2 ? "step" : void 0 });
+  };
+  return h("ol", "spo", { "aria-label": cur ? `Step ${at2 + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list4.map(dot));
+}
+var percent = (r) => Math.max(0, Math.min(100, Math.round(r.value)));
+function meter(tag, base, r, more, ...kids3) {
+  const v = percent(r);
+  const aria = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v), "aria-label": r.label, "aria-valuetext": r.sub ? `${v}%, ${r.sub}` : void 0 };
+  return h(tag, `${base}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, { ...aria, ...more }, ...kids3);
+}
+function bar2(r) {
+  const v = percent(r);
+  const t = h("span", "pgt", null, h("b", "", { style: { "--v": v } }));
+  return meter("div", "pgr", r, null, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
+}
+function steps({ b, hooks: hooks4 }) {
+  const cx = useContext17(Cx);
+  const list4 = b.steps ?? [];
+  const bars = b.bars ?? [];
+  const n = list4.length;
+  const end = b.done ? n : -1;
+  const at2 = b.current != null ? list4.findIndex((s) => s.id === b.current) : end;
+  if (n ? at2 < 0 : !bars.length) return createElement16(Fallen, { b });
+  const title = b.title ? h("div", "sh as-section-label", null, b.title) : null;
+  if (!n) return h("div", "pg", hooks4, title, h("div", bars.length > 1 ? "pgl rows" : "pgl", null, ...bars.map(bar2)));
+  if (b.style === "dots") return h("div", "spd", hooks4, title, dots(list4, at2));
+  const cur = list4[at2];
+  const tail = cur?.sub ? ` \xB7 ${cur.sub}` : "";
+  const x = cur ? [h("b", "", null, cur.label), h("span", "m", null, `step ${at2 + 1} of ${n}${tail}`)] : [h("b", "", null, "All done"), h("span", "m", null, `${n} of ${n}`)];
+  return h("div", "sp", hooks4, title, h("ol", "spl", null, ...list4.map((s, i) => stage(s, i, n, at2, cx))), h("div", "spx", { "aria-hidden": "true" }, ...x));
+}
+
 // react/src/kinds/row.ts
 function round2(d2, now2, cx) {
   const tap = now2 ? null : d2.tap ?? null;
@@ -2846,8 +2899,8 @@ function trail(b, cx) {
   return h("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go2(a)) : null, more);
 }
 function row2({ b, hooks: hooks4 }) {
-  const cx = useContext17(Cx);
-  const tile = useContext17(Tiles).includes(b) ? " as-surface" : "";
+  const cx = useContext18(Cx);
+  const tile = useContext18(Tiles).includes(b) ? " as-surface" : "";
   const [flip, setFlip] = useState13(false);
   const x0 = useRef16(0);
   const toggle2 = () => setFlip((f) => !f);
@@ -2857,7 +2910,7 @@ function row2({ b, hooks: hooks4 }) {
   const open2 = last !== void 0 && last.state === "needs" !== flip;
   const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
   const badge2 = b.badge ? [" ", h("span", `tag b-row__badge ${b.badge.tone ?? ""}`, null, ticked(b.badge.text, cx))] : [];
-  const main = h("span", "rm", null, h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge2, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked(sub.text, cx)) : null);
+  const main = h("span", "rm", null, h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge2, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts2 = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
   const id = { "data-id": b.id ?? "" };
   if (last) {
@@ -2877,9 +2930,9 @@ function row2({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/run.ts
-import { useContext as useContext18 } from "react";
+import { useContext as useContext19 } from "react";
 function run({ b, hooks: hooks4 }) {
-  const cx = useContext18(Cx);
+  const cx = useContext19(Cx);
   const go2 = (choice2) => () => void cx.act({ action: b.action, block: b.id, values: { choice: choice2, sha: b.sha } });
   const meta = [b.dir, b.touches, b.sha && `sha ${b.sha}`].filter(Boolean).join(" \xB7 ");
   const bar6 = h("div", "bar", null, ...["approve", "deny"].map((c) => btn(c, c === "deny" ? "bad" : "primary", void 0, b.action, { key: c, onClick: go2(c) })));
@@ -2887,7 +2940,7 @@ function run({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/scene.ts
-import { useContext as useContext19 } from "react";
+import { useContext as useContext20 } from "react";
 function lane(l, cx) {
   const url2 = urlOf(l.tap);
   const tap = l.tap;
@@ -2899,17 +2952,17 @@ function lane(l, cx) {
   return h(url2 ? "a" : "div", `ln ${l.state}${tap ? " tap" : ""}`, { ...own3, ...go2, ...url2 ? out(url2) : null }, h("i", "lnm", null), body2);
 }
 function scene({ b, hooks: hooks4 }) {
-  const cx = useContext19(Cx);
+  const cx = useContext20(Cx);
   const lanes2 = b.lanes ?? [];
   return h("div", "scn", hooks4, b.label ? h("div", "sh as-section-label", null, b.label) : null, lanes2.length ? h("ul", "scl", null, ...lanes2.map((l) => h("li", "", { key: l.id }, lane(l, cx)))) : null);
 }
 
 // react/src/kinds/screen.ts
-import { useContext as useContext20 } from "react";
+import { useContext as useContext21 } from "react";
 import { columns } from "./core.js";
 var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer";
 function screen({ b, hooks: hooks4 }) {
-  const cx = useContext20(Cx);
+  const cx = useContext21(Cx);
   const go2 = (m) => () => m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm });
   const button3 = (a, cls) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a));
   const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : button3(a, "b-screen__actions"));
@@ -2940,9 +2993,9 @@ function screen({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/secret.ts
-import { useContext as useContext21, useRef as useRef17, useState as useState14 } from "react";
+import { useContext as useContext22, useRef as useRef17, useState as useState14 } from "react";
 function secret2({ b, hooks: hooks4 }) {
-  const cx = useContext21(Cx);
+  const cx = useContext22(Cx);
   const [v, setV] = useState14("");
   const [sending, setSending] = useState14(false);
   const field2 = useRef17(null);
@@ -2964,11 +3017,11 @@ function secret2({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/section.ts
-import { useContext as useContext22 } from "react";
+import { useContext as useContext23 } from "react";
 var GROUP = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 var SH = { needs: "r", working: "g" };
 function section({ b, hooks: hooks4 }) {
-  const cx = useContext22(Cx);
+  const cx = useContext23(Cx);
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;
   const open2 = b.fold?.open ?? null;
@@ -3200,9 +3253,9 @@ function sidebar({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/stat.ts
-import { useContext as useContext23 } from "react";
+import { useContext as useContext24 } from "react";
 function stat({ b, hooks: hooks4 }) {
-  const cx = useContext23(Cx);
+  const cx = useContext24(Cx);
   const tile = (i) => {
     const sp = i.spark ?? [];
     const hi = Math.max(1, ...sp);
@@ -3212,54 +3265,6 @@ function stat({ b, hooks: hooks4 }) {
     return h("div", `st as-surface ${i.tone ?? ""}`, null, h("b", "b-stat__value", null, ticked(i.value, cx)), ...unit2, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
   };
   return h("div", "stats", hooks4, ...(b.items ?? [b]).map(tile));
-}
-
-// react/src/kinds/steps.ts
-import { createElement as createElement16, useContext as useContext24 } from "react";
-var WORD = { done: "done", now: "current", todo: "to do" };
-function stage(s, i, n, at2, cx) {
-  const state3 = ["done", "now", "todo"][Math.sign(i - at2) + 1] ?? "todo";
-  const tap = state3 === "done" ? s.tap ?? null : null;
-  const url2 = urlOf(tap);
-  const own3 = { "aria-label": `${s.label}, step ${i + 1} of ${n}, ${WORD[state3]}`, title: s.label };
-  const mark = h("span", "spr", { "aria-hidden": "true" }, i < at2 ? h("i", "spm as-mark as-tint", { "data-mark": "done" }, "\u2713") : h("i", "spm", null, String(i + 1)), h("span", "spk", null));
-  const sub = s.sub || (i === at2 ? `step ${i + 1} of ${n}` : "");
-  const kids3 = [mark, h("span", "spn", null, s.label), sub ? h("span", "sps", null, sub) : null];
-  const pressed = tap && !url2 ? { "data-action": sends(tap), ...press(() => cx.tap(tap)) } : null;
-  const cls = tap ? "spc tap" : "spc";
-  const x = url2 ? h("a", cls, { ...own3, ...out(url2) }, ...kids3) : h("div", cls, { ...own3, ...pressed }, ...kids3);
-  return h("li", `spi ${state3}`, { "aria-current": i === at2 ? "step" : void 0 }, x);
-}
-function dots(list4, at2) {
-  const n = list4.length;
-  const cur = list4[at2];
-  const dot = (s, i) => {
-    const state3 = ["done", "now", "todo"][Math.sign(i - at2) + 1] ?? "todo";
-    return h("li", state3, { "aria-label": `Step ${i + 1} of ${n}: ${s.label}, ${WORD[state3]}`, "aria-current": i === at2 ? "step" : void 0 });
-  };
-  return h("ol", "spo", { "aria-label": cur ? `Step ${at2 + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list4.map(dot));
-}
-function bar2(r) {
-  const v = Math.max(0, Math.min(100, Math.round(r.value)));
-  const aria = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v), "aria-label": r.label, "aria-valuetext": r.sub ? `${v}%, ${r.sub}` : void 0 };
-  const t = h("span", "pgt", null, h("b", "", { style: { "--v": v } }));
-  return h("div", `pgr${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, aria, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
-}
-function steps({ b, hooks: hooks4 }) {
-  const cx = useContext24(Cx);
-  const list4 = b.steps ?? [];
-  const bars = b.bars ?? [];
-  const n = list4.length;
-  const end = b.done ? n : -1;
-  const at2 = b.current != null ? list4.findIndex((s) => s.id === b.current) : end;
-  if (n ? at2 < 0 : !bars.length) return createElement16(Fallen, { b });
-  const title = b.title ? h("div", "sh as-section-label", null, b.title) : null;
-  if (!n) return h("div", "pg", hooks4, title, h("div", bars.length > 1 ? "pgl rows" : "pgl", null, ...bars.map(bar2)));
-  if (b.style === "dots") return h("div", "spd", hooks4, title, dots(list4, at2));
-  const cur = list4[at2];
-  const tail = cur?.sub ? ` \xB7 ${cur.sub}` : "";
-  const x = cur ? [h("b", "", null, cur.label), h("span", "m", null, `step ${at2 + 1} of ${n}${tail}`)] : [h("b", "", null, "All done"), h("span", "m", null, `${n} of ${n}`)];
-  return h("div", "sp", hooks4, title, h("ol", "spl", null, ...list4.map((s, i) => stage(s, i, n, at2, cx))), h("div", "spx", { "aria-hidden": "true" }, ...x));
 }
 
 // react/src/kinds/table.ts

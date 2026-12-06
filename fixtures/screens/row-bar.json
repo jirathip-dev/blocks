@@ -1,0 +1,226 @@
+{
+  "type": "screen",
+  "id": "row-bar",
+  "title": "Row bars",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "cases",
+      "header": "Cases",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "plain",
+          "title": "No tone",
+          "subtitle": "plain ink fill",
+          "value": "40 %",
+          "bar": {
+            "label": "No tone progress",
+            "value": 40
+          }
+        },
+        {
+          "type": "row",
+          "id": "done",
+          "title": "Done",
+          "value": "8 / 8",
+          "bar": {
+            "label": "Done progress",
+            "value": 100,
+            "tone": "ok"
+          }
+        },
+        {
+          "type": "row",
+          "id": "warn",
+          "title": "Late",
+          "subtitle": {
+            "text": "overdue",
+            "tone": "bad"
+          },
+          "value": "2 / 7",
+          "bar": {
+            "label": "Late progress",
+            "value": 28,
+            "tone": "warn",
+            "sub": "2 of 7 merged"
+          }
+        },
+        {
+          "type": "row",
+          "id": "idle",
+          "title": "Not started",
+          "value": "0 / 0",
+          "bar": {
+            "label": "Not started progress",
+            "value": 0,
+            "tone": "idle"
+          }
+        },
+        {
+          "type": "row",
+          "id": "over",
+          "title": "Over",
+          "value": "13 / 10",
+          "bar": {
+            "label": "Over progress",
+            "value": 130,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "bare",
+          "title": "No subtitle and no value",
+          "bar": {
+            "label": "Bare progress",
+            "value": 62
+          }
+        },
+        {
+          "type": "row",
+          "id": "fit",
+          "title": "Badged and indented",
+          "badge": {
+            "text": "new",
+            "tone": "ok"
+          },
+          "indent": 1,
+          "subtitle": "5 of 8 merged",
+          "value": "5 / 8",
+          "button": {
+            "label": "Open",
+            "action": "open"
+          },
+          "bar": {
+            "label": "Fit progress",
+            "value": 62,
+            "tone": "bad"
+          }
+        },
+        {
+          "type": "row",
+          "id": "long",
+          "title": "A much longer epic title than fits on a phone, so that it has to wrap onto a second line before its bar",
+          "subtitle": "3 of 9 merged",
+          "value": "3 / 9",
+          "bar": {
+            "label": "Long progress",
+            "value": 33,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "none",
+          "title": "No bar",
+          "subtitle": "a row without one",
+          "value": "–"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "many",
+      "header": "Projects",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "epic-1",
+          "title": "Epic 1",
+          "subtitle": "1 of 8 merged",
+          "value": "1 / 8",
+          "bar": {
+            "label": "Epic 1 progress",
+            "value": 12,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "epic-2",
+          "title": "Epic 2",
+          "subtitle": "2 of 8 merged",
+          "value": "2 / 8",
+          "bar": {
+            "label": "Epic 2 progress",
+            "value": 25,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "epic-3",
+          "title": "Epic 3",
+          "subtitle": "3 of 8 merged",
+          "value": "3 / 8",
+          "bar": {
+            "label": "Epic 3 progress",
+            "value": 38,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "epic-4",
+          "title": "Epic 4",
+          "subtitle": "4 of 8 merged",
+          "value": "4 / 8",
+          "bar": {
+            "label": "Epic 4 progress",
+            "value": 50,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "epic-5",
+          "title": "Epic 5",
+          "subtitle": "5 of 8 merged",
+          "value": "5 / 8",
+          "bar": {
+            "label": "Epic 5 progress",
+            "value": 62,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "epic-6",
+          "title": "Epic 6",
+          "subtitle": "6 of 8 merged",
+          "value": "6 / 8",
+          "bar": {
+            "label": "Epic 6 progress",
+            "value": 75,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "epic-7",
+          "title": "Epic 7",
+          "subtitle": "7 of 8 merged",
+          "value": "7 / 8",
+          "bar": {
+            "label": "Epic 7 progress",
+            "value": 88,
+            "tone": "working"
+          }
+        },
+        {
+          "type": "row",
+          "id": "epic-8",
+          "title": "Epic 8",
+          "subtitle": "8 of 8 merged",
+          "value": "8 / 8",
+          "bar": {
+            "label": "Epic 8 progress",
+            "value": 100,
+            "tone": "ok"
+          }
+        }
+      ]
+    }
+  ]
+}

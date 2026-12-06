@@ -6992,6 +6992,16 @@ var defs = {
           }
         ]
       },
+      "bar": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Bar"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "button": {
         "anyOf": [
           {

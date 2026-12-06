@@ -56,9 +56,10 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "more", ty: "More", need: false, names: &["More"], sends: false },
         Slot { name: "reorder", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
     ] },
-    Card { kind: "row", about: "One row of a list.", fields: &[
+    Card { kind: "row", about: "One row of a list", fields: &[
         Slot { name: "accessory", ty: "\"chevron\"|\"none\"", need: false, names: &[], sends: false },
         Slot { name: "badge", ty: "Label", need: false, names: &["Label"], sends: false },
+        Slot { name: "bar", ty: "Bar", need: false, names: &["Bar"], sends: false },
         Slot { name: "button", ty: "Act", need: false, names: &["Act"], sends: true },
         Slot { name: "changed", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "figure", ty: "Figure", need: false, names: &["Figure"], sends: false },
