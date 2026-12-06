@@ -653,6 +653,7 @@
         "title": "Run 14"
       },
       "id": "bar",
+      "narrow": true,
       "title": "Run 14",
       "type": "screen"
     },

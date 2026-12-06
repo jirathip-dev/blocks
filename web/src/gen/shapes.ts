@@ -6502,6 +6502,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "narrow": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "pending": {
         "anyOf": [
           {

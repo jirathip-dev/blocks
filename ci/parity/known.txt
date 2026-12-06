@@ -125,6 +125,7 @@ swift scene weather #492
 swift screen back #480
 swift screen badge #492
 swift screen locale #492
+swift screen narrow #480
 swift screen personas #492
 swift screen sites #492
 swift screen stream #492
@@ -185,6 +186,7 @@ egui screen back #480
 egui screen badge #492
 egui screen large #492
 egui screen locale #492
+egui screen narrow #480
 egui screen pending #492
 egui screen personas #492
 egui screen refresh #492

@@ -1143,6 +1143,7 @@ export type Screen = {
     id?: string | null;
     large?: boolean | null;
     locale?: Locale | null;
+    narrow?: boolean | null;
     pending?: Pending | null;
     personas?: Record<string, unknown>[] | null;
     refresh?: boolean | null;

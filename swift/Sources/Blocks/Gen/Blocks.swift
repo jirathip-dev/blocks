@@ -2952,6 +2952,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var id: String?
     public var large: Bool?
     public var locale: Locale?
+    public var narrow: Bool?
     public var pending: Pending?
     public var personas: [[String: JSONValue]]?
     public var refresh: Bool?
@@ -2964,7 +2965,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var title: String?
     public var url: String?
 
-    public init(actions: [Act]? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, url: String? = nil) {
+    public init(actions: [Act]? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, url: String? = nil) {
         self.actions = actions
         self.back = back
         self.badge = badge
@@ -2974,6 +2975,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.id = id
         self.large = large
         self.locale = locale
+        self.narrow = narrow
         self.pending = pending
         self.personas = personas
         self.refresh = refresh

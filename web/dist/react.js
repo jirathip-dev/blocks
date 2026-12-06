@@ -2968,17 +2968,18 @@ var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer
 function screen({ b, hooks: hooks4 }) {
   const cx = useContext21(Cx);
   const go2 = (m) => () => m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm });
-  const button3 = (a, cls) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a));
+  const button3 = (a, cls2) => act(a, cls2, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a));
   const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : button3(a, "b-screen__actions"));
   const back = b.back ? button3({ label: `\u2039 ${b.back}`, action: "back" }, "b-back") : null;
   const head4 = b.title || back || acts2.length ? h("p", "tabh", null, back, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts2) : null;
   const attrs = { ...hooks4, "data-id": String(b.id) };
   const bs = b.blocks ?? [];
   const split = columns(b);
+  const cls = b.narrow ? "scr narrow" : "scr";
   if (split)
     return h(
       "div",
-      "scr split",
+      `${cls} split`,
       attrs,
       head4,
       h(
@@ -2989,11 +2990,11 @@ function screen({ b, hooks: hooks4 }) {
         h("aside", "scr-side", { "aria-label": split[1].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids2(split[1]))
       )
     );
-  if (!b.focus) return h("div", "scr", attrs, head4, ...kids2(bs));
+  if (!b.focus) return h("div", cls, attrs, head4, ...kids2(bs));
   const kept2 = bs.filter(stays);
   const at2 = kept2.findIndex((x) => x.type === "composer");
   const cut = at2 < 0 ? kept2.length : at2;
-  return h("div", "scr", attrs, ...kids2(kept2.slice(0, cut)), h("div", "msgs", null, head4, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept2.slice(cut)));
+  return h("div", cls, attrs, ...kids2(kept2.slice(0, cut)), h("div", "msgs", null, head4, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept2.slice(cut)));
 }
 
 // react/src/kinds/secret.ts

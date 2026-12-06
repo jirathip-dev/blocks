@@ -7581,6 +7581,12 @@ var defs = {
           }
         ]
       },
+      "narrow": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "pending": {
         "anyOf": [
           {
