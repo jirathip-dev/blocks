@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Block, Fallback};
+use crate::kind::{Block, Fallback, Fit};
 
 listed! { 41: Gauge(Gauge) = "gauge" }
 
@@ -162,4 +162,9 @@ pub(super) fn sample() -> Vec<Block> {
         .sides(vec![side("HRV", Some(64), "58 ms", None), side("Sleep", None, "Not worn", None)])
         .empty("Allow Apple Health to see your readiness");
     [ready, bare, none].into_iter().map(|g| Block::Gauge(Box::new(g))).collect()
+}
+
+impl Fit for Gauge {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

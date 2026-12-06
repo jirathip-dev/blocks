@@ -1,5 +1,5 @@
 use crate::kind::sample::text;
-use crate::kind::{Block, SectionFold};
+use crate::kind::{Block, Fit, SectionFold};
 
 listed! { 2: Section(Section) = "section" }
 
@@ -33,4 +33,15 @@ pub(super) fn sample() -> Vec<Block> {
         folds("fold-open", "Working", true),
         folds("fold-shut", "Needs approval", false),
     ]
+}
+
+impl Section {
+    fn unfit(&self) -> Option<String> {
+        let bare = self.header.as_deref().is_none_or(str::is_empty);
+        (self.fold.is_some() && bare).then(|| "fold is set on a section with no header to tap".into())
+    }
+}
+
+impl Fit for Section {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
 }

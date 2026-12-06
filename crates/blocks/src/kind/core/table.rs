@@ -6,7 +6,7 @@ use serde_json::Number;
 
 use crate::expr::{eval, Expr, Lit};
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Block, Era, Fallback, Gesture, Label, Page, Shown, Tap, Tone};
+use crate::kind::{Block, Era, Fallback, Fit, Gesture, Label, Page, Shown, Tap, Tone};
 
 listed! { 28: Table(Table) = "table" }
 
@@ -263,6 +263,23 @@ impl Column {
             }
         }
     }
+
+    /// The cell a typed text gives: a number (commas allowed), an ISO date or text; none when the column can't take it.
+    pub fn parse(&self, text: &str) -> Option<Cell> {
+        match self.kind {
+            ColumnKind::Number | ColumnKind::Money => {
+                let t: String = text.chars().filter(|c| *c != ',' && !c.is_whitespace()).collect();
+                let body = t.strip_prefix(['+', '-']).unwrap_or(&t);
+                let (int, frac) = body.split_once('.').unwrap_or((body, ""));
+                let digits = |p: &str| p.chars().all(|c| c.is_ascii_digit());
+                let ok = !(int.is_empty() && frac.is_empty()) && digits(int) && digits(frac);
+                ok.then(|| t.parse::<f64>().ok().and_then(whole).map(Cell::Number))?
+            }
+            ColumnKind::Date => iso(text.trim()).then(|| Cell::Text(text.trim().into())),
+            ColumnKind::Text => Some(Cell::Text(text.into())),
+            _ => None,
+        }
+    }
 }
 
 impl Table {
@@ -427,25 +444,6 @@ fn iso(s: &str) -> bool {
     let p: Vec<&str> = s.split('-').collect();
     let digits = |x: &&str, n: usize| x.len() == n && x.chars().all(|c| c.is_ascii_digit());
     matches!(p.as_slice(), [y, m, d] if digits(y, 4) && digits(m, 2) && digits(d, 2))
-}
-
-impl Column {
-    /// The cell a typed text gives: a number (commas allowed), an ISO date or text; none when the column can't take it.
-    pub fn parse(&self, text: &str) -> Option<Cell> {
-        match self.kind {
-            ColumnKind::Number | ColumnKind::Money => {
-                let t: String = text.chars().filter(|c| *c != ',' && !c.is_whitespace()).collect();
-                let body = t.strip_prefix(['+', '-']).unwrap_or(&t);
-                let (int, frac) = body.split_once('.').unwrap_or((body, ""));
-                let digits = |p: &str| p.chars().all(|c| c.is_ascii_digit());
-                let ok = !(int.is_empty() && frac.is_empty()) && digits(int) && digits(frac);
-                ok.then(|| t.parse::<f64>().ok().and_then(whole).map(Cell::Number))?
-            }
-            ColumnKind::Date => iso(text.trim()).then(|| Cell::Text(text.trim().into())),
-            ColumnKind::Text => Some(Cell::Text(text.into())),
-            _ => None,
-        }
-    }
 }
 
 impl TableRow {
@@ -995,4 +993,8 @@ fn trend() -> Block {
 
 pub(super) fn sample() -> Vec<Block> {
     vec![table(), grid(), paged(), trend()]
+}
+
+impl Fit for Table {
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

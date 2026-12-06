@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
-use crate::kind::{Block, Fallback, Tap, Tone};
+use crate::kind::{Block, Fallback, Fit, Tap, Tone};
 
 listed! { 39: Boxplot(Boxplot) = "boxplot" }
 
@@ -252,4 +252,9 @@ pub(super) fn sample() -> Vec<Block> {
         .into_iter()
         .map(|b| Block::Boxplot(Box::new(b)))
         .collect()
+}
+
+impl Fit for Boxplot {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

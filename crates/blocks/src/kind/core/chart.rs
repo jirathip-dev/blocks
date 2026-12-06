@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Block, Era, Gesture, Tap, Tone};
+use crate::kind::{Block, Era, Fit, Gesture, Tap, Tone};
 
 listed! { 30: Chart(Chart) = "chart" }
 
@@ -453,4 +453,8 @@ fn plan() -> Chart {
 
 pub(super) fn sample() -> Vec<Block> {
     vec![Block::Chart(Box::new(chart())), Block::Chart(Box::new(plan()))]
+}
+
+impl Fit for Chart {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
 }

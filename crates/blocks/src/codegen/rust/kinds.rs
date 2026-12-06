@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::path::Path;
 
 use serde_json::Value;
@@ -18,19 +19,26 @@ pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
         if path.extension().is_none_or(|x| x != "rs") || stem == "mod" {
             continue;
         }
-        let mut listed = listed(&std::fs::read_to_string(&path)?).ok_or_else(|| {
+        let text = std::fs::read_to_string(&path)?;
+        let mut listed = listed(&text).ok_or_else(|| {
             std::io::Error::other(format!(
                 "{DIR}/{stem}.rs has no `listed! {{ N: Kind(Type) = \"name\" }}`"
             ))
         })?;
         listed.sort_by_key(|(at, _)| *at);
         let kinds: Vec<String> = listed.iter().map(|(_, k)| k.clone()).collect();
-        mods.push((listed.first().map(|(at, _)| *at), stem, kinds.join(", ")));
+        let own = text.contains("impl Fit for ");
+        let types: Vec<String> = kinds.iter().filter(|_| !own).filter_map(|k| ty(k)).collect();
+        mods.push((listed.first().map(|(at, _)| *at), stem, kinds.join(", "), types));
     }
     mods.sort();
-    let list: String = mods.iter().map(|(_, m, k)| format!("    {m} {{ {k} }}\n")).collect();
-    let text =
-        format!("use serde::{{Deserialize, Serialize}};\n\nuse super::{{AppBlock, Fields}};\n\nkinds! {{\n{list}}}\n");
+    let list: String = mods.iter().map(|(_, m, k, _)| format!("    {m} {{ {k} }}\n")).collect();
+    let mut seen = BTreeSet::new();
+    let types = mods.iter().flat_map(|(.., t)| t).filter(|t| seen.insert(*t));
+    let fit = types.map(String::as_str).collect::<Vec<_>>().join(", ");
+    let text = format!(
+        "use serde::{{Deserialize, Serialize}};\n\nuse super::{{AppBlock, Fields}};\n\nkinds! {{\n{list}}}\n\nfit! {{ {fit} }}\n"
+    );
     Ok(vec![(format!("{DIR}/mod.rs"), text)])
 }
 
@@ -49,4 +57,10 @@ fn listed(text: &str) -> Option<Vec<(u32, String)>> {
         Some((at.trim().parse().ok()?, kind.trim().to_string()))
     })
     .collect()
+}
+
+fn ty(kind: &str) -> Option<String> {
+    let (left, _) = kind.rsplit_once('=')?;
+    let (_, ty) = left.rsplit_once('(')?;
+    Some(ty.trim_end().strip_suffix(')')?.to_string())
 }

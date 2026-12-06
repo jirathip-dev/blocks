@@ -47,3 +47,5 @@ kinds! {
     gauge { Gauge(Gauge) = "gauge" }
     terminal { Terminal(Terminal) = "terminal" }
 }
+
+fit! { Screen, Modal, List, Row, Card, Choice, Form, Secret, Run, Button, Chips, Stat, Text, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Prose, Hero, Media, Nav, Island, Toast, Pages, Timeline, Import, Message, Tool, Sidebar, Heat, Glance }

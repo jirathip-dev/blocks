@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Bar, Block, Fallback, Stage, Tap};
+use crate::kind::{Bar, Block, Fallback, Fit, Stage, Tap};
 
 listed! { 29: Steps(Steps) = "steps" }
 
@@ -43,4 +43,26 @@ pub(super) fn sample() -> Vec<Block> {
             ])
             .done(true),
     ))]
+}
+
+impl Steps {
+    fn unfit(&self) -> Option<String> {
+        let steps = self.steps.as_deref().unwrap_or_default();
+        let at = self.current.as_ref().map(|c| steps.iter().any(|x| &x.id == c));
+        if steps.is_empty() {
+            return None;
+        }
+        let why = match (self.bars.is_some(), at, self.done == Some(true)) {
+            (true, ..) => "a steps block with both steps and bars",
+            (false, Some(false), _) => "a stepper whose current names no step",
+            (false, Some(true), true) => "a stepper both done and at a current step",
+            (false, None, false) => "a stepper with neither a current step nor done",
+            (false, Some(true), false) | (false, None, true) => return None,
+        };
+        Some(why.into())
+    }
+}
+
+impl Fit for Steps {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
 }

@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use super::chart::{decimals, fixed, nice, whole};
-use crate::kind::{Block, Fallback, Tone};
+use crate::kind::{Block, Fallback, Fit, Tone};
 
 listed! { 39: Plot(Plot) = "plot" }
 
@@ -480,4 +480,9 @@ fn set() -> Plot {
 
 pub(super) fn sample() -> Vec<Block> {
     vec![Block::Plot(Box::new(hang())), Block::Plot(Box::new(set()))]
+}
+
+impl Fit for Plot {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

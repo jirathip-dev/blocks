@@ -221,8 +221,29 @@ macro_rules! kinds {
                     Self::App(_) => None,
                 }
             }
+
+            pub(crate) fn unfit(&self) -> Option<String> {
+                match self {
+                    $(Self::$v(b) => <$t as $crate::kind::Fit>::UNFIT.and_then(|f| f(b)),)*
+                    Self::App(_) => None,
+                }
+            }
+
+            pub(crate) fn fallback_of(kind: &str, o: &Fields) -> Option<$crate::kind::Fallback> {
+                match kind {
+                    $($name => <$t as $crate::kind::Fit>::FALLBACK.and_then(|f| {
+                        let b = serde_json::from_value::<$t>(serde_json::Value::Object(o.clone())).ok()?;
+                        Some(f(&b))
+                    }),)*
+                    _ => None,
+                }
+            }
         }
     };
+}
+
+macro_rules! fit {
+    ($($t:ty),* $(,)?) => { $(impl $crate::kind::Fit for $t {})* };
 }
 
 macro_rules! listed {

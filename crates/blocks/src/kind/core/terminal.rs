@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{linkable, Block, Fallback, Page};
+use crate::kind::{linkable, Block, Fallback, Fit, Page};
 
 listed! { 43: Terminal(Terminal) = "terminal" }
 
@@ -538,4 +538,9 @@ fn watch() -> Terminal {
 
 pub(super) fn sample() -> Vec<Block> {
     vec![Block::Terminal(Box::new(shell())), Block::Terminal(Box::new(watch()))]
+}
+
+impl Fit for Terminal {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }
