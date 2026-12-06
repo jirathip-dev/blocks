@@ -37,12 +37,12 @@ Rust, node 24 and WebKit for the web gates. `./.gatekeeper/run list` names them;
   `.gatekeeper/baseline/`, which only shrinks)
 - `.gatekeeper/gates/`, blocks' own: `test`, `gen` (in CI; core/arch runs the generator on a lane), `guard` (`blocks check`), `perf` and `soak` in release, `no-egui` (the
   `blocks` crate's tree), `for-apps`, `package` (one version, the npm tarball's and the crates' files against `ci/package/`, publint and attw), `web` (`web/lint.mjs`, the node tests, the lint fixtures, the token baseline),
-  `react` (the adapter's contract), `bench` (`bench/` builds) and, on the macOS `swift` leg in CI only, `swift-lint`, `swift-test`,
+  `react` (the adapter's contract) and, on the macOS `swift` leg in CI only, `swift-lint`, `swift-test`,
   `swift-snap`, `swift-plan` and `swift-stress`
 - `just sim 2000`: random op sequences on random screens, then one seeded corpus through Rust, TS and Swift; also run
   nightly (the `sim` pipeline)
 - outside gatekeeper: `just swift` (the Swift package on a macOS host) and drover pipelines in `.drover/pipelines/`:
-  `compat` (the last release against today's fixtures, each PR), `desktop`, `egui-demo` and `pages` (each merge into
+  `compat` (the last release against today's fixtures, each PR), `bench`, `desktop`, `egui-demo` and `pages` (each merge into
   staging), `sim` and `guard` (nightly) and `release` (each merge into main)
 
 ## For agents

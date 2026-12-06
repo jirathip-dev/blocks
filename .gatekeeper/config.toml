@@ -17,9 +17,6 @@ install = "npm --prefix web ci --no-audit --no-fund"
 [legs.web]
 platform = "linux"
 
-[legs.bench]
-platform = "linux"
-
 [legs.apple]
 platform = "macos"
 
