@@ -140,3 +140,45 @@ export function post(box: TermOutbox, input: TermOutboxIn): TermEvent[] | undefi
   }
   return batch(box.waiting.splice(0));
 }
+
+const KEYS: Record<string, string> = {
+  Enter: "enter",
+  Tab: "tab",
+  Escape: "esc",
+  Backspace: "backspace",
+  Delete: "delete",
+  Insert: "insert",
+  ArrowUp: "up",
+  ArrowDown: "down",
+  ArrowLeft: "left",
+  ArrowRight: "right",
+  Home: "home",
+  End: "end",
+  PageUp: "page-up",
+  PageDown: "page-down",
+};
+
+/// How long a view waits for its box to stop changing size before it sends a resize.
+export const SETTLE_MS = 300;
+
+/// A DOM key press as a terminal view reads it; `apple` when Option types characters.
+export function pressed(e: { key: string; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; metaKey: boolean }, apple: boolean): Press {
+  const key = KEYS[e.key] ?? (/^F([1-9]|1[0-2])$/.test(e.key) ? e.key.toLowerCase() : e.key);
+  return { key, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, meta: e.metaKey, apple };
+}
+
+const shade = (c: TermColour | null | undefined, none: string): string => {
+  if (c == null) return none;
+  const v = colour(c);
+  return v.startsWith("--") ? `var(${v})` : v;
+};
+
+/// A run's inline style: its colours, swapped when inverse, and its cell width when it has one.
+export function pen(r: TermRun): Record<string, string> {
+  const [fg, bg] = [shade(r.fg, "var(--fg)"), shade(r.bg, "")];
+  const [color, background] = r.inverse ? [bg || "var(--bg)", fg] : [r.fg == null ? "" : fg, bg];
+  return Object.fromEntries(Object.entries({ color, background, "--w": r.cells == null ? "" : String(r.cells) }).filter(([, v]) => v));
+}
+
+/// A run's classes: bold, italic, underline and a fixed cell width.
+export const face = (r: TermRun): string => [r.bold && "txb", r.italic && "txi", r.underline && "txu", r.cells != null && "txw"].filter(Boolean).join(" ");

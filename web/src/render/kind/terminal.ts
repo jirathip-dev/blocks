@@ -1,47 +1,16 @@
-import { colour, fit, isTerminal, outbox, post, type Press, type TermOutbox, typed } from "../../core/kind/terminal.ts";
-import type { Block, TermColour, TermEvent, TermRow, TermRun, TermSize, Terminal } from "../../gen/types.ts";
+import { face, fit, isTerminal, outbox, pen, post, pressed, SETTLE_MS, type TermOutbox, typed } from "../../core/kind/terminal.ts";
+import type { Block, TermEvent, TermRow, TermRun, TermSize, Terminal } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h, href } from "../dom.ts";
 
 type Live = { b: Terminal; act: Ctx["act"]; box: TermOutbox; due: boolean; sent?: TermSize; settle?: number; asked?: string; following: boolean; rows: string[] };
 
 const lives = new WeakMap<HTMLElement, Live>();
-const NAMES: Record<string, string> = {
-  Enter: "enter",
-  Tab: "tab",
-  Escape: "esc",
-  Backspace: "backspace",
-  Delete: "delete",
-  Insert: "insert",
-  ArrowUp: "up",
-  ArrowDown: "down",
-  ArrowLeft: "left",
-  ArrowRight: "right",
-  Home: "home",
-  End: "end",
-  PageUp: "page-up",
-  PageDown: "page-down",
-};
-const SETTLE_MS = 300;
-
-const paint = (c: TermColour | null | undefined, none: string) => {
-  if (c == null) return none;
-  const v = colour(c);
-  return v.startsWith("--") ? `var(${v})` : v;
-};
-
-function pen(r: TermRun): string {
-  const [fg, bg] = [paint(r.fg, "var(--fg)"), paint(r.bg, "")];
-  const [color, back] = r.inverse ? [bg || "var(--bg)", fg] : [r.fg == null ? "" : fg, bg];
-  return [color && `color:${color}`, back && `background:${back}`, r.cells != null && `--w:${r.cells}`].filter(Boolean).join(";");
-}
-
-const face = (r: TermRun) => [r.bold && "txb", r.italic && "txi", r.underline && "txu", r.cells != null && "txw"].filter(Boolean).join(" ");
 
 function run(r: TermRun): HTMLElement {
   const e = r.link ? href(el("a"), r.link) : el("span");
   e.className = face(r);
-  const s = pen(r);
+  const s = Object.entries(pen(r)).map(([k, v]) => `${k}:${v}`).join(";");
   if (s) e.setAttribute("style", s);
   e.textContent = r.text;
   return e;
@@ -111,13 +80,6 @@ function resized(live: Live, view: HTMLElement): void {
   }, SETTLE_MS);
 }
 
-const apple = () => /Mac|iPhone|iPad/.test(navigator.platform);
-
-function pressed(e: KeyboardEvent): Press {
-  const k = NAMES[e.key] ?? (/^F([1-9]|1[0-2])$/.test(e.key) ? e.key.toLowerCase() : e.key);
-  return { key: k, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, meta: e.metaKey, apple: apple() };
-}
-
 function typing(root: HTMLElement, view: HTMLElement, live: Live, b: Terminal): void {
   const box = el("textarea", "txk");
   box.setAttribute("aria-label", `Type in ${b.title}`);
@@ -133,7 +95,7 @@ function typing(root: HTMLElement, view: HTMLElement, live: Live, b: Terminal): 
   box.addEventListener("blur", () => push(live, { on: "blur" }));
   box.addEventListener("keydown", (e) => {
     if (e.isComposing || e.key === "Process" || e.key === "Dead") return;
-    const t = typed(pressed(e));
+    const t = typed(pressed(e, /Mac|iPhone|iPad/.test(navigator.platform)));
     if (t?.on !== "key") return;
     e.preventDefault();
     push(live, t);

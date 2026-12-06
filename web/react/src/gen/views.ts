@@ -31,9 +31,10 @@ import { sidebar } from "../kinds/sidebar.ts";
 import { stat } from "../kinds/stat.ts";
 import { steps } from "../kinds/steps.ts";
 import { table } from "../kinds/table.ts";
+import { terminal } from "../kinds/terminal.ts";
 import { text } from "../kinds/text.ts";
 import { timeline } from "../kinds/timeline.ts";
 import { tool } from "../kinds/tool.ts";
 import { web } from "../kinds/web.ts";
 
-export const views: Views = { button, card, chips, choice, composer, config, diagram, diff, editor, form, gauge, hero, images, import: import_, list, media, message, modal, nav, pages, prose, row, run, scene, screen, secret, section, sheet, sidebar, stat, steps, table, text, timeline, tool, web };
+export const views: Views = { button, card, chips, choice, composer, config, diagram, diff, editor, form, gauge, hero, images, import: import_, list, media, message, modal, nav, pages, prose, row, run, scene, screen, secret, section, sheet, sidebar, stat, steps, table, terminal, text, timeline, tool, web };

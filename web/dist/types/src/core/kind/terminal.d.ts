@@ -1,4 +1,4 @@
-import type { Fallback, Op, TermColour, TermEvent, TermRow, TermSize, Terminal } from "../../gen/types.ts";
+import type { Fallback, Op, TermColour, TermEvent, TermRow, TermRun, TermSize, Terminal } from "../../gen/types.ts";
 export type PaintOp = Extract<Op, {
     op: "paint";
 }>;
@@ -36,3 +36,13 @@ export declare function batch(events: TermEvent[]): TermEvent[];
 export declare function copied(rows: TermRow[], from: TermAt, to: TermAt): string;
 export declare const outbox: () => TermOutbox;
 export declare function post(box: TermOutbox, input: TermOutboxIn): TermEvent[] | undefined;
+export declare const SETTLE_MS = 300;
+export declare function pressed(e: {
+    key: string;
+    ctrlKey: boolean;
+    altKey: boolean;
+    shiftKey: boolean;
+    metaKey: boolean;
+}, apple: boolean): Press;
+export declare function pen(r: TermRun): Record<string, string>;
+export declare const face: (r: TermRun) => string;
