@@ -30,6 +30,14 @@ bounded (one point before the window kept; with no window, halved at 20,000 poin
 highest), and `diff` sends the change as `points` (stream.md). `Plot::drawn` (and its TS and Swift ports) gives every
 renderer the ranges, ticks, the points to join and the readouts.
 
+A `gauge` is one `value` from 0 to 100 on a face, with its number, named `marks` (each a `label` and the value `at`
+which it starts, rising, at most five) and up to three `sides`, small gauges each with a `label`, its own `value`, the
+figure it shows (`text`) and a quiet `sub` line. The current mark is the highest one the value has reached; every
+client works it out (`Gauge::mark`). With no `value` the face is empty, the number a dash and the `empty` text stands
+where the marks would. `Built::check` refuses a value or mark over 100, marks that do not rise, an empty label and
+more than five marks or three sides. Its face is the `gauge` finish (`docs/architecture/gauge/`). A client with no
+gauge view draws the title over the reading and each side's.
+
 A `terminal` is a live screen its source keeps (`docs/architecture/terminal/`): `rows`, top down, each a list of runs
 of one pen (`fg`, `bg`, `bold`, `italic`, `underline`, `inverse`, a `link`, and `cells` when its width is not one cell
 a character), `cols` wide, a `cursor` (`row`, `col`, `shape`, `hidden`), a `title` (its accessible name), and the

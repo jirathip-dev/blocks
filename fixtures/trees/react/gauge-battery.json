@@ -1,0 +1,9 @@
+{
+  "kind": "gauge",
+  "id": "battery",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Battery",
+  "children": []
+}

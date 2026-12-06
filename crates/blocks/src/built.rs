@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{linkable, Block, Boxplot, Fallback, Fields, Plot, Screen, Steps, Table, Tap, Terminal};
+use crate::kind::{linkable, Block, Boxplot, Fallback, Fields, Gauge, Plot, Screen, Steps, Table, Tap, Terminal};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -107,6 +107,10 @@ fn plain(o: &Fields) -> Fallback {
     let boxplot = (kind(o) == "boxplot").then(|| serde_json::from_value::<Boxplot>(Value::Object(o.clone())).ok());
     if let Some(b) = boxplot.flatten() {
         return b.fallback();
+    }
+    let gauge = (kind(o) == "gauge").then(|| serde_json::from_value::<Gauge>(Value::Object(o.clone())).ok());
+    if let Some(g) = gauge.flatten() {
+        return g.fallback();
     }
     let terminal = (kind(o) == "terminal").then(|| serde_json::from_value::<Terminal>(Value::Object(o.clone())).ok());
     if let Some(t) = terminal.flatten() {
@@ -329,6 +333,7 @@ impl Walk<'_> {
                     Block::Chart(c) => c.unfit(),
                     Block::Plot(p) => p.unfit(),
                     Block::Boxplot(b) => b.unfit(),
+                    Block::Gauge(g) => g.unfit(),
                     Block::Terminal(t) => t.unfit(),
                     Block::Section(s) if s.fold.is_some() && s.header.as_deref().is_none_or(str::is_empty) => {
                         Some("fold is set on a section with no header to tap".into())

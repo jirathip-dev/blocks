@@ -39,6 +39,11 @@
       "button",
       "surface"
     ],
+    "gauge": [
+      "gauge",
+      "surface",
+      "title-label"
+    ],
     "glance": [
       "title-label"
     ],

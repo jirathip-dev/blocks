@@ -375,11 +375,11 @@ fn every_golden_parses_with_no_fault() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-const KINDS: [&str; 44] = [
+const KINDS: [&str; 45] = [
     "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
     "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "prose",
     "hero", "media", "nav", "island", "lines", "steps", "table", "chart", "toast", "pages", "timeline", "import",
-    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal",
+    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal", "gauge",
 ];
 
 #[test]
@@ -445,7 +445,7 @@ fn check_finds_each_fault() {
             {"type": "row", "id": "a", "title": "two"},
             {"type": "row", "id": "b", "title": 3},
             {"type": "text", "id": "", "markdown": "x", "show": {"get": "nope"}},
-            {"type": "gauge", "id": "g"},
+            {"type": "dial", "id": "g"},
             {"type": "herd", "id": "h"},
             {"type": "island", "name": "x-map", "fallback": {"title": ""}},
             {"type": "form", "id": "f", "fields": [{"type": "text", "name": "email"}]}
@@ -466,7 +466,7 @@ fn check_finds_each_fault() {
         },
         Fault::Unnamed { kind: s("text") },
         Fault::Unnamed { kind: s("island") },
-        Fault::Unknown { kind: s("gauge") },
+        Fault::Unknown { kind: s("dial") },
         Fault::Extra {
             kind: s("row"),
             field: s("colour"),
@@ -731,10 +731,10 @@ fn every_kind_has_a_stress_row_and_each_variant_is_its_file_and_valid() {
 #[test]
 fn a_kind_with_no_stress_row_or_no_why_fails_the_table_check() {
     let table = read(&root().join("fixtures/stress/table.json"));
-    let kinds: Vec<&str> = Block::KINDS.iter().copied().chain(["gauge"]).collect();
+    let kinds: Vec<&str> = Block::KINDS.iter().copied().chain(["dial"]).collect();
     assert_eq!(
         stress_rows(&table, &kinds),
-        Err("gauge: no row in fixtures/stress/table.json".into())
+        Err("dial: no row in fixtures/stress/table.json".into())
     );
     let mut quiet = table.clone();
     quiet["secret"].as_object_mut().unwrap().remove("why");

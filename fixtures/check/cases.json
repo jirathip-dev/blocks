@@ -33,7 +33,7 @@
       },
       {
         "fault": "unknown",
-        "kind": "gauge"
+        "kind": "dial"
       },
       {
         "fault": "bare",
@@ -87,7 +87,7 @@
         },
         {
           "id": "g",
-          "type": "gauge"
+          "type": "dial"
         },
         {
           "id": "h",
@@ -362,7 +362,7 @@
       },
       {
         "fault": "unknown",
-        "kind": "gauge"
+        "kind": "dial"
       },
       {
         "fault": "bare",
@@ -386,7 +386,7 @@
           "type": "herd"
         },
         {
-          "type": "gauge"
+          "type": "dial"
         },
         {
           "id": "i",
@@ -1609,6 +1609,92 @@
       ],
       "id": "signup",
       "type": "form"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/gauge-battery.json",
+    "screen": {
+      "id": "battery",
+      "title": "Battery",
+      "type": "gauge",
+      "value": 40
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/gauge-none.json",
+    "screen": {
+      "empty": "Allow Apple Health to see your readiness",
+      "id": "none",
+      "marks": [
+        {
+          "at": 0,
+          "label": "REST"
+        },
+        {
+          "at": 40,
+          "label": "TRAIN"
+        },
+        {
+          "at": 75,
+          "label": "SEND"
+        }
+      ],
+      "sides": [
+        {
+          "label": "HRV",
+          "text": "58 ms",
+          "value": 64
+        },
+        {
+          "label": "Sleep",
+          "text": "Not worn"
+        }
+      ],
+      "title": "Readiness",
+      "type": "gauge"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/gauge.json",
+    "screen": {
+      "id": "ready",
+      "marks": [
+        {
+          "at": 0,
+          "label": "REST"
+        },
+        {
+          "at": 40,
+          "label": "TRAIN"
+        },
+        {
+          "at": 75,
+          "label": "SEND"
+        }
+      ],
+      "sides": [
+        {
+          "label": "HRV",
+          "sub": "+6",
+          "text": "64 ms",
+          "value": 72
+        },
+        {
+          "label": "Sleep",
+          "sub": "92%",
+          "text": "7h 40",
+          "value": 86
+        }
+      ],
+      "title": "Send-o-meter",
+      "type": "gauge",
+      "value": 82
     }
   },
   {
@@ -11570,6 +11656,89 @@
           "title": "Builds",
           "type": "glance",
           "value": "4 running"
+        },
+        {
+          "fallback": {
+            "subtitle": "82, SEND · HRV 64 ms, +6 · Sleep 7h 40, 92%",
+            "title": "Send-o-meter"
+          },
+          "id": "ready",
+          "marks": [
+            {
+              "at": 0,
+              "label": "REST"
+            },
+            {
+              "at": 40,
+              "label": "TRAIN"
+            },
+            {
+              "at": 75,
+              "label": "SEND"
+            }
+          ],
+          "sides": [
+            {
+              "label": "HRV",
+              "sub": "+6",
+              "text": "64 ms",
+              "value": 72
+            },
+            {
+              "label": "Sleep",
+              "sub": "92%",
+              "text": "7h 40",
+              "value": 86
+            }
+          ],
+          "title": "Send-o-meter",
+          "type": "gauge",
+          "value": 82
+        },
+        {
+          "fallback": {
+            "subtitle": "40",
+            "title": "Battery"
+          },
+          "id": "battery",
+          "title": "Battery",
+          "type": "gauge",
+          "value": 40
+        },
+        {
+          "empty": "Allow Apple Health to see your readiness",
+          "fallback": {
+            "subtitle": "Allow Apple Health to see your readiness · HRV 58 ms · Sleep Not worn",
+            "title": "Readiness"
+          },
+          "id": "none",
+          "marks": [
+            {
+              "at": 0,
+              "label": "REST"
+            },
+            {
+              "at": 40,
+              "label": "TRAIN"
+            },
+            {
+              "at": 75,
+              "label": "SEND"
+            }
+          ],
+          "sides": [
+            {
+              "label": "HRV",
+              "text": "58 ms",
+              "value": 64
+            },
+            {
+              "label": "Sleep",
+              "text": "Not worn"
+            }
+          ],
+          "title": "Readiness",
+          "type": "gauge"
         },
         {
           "cols": 60,

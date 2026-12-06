@@ -1,0 +1,9 @@
+{
+  "kind": "gauge",
+  "id": "none",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Readiness",
+  "children": []
+}

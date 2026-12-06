@@ -36,9 +36,9 @@ test("each bad fixture fires its probe and no other in WebKit, its fixed one (ru
   deepStrictEqual([...draw, ...sheets].sort(), probes.sort());
   const own = (n, ext) => (existsSync(join(bad, "render", `${n}.${ext}`)) ? [join(bad, "render", `${n}.${ext}`)] : []);
   const runs = [
-    ...draw.map((n) => ({ ...RUN, name: n, screen: join(bad, "render", `${n}.json`), css: own(n, "css"), scripts: own(n, "js"), kinds: ["gauge"] })),
+    ...draw.map((n) => ({ ...RUN, name: n, screen: join(bad, "render", `${n}.json`), css: own(n, "css"), scripts: own(n, "js"), kinds: ["dial"] })),
     ...sheets.map((n) => ({ ...RUN, name: n, screen: join(blocks, "text.json"), css: [join(bad, "css", `${n}.css`)] })),
-    ...draw.map((n) => ({ ...RUN, name: `fixed/${n}`, screen: join(fixed, "render", `${n}.json`), kinds: ["gauge"] })),
+    ...draw.map((n) => ({ ...RUN, name: `fixed/${n}`, screen: join(fixed, "render", `${n}.json`), kinds: ["dial"] })),
     ...sheets.map((n) => ({ ...RUN, name: `fixed/${n}`, screen: join(blocks, "text.json"), css: [join(fixed, "css", `${n}.css`)] })),
   ];
   deepStrictEqual(readdirSync(join(fixed, "render")).length + readdirSync(join(fixed, "css")).length, draw.length + sheets.length);
@@ -52,12 +52,12 @@ test("each bad fixture fires its probe and no other in WebKit, its fixed one (ru
   deepStrictEqual(seen.filter((s) => tree.includes(s.rule)).map((s) => ({ rule: s.rule, run: s.run, at: s.at })), snap, "blocks-snap's test holds SwiftUI to the same file");
 });
 
-test("a plan's script registers an app kind's view on window.blocksApps: the gauge draws natively and render/tree is quiet", () => {
-  const script = join(out, "gauge.js");
-  writeFileSync(script, 'window.blocksApps = { gauge: (b) => Object.assign(document.createElement("div"), { textContent: b.title }) };');
-  const seen = plan("gauge", [{ ...RUN, name: "gauge", screen: join(bad, "render", "tree.json"), kinds: ["gauge"], scripts: [script] }]);
+test("a plan's script registers an app kind's view on window.blocksApps: the dial draws natively and render/tree is quiet", () => {
+  const script = join(out, "dial.js");
+  writeFileSync(script, 'window.blocksApps = { dial: (b) => Object.assign(document.createElement("div"), { textContent: b.title }) };');
+  const seen = plan("dial", [{ ...RUN, name: "dial", screen: join(bad, "render", "tree.json"), kinds: ["dial"], scripts: [script] }]);
   deepStrictEqual(seen, []);
-  strictEqual(JSON.parse(readFileSync(join(out, "gauge", "gauge", "tree.tree.json"), "utf8")).children[0].drawn, "native");
+  strictEqual(JSON.parse(readFileSync(join(out, "dial", "dial", "tree.tree.json"), "utf8")).children[0].drawn, "native");
 });
 
 test("the fixtures/blocks files draw in one --plan launch, each run's PNG, tree and report in its own folder", () => {

@@ -35,7 +35,7 @@
                   "id": "l",
                   "rows": [
                     {
-                      "type": "gauge",
+                      "type": "dial",
                       "id": "a",
                       "title": "A",
                       "fallback": {
@@ -91,7 +91,7 @@
           "id": "l",
           "rows": [
             {
-              "type": "gauge",
+              "type": "dial",
               "id": "a",
               "title": "A2",
               "fallback": {

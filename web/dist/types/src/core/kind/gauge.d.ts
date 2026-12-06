@@ -1,0 +1,10 @@
+import type { Fallback, Gauge, GaugeMark, GaugeSide } from "../../gen/types.ts";
+export declare const gaugeEmpty: (g: Gauge) => string;
+export declare const gaugeNumber: (g: Gauge) => string;
+export declare const gaugeFraction: (v: number | null | undefined) => number | null;
+export declare function gaugeMark(g: Gauge): GaugeMark | null;
+export declare function gaugeReading(g: Gauge): string | null;
+export declare const sideFigure: (s: GaugeSide) => string;
+export declare const sideReading: (s: GaugeSide) => string;
+export declare function gaugeFallback(g: Gauge): Fallback;
+export declare function dialAttrs(name: string, value: number | null | undefined, says: string): Record<string, string>;

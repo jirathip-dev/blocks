@@ -3,6 +3,9 @@ use std::path::{Path, PathBuf};
 use blocks::Built;
 use serde_json::{json, Value};
 
+#[path = "check/gauge.rs"]
+mod gauge;
+
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
@@ -50,7 +53,7 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                 {"type": "row", "id": "a", "title": "two"},
                 {"type": "row", "id": "b", "title": 3},
                 {"type": "text", "id": "", "markdown": "x", "show": {"get": "nope"}},
-                {"type": "gauge", "id": "g"},
+                {"type": "dial", "id": "g"},
                 {"type": "herd", "id": "h"},
                 {"type": "island", "name": "x-map", "fallback": {"title": ""}},
                 {"type": "form", "id": "f", "fields": [{"type": "text", "name": "email"}]}
@@ -88,7 +91,7 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
             "app-kinds",
             json!({"type": "screen", "id": "s", "blocks": [
                 {"type": "herd", "id": "h", "fallback": {"title": "Herd"}},
-                {"type": "gauge"},
+                {"type": "dial"},
                 {"type": "island", "id": "i", "name": "map"},
                 {"type": "island", "id": "j", "name": "map", "fallback": {"title": "Map"}}
             ]}),

@@ -49,13 +49,14 @@ var hooks = {
   heat: { variant: null, parts: ["title"] },
   plot: { variant: null, parts: ["title"] },
   glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
+  gauge: { variant: null, parts: ["title", "value"] },
   terminal: { variant: null, parts: ["title"] }
 };
 var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
 var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
-var finishes = ["surface", "tint", "button", "mark", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
+var finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
 
 // src/gen/schemes.ts
 var defaultPair = {
@@ -667,6 +668,7 @@ var boxplot = (fields) => ({ type: "boxplot", ...fields });
 var heat = (fields) => ({ type: "heat", ...fields });
 var plot = (fields) => ({ type: "plot", ...fields });
 var glance = (fields) => ({ type: "glance", ...fields });
+var gauge = (fields) => ({ type: "gauge", ...fields });
 var terminal = (fields) => ({ type: "terminal", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
@@ -974,6 +976,28 @@ function boxFallback(p) {
   return f;
 }
 
+// src/core/kind/gauge.ts
+var clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+var has = (v) => typeof v === "number";
+var gaugeEmpty = (g) => g.empty || "No data yet";
+var gaugeNumber = (g) => has(g.value) ? String(clamp(g.value)) : "\u2013";
+function gaugeMark(g) {
+  const v = g.value;
+  if (!has(v)) return null;
+  return (g.marks ?? []).reduce((on, m) => m.at <= v && (!on || m.at > on.at) ? m : on, null);
+}
+function gaugeReading(g) {
+  if (!has(g.value)) return null;
+  const m = gaugeMark(g);
+  return m ? `${gaugeNumber(g)}, ${m.label}` : gaugeNumber(g);
+}
+var sideFigure = (s) => s.text ?? (has(s.value) ? String(clamp(s.value)) : "\u2013");
+var sideReading = (s) => s.sub ? `${sideFigure(s)}, ${s.sub}` : sideFigure(s);
+function gaugeFallback(g) {
+  const sides = (g.sides ?? []).map((s) => `${s.label} ${sideReading(s)}`);
+  return { title: g.title, subtitle: [gaugeReading(g) ?? gaugeEmpty(g), ...sides].join(" \xB7 ") };
+}
+
 // src/core/kind/table.ts
 var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
@@ -1001,6 +1025,7 @@ var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var isTable = (o) => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
 var isPlot = (o) => o["type"] === "plot" && typeof o["title"] === "string" && Array.isArray(o["series"]);
 var isBoxplot = (o) => o["type"] === "boxplot" && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
+var isGauge = (o) => o["type"] === "gauge" && typeof o["title"] === "string";
 var text3 = (o, k) => typeof o[k] === "string" && o[k] !== "" ? o[k] : void 0;
 function tabled(t) {
   const rows = t.rows.filter((r) => !r.group).map((r) => worked(t, r));
@@ -1015,6 +1040,7 @@ function plain2(o, kind) {
   if (isTable(o)) return tabled(o);
   if (isPlot(o)) return fallback(o);
   if (isBoxplot(o)) return boxFallback(o);
+  if (isGauge(o)) return gaugeFallback(o);
   if (isTerminal(o)) return fallback2(o);
   const subtitle = text3(o, "subtitle");
   const f = { title: NAMED.map((k) => text3(o, k)).find((t) => t !== void 0) ?? kind };
@@ -1069,6 +1095,7 @@ var kinds = {
   "diff": "Diff",
   "editor": "Editor",
   "form": "Form",
+  "gauge": "Gauge",
   "glance": "Glance",
   "heat": "Heat",
   "hero": "Hero",
@@ -1290,6 +1317,7 @@ var defs = {
             "heat",
             "plot",
             "glance",
+            "gauge",
             "terminal"
           ]
         },
@@ -1961,6 +1989,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "glance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Gauge",
+        "properties": {
+          "type": {
+            "const": "gauge",
             "type": "string"
           }
         },
@@ -3910,6 +3951,114 @@ var defs = {
     },
     "required": [
       "fields"
+    ],
+    "type": "object"
+  },
+  "Gauge": {
+    "additionalProperties": true,
+    "properties": {
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "marks": {
+        "items": {
+          "$ref": "#/$defs/GaugeMark"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sides": {
+        "items": {
+          "$ref": "#/$defs/GaugeSide"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "value": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "GaugeMark": {
+    "properties": {
+      "at": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "at"
+    ],
+    "type": "object"
+  },
+  "GaugeSide": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
     ],
     "type": "object"
   },
@@ -10369,6 +10518,7 @@ export {
   form,
   gate,
   gated,
+  gauge,
   glance,
   glyph,
   heat,

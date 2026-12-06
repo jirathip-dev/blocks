@@ -143,6 +143,7 @@ public enum Finish: String, Sendable, CaseIterable {
     case tint = "tint"
     case button = "button"
     case mark = "mark"
+    case gauge = "gauge"
     case kindLabel = "kind-label"
     case headerLabel = "header-label"
     case groupLabel = "group-label"

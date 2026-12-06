@@ -246,6 +246,7 @@
               "heat",
               "plot",
               "glance",
+              "gauge",
               "terminal"
             ]
           },
@@ -923,6 +924,19 @@
           "properties": {
             "type": {
               "const": "glance",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Gauge",
+          "properties": {
+            "type": {
+              "const": "gauge",
               "type": "string"
             }
           },
@@ -3094,6 +3108,120 @@
       "required": [
         "k",
         "rev"
+      ],
+      "type": "object"
+    },
+    "Gauge": {
+      "additionalProperties": true,
+      "description": "One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.",
+      "properties": {
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "marks": {
+          "items": {
+            "$ref": "#/$defs/GaugeMark"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sides": {
+          "items": {
+            "$ref": "#/$defs/GaugeSide"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "value": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "GaugeMark": {
+      "description": "A named point on the scale, 0 to 100: the value reaches it at `at`.",
+      "properties": {
+        "at": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "at"
+      ],
+      "type": "object"
+    },
+    "GaugeSide": {
+      "description": "A small gauge beside the main one: how full its face is, 0 to 100, and the figure it shows.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "sub": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
       ],
       "type": "object"
     },

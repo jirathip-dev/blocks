@@ -199,10 +199,11 @@ public enum Block: Codable, Equatable, Sendable {
     case heat(Heat)
     case plot(Plot)
     case glance(Glance)
+    case gauge(Gauge)
     case terminal(Terminal)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "sidebar", "boxplot", "heat", "plot", "glance", "terminal"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "sidebar", "boxplot", "heat", "plot", "glance", "gauge", "terminal"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -251,6 +252,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "heat": self = try (try? Heat(from: decoder)).map(Self.heat) ?? .appBlock(JSONValue(from: decoder))
         case "plot": self = try (try? Plot(from: decoder)).map(Self.plot) ?? .appBlock(JSONValue(from: decoder))
         case "glance": self = try (try? Glance(from: decoder)).map(Self.glance) ?? .appBlock(JSONValue(from: decoder))
+        case "gauge": self = try (try? Gauge(from: decoder)).map(Self.gauge) ?? .appBlock(JSONValue(from: decoder))
         case "terminal": self = try (try? Terminal(from: decoder)).map(Self.terminal) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
@@ -301,6 +303,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .heat(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("heat", forKey: .tag)
         case .plot(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("plot", forKey: .tag)
         case .glance(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("glance", forKey: .tag)
+        case .gauge(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("gauge", forKey: .tag)
         case .terminal(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("terminal", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
@@ -1158,6 +1161,50 @@ public struct Form: Codable, Equatable, Sendable {
         self.more = more
         self.show = show
         self.submit = submit
+    }
+}
+
+public struct Gauge: Codable, Equatable, Sendable {
+    public var empty: String?
+    public var id: String?
+    public var marks: [GaugeMark]?
+    public var show: Expr?
+    public var sides: [GaugeSide]?
+    public var title: String
+    public var value: UInt8?
+
+    public init(empty: String? = nil, id: String? = nil, marks: [GaugeMark]? = nil, show: Expr? = nil, sides: [GaugeSide]? = nil, title: String, value: UInt8? = nil) {
+        self.empty = empty
+        self.id = id
+        self.marks = marks
+        self.show = show
+        self.sides = sides
+        self.title = title
+        self.value = value
+    }
+}
+
+public struct GaugeMark: Codable, Equatable, Sendable {
+    public var at: UInt8
+    public var label: String
+
+    public init(at: UInt8, label: String) {
+        self.at = at
+        self.label = label
+    }
+}
+
+public struct GaugeSide: Codable, Equatable, Sendable {
+    public var label: String
+    public var sub: String?
+    public var text: String?
+    public var value: UInt8?
+
+    public init(label: String, sub: String? = nil, text: String? = nil, value: UInt8? = nil) {
+        self.label = label
+        self.sub = sub
+        self.text = text
+        self.value = value
     }
 }
 

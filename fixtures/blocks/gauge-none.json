@@ -1,0 +1,31 @@
+{
+  "type": "gauge",
+  "id": "none",
+  "title": "Readiness",
+  "marks": [
+    {
+      "label": "REST",
+      "at": 0
+    },
+    {
+      "label": "TRAIN",
+      "at": 40
+    },
+    {
+      "label": "SEND",
+      "at": 75
+    }
+  ],
+  "sides": [
+    {
+      "label": "HRV",
+      "value": 64,
+      "text": "58 ms"
+    },
+    {
+      "label": "Sleep",
+      "text": "Not worn"
+    }
+  ],
+  "empty": "Allow Apple Health to see your readiness"
+}

@@ -46,6 +46,7 @@ export const hooks: Record<Kind, Hook> = {
     heat: { variant: null, parts: ["title"] },
     plot: { variant: null, parts: ["title"] },
     glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
+    gauge: { variant: null, parts: ["title", "value"] },
     terminal: { variant: null, parts: ["title"] },
 };
 
@@ -57,4 +58,4 @@ export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks"
 
 export const walked = ["blocks", "rows", "buttons", "rounds", "lanes"] as const;
 
-export const finishes = ["surface", "tint", "button", "mark", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"] as const;
+export const finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"] as const;

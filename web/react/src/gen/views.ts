@@ -9,6 +9,7 @@ import { diagram } from "../kinds/diagram.ts";
 import { diff } from "../kinds/diff.ts";
 import { editor } from "../kinds/editor.ts";
 import { form } from "../kinds/form.ts";
+import { gauge } from "../kinds/gauge.ts";
 import { hero } from "../kinds/hero.ts";
 import { images } from "../kinds/images.ts";
 import { import_ } from "../kinds/import.ts";
@@ -35,4 +36,4 @@ import { timeline } from "../kinds/timeline.ts";
 import { tool } from "../kinds/tool.ts";
 import { web } from "../kinds/web.ts";
 
-export const views: Views = { button, card, chips, choice, composer, config, diagram, diff, editor, form, hero, images, import: import_, list, media, message, modal, nav, pages, prose, row, run, scene, screen, secret, section, sheet, sidebar, stat, steps, table, text, timeline, tool, web };
+export const views: Views = { button, card, chips, choice, composer, config, diagram, diff, editor, form, gauge, hero, images, import: import_, list, media, message, modal, nav, pages, prose, row, run, scene, screen, secret, section, sheet, sidebar, stat, steps, table, text, timeline, tool, web };

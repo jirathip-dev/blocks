@@ -66,9 +66,9 @@ final class RenderTests: XCTestCase {
     }
 
     func testAnUnknownKindDrawsNothingWhenTheAppSaysSo() throws {
-        let gauge = try block(#"{"type": "section", "blocks": [{"type": "gauge", "fallback": {"title": "3 pinned"}}]}"#)
-        XCTAssertGreaterThan(height(BlocksView(gauge, source: .core)), 40, "the fallback row by default")
-        XCTAssertEqual(height(BlocksView(gauge, source: .core).appBlocks(try AppBlocks([:], unknown: .nothing))), 0)
+        let dial = try block(#"{"type": "section", "blocks": [{"type": "dial", "fallback": {"title": "3 pinned"}}]}"#)
+        XCTAssertGreaterThan(height(BlocksView(dial, source: .core)), 40, "the fallback row by default")
+        XCTAssertEqual(height(BlocksView(dial, source: .core).appBlocks(try AppBlocks([:], unknown: .nothing))), 0)
     }
 
     func testAScreenDrawsItsTitleUnlessTheAppTurnsItOff() throws {

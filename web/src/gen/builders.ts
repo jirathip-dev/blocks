@@ -1,4 +1,4 @@
-import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Prose, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
+import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Prose, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
 
 export type Of<K extends Kind> = Extract<Block, { type: K }>;
 
@@ -45,6 +45,7 @@ export const boxplot = (fields: Boxplot): Of<"boxplot"> => ({ type: "boxplot", .
 export const heat = (fields: Heat): Of<"heat"> => ({ type: "heat", ...fields });
 export const plot = (fields: Plot): Of<"plot"> => ({ type: "plot", ...fields });
 export const glance = (fields: Glance): Of<"glance"> => ({ type: "glance", ...fields });
+export const gauge = (fields: Gauge): Of<"gauge"> => ({ type: "gauge", ...fields });
 export const terminal = (fields: Terminal): Of<"terminal"> => ({ type: "terminal", ...fields });
 
 export const expr = {

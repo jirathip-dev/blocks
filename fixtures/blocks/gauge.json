@@ -1,0 +1,34 @@
+{
+  "type": "gauge",
+  "id": "ready",
+  "title": "Send-o-meter",
+  "value": 82,
+  "marks": [
+    {
+      "label": "REST",
+      "at": 0
+    },
+    {
+      "label": "TRAIN",
+      "at": 40
+    },
+    {
+      "label": "SEND",
+      "at": 75
+    }
+  ],
+  "sides": [
+    {
+      "label": "HRV",
+      "value": 72,
+      "text": "64 ms",
+      "sub": "+6"
+    },
+    {
+      "label": "Sleep",
+      "value": 86,
+      "text": "7h 40",
+      "sub": "92%"
+    }
+  ]
+}

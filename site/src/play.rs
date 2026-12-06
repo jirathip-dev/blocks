@@ -13,7 +13,7 @@ macro_rules! core {
     };
 }
 
-const CRATE: [(&str, &str); 15] = [
+const CRATE: [(&str, &str); 16] = [
     core!("chart"),
     core!("import"),
     core!("lines"),
@@ -28,6 +28,7 @@ const CRATE: [(&str, &str); 15] = [
     core!("plot"),
     core!("boxplot"),
     core!("glance"),
+    core!("gauge"),
     core!("terminal"),
 ];
 

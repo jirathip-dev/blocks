@@ -143,6 +143,8 @@ export type Block = ({
 } & Plot) | ({
     type: "glance";
 } & Glance) | ({
+    type: "gauge";
+} & Gauge) | ({
     type: "terminal";
 } & Terminal) | (AppBlock & {
     [key: string]: unknown;
@@ -461,6 +463,25 @@ export type Form = {
     more?: string | null;
     show?: Expr | null;
     submit?: Submit | null;
+};
+export type Gauge = {
+    empty?: string | null;
+    id?: string | null;
+    marks?: GaugeMark[] | null;
+    show?: Expr | null;
+    sides?: GaugeSide[] | null;
+    title: string;
+    value?: number | null;
+};
+export type GaugeMark = {
+    at: number;
+    label: string;
+};
+export type GaugeSide = {
+    label: string;
+    sub?: string | null;
+    text?: string | null;
+    value?: number | null;
 };
 export type Gesture = {
     action: string;
@@ -1664,4 +1685,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance" | "terminal";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal";

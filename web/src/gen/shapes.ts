@@ -15,6 +15,7 @@ export const kinds: Record<string, string> = {
   "diff": "Diff",
   "editor": "Editor",
   "form": "Form",
+  "gauge": "Gauge",
   "glance": "Glance",
   "heat": "Heat",
   "hero": "Hero",
@@ -237,6 +238,7 @@ export const defs: Record<string, Shape> = {
             "heat",
             "plot",
             "glance",
+            "gauge",
             "terminal"
           ]
         },
@@ -908,6 +910,19 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "glance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Gauge",
+        "properties": {
+          "type": {
+            "const": "gauge",
             "type": "string"
           }
         },
@@ -2857,6 +2872,114 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "fields"
+    ],
+    "type": "object"
+  },
+  "Gauge": {
+    "additionalProperties": true,
+    "properties": {
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "marks": {
+        "items": {
+          "$ref": "#/$defs/GaugeMark"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sides": {
+        "items": {
+          "$ref": "#/$defs/GaugeSide"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "value": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "GaugeMark": {
+    "properties": {
+      "at": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "at"
+    ],
+    "type": "object"
+  },
+  "GaugeSide": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
     ],
     "type": "object"
   },

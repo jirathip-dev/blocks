@@ -1240,7 +1240,7 @@ var node = (b, id) => {
 };
 function chart(source) {
   const order2 = [], spine = [], parsed2 = [], edges = [];
-  const names2 = /* @__PURE__ */ new Map(), row5 = /* @__PURE__ */ new Map(), side = /* @__PURE__ */ new Map(), optional = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Map(), row5 = /* @__PURE__ */ new Map(), side2 = /* @__PURE__ */ new Map(), optional = /* @__PURE__ */ new Set();
   const add = (id2) => void (id2 !== "[*]" && !order2.includes(id2) && order2.push(id2));
   for (const line2 of source.split("\n").map((l) => l.trim())) {
     const [, label2, id2] = /^state\s+"([^"]+)"\s+as\s+(\w+)$/.exec(line2) ?? [];
@@ -1269,7 +1269,7 @@ function chart(source) {
   let id = parsed2.find((e) => e.from === "[*]")?.into ?? order2[0];
   while (id !== void 0 && !spine.includes(id)) {
     row5.set(id, spine.length);
-    side.set(id, 0);
+    side2.set(id, 0);
     spine.push(id);
     id = next.get(id);
   }
@@ -1277,29 +1277,29 @@ function chart(source) {
     const a = spine.indexOf(e.from), z = spine.indexOf(e.into);
     if (a >= 0 && z > a + 1) spine.slice(a + 1, z).forEach((s) => optional.add(s));
   }
-  for (const id2 of order2.filter((o) => !side.has(o))) {
-    const touching = parsed2.flatMap((e) => e.from === id2 ? [e.into] : e.into === id2 ? [e.from] : []).filter((n) => side.get(n) === 0);
+  for (const id2 of order2.filter((o) => !side2.has(o))) {
+    const touching = parsed2.flatMap((e) => e.from === id2 ? [e.into] : e.into === id2 ? [e.from] : []).filter((n) => side2.get(n) === 0);
     const before2 = parsed2.filter((e) => e.into === id2 && row5.has(e.from)).map((e) => e.from);
     let column2 = 1, place3 = 0;
     if (touching.length) {
       place3 = Math.min(...touching.map((n) => row5.get(n) ?? 0));
-      column2 = parsed2.some((e) => e.from === id2 && side.get(e.into) === 0) ? 1 : -1;
+      column2 = parsed2.some((e) => e.from === id2 && side2.get(e.into) === 0) ? 1 : -1;
     } else if (before2.length) {
       place3 = Math.max(...before2.map((b) => row5.get(b) ?? 0)) + 1;
-      column2 = before2.map((b) => side.get(b)).find((s) => s !== 0) ?? 1;
+      column2 = before2.map((b) => side2.get(b)).find((s) => s !== 0) ?? 1;
     }
-    while ([...side].some(([k, s]) => s === column2 && row5.get(k) === place3)) place3 += 1;
+    while ([...side2].some(([k, s]) => s === column2 && row5.get(k) === place3)) place3 += 1;
     row5.set(id2, place3);
-    side.set(id2, column2);
+    side2.set(id2, column2);
   }
   for (const e of parsed2) {
     const a = row5.get(e.from), z = row5.get(e.into);
-    if (a === void 0 || z === void 0 || side.get(e.from) === 0 && side.get(e.into) === 0 && Math.abs(a - z) > 1) continue;
+    if (a === void 0 || z === void 0 || side2.get(e.from) === 0 && side2.get(e.into) === 0 && Math.abs(a - z) > 1) continue;
     const twin = edges.find((t) => t.from === e.into && t.into === e.from);
     if (twin) twin.both = true;
     else edges.push({ ...e });
   }
-  return { order: order2, names: names2, spine, row: row5, side, optional, edges, rows: Math.max(-1, ...row5.values()) + 1 };
+  return { order: order2, names: names2, spine, row: row5, side: side2, optional, edges, rows: Math.max(-1, ...row5.values()) + 1 };
 }
 var d = (pts) => `M${pts.map((p) => p.join(" ")).join("L")}`;
 var head = (tip, back) => {
@@ -1458,6 +1458,47 @@ function editor({ b, hooks: hooks4 }) {
   });
   const far = notes("ede far", (n) => n < first2 || n >= first2 + lines.length);
   return h("div", "ed", { ...hooks4, role: "button", tabIndex: 0, onClick: start2, onKeyDown: key3 }, ...rows2, ...far);
+}
+
+// src/core/kind/gauge.ts
+var clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+var has = (v) => typeof v === "number";
+var gaugeEmpty = (g) => g.empty || "No data yet";
+var gaugeNumber = (g) => has(g.value) ? String(clamp(g.value)) : "\u2013";
+var gaugeFraction = (v) => has(v) ? clamp(v) / 100 : null;
+function gaugeMark(g) {
+  const v = g.value;
+  if (!has(v)) return null;
+  return (g.marks ?? []).reduce((on, m) => m.at <= v && (!on || m.at > on.at) ? m : on, null);
+}
+function gaugeReading(g) {
+  if (!has(g.value)) return null;
+  const m = gaugeMark(g);
+  return m ? `${gaugeNumber(g)}, ${m.label}` : gaugeNumber(g);
+}
+var sideFigure = (s) => s.text ?? (has(s.value) ? String(clamp(s.value)) : "\u2013");
+var sideReading = (s) => s.sub ? `${sideFigure(s)}, ${s.sub}` : sideFigure(s);
+function dialAttrs(name, value3, says) {
+  const f = gaugeFraction(value3);
+  if (f === null) return { role: "img", "aria-label": `${name}, ${says}` };
+  return { role: "meter", "aria-label": name, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamp(value3 ?? 0)), "aria-valuetext": says };
+}
+
+// react/src/kinds/gauge.ts
+var dial = (tag, name, value3, says, face, ...kids3) => {
+  const f = gaugeFraction(value3);
+  return h(tag, "gd", { ...f === null ? {} : { style: { "--fraction": f } }, ...dialAttrs(name, value3, says) }, h("i", face, null), ...kids3);
+};
+var side = (s) => h("li", "", null, dial("span", s.label, s.value, sideReading(s), "gf as-gauge"), h("span", "gn", null, s.label), h("b", "", null, sideFigure(s)), s.sub ? h("span", "m", null, s.sub) : null);
+function gauge({ b, hooks: hooks4 }) {
+  const on = gaugeMark(b);
+  const marks = b.marks ?? [];
+  const mark = (m) => h("li", m === on ? "on" : "", { "aria-current": m === on ? "true" : void 0 }, m.label);
+  const markList = marks.length ? h("ol", "gk", null, ...marks.map(mark)) : null;
+  const below = b.value == null ? h("div", "ge", null, gaugeEmpty(b)) : markList;
+  const main = h("div", "gm", null, dial("div", b.title, b.value, gaugeReading(b) ?? gaugeEmpty(b), "gf as-gauge primary", h("b", "b-gauge__value", null, gaugeNumber(b))), below);
+  const sides = b.sides?.length ? h("ul", "gs", null, ...b.sides.map(side)) : null;
+  return h("div", "gg as-surface", hooks4, h("div", "gt b-gauge__title as-title-label", null, b.title), h("div", "gb", null, main, sides));
 }
 
 // react/src/kinds/hero.ts
@@ -2061,7 +2102,7 @@ var STEP = 16;
 var BIG = 64;
 var variant = (b) => b.variant === "alert" || b.variant === "tool" ? b.variant : "dialog";
 var fit = (v, lo, hi) => Math.round(Math.min(Math.max(v, lo), Math.max(lo, hi)));
-function clamp(p, vw, vh) {
+function clamp2(p, vw, vh) {
   const w = Math.min(p.w, vw - 2 * MIN.margin);
   const h3 = Math.min(p.h, vh - 2 * MIN.margin);
   const mx = Math.max(0, (vw - w) / 2 - MIN.margin);
@@ -2071,7 +2112,7 @@ function clamp(p, vw, vh) {
 var sized = (f, dw, dh) => {
   const w = fit(f.at.w + dw, MIN.w, f.vw - 2 * MIN.margin);
   const h3 = fit(f.at.h + dh, MIN.h, f.vh - 2 * MIN.margin);
-  return clamp({ x: f.at.x + (w - f.at.w) / 2, y: f.at.y + (h3 - f.at.h) / 2, w, h: h3 }, f.vw, f.vh);
+  return clamp2({ x: f.at.x + (w - f.at.w) / 2, y: f.at.y + (h3 - f.at.h) / 2, w, h: h3 }, f.vw, f.vh);
 };
 var gone = (f) => Math.min(f.at.h / 3, 120);
 var MOVES = [
@@ -2109,7 +2150,7 @@ var modal = {
   },
   candidate: (f, g, r) => {
     if (!modal.word(f, g)) return null;
-    if (g === "head") return clamp({ ...f.at, x: f.at.x + r.dx, y: f.at.y + r.dy }, f.vw, f.vh);
+    if (g === "head") return clamp2({ ...f.at, x: f.at.x + r.dx, y: f.at.y + r.dy }, f.vw, f.vh);
     if (g === "handle") return { ...f.at, x: 0, y: Math.max(0, Math.round(r.dy)) };
     return sized(f, r.dx, g === "corner" ? r.dy : 0);
   },
@@ -2117,7 +2158,7 @@ var modal = {
     if (!modal.word(f, g) || g === "handle") return null;
     const { dx, dy } = toward2(by);
     if (g === "edge" && dy !== 0) return null;
-    return g === "head" ? clamp({ ...from, x: from.x + dx, y: from.y + dy }, f.vw, f.vh) : sized({ ...f, at: from }, dx, dy);
+    return g === "head" ? clamp2({ ...from, x: from.x + dx, y: from.y + dy }, f.vw, f.vh) : sized({ ...f, at: from }, dx, dy);
   },
   steps: (f, g) => {
     if (!modal.word(f, g)) return [];
@@ -2213,7 +2254,7 @@ function fit2(s) {
     return draw(s, { ...s.place, x: 0, y: 0 });
   }
   const f = framing(s);
-  s.place = { ...clamp(f.at, f.vw, f.vh), ...s.v === "tool" ? {} : { w: s.place.w, h: s.place.h } };
+  s.place = { ...clamp2(f.at, f.vw, f.vh), ...s.v === "tool" ? {} : { w: s.place.w, h: s.place.h } };
   draw(s, s.place);
 }
 function fold(s, to) {
@@ -2395,6 +2436,7 @@ var kinds = {
   "diff": "Diff",
   "editor": "Editor",
   "form": "Form",
+  "gauge": "Gauge",
   "glance": "Glance",
   "heat": "Heat",
   "hero": "Hero",
@@ -4162,7 +4204,7 @@ function web({ b, hooks: hooks4 }) {
 }
 
 // react/src/gen/views.ts
-var views3 = { button, card, chips, choice, composer, config, diagram, diff, editor, form, hero, images, import: import_, list: list2, media: media2, message, modal: modal2, nav, pages, prose, row: row2, run, scene, screen, secret: secret2, section, sheet: modal2, sidebar, stat, steps, table: table2, text: text3, timeline: timeline2, tool, web };
+var views3 = { button, card, chips, choice, composer, config, diagram, diff, editor, form, gauge, hero, images, import: import_, list: list2, media: media2, message, modal: modal2, nav, pages, prose, row: row2, run, scene, screen, secret: secret2, section, sheet: modal2, sidebar, stat, steps, table: table2, text: text3, timeline: timeline2, tool, web };
 
 // react/src/island.ts
 import { createElement as createElement17, Suspense, useContext as useContext28, useLayoutEffect as useLayoutEffect11, useState as useState17 } from "react";

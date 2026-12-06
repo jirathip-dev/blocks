@@ -404,6 +404,13 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "trailing", ty: "GlanceSide", need: false, names: &["GlanceSide"], sends: false },
         Slot { name: "value", ty: "Shown", need: false, names: &["Shown"], sends: false },
     ] },
+    Card { kind: "gauge", about: "One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.", fields: &[
+        Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "empty", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "marks", ty: "GaugeMark[]", need: false, names: &["GaugeMark"], sends: false },
+        Slot { name: "sides", ty: "GaugeSide[]", need: false, names: &["GaugeSide"], sends: false },
+        Slot { name: "value", ty: "number", need: false, names: &[], sends: false },
+    ] },
     Card { kind: "terminal", about: "A live terminal", fields: &[
         Slot { name: "cols", ty: "number", need: true, names: &[], sends: false },
         Slot { name: "cursor", ty: "TermCursor", need: true, names: &["TermCursor"], sends: false },
@@ -438,6 +445,8 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "FileRef", input: "", line: "{id: string, name?: string, src?: string}", names: &[] },
     Part { name: "Fold", input: "", line: "{line: string, main?: FoldMain}", names: &["FoldMain"] },
     Part { name: "FoldMain", input: "", line: "{action: string, label: string, block?: string, value?: string, values?: {}}", names: &[] },
+    Part { name: "GaugeMark", input: "", line: "{at: number, label: string}", names: &[] },
+    Part { name: "GaugeSide", input: "", line: "{label: string, sub?: string, text?: string, value?: number}", names: &[] },
     Part { name: "Gesture", input: "", line: "{action: string, name: string}", names: &[] },
     Part { name: "GlanceBody", input: "", line: "{acts?: Act[], foot?: string, line?: string, rows?: GlanceRow[]}", names: &["Act", "GlanceRow"] },
     Part { name: "GlanceRow", input: "", line: "{title: string, figure?: Figure, subtitle?: string, tap?: Tap, tone?: Tone, value?: Shown}", names: &["Figure", "Shown", "Tap", "Tone"] },

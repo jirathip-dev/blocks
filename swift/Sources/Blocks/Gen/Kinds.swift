@@ -47,6 +47,7 @@ extension Block {
         case .heat(let b): ("heat", b.id)
         case .plot(let b): ("plot", b.id)
         case .glance(let b): ("glance", b.id)
+        case .gauge(let b): ("gauge", b.id)
         case .terminal(let b): ("terminal", b.id)
         case .appBlock(let b): (b.type, b.id)
         }

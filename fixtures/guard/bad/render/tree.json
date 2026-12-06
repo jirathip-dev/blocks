@@ -4,7 +4,7 @@
   "title": "Bad",
   "blocks": [
     {
-      "type": "gauge",
+      "type": "dial",
       "id": "g",
       "title": "Load"
     }

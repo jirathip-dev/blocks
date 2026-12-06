@@ -47,11 +47,16 @@ public struct StyledBlock { public let kind: String, id: String?, variant: Strin
 
 - The core CSS is in `@layer blocks`. An app's stylesheet is outside it, so its rule wins by the cascade.
 - A `BlockStyle` wraps the drawn content (padding, background, font, tint, shape); it cannot reach inside it.
-- The finishes are `surface`, `tint`, `button`, `mark` and a label for each role: `kind-label`, `header-label`,
+- The finishes are `surface`, `tint`, `button`, `mark`, `gauge` and a label for each role: `kind-label`, `header-label`,
   `group-label`, `section-label`, `title-label`, `button-label`, `chip-label`, `back-label`, `said-label`,
   `picked-label`, `screen-label` (`theme::Finish`, generated as `finishes` in `web/src/gen/hooks.ts`). An app may style
   `.as-<finish>` from the start, so these names are public hooks under the versioning rule, as `b-<kind>` is; the
   guard's `css/private-selector` passes them and flags any other `.as-` or `.b-` class.
+- A gauge's face wears `gauge` (the main one also `primary`) and is told how full it is: `--fraction`, 0 to 1, on the
+  face and on `b-gauge__value`, absent with no reading; in SwiftUI `part.fraction`. `--fraction` is a public hook under
+  the same rule (`docs/architecture/gauge/`).
+- A finish is added with a style value that restyles it, or with a part an app's style is asked to draw in a filed
+  issue (`gauge`, #470); never on speculation.
 - Anything not in the table is private and may change: an element without a hook class, a view's inner layout.
 - The gate is the app's headless run with its own styles (section 6): a block squeezed to nothing, pushed off the
   screen or over its sibling fails `--check` there.

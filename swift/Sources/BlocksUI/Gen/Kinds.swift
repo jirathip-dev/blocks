@@ -77,6 +77,7 @@ extension Block {
         case .heat(let b): [b.title]
         case .plot(let b): [b.title]
         case .glance(let b): [b.title]
+        case .gauge(let b): [b.title]
         case .terminal(let b): [b.title]
         default: []
         }
@@ -102,6 +103,7 @@ internal struct KindView: View {
         case .diagram(let block): DiagramBlock(block: block)
         case .diff(let block): DiffBlock(block: block)
         case .form(let block): FormBlock(block: block)
+        case .gauge(let block): GaugeBlock(block: block)
         case .glance(let block): GlanceBlock(block: block)
         case .heat(let block): HeatBlock(block: block)
         case .hero(let block): HeroBlock(block: block)

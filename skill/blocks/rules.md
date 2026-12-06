@@ -2909,7 +2909,7 @@ Incorrect:
     {
       "id": "g",
       "title": "Load",
-      "type": "gauge"
+      "type": "dial"
     }
   ],
   "id": "s",

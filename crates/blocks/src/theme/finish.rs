@@ -29,16 +29,18 @@ pub enum Finish {
     Tint,
     Button,
     Mark,
+    Gauge,
     Label(LabelRole),
 }
 
 impl Finish {
-    /// Every finish: the four parts, then a label for each `LabelRole`.
-    pub const ALL: [Self; 15] = [
+    /// Every finish: the five parts, then a label for each `LabelRole`.
+    pub const ALL: [Self; 16] = [
         Self::Surface,
         Self::Tint,
         Self::Button,
         Self::Mark,
+        Self::Gauge,
         Self::Label(LabelRole::Kind),
         Self::Label(LabelRole::Header),
         Self::Label(LabelRole::Group),
@@ -52,7 +54,7 @@ impl Finish {
         Self::Label(LabelRole::Screen),
     ];
 
-    /// The finish's name: `surface`, `tint`, `button`, `mark` or `<role>-label`.
+    /// The finish's name: `surface`, `tint`, `button`, `mark`, `gauge` or `<role>-label`.
     #[must_use]
     pub const fn name(self) -> &'static str {
         match self {
@@ -60,6 +62,7 @@ impl Finish {
             Self::Tint => "tint",
             Self::Button => "button",
             Self::Mark => "mark",
+            Self::Gauge => "gauge",
             Self::Label(LabelRole::Kind) => "kind-label",
             Self::Label(LabelRole::Header) => "header-label",
             Self::Label(LabelRole::Group) => "group-label",
@@ -82,6 +85,7 @@ impl Finish {
             Self::Tint => Some(".as-tint"),
             Self::Button => Some("button,a.btn"),
             Self::Mark => Some(".as-mark"),
+            Self::Gauge => Some(".as-gauge"),
             Self::Label(LabelRole::Header) => Some(".as-header-label"),
             Self::Label(LabelRole::Section) => Some(".as-section-label"),
             Self::Label(LabelRole::Title) => Some(".as-title-label"),
