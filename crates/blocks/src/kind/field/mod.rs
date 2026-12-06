@@ -20,7 +20,7 @@ pub use secret::SecretField;
 pub use slider::{Num, SliderField};
 pub use text::TextField;
 pub use toggle::{ToggleField, ToggleLook};
-pub use upload::{Accept, FileRef, UploadField};
+pub use upload::{Accept, FileRef, UploadField, UploadStyle};
 
 /// One word a field draws itself: its key, then English and Thai.
 pub type Word = (&'static str, &'static str, &'static str);

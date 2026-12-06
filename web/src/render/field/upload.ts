@@ -28,14 +28,17 @@ export function item(line: string, r: FileRow, w: (k: string) => string, drop: (
 export const upload: FieldView<UploadField> = {
   row: " up",
   group: () => true,
-  draw(x, c) {
+  draw(field, c) {
+    const photo = field.style === "photo";
+    const x = photo ? { ...field, many: false, accept: field.accept?.length ? field.accept : ["image" as const] } : field;
     const w = (k: string) => word(c, k);
-    const box = el("div", "fu");
+    const box = el("div", photo ? "fu fp" : "fu");
     box.setAttribute("role", "group");
     box.dataset["field"] = x.name;
     let rows = held(x);
     const input = Object.assign(el("input"), { type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []) });
     input.setAttribute("aria-hidden", "true");
+    if (photo) input.setAttribute("capture", "environment");
     const about = { screen: c.screen, block: c.block, field: x.name };
     const changed = (commit: boolean) => {
       paint();
@@ -49,7 +52,7 @@ export const upload: FieldView<UploadField> = {
       changed(r.state === "done");
     };
     const open = (camera: boolean) => {
-      if (camera) input.setAttribute("capture", "environment");
+      if (camera || photo) input.setAttribute("capture", "environment");
       else input.removeAttribute("capture");
       input.click();
     };
@@ -57,6 +60,7 @@ export const upload: FieldView<UploadField> = {
       const files = Array.from(input.files ?? []);
       const next = picked(x, rows, files, files.map((f) => f.name));
       rows = next.rows;
+      if (photo) for (const r of next.send) r.src ??= r.blob && URL.createObjectURL(r.blob);
       input.value = "";
       changed(!x.many);
       next.send.forEach(go);
@@ -68,13 +72,15 @@ export const upload: FieldView<UploadField> = {
       const choice = pick(x, rows, w);
       const choose = named(btn(choice), `${choice}: ${label}`);
       choose.onclick = () => open(false);
-      if (x.capture) bar.append(Object.assign(btn(w("camera"), "fuc"), { onclick: () => open(true) }));
-      bar.append(choose);
+      const shot = rows.some((r) => r.state !== "refused");
+      if (photo && !shot) bar.append(named(Object.assign(btn(w("camera"), "fpb"), { onclick: () => open(true) }), `${w("camera")}: ${label}`));
+      if (!photo && x.capture) bar.append(Object.assign(btn(w("camera"), "fuc"), { onclick: () => open(true) }));
+      if (!photo) bar.append(choose);
       for (const b of bar.querySelectorAll("button")) b.disabled = !c.file;
       const tip = hint(x, w, !!c.file);
       if (tip) bar.append(h("span", "fuh", tip));
       bar.append(input);
-      const list = rows.length ? [h("ul", "fuf", ...rows.map((r) => item(status(x, r, w), r, w, drop, go)))] : [];
+      const list = rows.length ? [h("ul", "fuf", ...rows.map((r) => item(status(x, r, w), r, w, drop, go, photo && r.state !== "refused" ? [named(Object.assign(btn(w("retake")), { onclick: () => open(true), disabled: !c.file }), `${w("retake")} ${r.name}`)] : [])))] : [];
       box.replaceChildren(...(x.error ? [h("span", "fe", x.error)] : []), ...list, bar);
     };
     paint();

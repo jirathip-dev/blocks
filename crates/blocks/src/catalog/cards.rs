@@ -514,7 +514,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Toned", input: "", line: "string | Label", names: &["Label"] },
     Part { name: "Trace", input: "", line: "{name: string, x: number[], y: number[], tone?: Tone}", names: &["Tone"] },
     Part { name: "Undo", input: "", line: "{action: string, confirm?: Confirm, label?: string, values?: {}}", names: &["Confirm"] },
-    Part { name: "UploadField", input: "upload", line: "{type: \"upload\", name: string, accept?: (\"image\"|\"pdf\"|\"sheet\")[], capture?: bool, doc?: string, error?: string, files?: FileRef[], label?: string, many?: bool, mb?: number, was?: string}", names: &["FileRef"] },
+    Part { name: "UploadField", input: "upload", line: "{type: \"upload\", name: string, accept?: (\"image\"|\"pdf\"|\"sheet\")[], capture?: bool, doc?: string, error?: string, files?: FileRef[], label?: string, many?: bool, mb?: number, style?: \"files\"|\"photo\", was?: string}", names: &["FileRef"] },
     Part { name: "Weather", input: "", line: "{sky: \"clear\"|\"windy\"|\"fog\"|\"storm\", fog?: number, line?: string, storm?: bool, wind?: number}", names: &[] },
     Part { name: "Working", input: "", line: "{since: string}", names: &[] },
 ];

@@ -924,7 +924,9 @@ function item(line2, r, w, drop, again, more = []) {
   const m = h("span", "fum", null, h("span", "fun", null, r.name), r.state === "uploading" ? h("span", "pgt", bar6, h("b", "", null)) : null, h("span", "fus", null, line2));
   return h("li", `fui ${r.state}`, { key: r.id ?? `${r.name}~${r.size}`, "aria-label": `${r.name}, ${line2}` }, head4, m, h("span", "fua", null, ...acts2));
 }
-function Upload({ x, c, attrs }) {
+function Upload({ x: field2, c, attrs }) {
+  const photo = field2.style === "photo";
+  const x = photo ? { ...field2, many: false, accept: field2.accept?.length ? field2.accept : ["image"] } : field2;
   const w = (k) => word(c, k);
   const [rows2, setRows] = useState6(() => held2(x));
   const live3 = useRef4(rows2);
@@ -939,9 +941,9 @@ function Upload({ x, c, attrs }) {
     r.stop?.abort();
     changed(live3.current.filter((o) => o !== r));
   };
-  const open2 = (camera) => {
+  const open2 = (camera2) => {
     const i = input3.current;
-    if (camera) i?.setAttribute("capture", "environment");
+    if (camera2 || photo) i?.setAttribute("capture", "environment");
     else i?.removeAttribute("capture");
     i?.click();
   };
@@ -949,6 +951,7 @@ function Upload({ x, c, attrs }) {
     const files = Array.from(e.target.files ?? []);
     const next = picked(x, live3.current, files, files.map((f) => f.name));
     e.target.value = "";
+    if (photo) for (const r of next.send) r.src ??= r.blob && URL.createObjectURL(r.blob);
     changed(next.rows);
     next.send.forEach(go2);
   };
@@ -956,17 +959,20 @@ function Upload({ x, c, attrs }) {
   const choice2 = pick(x, rows2, w);
   const tip = hint(x, w, !!c.file);
   const off = !c.file;
+  const shot = rows2.some((r) => r.state !== "refused");
+  const camera = photo ? !shot && btn(w("camera"), "fpb", void 0, void 0, { "aria-label": `${w("camera")}: ${label2}`, onClick: () => open2(true) }, off) : x.capture && btn(w("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off);
+  const retake = (r) => photo && r.state !== "refused" ? [btn(w("retake"), "", void 0, void 0, { "aria-label": `${w("retake")} ${r.name}`, onClick: () => open2(true) }, off)] : [];
   const fub = h(
     "div",
     "fub",
     null,
-    x.capture ? btn(w("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off) : null,
-    btn(choice2, "", void 0, void 0, { "aria-label": `${choice2}: ${label2}`, onClick: () => open2(false) }, off),
+    camera || null,
+    photo ? null : btn(choice2, "", void 0, void 0, { "aria-label": `${choice2}: ${label2}`, onClick: () => open2(false) }, off),
     tip ? h("span", "fuh", null, tip) : null,
-    h("input", "", { ref: input3, type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []), "aria-hidden": "true", onChange: take })
+    h("input", "", { ref: input3, type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []), capture: photo ? "environment" : void 0, "aria-hidden": "true", onChange: take })
   );
   const named4 = { role: "group", "data-field": x.name, "aria-label": fill(w("files"), { label: label2, n: rows2.filter((r) => r.state !== "refused").length }), "aria-invalid": attrs["aria-invalid"] };
-  return h("div", "fu", named4, x.error ? h("span", "fe", null, x.error) : null, rows2.length ? h("ul", "fuf", null, ...rows2.map((r) => item(status(x, r, w), r, w, drop, go2))) : null, fub);
+  return h("div", photo ? "fu fp" : "fu", named4, x.error ? h("span", "fe", null, x.error) : null, rows2.length ? h("ul", "fuf", null, ...rows2.map((r) => item(status(x, r, w), r, w, drop, go2, retake(r)))) : null, fub);
 }
 var upload2 = {
   row: " up",

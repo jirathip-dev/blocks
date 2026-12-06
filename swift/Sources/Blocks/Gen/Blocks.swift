@@ -4236,9 +4236,10 @@ public struct UploadField: Codable, Equatable, Sendable {
     public var name: String
     public var open: Bool?
     public var show: Expr?
+    public var style: UploadStyle?
     public var was: String?
 
-    public init(accept: [Accept]? = nil, capture: Bool? = nil, checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, was: String? = nil) {
+    public init(accept: [Accept]? = nil, capture: Bool? = nil, checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, style: UploadStyle? = nil, was: String? = nil) {
         self.accept = accept
         self.capture = capture
         self.checks = checks
@@ -4252,8 +4253,17 @@ public struct UploadField: Codable, Equatable, Sendable {
         self.name = name
         self.open = open
         self.show = show
+        self.style = style
         self.was = was
     }
+}
+
+public struct UploadStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let files = Self(rawValue: "files")
+    public static let photo = Self(rawValue: "photo")
+    public static let all: [Self] = [.files, .photo]
 }
 
 public struct Via: RawRepresentable, Hashable, Codable, Equatable, Sendable {

@@ -1642,8 +1642,10 @@ export type UploadField = {
     name: string;
     open?: boolean | null;
     show?: Expr | null;
+    style?: UploadStyle | null;
     was?: string | null;
 };
+export type UploadStyle = "files" | "photo";
 export type Via = "pointer" | "keys" | "action";
 export type Weather = {
     fog?: number | null;

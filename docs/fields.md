@@ -12,7 +12,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `picker` | `PickerField` | `value`, `options`, `as` (`dropdown`, `segmented`) | `combobox`; `radiogroup` when segmented |
 | `secret` | `SecretField` | `placeholder`, `set` | `textbox` |
 | `search` | `SearchField` | `value`, `placeholder`, `filters` (a list's or table's id) | `searchbox` |
-| `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `many`, `mb`, `files` | `group` |
+| `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `style` (`files`, `photo`), `many`, `mb`, `files` | `group` |
 | `scan` | `ScanField` | `max` (pages, default 20), `file` (the PDF it holds) | `group` |
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 
@@ -47,6 +47,12 @@ or over `mb` is refused in the field and never reaches the handler. The action t
 file is uploading or failed the form's submit is off and says why. With no handler the field is drawn off. The
 static page writes the browser's own file input, and the page's form posts it as `multipart/form-data`. The desktop
 draws an upload as a text input until its own view lands.
+
+`style: "photo"` draws an upload as one take-photo button for a single photo: a tap opens the camera (the input's
+`capture`; a device with no camera picks a photo instead), the photo goes to the file handler as any file does, and the
+button gives way to its thumbnail with retake and remove. It takes images only when `accept` is unset and ignores
+`many`; progress, `mb` and errors are as above. The HTML and React renderers draw it, the static page writes a camera
+input for one image, and the desktop and SwiftUI renderers draw the normal upload field.
 
 ## Scan
 

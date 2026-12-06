@@ -10528,7 +10528,7 @@
     },
     "UploadField": {
       "additionalProperties": true,
-      "description": "Files or photos: each picked file goes to the app's file handler, and the field sends their ids.",
+      "description": "Files or photos: each picked file goes to the app's file handler, and the field sends their ids; `style` \"photo\" draws one take-photo button that opens the camera and then shows the photo with retake and remove (the desktop and `SwiftUI` renderers draw the normal upload field).",
       "properties": {
         "accept": {
           "items": {
@@ -10624,6 +10624,16 @@
             }
           ]
         },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UploadStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "was": {
           "type": [
             "string",
@@ -10635,6 +10645,20 @@
         "name"
       ],
       "type": "object"
+    },
+    "UploadStyle": {
+      "anyOf": [
+        {
+          "enum": [
+            "files",
+            "photo"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Via": {
       "description": "How a scripted gesture comes in: a pointer, the keys, or a named accessibility action.",

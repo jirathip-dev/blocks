@@ -6,6 +6,8 @@ use crate::kind::Check;
 
 words!(Accept { Image, Pdf, Sheet });
 
+words!(UploadStyle { Files, Photo });
+
 wire! {
     /// A file the app holds, as its file handler answered it; `src` is a picture of it the app serves.
     pub struct FileRef {
@@ -16,10 +18,11 @@ wire! {
 }
 
 field! {
-    /// Files or photos: each picked file goes to the app's file handler, and the field sends their ids.
+    /// Files or photos: each picked file goes to the app's file handler, and the field sends their ids; `style` "photo" draws one take-photo button that opens the camera and then shows the photo with retake and remove (the desktop and `SwiftUI` renderers draw the normal upload field).
     pub struct UploadField {
         accept: Option<Vec<Accept>>,
         capture: Option<bool>,
+        style: Option<UploadStyle>,
         many: Option<bool>,
         mb: Option<u32>,
         files: Option<Vec<FileRef>>,

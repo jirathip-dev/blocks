@@ -81,3 +81,20 @@ fn steps_with_style_dots_write_a_dot_per_step_named_by_the_current_step_and_no_l
         "<div class=\"spd b b-steps\" data-block=\"steps\" data-id=\"flow\" role=\"group\" aria-label=\"flow\"><ol class=\"spo\" aria-label=\"Step 2 of 4: Address\"><li class=\"done\" aria-label=\"Step 1 of 4: Cart, done\"></li><li class=\"now\" aria-label=\"Step 2 of 4: Address, current\" aria-current=\"step\"></li><li class=\"todo\" aria-label=\"Step 3 of 4: Payment, to do\"></li><li class=\"todo\" aria-label=\"Step 4 of 4: Review, to do\"></li></ol></div>"
     );
 }
+
+#[test]
+fn an_upload_with_style_photo_writes_one_camera_input_for_images_and_none_without_it() {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/screens/upload-photo.json");
+    let screen: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let mut form = screen["blocks"][0].clone();
+    form["fields"][0]["many"] = serde_json::json!(true);
+    let h = site::fragment(&Built::new(form.clone()), "/act");
+    assert!(
+        h.contains("type=\"file\" accept=\"image/*\" capture=\"environment\">"),
+        "{h}"
+    );
+    form["fields"][0].as_object_mut().unwrap().remove("style");
+    let h = site::fragment(&Built::new(form), "/act");
+    assert!(h.contains("type=\"file\" multiple=\"\">"), "{h}");
+    assert!(!h.contains("capture"), "{h}");
+}

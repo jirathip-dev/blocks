@@ -8832,6 +8832,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/UploadStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "was": {
         "type": [
           "string",
@@ -8843,6 +8853,20 @@ export const defs: Record<string, Shape> = {
       "name"
     ],
     "type": "object"
+  },
+  "UploadStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "files",
+          "photo"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Weather": {
     "properties": {

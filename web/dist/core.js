@@ -9885,6 +9885,16 @@ var defs = {
           }
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/UploadStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "was": {
         "type": [
           "string",
@@ -9896,6 +9906,20 @@ var defs = {
       "name"
     ],
     "type": "object"
+  },
+  "UploadStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "files",
+          "photo"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Weather": {
     "properties": {

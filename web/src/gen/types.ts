@@ -456,7 +456,9 @@ export type TreeNode = { children: TreeNode[]; drawn: TreeDrawn; fields?: FieldN
 
 export type Undo = { action: string; confirm?: Confirm | null; label?: string | null; values?: Record<string, unknown> | null };
 
-export type UploadField = { accept?: Accept[] | null; capture?: boolean | null; checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; files?: FileRef[] | null; label?: string | null; many?: boolean | null; mb?: number | null; name: string; open?: boolean | null; show?: Expr | null; was?: string | null };
+export type UploadField = { accept?: Accept[] | null; capture?: boolean | null; checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; files?: FileRef[] | null; label?: string | null; many?: boolean | null; mb?: number | null; name: string; open?: boolean | null; show?: Expr | null; style?: UploadStyle | null; was?: string | null };
+
+export type UploadStyle = "files" | "photo";
 
 export type Via = "pointer" | "keys" | "action";
 

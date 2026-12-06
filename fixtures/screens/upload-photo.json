@@ -1,0 +1,24 @@
+{
+  "type": "screen",
+  "id": "deliver",
+  "title": "Delivery",
+  "blocks": [
+    {
+      "type": "form",
+      "id": "proof",
+      "submit": {
+        "action": "deliver",
+        "label": "mark delivered"
+      },
+      "fields": [
+        {
+          "type": "upload",
+          "name": "photo",
+          "label": "Proof of delivery",
+          "style": "photo",
+          "mb": 10
+        }
+      ]
+    }
+  ]
+}
