@@ -36,6 +36,7 @@ kinds! {
     "stat" => stat,
     "steps" => steps,
     "table" => table,
+    "terminal" => terminal,
     "text" => text,
     "timeline" => timeline,
     "toast" => toast,

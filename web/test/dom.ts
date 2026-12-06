@@ -4,9 +4,7 @@ class Text {
   constructor(text) {
     this.textContent = String(text);
   }
-  remove() {
-    this.parentNode?.drop(this);
-  }
+  remove() { this.parentNode?.drop(this); }
 }
 
 class Parent {
@@ -42,6 +40,7 @@ class Parent {
     n.parentNode = this;
     return n;
   }
+  appendChild(n) { return this.insertBefore(n, null); }
   append(...ns) {
     ns.forEach((n) => this.insertBefore(typeof n === "string" ? new Text(n) : n, null));
   }
@@ -73,7 +72,7 @@ class Frag extends Parent {}
 class El extends Parent {
   nodeType = 1;
   attrs = new Map();
-  style = {};
+  style = { setProperty(k, v) { this[k] = v; }, getPropertyValue(k) { return this[k] ?? ""; } };
   listeners = [];
   constructor(tag) {
     super();
@@ -86,6 +85,7 @@ class El extends Parent {
         get: (_, k) => this.attrs.get(kebab(String(k))),
         set: (_, k, v) => (this.attrs.set(kebab(String(k)), String(v)), true),
         has: (_, k) => this.attrs.has(kebab(String(k))),
+        deleteProperty: (_, k) => this.attrs.delete(kebab(String(k))) || true,
       },
     );
     const own = this;
@@ -123,9 +123,8 @@ class El extends Parent {
   removeAttribute(k) {
     this.attrs.delete(k);
   }
-  remove() {
-    this.parentNode?.drop(this);
-  }
+  toggleAttribute(k, on = !this.attrs.has(k)) { return (on ? this.attrs.set(k, "") : this.attrs.delete(k), on); }
+  remove() { this.parentNode?.drop(this); }
   replaceWith(n) {
     this.before(n);
     this.remove();
@@ -176,6 +175,7 @@ export function install() {
     return Object.assign(new El("option"), { textContent: text, value });
   };
   g.CustomEvent = class {};
+  g.ResizeObserver = class { observe() {} };
   g.MutationObserver = class {
     observe() {}
   };

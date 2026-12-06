@@ -7,7 +7,7 @@ import { defaultPair } from "../src/gen/schemes.ts";
 import { tree } from "../src/core/tree.ts";
 import { at, blocks } from "./at.ts";
 import { leaks, pick } from "./file.ts";
-import { slide } from "./slide.ts";
+import { slide } from "./slide.ts"; import { keys } from "./keys.ts";
 import { gesture, menuTap } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
 import { worn } from "./worn.ts";
@@ -52,7 +52,7 @@ function boot(screen) {
   h.paint = R ? () => (h.react ? h.react.set(h.model) : (h.react = R.boot(root, h.model, out))) : () => (root.replaceChildren(...[B.render(h.model, ctx)].filter(Boolean)), sync());
   h.ops = (ops) => ((h.model = (ops?.length && B.apply(h.model, ops)) || h.model), h.paint());
   h.patch = [];
-  const p = B.patcher({ root, draw: (b) => B.render(b, ctx), grow: B.grow, sync: { plot: B.plotSync }, model: () => ((h.t = T.performance.now()), h.model), saved: () => (sync(), h.patch.push(T.performance.now() - h.t)) });
+  const p = B.patcher({ root, draw: (b) => B.render(b, ctx), grow: B.grow, sync: { plot: B.plotSync, terminal: B.terminalSync }, model: () => ((h.t = T.performance.now()), h.model), saved: () => (sync(), h.patch.push(T.performance.now() - h.t)) });
   h.frame = (f) => {
     const next = f.screen ?? (f.ops?.length && B.apply(h.model, f.ops));
     if (next) h.model = next;
@@ -163,10 +163,10 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       const tap = s.tap?.menu ? void (await menuTap(page, s.tap, report.dropped)) : s.tap && ((await on(s.tap.id).locator("[data-submit]").count()) ? on(s.tap.id).locator("[data-submit]").first() : await hit(s.tap.id, "self::button or self::a or self::summary or @role='button'"));
       const type = s.type && (await hit(s.type.id, "self::input or self::textarea"));
       if (tap) await ((await live(tap)) ? tap.click() : report.dropped.push(`tap ${s.tap.id}`));
-      if (type) await ((await live(type)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));
+      if (type) await ((await live(type)) && (await type.isEditable().catch(() => false)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));
       if (s.scroll) frames.push(...(await page.evaluate((id) => window.h.scroll(id), s.scroll.id)));
       if (s.answer) await page.evaluate((ops) => (window.h.ops(ops), window.h.wait?.(true)), s.answer.ops ?? []);
-      await (s.key || s.paste ? report.dropped.push(s.key ? `key ${s.key.key}` : `paste ${s.paste.id}`) : s.gesture || s.refuse ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
+      await (s.key || s.paste ? keys(page, s, report.dropped) : s.gesture || s.refuse ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
       if (s.shot) {
         const n = s.shot.name;
         await still(page);
