@@ -26,6 +26,28 @@ public struct LayoutNode<Place: Sendable & Equatable>: Sendable, Equatable {
     public let slots: [String: [Self]]
 }
 
+extension LayoutNode {
+    /// The key that opens this node as the command bar: its letter or digit, and whether ⌘ (Ctrl off Apple) goes with it.
+    public var commandKey: (key: String, mod: Bool)? {
+        guard case .screen = content, let k = config["key"]?.string, Self.isKey(k) else { return nil }
+        return k.hasPrefix("mod+") ? (String(k.dropFirst(4)), true) : (k, false)
+    }
+
+    /// This node asking its screen for `q`: `?q=` added to the path, the node as it is for an empty query.
+    public func querying(_ q: String) -> Self {
+        guard !q.isEmpty, case .screen(let source, let path) = content else { return self }
+        let asked = q.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? q
+        return LayoutNode(
+            id: id, content: .screen(source: source, path: "\(path)?q=\(asked)"), label: label, place: place,
+            transition: transition, config: config, slots: slots)
+    }
+
+    fileprivate static func isKey(_ k: String) -> Bool {
+        let rest = k.hasPrefix("mod+") ? k.dropFirst(4) : Substring(k)
+        return rest.count == 1 && rest.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) }
+    }
+}
+
 /// Why a layout was refused: the rule it breaks, worded as the Rust reader words it.
 public struct LayoutBroken: Error, Equatable {
     public let why: String
@@ -98,6 +120,7 @@ private struct Reader {
     let contract: Layout.Contract
     private var ids: Set<String> = []
     private var count = 0
+    private var keyed = false
 
     init(contract: Layout.Contract) { self.contract = contract }
 
@@ -131,8 +154,16 @@ private struct Reader {
             transition = LayoutTransition(rawValue: name)
         }
         let config = n["config"]?.fields ?? [:]
-        if let key = config.keys.sorted().first(where: { !(component?.config ?? []).contains($0) }) {
+        if let key = config.keys.sorted().first(where: { !(component?.config ?? ["key"]).contains($0) }) {
             throw fail("unknown config", key)
+        }
+        if component == nil, let key = config["key"] {
+            let k = key.string ?? ""
+            guard LayoutNode<LayoutPlace>.isKey(k) else {
+                throw fail("a key is a letter or digit after an optional mod+, not", k)
+            }
+            guard !keyed else { throw fail("a second node with a key", k) }
+            keyed = true
         }
         let slots = n["slots"]?.fields ?? [:]
         var children: [String: [LayoutNode<Placement>]] = [:]

@@ -1,0 +1,1 @@
+{"format": 1, "root": {"type": "nav", "slots": {"menu": [{"type": "screen", "source": "core", "path": "/screens/commands", "place": "menu", "config": {"key": "mod+k"}}, {"type": "screen", "source": "core", "path": "/screens/find", "place": "menu", "config": {"key": "mod+j"}}]}}}

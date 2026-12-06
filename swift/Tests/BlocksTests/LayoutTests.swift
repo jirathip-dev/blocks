@@ -24,7 +24,7 @@ final class LayoutTests: XCTestCase {
         let refused = try JSONDecoder().decode([String: String].self, from: layoutFixture("refused.json"))
         let files = try FileManager.default.contentsOfDirectory(atPath: layoutsDir.appendingPathComponent("bad").path)
         XCTAssertEqual(files.map { $0.replacingOccurrences(of: ".json", with: "") }.sorted(), refused.keys.sorted())
-        XCTAssertEqual(files.count, 12)
+        XCTAssertEqual(files.count, 14)
         for (name, why) in refused {
             let json = try layoutFixture("bad/\(name).json")
             do {
@@ -47,6 +47,17 @@ final class LayoutTests: XCTestCase {
         XCTAssertEqual(wide.slots["main"]?.map(\.place), [.panel, .push])
         XCTAssertEqual(wide.slots["main"]?.last?.config["composer"], .bool(true))
         XCTAssertEqual(wide.slots["main"]?.first?.content, .screen(source: "core", path: "/screens/home"))
+    }
+
+    func testOneScreenNodeCarriesTheCommandBarKeyAndAsksItsScreenWithQ() throws {
+        let json = #"{"format": 1, "root": {"type": "nav", "slots": {"menu": [{"type": "screen", "source": "core", "path": "/screens/commands", "id": "commands", "place": "menu", "config": {"key": "mod+k"}}]}}}"#
+        let layout = try Blocks.Layout(json: Data(json.utf8), contract: cooeeContract)
+        let node = try XCTUnwrap(layout.resolved(for: .wide).slots["menu"]?.first)
+        XCTAssertEqual(node.commandKey?.key, "k")
+        XCTAssertEqual(node.commandKey?.mod, true)
+        XCTAssertEqual(node.querying("chec ok").content, .screen(source: "core", path: "/screens/commands?q=chec%20ok"))
+        XCTAssertEqual(node.querying(""), node)
+        XCTAssertNil(layout.resolved(for: .wide).commandKey)
     }
 
     func testTheLimitsAreRefused() {

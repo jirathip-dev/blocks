@@ -8,6 +8,7 @@ const NAV: Component = Component {
     slots: &["side", "main", "menu"],
     config: &[],
 };
+const SCREEN: &[&str] = &["key"];
 const MAX_BYTES: usize = 64 * 1024;
 const MAX_DEPTH: usize = 6;
 const MAX_NODES: usize = 200;
@@ -276,6 +277,7 @@ pub fn check(text: &str, c: &Contract) -> Result<Layout, Broken> {
         c,
         ids: HashSet::new(),
         count: 0,
+        keyed: false,
     };
     let root = reader
         .node(root, "root", 1)
@@ -313,6 +315,7 @@ struct Reader<'c> {
     c: &'c Contract,
     ids: HashSet<String>,
     count: usize,
+    keyed: bool,
 }
 
 impl Reader<'_> {
@@ -362,9 +365,12 @@ impl Reader<'_> {
             }
         };
         let config = n.get("config").and_then(Value::as_object).cloned().unwrap_or_default();
-        let (slots, keys) = component.map_or((&[][..], &[][..]), |c| (c.slots, c.config));
+        let (slots, keys) = component.map_or((&[][..], SCREEN), |c| (c.slots, c.config));
         if let Some(k) = config.keys().find(|k| !keys.contains(&k.as_str())) {
             return Err(fail("unknown config", k));
+        }
+        if component.is_none() {
+            self.key(&config).map_err(|(what, bad)| fail(what, &bad))?;
         }
         let mut children = BTreeMap::new();
         for (slot, list) in n.get("slots").and_then(Value::as_object).into_iter().flatten() {
@@ -387,6 +393,28 @@ impl Reader<'_> {
             slots: children,
         })
     }
+}
+
+impl Reader<'_> {
+    fn key(&mut self, config: &Map<String, Value>) -> Result<(), (&'static str, String)> {
+        let Some(k) = config.get("key") else {
+            return Ok(());
+        };
+        let k = k.as_str().unwrap_or_default();
+        if !is_key(k) {
+            return Err(("a key is a letter or digit after an optional mod+, not", k.to_owned()));
+        }
+        if self.keyed {
+            return Err(("a second node with a key", k.to_owned()));
+        }
+        self.keyed = true;
+        Ok(())
+    }
+}
+
+fn is_key(k: &str) -> bool {
+    let mut c = k.strip_prefix("mod+").unwrap_or(k).chars();
+    c.next().is_some_and(|c| c.is_ascii_alphanumeric()) && c.next().is_none()
 }
 
 fn placement(v: Option<&Value>) -> Result<Placement, &str> {

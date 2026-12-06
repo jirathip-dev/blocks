@@ -65,7 +65,7 @@ fn each_bad_fixture_is_refused_with_its_reason() {
         .collect();
     files.sort();
     assert_eq!(files, refused.keys().cloned().collect::<Vec<_>>());
-    assert_eq!(files.len(), 12);
+    assert_eq!(files.len(), 14);
     for (name, why) in &refused {
         let broken = check(&read(&format!("bad/{name}.json")), &COOEE).unwrap_err();
         assert_eq!(&broken.why, why, "{name}");
@@ -294,4 +294,14 @@ fn every_drop_of_every_node_passes_check_on_both_size_classes() {
         }
         assert!(n > 40, "{n} drops");
     }
+}
+
+#[test]
+fn one_screen_node_may_carry_the_command_bar_key() {
+    let text = r#"{"format": 1, "root": {"type": "nav", "slots": {"menu": [{"type": "screen", "source": "core", "path": "/screens/commands", "id": "commands", "place": "menu", "config": {"key": "mod+k"}}]}}}"#;
+    let layout = check(text, &COOEE).unwrap();
+    let node = &layout.root.slots["menu"][0];
+    assert_eq!(node.config["key"], "mod+k");
+    let unprefixed = text.replace("mod+k", "k");
+    assert!(check(&unprefixed, &COOEE).is_ok());
 }

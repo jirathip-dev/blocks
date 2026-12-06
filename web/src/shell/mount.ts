@@ -13,6 +13,7 @@ import { plain, type Theme } from "../theme.ts";
 import { type Settle, toasts, type Undo } from "../toasts.ts";
 import { type AppBlocks, type Host, host } from "./host.ts";
 import { ALWAYS, isScreen, type Layout, type Resolved, resolved, SHEET, walk } from "./layout.ts";
+import { type Commands, commands } from "./command.ts";
 import { looks, row, wearer } from "./look.ts";
 import { confirmer, type Sheet, sheet } from "./sheet.ts";
 import { type Source, Refused, served } from "./source.ts";
@@ -49,6 +50,9 @@ type Shell = {
   ask: (c: Blk) => Promise<boolean>;
   sheet: Sheet;
   sheetView?: View | undefined;
+  cmd?: Commands | undefined;
+  cmdView?: View | undefined;
+  here?: (() => View | undefined) | undefined;
 };
 
 /// Draws `o.layout` into `o.root`: its tabs, cards and menu, each screen kept and live on its source's one stream.
@@ -135,12 +139,22 @@ function trail(s: Shell, v: View, prev: Step) {
   return nav;
 }
 
+const inner = (m: Block): Block => {
+  const blocks: unknown = obj(m)["blocks"];
+  return m.type === "modal" || m.type === "screen" ? { type: "screen", id: m.id ?? null, blocks: Array.isArray(blocks) ? blocks : null } : m;
+};
+
 function paint(s: Shell, v: View) {
-  const e = v.model ? v.host.draw(v.model) : null;
+  const e = v.model ? v.host.draw(v === s.cmdView ? inner(v.model) : v.model) : null;
   v.body.replaceChildren(...(e ? [e] : []));
-  v.sync();
+  if (e && s.cmd && v.box.classList.contains("b-pane")) {
+    const top = e.querySelector(".tabh");
+    if (top) top.append(s.cmd.button());
+    else e.prepend(h("p", "tabh", s.cmd.button()));
+  }
   const prev = v.back[v.back.length - 1];
   v.box.replaceChildren(...(prev && v !== s.sheetView ? [trail(s, v, prev)] : []), v.body);
+  v.sync();
   if (v === s.sheetView) s.sheet.frame(String(obj(v.model)["title"] ?? ""), prev && { title: prev.title, go: () => back(s, v) }, v.model?.type === "modal" || v.model?.type === "sheet");
   if (!e || v.built.has(v.path)) return;
   v.built.add(v.path);
@@ -159,15 +173,15 @@ function view(s: Shell, source: string, path: string, box: HTMLElement): View {
 }
 
 function show(s: Shell, v: View) {
-  const kept = `b:${v.source}${v.path}`;
-  const was = s.store.get(kept);
+  const kept = v.path.includes("?") ? null : `b:${v.source}${v.path}`;
+  const was = kept && s.store.get(kept);
   if (!v.model && was) v.model = JSON.parse(was);
   paint(s, v);
   const p = v.host.patch(v.body, () => v.model ?? { type: "screen" }, v.sync);
   const st = s.live(v.source);
   st.open(v.path, (screen, ops) => {
     v.model = screen;
-    s.store.put(kept, JSON.stringify(screen));
+    if (kept) s.store.put(kept, JSON.stringify(screen));
     if (!ops) return paint(s, v);
     p.queue(ops);
     p.flush();
@@ -210,8 +224,9 @@ function openSheet(s: Shell, source: string, path: string) {
   show(s, v);
 }
 
-function tap(s: Shell, v: View, t: unknown) {
+function tap(s: Shell, from: View, t: unknown) {
   const x = obj(t);
+  const v = from === s.cmdView ? (s.cmd?.close(), s.here?.()) ?? from : from;
   if (typeof x["sheet"] === "string") openSheet(s, v.source, x["sheet"]);
   else if (typeof x["open"] === "string") go(s, v, x["open"]);
   else if (typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]).then(() => say(s, v, { title: "copied" }));
@@ -253,6 +268,30 @@ function part(s: Shell, n: Resolved, box: HTMLElement): View | undefined {
   const v = view(s, n.source, n.path, box);
   show(s, v);
   return v;
+}
+
+function bar(s: Shell, n: Resolved & { source: string; path: string }, key: string): Commands {
+  const box = el("div", "b-cmd__rows");
+  return commands({
+    label: n.label ?? n.id,
+    key,
+    body: box,
+    read(q) {
+      const path = q ? `${n.path}?q=${encodeURIComponent(q)}` : n.path;
+      let v = s.cmdView;
+      if (!v) {
+        v = view(s, n.source, path, box);
+        const own = v.sync;
+        v.sync = () => (own(), s.cmd?.drawn());
+        s.cmdView = v;
+      } else {
+        hide(v);
+        v.path = path;
+      }
+      show(s, v);
+    },
+    stop: () => hide(s.cmdView),
+  });
 }
 
 function strip(s: Shell, nodes: Resolved[], main: HTMLElement, bar: HTMLElement) {
@@ -300,7 +339,9 @@ function menu(s: Shell, listed: Resolved[], wear: Wear, cur: () => Tab | undefin
 }
 
 function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
-  const nodes = walk(resolved(o.layout.root, wide)).filter((n) => n.place !== "hidden");
+  const every = walk(resolved(o.layout.root, wide));
+  const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
+  const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
   const servers = new Map<string, Source>();
   const live = (source: string) => {
     const url = o.url;
@@ -324,22 +365,26 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
       s.sheetView = undefined;
     }),
   };
-  const bar = el("nav", "b-tabs");
+  const tabsBar = el("nav", "b-tabs");
   const main = el("main", "b-main");
-  const { tabs, pick, cur } = strip(s, nodes, main, bar);
+  const key = keyed?.config?.["key"];
+  if (keyed && isScreen(keyed) && typeof key === "string") s.cmd = bar(s, keyed, key);
+  const { tabs, pick, cur } = strip(s, nodes, main, tabsBar);
+  s.here = () => cur()?.view;
   const placed = nodes.filter((n) => ALWAYS.includes(n.place));
   const parts = placed.map(() => el("section", "b-part"));
   const always = placed.map((n, i) => part(s, n, parts[i] ?? el("section")));
   const more = btn("menu", "b-tab b-menu");
   more.onclick = menu(s, nodes.filter((n) => SHEET.includes(n.place)), wear, cur);
-  bar.append(more, ...extra);
-  o.root.append(...parts, bar, main, s.sheet.box, ask.box, s.notes.box);
+  tabsBar.append(more, ...extra);
+  o.root.append(...parts, tabsBar, main, s.sheet.box, ask.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
   const first = tabs.find((t) => `#${t.node.id}` === location.hash) ?? tabs[0];
   if (first) pick(first);
   return {
     close() {
-      for (const v of [...tabs.map((t) => t.view), ...always, s.sheetView]) hide(v);
-      for (const e of [...parts, bar, main, s.sheet.box, ask.box]) e.remove();
+      s.cmd?.end();
+      for (const v of [...tabs.map((t) => t.view), ...always, s.sheetView, s.cmdView]) hide(v);
+      for (const e of [...parts, tabsBar, main, s.sheet.box, ask.box]) e.remove();
       s.notes.close();
     },
   };

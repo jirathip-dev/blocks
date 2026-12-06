@@ -4,7 +4,9 @@ import SwiftUI
 internal struct RowBlock: View {
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
+    @Environment(\.commandRow) private var commandRow
     @State private var open: Bool?
+    private let fire = Fire()
     internal let block: Row
 
     private var rounds: [Round] { block.rounds ?? [] }
@@ -29,10 +31,12 @@ internal struct RowBlock: View {
                 line(more: true)
             } else {
                 let confirm = Confirmation(nil, label: nil, destructive: block.style?.rawValue == "destructive")
+                let source = Source(tap: block.tap, confirm: confirm)
                 HStack(spacing: 0) {
-                    ActButton(source: Source(tap: block.tap, confirm: confirm)) { line(more: false) }
+                    ActButton(source: source) { line(more: false) }
                     more
                 }
+                .modifier(CommandOption(id: source.confirm == nil ? block.id : nil) { fire(source) })
             }
         }
         .modifier(BlockActs(menu: block.menu ?? [], swipe: block.swipe ?? []))
@@ -55,7 +59,7 @@ internal struct RowBlock: View {
             if let figure = block.figure { Figure(figure: figure) }
             VStack(alignment: .leading, spacing: 2) {
                 if let title = block.title {
-                    Text(title).ui(15, .medium, look).lineLimit(1)
+                    Text(title).ui(15, commandRow != nil && commandRow == block.id ? .semibold : .medium, look).lineLimit(1)
                     .foregroundStyle(
                         style == "destructive" ? palette.red : style == "link" ? palette.link : palette.foreground)
                 }
