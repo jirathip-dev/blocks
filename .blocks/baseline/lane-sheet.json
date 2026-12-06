@@ -1,5 +1,5 @@
 {
-  "guard": 2,
+  "guard": 13,
   "known": [
     {
       "rule": "render/contrast",

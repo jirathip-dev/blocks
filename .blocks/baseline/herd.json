@@ -1,6 +1,10 @@
 {
-  "guard": 2,
+  "guard": 13,
   "known": [
+    {
+      "rule": "lint/placeholder",
+      "at": "screen#herd/scene#herd-scene"
+    },
     {
       "rule": "render/contrast",
       "at": "screen#herd/section#age/list#age-list/row#age-row"

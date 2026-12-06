@@ -1,6 +1,10 @@
 {
-  "guard": 2,
+  "guard": 13,
   "known": [
+    {
+      "rule": "lint/placeholder",
+      "at": "screen#events/section~0/list#ev/row#e-907"
+    },
     {
       "rule": "render/contrast",
       "at": "screen#events/section~0/list#ev/row#e-910"

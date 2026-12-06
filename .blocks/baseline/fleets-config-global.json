@@ -1,5 +1,5 @@
 {
-  "guard": 7,
+  "guard": 13,
   "known": [
     {
       "rule": "lint/dead-control",

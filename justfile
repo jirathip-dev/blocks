@@ -2,6 +2,15 @@
 check:
     ./.gatekeeper/run check
 
+# `blocks check` on the screens .blocks/guard.json names (drover's UI check): INTEGRATION set checks only what changed since origin/$INTEGRATION, GUARD_OUT set writes the JSON outcome there.
+guard:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    args=(check)
+    if [ -n "${INTEGRATION:-}" ]; then args+=(--base "origin/$INTEGRATION"); fi
+    if [ -n "${GUARD_OUT:-}" ]; then args+=(--format json --out "$GUARD_OUT"); fi
+    exec cargo run -q --locked -p blocks-cli --bin blocks -- "${args[@]}"
+
 # Every generated file (.drover/arch.toml `generated`) from the Rust types; arch-check fails on a difference.
 gen:
     sh scripts/gen.sh
