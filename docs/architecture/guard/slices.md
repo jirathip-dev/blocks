@@ -38,7 +38,7 @@ counted.
 Against the old repo-wide line cap (removed in #414), measured at `ede5416` on 2026-11-19:
 
 - The cap is 15,000; the tree counts 14,154, so 846 lines are free.
-- `drover cap blocks` projects 15,991 with the open PRs, before this kit and before the nine queued issues with no PR.
+- The cap report projects 15,991 with the open PRs, before this kit and before the nine queued issues with no PR.
 - G1 fits today. G2 alone (520) fits only if nothing else merges first. The whole kit needs about 18,500 with
   today's queue (15,991 + 2,360, plus margin). Decided (q2269): one raise to 19,000, filed by the orchestrator,
   before G2.
@@ -47,11 +47,11 @@ Against the old repo-wide line cap (removed in #414), measured at `ede5416` on 2
 ## The apps, after G3
 
 Filed in each app's fleet by its orchestrator, each blocked on the blocks issue it names
-(`drover queue <fleet> block --on blocks#N <issue>`), each starting with the pin move.
+(held in the queue until that blocks issue merges), each starting with the pin move.
 
 | Where | Does | Blocked on |
 |---|---|---|
-| drover | the hook before `turn done` and `blocks skill --to` at spawn, as `hook.md` | G3; G5 for the skill |
-| drover | adopt: the tool bin, `.blocks/guard.json`, its screens as seeded fixtures (its goldens today, by seed), `--tighten`, the static CI step, `guard.yml`, its raw-UI ban; later an answerer | G3; G4 for `guard.yml`; G7 for the answerer |
-| cooee | adopt: the same, static first; its own bin over `BlocksSnapshot`'s plan runner for the render (open question 2) | G3; G6 |
+| the build orchestrator | the hook before `turn done` and `blocks skill --to` at spawn, as `hook.md` | G3; G5 for the skill |
+| the queue app | adopt: the tool bin, `.blocks/guard.json`, its screens as seeded fixtures (its goldens today, by seed), `--tighten`, the static CI step, `guard.yml`, its raw-UI ban; later an answerer | G3; G4 for `guard.yml`; G7 for the answerer |
+| the chat app | adopt: the same, static first; its own bin over `BlocksSnapshot`'s plan runner for the render (open question 2) | G3; G6 |
 | the client app | adopt: the same, with its fixtures written by a node test | G3; G4 |

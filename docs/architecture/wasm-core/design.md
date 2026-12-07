@@ -82,7 +82,7 @@ profile in `measured.md` and a path remap, then the `wasm-bindgen` CLI (`--targe
 `web/src/gen/` and `web/dist/blocks.wasm`. `blocks::web::WASM` includes that file. Dev hosts and CI's `gen` job
 each need the target and the CLI at the crate's exact version.
 
-## `.drover/arch.toml` lines, were it built
+## `arch.toml` lines, were it built
 
 ```toml
 generated = ["web/dist/blocks.wasm", "web/src/gen/core.js", "web/src/gen/core.d.ts"]

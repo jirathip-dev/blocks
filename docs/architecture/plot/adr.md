@@ -146,7 +146,7 @@ Measured in the crate at 80 frames a second (`measured.md`):
   builders, `fixtures/blocks/`, `html/`, `trees/`, `ids/`, `skill/` and the stream fixture below.
 - **Docs** are one file per area already: the op in `docs/schema/stream.md`, the kind in `docs/schema/blocks.md`.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 The PR that adds the kind adds one entry to the `generated` list, beside `"fixtures/protocol/sim-*.json"`:
 

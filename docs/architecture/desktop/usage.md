@@ -58,7 +58,7 @@ impl App {
 ## The look, an app kind, an island, a style
 
 ```rust
-let look = Look { schemes: paper_pair, style: cooee_style, ..Look::default() };   // `Scheme` and `Style`, gated by the app
+let look = Look { schemes: paper_pair, style: chat_style, ..Look::default() };   // `Scheme` and `Style`, gated by the app
 let kit = Kit::new(look)
     .art(Pack::new(theme_json))                          // the `Theme` port: a pack's words; `Plain` without one
     .kind("herd", |ui, block, out| herd(ui, block, out))?            // a core kind's name is `Err(Clash)`

@@ -23,8 +23,8 @@ pinned theme reach `check`, the renderers and the app's own CSS?
   its contrast floors.
 - A style file (`theme::Style`): `type`, `space`, `radius`, and nine more keys that restyle parts (`motion`, `easing`,
   `surface`, `fills`, `buttons`, `marks`, `sections`, `labels`, `format`).
-- swag: scheme files and packs. A pack's `theme.json` names two schemes and holds art flags and words; it sets no
-  fonts, radius or spacing. An app's server compiles swag in as a crate.
+- The shared theme repo: scheme files and packs. A pack's `theme.json` names two schemes and holds art flags and
+  words; it sets no fonts, radius or spacing. An app's server compiles the theme repo in as a crate.
 - `.blocks/guard.json`: the app's one Blocks config, unknown keys refused. `blocks check` already runs git.
 - The harnesses paint the default pair under the app's `css` files; nothing tells them the app's look.
 
@@ -36,7 +36,7 @@ pinned theme reach `check`, the renderers and the app's own CSS?
 |---|---|---|
 | A. `git fetch` of the pinned commit into a cache | the commit is the one source: nothing in the app can differ from it; the same pin shape Blocks itself has; no new dependency, the command already runs git | a cold cache needs the network, and a private theme repo needs a read credential in CI |
 | B. a copy of the theme committed in the app, checksum over the copy | `check` never needs the network | the copy and its checksum can be edited together and still pass: a second source of truth, which is the drift the issue removes |
-| C. the theme as a package per ecosystem (crate, npm, SwiftPM), as swag is today | each package manager verifies it | three pins per app that must agree; a non-Rust theme repo cannot publish all three; the mockup harness still has no pin to read |
+| C. the theme as a package per ecosystem (crate, npm, SwiftPM), as the theme repo is today | each package manager verifies it | three pins per app that must agree; a non-Rust theme repo cannot publish all three; the mockup harness still has no pin to read |
 
 **The file layout**
 
@@ -115,8 +115,9 @@ One PR on this branch, in this order; each leaves the tree green.
 | T2 command | `Config.theme` and `Pin`; `sum.rs`, `fetch.rs`, `theme.rs` in blocks-cli; the rules `theme/unpinned` and `theme/stale` with their bad fixtures, guard version 6; tests that build a git repo in a temp folder and drive the `blocks` binary through every row of `usage.md` section 3; `docs/theme.md` (format, variants, pinning, the bump flow) and the `theme` key in `docs/guard.md`; `"theme": "default"` in this repo's own guard file | about 330 |
 | T3 harnesses | the plan's `theme` and `banner`; `web/shot/worn.ts` and `BlocksSnapshot` wear and draw them; `Look(pinned:)` in a new BlocksUI file, a named family in its font helper | about 110 |
 
-Then, outside this issue and filed per repo as the issue says: swag's `themes/cooee/` and `themes/drover/` with
-`blocks theme gate` in its CI; the client app's own theme repo; each app's pin and the end of its hand-written look file.
+Then, outside this issue and filed per repo as the issue says: the theme repo's `themes/<brand>/` for the chat app and
+the queue app, with `blocks theme gate` in its CI; the client app's own theme repo; each app's pin and the end of its
+hand-written look file.
 
 ## Consequences
 
@@ -129,9 +130,10 @@ Then, outside this issue and filed per repo as the issue says: swag's `themes/co
   label case keeps handing a style to the renderers as today; that is not part of the pin.
 - An app's user-picked named schemes stay the app's: the pin is the brand's one look, which the web shell lists as
   "the app's own".
-- swag gains a third folder. A brand's colours may repeat two of its scheme files; swag's own test can hold them
-  equal. Blocks reads only the brand file. swag's crate still serves packs and schemes to servers; an app that moves
-  its brand colours to the pin stops reading them from the crate, so the two pins cannot disagree about them.
+- The theme repo gains a third folder. A brand's colours may repeat two of its scheme files; the theme repo's own test
+  can hold them equal. Blocks reads only the brand file. The theme repo's crate still serves packs and schemes to
+  servers; an app that moves its brand colours to the pin stops reading them from the crate, so the two pins cannot
+  disagree about them.
 - The desktop renderer takes no plan and no named family today: it keeps drawing the type design.
 - The PR changes the look's inputs, so its body carries a `For apps:` line.
 
@@ -155,10 +157,10 @@ No hot file is converted here. The build is laid out so it shares none:
   `BlocksUI/Look+Style.swift`): the new code is in new files, and `shot.ts` changes lines without adding one.
 - In a theme repo a variant is its own file, so two apps' variant PRs never meet.
 - In an adopting app `tokens.css` becomes a generated file. Its adoption issue adds to that app's
-  `.drover/arch.toml`: `generated = ["<its css path>", "<its json path>"]`, regenerated by `blocks theme write`
+  `arch.toml`: `generated = ["<its css path>", "<its json path>"]`, regenerated by `blocks theme write`
   inside its `generate` command, never hand-merged.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 In the same PR, in this repo:
 
@@ -184,5 +186,5 @@ paths = ["web/shot/**", "swift/Sources/BlocksSnapshot/**", "swift/Sources/blocks
 reason = "a harness wears the theme its plan carries: only the command reads the pin"
 ```
 
-`.drover/arch.toml` holds its own size at a baseline, as #399 did: `.drover/arch-baseline.txt` moves from 713 to 723.
-`.drover/rules.md` is full at 30 lines, so it gains none: the two bans and the two layers are the enforcement.
+`arch.toml` holds its own size at a baseline, as #399 did: `arch-baseline.txt` moves from 713 to 723.
+The rules file (`rules.md`) is full at 30 lines, so it gains none: the two bans and the two layers are the enforcement.

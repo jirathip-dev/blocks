@@ -2,17 +2,17 @@
 
 ## Summary
 
-Decision: a new core kind, terminal. The block holds the screen as rows of styled text with a cursor, and it
-arrives on the stream blocks already has. One new op changes only the rows that changed. What the user types
-goes out as one ordinary action, in order. Scrollback stays with the source and is fetched when the reader
-scrolls up. A terminal with no input action is read-only. Every renderer draws the phone's extra-keys row itself.
-Slices: the core on this branch; then HTML, React, egui and SwiftUI, one issue each; then cooee's tab; one shed issue.
-Open questions: (1) a design stage on the HTML issue, reused by the other three? (2) the extra keys: one fixed set?
+Decision: a new core kind, terminal. The block holds the screen as rows of styled text with a cursor, and it arrives
+on the stream blocks already has. One new op changes only the rows that changed. What the user types goes out as one
+ordinary action, in order. Scrollback stays with the source and is fetched when the reader scrolls up. A terminal with
+no input action is read-only. Every renderer draws the phone's extra-keys row itself. Slices: the core on this branch;
+then HTML, React, egui and SwiftUI, one issue each; then the chat app's tab; one terminal-service issue. Open
+questions: (1) a design stage on the HTML issue, reused by the other three? (2) the extra keys: one fixed set?
 
 ## Note, 2026-12-07
 
-cooee's web client is gone (cooee#189), so its web terminal tab and the web half of its keys rows no longer apply;
-cooee's terminal is its SwiftUI view only. The text below stays as the record.
+The chat app's web client is gone (an issue in the chat app), so its web terminal tab and the web half of its keys
+rows no longer apply; the chat app's terminal is its SwiftUI view only. The text below stays as the record.
 
 ## Question
 
@@ -20,16 +20,16 @@ What is a terminal as blocks data, so that four renderers draw the same live scr
 with no emulator, no transport and no scrollback store in any of them?
 
 Decided by the owner before this ADR: it is a shared core kind, not an app island; this ADR comes first, then
-an issue per renderer and a cooee issue.
+an issue per renderer and a chat app issue.
 
 ## What exists, read from the code
 
-- shed keeps the screen. `screen.watch` writes at most 20 updates a second: `seq`, `full`, `rows`, `cols`,
-  `cursor`, a `scrollback` count and the rows that changed, each as runs of one pen (`text`, `fg`, `bg`, `bold`,
-  `italic`, `underline`, `inverse`). It sends no cursor shape, no title, no cell widths, no links. Scrollback
+- The terminal service keeps the screen. `screen.watch` writes at most 20 updates a second: `seq`, `full`, `rows`,
+  `cols`, `cursor`, a `scrollback` count and the rows that changed, each as runs of one pen (`text`, `fg`, `bg`,
+  `bold`, `italic`, `underline`, `inverse`). It sends no cursor shape, no title, no cell widths, no links. Scrollback
   is `read` with `history`: plain text. Input is `terminal.input` (text), `terminal.keys` (names) and
   `terminal.resize`.
-- cooee's tab draws those runs as spans, replaces a changed row, keeps a hidden text field for typing, posts
+- The chat app's tab draws those runs as spans, replaces a changed row, keeps a hidden text field for typing, posts
   text and keys through one promise chain to keep their order, fits the grid to the box 300 ms after it settles,
   and fetches the whole scrollback as text behind an `earlier lines` button. Its iOS view draws text only.
 - blocks streams a screen as frames of ops. A new kind and a new op keep the wire version; a client that does
@@ -48,7 +48,7 @@ an issue per renderer and a cooee issue.
 |---|---|---|
 | A renderer needs | nothing new: frames reach it already | a connection of its own, written four times |
 | Reconnect, gaps, lost frames | the mirror's rules, tested by `just sim` | a second protocol with its own |
-| The transport ban (`.drover/rules.md`) | kept | broken, or the app hands in a hook: an island again |
+| The transport ban (in `rules.md`) | kept | broken, or the app hands in a hook: an island again |
 | Cost on the server | a `put` per update, the whole screen each time | none in blocks |
 
 ### 2. How a changed row reaches a client
@@ -70,7 +70,7 @@ Measured on a screen that holds one terminal (`measured.md`):
 | The first frame and each reconnect | carry it all: 170 KB per 1,000 lines | carry what was fetched | the screen only |
 | Each `put` while it is held | 7 to 8 ms per 1,000 lines, 20 times a second | the same, only after a reader asked | as without it |
 | Two readers of one terminal | share it | share it | need a screen each |
-| shed today | cannot say which rows left the top | plain text by `read` | cannot serve a styled window |
+| the terminal service today | cannot say which rows left the top | plain text by `read` | cannot serve a styled window |
 
 ### 4. How input leaves
 
@@ -138,13 +138,14 @@ Measured on a screen that holds one terminal (`measured.md`):
 
 ## Consequences
 
-- An app over shed is a small adapter: one update becomes one `Paint`, one event becomes one shed call
-  (`shed.md`). cooee deletes `tab.js` and its native terminal view; shed-desktop writes neither.
+- An app over the terminal service is a small adapter: one update becomes one `Paint`, one event becomes one
+  terminal-service call (`shed.md`). The chat app deletes `tab.js` and its native terminal view; the terminal
+  service's desktop app writes neither.
 - Output that scrolls changes every row, so each update is the whole screen: about 4 KB at 80 by 24, 20 times a
-  second. shed does the same today. Saying "the rows moved up by n" instead would take a new op later, not a
-  new field of `paint`: an old client ignores a field it does not know and would go wrong silently.
-- For the same reason the rows that leave the top are in the op from the start, though shed cannot fill them
-  with styled rows yet.
+  second. The terminal service does the same today. Saying "the rows moved up by n" instead would take a new op later,
+  not a new field of `paint`: an old client ignores a field it does not know and would go wrong silently.
+- For the same reason the rows that leave the top are in the op from the start, though the terminal service cannot
+  fill them with styled rows yet.
 - `Shelf::put` costs the whole screen. A terminal with 1,000 fetched lines costs 7 to 8 ms a `put`. An app
   fetches in pages, caps what it holds and may drop `history` when nobody reads it. A `put` that takes ops is a
   later issue for every streamed kind, not this one.
@@ -155,9 +156,9 @@ Measured on a screen that holds one terminal (`measured.md`):
   its fit is not the grid; never because a frame changed the grid. So two clients cannot fight in a loop.
 - A program that asks for the mouse gets none: the wheel scrolls the view. A `mouse` event can be added later.
 - The sixteen named colours come from nine scheme tokens, so a bright colour and its plain one are the same.
-- Until shed sends them: the cursor is always a visible block, the title is the terminal's name, a wide
+- Until the terminal service sends them: the cursor is always a visible block, the title is the terminal's name, a wide
   character can push a row out of line, fetched lines have no colour and nothing is a link.
-- cooee's `history` button (its last 20 typed lines) has no place in the kind; the shell's own history does it.
+- The chat app's `history` button (its last 20 typed lines) has no place in the kind; the shell's own history does it.
 
 ## Hot files
 
@@ -178,7 +179,7 @@ Measured on a screen that holds one terminal (`measured.md`):
   and builders, `fixtures/blocks/`, `html/`, `trees/`, `skill/`, the colour table and the stream fixture below.
 - **Docs** are one file per area already: the op in `docs/schema/stream.md`, the kind in `docs/schema/blocks.md`.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 T1 adds one entry to the `generated` list, beside `"fixtures/plot/stream.json"`:
 

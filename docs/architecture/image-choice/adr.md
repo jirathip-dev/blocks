@@ -88,7 +88,7 @@ a string from SwiftUI and the static page), which a picker should not be built o
 
 ## Consequences
 
-- Sendmeter's icon picker is a `Choice` with a `src` per icon and `selected`; its handler reads `values.choice`.
+- The native app's icon picker is a `Choice` with a `src` per icon and `selected`; its handler reads `values.choice`.
 - A text choice gains a current answer too: a plan picker, a theme picker.
 - The static page, HTML and React share one new piece of markup; `fixtures/html` holds them equal.
 - SwiftUI's button form keeps its red last option, an ask's habit; the tile form does not have it.
@@ -100,14 +100,14 @@ a string from SwiftUI and the static page), which a picker should not be built o
 
 ## Hot files
 
-`drover hotspots blocks` lists two today: `.drover/arch-baseline.txt` and `crates/blocks/src/codegen/swift.rs`.
+The build orchestrator's hotspots report lists two today: `arch-baseline.txt` and `crates/blocks/src/codegen/swift.rs`.
 This work edits neither: the generator is run, not changed. Every file it touches is one kind's own file in a
 collected folder (`kind/core/`, `site/kind/`, `web/src/render/kind/`, `web/src/css/kind/`, `BlocksUI/Kind/`,
 `web/test/kind/`), a generated file `just gen` rewrites, or `kind/parts.rs`, `site/write.rs` and
 `site/src/kinds.rs`, none of them hot. Nothing is converted.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 None. No file becomes frozen or generated, and no layer, ban or size rule changes. The impl PR adds no line to
-`.drover/arch.toml`: its new test file goes in `web/test/kind/`, which is collected today, and its new fixtures are
+`arch.toml`: its new test file goes in `web/test/kind/`, which is collected today, and its new fixtures are
 written by `just gen` into folders listed under `generated` today.

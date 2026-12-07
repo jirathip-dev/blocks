@@ -128,7 +128,7 @@ where do language and era come in, and in what order is it built so that hub, th
 
 ## Consequences
 
-- drover and cooee build fields with `TextField::new("name")` where they wrote `Field { kind: FieldKind::Text, .. }`:
+- The two server apps build fields with `TextField::new("name")` where they wrote `Field { kind: FieldKind::Text, .. }`:
   a source change at their next pin, no change to what they send. F1's PR says so for apps.
 - The client app stores the quotation scope as HTML with underline today. It converts to the three marks at its edge, and
   underline is lost.
@@ -141,12 +141,12 @@ where do language and era come in, and in what order is it built so that hub, th
 - A form's values no longer come from the DOM, so a field can hold what no input can. F1 moves the four old types
   to the new contract with no change to what is drawn or sent: its PR changes no fixture's tree, markup or picture.
 - Found on the way, not fixed here: the composer's base64 attachments should move to the file handler. That
-  changes what drover's server reads, so it is its own issue; until then one ban below names the composer as its
+  changes what the queue app's server reads, so it is its own issue; until then one ban below names the composer as its
   exception.
 
 ## Open questions, decided by the owner (q2301)
 
-All three recommendations were approved: (1) one cap raise, sized by `drover cap blocks`, in one orchestrator-filed
+All three recommendations were approved: (1) one cap raise, sized by the cap report, in one orchestrator-filed
 issue covering these slices and #81's R5, before whichever of R5 and F2 starts first; (2) hours takes the `rest`
 option, so 08:00 to 17:00 shows 8 h and the over-8 flag matches the client app's overtime; (3) #80's date cells read the
 screen's `locale` and the per-column `era` goes, made by whichever of #80 and F1 lands second. Also accepted: rich
@@ -155,7 +155,7 @@ attachments moving to the file handler is its own issue. The questions as they w
 
 
 1. **Cap.** The ten slices add about 3,200 counted lines. Today's total is 16,464 of 19,000, and the 2,492 left
-   were sized for the guard and React slices (#120). Recommended: one raise, sized by `drover cap blocks`, in one
+   were sized for the guard and React slices (#120). Recommended: one raise, sized by the cap report, in one
    orchestrator-filed issue that covers these slices and R5's, before whichever of R5 and F2 starts first.
 2. **Hours and the break.** With plain end minus start, the client app's default 08:00 to 17:00 reads "9 h · over 8",
    which is wrong by the client app's own rule (one hour off a span of five or more). Recommended: the `rest` option as
@@ -181,7 +181,7 @@ attachments moving to the file handler is its own issue. The questions as they w
 Nothing is frozen: the old lists are deleted, not kept beside the folders. This sits beside #113's `kind/` folders
 whether that lands before or after.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 F1 adds to `generated`: `"web/src/gen/fields.ts"`, `"web/src/gen/words.ts"`, `"swift/Sources/Blocks/Gen/Words.swift"`,
 `"fixtures/fields/*.json"`; and to `shared`:

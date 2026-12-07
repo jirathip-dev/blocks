@@ -11,7 +11,7 @@ follow-up that slims the check (floor measured: 125 KB)? Recommended: yes, as it
 
 ## Question
 
-Sendmeter builds its screens in its own Rust, inside the app: as wasm in a browser page, natively behind its FFI
+The native app builds its screens in its own Rust, inside the app: as wasm in a browser page, natively behind its FFI
 on iOS. How does that Rust hand a screen and then ops to the HTML renderer and to BlocksUI with no server and no
 stream, how do actions come back, what does the wasm cost, and what is left to the app?
 
@@ -32,8 +32,8 @@ the app's: it exists anyway, and blocks is a library inside it.
   toasts, sheets, back, confirm) only needs "a screen, then ops" and "an answer".
 - **`stream()` already returns the right shape**: `open(key, on)` and `close(key)`, where `on(screen, ops?)`
   gets the whole screen or the ops that made it. The seam is there; it has no name.
-- **BlocksUI never knew a stream.** `BlocksView(block, source:, act:)` takes a `Block` and a closure. drover's and
-  cooee's apps do their own transport and call `Block.apply(ops)`. `Action` and `Answer` are generated Codable types.
+- **BlocksUI never knew a stream.** `BlocksView(block, source:, act:)` takes a `Block` and a closure. The two server
+  apps' clients do their own transport and call `Block.apply(ops)`. `Action` and `Answer` are generated Codable types.
 - **`diff` checks itself with a typed parse.** It applies its ops to a copy and compares; applying a `merge`
   parses the block back from JSON, which brings the reader of every kind into the binary.
 - **Mode B exists in TS** (#81): builders in a route loader, the React adapter, a new whole screen each time, no ops.
@@ -59,7 +59,7 @@ build settings of each row and what was not measured (the TS seam is designed fr
 | | Option | Verdict |
 |---|---|---|
 | A | a second entry beside `mount`: `draw(element, screen)` with `ops()` and an `onAction` | no: toasts, sheets, back and confirm would be written twice or missing, and the owner asked for one entry |
-| B | **`mount` reads through a source; a source is a server or the app's code** | **chosen**: about 90 lines, `stream.ts` untouched, drover and cooee unchanged |
+| B | **`mount` reads through a source; a source is a server or the app's code** | **chosen**: about 90 lines, `stream.ts` untouched, the two server apps unchanged |
 | C | the app's wasm speaks the stream protocol: a `Shelf` in the wasm, frames to a `Mirror` in the page | no: it puts shelf, frames and their parse in the wasm against the owner's second note, to solve ordering a local call already has |
 | D | no ops: the app hands a whole screen each time, as Mode B in TS does | no: the HTML shell redraws a whole screen, losing focus and typed text (#81 found the same); the issue asks for ops |
 
@@ -136,7 +136,7 @@ example cannot be a workspace member. `demo/egui` stands outside it too, for the
 
 ## Consequences
 
-- **drover and cooee: nothing to do.** `mount({ url })`, the stream, the POST body and `adopt` behave as today;
+- **The two server apps: nothing to do.** `mount({ url })`, the stream, the POST body and `adopt` behave as today;
   `blocks-shot --check`, the protocol fixtures and `shell.test.ts` hold that. The PR's line: "For apps: nothing to
   do. `mount` takes `sources`; `local` makes one from your own code."
 - **No new dependency**, so no ask: none in the crate, the npm package or the Swift package. `demo/client` depends
@@ -165,9 +165,9 @@ example cannot be a workspace member. `demo/egui` stands outside it too, for the
 No hot file is converted. The PR adds files in folders that are already collected (`.gatekeeper/gates/`,
 `docs/`) and so leaves the frozen `.github/workflows/ci.yml` alone. It touches four shared files by a line or two
 each, inside their limits: `web/src/shell.ts` (two exports), `web/package.json` (one script), `README.md` (one
-sentence, in place) and `.drover/arch.toml` (below). `scripts/gen.sh` gains one line.
+sentence, in place) and `arch.toml` (below). `scripts/gen.sh` gains one line.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 Add to `generated`:
 

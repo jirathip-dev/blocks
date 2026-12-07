@@ -4,7 +4,7 @@
 
 | Module | May use | May not | Enforced by |
 |---|---|---|---|
-| `web/src/shell/mount.ts` | a `Source` (from `sources`, else `served`), `host`, the sheet, the toasts | `fetch(`, `stream(` | two new bans in `.drover/arch.toml` |
+| `web/src/shell/mount.ts` | a `Source` (from `sources`, else `served`), `host`, the sheet, the toasts | `fetch(`, `stream(` | two new bans in `arch.toml` |
 | `web/src/shell/source.ts` | `stream.ts`, `render/ctx.ts`'s `posted`, the generated types | the DOM | review; it holds the only `fetch(` a mounted shell makes |
 | `web/src/shell/local.ts` | `core/apply.ts`, the generated types, the `Source` type | `fetch(`, `stream(`, the DOM, the patcher | the same two bans; the existing `patcher(` ban on `web/src/shell/**` |
 | `web/src/stream.ts`, `web/src/patch.ts`, `web/src/core/**` | as today | as today | unchanged |

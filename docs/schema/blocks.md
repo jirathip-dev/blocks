@@ -1,9 +1,9 @@
 # Blocks
 
-A block is a JSON object whose `type` names its kind, as drover and cooee send it: `{"type": "row", "title": "Hi"}`.
-The core kinds are the superset of both apps': cooee's 21 (`screen`, `sheet`, `section`, `list`, `row`, `card`,
+A block is a JSON object whose `type` names its kind, as the host apps send it: `{"type": "row", "title": "Hi"}`.
+The core kinds are the superset of both apps': the chat app's 21 (`screen`, `sheet`, `section`, `list`, `row`, `card`,
 `choice`, `form`, `config`, `secret`, `run`, `button`, `chips`, `stat`, `text`, `images`, `web`, `diff`, `editor`,
-`scene`, `diagram`), drover's `composer`, the content kinds `prose`, `hero`, `media`, `nav`, the `island`, the
+`scene`, `diagram`), the queue app's `composer`, the content kinds `prose`, `hero`, `media`, `nav`, the `island`, the
 line-item editor `lines`, `steps` (a stepper or progress bars), the data `table`, the `toast` an action's answer
 carries, the `timeline`, and the chat's `message` and `tool`, with every field either app sends.
 Each kind has `new(<its required fields>)` and a setter per optional one; a server builds its blocks so, never with
@@ -85,8 +85,8 @@ A `toast` is a short line after an action: a `title`, a `tone` (`ok`, `warn`, `b
 (plain, ok), 6 s (warn) or 8 s (with an undo), a `bad` one only when dismissed. Placed in a screen, every renderer
 draws it as one quiet line with no undo. An empty `title` draws the fallback, "Done" unless it has its own.
 
-`fixtures/screens/` holds both apps' screens as they sent them, copied verbatim (cooee at `8ca09a316`, drover at
-`dd475fcf0`), and `cooee/screen-tests-insert.json`, cooee's `ScreenTests` inserts written out as frames. Each
+`fixtures/screens/` holds both apps' screens as they sent them, copied verbatim (the chat app at `8ca09a316`, the queue
+app at `dd475fcf0`), and the chat app's screen-test inserts written out as frames. Each
 parses into the Rust types and serializes back equal, fits the schema, and decodes in Swift. None has a fault a
-reader sees (a wrong shape, an unknown field or kind) but drover's `scene` of the herd, its own shape, which
-becomes drover's app kind `herd`.
+reader sees (a wrong shape, an unknown field or kind) but the queue app's `scene` of the herd, its own shape,
+which becomes the queue app's app kind `herd`.

@@ -14,7 +14,7 @@ Open questions: (1) one cap raise for these slices? (2) park #139 and trace the 
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: a Rust server, a client-built route, a kind's author in the web renderer and in SwiftUI, a test |
-| `adr.md` | the question, what exists, the options, the decision in twelve parts, consequences, islands, the three open questions, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what exists, the options, the decision in twelve parts, consequences, islands, the three open questions, hot files, the `arch.toml` lines |
 | `boundaries.md` | who may call whom, the gesture's statechart, the layout edit mode's, what every view meets, and per gesture its keys, its screen-reader actions, its motion and reduced motion |
 | `shapes.md` | the declaration, the machine, a kind's rules, each family's shapes, layout's edit, what changes in `expr` and `behave`, the fixtures |
 | `families.md` | the six families with the client app's screens as worked cases, and what is left an island |
@@ -42,13 +42,13 @@ the app         answers with ops: the item is drawn from the data            (co
 | marks on an image | `media` (#140) | `draw`, `move`, `stretch`, `remove` | a mark | photo markup; the tower curve |
 | documents | `pages`, new (#141) | none: zoom and paging are view gestures | | the report and quotation previews |
 | plot | `chart` (#139) | `move` | a point's value | none found: open question 2 |
-| layout | the shell (#130) | move and swap a node, set how it shows | one `Edit` | cooee's layout |
-| list | `list` (today) | `reorder` | the row order | cooee's accounts |
+| layout | the shell (#130) | move and swap a node, set how it shows | one `Edit` | the chat app's layout |
+| list | `list` (today) | `reorder` | the row order | the chat app's accounts |
 
 ## The slices, in order
 
 Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 19,497 of 23,000 at staging `95bafad`, 3,245
-left after the open PRs (`drover cap blocks`), which the queued desktop, guard, react and form slices also need.
+left after the open PRs (the cap report), which the queued desktop, guard, react and form slices also need.
 The numbers below are estimates from the size of `table`, `lines` and `steps` in each renderer.
 
 | | Slice | Builds | Counted | After |
@@ -78,13 +78,13 @@ G2 to G7 do not depend on each other. Each kind's React view is its own later is
 | the web renderer and SwiftUI, with cross-language fixtures | `usage.md` parts 3 to 5; `shapes.md` parts 7 and 8 |
 | how `behave` and `expr` are used or extended | `adr.md` part 10; `shapes.md` part 6 |
 | what stays an island, and why | `adr.md`; the last table of `families.md` |
-| no new dependency; no client app, drover or cooee names in blocks code | none is added; the cases are fixtures with made-up names |
+| no new dependency; no client app or host app names in blocks code | none is added; the cases are fixtures with made-up names |
 
 ## What was read
 
 - blocks `staging` at `95bafad`: `kind/`, `expr.rs`, `behave.rs`, `wire.rs`, `patch.rs`, `built.rs`, `tree.rs`,
   `layout.rs`, `web/src/render/` (`index`, `list`, `lines`, `row`, `images`), `patch.ts`, `behave.ts`, `shell.ts`,
-  `motion.ts`, `web/shot/shot.ts`, `BlockEdits.swift`, `BlockRows.swift`, `SlotView.swift`, `.drover/arch.toml`,
+  `motion.ts`, `web/shot/shot.ts`, `BlockEdits.swift`, `BlockRows.swift`, `SlotView.swift`, `arch.toml`,
   and the ADRs of #81, #113 and #131.
 - The issues #130, #132, #135 and #137 to #141.
 - The client app's repo: `docs/blocks-migration/inventory.md` at `a2ae461dc3`, and the screens it names for the planner,

@@ -14,7 +14,7 @@ Open questions: (1) I added a "no reading yet" state the issue does not name: ke
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: the app builds it, the value changes, an app's face in CSS and in SwiftUI, the kind's own files, the tests |
-| `adr.md` | the question, what exists, three sets of options, the decision in nine parts, consequences, the open questions, hot files, the `.drover/arch.toml` lines (none) |
+| `adr.md` | the question, what exists, three sets of options, the decision in nine parts, consequences, the open questions, hot files, the `arch.toml` lines (none) |
 | `shapes.md` | the files, the types, the JSON, the fit rules, the words, the shared markup, the public hooks, the finish, Blocks' own ring, the fixtures |
 | `boundaries.md` | which module may call which, whose is what, the rules and their enforcers, three statecharts |
 
@@ -81,7 +81,7 @@ blocks `staging` at `d35d17b`: `kind/` (macros, parts, `stat`, `steps`, `heat`, 
 `tree.rs`, `patch.rs`, `theme/finish.rs`, `codegen/hooks.rs` and `codegen/fixtures/worn.rs`; `stat`, `steps` and
 `heat` in `site/kind/`, `web/src/render/kind/`, `web/react/src/` and `BlocksUI/Kind/`; all of `BlocksUI/Finish/`;
 the stress table and its test; the parity test; `docs/extending.md`, `docs/architecture/style-hooks/`,
-`finish-style/`, `image-choice/` and `blocks/renderers.md`; `.drover/arch.toml`; `drover hotspots blocks`.
-Sendmeter at `423b9729`: `docs/architecture/rust-core/blocks.md` (gap B5) and `scene.md` part 8; its design branch
+`finish-style/`, `image-choice/` and `blocks/renderers.md`; `arch.toml`; the hotspots report.
+The native app at `423b9729`: `docs/architecture/rust-core/blocks.md` (gap B5) and `scene.md` part 8; its design branch
 at `23b69e7b`: the stand-in for the gauge (`docs/design/crag/kinds.mjs`, `README.md`).
 Nothing was measured: a gauge draws less than a row of progress bars does.

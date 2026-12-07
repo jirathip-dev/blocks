@@ -14,7 +14,7 @@ Open questions: none. The owner's answers (q5180) are in: SwiftUI keeps the syst
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: an app's screen, a kind file in each renderer, the scripts, the tests |
-| `adr.md` | the question, what exists, the options, the decision in thirteen parts, consequences, the guard rule, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what exists, the options, the decision in thirteen parts, consequences, the guard rule, the `arch.toml` lines |
 | `shapes.md` | an entry as drawn, the part's input in TS, Rust and Swift, the web's markup, the script steps, the fixture, the shots |
 | `boundaries.md` | which module may call which, what every renderer does, three statecharts |
 | `measured.md` | the gate's WebKit opening, placing and closing a popover at 390 and 1440; `probe.mjs` is the run |
@@ -79,7 +79,7 @@ basis:
 
 | Issue | Its spec gains |
 |---|---|
-| #478 | The menu part of this ADR, in the HTML renderer, React and the static page. A composer's chips open on the part, the current option checked; the shell trail's `…` moves onto it; the `<select>` chip and the trail-menu CSS are deleted. `blocks-shot` plays `fixtures/menu/` for `html` and `react`; the `popover` ban lands in `.drover/arch.toml`. The fixture is #628's, not its own. |
+| #478 | The menu part of this ADR, in the HTML renderer, React and the static page. A composer's chips open on the part, the current option checked; the shell trail's `…` moves onto it; the `<select>` chip and the trail-menu CSS are deleted. `blocks-shot` plays `fixtures/menu/` for `html` and `react`; the `popover` ban lands in `arch.toml`. The fixture is #628's, not its own. |
 | #466 | A card's `menu` too: a `⋯` at the trailing end of the card's head, as the row's. Both use #478's part, in the HTML renderer, React and the static page. |
 
 #486 needs no change.
@@ -104,6 +104,6 @@ basis:
   `web/react/src/` (the same kinds, `act.ts`), `web/shot/`; `site/kind/` (`screen`, `composer`); `blocks-desktop`
   (`act`, `cx`, `stage`, `drawn`, the `screen`, `row`, `card`, `composer` and `chips` views) and `blocks-desk`;
   `BlockActs.swift`, `ActButton.swift`, `Part/Menu.swift`, the `Screen`, `Row`, `Card` and `Composer` views, the
-  snapshot harness; `.drover/arch.toml`.
+  snapshot harness; `arch.toml`.
 - Issues #466, #476, #478 and #486; `docs/architecture/blocks/renderers.md` (the renderer contract).
 - egui 0.37's `containers/popup.rs` and `menu.rs`.

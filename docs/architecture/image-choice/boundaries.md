@@ -2,7 +2,7 @@
 
 ## Which module gains what
 
-No layer, ban or size rule in `.drover/arch.toml` changes. Each row stays inside what its layer may use today, and
+No layer, ban or size rule in `arch.toml` changes. Each row stays inside what its layer may use today, and
 every file is one kind's own file in a folder that is already collected.
 
 | Module | Gains | Calls |

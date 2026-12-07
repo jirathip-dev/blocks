@@ -2,7 +2,7 @@
 
 Decision: a layout node whose config has a key (written "mod+k": ⌘K on a Mac, Ctrl K elsewhere) is the command bar. The shell never draws it as a tab. The key opens the node's screen in a centred box with its search field focused. Typing reads that screen again with `?q=`. ↑ and ↓ move a highlighted row, starting on the first one. Enter runs that row's tap and closes the box, and Esc closes it and puts focus back where it was. Wide windows show a "Search ⌘K" button in the top bar. A phone shows a search icon there instead, which opens the same screen as a full-screen sheet.
 Screens: the bar just opened (empty query: the app's recent items and actions), the bar while typing (matches, with the second row highlighted), and the screen behind it with its top-bar button and the layout node.
-Open questions: (1) No swag pack is pinned in Cargo.toml, package.json or Package.swift, so these use the repo's default theme. (2) Should a bar with an empty field read the screen with `?q=` (empty) or with no `q` at all? I recommend no `q`.
+Open questions: (1) No pack from the theme repo is pinned in Cargo.toml, package.json or Package.swift, so these use the repo's default theme. (2) Should a bar with an empty field read the screen with `?q=` (empty) or with no `q` at all? I recommend no `q`.
 
 ## Images
 

@@ -1,8 +1,8 @@
 ## Summary
 
 Decision: a row can carry one progress bar, the same `Bar` that `steps` uses. It is drawn inside the row as a thin 4 px ink track under the title and subtitle, as wide as the row's text column (it stops before the value and any trailing buttons). The bar draws no label and no number of its own: the row's title names it, and the row's value shows the count (for example "5 / 8"). The tone shows only as the small tick at the end of the fill, as on `steps`.
-Screens: drover's Projects list (eight epics, merged over total), every value and tone, and the bar beside the row's other parts plus the stress cases. Each is drawn at 1440 and 390.
-Open questions: (1) No swag pack is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's default theme. (2) The bar goes under the subtitle, not between the title and the subtitle, so the text stays together. Is that right?
+Screens: the queue app's Projects list (eight epics, merged over total), every value and tone, and the bar beside the row's other parts plus the stress cases. Each is drawn at 1440 and 390.
+Open questions: (1) No pack from the theme repo is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's default theme. (2) The bar goes under the subtitle, not between the title and the subtitle, so the text stays together. Is that right?
 
 ## Images
 
@@ -10,7 +10,7 @@ The bar inside a row is what this issue builds, so Blocks cannot draw it yet. In
 
 | Image | What it shows |
 |---|---|
-| `projects-1440.png`, `projects-390.png` | drover's /desk Projects (drover#2349, slice 8): eight epic rows. Each has its title, "N of M merged" as the subtitle, and "N / M" as the value, with merged over total as the bar. Tones follow the epic's state: working, ok when done, idle at 0, warn and bad. Eight rows overflow the screen, which is the many-rows stress case |
+| `projects-1440.png`, `projects-390.png` | the queue app's /desk Projects (slice 8 of an issue in the queue app): eight epic rows. Each has its title, "N of M merged" as the subtitle, and "N / M" as the value, with merged over total as the bar. Tones follow the epic's state: working, ok when done, idle at 0, warn and bad. Eight rows overflow the screen, which is the many-rows stress case |
 | `tones-1440.png`, `tones-390.png` | Each value and tone. No tone: an ink fill with no tick. ok at 100 %: a full track. working, warn and bad: an ink fill with a tone-coloured tick at its end (a bad row's subtitle can say why, here "overdue"). idle at 0 %: an empty track with no tick |
 | `fit-1440.png`, `fit-390.png` | With a badge (it stays on the title line). Indented one level (the bar starts at the indented title, not the row's edge). No subtitle and no value (the bar sits right under the title and runs the full width). A long title that wraps on a phone (the bar sits under the last line). An empty epic (0 / 0: the track only). A value of 130 (clamped to a full bar) |
 
@@ -29,7 +29,7 @@ The bar inside a row is what this issue builds, so Blocks cannot draw it yet. In
 
 Each one is marked `⚠ STAND-IN` in the images.
 
-- A bar inside a row: [blocks#611](drover://blocks/issues/611), this issue. It is drawn as a separate one-bar `steps` block under each row, so it shows a visible label and percentage that the real row bar will not have. No other issue was filed: this issue is the missing piece.
+- A bar inside a row: blocks#611, this issue. It is drawn as a separate one-bar `steps` block under each row, so it shows a visible label and percentage that the real row bar will not have. No other issue was filed: this issue is the missing piece.
 
 ## Renders
 

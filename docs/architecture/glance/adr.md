@@ -6,8 +6,8 @@ Decision: a new core kind, `glance`. It has a head every form draws from (title,
 and five optional forms: `leading` and `trailing` replace a side; `expanded`, `small` and `medium` add text, two rows,
 a foot and buttons. Only `title` is required. BlocksUI draws a form into the box a host hands it and owns no window.
 Slices: three, in this issue's one PR: the kind in the crate; the forms in BlocksUI with their snapshot gate; the doc.
-Open questions: (1) cooee also draws a large and two Lock Screen widgets: add those forms later (recommended)?
-(2) no design lane, since the layouts follow cooee's shipped surfaces (recommended)?
+Open questions: (1) the chat app also draws a large and two Lock Screen widgets: add those forms later (recommended)?
+(2) no design lane, since the layouts follow the chat app's shipped surfaces (recommended)?
 
 Status: proposed. `README.md` has the tables; this page has the reasons.
 
@@ -19,7 +19,7 @@ forms it must declare, what a missing form draws, and how a host hands a form to
 
 ## Where it stands
 
-- **The surfaces are app code.** cooee draws them in `SurfaceIsland.swift` (66 lines) and `SurfaceWidgets.swift`
+- **The surfaces are app code.** The chat app draws them in `SurfaceIsland.swift` (66 lines) and `SurfaceWidgets.swift`
   (144 lines), over its own types (`SurfaceActivity`, `SurfaceGlance`). No block reaches them.
 - **The systems keep a picture, not a view.** WidgetKit and ActivityKit run the view once in an extension and
   archive what it drew. Nothing in it may hold state, call a closure, scroll or take text; a tap leaves as a link
@@ -70,7 +70,7 @@ B, with C's head so that nothing is said twice. Nine parts.
 
 4. **Each form has a fixed layout and a budget.** Two rows, a two-line `line` (drawn only with no rows), a
    one-line foot; two acts when expanded, one in medium, none in small. What is over the budget is not drawn:
-   a form never scrolls, shrinks its type or grows past its box. The layouts follow cooee's shipped surfaces.
+   a form never scrolls, shrinks its type or grows past its box. The layouts follow the chat app's shipped surfaces.
 
 5. **A form holds no state, no clock and no closure.** A `Time` value is the system's timer text
    (`Text(timerInterval:)`), counting up from `since` or down to `until`, on every surface. A row's or an act's
@@ -110,7 +110,7 @@ B, with C's head so that nothing is said twice. Nine parts.
    | What must hold | Enforcer |
    |---|---|
    | a glance holds no block, and a form no content it cannot draw | the types; `Built::check`'s shape fault, as for any kind |
-   | a form holds no state, clock, closure or ground | `.drover/arch.toml` bans on `BlocksUI/Glance/**` (below) |
+   | a form holds no state, clock, closure or ground | `arch.toml` bans on `BlocksUI/Glance/**` (below) |
    | BlocksUI links no ActivityKit or WidgetKit | two bans on `swift/Sources/**` |
    | every form of every glance fixture, and of its long-text, no-row and 200-row variants, draws inside its box, light and dark | gate `swift-glance` (`blocks-snap --form`); `Render/GlanceTests.swift` |
    | the fallback table of part 3 | a table test on `Glance.drawn(_:)`, which is Foundation only |
@@ -121,7 +121,7 @@ B, with C's head so that nothing is said twice. Nine parts.
 ## Consequences
 
 - An app's island and widgets become data: a change to them is a change to the screen the server builds.
-- cooee can drop `SurfaceIsland.swift` and the two small widgets of `SurfaceWidgets.swift`. Its large widget and its
+- The chat app can drop `SurfaceIsland.swift` and the two small widgets of `SurfaceWidgets.swift`. Its large widget and its
   Lock Screen widgets have no form here (open question 1).
 - An additive change: `SCHEMA_VERSION` stays 2. A client one release behind draws the fallback row.
 - The 4 KB limit is the server's to keep. The shape is small, and the guard says so before a push fails silently.
@@ -136,12 +136,12 @@ B, with C's head so that nothing is said twice. Nine parts.
 
 ## Open questions
 
-1. **cooee's other widgets.** `SurfaceWidgets.swift` also draws a large widget (two groups of three rows), a
+1. **The chat app's other widgets.** `SurfaceWidgets.swift` also draws a large widget (two groups of three rows), a
    circular and a rectangular Lock Screen widget and an inline text. The issue names small and medium.
-   Recommended: ship the five now; cooee's move issue adds `large` and the Lock Screen forms as optional fields
+   Recommended: ship the five now; the chat app's move issue adds `large` and the Lock Screen forms as optional fields
    when it needs them, and keeps those views until then. If no: this issue grows by three forms and their boxes.
 2. **A design lane.** The issue is not queued `--design`. Recommended: none. The five layouts follow surfaces the
-   owner has already shipped in cooee, and the PR shows the ten PNGs. If yes: SwiftUI previews of the five forms,
+   owner has already shipped in the chat app, and the PR shows the ten PNGs. If yes: SwiftUI previews of the five forms,
    light and dark, before S2.
 
 ## Hot files
@@ -159,9 +159,9 @@ A new kind still adds one line to five lists that many PRs edit (PRs in the last
 kind's role, blurb and stress row beside its type, the count read from the generated list), and it belongs to the
 week's hotspots issue, not to one kind's PR.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
-S2 adds them with the folder. `.drover/arch-baseline.txt`'s `arch.toml` line rises by what they add.
+S2 adds them with the folder. `arch-baseline.txt`'s `arch.toml` line rises by what they add.
 
 ```toml
 [[collect]]

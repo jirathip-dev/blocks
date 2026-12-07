@@ -2,27 +2,27 @@
 
 ## Summary
 
-Decision: a new core kind, terminal. The block holds the screen as rows of styled text with a cursor, and it
-arrives on the stream blocks already has. One new op changes only the rows that changed. What the user types
-goes out as one ordinary action, in order. Scrollback stays with the source and is fetched when the reader
-scrolls up. A terminal with no input action is read-only. Every renderer draws the phone's extra-keys row itself.
-Slices: the core on this branch; then HTML, React, egui and SwiftUI, one issue each; then cooee's tab; one shed issue.
-Open questions: (1) a design stage on the HTML issue, reused by the other three? (2) the extra keys: one fixed set?
+Decision: a new core kind, terminal. The block holds the screen as rows of styled text with a cursor, and it arrives
+on the stream blocks already has. One new op changes only the rows that changed. What the user types goes out as one
+ordinary action, in order. Scrollback stays with the source and is fetched when the reader scrolls up. A terminal with
+no input action is read-only. Every renderer draws the phone's extra-keys row itself. Slices: the core on this branch;
+then HTML, React, egui and SwiftUI, one issue each; then the chat app's tab; one terminal-service issue. Open
+questions: (1) a design stage on the HTML issue, reused by the other three? (2) the extra keys: one fixed set?
 
 ## Note, 2026-12-07
 
-cooee's web client is gone (cooee#189), so its web terminal tab and the web half of its keys rows no longer apply;
-cooee's terminal is its SwiftUI view only. The text below stays as the record.
+The chat app's web client is gone (an issue in the chat app), so its web terminal tab and the web half of its keys
+rows no longer apply; the chat app's terminal is its SwiftUI view only. The text below stays as the record.
 
 ## Read in this order
 
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: an app over shed, the frames it sends, the action it gets, an egui app, a view's author, a stage test |
-| `adr.md` | the question, what exists, five options, the decision in fourteen parts, consequences, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what exists, five options, the decision in fourteen parts, consequences, hot files, the `arch.toml` lines |
 | `shapes.md` | the kind, the op and its rules, what `diff` writes, the events, the shared rules, the fixtures |
 | `boundaries.md` | which module gains what, what stays in the view, three statecharts, how it reads at 390 |
-| `shed.md` | how shed's screen stream maps to it today, and the one shed issue |
+| `shed.md` | how the terminal service's screen stream maps to it today, and the one terminal-service issue |
 | `measured.md` | what a terminal costs on today's stream, measured |
 
 ## The kind at a glance
@@ -48,10 +48,10 @@ cooee's terminal is its SwiftUI view only. The text below stays as the record.
 | T1 | #499, on this branch once approved | the kind, `paint` in `wire`, `patch`, `diff` and `wire::old`; the shared rules in Rust, TS and Swift; the `key` and `paste` harness steps; `fixtures/terminal/`; the two samples; `docs/schema/`; fallback views from `blocks new kind terminal` | no | |
 | T2 | HTML, a new issue | `render/kind/terminal.ts` (draw, `sync`, typing, the keys row), its CSS, the static writer, the perf check, the shots | yes (question 1) | T1 |
 | T3 | React, a new issue | `web/react/src/kinds/terminal.ts` on the same TS rules | T2's | T1 |
-| T4 | egui, a new issue | `draw/terminal.rs`: the grid, keys from egui, selection by cells; shed-desktop uses it | T2's | T1 |
+| T4 | egui, a new issue | `draw/terminal.rs`: the grid, keys from egui, selection by cells; the terminal service's desktop app uses it | T2's | T1 |
 | T5 | SwiftUI, a new issue | `Kind/Terminal.swift`, the typed `paint` walk's gate, the keys row | T2's | T1 |
-| T6 | cooee, a cooee issue | its Terminal tab and its iOS view become a screen with one `terminal`; `tab.js` and the native view go | | T2, T5 |
-| T7 | shed, a shed issue | what `shed.md` lists; none of it blocks T1 to T6 | | |
+| T6 | the chat app, a chat app issue | its Terminal tab and its iOS view become a screen with one `terminal`; `tab.js` and the native view go | | T2, T5 |
+| T7 | the terminal service, an issue there | what `shed.md` lists; none of it blocks T1 to T6 | | |
 
 T2 to T5 touch no file in common: T1 lands every shared line (`shapes.md`, `adr.md` hot files).
 
@@ -71,9 +71,9 @@ At 1,440 and 390, light and dark, on the default look, as HTML mockups:
 
 1. **A design stage.** The look has real choices: the sixteen colours on a light scheme, the cursor, the keys row.
    Queue the HTML issue (T2) with a design stage and let T3 to T5 build to its shots (recommended), or let each
-   renderer issue copy cooee's tab as it looks today?
-2. **The extra keys.** The row is the kind's, so cooee's two rows (web and iOS) become one: `esc`, `tab`, a sticky
-   `ctrl`, the four arrows, `^C` and `paste`. One fixed set for every app (recommended: nothing to configure,
+   renderer issue copy the chat app's tab as it looks today?
+2. **The extra keys.** The row is the kind's, so the chat app's two rows (web and iOS) become one: `esc`, `tab`, a
+   sticky `ctrl`, the four arrows, `^C` and `paste`. One fixed set for every app (recommended: nothing to configure,
    and the same on every renderer), or a `keys` list the app sets, with this set as its default?
 
 ## Where each ask of the issue is answered
@@ -86,7 +86,7 @@ At 1,440 and 390, light and dark, on the default look, as HTML mockups:
 | input events out | `shapes.md`, The events; `adr.md` option 4, decisions 9 and 10; `boundaries.md`, statechart 2 |
 | selection and copy, links | `adr.md` decisions 11 and 12; `boundaries.md`, What stays in the view |
 | how it reads at 390, whose keys row | `adr.md` option 5, decision 13; `boundaries.md`, At 390 |
-| how shed's stream maps, what shed must change | `shed.md` |
+| how the terminal service's stream maps, what it must change | `shed.md` |
 | the fixture, the shots, the events a stage test sends | `shapes.md`, The fixtures; `usage.md` part 6 |
 
 ## What was read
@@ -95,8 +95,8 @@ At 1,440 and 390, light and dark, on the default look, as HTML mockups:
   `shelf.rs`, `mirror.rs`, `tree.rs`, `gesture.rs`, `theme/scheme.rs`; `web/src/patch.ts`, `render/ctx.ts`,
   `render/more.ts`, `render/kind/plot.ts`, `shell/mount.ts`; `blocks-desktop`'s `stage.rs`, `act.rs`, `island.rs`,
   `draw/composer.rs`; `blocks-cli`'s `new.rs`; `docs/schema/`, `docs/headless.md`, `docs/desktop.md`,
-  `.drover/arch.toml`; `docs/architecture/plot/` for the precedent of a streamed kind with its own op.
-- cooee at `09a5d373e`: `crates/cooee-terminal/src/tab.js` and `lib.rs`; `apple/Sources/CooeeCore/Terminal.swift`
-  and `CooeeUI/Terminal.swift`.
-- shed at `b10f48da`: `shed-proto`'s `screen.rs` and `terminal.rs`, `shed-server`'s `screen.rs`, `shed-core`'s
-  `keys.rs` and `screen/`.
+  `arch.toml`; `docs/architecture/plot/` for the precedent of a streamed kind with its own op.
+- the chat app at `09a5d373e`: its terminal crate's `tab.js` and `lib.rs`; the `Terminal.swift` files of its core
+  module and its SwiftUI module.
+- the terminal service at `b10f48da`: its protocol crate's `screen.rs` and `terminal.rs`, its server crate's
+  `screen.rs`, its core crate's `keys.rs` and `screen/`.

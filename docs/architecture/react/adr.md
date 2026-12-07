@@ -22,7 +22,7 @@ draw it, and what must any later adapter (Solid or another) provide?
 - A TS caller has the generated types but no builders, no `Built`, no `check`: those are Rust only (`built.rs`).
 - `blocks.css` owns the page: it styles `html`, `:root`, `button`, `a`, `input`, `p`, and classes as short as `.row`,
   `.list`, `.card`, `.m`. Inside another app it would put `[` and `]` around every button on the page.
-- The HTML kinds carry drover's and cooee's habits: a form sends only when a field named `text` is filled, a text
+- The HTML kinds carry the two server apps' habits: a form sends only when a field named `text` is filled, a text
   links `t12` refs on `thread-` screens, a section recolours headers that start with `waiting` or `blocked`.
 - Node runs the tests by stripping types, and `web/lint.mjs` lints the same way. Neither reads `.tsx`.
 
@@ -46,7 +46,7 @@ Both were built as a spike and run on the same screens in headless WebKit; `meas
 
 A third way, **C. one view description, two interpreters** (each kind returns a small element tree as data; the
 DOM and React each interpret it), would give native elements with no second copy. It means rewriting the HTML
-kinds that drover and cooee run, with their closures, drafts and listeners, before React draws one row.
+kinds that the two server apps run, with their closures, drafts and listeners, before React draws one row.
 
 To fix A's redraw, Mode B would need a TS port of `diff` plus the patcher, which is the op machinery q2229 says
 Mode B does not use. A2UI's own React renderer took route A in its 0.13 release (it hosts shared web components):
@@ -65,11 +65,11 @@ it no longer server-renders, needs a host registry and portals to carry React co
 ## Decision
 
 1. **Two modes, named.** README's opening becomes: "blocks is an opinionated UI framework whose screens are data:
-   typed blocks, checked, then drawn by a renderer. It has two modes. Mode A, server-driven (drover, cooee): a Rust
-   server builds screens and sends row ops over the device stream. Mode B, client-built (a client-built app): TS builders in a
-   route loader build the screen and the React adapter draws it, with no server and no stream; it uses the kinds,
-   the generated types, the builders, check, `blocks.css` and the guard kit, and not shelf, mirror, the stream,
-   wire versioning or site." The Intent bullet "Screens change by row ops" gains "in Mode A".
+   typed blocks, checked, then drawn by a renderer. It has two modes. Mode A, server-driven (the two server apps): a
+   Rust server builds screens and sends row ops over the device stream. Mode B, client-built (a client-built app): TS
+   builders in a route loader build the screen and the React adapter draws it, with no server and no stream; it uses
+   the kinds, the generated types, the builders, check, `blocks.css` and the guard kit, and not shelf, mirror, the
+   stream, wire versioning or site." The Intent bullet "Screens change by row ops" gains "in Mode A".
 
 2. **A core with no framework and no DOM: `web/src/core/`.** It holds the builders and generated types, `built`,
    `check`, `actions`, `on`, the evaluator with `start` and `view`, `tree` and `expect`, `gate` and `gated`, the
@@ -160,7 +160,7 @@ it no longer server-renders, needs a host registry and portals to carry React co
 `web/src/render/index.ts` (13 PRs) is Mode A's list of kinds. R1 only moves its pure helpers out; the same
 generated-list recipe fits it, as its own issue.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 R1 adds:
 

@@ -9,7 +9,7 @@ style registered, Blocks runs today's drawing code.
 Slices: four, in one PR: the seam; the five finish files drawn through it; the press handed to the styles; tests and docs.
 Open questions: one: the part carries no "on" flag, since a part wears a finish only while it is on. Recommended: leave it out.
 
-Status: proposed. It is the "later" row of `docs/architecture/style-hooks/README.md`, asked for by Sendmeter (#469).
+Status: proposed. It is the "later" row of `docs/architecture/style-hooks/README.md`, asked for by the native app (#469).
 
 ## Question
 
@@ -36,7 +36,7 @@ is and without a pixel moving for an app that registers nothing?
 
 | | Option | For | Against |
 |---|---|---|---|
-| A | One protocol, one part value, one modifier that registers a style per finish in the environment: the issue's sketch | three public names for 15 finishes; reads like `.blockStyle`; `renderers.md` section 2 and Sendmeter's ADR already sketch it; a field can be added without breaking an app | some facts apply to some finishes only (a label has no radius) |
+| A | One protocol, one part value, one modifier that registers a style per finish in the environment: the issue's sketch | three public names for 15 finishes; reads like `.blockStyle`; `renderers.md` section 2 and the native app's ADR already sketch it; a field can be added without breaking an app | some facts apply to some finishes only (a label has no radius) |
 | B | A protocol per class of finish, as SwiftUI has `ButtonStyle` and `LabelStyle`: surface, tint, button, mark, label | each part type holds only what applies | five protocols, five part types and five modifiers; an app's look is written five ways |
 | C | The style is a `ViewModifier`, as `BlockStyle` is, and reads the part's facts from the environment | the content stays typed, no `AnyView` | the facts hide in an environment entry; the style's signature says nothing of what it is handed |
 | D | The drawing lives in `Look`, beside the palette and the style values | a look is one value | `Look` is data: a pinned theme's JSON decodes to it. Closures in it end that, and the web has no equal |
@@ -86,7 +86,7 @@ A. Seven parts.
 
 ## Consequences
 
-- Sendmeter's finishes slice can start: its surface, button and label styles are the three sketches in `usage.md`.
+- The native app's finishes slice can start: its surface, button and label styles are the three sketches in `usage.md`.
 - A style reaches what SwiftUI wears today, not what the web tags: `button` is `CardButton` only, and chips, `title-label`
   and `screen-label` are not reached until their gap lines close (`README.md`, last section). No work here when they do.
 - Two finishes can nest on the plain path only: a chip with no `tint` style is drawn by the app's `surface` style, as a pill.
@@ -101,11 +101,11 @@ A. Seven parts.
 
 ## Open question
 
-1. **Should the part say whether it is on?** Sendmeter's sketch has `isOn`. Recommended: no. #392's rule is that a
+1. **Should the part say whether it is on?** The native app's sketch has `isOn`. Recommended: no. #392's rule is that a
    part wears `tint` only while it is on (a picked chip, a done mark); off, it is a plain part the kind draws. So
    every part a style is handed is on, and the flag would always be true. Drawing the off state through the style
    too is a wider change: the part would wear `tint` while off, on the web as well, and the parity file would change.
-   If Sendmeter needs it, that is its own issue, and the field can be added then without breaking a style written now.
+   If the native app needs it, that is its own issue, and the field can be added then without breaking a style written now.
 
 ## Hot files
 
@@ -113,7 +113,7 @@ None is made, and none is converted. The public names go in the collected `swift
 not in `AppBlocks.swift` (shared, 95 of its 100 lines). `docs/extending.md` is in the collected `docs/` folder.
 `swift/Sources/BlocksSnapshot/Snapshot.swift` (shared, 190 of 200) gains two short functions.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 Added in the PR, after the `look.style` ban:
 

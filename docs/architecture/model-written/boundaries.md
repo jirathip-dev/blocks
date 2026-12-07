@@ -18,7 +18,7 @@ the host: its model call ──text──▶ model::read ──▶ Fit: Vec<Bloc
 | `codegen/cards.rs` | writes `catalog/cards.rs` from the schema, as `codegen/skill.rs` writes the skill | every layer | |
 | `blocks-cli` (`prompt`, `read`, `eval`) | flags, files, starting the `--model` command, printing the table | `catalog`, `model`, `guard` | a rule, a mend or a mark of its own; a model call that is not the owner's command |
 | `kind`, `built`, `wire`, `patch`, `diff`, `shelf`, `mirror`, every renderer, TS, Swift | unchanged | | `catalog`, `model` |
-| a host (cooee) | the catalog file, the model call, the retry, where the blocks go, what an action does | `Catalog::read`, `model::*` | |
+| a host (the chat app) | the catalog file, the model call, the retry, where the blocks go, what an action does | `Catalog::read`, `model::*` | |
 
 What holds each line:
 
@@ -34,7 +34,7 @@ What holds each line:
 | a reader change does not silently turn a fit into a refusal | CI scores each set under `fixtures/evals/replies/` against its kept summary |
 | the reader is cheap enough to call per chunk | `perf.rs`: a 16,000-character reply reads within its budget, set when the slice measures it |
 
-`.drover/rules.md` is at its 30 lines. Nothing here adds one: each rule above is a type or a test.
+The rules file (`rules.md`) is at its 30 lines. Nothing here adds one: each rule above is a type or a test.
 
 ## What the reader does, in order
 
@@ -99,7 +99,7 @@ without its buttons, and the one block that can be cut is the last at the top le
 | The host | Why not blocks |
 |---|---|
 | the model call: provider, key, model, token limit, timeout, its own network retries | no transport and no secret here |
-| whether a persona answers in text or in blocks, and how it asks: a tool call whose argument is the reply (recommended), or a JSON-only turn | cooee's persona wiring |
+| whether a persona answers in text or in blocks, and how it asks: a tool call whose argument is the reply (recommended), or a JSON-only turn | the chat app's persona wiring |
 | the catalog's contents, and which persona or trust level gets which | only the host knows what its actions do |
 | the retry: one call with `say()`, then `plain()` | the loop is three lines, and the call inside it is the host's |
 | the prefix, and where the blocks sit: the message, its role, name and avatar | the host's screen |

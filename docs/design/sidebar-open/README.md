@@ -2,7 +2,7 @@
 
 Decision: a screen can start its sidebar pinned on wide screens with a new optional field, `pinned: true`: labels and group titles show and the page is pushed aside. Once the user taps pin or unpin, that choice is remembered for this sidebar and wins over the screen from then on. On the icon rail each link, group and footer entry shows its label as a tooltip. Phones keep the drawer unchanged. The same applies in HTML and SwiftUI.
 Screens: the screen asking for it labelled, the user's pin winning, and the rail tooltip, each at 1440 and 390.
-Open questions: (1) The field is named `pinned`, not the issue's example `open`, because `open` already means "group expanded" on a link and "opened over the page by hover" in the sidebar. Is that right? (2) The tooltip is the browser's own (`title` on the link), not a house hover label. Hover already opens the rail with labels after 150 ms, so I think a drawn label would be redundant. (3) No swag pack is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's default theme.
+Open questions: (1) The field is named `pinned`, not the issue's example `open`, because `open` already means "group expanded" on a link and "opened over the page by hover" in the sidebar. Is that right? (2) The tooltip is the browser's own (`title` on the link), not a house hover label. Hover already opens the rail with labels after 150 ms, so I think a drawn label would be redundant. (3) No pack from the theme repo is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's default theme.
 
 ## Images
 

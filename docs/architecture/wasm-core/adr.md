@@ -74,7 +74,7 @@ each app a pin line per crate it uses, all kept at one sha (or a facade crate to
 Features in one crate would cost a `features = [...]` list in each app's pin and a CI build with them off, for the
 same 0.1%.
 
-Consequences for drover and cooee: none. The pin stays one line, `blocks::web::JS` stays the same file, no
+Consequences for the two server apps: none. The pin stays one line, `blocks::web::JS` stays the same file, no
 feature list, no CSP change, no new route.
 
 ## Consequences
@@ -97,7 +97,7 @@ feature list, no CSP change, no new route.
   the workspace lints. A hand-written export needs `#[no_mangle]` and raw pointers, which the lint refuses. Two
   dev installs (the `wasm32-unknown-unknown` target, the CLI) on every dev host and in CI's `gen` job.
 - **How `web/dist` carries it:** a second generated file, `web/dist/blocks.wasm`, and `blocks::web::WASM`. Each
-  host serves it beside the JS and hands `mount` its URL: one new route in drover and in cooee. Inlining it as
+  host serves it beside the JS and hands `mount` its URL: one new route in each server app. Inlining it as
   base64 keeps one file but costs 93 KB more gzipped.
 - **Where wasm cannot load** (Safari in Lockdown Mode; a page whose CSP lacks `wasm-unsafe-eval`): no second TS
   core. The stream asks for the whole screen on every frame and redraws; behaviours do not run and the server's
@@ -105,7 +105,7 @@ feature list, no CSP change, no new route.
 - **The generated-drift gate:** the wasm embeds seven host paths (cargo's registry), so the build needs
   `--remap-path-prefix`; that a Mac and CI's Linux then give the same bytes is not measured and not promised by
   rustc. If they differ, the gate cannot hold the file.
-- **For drover and cooee:** the script they serve grows 14 times; a host with a CSP adds `wasm-unsafe-eval`.
+- **For the two server apps:** the script they serve grows 14 times; a host with a CSP adds `wasm-unsafe-eval`.
 
 ## Open questions
 
@@ -113,7 +113,7 @@ feature list, no CSP change, no new route.
    `fixtures/behave` file, for TS and Swift)? It answers the issue's Problem at no bundle cost. Recommended: yes.
    Answered (q2240): yes, filed as its own issue.
 
-## `.drover/arch.toml` lines
+## `arch.toml` lines
 
 None. No hot file is converted and no generated file is added: `web/dist/blocks.js` is already under `generated`
 and keeps its generator, `just gen`. The lines a go would add are in `design.md`.

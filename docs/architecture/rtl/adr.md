@@ -11,9 +11,9 @@ Open questions: `unicode-bidi` as a new dependency; the cap (with #296's lines t
 
 ## Question
 
-egui 0.37 draws Hebrew and Arabic in the wrong order and has no paragraph direction. The owner decided cooee's desktop
-app needs right-to-left text. Where is it fixed: in `blocks-desktop`, in `epaint`, or somewhere else; and what does the
-text field do?
+egui 0.37 draws Hebrew and Arabic in the wrong order and has no paragraph direction. The owner decided the chat app's
+desktop app needs right-to-left text. Where is it fixed: in `blocks-desktop`, in `epaint`, or somewhere else; and what
+does the text field do?
 
 ## What was found
 
@@ -144,7 +144,7 @@ unicode-bidi.workspace = true
 - `unicode-bidi`: the Unicode bidirectional algorithm, for right-to-left text in `blocks-desktop` only; no dependencies of its own
 ```
 
-`.drover/arch.toml`: the new layer, `"desktop-bidi"` added to `may_use` of `desktop-look` (which has none today),
+`arch.toml`: the new layer, `"desktop-bidi"` added to `may_use` of `desktop-look` (which has none today),
 `desktop-cx`, `desktop-draw` and `desktop-stage`, and the bans:
 
 ```toml
@@ -177,7 +177,8 @@ except = ["crates/blocks-desktop/src/bidi.rs", "crates/blocks-desktop/src/bidi/*
 reason = "a text field is bidi::edit, which draws the caret of a right-to-left line"
 ```
 
-`.drover/rules.md`: in the layers line, `desktop-bidi <- desktop-look <- desktop-cx <- desktop-draw`; and one new line:
+The rules file (`rules.md`): in the layers line, `desktop-bidi <- desktop-look <- desktop-cx <- desktop-draw`; and one
+new line:
 
 ```md
 - don't hand text to egui in blocks-desktop except through bidi (enforced by: CI arch-check, the `ui.label(`, `ui.heading(` and `TextEdit::` bans; CI desktop, `blocks-desk --check`'s order fault and the right-to-left sample's test over `kinds()`)

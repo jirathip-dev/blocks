@@ -5,14 +5,14 @@
 A brand is a folder; a variant is one more file in it. Nothing else is read.
 
 ```
-themes/cooee/theme.json
-themes/cooee/variants/night.json
+themes/acme/theme.json
+themes/acme/variants/night.json
 ```
 
 ```json
 {
   "format": 1,
-  "label": "Cooee",
+  "label": "Acme",
   "colours": {
     "light": { "--bg": "#f6f6f6", "--card": "#ffffff", "--edge": "#d0d0d0", "…": "all 19, as a scheme file's tokens" },
     "dark": { "--bg": "#161616", "--card": "#1f1f1f", "--edge": "#3a3a3a", "…": "all 19" }
@@ -24,16 +24,16 @@ themes/cooee/variants/night.json
 ```
 
 ```json
-{ "format": 1, "brand": "cooee", "label": "Cooee night", "colours": { "dark": { "--l": "#9ad1ff", "--fk-l": "#9ad1ff" } } }
+{ "format": 1, "brand": "acme", "label": "Acme night", "colours": { "dark": { "--l": "#9ad1ff", "--fk-l": "#9ad1ff" } } }
 ```
 
 The repo's CI holds every brand and variant to the format and the contrast gate, and prints each checksum:
 
 ```
 $ blocks theme gate
-ok    cooee          sha256 7354e218…3289
-ok    cooee/night    sha256 2de343df…2113
-FAIL  cooee/dawn     light: --mute on --card is 4.21, under 4.5
+ok    acme          sha256 7354e218…3289
+ok    acme/night    sha256 2de343df…2113
+FAIL  acme/dawn     light: --mute on --card is 4.21, under 4.5
 ```
 
 Exit 0 when every line is `ok`, 1 on a `FAIL`, 2 on a file that does not read.
@@ -49,7 +49,7 @@ Exit 0 when every line is `ok`, 1 on a `FAIL`, 2 on a file that does not read.
     "repo": "https://github.com/acme/looks",
     "commit": "a5a6475be2f8ff4fa704d33bbf9a07d9b64028f3",
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "brand": "cooee",
+    "brand": "acme",
     "variant": "night",
     "css": "web/src/tokens.css",
     "json": "apple/Resources/theme.json"
@@ -59,7 +59,7 @@ Exit 0 when every line is `ok`, 1 on a `FAIL`, 2 on a file that does not read.
 
 ```
 $ blocks theme bump a5a6475be2f8ff4fa704d33bbf9a07d9b64028f3
-theme pin swag@a5a6475be2f8 cooee/night: sha256 2de343df…2113
+theme pin theme-repo@a5a6475be2f8 acme/night: sha256 2de343df…2113
 wrote .blocks/guard.json, web/src/tokens.css, apple/Resources/theme.json
 ```
 
@@ -74,10 +74,10 @@ wrote .blocks/guard.json, web/src/tokens.css, apple/Resources/theme.json
 | no `theme` key | `warn theme/unpinned` at `.blocks/guard.json`: "no theme pinned: the screens are drawn in Blocks' default look" | 0 |
 | `"theme": "default"` | nothing | 0 |
 | the committed `tokens.css` is not what the theme writes, or is missing | `error theme/stale` at `web/src/tokens.css`; fix: run `blocks theme write` | 1 |
-| the files' hash is not the pin's | `blocks: theme pin swag@a5a6475be2f8 cooee/night: sha256 is 2de343df…2113, the pin says 7354e218…3289` | 2 |
-| git cannot fetch | `blocks: theme pin swag@a5a6475be2f8 cooee/night: cannot fetch: <git's last line>` | 2 |
-| a key outside the format | ``blocks: theme pin … : themes/cooee/theme.json: unknown field `shadow`, expected one of `format`, `label`, …`` | 2 |
-| the variant is another brand's | `blocks: theme pin … : variants/night.json names brand "drover", it sits under cooee` | 2 |
+| the files' hash is not the pin's | `blocks: theme pin theme-repo@a5a6475be2f8 acme/night: sha256 is 2de343df…2113, the pin says 7354e218…3289` | 2 |
+| git cannot fetch | `blocks: theme pin theme-repo@a5a6475be2f8 acme/night: cannot fetch: <git's last line>` | 2 |
+| a key outside the format | ``blocks: theme pin … : themes/acme/theme.json: unknown field `shadow`, expected one of `format`, `label`, …`` | 2 |
+| the variant is another brand's | `blocks: theme pin … : variants/night.json names brand "queue", it sits under acme` | 2 |
 | the result fails the gate | `blocks: theme pin … : fails the gate: dark: --l on --card is 4.21, under 4.5` | 2 |
 
 The warning and `theme/stale` are findings: they show in text, JSON and SARIF. Neither can be ignored or baselined,

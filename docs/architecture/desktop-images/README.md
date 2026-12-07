@@ -82,6 +82,6 @@ blocks `staging` at `0c2ac56`: `crates/blocks-desktop/src/` (`lib.rs`, `stage.rs
 `act.rs`, `art.rs`, `look.rs`, `island.rs`, `fallback.rs`, `draw/{images,media,message,choice,hero,pages}.rs`), its
 tests; `crates/blocks-desk/` (`lib.rs`, `raster.rs`, the tests); the four kinds in `crates/blocks/src/kind/`,
 `tree.rs`; the web's CSS for the four boxes; `Part/Picture.swift`; `Cargo.toml`, `deny.toml`, `.gatekeeper/deps.toml`,
-`.drover/arch.toml`, `docs/deps.md`, `docs/architecture/image-choice/`; `drover hotspots blocks`.
+`arch.toml`, `docs/deps.md`, `docs/architecture/image-choice/`; the hotspots report.
 The sources of egui 0.37.0 (`context.rs`, `widgets/image.rs`, `load/`), egui_extras 0.37.0 (`loaders/`) and `image`
 0.25.10 (its manifest, `Limits`, `ImageDecoder::orientation`).

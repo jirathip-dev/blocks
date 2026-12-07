@@ -1,7 +1,7 @@
 ## Summary
 
 Decision: the web draws `scene` as the Swift app does (its label, then one chip per lane), on #53's default pair, light and dark. Each chip is a square box with a small state square (green for working or merged, ochre for needs, brick red for fail, ink for done, hollow for idle), the title in bold and the state word. A second muted line adds what Swift leaves out: stage, tool and age. Chips wrap at desktop width, and each takes a full line on a phone.
-Screens: drover's live and landed lanes in a page, and a sheet of every case (states, optional fields, tap, long titles, no label, no lanes). Each is drawn light and dark, at 1440 and 390.
+Screens: the queue app's live and landed lanes in a page, and a sheet of every case (states, optional fields, tap, long titles, no label, no lanes). Each is drawn light and dark, at 1440 and 390.
 Open questions: (1) Swift scrolls the chips sideways, and the web wraps them so that no lane is hidden. Is that OK? (2) Working is green here, as in the web's tags and `diagram`; Swift uses cyan. (3) `show` (a visibility expression) is not drawn: no web kind evaluates it yet. Should it stay out of this slice?
 
 ## Images

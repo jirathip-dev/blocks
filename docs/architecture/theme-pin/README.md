@@ -14,7 +14,7 @@ Open questions: (1) may a repo choose the default on purpose (no warning, no ban
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: a theme repo, an app's pin, what `blocks check` says in each state, a bump, CI, a native app |
-| `adr.md` | the question, the options, the decision in ten parts, consequences, open questions, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, the options, the decision in ten parts, consequences, open questions, hot files, the `arch.toml` lines |
 | `shapes.md` | the two theme files, the pin, the Rust types, the generated `tokens.css`, the plan, the errors and the two rules |
 | `boundaries.md` | which module may call which and what enforces it; the statechart of a pin through one `blocks check` |
 
@@ -30,12 +30,12 @@ Open questions: (1) may a repo choose the default on purpose (no warning, no ban
 | `tokens.css` cannot drift | `blocks theme write` writes it; `blocks check` writes it again in memory and fails (`theme/stale`) when the committed file differs |
 | check, render, screenshots | the command hands the harness the resolved theme in the plan; no harness reads guard.json |
 | no theme pinned | the default look, the warning `theme/unpinned`, and the banner the plan carries across the top of every shot |
-| homes | confirmed: swag `themes/cooee/` and `themes/drover/` (beside `schemes/` and `packs/`), the client app's brand in its own theme repo, `themes/<brand>/`, Openworks on the default |
+| homes | confirmed: the theme repo's `themes/<brand>/`, one for the chat app and one for the queue app (beside `schemes/` and `packs/`), the client app's brand in its own theme repo, `themes/<brand>/`, Openworks on the default |
 
 ## The path in one picture
 
 ```
-a theme repo (swag, a brand's own)                         an app
+a theme repo (shared, a brand's own)                       an app
   themes/<brand>/theme.json                                  .blocks/guard.json  "theme": { repo, commit, sha256, brand, variant, css, json }
   themes/<brand>/variants/<variant>.json                           │
         ▲                                                          ▼
@@ -55,13 +55,14 @@ a theme repo (swag, a brand's own)                         an app
 
 - blocks `staging` at `369fe7e`: `crates/blocks/src/theme/` (scheme, style, css, gate, pack, code), `guard/shape.rs`,
   `guard/judge.rs`, `crates/blocks-cli/src/` (lib, files, draw), `web/shot/`, `web/src/core/look.ts`,
-  `web/src/shell/look.ts`, `BlocksSnapshot/Plan.swift`, `.drover/arch.toml`, `.gatekeeper/deps.toml`, `docs/theme.md`,
+  `web/src/shell/look.ts`, `BlocksSnapshot/Plan.swift`, `arch.toml`, `.gatekeeper/deps.toml`, `docs/theme.md`,
   `docs/guard.md`, `docs/consume.md`.
-- swag `staging` at `a5a6475`: 26 scheme files, four packs whose `theme.json` holds a label, two scheme names, art flags
-  and words; no style, no fonts, no radius.
-- The fetch, run on 2026-12-01 against swag at that commit: `git fetch --depth 1 --filter=blob:none origin <commit>`
-  took 0.84 s and left 108 KB; one `git cat-file blob <commit>:<path>` then brought the one file. Without the filter
-  the same fetch took 2.2 s and 25 MB (the packs' art). A path the commit lacks fails with git's own clear line.
+- the shared theme repo's `staging` at `a5a6475`: 26 scheme files, four packs whose `theme.json` holds a label, two
+  scheme names, art flags and words; no style, no fonts, no radius.
+- The fetch, run on 2026-12-01 against the theme repo at that commit: `git fetch --depth 1 --filter=blob:none origin
+  <commit>` took 0.84 s and left 108 KB; one `git cat-file blob <commit>:<path>` then brought the one file. Without
+  the filter the same fetch took 2.2 s and 25 MB (the packs' art). A path the commit lacks fails with git's own clear
+  line.
 - Size caps the build must not cross: `theme/scheme.rs` 242 of 250, `theme/style.rs` 159 of 160, `web/shot/shot.ts` 199
   of 200, `BlocksUI/Look+Style.swift` 130 of 140. New code goes in new files beside them.
 - The line cap: a plain count of the counted paths gives about 40,400 of 44,000.

@@ -137,7 +137,7 @@ mount({
 ```
 
 No `url`, so no stream and no request. A tap on "Send one" reaches `act`; the answer's ops patch the list and the
-count in place; its `toast`, `open` and `close` work as a server's do. drover and cooee keep `mount({ url })`
+count in place; its `toast`, `open` and `close` work as a server's do. the two server apps keep `mount({ url })`
 unchanged, and one page may mix both: `mount({ url, sources: { meter } })` draws `meter` from local code and
 every other source from its server.
 

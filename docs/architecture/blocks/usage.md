@@ -7,31 +7,32 @@ Sketches, not code to copy. The names are the ones `shapes.md` and `boundaries.m
 An app names one blocks commit in each of its manifests. A test in the app fails when two of them differ.
 
 ```toml
-blocks = { git = "https://github.com/jirathip-dev/blocks", rev = "<40 hex>" }        # drover and cooee: Cargo.toml
+blocks = { git = "https://github.com/jirathip-dev/blocks", rev = "<40 hex>" }        # both apps: Cargo.toml
 ```
 ```json
 "@jirathip-dev/blocks": "github:jirathip-dev/blocks#<the same 40 hex>"
 ```
 ```swift
-.package(url: "https://github.com/jirathip-dev/blocks", revision: "<the same 40 hex>")   // cooee: apple/Package.swift
+.package(url: "https://github.com/jirathip-dev/blocks", revision: "<the same 40 hex>")   // the chat app: apple/Package.swift
 ```
 
-Moving the pin is one PR in the app: the three lines above, the lock files, and for drover `web/dist`.
+Moving the pin is one PR in the app: the three lines above, the lock files, and for the queue app `web/dist`.
 
-## A server builds a screen (drover and cooee, Rust)
+## A server builds a screen (both apps, Rust)
 
 ```rust
 use blocks::kind::{AppBlock, Fallback, Row, Screen, Tap, Toned};
 
 let screen = Screen::new("queue", "Queue").blocks(vec![
     Row::new("12", "#12 fix the gate").badge(Toned::bad("needs you")).tap(Tap::open("/screens/issue?issue=12")).into(),
-    AppBlock::new("herd", &Herd { weather, repos }, Fallback::new("3 lanes working")).into(),   // drover's own kind:
+    AppBlock::new("herd", &Herd { weather, repos }, Fallback::new("3 lanes working")).into(),   // the queue app's own kind:
 ]);                                                 // its typed fields, and what a client with no view for it draws
 let built = Built::of(&screen);                     // typed in, never `json!`; every other fallback is written here
 assert_eq!(built.check(&["herd"]), []);             // in the app's fixture test: no unknown kind, field or shape
 ```
 
-The diff, the stream and both ends' bookkeeping are drover #1318's (`screen-hub/usage.md`), unchanged:
+The diff, the stream and both ends' bookkeeping are those of the queue app's stream issue
+(an earlier screen prototype's `usage.md`), unchanged:
 
 ```rust
 match shelf.put(&key, &key.path, &built) { Put::Changed(delta) => holders.for_each(|q| q.push(&delta.frame)), _ => {} }
@@ -103,7 +104,7 @@ them; nothing is redrawn.
 ```rust
 use blocks::layout::{self, Component, Contract};
 
-static SHELL: Contract = Contract {                 // cooee's; drover's has no component of its own
+static SHELL: Contract = Contract {                 // the chat app's; the queue app has none of its own
     components: &[Component { kind: "chat", slots: &["strip", "cards"], config: &["composer", "stop", "back"] }, /* … */],
     locked: &["/screens/pairing", "/screens/reset-layout"],
 };
@@ -112,46 +113,46 @@ let (layout, skipped) = layout::merge(layout, &plugin_places, &SHELL);
 
 let scheme: Scheme = serde_json::from_str(&file)?;  // a token that is not #rrggbb[aa] does not parse
 let misses = blocks::theme::gate(&scheme);          // contrast and ΔE: empty, or the scheme is refused
-let misses = blocks::theme::check_pack(&files, &schemes);   // a swag pack against the schemes it may name
+let misses = blocks::theme::check_pack(&files, &schemes);   // a theme-repo pack against the schemes it may name
 ```
 
-## drover's page (TS): the whole of `main.ts` after the move
+## The queue app's page (TS): the whole of `main.ts` after the move
 
 ```ts
 import { mount } from '@jirathip-dev/blocks';
 import { herd } from './herd';
 import { alerts, pairing, timings } from './own';
 
-declare const LAYOUT: Layout;                        // drover's layout.json, checked by serve, inlined in the page
+declare const LAYOUT: Layout;                        // the queue app's layout.json, checked by serve, inlined in the page
 
 mount({
   root: document.body,
   layout: LAYOUT,
   url: (source, path) => new URL(path.slice(1), document.baseURI).href,
-  blocks: { herd },                                  // drover's own kind; a core kind's name here does not compile
-  css: ['./drover.css'],                             // its style layer: rules on `.b-row`, `[data-variant]`, … (q2061)
-  theme: board,                                      // `figure` and `word`: drover's art, until it moves to swag's packs/
+  blocks: { herd },                                  // the queue app's own kind; a core kind's name here does not compile
+  css: ['./app.css'],                                // its style layer: rules on `.b-row`, `[data-variant]`, … (q2061)
+  theme: board,                                      // `figure` and `word`: its own art, until it moves to the theme repo's packs/
   on: { unpaired: pairing, settings: [alerts], timing: timings },
 });
 ```
 
-`mount` owns what `main.ts` owns today and is not drover's: the tabs and their strip, the sheet and its back stack,
+`mount` owns what `main.ts` owns today and is not the app's: the tabs and their strip, the sheet and its back stack,
 the kept copies, the one stream and its patcher, an action's `POST` and its toast, the confirm box, the look sheet,
 local state and its expressions, islands, and adopting a static page when the root already holds one.
 
-## cooee's app (Swift)
+## The chat app (Swift)
 
 ```swift
 import Blocks
 import BlocksUI
 
 BlocksView(screen, poster: slot.source, act: { store.send(.act($0)) }, open: { store.send(.open($0)) })
-    .appBlocks(Cooee.blocks)                         // ["pinned": { PinnedBlock($0) }, "chats": …, "account": …]
+    .appBlocks(ChatApp.blocks)                       // ["pinned": { PinnedBlock($0) }, "chats": …, "account": …]
     .look(look)                                      // the tokens: the palette from a `Scheme`, the `Style`, the art
-    .blockStyle(.card, Raised())                     // cooee's style layer: a `BlockStyle` wraps a card's content
+    .blockStyle(.card, Raised())                     // the chat app's style layer: a `BlockStyle` wraps a card's content
 
-SlotView(layout.resolved(for: size)) { component in  // a node whose type is cooee's: chat, sidebar, scanner, settings…
-    CooeeComponent(component, store: store)
+SlotView(layout.resolved(for: size)) { component in  // a node whose type is the app's: chat, sidebar, scanner, settings…
+    ChatComponent(component, store: store)
 }
 
 var mirror = Replica()                              // the same rules as the crate's `Mirror` and the page's stream.ts
@@ -168,17 +169,17 @@ nothing, the ops since, or the whole screen. A saved screen from another wire ve
 decode as their kind, is deleted and never drawn; a server with a new epoch sends the screen whole.
 
 `poster` comes from the slot, never from JSON: a `secret`, `run`, `confirm` or `permissions` card with no poster
-draws the red `source unknown` line, as cooee's `CardBlock` does today.
+draws the red `source unknown` line, as the chat app's `CardBlock` does today.
 
 ## Who draws with the HTML renderer
 
-drover's phone page (above), the blocks site and the bench. cooee has no web client (cooee#189 deleted it), so it
-draws only with SwiftUI.
+The queue app's phone page (above), the blocks site and the bench. The chat app has no web client (it was deleted),
+so it draws only with SwiftUI.
 
 ## Headless: a verify lane, a perf gate, a test (q2058)
 
 ```sh
-npx blocks-shot --screen queue.json --size 390x844 --css web/src/drover.css --script tap-first-row.json --check --out shots/
+npx blocks-shot --screen queue.json --size 390x844 --css web/src/app.css --script tap-first-row.json --check --out shots/
 swift run blocks-snap --screen queue.json --size 402x874 --scheme paper --script tap-first-row.json --check --out shots/
 ```
 ```json
@@ -256,5 +257,5 @@ docs/…                               nothing: older clients draw its fallback,
   TS and Swift; the fixture site is equal before and after it is taken over; every bad fixture in
   `fixtures/layouts`, `schemes` and `styles` is refused by the Rust and the Swift reader with the same reason; the
   last release's renderers draw today's fixtures (`compat.yml`).
-- drover and cooee: the pin test; `no_fixture_screen_has_a_fault`; their own goldens and snapshot frames, unchanged
+- the queue app and the chat app: the pin test; `no_fixture_screen_has_a_fault`; their own goldens and snapshot frames, unchanged
   by each move.

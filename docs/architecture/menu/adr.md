@@ -170,9 +170,9 @@ twin and a row in `docs/guard.md`. #476 needs no change: the guard already reads
 
 None is converted here. Every new file sits in a folder that is already collected (`web/src/css/`, `web/src/render/`
 beside the frozen `index.ts`, `Part/`, the guard's `rules/`). The slices touch four `shared` files by a few lines
-each: `web/shot/shot.ts`, `blocks-desktop/src/stage.rs`, `BlockActs.swift` and `.drover/arch.toml`.
+each: `web/shot/shot.ts`, `blocks-desktop/src/stage.rs`, `BlockActs.swift` and `arch.toml`.
 
-## `.drover/arch.toml`
+## `arch.toml`
 
 With the web part (#478), so that only the part writes a popover:
 

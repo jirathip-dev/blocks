@@ -188,7 +188,7 @@ pub struct Timings { pub first_paint_ms: f64, pub steps_ms: Vec<f64>,           
 pub fn expect(screen: &Built, kinds: &[&str], state: &State) -> Node;      // the tree to draw: no rect, no text
 ```
 
-- **PNG**: WebKit's screenshot at the given size; `ImageRenderer` at scale 2, as cooee's frames are made today.
+- **PNG**: WebKit's screenshot at the given size; `ImageRenderer` at scale 2, as the chat app's frames are made today.
 - **Tree**: every block as section 1 resolved it, in drawn order. The web dump walks `[data-block]`; SwiftUI
   collects it from the wrapper that also applies the `BlockStyle`. A renderer that draws a block without its hook
   is caught here.

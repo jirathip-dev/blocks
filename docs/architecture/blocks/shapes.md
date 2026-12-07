@@ -9,7 +9,7 @@ package.json                    at the root: an npm git dependency installs only
 crates/blocks/src/
   expr.rs                       `Expr`, `Lit`, `eval`: the behaviour language
   kind/<kind>.rs                one file per block kind, with its typed sample; kind/parts.rs; kind/mod.rs generated
-  built.rs wire.rs diff.rs patch.rs shelf.rs mirror.rs      drover #1318's shapes; wire.rs also `Format` and `prev`
+  built.rs wire.rs diff.rs patch.rs shelf.rs mirror.rs      the queue app's stream issue's shapes; wire.rs also `Format` and `prev`
   behave.rs tree.rs             a screen's local state as a view; the tree a renderer must draw, the harness's shapes
   site/<kind>.rs                one static HTML writer per kind; site/page.rs the document; site/mod.rs generated
   layout.rs                     layout.json: the types, `check`, `merge`, `resolved`
@@ -40,15 +40,15 @@ A block is a JSON object with a `type`, as both apps send it today. The wire gai
 pub enum Block {
     Screen(Screen), Sheet(Sheet), Section(Section), List(List), Row(Row), Card(Card), Choice(Choice), Form(Form),
     Config(Form), Secret(Secret), Run(Run), Button(Button), Chips(Chips), Stat(Stat), Text(Text), Images(Images),
-    Web(Web), Diff(Diff), Editor(Editor), Scene(Scene), Diagram(Diagram),      // cooee's schema: 21 kinds
-    Composer(Composer),                                                        // drover's: not in that schema
+    Web(Web), Diff(Diff), Editor(Editor), Scene(Scene), Diagram(Diagram),      // the chat app's schema: 21 kinds
+    Composer(Composer),                                                        // the queue app's: not in that schema
     Prose(Prose), Hero(Hero), Media(Media), Nav(Nav),                          // content, for websites (q2060)
     Island(Island),                                                            // a hosted client component (q2067)
     App(AppBlock),                                                             // any other `type`: an app's own
 }
 pub struct AppBlock { pub kind: String, pub id: Option<String>, pub fallback: Fallback, pub fields: Map<String, Value> }
 
-/// kind/row.rs: every field cooee's schema has, plus what drover's rows carry (`sticky`).
+/// kind/row.rs: every field the chat app's schema has, plus what the queue app's rows carry (`sticky`).
 pub struct Row {
     pub id: Option<String>,
     pub title: String,
@@ -77,25 +77,25 @@ pub trait Plain { fn plain(&self) -> Fallback; }          // every core kind: it
   field, written by one `kind!` macro from the field list. A server never writes `json!` or a string of JSON.
 - **The fallback (q2064)** is written by the serializer from `plain()` for every block but `row` and `text`, the
   two forms it is drawn as. `AppBlock` and `Island` have no `plain()`: their constructors take the fallback.
-- **The superset.** The 21 kinds of cooee's schema, drover's `composer`, every field either app sends, and the five
-  new kinds below: 27. B1 finds
+- **The superset.** The 21 kinds of the chat app's schema, the queue app's `composer`, every field either app sends,
+  and the five new kinds below: 27. B1 finds
   the apps' fields by parsing both apps' goldens: an `Extra` fault is fixed by adding the field, never by dropping it.
   Known from reading: `screen.focus`, `screen.badge`, `row.sticky`, `card.fold`, `tap.copy`, `tap.keep`.
 - **Not blocks.** `header-strip`, `chat-cards` and `menu-row` are a plugin's places: they are in `layout`, below.
-  (screen-hub's sketch lists them as kinds; that is the one line of its `Block` this ADR changes.) `toggle` and
-  `picker` are field kinds.
-- **`scene` is the schema's**: `{ label, lanes }`. drover's Herd block has another shape under the same name
-  (`{ weather, repos }`); it becomes drover's app kind `herd`.
+  (An earlier screen prototype's sketch lists them as kinds; that is the one line of its `Block` this ADR changes.)
+  `toggle` and `picker` are field kinds.
+- **`scene` is the schema's**: `{ label, lanes }`. The queue app's Herd block has another shape under the same
+  name (`{ weather, repos }`); it becomes the queue app's own kind `herd`.
 - **Children.** A kind's child list is `blocks` or `rows`; also `buttons` (card), `lanes` (scene), `rounds` (row).
-  The diff walks them; an `insert` goes into the container's one list, as cooee's `LiveScreen` chooses it today.
-- **Reading is lenient, writing is strict** (screen-hub): a client keeps an unknown kind and an unknown field; a
+  The diff walks them; an `insert` goes into the container's one list, as the chat app's `LiveScreen` chooses it today.
+- **Reading is lenient, writing is strict** (screen prototype): a client keeps an unknown kind and an unknown field; a
   server's own screen with either has a fault. `Built::check` takes the app's kinds:
 
 ```rust
 impl Built { pub fn of(screen: &Screen) -> Built;                 // typed in: a server's own screen; writes each fallback
              pub fn new(v: Value) -> Built;                      // read in: another server's or a plugin's JSON
              pub fn check(&self, app: &[&str]) -> Vec<Fault>; }
-pub enum Fault { Twice, Unnamed, Unknown, Shape, Extra,          // screen-hub's five
+pub enum Fault { Twice, Unnamed, Unknown, Shape, Extra,          // the screen prototype's five
                  Clash { kind: String },                         // an app kind named like a core kind
                  Bare { kind: String, id: String },              // an app kind or island with an empty fallback
                  State { key: String } }                         // a `get` of no declared key, or a key declared twice
@@ -171,12 +171,12 @@ pub fn view(screen: &Built, state: &State) -> View;
 #[serde(tag = "op", rename_all = "lowercase")]
 pub enum Op {
     Merge { id: String, fields: Map<String, Value> },
-    Insert { into: String, before: Option<String>, after: Option<String>, block: Value },   // `after`: cooee reads it today
-    Move { id: String, into: String, before: Option<String> },                               // screen-hub's
+    Insert { into: String, before: Option<String>, after: Option<String>, block: Value },   // `after`: the chat app reads it today
+    Move { id: String, into: String, before: Option<String> },                               // the screen prototype's
     Remove { id: String },
     Replace { id: String, block: Value },
     Badge { count: u64 },
-    Dot { on: bool },                                             // cooee's unread dot; drover's page lacks it today
+    Dot { on: bool },                                             // the chat app's unread dot; the queue app's page lacks it today
     Screen { screen: Value },                                     // only in an action's answer and the old per-screen stream
     #[serde(other)]
     Unknown,                                                      // an op from a newer server: see Versioning
@@ -187,8 +187,8 @@ pub enum Op {
 
 ## Wire
 
-Reused from `screen-hub/shapes.md`, field for field: `Hello`, `Frame`, `Bye`, `Sync`, `Have`, `Synced`, `KeyState`,
-`Shelf<K>`, `Mirror`, `wire::old`. Two more types, for the one call both apps already make:
+Reused from the screen prototype's `shapes.md`, field for field: `Hello`, `Frame`, `Bye`, `Sync`, `Have`, `Synced`,
+`KeyState`, `Shelf<K>`, `Mirror`, `wire::old`. Two more types, for the one call both apps already make:
 
 ```rust
 pub struct Action { pub screen: String, pub block: Option<String>, pub action: String, pub values: Map<String, Value> }
@@ -213,11 +213,12 @@ impl Action { pub fn from_form(body: &str) -> Result<Action, Broken>; }   // a s
 - Every type reads and writes through serde with a self-describing format in mind (`type` tags, flattened extras),
   which CBOR and MessagePack are. A binary format also needs a binary transport; SSE is text.
 - `wire::prev` is empty at version 1. A breaking change adds the functions that write and read the version before;
-  the next breaking change deletes them. screen-hub's `wire::old` is the same idea for cooee's stream of today.
+  the next breaking change deletes them. The screen prototype's `wire::old` is the same idea for the chat app's
+  stream of today.
 
 ## Layout
 
-`layout.json` is cooee's (`layout-blocks/shapes.md`), unchanged on the wire. What is an app's becomes a `Contract`.
+`layout.json` is the chat app's (its layout ADR's `shapes.md`), unchanged on the wire. What is an app's becomes a `Contract`.
 
 ```rust
 pub struct Layout { pub format: u32, pub theme: Option<String>, pub root: Node }
@@ -248,7 +249,7 @@ impl Layout { pub fn resolved(&self, size: SizeClass) -> Resolved; }    // one `
 ```
 
 - `nav` is the one component this repo knows (slots `side`, `main`, `menu`). Every other kind is the app's.
-- The rules are cooee's: format 1, the root is a `nav` and not hidden, ids unique, slots and config keys from the
+- The rules are the chat app's: format 1, the root is a `nav` and not hidden, ids unique, slots and config keys from the
   contract, depth at most 6, at most 200 nodes, 64 KiB, a locked path never named.
 - A shell reads only `Resolved`. `place` says how a node shows (`strip`: a tab or chip; `cards`; `menu`: a row in the
   menu sheet; `sheet`; `push`; `column` and `panel` on wide); a component node is handed to the app.
@@ -275,21 +276,21 @@ pub fn check_pack(files: &[(&str, &[u8])], schemes: &[(&str, Scheme)]) -> Vec<St
                                                          // and the pack's schemes, found in `schemes` and gated
 ```
 
-- A scheme's 19 tokens and their gate are the same in both apps today; `Style` and `Theme` are cooee's
-  (`styles-as-packs/shapes.md`, cooee `docs/themes.md`). `space` and `motion` are new keys with defaults, so
+- A scheme's 19 tokens and their gate are the same in both apps today; `Style` and `Theme` are the chat app's
+  (its `styles-as-packs/shapes.md` and `docs/themes.md`). `space` and `motion` are new keys with defaults, so
   `style.json` goes to format 2 and a reader takes 1 and 2. These are the tokens q2061 names: colours (`Scheme`);
   type, spacing, radius and motion (`Style`).
 - `default()` is blocks' one theme of its own (q2118, q2119): a neutral grey pair with ink as the only accent and
   the five state colours muted and used small, plus the tile style values in `DEFAULT_STYLE` (`docs/theme.md`).
   It paints when no theme is supplied: blocks' tests, the headless PNGs, the showcase and an app's first paint.
-  Both schemes pass the gate. Every named scheme and pack is swag's (q2115): an app parses swag's text with these
+  Both schemes pass the gate. Every named scheme and pack is the theme repo's (q2115): an app parses its text with these
   types and hands `check_pack` the schemes a pack may name. `fixtures/packs/plain` tests it here.
 - The gate is this one function. The page and the Swift app never run it: a server serves only what passed.
 - A renderer reads the theme through a port, so it never knows which art an app has:
 
 ```ts
 export type Theme = { figure(f: Figure): Node | null; word(key: string, plain: string): Node; css(s: Scheme): string };
-export function packs(look: { theme: ThemeJson; base: string }): Theme;      // the port over a swag `packs/` pack
+export function packs(look: { theme: ThemeJson; base: string }): Theme;      // the port over a theme-repo `packs/` pack
 ```
 
 ## What is generated
@@ -305,7 +306,7 @@ export function packs(look: { theme: ThemeJson; base: string }): Theme;      // 
 | `fixtures/trees/<kind>.json`, `fixtures/html/<kind>.html` | those fixtures, through `tree::expect` and `site` | `blocks-codegen` |
 | `web/dist/blocks.js`, `web/dist/blocks.css` | `web/src` | `npm run build` (esbuild, pinned) |
 
-`just gen` runs the three steps in that order. `drover arch-check` fails a PR whose generated files differ.
+`just gen` runs the three steps in that order. arch-check fails a PR whose generated files differ.
 The Swift decoder switches on `type`; it is generated too, so there is still no hand-written decoding, and the
 layout, style, scheme, expression, tree and step shapes are generated with it. Generated files do not count toward
 the line cap, which is one more reason a shape is written once, in Rust. The crate exposes the schema as

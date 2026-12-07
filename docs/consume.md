@@ -62,7 +62,7 @@ app's own: its rows (an account, settings groups) are no core kind.
 
 ## Releases
 
-- Each merge into `main` runs the `release` pipeline (`.drover/pipelines/release.toml`) at that commit: the tag rule
+- Each merge into `main` runs the `release` pipeline (`pipelines/release.toml`) at that commit: the tag rule
   (`scripts/release.sh`), `compat`, the desktop checks, the egui demo and the scan perf budget. A failed step
   publishes nothing.
 - The tag is `v<SCHEMA_VERSION>.<n>`: `SCHEMA_VERSION` from `crates/blocks/src/lib.rs`, `<n>` counting that

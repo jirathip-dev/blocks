@@ -31,7 +31,7 @@ loads `web/dist/blocks.css` and uses the same row markup, so layout costs the sa
   (`bench/react/`). Client-rendered fetches `/rows` after the bundle loads. Server-rendered uses `renderToString`
   and then `hydrateRoot`. An update is a `POST` whose answer is the whole list, the common refetch pattern. A React
   app with its own patch protocol would send less.
-- **topcoat**: topcoat 0.11.0 (the version cooee pins), `bench/src/bin/topcoat.rs`. The rows are a shard, as the
+- **topcoat**: topcoat 0.11.0 (the version the chat app pins), `bench/src/bin/topcoat.rs`. The rows are a shard, as the
   runtime guide recommends. An update calls a procedure that changes the rows, then increments a revision signal,
   so the shard renders again on the server. This is the pattern of topcoat's own todo template.
 

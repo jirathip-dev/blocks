@@ -19,7 +19,7 @@ second copy. `web/src/core/look.ts`'s `css` is untouched; it writes a style's lo
 
 ## What enforces it
 
-- The layers in `.drover/arch.toml`: `theme` stands alone; `guard` and `cli` gain `theme`.
+- The layers in `arch.toml`: `theme` stands alone; `guard` and `cli` gain `theme`.
 - The `"fetch"` ban: only `fetch.rs` runs it. The existing `std::process` and `std::fs` bans already keep both out of
   the library.
 - The `guard.json` ban on the harness folders.

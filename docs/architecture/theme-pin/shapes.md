@@ -100,7 +100,7 @@ error is kept, so an unknown key in the pin is still named.
 The golden in `fixtures/theme-repo/gen/` is the exact text; this is its shape.
 
 ```css
-/* cooee/night sha256 2de343df…2113, written by `blocks theme write`: edit the theme and bump the pin, never this file */
+/* acme/night sha256 2de343df…2113, written by `blocks theme write`: edit the theme and bump the pin, never this file */
 :root {
   color-scheme: light dark;
   --space: 1;

@@ -4,13 +4,13 @@ What the blocking check costs today, per gate, and what could move out of it. No
 
 ## How it was measured
 
-- Command: `./.gatekeeper/run check --base "$(git merge-base HEAD staging)"`, the step of drover's built-in `check`
+- Command: `./.gatekeeper/run check --base "$(git merge-base HEAD staging)"`, the step of the CI pipeline's built-in `check`
   pipeline, at every PR head (gatekeeper 1.10.1, `host lane`, result cache off).
 - Host: the fleet's main host (an Apple Silicon Mac), the only host that runs `check`. Gates run one after another.
-- Source: the gatekeeper logs of the 63 `check` runs between 2026-12-04 15:49 and 2026-12-05 07:35 (drover's
-  `checks/blocks-<sha>-gates.log`), with each run's start and finish from `drover pipeline runs --json blocks check`.
+- Source: the gatekeeper logs of the 63 `check` runs between 2026-12-04 15:49 and 2026-12-05 07:35 (the CI
+  pipeline's `checks/blocks-<sha>-gates.log`), with each run's start and finish from the pipeline's run list.
   These were real PR heads, so nothing was run again just to measure, and the shared host took no extra load.
-- Warm: a run on a cargo and npm cache dir that drover had already used (33 green runs). Cold: the first run on a
+- Warm: a run on a cargo and npm cache dir that the CI pipeline had already used (33 green runs). Cold: the first run on a
   fresh cache dir (12 runs). The seconds are the medians that gatekeeper reports for each gate. Wall is the
   pipeline run's finish minus its start, so it also counts the clone, setup and waiting for a heavy slot.
 - Runs skip a gate when no changed file matches its `paths`, so a PR's total depends on what it touches.
@@ -29,7 +29,7 @@ Four gates take nearly 90% of the time (699 of 784 s): local/web, local/test, lo
 ## Per gate
 
 Warm and cold columns are median seconds; "-" means the gate never ran here. "No-op here" means the gate's script
-exits at once unless `GATEKEEPER_HOST=ci`, and drover's `check` runs as `host lane`. So these gates take 0 s and
+exits at once unless `GATEKEEPER_HOST=ci`, and the CI pipeline's `check` runs as `host lane`. So these gates take 0 s and
 catch nothing in the blocking check today. Their real cost would only show on a host with the Apple SDKs and
 wasm32 target, and none has run them, so it was not cheap to get.
 

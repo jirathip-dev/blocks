@@ -1,7 +1,7 @@
 # Usage: how the callers read
 
-A Rust server (cooee's chat, drover's threads), then a client, a TS app and the test. Every name is specified in
-`shapes.md`. Nothing here exists yet.
+A Rust server (the chat app's chat, the queue app's threads), then a client, a TS app and the test. Every name is
+specified in `shapes.md`. Nothing here exists yet.
 
 ## 1. A thread screen, built as any screen is
 

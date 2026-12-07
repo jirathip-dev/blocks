@@ -16,7 +16,7 @@ BlocksUI/Finish/GaugeFinish.swift ──▶ FinishStyle.swift       the part's f
 an app ──▶ `.as-gauge`, `--fraction`, `.finishStyle(.gauge)`  never a private class, never the kind's view
 ```
 
-All of it sits inside layers `.drover/arch.toml` already has: `kind` under `built`, `site` over them, `theme` alone.
+All of it sits inside layers `arch.toml` already has: `kind` under `built`, `site` over them, `theme` alone.
 The gauge kind does not import `theme`, and `theme` does not import the kind: the finish's name is the only thing
 they share, and the markup carries it.
 

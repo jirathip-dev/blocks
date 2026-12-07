@@ -106,7 +106,7 @@ An estimate, not a measure. Its anchors: the prototype's simple `row` took 68 li
 238 and its harness 669; SwiftUI's 21 kinds take about 3,100 lines with their frame. The desktop writes no `patch`,
 `mirror` or `eval`.
 
-`drover cap blocks` at staging `0b75a2a`: 16,464 of 19,000 lines, open PRs +46, and four other queued issues with
+The cap report at staging `0b75a2a`: 16,464 of 19,000 lines, open PRs +46, and four other queued issues with
 no PR. The ask: raise the cap by this issue's own size with its margin, **19,000 to 23,000**, so the queue keeps
 the 2,490 lines of headroom it has today.
 
@@ -148,7 +148,7 @@ the 2,490 lines of headroom it has today.
 - No generated file is added. `codegen.rs` (15 PRs in 14 days) is not touched.
 - CI and docs are per area: `.github/workflows/desktop.yml` and `docs/desktop.md`, not `ci.yml` or the README.
 - S1 makes every edit to a shared file, once: the lines below, `just desktop` and its name in `just check`, one
-  README line, the layer names in `.drover/rules.md`. S2 adds `desktop.yml`; S6 adds `desktop` to `release.yml`'s
+  README line, the layer names in the rules file (`rules.md`). S2 adds `desktop.yml`; S6 adds `desktop` to `release.yml`'s
   list. No other slice and no gap-kind issue touches a shared file.
 
 ## The `deny.toml`, `Cargo.toml` and `docs/deps.md` lines S1 adds
@@ -194,9 +194,9 @@ egui = "0.37"                  # blocks-desk adds `features = ["default_fonts"]`
 `scripts/deps-gate.sh` reads every `crates/*/Cargo.toml`, so it must skip this workspace's own crates (`blocks`,
 `blocks-desktop`) rather than list them as dependencies.
 
-## The `.drover/arch.toml` lines S1 adds
+## The `arch.toml` lines S1 adds
 
-`.drover/arch.toml`: the layers and bans were run through `drover arch-check` on a scratch copy, clean and with
+`arch.toml`: the layers and bans were run through the arch-check on a scratch copy, clean and with
 one breach of each rule.
 
 ```toml

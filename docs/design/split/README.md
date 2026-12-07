@@ -2,7 +2,7 @@
 
 Decision: the hash holds the whole route, `#<node>[/<rest>][?<query>][~<detail>]`, and the shell draws only from it. On wide it draws three columns: the sidebar, the list at 352 px and the tapped row's detail filling the rest. On a phone the same hash pushes the detail over the list. The sidebar link for the route's node is marked current. Sidebar links, sheet taps and thread taps add a history entry, while chips and sorts replace the current one, so Back, Forward and reload all work. A bare node id still works. SwiftUI matches it with a three-column split view.
 Screens: the split on wide, the pushed detail on a phone, and the route itself (the sidebar's current link and a table of hashes), each at 1440 and 390.
-Open questions: no swag pack is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's default theme. Which pack should they use, if any?
+Open questions: no pack from the theme repo is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's default theme. Which pack should they use, if any?
 
 ## Renders
 
@@ -33,9 +33,9 @@ The images, `screens/*.json` and `.blocks/guard.json` named below are not in the
 
 Each is marked "⚠ STAND-IN" in its image.
 
-- The three-column shell itself is drawn as one screen with a side section, because a shot cannot draw a layout file at a hash: [blocks#676](drover://blocks/issues/676). The widths are swapped from the rule above.
-- The sidebar is drawn in `split-hash` and not in `split-wide`, because a screen with a side section draws its sidebar in the page flow: [blocks#677](drover://blocks/issues/677).
-- The labelled sidebar on wide is drawn as the rail at this pin: [blocks#640](drover://blocks/issues/640) (already filed).
+- The three-column shell itself is drawn as one screen with a side section, because a shot cannot draw a layout file at a hash: blocks#676. The widths are swapped from the rule above.
+- The sidebar is drawn in `split-hash` and not in `split-wide`, because a screen with a side section draws its sidebar in the page flow: blocks#677.
+- The labelled sidebar on wide is drawn as the rail at this pin: blocks#640 (already filed).
 - The current-row mark in the list is described rather than drawn. It is part of this issue's shell work (#609), so it is not filed separately.
 
 ## blocks check
@@ -43,7 +43,7 @@ Each is marked "⚠ STAND-IN" in its image.
 From this folder, with `.blocks/guard.json` pointing at `screens/` (this branch's `blocks` built from `crates/blocks-cli`):
 
 - `blocks check --all`: **3 screens checked: 0 new errors, 0 known, 0 ignored, 0 warnings. PASS.**
-- `blocks check --all --render`: **10 findings, all from blocks' own drawing.** 9 `render/tap-target` (chips, the button, the back button, the table's controls and the sidebar's rows are 28 px high) and 1 `render/contrast` (the warn badge at 4.48:1). drover's /desk design reported the same ones.
+- `blocks check --all --render`: **10 findings, all from blocks' own drawing.** 9 `render/tap-target` (chips, the button, the back button, the table's controls and the sidebar's rows are 28 px high) and 1 `render/contrast` (the warn badge at 4.48:1). The queue app's /desk design reported the same ones.
 
 ## Files
 

@@ -9,7 +9,7 @@ fn icon_picker(current: &str) -> Choice {
     let icon = |value: &str, label: &str| ChoiceOption {
         value: value.into(),
         label: label.into(),
-        src: Some(format!("https://sendmeter.example/icons/{value}.png")),
+        src: Some(format!("https://app.example/icons/{value}.png")),
         ..ChoiceOption::default()
     };
     Choice::new("set-icon", vec![icon("default", "Default"), icon("dark", "Dark"), icon("sunset", "Sunset")])

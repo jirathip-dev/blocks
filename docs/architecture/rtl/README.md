@@ -50,7 +50,7 @@ inside Hebrew as `0521` and `main` as `niam`; with `bidi` the picture is the sam
 
 - blocks `staging` at `b4f3d29`: `crates/blocks-desktop/src/` (every `draw/` file, `text.rs`, `look.rs`, `art.rs`,
   `fallback.rs`, `island.rs`, `act.rs`, `cx.rs`), `crates/blocks-desk/` (`lib.rs`, `main.rs`, `raster.rs`, the tests
-  and the Thai sample), `.drover/arch.toml`, `deny.toml`, `docs/deps.md`, `scripts/line-cap.sh`, `scripts/deps-gate.sh`,
+  and the Thai sample), `arch.toml`, `deny.toml`, `docs/deps.md`, `scripts/line-cap.sh`, `scripts/deps-gate.sh`,
   `.github/workflows/desktop.yml`; `docs/architecture/gpui/` (`adr.md`, `measured.md`, the probe) as merged in `2be71b3`.
 - The sources of `epaint` 0.37.0 (`text/text_layout.rs`, `text_layout_types.rs`, `galley_cache.rs`, `fonts.rs`), egui
   0.37.0 (`widgets/label.rs`, `widgets/text_edit/builder.rs`, `text_selection/`, `widget_text.rs`, `layers.rs`),

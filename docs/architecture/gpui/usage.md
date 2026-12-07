@@ -1,4 +1,4 @@
-# How cooee's desktop app reads, on each toolkit (#299)
+# How the chat app's desktop app reads, on each toolkit (#299)
 
 Sketches. The egui side is `docs/architecture/desktop/usage.md` unchanged, since the decision keeps it. The GPUI side
 is what the prototype in `proto/gpui/` does today, so the owner can see the road not taken.
@@ -8,13 +8,13 @@ is what the prototype in `proto/gpui/` does today, so the owner can see the road
 ```toml
 blocks         = { git = "https://github.com/jirathip-dev/blocks", rev = "<40 hex>" }
 blocks-desktop = { git = "https://github.com/jirathip-dev/blocks", rev = "<the same 40 hex>" }
-eframe         = "0.37"        # cooee's own: the window, the GPU, the OS accessibility bridge, the fonts
+eframe         = "0.37"        # the chat app's own: the window, the GPU, the OS accessibility bridge, the fonts
 ```
 
 ```rust
-struct Cooee { mirror: Mirror, stage: Stage, kit: Kit, link: Link }      // Link is cooee's transport
+struct ChatApp { mirror: Mirror, stage: Stage, kit: Kit, link: Link }    // Link is the app's transport
 
-impl eframe::App for Cooee {
+impl eframe::App for ChatApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         for f in self.link.take() {                                      // every frame since the last pass
             match self.mirror.frame(f) {
@@ -49,7 +49,7 @@ gpui_platform::application().run(|cx: &mut App| {
     cx.open_window(WindowOptions::default(), |_, cx| {
         let stage = cx.new(|_| Stage::new(Look::new(Mode::Light), None));  // an entity GPUI keeps and redraws
         cx.subscribe(&stage, |_, e: &Event, cx| post(e, cx)).detach();      // what the user did comes as events
-        cx.new(|_| Cooee { stage, mirror: Mirror::default() })
+        cx.new(|_| ChatApp { stage, mirror: Mirror::default() })
     })
 });
 
@@ -57,7 +57,7 @@ gpui_platform::application().run(|cx: &mut App| {
 stage.update(cx, |s, cx| s.apply(&ops, cx));                                // `blocks::apply`, then `cx.notify()`
 
 // the app's root view:
-impl Render for Cooee {
+impl Render for ChatApp {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         div().size_full().child(self.stage.clone())                         // the stage scrolls itself
     }
