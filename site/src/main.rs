@@ -93,7 +93,6 @@ fn write(out: &Path, p: &Page, look: &Look, looks: &[(&str, &Look)]) -> Result<(
         return Err(format!("{}: {faults:?}", p.file).into());
     }
     let path = if p.file == "index.html" { "" } else { p.file.as_str() };
-    let canonical = format!("{BASE}{path}");
     let title = if p.file == "index.html" {
         "blocks: typed screens, three renderers".to_string()
     } else {
@@ -103,7 +102,7 @@ fn write(out: &Path, p: &Page, look: &Look, looks: &[(&str, &Look)]) -> Result<(
         head: Head {
             title: &title,
             description: &p.description,
-            canonical: &canonical,
+            canonical: &format!("{BASE}{path}"),
             image: None,
             lang: "en",
         },
@@ -114,6 +113,7 @@ fn write(out: &Path, p: &Page, look: &Look, looks: &[(&str, &Look)]) -> Result<(
             js: p.js,
             stream: "",
             looks,
+            drawn: None,
         }),
     };
     fs::write(out.join(&p.file), site::page(&built, &s) + "\n")?;

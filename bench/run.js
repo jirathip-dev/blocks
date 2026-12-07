@@ -107,13 +107,16 @@ async function newPage(ctx) {
   return page;
 }
 
+const ready = (page, t) =>
+  page.waitForFunction(
+    (how) => window.__bench.painted !== null && (how === "bump" ? typeof window.bump === "function" : how === "fetch" ? document.querySelector("#root, main")?.dataset.stream === "live" : document.readyState === "complete"),
+    t.how,
+  );
+
 async function open(ctx, t) {
   const page = await newPage(ctx);
   await page.goto(t.url);
-  await page.waitForFunction(
-    (how) => window.__bench.painted !== null && (how === "bump" ? typeof window.bump === "function" : how === "fetch" ? document.getElementById("root").dataset.stream === "live" : document.readyState === "complete"),
-    t.how,
-  );
+  await ready(page, t);
   return page;
 }
 
@@ -160,10 +163,25 @@ async function scriptGzip(browser, t) {
   const got = [];
   page.on("response", (r) => r.request().resourceType() === "script" && got.push(r.body().then((b) => gzipSync(b, { level: 9 }).length)));
   await page.goto(t.url, { waitUntil: "load" });
-  await page.waitForFunction(() => window.__bench.painted !== null);
+  await ready(page, t);
   const n = (await Promise.all(got)).reduce((a, b) => a + b, 0);
   await ctx.close();
   return n;
+}
+
+async function needs(browser, t) {
+  const ctx = await context(browser);
+  const page = await ctx.newPage();
+  const held = [];
+  await page.route("**/*", (r) => (r.request().isNavigationRequest() || r.request().resourceType() === "stylesheet" ? r.continue() : held.push(r.request())));
+  await page.goto(t.url, { waitUntil: "commit" });
+  const painted = await page.waitForFunction(() => window.__bench.painted !== null, null, { timeout: 5000 }).then(
+    () => true,
+    () => false,
+  );
+  const sync = await page.evaluate(() => [...document.scripts].filter((s) => s.src && !s.async && !s.defer && s.type !== "module").map((s) => s.src));
+  await ctx.close();
+  return { first_paint_requests: [painted ? 0 : held.length], first_paint_blocking_scripts: [held.filter((q) => sync.includes(q.url())).length] };
 }
 
 async function measure(browser, t, p) {
@@ -199,7 +217,7 @@ async function measure(browser, t, p) {
   if (p.engine !== "webkit") return out;
   const mem = [];
   for (let i = 0; i < RUNS; i++) mem.push(await memory(t));
-  return { ...out, script_gzip_bytes: [await scriptGzip(browser, t)], memory_after_updates_mb: mem };
+  return { ...out, ...(await needs(browser, t)), script_gzip_bytes: [await scriptGzip(browser, t)], memory_after_updates_mb: mem };
 }
 
 function stat(xs) {
@@ -219,6 +237,16 @@ async function same(browser, targets) {
   }
 }
 
+async function still(browser, t) {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto(t.url);
+  const got = await page.locator(".scr > .row .rt").allTextContents();
+  await ctx.close();
+  const want = fresh().rows.map((r) => r.title);
+  if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${t.name} with JS off draws ${got.length} rows, not the 200 expected`);
+}
+
 const lock = (f) => readFileSync(at(f), "utf8");
 const npmVersion = (name) => JSON.parse(lock("package-lock.json")).packages[`node_modules/${name}`].version;
 const crateVersion = (name) => lock("Cargo.lock").match(new RegExp(`name = "${name}"\\nversion = "([^"]+)"`))?.[1];
@@ -234,6 +262,7 @@ async function main() {
   const proxies = await Promise.all(servers.map((s) => throttle(s.url, PROFILES.phone)));
   const targetsAt = ([b, r, tc]) => [
     { name: "blocks", url: `${b}/`, how: "fetch" },
+    { name: "blocks-ssr", url: `${b}/rows`, how: "fetch", still: true },
     { name: "react-csr", url: `${r}/csr`, how: "bump" },
     { name: "react-ssr", url: `${r}/ssr`, how: "bump" },
     { name: "topcoat", url: `${tc}/`, how: "click" },
@@ -243,6 +272,8 @@ async function main() {
   try {
     await same(browsers.webkit, targets.desktop);
     say(`same rows: all ${targets.desktop.length} draw the same 200 rows`);
+    for (const t of targets.desktop.filter((t) => t.still)) await still(browsers.webkit, t);
+    say(`JS off: ${targets.desktop.filter((t) => t.still).map((t) => t.name).join(", ")} draw the 200 rows`);
     const results = Object.fromEntries(targets.desktop.map((t) => [t.name, {}]));
     for (const [name, p] of Object.entries(PROFILES)) {
       say(`profile ${name}: ${JSON.stringify(p)}`);

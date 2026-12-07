@@ -53,6 +53,7 @@ fn html(root: &Path) -> std::io::Result<Files> {
         js: "/blocks.js",
         stream: "/stream",
         looks: &[],
+        drawn: Some(site::Drawn { epoch: "e1", rev: 3 }),
     };
     for (file, live) in [("index.html", None), ("live.html", Some(live))] {
         let head = site::Head {

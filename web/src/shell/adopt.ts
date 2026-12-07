@@ -4,7 +4,7 @@ import { apply } from "../core/apply.ts";
 import { type Blk, blks, isBlk } from "../core/tree.ts";
 import { linkable } from "../render/act.ts";
 import { obj, type Post, posted, type Store } from "../render/ctx.ts";
-import { stream } from "../stream.ts";
+import { type Drawn, stream } from "../stream.ts";
 import { plain, type Theme } from "../theme.ts";
 import { type AppBlocks, host } from "./host.ts";
 import { looks, type Worn, wearer } from "./look.ts";
@@ -27,6 +27,11 @@ function fits(model: Block, root: HTMLElement): boolean {
   console.warn(`blocks: the page stays static, block ${off} is missing or differs`);
   return false;
 }
+
+const held = (data: HTMLElement, screen: Block): Drawn | undefined => {
+  const { epoch, rev } = data.dataset;
+  return epoch !== undefined && /^\d+$/.test(rev ?? "") ? { epoch, rev: Number(rev), screen } : undefined;
+};
 
 type Wearer = ReturnType<typeof wearer>;
 
@@ -124,12 +129,12 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     void act({ action: _action, block: _block || undefined, values });
   });
   if (data.dataset["stream"])
-    stream({ url: data.dataset["stream"] }).open(location.pathname, (s, ops) => {
+    stream({ url: data.dataset["stream"], state: (s) => (root.dataset["stream"] = s) }).open(location.pathname, (s, ops) => {
       const same = JSON.stringify(s) === JSON.stringify(model);
       model = s;
-      if (ops) return p.queue(ops);
+      if (ops) return void (p.queue(ops), p.flush());
       if (same) return;
       root.replaceChildren(...[page.draw(s)].filter((e): e is HTMLElement => e !== null));
-    });
+    }, held(data, model));
   return true;
 }

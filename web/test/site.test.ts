@@ -13,14 +13,18 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-async function open({ js = true, page: doc = live } = {}) {
+async function open({ js = true, page: doc = live, synced } = {}) {
   const ctx = await browser.newContext({ javaScriptEnabled: js, viewport: { width: 390, height: 1400 } });
+  await ctx.addInitScript(() => document.addEventListener("DOMContentLoaded", () => (window.first = document.querySelector("main > *"))));
   const page = await ctx.newPage();
   const posts = [];
+  const syncs = [];
   await page.route("**/*", (r) => {
     const q = r.request();
     const p = q.url().slice(BASE.length);
     if (!q.url().startsWith(BASE)) return r.abort();
+    if (synced && p.startsWith("stream?")) return r.fulfill({ body: `retry: 600000\nevent: hello\ndata: ${JSON.stringify({ v: 1, sid: "s1", epoch: "e1", keys: 16 })}\n\n`, contentType: "text/event-stream" });
+    if (synced && p === "stream/s1") return syncs.push(JSON.parse(q.postData())), r.fulfill({ body: JSON.stringify({ keys: [synced] }), contentType: "application/json" });
     if (q.method() === "POST") {
       posts.push({ path: p, type: q.headers()["content-type"], body: q.postData() });
       return r.fulfill({ body: q.headers()["content-type"]?.startsWith("application/json") ? "{}" : "posted", contentType: "text/html" });
@@ -33,7 +37,7 @@ async function open({ js = true, page: doc = live } = {}) {
   });
   await page.goto(BASE);
   if (js) await settled(page);
-  return { page, posts, close: () => ctx.close() };
+  return { page, posts, syncs, close: () => ctx.close() };
 }
 
 const settled = (page) =>
@@ -213,3 +217,19 @@ test("a page whose element differs from its screen stays static", async () => {
   strictEqual(posts[0].type, "application/x-www-form-urlencoded");
   await close();
 });
+
+const drawn = JSON.parse(live.match(/id="blocks-screen"[^>]*>(.*?)<\/script>/s)[1]);
+const resent = { ...drawn, blocks: drawn.blocks.map((b) => (b.id === "hero" ? { ...b, title: "Resent" } : b)) };
+for (const [what, synced, title, kept] of [
+  ["nothing changed since", { k: "/", rev: 3 }, "Blocks", true],
+  ["ops since", { k: "/", rev: 4, ops: [{ op: "merge", id: "hero", fields: { title: "Patched" } }] }, "Patched", true],
+  ["a whole resend", { k: "/", rev: 9, screen: resent }, "Resent", false],
+])
+  test(`a server-drawn page's stream opens holding the page's rev; ${what}: the hero reads ${title}, the drawn screen ${kept ? "stays" : "is redrawn"}`, async () => {
+    const { page, syncs, close } = await open({ synced });
+    await page.waitForSelector('main[data-stream="live"]');
+    await page.waitForFunction((t) => document.querySelector('[data-id="hero"]')?.textContent.includes(t), title);
+    deepStrictEqual(syncs[0], { open: [{ k: "/", rev: 3 }], close: [] });
+    strictEqual(await page.evaluate(() => window.first.isConnected), kept);
+    await close();
+  });

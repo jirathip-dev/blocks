@@ -206,3 +206,34 @@ fn reading_a_16000_character_model_reply_stays_under_budget() {
         Duration::from_millis(6),
     );
 }
+
+#[test]
+fn the_server_drawn_page_paints_from_its_first_response_like_topcoat_in_the_bench() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../bench/results.json");
+    let bench: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let date = bench["date"].as_str().unwrap_or("?");
+    let got = |name: &str, key: &str| &bench["results"][name]["desktop"][key]["median"];
+    let count = |name: &str, key: &str| {
+        got(name, key)
+            .as_u64()
+            .unwrap_or_else(|| panic!("bench/results.json has no {name} desktop {key}"))
+    };
+    for name in ["blocks-ssr", "topcoat"] {
+        record(&format!(
+            "| {name} cold first paint, desktop (bench {date}) | {:.1} ms | tracked |",
+            got(name, "first_paint_cold_ms").as_f64().unwrap()
+        ));
+        for key in ["first_paint_requests", "first_paint_blocking_scripts"] {
+            let n = count(name, key);
+            record(&format!("| {name} {key} (bench {date}) | {n} | 0 |"));
+            assert_eq!(
+                n, 0,
+                "{name} needs {n} {key} beyond its first response before first paint"
+            );
+        }
+    }
+    assert!(
+        count("blocks", "first_paint_requests") > 0,
+        "the client-drawn blocks row should need a request before first paint"
+    );
+}

@@ -3,7 +3,8 @@ use std::net::{TcpListener, TcpStream};
 use std::sync::{LazyLock, Mutex};
 use std::thread;
 
-use blocks::{Block, Hello, Put, SCHEMA_VERSION, Shelf, Sync, Synced};
+use blocks::site::{self, Drawn, Head, Live, Look, Site};
+use blocks::{Block, Built, Hello, Put, SCHEMA_VERSION, Shelf, Sync, Synced};
 use blocks_bench::{Rows, Update, lock};
 
 const KEY: &str = "/rows";
@@ -31,6 +32,38 @@ fn screen(r: &Rows) -> io::Result<Block> {
         .collect();
     let s = serde_json::json!({ "type": "screen", "id": "rows", "title": "Rows", "blocks": rows });
     Ok(serde_json::from_value(s)?)
+}
+
+fn drawn() -> io::Result<String> {
+    reset()?;
+    let state = lock(&SERVER.shelf)
+        .state(&KEY.to_owned(), KEY, None)
+        .map_err(io::Error::other)?;
+    let screen = Built::new(serde_json::to_value(state.screen)?);
+    let epoch = format!("e{}", *lock(&SERVER.epoch));
+    let look = Look {
+        schemes: blocks::theme::default().clone(),
+        style: serde_json::from_str(include_str!("../../../fixtures/styles/still.json"))?,
+    };
+    let page = Site {
+        head: Head {
+            title: "Rows",
+            description: "The 200-row bench screen, drawn on the server",
+            canonical: KEY,
+            image: None,
+            lang: "en",
+        },
+        look: &look,
+        css: &["/blocks.css"],
+        action: "",
+        live: Some(Live {
+            js: "/blocks.js",
+            stream: "/core/stream",
+            looks: &[],
+            drawn: state.rev.map(|rev| Drawn { epoch: &epoch, rev }),
+        }),
+    };
+    Ok(site::page(&screen, &page))
 }
 
 fn reset() -> io::Result<()> {
@@ -110,6 +143,7 @@ fn serve(mut s: TcpStream) -> io::Result<()> {
                 reset()?;
                 reply(&mut s, "200 OK", "text/html", false, PAGE.as_bytes())?;
             }
+            ("GET", KEY) => reply(&mut s, "200 OK", "text/html", false, drawn()?.as_bytes())?,
             ("GET", "/blocks.js") => reply(&mut s, "200 OK", "text/javascript", true, &asset("blocks.js")?)?,
             ("GET", "/blocks.css") => reply(&mut s, "200 OK", "text/css", true, &asset("blocks.css")?)?,
             ("GET", "/core/stream") => {

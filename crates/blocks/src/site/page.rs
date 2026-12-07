@@ -15,11 +15,18 @@ pub struct Head<'a> {
     pub lang: &'a str,
 }
 
-/// Where the live renderer and the stream are (empty: none), and the looks its switcher and look sheet offer by name.
+/// Where the live renderer and the stream are (empty: none), the looks its switcher and look sheet offer by name, and the sync point the screen was drawn at.
 pub struct Live<'a> {
     pub js: &'a str,
     pub stream: &'a str,
     pub looks: &'a [(&'a str, &'a Look)],
+    pub drawn: Option<Drawn<'a>>,
+}
+
+/// The stream's epoch and the key's rev a page's screen was drawn at: the stream opens holding it, and the module loads after the first frame.
+pub struct Drawn<'a> {
+    pub epoch: &'a str,
+    pub rev: u64,
 }
 
 /// The schemes for both modes and the style a page wears, as CSS variables in its head.
@@ -82,12 +89,21 @@ pub fn page(screen: &Built, site: &Site<'_>) -> String {
             .iter()
             .map(|(n, s)| ((*n).to_string(), serde_json::to_value(s).unwrap_or_default()))
             .collect();
+        let (drawn, module) = l.drawn.as_ref().map_or_else(
+            || (String::new(), format!("<script type=\"module\" src=\"{}\"></script>", esc(l.js))),
+            |d| {
+                let js = serde_json::to_string(l.js).unwrap_or_default().replace('<', "\\u003c");
+                (
+                    format!(" data-epoch=\"{}\" data-rev=\"{}\"", esc(d.epoch), d.rev),
+                    format!("<script type=\"module\">requestAnimationFrame(() => import(new URL({js}, document.baseURI).href))</script>"),
+                )
+            },
+        );
         out.push_str(&format!(
-            "<script type=\"application/vnd.blocks+json\" id=\"blocks-screen\" data-stream=\"{}\" data-action=\"{}\" data-looks=\"{}\">{json}</script><script type=\"module\" src=\"{}\"></script>",
+            "<script type=\"application/vnd.blocks+json\" id=\"blocks-screen\" data-stream=\"{}\"{drawn} data-action=\"{}\" data-looks=\"{}\">{json}</script>{module}",
             esc(l.stream),
             esc(site.action),
             esc(&Value::Object(looks).to_string()),
-            esc(l.js)
         ));
     }
     out + "</body></html>"
