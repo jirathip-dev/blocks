@@ -6,6 +6,9 @@ that show what an app can wear and how a pack is made. blocks reads none of it a
 An app owns its look. To use one of these, copy the built files you want (a scheme's JSON, a pack's folder) into the
 app's own repo and load them from there; nothing here is a stable API, and a sample may change or go.
 
+See them all on the site's [Examples page](https://blocks-ui.pages.dev/examples.html): wear a scheme on the page, see
+each pack's sprites.
+
 CI holds every file here to blocks' rules: `crates/blocks/tests/theme_pack.rs` parses each scheme as `Scheme` and
 runs the contrast gate on it, and runs `check_pack` on each pack against these schemes
 (`cargo test -p blocks --test theme_pack`).

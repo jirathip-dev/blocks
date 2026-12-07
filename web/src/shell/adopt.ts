@@ -44,6 +44,15 @@ function shared(given: string, schemes: Record<string, Worn>, store: Store, w: W
   }
 }
 
+function worn(sheet: unknown, store: Store, wear: (name: string | null, keep?: Store) => void): boolean {
+  if (typeof sheet !== "string" || sheet === "look:shared") return false;
+  if (sheet === "look:back") wear(store.get("b:look"));
+  else if (sheet.startsWith("wear:")) wear(sheet.slice(5));
+  else if (sheet.startsWith("look:")) wear(sheet.slice(5), store);
+  else return false;
+  return true;
+}
+
 /// Takes over a page `site` wrote without redrawing it: its forms post in place and the stream patches it; false: it stays static.
 export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = {}): boolean {
   const data = document.getElementById("blocks-screen");
@@ -96,8 +105,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     else if (x["sheet"] === "look:code" || x["sheet"] === "look:link") {
       const link = `${location.origin}${location.pathname}?look=${encodeURIComponent(w.code())}`;
       void navigator.clipboard?.writeText(x["sheet"] === "look:code" ? w.code() : link).then(() => notes.say({ title: "copied" }));
-    } else if (typeof x["sheet"] === "string" && x["sheet"].startsWith("look:") && x["sheet"] !== "look:shared") wear(x["sheet"].slice(5), store);
-    else if (typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
+    } else if (!worn(x["sheet"], store, wear) && typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
   };
   const page = host({ theme, store, apps: o.blocks }, { screen: () => screen, act, tap });
   const p = page.patch(root, () => model);

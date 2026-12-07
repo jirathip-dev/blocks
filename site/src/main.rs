@@ -1,3 +1,4 @@
+mod examples;
 mod kinds;
 mod live;
 mod llms;
@@ -37,7 +38,7 @@ fn vars(s: &Scheme) -> String {
 
 type Named = (&'static str, &'static str, Look);
 
-fn css(looks: &[Named]) -> String {
+fn css(looks: &[Named], samples: &[examples::Sample]) -> String {
     let style: String = theme::DEFAULT_STYLE.iter().map(|(k, v)| format!("{k}:{v};")).collect();
     let mut out = format!(":where(:root){{{style}}}\n");
     for (id, _, l) in looks {
@@ -57,11 +58,11 @@ fn css(looks: &[Named]) -> String {
     ));
     for (i, t) in pages::SWATCHES.iter().enumerate() {
         out.push_str(&format!(
-            "[data-id^=sw-] button:nth-child({}){{background:var({t})}}\n",
-            i + 1
+            "[data-id^=sw-] button:nth-child({n}),[data-id^=strip-] li:nth-child({n}){{background:var({t})}}\n",
+            n = i + 1
         ));
     }
-    out + include_str!("../site.css") + &sizes::css()
+    out + &examples::css(samples) + include_str!("../site.css") + &sizes::css()
 }
 
 fn pages(root: &Path, bench: Option<&Value>, looks: &[Named]) -> Result<Vec<Page>, String> {
@@ -132,7 +133,16 @@ fn main() -> Result<(), Box<dyn Error>> {
         .map(|t| serde_json::from_str(&t))
         .transpose()?;
     let looks = looks::all()?;
-    for (name, _, l) in &looks {
+    let Some((_, _, look)) = looks.first() else {
+        return Err("no looks".into());
+    };
+    let samples = examples::schemes(&root)?;
+    let packs = examples::packs(&root)?;
+    let worn = examples::looks(&samples, &look.style);
+    let all: Vec<(&str, &Look)> = (looks.iter().map(|(n, _, l)| (*n, l)))
+        .chain(worn.iter().map(|(n, l)| (n.as_str(), l)))
+        .collect();
+    for (name, l) in &all {
         for s in [&l.schemes.light, &l.schemes.dark] {
             let misses = theme::gate(s, l.style.fills);
             if !misses.is_empty() {
@@ -140,14 +150,13 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
         }
     }
-    let live: Vec<(&str, &Look)> = looks.iter().map(|(n, _, l)| (*n, l)).collect();
-    let Some((_, _, look)) = looks.first() else {
-        return Err("no looks".into());
-    };
+    let live = all.get(..looks.len()).unwrap_or_default();
     fs::create_dir_all(out.join("media"))?;
     for p in pages(&root, bench.as_ref(), &looks)? {
-        write(&out, &p, look, &live)?;
+        write(&out, &p, look, live)?;
     }
+    write(&out, &examples::examples(&samples, &packs), look, &all)?;
+    examples::media(&out, &packs)?;
     for f in ["blocks.js", "blocks.css", "play.js", "import.js"] {
         fs::copy(root.join("web/dist").join(f), out.join(f))?;
     }
@@ -155,7 +164,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         let f = f?;
         fs::copy(f.path(), out.join("media").join(f.file_name()))?;
     }
-    fs::write(out.join("site.css"), css(&looks))?;
+    fs::write(out.join("site.css"), css(&looks, &samples))?;
     fs::write(out.join("llms.txt"), llms::index(&root)?)?;
     Ok(())
 }

@@ -284,3 +284,22 @@ main>.scr>x-play[data-id=play]:not([data-fallback]){background:none;border:0;pad
 [data-id=sample]:not([data-tab=json])>[data-id=json],[data-id=sample][data-tab=json]>[data-id=rust]{display:none}
 [data-id=rust] p{margin:0;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 @media (max-width:760px){.pg-pair{grid-template-columns:minmax(0,1fr)}.pg-seg__label{display:none}.pg-ed{--rows:16}}
+
+main>.scr[data-id=examples]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp)}
+main>.scr[data-id=examples]>:not([data-id^=sc-]){grid-column:1/-1}
+main>.scr[data-id=examples]>.b[data-id=x-schemes],main>.scr[data-id=examples]>.b[data-id=x-packs]{background:none;border:0;padding:0;margin-top:var(--sp)}
+main>.scr>[data-id^=sc-]{margin:0;color:var(--fg);background:var(--bg);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--sp);gap:var(--in)}
+main>.scr>[data-id^=sc-]>.sh,main>.scr>[data-id^=pk-]>.sh{text-transform:none;letter-spacing:0;font-size:15px;color:var(--fg);margin:0}
+main>.scr>[data-id^=sc-]>.b:not(button){background:none;border:0;padding:0;color:var(--mute);font-size:13px}
+[data-id^=sc-]>[data-id^=off-]{display:none}
+[data-id^=strip-] ul{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:0;padding:0;list-style:none}
+[data-id^=strip-] li{min-width:0;height:20px;overflow:hidden;color:transparent;border:1px solid var(--edge);border-radius:var(--radius)}
+main>.scr>[data-id^=pk-]{margin:0;background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--sp);gap:var(--in) var(--s2);grid-template-columns:repeat(10,minmax(0,1fr))}
+main>.scr>[data-id^=pk-]>.sh{font-size:17px}
+main>.scr>[data-id^=pk-]>:not(figure){grid-column:1/-1}
+main>.scr>[data-id^=pk-]>.b:not(button){background:none;border:0;padding:0;margin:0}
+main>.scr>[data-id^=pk-]>.b[data-id$=-links]{margin-top:5.5px}
+main>.scr>[data-id^=pk-] img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:4px;image-rendering:pixelated;background:var(--bg);border:1px solid var(--line)}
+main>.scr>[data-id^=pk-] figcaption{display:none;font-size:11px;line-height:1.3;color:var(--mute);text-align:center;margin-top:4px}
+[data-id$=-words]{font-size:13px;color:var(--mute)}
+@media (max-width:700px){main>.scr[data-id=examples]{grid-template-columns:1fr 1fr;gap:var(--seam)}main>.scr>[data-id^=pk-]{grid-template-columns:repeat(5,minmax(0,1fr))}main>.scr>[data-id^=pk-] figcaption{display:block}main>.scr>[data-id^=pk-]>[data-id$=-words]{display:none}}

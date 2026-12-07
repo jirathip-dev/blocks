@@ -20,7 +20,7 @@ pub struct Page {
     pub md: Option<String>,
 }
 
-const LINKS: [(&str, &str); 8] = [
+const LINKS: [(&str, &str); 9] = [
     ("gallery", "gallery.html"),
     ("styles", "styles.html"),
     ("numbers", "numbers.html"),
@@ -28,6 +28,7 @@ const LINKS: [(&str, &str); 8] = [
     ("islands", "islands.html"),
     ("streams", "streams.html"),
     ("layout", "layout.html"),
+    ("examples", "examples.html"),
     ("playground", "playground.html"),
 ];
 

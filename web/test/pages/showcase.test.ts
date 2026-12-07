@@ -48,7 +48,7 @@ const tree = (page) =>
 const files = SITE ? readdirSync(SITE).filter((f) => f.endsWith(".html")).sort() : [];
 
 test("every page is the same PNG and tree before and after blocks.js adopts it, all under /blocks/", async () => {
-  strictEqual(files.length, 53);
+  strictEqual(files.length, 56);
   const warm = await open("index.html", { js: false });
   await warm.page.screenshot({ fullPage: true });
   await warm.close();
@@ -179,6 +179,27 @@ test("Styles shows the worn look's code and copies it or its link; a link with ?
   deepStrictEqual([await state(), await toast()], [["paper", false, "paper", ""], "version 9: this reader takes 1: your look is unchanged"]);
   await page.goto(`${BASE}styles.html?look=101yx6.dusk`);
   deepStrictEqual([await state(), await bg(page), await toast()], [["default", true, "101yx6.dusk", ""], "#f6f6f6", "No scheme “dusk” here: wearing the shared style on the default colours"]);
+  await on.close();
+});
+
+test("Examples: [wear it] puts a sample on this page only, its card's button becomes [take it off], which puts back the look you had", async () => {
+  const on = await open("examples.html", { width: 1440 });
+  const { page } = on;
+  const state = () => page.evaluate(() => [document.documentElement.dataset.look ?? null, localStorage.getItem("b:look")]);
+  const shown = (id) => page.isVisible(`[data-id="${id}"]`);
+  await page.click('[data-id="look-paper"]');
+  deepStrictEqual([await state(), await bg(page)], [["paper", "paper"], "#f4ecdc"]);
+  deepStrictEqual([await shown("wear-nord"), await shown("off-nord")], [true, false]);
+  await page.click('[data-id="wear-nord"]');
+  deepStrictEqual([await state(), await bg(page)], [["sc-nord", "paper"], "#2e3440"]);
+  deepStrictEqual([await shown("wear-nord"), await shown("off-nord"), await shown("off-dracula")], [false, true, false]);
+  await page.click('[data-id="wear-dracula"]');
+  deepStrictEqual([await shown("off-nord"), await shown("off-dracula")], [false, true]);
+  await page.click('[data-id="off-dracula"]');
+  deepStrictEqual([await state(), await bg(page), await shown("wear-dracula")], [["paper", "paper"], "#f4ecdc", true]);
+  await page.click('[data-id="wear-nord"]');
+  await page.goto(`${BASE}gallery.html`);
+  deepStrictEqual([await state(), await bg(page)], [["paper", "paper"], "#f4ecdc"]);
   await on.close();
 });
 

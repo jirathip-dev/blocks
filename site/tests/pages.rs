@@ -1,17 +1,8 @@
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
-fn build(name: &str) -> PathBuf {
-    let out = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
-    fs::remove_dir_all(&out).ok();
-    let ok = Command::new(env!("CARGO_BIN_EXE_blocks-site"))
-        .arg(&out)
-        .status()
-        .unwrap();
-    assert!(ok.success());
-    out
-}
+mod support;
+use support::{block, build, screen_of};
 
 fn pages(out: &Path) -> Vec<(String, String)> {
     let mut all: Vec<(String, String)> = fs::read_dir(out)
@@ -28,7 +19,7 @@ fn pages(out: &Path) -> Vec<(String, String)> {
 fn every_page_has_its_head_and_no_url_from_the_domain_root() {
     let out = build("pages");
     let all = pages(&out);
-    assert_eq!(all.len(), 10 + blocks::Block::KINDS.len());
+    assert_eq!(all.len(), 11 + blocks::Block::KINDS.len());
     for (f, html) in &all {
         for want in [
             "<title>",
@@ -129,22 +120,6 @@ fn the_layout_page_shows_its_layout_json_as_is_and_places_each_screen_on_both_si
         assert!(html.contains(&format!("data-id=\"{tag}\"")), "no {tag}");
     }
     assert!(html.contains("layout.json:14:24 · root.slots.main[0]: unknown place"));
-}
-
-fn screen_of(html: &str) -> serde_json::Value {
-    let data = html.split("id=\"blocks-screen\"").nth(1).unwrap();
-    serde_json::from_str(&data[data.find('>').unwrap() + 1..data.find("</script>").unwrap()]).unwrap()
-}
-
-fn block<'a>(v: &'a serde_json::Value, id: &str) -> Option<&'a serde_json::Value> {
-    if v.get("id").and_then(serde_json::Value::as_str) == Some(id) {
-        return Some(v);
-    }
-    match v {
-        serde_json::Value::Object(o) => o.values().find_map(|x| block(x, id)),
-        serde_json::Value::Array(a) => a.iter().find_map(|x| block(x, id)),
-        _ => None,
-    }
 }
 
 fn playground() -> (PathBuf, Vec<serde_json::Value>) {
