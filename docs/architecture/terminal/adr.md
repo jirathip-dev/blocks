@@ -9,6 +9,11 @@ scrolls up. A terminal with no input action is read-only. Every renderer draws t
 Slices: the core on this branch; then HTML, React, egui and SwiftUI, one issue each; then cooee's tab; one shed issue.
 Open questions: (1) a design stage on the HTML issue, reused by the other three? (2) the extra keys: one fixed set?
 
+## Note, 2026-12-07
+
+cooee's web client is gone (cooee#189), so its web terminal tab and the web half of its keys rows no longer apply;
+cooee's terminal is its SwiftUI view only. The text below stays as the record.
+
 ## Question
 
 What is a terminal as blocks data, so that four renderers draw the same live screen and send the same input,

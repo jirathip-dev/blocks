@@ -161,15 +161,10 @@ switch mirror.frame(frame) { case .patched, .replaced: draw(); case .old: break;
 `poster` comes from the slot, never from JSON: a `secret`, `run`, `confirm` or `permissions` card with no poster
 draws the red `source unknown` line, as cooee's `CardBlock` does today.
 
-## cooee embeds the HTML renderer (no Node in cooee)
+## Who draws with the HTML renderer
 
-```rust
-use blocks::web::{CSS, JS};                          // web/dist/blocks.{js,css}, built in this repo, as two strings
-route("/blocks.js", || js(JS)); route("/blocks.css", || css(CSS));
-```
-```html
-<script type="module">import { mount } from './blocks.js'; mount({ root, layout, url, blocks: {}, theme: packs(look) });</script>
-```
+drover's phone page (above), the blocks site and the bench. cooee has no web client (cooee#189 deleted it), so it
+draws only with SwiftUI.
 
 ## Headless: a verify lane, a perf gate, a test (q2058)
 

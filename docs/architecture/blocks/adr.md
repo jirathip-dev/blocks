@@ -9,6 +9,12 @@ Slices: 16 in blocks (blocks#4, #5, #6 kept; 13 to file), then 7 drover and 7 co
 Open questions: the plan fills about 9,900 of the 10,000 lines, so what waits if it runs over; Playwright and esbuild
 as dev tools; where cooee embeds the HTML renderer; drover's art onto swag's shared packs.
 
+## Note, 2026-12-07
+
+cooee's web client is gone (cooee#189), so the parts about cooee embedding the HTML renderer (open question 3,
+the bundle cooee embeds, slice C6) no longer apply; C6 is dropped in `migration.md`. The HTML renderer's consumers
+are drover's phone page, the blocks site and the bench. The text below stays as the record.
+
 ## Status
 
 Revised 2026-11-18 after the owner's `revise` (q2068). The first version (`19c7345`) stands except where an amendment

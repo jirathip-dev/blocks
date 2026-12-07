@@ -31,7 +31,7 @@ B7, B9, B1b ─> B10 (#19) snap ────────────────
 B5 ─> B14 (#23) diagram ─> B14 (#38–#44, with B7) ;  B1b ─> B15 (#24) ;  B5, B7 ─> B16 (#25) ;  B10, B15 ─> B16b (#30)
 B13 compat (from the first tag, q2100)
 drover:  #1318 slices 1–3 (nothing) ;  slice 4 the pin (B1b, B2) ;  slice 6 (B2, B1b) ─> D1 (B4) ─> D2 (B5) ─> D3 (B3, B6) ;  D4 (B1b) ;  D5 (C5) ;  D6 (owner) ;  D7 (B7)
-cooee:   C1 (B1b, B2) ─> C2 (B3) ─> C3 (B4) ─> C4 (B9) ─> C5 (B9b, #1318 slice 4) ;  C6 (B6, owner) ;  C7 (B10)
+cooee:   C1 (B1b, B2) ─> C2 (B3) ─> C3 (B4) ─> C4 (B9) ─> C5 (B9b, #1318 slice 4) ;  C7 (B10)
 ```
 
 drover #1318 is the urgent path and needs only B1b and B2. Everything after B2 can run beside it.
@@ -115,7 +115,7 @@ After D3 drover's `web/src` holds `main.ts` (the `mount` call), `herd.ts`, `drov
 | **C3** = cooee#622, theme | `look.rs` keeps the pack loading and calls `blocks::theme`; the first-party schemes and packs come from swag's crate (`swag::schemes()`, `swag::packs()`), pinned beside blocks (q2115), parsed with blocks' types and checked with `check_pack` | the gate, `Scheme` and `Style` in `look.rs`; `design-system/schemes/`; `packs/swag.toml` and its build step; `packs/fixtures/styles`; `CooeeCore/Style.swift` | B4 (#6, merged), B4b (#27, merged) |
 | **C4** = cooee#620, the SwiftUI package | `CooeeUI` draws through `BlocksView` and `SlotView`; cooee's own kinds (home, menu, persona, pairing, chats) are `AppBlock`s with fallbacks, registered with `appBlocks`; its components go through `SlotView`'s closure | `CooeeCore/JSONValue.swift`, `Screen.swift`; the `CooeeUI` files B9 and B3 list (about 2,800 lines) | B9 (#5, merged), C2, C3 |
 | **C5** the device stream: cooee#615 (the server half) and cooee#631 (the app half) | the app follows drover's screens on `GET /stream` with `Replica`; cooee-server's own screens publish through `Shelf` on the same protocol | `LiveScreen`'s own op code, the per-screen `{seq, ops}` streams | the app half: B9b (#28); both: drover #1318 slice 4 |
-| **C6** the embedded HTML renderer (open question 3) | cooee-server serves `blocks::web`; the surface the owner names mounts it | whatever that surface draws by hand today | B6 (#16), the owner |
+| ~~**C6** the embedded HTML renderer~~ | dropped: cooee has no web client (cooee#189 deleted it) | | |
 | **C7** headless (q2058) | the snapshot frames of blocks screens and the verify recipe use `BlocksSnapshot` | `Pixels` and `Frame.render` in `Tests/CooeeUITests`, for those frames | B10 (#19), C4 |
 
 cooee's snapshot frames are the gate of C2, C3 and C4: each passes them unchanged. C5 changes cooee's own stream
