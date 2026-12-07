@@ -184,7 +184,7 @@ fn a_version_2_client_is_sent_a_nav_bar_as_the_old_nav_and_a_side_nav_as_a_sideb
 #[test]
 fn each_old_name_reads_as_the_kind_that_took_it_and_goes_back_to_its_sample_one_version_behind() {
     let m = MediaType::pick("application/vnd.blocks+json;v=2").unwrap();
-    for old in Block::OLD {
+    for old in Block::OLD.iter().filter(|o| o.field.is_none()) {
         let samples: Vec<Block> = blocks::samples()
             .into_iter()
             .filter(|(k, _)| *k == old.was)
@@ -206,4 +206,35 @@ fn each_old_name_reads_as_the_kind_that_took_it_and_goes_back_to_its_sample_one_
             old.gone
         );
     }
+}
+
+#[test]
+fn steps_with_bars_reads_as_a_section_of_rows_each_with_its_bar_and_a_stepper_stays_a_stepper() {
+    let old = Block::OLD.iter().find(|o| o.was == "steps").unwrap();
+    assert_eq!(old.field, Some("bars"));
+    let bars: Block = serde_json::from_value(json!({"type": "steps", "id": "load", "title": "Load",
+        "bars": [{"label": "CPU", "value": 62, "tone": "warn", "sub": "4 of 8 cores"}, {"label": "Disk", "value": 10}]}))
+    .unwrap();
+    assert_eq!(
+        serde_json::to_value(bars.current()).unwrap(),
+        json!({"type": "section", "id": "load", "header": "Load", "blocks": [
+            {"type": "row", "title": "CPU", "subtitle": "4 of 8 cores", "value": "62%",
+                "bar": {"label": "CPU", "value": 62, "tone": "warn", "sub": "4 of 8 cores"}},
+            {"type": "row", "title": "Disk", "value": "10%", "bar": {"label": "Disk", "value": 10}}]})
+    );
+    let stepper = blocks::samples().into_iter().find(|(k, _)| *k == "steps").unwrap().1;
+    assert_eq!(stepper.clone().current(), stepper);
+    let warned = |b: Value| {
+        let screen = json!({"type": "screen", "id": "s", "title": "S", "blocks": [b]});
+        blocks::guard::lint(&blocks::Built::new(screen), &[])
+            .into_iter()
+            .filter(|s| s.rule == "lint/old-kind")
+            .map(|s| s.detail)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        warned(json!({"type": "steps", "id": "load", "bars": [{"label": "CPU", "value": 62}]})),
+        ["a `steps` block with `bars`: write a `section` of rows, each with its `bar`; `bars` is gone in 4.0"]
+    );
+    assert_eq!(warned(serde_json::to_value(&stepper).unwrap()), Vec::<String>::new());
 }

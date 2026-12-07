@@ -2418,6 +2418,19 @@ Incorrect:
       "id": "load",
       "title": "Load",
       "type": "heat"
+    },
+    {
+      "bars": [
+        {
+          "label": "CPU",
+          "sub": "4 of 8 cores",
+          "tone": "warn",
+          "value": 62
+        }
+      ],
+      "id": "usage",
+      "title": "Usage",
+      "type": "steps"
     }
   ],
   "id": "s",
@@ -2515,6 +2528,26 @@ Correct:
       "id": "load",
       "title": "Load",
       "type": "chart"
+    },
+    {
+      "blocks": [
+        {
+          "bar": {
+            "label": "CPU",
+            "sub": "4 of 8 cores",
+            "tone": "warn",
+            "value": 62
+          },
+          "id": "cpu",
+          "subtitle": "4 of 8 cores",
+          "title": "CPU",
+          "type": "row",
+          "value": "62%"
+        }
+      ],
+      "header": "Usage",
+      "id": "usage",
+      "type": "section"
     }
   ],
   "id": "s",

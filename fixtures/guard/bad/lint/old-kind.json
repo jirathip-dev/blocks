@@ -84,6 +84,19 @@
           ]
         }
       ]
+    },
+    {
+      "type": "steps",
+      "id": "usage",
+      "title": "Usage",
+      "bars": [
+        {
+          "label": "CPU",
+          "value": 62,
+          "tone": "warn",
+          "sub": "4 of 8 cores"
+        }
+      ]
     }
   ]
 }

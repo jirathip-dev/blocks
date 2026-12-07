@@ -14,9 +14,10 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     for b in &cx.blocks {
         let had = |f: Option<&str>| f.is_none_or(|f| b.o.contains_key(f));
         if let Some(o) = Block::OLD.iter().find(|o| o.was == b.kind && had(o.field)) {
+            let (with, gone) = o.field.map_or((String::new(), o.was), |f| (format!(" with `{f}`"), f));
             let say = format!(
-                "a `{}` block: write {}; `{}` is gone in {}.0",
-                o.was, o.write, o.was, o.gone
+                "a `{}` block{with}: write {}; `{gone}` is gone in {}.0",
+                o.was, o.write, o.gone
             );
             out.push(RULE.saw(&b.at, say));
         }

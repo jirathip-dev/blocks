@@ -87,6 +87,26 @@
           ]
         }
       ]
+    },
+    {
+      "type": "section",
+      "id": "usage",
+      "header": "Usage",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "cpu",
+          "title": "CPU",
+          "subtitle": "4 of 8 cores",
+          "value": "62%",
+          "bar": {
+            "label": "CPU",
+            "value": 62,
+            "tone": "warn",
+            "sub": "4 of 8 cores"
+          }
+        }
+      ]
     }
   ]
 }

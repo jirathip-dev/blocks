@@ -36,7 +36,7 @@ pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
         if let Some((was, write, gone)) = old(&text) {
             let v = kinds
                 .iter()
-                .find(|k| k.ends_with(&format!("= {was}")))
+                .find(|k| was.split(" . ").next().is_some_and(|n| k.ends_with(&format!("= {n}"))))
                 .and_then(|k| variant(k));
             let v = v.ok_or_else(|| std::io::Error::other(format!("{DIR}/{stem}.rs: `old!` names no listed kind")))?;
             olds.push(format!("    {stem} {{ {v} = {was} => {write}, {gone} }}\n"));

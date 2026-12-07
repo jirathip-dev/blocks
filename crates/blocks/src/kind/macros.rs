@@ -264,14 +264,14 @@ macro_rules! listed {
 }
 
 macro_rules! old {
-    ($was:literal => $write:literal, gone: $gone:literal) => {};
+    ($was:literal $(. $field:literal)? => $write:literal, gone: $gone:literal) => {};
 }
 
 macro_rules! olds {
-    ($($m:ident { $v:ident = $was:literal => $write:literal, $gone:literal })*) => {
+    ($($m:ident { $v:ident = $was:literal $(. $field:literal)? => $write:literal, $gone:literal })*) => {
         impl Block {
             /// The old names, from each kind file's `old!` line.
-            pub const OLD: &[$crate::kind::Old] = &[$($crate::kind::Old { was: $was, field: None, write: $write, gone: $gone }),*];
+            pub const OLD: &[$crate::kind::Old] = &[$($crate::kind::Old { was: $was, field: [$(Some($field),)? None][0], write: $write, gone: $gone }),*];
 
             /// The block under today's names: an old one as the kind that took it; any other as it is.
             #[must_use]

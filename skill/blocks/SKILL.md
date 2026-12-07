@@ -40,7 +40,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`sidebar`](kinds/sidebar.md): The nav kind's side nav under its older name: write `nav`.
 - [`island`](kinds/island.md): A client component the app hosts: its props in, its named events out.
 - [`table`](kinds/table.md): A data table: typed columns, rows by id, sort, filter, totals, row select and export.
-- [`steps`](kinds/steps.md): A stepper of named steps with its current one, or progress bars; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
+- [`steps`](kinds/steps.md): A stepper of named steps with its current one; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
 - [`chart`](kinds/chart.md): A chart: series over named x values, or with the word `plot`, `box` or `heat` a line plot, a box plot or a heat map.
 - [`toast`](kinds/toast.md): A short line after an action, in a tone, with an optional undo: an answer's toast, or drawn where it sits.
 - [`pages`](kinds/pages.md): A document as the app's server drew it, one picture a page: paged and zoomed in the view, with its PDF.

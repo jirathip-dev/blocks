@@ -8917,7 +8917,7 @@
     },
     "Steps": {
       "additionalProperties": true,
-      "description": "A stepper of named steps with its current one, or progress bars; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper).",
+      "description": "A stepper of named steps with its current one; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper).",
       "properties": {
         "bars": {
           "items": {

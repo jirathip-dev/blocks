@@ -5,8 +5,9 @@ use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, ChipOption, Chips, Choice, ChoiceOption,
     Composer, ComposerChip, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
     Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other,
-    Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Shown,
-    SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, UploadField, Web,
+    Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section,
+    Shown, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, Toned,
+    UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -312,13 +313,29 @@ fn stage(id: &str, label: &str, sub: Option<&str>, tap: bool) -> Stage {
     }
 }
 
-fn bar(label: &str, value: u8, tone: Option<Tone>, sub: &str) -> Bar {
-    Bar {
-        label: label.into(),
+fn bar(label: &str, value: u8, tone: Option<Tone>, sub: &str) -> Block {
+    let bar = Bar {
+        label: format!("{label} progress"),
         value,
         tone,
-        sub: Some(sub.into()),
-    }
+        sub: None,
+    };
+    let row = Row::new(label)
+        .subtitle(Toned::Text(sub.into()))
+        .value(Shown::Text(format!("{value}%")));
+    Block::Row(Box::new(row.bar(bar)))
+}
+
+fn planner() -> Block {
+    b!(Section(
+        Section::new(vec![
+            bar("Boiler service", 100, Some(Tone::Ok), "done Mon"),
+            bar("Roof gutters", 40, None, "2 of 5 blocks"),
+            bar("Fire door closers", 15, Some(Tone::Bad), "overdue since Fri"),
+        ])
+        .id("planner")
+        .header("Planned maintenance")
+    ))
 }
 
 fn figures() -> Vec<Block> {
@@ -361,13 +378,7 @@ fn figures() -> Vec<Block> {
                 ])
                 .current("lines")
         )),
-        b!(Steps(Steps::new().id("planner").title("Planned maintenance").bars(
-            vec![
-                bar("Boiler service", 100, Some(Tone::Ok), "done Mon"),
-                bar("Roof gutters", 40, None, "2 of 5 blocks"),
-                bar("Fire door closers", 15, Some(Tone::Bad), "overdue since Fri"),
-            ]
-        ))),
+        planner(),
         b!(Chips(
             Chips::new("effort", vec![chip("low"), chip("medium"), chip("high"), chip("max")])
                 .id("effort")

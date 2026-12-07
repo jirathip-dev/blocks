@@ -298,7 +298,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "sort", ty: "TableSort", need: false, names: &["TableSort"], sends: false },
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "steps", about: "A stepper of named steps with its current one, or progress bars", fields: &[
+    Card { kind: "steps", about: "A stepper of named steps with its current one", fields: &[
         Slot { name: "bars", ty: "Bar[]", need: false, names: &["Bar"], sends: false },
         Slot { name: "current", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "done", ty: "bool", need: false, names: &[], sends: false },

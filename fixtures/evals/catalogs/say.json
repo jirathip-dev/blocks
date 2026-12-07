@@ -6,7 +6,7 @@
     "row": { "fields": ["title", "subtitle", "value", "badge"] },
     "stat": { "fields": ["items", "label", "value", "unit", "tone"] },
     "table": { "fields": ["title", "columns", "rows", "empty"] },
-    "steps": { "fields": ["title", "steps", "current", "done", "bars"] }
+    "steps": { "fields": ["title", "steps", "current", "done"] }
   },
   "links": ["https://"]
 }

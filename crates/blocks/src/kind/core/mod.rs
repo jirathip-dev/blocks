@@ -53,6 +53,7 @@ olds! {
     nav { Sidebar = "sidebar" => "`nav`", 4 }
     plot { Plot = "plot" => "`chart` with `chart: \"plot\"`", 4 }
     prose { Prose = "prose" => "`text` with the same `parts`", 4 }
+    steps { Steps = "steps" . "bars" => "a `section` of rows, each with its `bar`", 4 }
 }
 
 fit! { Screen, Modal, List, Row, Card, Choice, Form, Secret, Run, Button, Chips, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Message, Tool, Heat, Glance }
