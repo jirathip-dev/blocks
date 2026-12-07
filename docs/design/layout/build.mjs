@@ -79,7 +79,7 @@ const body =
 const desc = "One layout.json, drawn for a phone and for a wide window.";
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layout · blocks</title><meta name="description" content="${desc}"><meta property="og:title" content="Layout · blocks"><meta property="og:description" content="${desc}">
-<meta property="og:url" content="https://jirathip-dev.github.io/blocks/layout/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://blocks-ui.pages.dev/layout/"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../neutral-default/tokens.css"><link rel="stylesheet" href="../../../web/src/blocks.css"><link rel="stylesheet" href="../showcase/site.css"><link rel="stylesheet" href="layout.css"></head>
 <body class="layout"><main><div class="scr b b-screen" data-block="screen" data-id="layout"><p class="tabh"><span class="tw b-screen__title">Layout</span></p>
 ${nav}${body}</div></main>

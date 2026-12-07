@@ -19,7 +19,7 @@ use serde_json::Value;
 
 use ui::Page;
 
-const BASE: &str = "https://jirathip-dev.github.io/blocks/";
+const BASE: &str = "https://blocks-ui.pages.dev/";
 
 fn vars(s: &Scheme) -> String {
     let mode = match s.mode {

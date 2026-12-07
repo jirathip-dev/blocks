@@ -347,7 +347,7 @@ test("llms.txt resolves and so does every link in it: site pages in the build, r
   ok(links.length > files.length / 2, `${links.length} links`);
   const repo = "https://github.com/jirathip-dev/blocks/blob/main/";
   const root = join(import.meta.dirname, "..", "..", "..");
-  const site = "https://jirathip-dev.github.io/blocks/";
+  const site = "https://blocks-ui.pages.dev/";
   const where = (l) => {
     if (l.startsWith(site)) return join(SITE, l.slice(site.length));
     if (l.startsWith(repo)) return join(root, l.slice(repo.length));

@@ -10,7 +10,9 @@
     "test": "node --no-warnings --test test/*.test.ts test/kind/*.test.ts && node --no-warnings --test test/alone/*.test.ts",
     "shot": "node --no-warnings shot/cli.ts",
     "test:react": "node --no-warnings --test react/test/*.test.ts",
-    "test:client": "node --no-warnings --test test/client/*.test.ts"
+    "test:client": "node --no-warnings --test test/client/*.test.ts",
+    "pages:project": "wrangler pages project create blocks-ui --production-branch main",
+    "pages:deploy": "wrangler pages deploy ../_site --project-name blocks-ui --branch main"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
@@ -21,6 +23,7 @@
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "wrangler": "4.171.0"
   }
 }

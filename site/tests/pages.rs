@@ -35,7 +35,7 @@ fn every_page_has_its_head_and_no_url_from_the_domain_root() {
             "<meta name=\"description\" content=\"",
             "<meta property=\"og:title\"",
             "<meta property=\"og:description\"",
-            "<meta property=\"og:url\" content=\"https://jirathip-dev.github.io/blocks/",
+            "<meta property=\"og:url\" content=\"https://blocks-ui.pages.dev/",
             "<meta name=\"twitter:card\"",
         ] {
             assert!(html.contains(want), "{f}: no {want}");
@@ -81,7 +81,7 @@ fn the_gallery_counts_every_kind_once_and_finds_its_fallback_group_from_the_rend
     assert_ne!(fallback, Vec::<String>::new());
     let n = blocks::Block::KINDS.len();
     assert!(gallery.contains(&format!("All {n} core kinds")));
-    assert!(gallery.contains("href=\"https://jirathip-dev.github.io/blocks/egui/\""));
+    assert!(gallery.contains("href=\"https://blocks-ui.pages.dev/egui/\""));
     assert!(
         home.contains(&format!(
             "<b class=\"b-stat__value\">{n}</b><span class=\"m\">core kinds"

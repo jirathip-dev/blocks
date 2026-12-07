@@ -39,7 +39,7 @@ fn llms_txt_links_every_kind_to_its_markdown_twin_and_the_copy_button_carries_it
         assert!(llms.contains(want), "llms.txt: no {want}");
     }
     for k in blocks::Block::KINDS {
-        let link = format!("- [{k}](https://jirathip-dev.github.io/blocks/kind-{k}.md): ");
+        let link = format!("- [{k}](https://blocks-ui.pages.dev/kind-{k}.md): ");
         assert!(llms.contains(&link), "llms.txt: no entry for {k}");
         let md = fs::read_to_string(out.join(format!("kind-{k}.md"))).unwrap();
         assert!(md.starts_with(&format!("# `{k}`\n\n")), "kind-{k}.md");

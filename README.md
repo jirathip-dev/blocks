@@ -11,7 +11,8 @@ Shipped: the crate (typed blocks, their row diff and ops, the device stream prot
 Rust types into JSON Schema, TS and Swift; the theme rules (scheme tokens, the gate, styles, the pack check) and one
 neutral default pair; the SwiftUI package; the HTML renderer and shell, the static site renderer, and the headless
 harnesses (`docs/architecture/blocks/migration.md`). Install: `npm install @jirathip-dev/blocks`, `cargo add blocks`,
-`cargo install blocks-cli`; how an app pins and upgrades blocks: [docs/consume.md](docs/consume.md).
+`cargo install blocks-cli`; how an app pins and upgrades blocks: [docs/consume.md](docs/consume.md). The site:
+[blocks-ui.pages.dev](https://blocks-ui.pages.dev).
 
 ## Intent
 
@@ -44,7 +45,7 @@ Rust, node 24 and WebKit for the web gates. `./.gatekeeper/run list` names them;
   nightly (the `sim` pipeline)
 - outside gatekeeper: `just swift` (the Swift package on a macOS host) and drover pipelines in `.drover/pipelines/`:
   `compat` (the last release against today's fixtures, each PR), `bench`, `desktop`, `egui-demo` and `pages` (each merge into
-  staging), `sim` and `guard` (nightly) and `release` (each merge into main)
+  staging; the GitLab mirror's CI publishes the site), `sim` and `guard` (nightly) and `release` (each merge into main)
 
 ## For agents
 
