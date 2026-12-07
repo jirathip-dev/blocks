@@ -23,7 +23,8 @@ harnesses (`docs/architecture/blocks/migration.md`). Install: `npm install @jira
 
 - No drover or cooee imports. They depend on blocks, never the other way.
 - No transport: no tokio, HTTP or sockets. Streams are carried by drover and cooee; the command fetches a pinned theme with git.
-- No named colour scheme or theme pack: those live in jirathip-dev/swag, which an app pins beside blocks.
+- No named colour scheme or theme pack in the library: blocks ships sample schemes and packs under `examples/`, and an
+  app owns its own look, copying what it wants into its own repo.
 
 ## Gates
 

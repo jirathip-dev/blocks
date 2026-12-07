@@ -5,7 +5,7 @@
 ```
 jirathip-dev/blocks               the rules; names nothing of drover's, cooee's or swag's
       ▲ a dev-dependency (its gate tests)
-jirathip-dev/swag                 the looks: every scheme and pack, compiled into its crate
+swag (since folded into examples/) the looks: every scheme and pack, compiled into its crate
       ▲ apps pin both: blocks by one commit in every manifest, swag by one Cargo rev beside it
 drover:  drover-server (Cargo rev) · web/ (npm #sha)
 cooee:   cooee-core, cooee-server (Cargo rev) · apple/ (SwiftPM revision)

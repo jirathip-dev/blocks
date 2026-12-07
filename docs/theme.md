@@ -76,8 +76,9 @@ any `--css` it is given.
 
 ## Named schemes and packs
 
-blocks holds no named scheme and no pack (q2115): every one lives in swag's crate, which an app pins beside blocks.
-The app parses swag's scheme text as `Scheme` and gates it, and checks each pack with `check_pack(files, schemes)`,
+The library holds no named scheme and no pack: `examples/` has sample schemes and packs (`examples/README.md`), held
+to the gate and `check_pack` by `crates/blocks/tests/theme_pack.rs`. An app owns its look: it copies the files it
+wants into its own repo, parses each scheme as `Scheme` and gates it, and checks each pack with `check_pack(files, schemes)`,
 handing it the schemes the pack may name. The web shell's look sheet lists the schemes the app passes to `mount`
 as `schemes`, and none when it passes none. Here `fixtures/packs/plain` (naming `default-dark` and `default-light`)
 keeps `check_pack` and the `Theme` port tested.
@@ -130,7 +131,7 @@ A brand or variant name is `[a-z0-9][a-z0-9-]{0,31}` and never `default`.
 
 ```json
 "theme": {
-  "repo": "https://github.com/jirathip-dev/swag",
+  "repo": "https://github.com/acme/looks",
   "commit": "<40 hex>",
   "sha256": "<64 hex>",
   "brand": "acme",

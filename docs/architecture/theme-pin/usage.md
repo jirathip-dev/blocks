@@ -46,7 +46,7 @@ Exit 0 when every line is `ok`, 1 on a `FAIL`, 2 on a file that does not read.
 {
   "screens": ["fixtures/screens"],
   "theme": {
-    "repo": "https://github.com/jirathip-dev/swag",
+    "repo": "https://github.com/acme/looks",
     "commit": "a5a6475be2f8ff4fa704d33bbf9a07d9b64028f3",
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "brand": "cooee",
