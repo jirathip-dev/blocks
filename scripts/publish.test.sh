@@ -8,7 +8,7 @@ cat > "$t/bin/npm" <<'NPM'
 #!/bin/sh
 case "$*" in
 "view @jirathip-dev/blocks@"*" version") cat "$FAKE/npm-has" 2>/dev/null || { echo "npm error code E404" >&2; exit 1; } ;;
-"publish --access public") echo "npm $*" >> "$FAKE/calls" ;;
+"publish --access public" | "publish --access public --provenance") echo "npm $*" >> "$FAKE/calls" ;;
 *) echo "fake npm: $*" >&2; exit 1 ;;
 esac
 NPM
@@ -33,8 +33,9 @@ run() {
   rm -f "$t/calls"
   printf '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "%s"\nedition = "2021"\n\n[workspace.lints.rust]\nversion = "9.9.9"\n' "$2" > "$t/Cargo.toml"
   printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n  "type": "module"\n}\n' "$3" > "$t/package.json"
-  (cd "$t" && FAKE="$t" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
+  (cd "$t" && FAKE="$t" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" CI_PROJECT_VISIBILITY="$vis" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
 }
+vis=
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
 rm -f "$t/npm-has" "$t/crate-blocks" "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a fresh v3.2 failed"
@@ -43,6 +44,13 @@ exchange
 cargo publish -p blocks --locked --token cio-short
 cargo publish -p blocks-cli --locked --token cio-short'
 test "$(cat "$t/calls")" = "$want" || fail "fresh v3.2 published: $(cat "$t/calls" 2>/dev/null)"
+vis=private
+run v3.2 3.2.0 3.2.0 || fail "a private project's v3.2 failed"
+test "$(cat "$t/calls")" = "$want" || fail "a private project published: $(cat "$t/calls" 2>/dev/null)"
+vis=public
+run v3.2 3.2.0 3.2.0 || fail "a public project's v3.2 failed"
+test "$(head -1 "$t/calls")" = "npm publish --access public --provenance" || fail "a public project published: $(cat "$t/calls" 2>/dev/null)"
+vis=
 run v2.10 2.10.0 2.10.0 || fail "v2.10 is 2.10.0"
 printf '3.2.0\n' > "$t/npm-has"
 printf '{"name":"blocks","vers":"3.1.0"}\n{"name":"blocks","vers":"3.2.0"}\n' > "$t/crate-blocks"

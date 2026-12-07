@@ -85,6 +85,12 @@ Publishing), on npm for `@jirathip-dev/blocks` (the package's Settings → Trust
 
 `v2.1` was tagged before this and is not published; the first published version is `v2.2`.
 
+The `v2.x` tags were re-cut at new commits when blocks' history was scrubbed before the GitLab mirror went public
+(`docs/release-history-rewrite.md`): a SwiftPM app whose `Package.resolved` pins a `v2.x` revision runs
+`swift package update`. npm and crates.io consumers are unaffected: the published packages do not change. Once the
+project is public, the `release` job adds `--provenance` to `npm publish` (only when `$CI_PROJECT_VISIBILITY` is
+`public`, so a private mirror still publishes).
+
 ## Compatibility
 
 The `compat` pipeline (`scripts/compat.sh`) runs at each PR head. It takes the last tag of this `SCHEMA_VERSION`
