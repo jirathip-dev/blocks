@@ -245,7 +245,7 @@ final class ChartGestureTests: XCTestCase {
 
     func testChartRulesGiveEveryCaseTheCratesPointWordsAndSteps() throws {
         let f = try read()
-        let c = try XCTUnwrap(f["block"]).decode(Chart.self)
+        let c = try XCTUnwrap(f["block"]).decode(Named.self)
         XCTAssertGreaterThanOrEqual(f.list("cases").count, 20)
         for k in f.list("cases") {
             let g = grab(k["grab"])

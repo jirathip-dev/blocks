@@ -7,11 +7,11 @@ extension Block {
             tree = []
             var grew = true
             let found = try edit(p.id) { b in
-                guard case .plot(var plot) = b, plot.grow(p) else {
+                guard var plot = b.plotted, plot.grow(p) else {
                     grew = false
                     return
                 }
-                b = .plot(plot)
+                b = b.with(plot: plot)
             }
             guard found else { throw .noBlock(p.id) }
             guard grew else { throw .shape("block `\(p.id)` does not take the points") }
@@ -115,10 +115,10 @@ extension Block {
     private func merged(_ id: String, _ fields: [String: JSONValue]) throws(ApplyError) -> Block {
         var bare = self
         var kept: [Trace]?
-        if case .plot(var p) = self, fields["series"] == nil {
+        if var p = plotted, fields["series"] == nil {
             kept = p.series
             p.series = p.series.map { Trace(name: $0.name, tone: $0.tone, x: [], y: []) }
-            bare = .plot(p)
+            bare = with(plot: p)
         }
         do {
             let old = try JSONValue(bare)
@@ -127,9 +127,9 @@ extension Block {
             if case .appBlock = out, Block.tags.contains(new.type), Block.tags.contains(old.type) {
                 throw ApplyError.shape("block `\(id)` no longer fits its kind")
             }
-            if let kept, case .plot(var p) = out {
+            if let kept, var p = out.plotted {
                 p.series = kept
-                out = .plot(p)
+                out = out.with(plot: p)
             }
             return out
         } catch let e as ApplyError {

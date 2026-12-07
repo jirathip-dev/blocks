@@ -135,7 +135,8 @@
       "min": 25
     },
     "title": "Pull",
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "window": 5,
     "x": {
       "max": 30,

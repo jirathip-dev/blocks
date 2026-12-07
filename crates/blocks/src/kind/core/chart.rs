@@ -2,7 +2,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Block, Era, Fit, Gesture, Tap, Tone};
+use super::plot::Plot;
+use crate::kind::{Block, Era, Fallback, Fields, Fit, Gesture, Held, Tap, Tone};
 
 listed! { 30: Chart(Chart) = "chart" }
 
@@ -36,7 +37,7 @@ wire! {
 
 kind! {
     /// A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.
-    pub struct Chart {
+    pub struct Named {
         id: Option<String>,
         title: String,
         chart: ChartKind,
@@ -159,7 +160,7 @@ pub(super) fn whole(f: f64) -> Number {
         .map_or_else(|_| Number::from_f64(f).unwrap_or_else(|| 0.into()), Into::into)
 }
 
-impl Chart {
+impl Named {
     /// Why the chart is unfit to send: over 5 series, a donut of other than one, or a `move` on a stacked or donut chart.
     #[must_use]
     pub fn unfit(&self) -> Option<String> {
@@ -328,7 +329,7 @@ impl Chart {
     }
 }
 
-impl Rules for Chart {
+impl Rules for Named {
     type Grab = PointGrab;
     type Reach = PointReach;
     type Change = PointMove;
@@ -386,7 +387,7 @@ impl Rules for Chart {
     }
 }
 
-fn chart() -> Chart {
+fn chart() -> Named {
     let months = ["2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06"];
     let series = |name: &str, values: [u32; 6]| Series {
         name: name.into(),
@@ -398,7 +399,7 @@ fn chart() -> Chart {
         mark: Some(SeriesMark::Line),
         ..series("Target", [110, 110, 120, 120, 120, 125])
     };
-    Chart::new(
+    Named::new(
         "Revenue and target",
         ChartKind::Combo,
         months.map(String::from).to_vec(),
@@ -415,7 +416,7 @@ fn chart() -> Chart {
     })
 }
 
-fn plan() -> Chart {
+fn plan() -> Named {
     let months = ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"];
     let series = |name: &str, values: [u32; 6]| Series {
         name: name.into(),
@@ -432,7 +433,7 @@ fn plan() -> Chart {
         step: Some(50_000.into()),
         ..series("Target", [110, 110, 120, 120, 120, 125])
     };
-    Chart::new(
+    Named::new(
         "Revenue plan",
         ChartKind::Combo,
         months.map(String::from).to_vec(),
@@ -452,9 +453,88 @@ fn plan() -> Chart {
 }
 
 pub(super) fn sample() -> Vec<Block> {
-    vec![Block::Chart(Box::new(chart())), Block::Chart(Box::new(plan()))]
+    let plot = super::plot::hang().id("plot");
+    [chart().into(), plan().into(), Chart::from(plot)]
+        .map(|c| Block::Chart(Box::new(c)))
+        .to_vec()
+}
+
+impl Fit for Named {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+}
+
+/// A chart of named series over x values; with the word `plot`, a line plot over a numeric or time x.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(tag = "chart")]
+pub enum Chart {
+    #[serde(rename = "plot")]
+    Plot(Plot),
+    #[serde(untagged)]
+    Named(Named),
+}
+
+impl<'de> Deserialize<'de> for Chart {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let mut v = serde_json::Value::deserialize(d)?;
+        let plot = v.as_object_mut().filter(|o| o.get("chart").is_some_and(|c| c == "plot"));
+        let read = match plot.map(|o| o.remove("chart")) {
+            Some(_) => serde_json::from_value(v).map(Self::Plot),
+            None => serde_json::from_value(v).map(Self::Named),
+        };
+        read.map_err(serde::de::Error::custom)
+    }
+}
+
+impl From<Named> for Chart {
+    fn from(c: Named) -> Self {
+        Self::Named(c)
+    }
+}
+
+impl From<Plot> for Chart {
+    fn from(p: Plot) -> Self {
+        Self::Plot(p)
+    }
+}
+
+impl Chart {
+    fn unfit(&self) -> Option<String> {
+        match self {
+            Self::Plot(p) => p.unfit(),
+            Self::Named(c) => c.unfit(),
+        }
+    }
+
+    fn fallback(&self) -> Fallback {
+        match self {
+            Self::Plot(p) => p.fallback(),
+            Self::Named(c) => Fallback {
+                title: if c.title.is_empty() { "chart".into() } else { c.title.clone() },
+                subtitle: None,
+                tap: c.tap.clone(),
+            },
+        }
+    }
+}
+
+impl Held for Chart {
+    fn id(&self) -> Option<&str> {
+        match self {
+            Self::Plot(p) => p.id.as_deref(),
+            Self::Named(c) => c.id.as_deref(),
+        }
+    }
+
+    fn more(&self) -> &Fields {
+        match self {
+            Self::Plot(p) => &p.more,
+            Self::Named(c) => &c.more,
+        }
+    }
 }
 
 impl Fit for Chart {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

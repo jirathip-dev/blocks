@@ -1,4 +1,4 @@
-import type { Chart, PointMove, Series } from "../../gen/types.ts";
+import type { Named, PointMove, Series } from "../../gen/types.ts";
 import type { Rules } from "../gesture.ts";
 export type PointGrab = {
     series: string;
@@ -10,9 +10,9 @@ export type PointReach = {
 export declare function nice(v: number): number;
 export declare function decimals(x: number): number;
 export declare function fixed(v: number, d: number): string;
-export declare const isLine: (c: Chart, s: Series) => boolean;
-export declare function axis(c: Chart): [number, number];
-export declare function stepOf(c: Chart, s: Series): number;
-export declare const money: (c: Chart) => string;
-export declare function shown(c: Chart, s: Series, v: number): string;
-export declare const chart: Rules<Chart, PointGrab, PointReach, PointMove>;
+export declare const isLine: (c: Named, s: Series) => boolean;
+export declare function axis(c: Named): [number, number];
+export declare function stepOf(c: Named, s: Series): number;
+export declare const money: (c: Named) => string;
+export declare function shown(c: Named, s: Series, v: number): string;
+export declare const chart: Rules<Named, PointGrab, PointReach, PointMove>;

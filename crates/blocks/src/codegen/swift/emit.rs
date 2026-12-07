@@ -165,7 +165,7 @@ fn swift_union(name: &str, ts: &[Ty<'_>]) -> String {
     )
 }
 
-fn swift_tagged(name: &str, tag: &str, cases: &[(&str, Case<'_>)], rest: Option<&str>) -> String {
+fn swift_tagged(name: &str, tag: &str, cases: &[(&str, Case<'_>)], rest: Option<&str>, typed: bool) -> String {
     let mut out = String::new();
     let payload = |c: &str, p: &Case<'_>| match p {
         Case::Ref(n) => (*n).to_string(),
@@ -182,7 +182,7 @@ fn swift_tagged(name: &str, tag: &str, cases: &[(&str, Case<'_>)], rest: Option<
     for (c, p) in cases {
         let (case, ty) = (word(&camel(c, false)), payload(c, p));
         decl.push_str(&format!("    case {case}({ty})\n"));
-        dec.push_str(&match rest {
+        dec.push_str(&match rest.filter(|_| !typed) {
             Some(_) => format!(
                 "        case \"{c}\": self = try (try? {ty}(from: decoder)).map(Self.{case}) ?? .{other}(JSONValue(from: decoder))\n"
             ),
@@ -193,7 +193,30 @@ fn swift_tagged(name: &str, tag: &str, cases: &[(&str, Case<'_>)], rest: Option<
              try c.encode(\"{c}\", forKey: .tag)\n"
         ));
     }
-    let (rest_decl, rest_dec, rest_enc) = if rest.is_some() {
+    let (rest_decl, rest_dec, rest_enc) = swift_tagged_rest(cases, rest, typed, &other);
+    out.push_str(&format!(
+        "\npublic enum {name}: {CODABLE} {{\n{decl}{rest_decl}\n    private enum Tag: String, CodingKey {{ case tag = \"{tag}\" }}\n\n    \
+         public init(from decoder: any Decoder) throws {{\n        \
+         switch try decoder.container(keyedBy: Tag.self).decode(String.self, forKey: .tag) {{\n{dec}        \
+         default: {rest_dec}\n        }}\n    }}\n\n    public func encode(to encoder: any Encoder) throws {{\n        \
+         switch self {{\n{enc}{rest_enc}        }}\n    }}\n}}\n"
+    ));
+    out
+}
+
+fn swift_tagged_rest(
+    cases: &[(&str, Case<'_>)],
+    rest: Option<&str>,
+    typed: bool,
+    other: &str,
+) -> (String, String, String) {
+    if let Some(r) = rest.filter(|_| typed) {
+        (
+            format!("    case {other}({r})\n"),
+            format!("self = .{other}(try {r}(from: decoder))"),
+            format!("        case .{other}(let v): try v.encode(to: encoder)\n"),
+        )
+    } else if rest.is_some() {
         (
             format!(
                 "    case {other}(JSONValue)\n\n    public static let tags: Set<String> = [{}]\n",
@@ -212,15 +235,7 @@ fn swift_tagged(name: &str, tag: &str, cases: &[(&str, Case<'_>)], rest: Option<
             "self = .unknown".into(),
             "        case .unknown: var c = encoder.container(keyedBy: Tag.self); try c.encode(\"unknown\", forKey: .tag)\n".into(),
         )
-    };
-    out.push_str(&format!(
-        "\npublic enum {name}: {CODABLE} {{\n{decl}{rest_decl}\n    private enum Tag: String, CodingKey {{ case tag = \"{tag}\" }}\n\n    \
-         public init(from decoder: any Decoder) throws {{\n        \
-         switch try decoder.container(keyedBy: Tag.self).decode(String.self, forKey: .tag) {{\n{dec}        \
-         default: {rest_dec}\n        }}\n    }}\n\n    public func encode(to encoder: any Encoder) throws {{\n        \
-         switch self {{\n{enc}{rest_enc}        }}\n    }}\n}}\n"
-    ));
-    out
+    }
 }
 
 fn swift_keyed(name: &str, cases: &[(&str, Ty<'_>)], rest: Option<&str>) -> String {
@@ -271,7 +286,12 @@ pub(super) fn defs(s: &Value) -> Out {
             Def::Words(ws) => swift_words(name, ws),
             Def::Union(ts) => swift_union(name, ts),
             Def::Keyed(cases, rest) => swift_keyed(name, cases, *rest),
-            Def::Tagged { tag, cases, rest } => swift_tagged(name, tag, cases, *rest),
+            Def::Tagged {
+                tag,
+                cases,
+                rest,
+                typed,
+            } => swift_tagged(name, tag, cases, *rest, *typed),
         });
     }
     Ok(out)

@@ -2,6 +2,7 @@ import type { Fallback, Op, Plot, Trace } from "../../gen/types.ts";
 export type Points = Extract<Op, {
     op: "points";
 }>;
+export declare const isPlotted: (o: Record<string, unknown>) => boolean;
 type PlotTick = {
     at: number;
     text: string;

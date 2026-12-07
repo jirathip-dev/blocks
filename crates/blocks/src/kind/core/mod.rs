@@ -42,13 +42,14 @@ kinds! {
     sidebar { Sidebar(Sidebar) = "sidebar" }
     boxplot { Boxplot(Boxplot) = "boxplot" }
     heat { Heat(Heat) = "heat" }
-    plot { Plot(Plot) = "plot" }
+    plot { #[doc = "The chart kind's plot under its older name: write `chart` with the word `plot`."] Plot(Plot) = "plot" }
     glance { Glance(Glance) = "glance" }
     gauge { Gauge(Gauge) = "gauge" }
     terminal { Terminal(Terminal) = "terminal" }
 }
 
 olds! {
+    plot { Plot = "plot" => "`chart` with `chart: \"plot\"`", 4 }
     prose { Prose = "prose" => "`text` with the same `parts`", 4 }
 }
 

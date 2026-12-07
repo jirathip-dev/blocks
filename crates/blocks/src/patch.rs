@@ -353,8 +353,8 @@ pub(crate) fn apply_with(
                 Some(_) => return Err(ApplyError::Shape(format!("`{id}` is no text with parts"))),
                 None => return Err(no(id)),
             },
-            Op::Points { id, series, drop, x, y } => match root.find(id) {
-                Some(Block::Plot(p)) => p.grow(series, *drop, x, y).map_err(ApplyError::Shape)?,
+            Op::Points { id, series, drop, x, y } => match root.find(id).map(Block::plot_mut) {
+                Some(Some(p)) => p.grow(series, *drop, x, y).map_err(ApplyError::Shape)?,
                 Some(_) => return Err(ApplyError::Shape(format!("`{id}` is no plot"))),
                 None => return Err(no(id)),
             },

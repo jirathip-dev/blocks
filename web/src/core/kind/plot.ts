@@ -2,6 +2,9 @@ import type { Fallback, Op, Plot, PlotAxis, Trace } from "../../gen/types.ts";
 import { decimals, fixed, nice } from "./chart.ts";
 
 export type Points = Extract<Op, { op: "points" }>;
+
+/// Whether `o` is a plot: a chart of the word `plot`, or a block of the older name.
+export const isPlotted = (o: Record<string, unknown>) => o["type"] === "plot" || (o["type"] === "chart" && o["chart"] === "plot");
 type PlotTick = { at: number; text: string; odd: boolean };
 /// What every renderer draws of a plot, as the crate's `PlotDrawn`.
 export type PlotDrawn = { x: [number, number]; y: [number, number]; xTicks: PlotTick[]; yTicks: PlotTick[]; lines: number[][]; last: string[]; band: string | null };

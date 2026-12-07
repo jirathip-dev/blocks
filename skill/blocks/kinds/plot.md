@@ -1,6 +1,6 @@
 # `plot`
 
-A line plot of named series over a numeric or time x: points stream in by `points`; a window, a target and a peak.
+The chart kind's plot under its older name: write `chart` with the word `plot`.
 
 The Rust type `Plot`; in TS, `plot(fields: Plot)` from `web/src/gen/builders.ts`.
 

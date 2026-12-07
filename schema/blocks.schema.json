@@ -909,6 +909,7 @@
         },
         {
           "$ref": "#/$defs/Plot",
+          "description": "The chart kind's plot under its older name: write `chart` with the word `plot`.",
           "properties": {
             "type": {
               "const": "plot",
@@ -1374,115 +1375,25 @@
       ]
     },
     "Chart": {
-      "additionalProperties": true,
-      "description": "A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.",
-      "properties": {
-        "chart": {
-          "$ref": "#/$defs/ChartKind"
-        },
-        "currency": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "empty": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "era": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Era"
-            },
-            {
-              "type": "null"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Plot",
+          "properties": {
+            "chart": {
+              "const": "plot",
+              "type": "string"
             }
-          ]
-        },
-        "format": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ChartFormat"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "lang": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "move": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Gesture"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "selected": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "series": {
-          "items": {
-            "$ref": "#/$defs/Series"
           },
-          "type": "array"
+          "required": [
+            "chart"
+          ],
+          "type": "object"
         },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "tap": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Tap"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "title": {
-          "type": "string"
-        },
-        "x": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+        {
+          "$ref": "#/$defs/Named"
         }
-      },
-      "required": [
-        "title",
-        "chart",
-        "x",
-        "series"
       ],
-      "type": "object"
+      "description": "A chart of named series over x values; with the word `plot`, a line plot over a numeric or time x."
     },
     "ChartFormat": {
       "anyOf": [
@@ -5259,6 +5170,117 @@
         }
       ],
       "description": "A list's next page: a link to it, or an action that loads it in place."
+    },
+    "Named": {
+      "additionalProperties": true,
+      "description": "A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.",
+      "properties": {
+        "chart": {
+          "$ref": "#/$defs/ChartKind"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "era": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Era"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChartFormat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lang": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "move": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/Series"
+          },
+          "type": "array"
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "x": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "chart",
+        "x",
+        "series"
+      ],
+      "type": "object"
     },
     "Nav": {
       "additionalProperties": true,

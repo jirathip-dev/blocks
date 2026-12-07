@@ -3,6 +3,7 @@
   "button": { "long": ["label"], "why": "one control: no content to empty or repeat" },
   "card": { "long": ["title", "subtitle"], "why": "a title and a subtitle: no list to empty or repeat" },
   "chart": { "long": ["title", "name", "x"], "empty": "series", "many": "x" },
+  "chart-plot": { "long": ["title", "label"], "empty": "series", "why": "the plot word's rows are plot's: at most 5 series, so no many-row" },
   "chips": { "long": ["label"], "empty": "options", "many": "options" },
   "choice": { "long": ["question", "label"], "empty": "options", "many": "options" },
   "composer": { "long": ["placeholder"], "why": "one input: no content to empty or repeat" },

@@ -12,11 +12,11 @@ internal struct ChartModel {
     private static let en = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     private static let th = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 
-    internal let chart: Blocks.Chart
+    internal let chart: Blocks.Named
     internal let scale: (lo: Double, hi: Double)
     internal let preview: PointMove?
 
-    internal init(chart: Blocks.Chart, preview: PointMove? = nil) {
+    internal init(chart: Blocks.Named, preview: PointMove? = nil) {
         var c = chart
         if let p = preview, let si = c.series.firstIndex(where: { $0.name == p.series }), let i = c.x.firstIndex(of: p.at),
             c.series[si].values.indices.contains(i)
@@ -94,12 +94,23 @@ internal struct ChartModel {
 }
 
 internal struct ChartBlock: View {
+    internal let block: Blocks.Chart
+
+    internal var body: some View {
+        switch block {
+        case .plot(let p): PlotBlock(block: p)
+        case .named(let n): NamedChart(block: n)
+        }
+    }
+}
+
+private struct NamedChart: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
     @State private var picked: String?
     @State private var width: CGFloat = 390
     @State private var preview: PointMove?
-    internal let block: Blocks.Chart
+    let block: Blocks.Named
 
     private var model: ChartModel {
         var c = block
@@ -107,7 +118,7 @@ internal struct ChartBlock: View {
         return ChartModel(chart: c, preview: preview)
     }
 
-    internal var body: some View {
+    var body: some View {
         let m = model
         VStack(alignment: .leading, spacing: 8) {
             Text(block.title).ui(13, .semibold, look).foregroundStyle(look.palette.foreground)
@@ -263,7 +274,7 @@ private struct ChartPlot: View {
 
 private struct ChartPoints: View {
     @Environment(\.look) private var look
-    let block: Blocks.Chart
+    let block: Blocks.Named
     let model: ChartModel
     let show: (PointMove?) -> Void
 

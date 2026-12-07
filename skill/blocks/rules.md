@@ -2332,6 +2332,24 @@ Incorrect:
         }
       ],
       "type": "prose"
+    },
+    {
+      "id": "pull",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            20,
+            24
+          ]
+        }
+      ],
+      "title": "Pull",
+      "type": "plot"
     }
   ],
   "id": "s",
@@ -2358,6 +2376,25 @@ Correct:
         }
       ],
       "type": "text"
+    },
+    {
+      "chart": "plot",
+      "id": "pull",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            20,
+            24
+          ]
+        }
+      ],
+      "title": "Pull",
+      "type": "chart"
     }
   ],
   "id": "s",

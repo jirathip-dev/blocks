@@ -16,6 +16,24 @@
           ]
         }
       ]
+    },
+    {
+      "type": "plot",
+      "id": "pull",
+      "title": "Pull",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            20,
+            24
+          ]
+        }
+      ]
     }
   ]
 }

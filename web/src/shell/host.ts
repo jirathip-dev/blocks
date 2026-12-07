@@ -25,6 +25,6 @@ export function host(own: Own, s: Screen) {
   const view = new Map<string, Record<string, unknown>>();
   const ctx = (): Ctx => ({ screen: s.screen(), locale: s.locale?.(), act: s.act, tap: s.tap, open, theme: own.theme, store: own.store, apps: own.apps, held, view, file: own.file });
   const draw = (b: Block) => render(b, ctx());
-  const patch = (root: HTMLElement, model: () => Block, saved?: () => void) => patcher({ root, model, draw, grow, sync: { plot: sync, terminal }, ...(saved && { saved }) });
+  const patch = (root: HTMLElement, model: () => Block, saved?: () => void) => patcher({ root, model, draw, grow, sync: { plot: sync, chart: sync, terminal }, ...(saved && { saved }) });
   return { open, ctx, draw, patch };
 }

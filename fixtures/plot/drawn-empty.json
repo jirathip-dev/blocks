@@ -91,7 +91,8 @@
       }
     ],
     "title": "Pull",
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "window": 30,
     "x": {
       "scale": "time"

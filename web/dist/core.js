@@ -742,6 +742,7 @@ function fixed(v, d) {
 }
 
 // src/core/kind/plot.ts
+var isPlotted = (o) => o["type"] === "plot" || o["type"] === "chart" && o["chart"] === "plot";
 function grow(series, op) {
   const s = series.find((t) => t.name === op.series);
   const drop = op.drop ?? 0;
@@ -875,7 +876,7 @@ function grows(root, op) {
     if (parts) t["parts"] = parts;
     return parts !== void 0;
   }
-  const series = t["type"] === "plot" && Array.isArray(t["series"]) ? grow(t["series"], op) : void 0;
+  const series = isPlotted(t) && Array.isArray(t["series"]) ? grow(t["series"], op) : void 0;
   if (series) t["series"] = series;
   return series !== void 0;
 }
@@ -1043,7 +1044,7 @@ var DRAWN = ["row", "text", "island"];
 var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
 var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var isTable = (o) => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
-var isPlot = (o) => o["type"] === "plot" && typeof o["title"] === "string" && Array.isArray(o["series"]);
+var isPlot = (o) => isPlotted(o) && typeof o["title"] === "string" && Array.isArray(o["series"]);
 var isBoxplot = (o) => o["type"] === "boxplot" && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
 var isGauge = (o) => o["type"] === "gauge" && typeof o["title"] === "string";
 var text3 = (o, k) => typeof o[k] === "string" && o[k] !== "" ? o[k] : void 0;
@@ -2439,114 +2440,24 @@ var defs = {
     ]
   },
   "Chart": {
-    "additionalProperties": true,
-    "properties": {
-      "chart": {
-        "$ref": "#/$defs/ChartKind"
-      },
-      "currency": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "empty": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "era": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Era"
-          },
-          {
-            "type": "null"
+    "anyOf": [
+      {
+        "$ref": "#/$defs/Plot",
+        "properties": {
+          "chart": {
+            "const": "plot",
+            "type": "string"
           }
-        ]
-      },
-      "format": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/ChartFormat"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "id": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "lang": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "move": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Gesture"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "selected": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "series": {
-        "items": {
-          "$ref": "#/$defs/Series"
         },
-        "type": "array"
+        "required": [
+          "chart"
+        ],
+        "type": "object"
       },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "tap": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Tap"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "title": {
-        "type": "string"
-      },
-      "x": {
-        "items": {
-          "type": "string"
-        },
-        "type": "array"
+      {
+        "$ref": "#/$defs/Named"
       }
-    },
-    "required": [
-      "title",
-      "chart",
-      "x",
-      "series"
-    ],
-    "type": "object"
+    ]
   },
   "ChartFormat": {
     "anyOf": [
@@ -5948,6 +5859,116 @@ var defs = {
         "$ref": "#/$defs/Page"
       }
     ]
+  },
+  "Named": {
+    "additionalProperties": true,
+    "properties": {
+      "chart": {
+        "$ref": "#/$defs/ChartKind"
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "era": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Era"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "format": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChartFormat"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lang": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "selected": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "series": {
+        "items": {
+          "$ref": "#/$defs/Series"
+        },
+        "type": "array"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "x": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "title",
+      "chart",
+      "x",
+      "series"
+    ],
+    "type": "object"
   },
   "Nav": {
     "additionalProperties": true,
@@ -10227,6 +10248,11 @@ function fits2(s, v) {
     return p === void 0 || fits2(p, x);
   });
 }
+function props(s, v) {
+  if (typeof s === "boolean") return {};
+  const alt = (s.anyOf ?? s.oneOf)?.find((a) => fits2(a, v));
+  return { ...s.$ref === void 0 ? {} : props(defs[s.$ref.replace("#/$defs/", "")] ?? false, v), ...s.properties, ...alt === void 0 ? {} : props(alt, v) };
+}
 function shallow(o) {
   const top = { ...o };
   for (const k of LISTS2) if (k in top) top[k] = [];
@@ -10321,7 +10347,7 @@ var Walk = class {
     if (!fits2({ $ref: "#/$defs/Block" }, top) || typeof def !== "object") {
       this.out.push({ fault: "shape", kind, why: "a block that does not fit its kind" });
     } else {
-      const known = def.properties ?? {};
+      const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
       const why = kind === "steps" ? unplaced(top) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });

@@ -1,4 +1,4 @@
-import type { Chart, PointMove, Series } from "../../gen/types.ts";
+import type { Named, PointMove, Series } from "../../gen/types.ts";
 import type { Nudge, Rules } from "../gesture.ts";
 import { SIGN } from "../table.ts";
 
@@ -31,11 +31,11 @@ export function fixed(v: number, d: number): string {
   return d > 0 ? `${out}.${String(n - whole * p).padStart(d, "0")}` : out;
 }
 
-/// Whether a series is drawn as a line, as the crate's `Chart::is_line`.
-export const isLine = (c: Chart, s: Series) => c.chart === "line" || (c.chart === "combo" && s.as === "line");
+/// Whether a series is drawn as a line, as the crate's `Named::is_line`.
+export const isLine = (c: Named, s: Series) => c.chart === "line" || (c.chart === "combo" && s.as === "line");
 
-/// The value axis, bottom and top, as the crate's `Chart::axis`: a line's spans its values, the others start at zero.
-export function axis(c: Chart): [number, number] {
+/// The value axis, bottom and top, as the crate's `Named::axis`: a line's spans its values, the others start at zero.
+export function axis(c: Named): [number, number] {
   const all = c.series.flatMap((s) => s.values);
   if (c.chart === "line") {
     if (!all.length) return [0, 1];
@@ -56,18 +56,18 @@ export function axis(c: Chart): [number, number] {
   return [0, nice(max * 1.04)];
 }
 
-/// The step a series' point moves by, as the crate's `Chart::step`: its `step`, else what the format shows.
-export function stepOf(c: Chart, s: Series): number {
+/// The step a series' point moves by, as the crate's `Named::step`: its `step`, else what the format shows.
+export function stepOf(c: Named, s: Series): number {
   if (s.step != null && s.step > 0) return s.step;
   if (c.format === "money") return 1e5;
   return c.format === "percent" ? 0.1 : 1;
 }
 
-/// What a money chart writes before a value, as the crate's `Chart::money`: the currency's sign, else its code and a space.
-export const money = (c: Chart) => (c.currency ? (SIGN[c.currency] ?? `${c.currency} `) : "");
+/// What a money chart writes before a value, as the crate's `Named::money`: the currency's sign, else its code and a space.
+export const money = (c: Named) => (c.currency ? (SIGN[c.currency] ?? `${c.currency} `) : "");
 
-/// A value at its series' step precision, as the crate's `Chart::shown`: ฿1.35M for a 50K step.
-export function shown(c: Chart, s: Series, v: number): string {
+/// A value at its series' step precision, as the crate's `Named::shown`: ฿1.35M for a 50K step.
+export function shown(c: Named, s: Series, v: number): string {
   const sign = v < 0 ? "-" : "", a = Math.abs(v), st = stepOf(c, s);
   const m = money(c);
   if (c.format === "money" && a >= 1e6) return `${sign}${m}${fixed(a / 1e6, Math.max(1, decimals(st / 1e6)))}M`;
@@ -76,14 +76,14 @@ export function shown(c: Chart, s: Series, v: number): string {
   return `${sign}${fixed(a, decimals(st))}${c.format === "percent" ? "%" : ""}`;
 }
 
-const point = (c: Chart, g: PointGrab): [Series, number] | null => {
+const point = (c: Named, g: PointGrab): [Series, number] | null => {
   const i = c.x.indexOf(g.at);
   const s = c.series.find((x) => x.name === g.series);
   const v = s?.values[i];
   return s && i >= 0 && v !== undefined ? [s, v] : null;
 };
 
-function moved(c: Chart, g: PointGrab, from: number, by: number): PointMove | null {
+function moved(c: Named, g: PointGrab, from: number, by: number): PointMove | null {
   const p = point(c, g);
   if (!p) return null;
   const st = stepOf(c, p[0]), [lo, hi] = axis(c), k = 10 ** decimals(st);
@@ -91,8 +91,8 @@ function moved(c: Chart, g: PointGrab, from: number, by: number): PointMove | nu
   return { series: g.series, at: g.at, y: round(n * st * k) / k };
 }
 
-/// A chart's rules, as the crate's `impl Rules for Chart`: a grab is a point, a reach whole steps of its series.
-export const chart: Rules<Chart, PointGrab, PointReach, PointMove> = {
+/// A chart's rules, as the crate's `impl Rules for Named`: a grab is a point, a reach whole steps of its series.
+export const chart: Rules<Named, PointGrab, PointReach, PointMove> = {
   word: (c, g) => {
     const p = point(c, g);
     return p && c.move != null && p[0].fixed !== true && (c.chart === "line" || c.chart === "bar" || c.chart === "combo") ? "move" : null;

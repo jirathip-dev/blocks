@@ -1340,114 +1340,24 @@ export const defs: Record<string, Shape> = {
     ]
   },
   "Chart": {
-    "additionalProperties": true,
-    "properties": {
-      "chart": {
-        "$ref": "#/$defs/ChartKind"
-      },
-      "currency": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "empty": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "era": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Era"
-          },
-          {
-            "type": "null"
+    "anyOf": [
+      {
+        "$ref": "#/$defs/Plot",
+        "properties": {
+          "chart": {
+            "const": "plot",
+            "type": "string"
           }
-        ]
-      },
-      "format": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/ChartFormat"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "id": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "lang": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "move": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Gesture"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "selected": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "series": {
-        "items": {
-          "$ref": "#/$defs/Series"
         },
-        "type": "array"
+        "required": [
+          "chart"
+        ],
+        "type": "object"
       },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "tap": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Tap"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "title": {
-        "type": "string"
-      },
-      "x": {
-        "items": {
-          "type": "string"
-        },
-        "type": "array"
+      {
+        "$ref": "#/$defs/Named"
       }
-    },
-    "required": [
-      "title",
-      "chart",
-      "x",
-      "series"
-    ],
-    "type": "object"
+    ]
   },
   "ChartFormat": {
     "anyOf": [
@@ -4849,6 +4759,116 @@ export const defs: Record<string, Shape> = {
         "$ref": "#/$defs/Page"
       }
     ]
+  },
+  "Named": {
+    "additionalProperties": true,
+    "properties": {
+      "chart": {
+        "$ref": "#/$defs/ChartKind"
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "era": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Era"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "format": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChartFormat"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lang": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "selected": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "series": {
+        "items": {
+          "$ref": "#/$defs/Series"
+        },
+        "type": "array"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "x": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "title",
+      "chart",
+      "x",
+      "series"
+    ],
+    "type": "object"
   },
   "Nav": {
     "additionalProperties": true,

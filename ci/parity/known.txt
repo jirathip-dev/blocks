@@ -117,6 +117,7 @@ swift button enabled #492
 swift card push #492
 swift card tap #492
 swift chart currency #492
+swift chart window #492
 swift config live #492
 swift config more #492
 swift diagram selected #492
@@ -167,6 +168,9 @@ egui button style #492
 egui card fold #492
 egui card kind #492
 egui card push #492
+egui chart peak #492
+egui chart target #492
+egui chart window #492
 egui chips multi #492
 egui chips selected #492
 egui config live #492

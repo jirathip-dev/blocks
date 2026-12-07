@@ -19,7 +19,7 @@ class Stream extends HTMLElement {
     const draw = (b: Block) => render(b, ctx);
     const root = document.createElement("div");
     let [model, at] = [start, 0];
-    const p = patcher({ root, model: () => model, draw, grow, sync: { plot: plotSync, terminal: terminalSync } });
+    const p = patcher({ root, model: () => model, draw, grow, sync: { plot: plotSync, chart: plotSync, terminal: terminalSync } });
     root.replaceChildren(...[draw(model)].filter((e) => e !== null));
     this.replaceChildren(root);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -41,6 +41,7 @@ pub(super) enum Def<'a> {
         tag: &'a str,
         cases: Vec<(&'a str, Case<'a>)>,
         rest: Option<&'a str>,
+        typed: bool,
     },
     Union(Vec<Ty<'a>>),
     Keyed(Vec<(&'a str, Ty<'a>)>, Option<&'a str>),
@@ -175,7 +176,12 @@ pub(super) fn def(v: &Value) -> Result<Def<'_>, String> {
             (None, None) => return Err(format!("an untagged case in {v}")),
         }
     }
-    Ok(Def::Tagged { tag, cases, rest })
+    Ok(Def::Tagged {
+        tag,
+        cases,
+        rest,
+        typed: false,
+    })
 }
 
 pub(super) fn defs(s: &Value) -> Result<Vec<(&str, Def<'_>)>, String> {
@@ -184,8 +190,39 @@ pub(super) fn defs(s: &Value) -> Result<Vec<(&str, Def<'_>)>, String> {
     let all = all.filter(|(k, _)| root.is_none_or(|(t, _)| t != k.as_str()));
     root.into_iter()
         .chain(all.map(|(k, v)| (k.as_str(), v)))
-        .map(|(k, v)| Ok((k, def(v)?)))
+        .map(|(k, v)| Ok((k, typed(def(v)?, s))))
         .collect()
+}
+
+fn typed<'a>(d: Def<'a>, s: &Value) -> Def<'a> {
+    match d {
+        Def::Tagged { tag, cases, rest, .. } => {
+            let at = |n: &str| format!("/$defs/{n}/properties/{tag}/$ref");
+            let typed = rest.is_some_and(|n| s.pointer(&at(n)).is_some());
+            Def::Tagged {
+                tag,
+                cases,
+                rest,
+                typed,
+            }
+        }
+        d => d,
+    }
+}
+
+pub(super) fn body<'a>(all: &'a [(&'a str, Def<'a>)], name: &str) -> &'a [Prop<'a>] {
+    match all.iter().find(|(k, _)| *k == name) {
+        Some((_, Def::Struct(ps))) => ps,
+        Some((
+            _,
+            Def::Tagged {
+                rest: Some(r),
+                typed: true,
+                ..
+            },
+        )) => body(all, r),
+        _ => &[],
+    }
 }
 
 pub(super) fn kinds<'a>(all: &'a [(&'a str, Def<'a>)]) -> Result<Vec<(&'a str, &'a [Prop<'a>])>, String> {
@@ -196,11 +233,7 @@ pub(super) fn kinds<'a>(all: &'a [(&'a str, Def<'a>)]) -> Result<Vec<(&'a str, &
         .iter()
         .filter_map(|(kind, case)| {
             let Case::Ref(n) = case else { return None };
-            let props = match all.iter().find(|(k, _)| k == n) {
-                Some((_, Def::Struct(ps))) => ps.as_slice(),
-                _ => &[],
-            };
-            Some((*kind, props))
+            Some((*kind, body(all, n)))
         })
         .collect())
 }

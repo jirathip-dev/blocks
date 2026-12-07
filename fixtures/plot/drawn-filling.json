@@ -101,7 +101,8 @@
       "min": 20
     },
     "title": "Pull",
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "window": 10,
     "x": {
       "scale": "time"

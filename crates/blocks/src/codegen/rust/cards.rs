@@ -143,8 +143,22 @@ impl Gen<'_> {
         name == "action" || refs.iter().any(|n| self.def(n).pointer("/properties/action").is_some())
     }
 
+    fn body<'v>(&'v self, name: &str, skip: &[&str]) -> Vec<(&'v str, bool, &'v Value)> {
+        let v = self.def(name);
+        let Some(alts) = alts(v) else { return slots(v, skip) };
+        let (rest, words): (Vec<&Value>, Vec<&Value>) = alts.iter().partition(|a| a.get("properties").is_none());
+        let defs = |l: Vec<&'v Value>| l.into_iter().filter_map(named).map(|n| self.def(n)).collect::<Vec<_>>();
+        let mut out: Vec<_> = defs(rest).into_iter().flat_map(|d| slots(d, skip)).collect();
+        for (k, _, p) in defs(words).into_iter().flat_map(|d| slots(d, skip)) {
+            if !out.iter().any(|(o, ..)| *o == k) {
+                out.push((k, false, p));
+            }
+        }
+        out.sort_by_key(|(k, need, _)| (!need, *k));
+        out
+    }
+
     fn card(&self, s: &Value, kind: &str, def: &str, todo: &mut Vec<String>) -> String {
-        let v = self.def(def);
         let about = about(s, kind).split([':', ';']).next().unwrap_or_default();
         let mut out = format!("    Card {{ kind: {kind:?}, about: {about:?}, fields: &[\n");
         let mut skip = vec!["type", "id"];
@@ -156,7 +170,7 @@ impl Gen<'_> {
         let slots = if kind == "prose" {
             prose.to_vec()
         } else {
-            slots(v, &skip)
+            self.body(def, &skip)
         };
         for (name, need, p) in slots {
             let mut refs = BTreeSet::new();

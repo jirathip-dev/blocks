@@ -33,6 +33,19 @@ macro_rules! words {
 }
 
 macro_rules! kind {
+    ($(#[$m:meta])* pub struct $name:ident { id: Option<String>, $($body:tt)* }) => {
+        kind!(@field [$(#[$m])* $name] [] [] [] id: Option<String>, $($body)*);
+
+        impl $crate::kind::Held for $name {
+            fn id(&self) -> Option<&str> {
+                self.id.as_deref()
+            }
+
+            fn more(&self) -> &$crate::kind::Fields {
+                &self.more
+            }
+        }
+    };
     ($(#[$m:meta])* pub struct $name:ident { $($body:tt)* }) => {
         kind!(@field [$(#[$m])* $name] [] [] [] $($body)*);
     };
@@ -209,7 +222,7 @@ macro_rules! kinds {
             /// The block's id, when it has one.
             pub fn id(&self) -> Option<&str> {
                 match self {
-                    $(Self::$v(b) => b.id.as_deref(),)*
+                    $(Self::$v(b) => $crate::kind::Held::id(&**b),)*
                     Self::App(b) => b.id.as_deref(),
                 }
             }
@@ -217,7 +230,7 @@ macro_rules! kinds {
             /// The fields of a core kind its type lacks: kept on the wire, a fault in a server's own screen.
             pub fn more(&self) -> Option<&Fields> {
                 match self {
-                    $(Self::$v(b) => Some(&b.more),)*
+                    $(Self::$v(b) => Some($crate::kind::Held::more(&**b)),)*
                     Self::App(_) => None,
                 }
             }

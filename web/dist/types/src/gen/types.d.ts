@@ -204,22 +204,9 @@ export type Card = {
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 export type Cell = string | number | number[] | Label;
 export type CellAlign = "auto" | "start" | "center" | "end";
-export type Chart = {
-    chart: ChartKind;
-    currency?: string | null;
-    empty?: string | null;
-    era?: Era | null;
-    format?: ChartFormat | null;
-    id?: string | null;
-    lang?: string | null;
-    move?: Gesture | null;
-    selected?: string | null;
-    series: Series[];
-    show?: Expr | null;
-    tap?: Tap | null;
-    title: string;
-    x: string[];
-};
+export type Chart = ({
+    chart: "plot";
+} & Plot) | Named;
 export type ChartFormat = "count" | "money" | "percent";
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 export type Check = {
@@ -784,6 +771,22 @@ export type Modal = {
 };
 export type ModalVariant = "dialog" | "alert" | "tool";
 export type More = string | Page;
+export type Named = {
+    chart: ChartKind;
+    currency?: string | null;
+    empty?: string | null;
+    era?: Era | null;
+    format?: ChartFormat | null;
+    id?: string | null;
+    lang?: string | null;
+    move?: Gesture | null;
+    selected?: string | null;
+    series: Series[];
+    show?: Expr | null;
+    tap?: Tap | null;
+    title: string;
+    x: string[];
+};
 export type Nav = {
     brand?: NavLink | null;
     id?: string | null;

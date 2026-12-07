@@ -221,8 +221,8 @@ pub fn old(ops: Vec<Op>, new: &Block) -> Vec<Op> {
                 _ => return vec![Op::Screen { screen: new.clone() }],
             },
             Op::Points { id, .. } if !plots.insert(id.clone()) => {}
-            Op::Points { id, .. } => match new.get(&id) {
-                Some(Block::Plot(p)) => match serde_json::to_value(&p.series) {
+            Op::Points { id, .. } => match new.get(&id).and_then(Block::plot) {
+                Some(p) => match serde_json::to_value(&p.series) {
                     Ok(series) => out.push(Op::Merge {
                         id,
                         fields: Fields::from_iter([("series".into(), series)]),

@@ -303,8 +303,12 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "format", ty: "\"count\"|\"money\"|\"percent\"", need: false, names: &[], sends: false },
         Slot { name: "lang", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "move", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
+        Slot { name: "peak", ty: "Peak", need: false, names: &["Peak"], sends: false },
         Slot { name: "selected", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "tap", ty: "Tap", need: false, names: &["Tap"], sends: true },
+        Slot { name: "target", ty: "Target", need: false, names: &["Target"], sends: false },
+        Slot { name: "window", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "y", ty: "PlotAxis", need: false, names: &["PlotAxis"], sends: false },
     ] },
     Card { kind: "toast", about: "A short line after an action, in a tone, with an optional undo", fields: &[
         Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
@@ -385,7 +389,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "tap", ty: "Tap", need: false, names: &["Tap"], sends: true },
         Slot { name: "tone", ty: "HeatTone", need: false, names: &["HeatTone"], sends: false },
     ] },
-    Card { kind: "plot", about: "A line plot of named series over a numeric or time x", fields: &[
+    Card { kind: "plot", about: "The chart kind's plot under its older name", fields: &[
         Slot { name: "series", ty: "Trace[]", need: true, names: &["Trace"], sends: false },
         Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "empty", ty: "string", need: false, names: &[], sends: false },

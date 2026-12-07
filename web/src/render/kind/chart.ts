@@ -1,9 +1,10 @@
 import { axis, chart as rules, isLine, money, type PointGrab, shown, stepOf } from "../../core/kind/chart.ts";
-import type { Chart, PointMove, Series, Tone } from "../../gen/types.ts";
+import type { Chart, Named, PointMove, Series, Tone } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
 import { sends } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { esc, nodes } from "../dom.ts";
+import { plot } from "./plot.ts";
 
 const H = 180;
 const ORDER = ["--l", "--c", "--a", "--p", "--g"];
@@ -12,7 +13,7 @@ const TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "�
 const TONES: Record<string, string> = { ok: "--g", warn: "--a", bad: "--r", info: "--c", accent: "--p", mute: "--mute" };
 
 const num = (x: number) => String(Math.round(x * 100) / 100 + 0);
-const th = (c: Chart) => c.lang === "th";
+const th = (c: Named) => c.lang === "th";
 
 function group(v: number, tenths: boolean): string {
   const scaled = Math.round(v * (tenths ? 10 : 1));
@@ -21,7 +22,7 @@ function group(v: number, tenths: boolean): string {
   return whole.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (tenths && tenth > 0 ? `.${tenth}` : "");
 }
 
-function value(v: number | undefined, c: Chart): string {
+function value(v: number | undefined, c: Named): string {
   if (v === undefined) return "—";
   const a = Math.abs(v), f = c.format, m = money(c);
   const body =
@@ -31,7 +32,7 @@ function value(v: number | undefined, c: Chart): string {
   return (v < 0 ? "-" : "") + body;
 }
 
-function label(c: Chart, x: string, long: boolean): string {
+function label(c: Named, x: string, long: boolean): string {
   const m = /^(\d{4})-(\d{2})$/.exec(x);
   const name = m ? (th(c) ? TH : EN)[Number(m[2]) - 1] : undefined;
   if (!m || name === undefined) return x;
@@ -43,7 +44,7 @@ export const colour = (tone: Tone | null | undefined, i: number) => `--k:var(${T
 
 const at = (s: Series, i: number): number | undefined => s.values[i];
 
-function svg(c: Chart, lo: number, hi: number): string {
+function svg(c: Named, lo: number, hi: number): string {
   const n = c.x.length, w = num(n * 10);
   const y = (v: number) => H - ((v - lo) / (hi - lo)) * H;
   let out = `<svg viewBox="0 0 ${w} ${num(H)}" preserveAspectRatio="none" aria-hidden="true">`;
@@ -86,12 +87,12 @@ const top = (v: number, lo: number, hi: number) => (1 - (v - lo) / (hi - lo)) * 
 const pct = (share: number) => `${Math.round(share).toFixed(0)}%`;
 const tag = (t: string, cls: string, text: string, attrs = "") => `<${t}${cls ? ` class="${cls}"` : ""}${attrs}>${esc(text)}</${t}>`;
 
-function tapBtn(c: Chart, cls: string, attrs: string): string {
+function tapBtn(c: Named, cls: string, attrs: string): string {
   const a = sends(c.tap);
   return `<button class="${cls}"${attrs} type="button"${typeof a === "string" && a ? ` data-action="${esc(a)}"` : ""}>`;
 }
 
-function legend(c: Chart, i: number | null): string {
+function legend(c: Named, i: number | null): string {
   let out = `<div class="chl">`;
   const x = i === null ? undefined : c.x[i];
   if (x !== undefined) out += tag("span", "chx", label(c, x, true));
@@ -104,16 +105,16 @@ function legend(c: Chart, i: number | null): string {
   return out + "</div>";
 }
 
-function table(c: Chart, head: string[], rows: string[][]): string {
+function table(c: Named, head: string[], rows: string[][]): string {
   const tr = (r: string[], t: string) => `<tr>${r.map((x) => tag(t, "", x)).join("")}</tr>`;
   return `<details>${tag("summary", "", th(c) ? "ตาราง" : "Table")}<div class="tw"><table>${tr(head, "th")}${rows.map((r) => tr(r, "td")).join("")}</table></div></details>`;
 }
 
-const isEmpty = (c: Chart) => c.x.length === 0 || c.series.every((s) => !s.values.length);
-const pickOf = (c: Chart) => (isEmpty(c) || c.x.indexOf(c.selected ?? "") < 0 ? null : c.x.indexOf(c.selected ?? ""));
-const readout = (c: Chart, hover: number | null) => (isEmpty(c) ? null : (hover ?? pickOf(c) ?? Math.max(0, c.x.length - 1)));
+const isEmpty = (c: Named) => c.x.length === 0 || c.series.every((s) => !s.values.length);
+const pickOf = (c: Named) => (isEmpty(c) || c.x.indexOf(c.selected ?? "") < 0 ? null : c.x.indexOf(c.selected ?? ""));
+const readout = (c: Named, hover: number | null) => (isEmpty(c) ? null : (hover ?? pickOf(c) ?? Math.max(0, c.x.length - 1)));
 
-function plot(c: Chart): string {
+function bars(c: Named): string {
   const n = c.x.length, empty = isEmpty(c), picked = pickOf(c);
   const [lo, hi] = axis(c);
   let out = legend(c, readout(c, null));
@@ -154,7 +155,7 @@ function plot(c: Chart): string {
   return out + table(c, ["", ...c.series.map((s) => s.name)], rows);
 }
 
-function slices(c: Chart): { name: string; v: number; tone?: Tone }[] {
+function slices(c: Named): { name: string; v: number; tone?: Tone }[] {
   const s = c.series[0];
   const parts: { name: string; v: number; tone?: Tone }[] = c.x.map((name, i) => ({ name, v: (s && at(s, i)) ?? 0 }));
   parts.sort((a, b) => b.v - a.v);
@@ -163,7 +164,7 @@ function slices(c: Chart): { name: string; v: number; tone?: Tone }[] {
   return [...parts.slice(0, 4), { name: `${th(c) ? "อื่นๆ" : "Other"} (${rest.length})`, v: rest.reduce((a, p) => a + p.v, 0), tone: "mute" }];
 }
 
-function donut(c: Chart): string {
+function donut(c: Named): string {
   const parts = slices(c);
   const total = parts.reduce((a, p) => a + p.v, 0);
   const share = (v: number) => (total > 0 ? (v / total) * 100 : 0);
@@ -183,12 +184,16 @@ function donut(c: Chart): string {
   return out + table(c, ["", c.series[0]?.name ?? "", "%"], parts.map((p) => [p.name, value(p.v, c), pct(share(p.v))]));
 }
 
-const inner = (c: Chart) => tag("div", "cht", c.title) + (c.chart === "donut" ? donut(c) : plot(c));
+const inner = (c: Named) => tag("div", "cht", c.title) + (c.chart === "donut" ? donut(c) : bars(c));
 
 export function chart(b: Chart, ctx: Ctx): HTMLElement {
+  return b.chart === "plot" ? plot(b) : named(b, ctx);
+}
+
+function named(b: Named, ctx: Ctx): HTMLElement {
   const root = document.createElement("div");
   root.className = "card chart as-surface";
-  let now: Chart = b;
+  let now: Named = b;
   const keys = () => (now.chart === "donut" ? slices(now).map((p) => p.name) : now.x);
   const draw = () => {
     root.replaceChildren(...nodes(inner(now)));
@@ -241,7 +246,7 @@ function rove(root: HTMLElement) {
   });
 }
 
-function points(root: HTMLElement, now: Chart, ctx: Ctx, gesture: NonNullable<Chart["move"]>) {
+function points(root: HTMLElement, now: Named, ctx: Ctx, gesture: NonNullable<Named["move"]>) {
   const [lo, hi] = axis(now);
   const seen = new Set<string>();
   root.querySelectorAll<HTMLElement>(".chq").forEach((q) => {
@@ -257,7 +262,7 @@ function points(root: HTMLElement, now: Chart, ctx: Ctx, gesture: NonNullable<Ch
     const show = (m: PointMove | null) => {
       dragged ||= m !== null;
       const y = m?.y ?? start;
-      const moved: Chart = { ...now, series: now.series.map((o, k) => (k === si ? { ...o, values: o.values.map((v, j) => (j === i ? y : v)) } : o)) };
+      const moved: Named = { ...now, series: now.series.map((o, k) => (k === si ? { ...o, values: o.values.map((v, j) => (j === i ? y : v)) } : o)) };
       q.style.top = `${num(top(y, lo, hi))}%`;
       root.querySelector(".chp svg")?.replaceWith(...nodes(svg(moved, lo, hi)));
       root.querySelector(".chl")?.replaceWith(...nodes(legend(moved, m ? i : readout(now, null))));

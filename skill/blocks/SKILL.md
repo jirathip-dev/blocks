@@ -40,7 +40,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`island`](kinds/island.md): A client component the app hosts: its props in, its named events out.
 - [`table`](kinds/table.md): A data table: typed columns, rows by id, sort, filter, totals, row select and export.
 - [`steps`](kinds/steps.md): A stepper of named steps with its current one, or progress bars; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
-- [`chart`](kinds/chart.md): A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.
+- [`chart`](kinds/chart.md): A chart of named series over x values; with the word `plot`, a line plot over a numeric or time x.
 - [`toast`](kinds/toast.md): A short line after an action, in a tone, with an optional undo: an answer's toast, or drawn where it sits.
 - [`pages`](kinds/pages.md): A document as the app's server drew it, one picture a page: paged and zoomed in the view, with its PDF.
 - [`timeline`](kinds/timeline.md): Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`.
@@ -50,7 +50,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`sidebar`](kinds/sidebar.md): A side navigation: an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin.
 - [`boxplot`](kinds/boxplot.md): A box plot: one upright box per category on a value axis with its label and unit; a tap picks a box.
 - [`heat`](kinds/heat.md): A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.
-- [`plot`](kinds/plot.md): A line plot of named series over a numeric or time x: points stream in by `points`; a window, a target and a peak.
+- [`plot`](kinds/plot.md): The chart kind's plot under its older name: write `chart` with the word `plot`.
 - [`glance`](kinds/glance.md): What an island and a widget show of one thing: a head every form draws from, and each form's own part.
 - [`gauge`](kinds/gauge.md): One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.
 - [`terminal`](kinds/terminal.md): A live terminal: a grid of styled rows its source keeps, a cursor, and what is typed sent as one action.

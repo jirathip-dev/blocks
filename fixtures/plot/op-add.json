@@ -1,7 +1,8 @@
 {
   "why": "points adds x and y at the end of the named series",
   "plot": {
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "id": "p",
     "title": "Pull",
     "series": [

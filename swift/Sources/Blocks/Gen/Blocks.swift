@@ -474,37 +474,24 @@ public struct CellAlign: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let all: [Self] = [.auto, .start, .center, .end]
 }
 
-public struct Chart: Codable, Equatable, Sendable {
-    public var chart: ChartKind
-    public var currency: String?
-    public var empty: String?
-    public var era: Era?
-    public var format: ChartFormat?
-    public var id: String?
-    public var lang: String?
-    public var move: Gesture?
-    public var selected: String?
-    public var series: [Series]
-    public var show: Expr?
-    public var tap: Tap?
-    public var title: String
-    public var x: [String]
+public enum Chart: Codable, Equatable, Sendable {
+    case plot(Plot)
+    case named(Named)
 
-    public init(chart: ChartKind, currency: String? = nil, empty: String? = nil, era: Era? = nil, format: ChartFormat? = nil, id: String? = nil, lang: String? = nil, move: Gesture? = nil, selected: String? = nil, series: [Series], show: Expr? = nil, tap: Tap? = nil, title: String, x: [String]) {
-        self.chart = chart
-        self.currency = currency
-        self.empty = empty
-        self.era = era
-        self.format = format
-        self.id = id
-        self.lang = lang
-        self.move = move
-        self.selected = selected
-        self.series = series
-        self.show = show
-        self.tap = tap
-        self.title = title
-        self.x = x
+    private enum Tag: String, CodingKey { case tag = "chart" }
+
+    public init(from decoder: any Decoder) throws {
+        switch try decoder.container(keyedBy: Tag.self).decode(String.self, forKey: .tag) {
+        case "plot": self = .plot(try Plot(from: decoder))
+        default: self = .named(try Named(from: decoder))
+        }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .plot(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("plot", forKey: .tag)
+        case .named(let v): try v.encode(to: encoder)
+        }
     }
 }
 
@@ -2007,6 +1994,40 @@ public enum More: Codable, Equatable, Sendable {
         case .string(let v): try v.encode(to: encoder)
         case .page(let v): try v.encode(to: encoder)
         }
+    }
+}
+
+public struct Named: Codable, Equatable, Sendable {
+    public var chart: ChartKind
+    public var currency: String?
+    public var empty: String?
+    public var era: Era?
+    public var format: ChartFormat?
+    public var id: String?
+    public var lang: String?
+    public var move: Gesture?
+    public var selected: String?
+    public var series: [Series]
+    public var show: Expr?
+    public var tap: Tap?
+    public var title: String
+    public var x: [String]
+
+    public init(chart: ChartKind, currency: String? = nil, empty: String? = nil, era: Era? = nil, format: ChartFormat? = nil, id: String? = nil, lang: String? = nil, move: Gesture? = nil, selected: String? = nil, series: [Series], show: Expr? = nil, tap: Tap? = nil, title: String, x: [String]) {
+        self.chart = chart
+        self.currency = currency
+        self.empty = empty
+        self.era = era
+        self.format = format
+        self.id = id
+        self.lang = lang
+        self.move = move
+        self.selected = selected
+        self.series = series
+        self.show = show
+        self.tap = tap
+        self.title = title
+        self.x = x
     }
 }
 

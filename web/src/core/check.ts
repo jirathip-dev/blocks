@@ -45,6 +45,12 @@ function fits(s: Shape, v: unknown): boolean {
   });
 }
 
+function props(s: Shape, v: unknown): Record<string, Shape> {
+  if (typeof s === "boolean") return {};
+  const alt = (s.anyOf ?? s.oneOf)?.find((a) => fits(a, v));
+  return { ...(s.$ref === undefined ? {} : props(defs[s.$ref.replace("#/$defs/", "")] ?? false, v)), ...s.properties, ...(alt === undefined ? {} : props(alt, v)) };
+}
+
 function shallow(o: Obj): Obj {
   const top: Obj = { ...o };
   for (const k of LISTS) if (k in top) top[k] = [];
@@ -147,7 +153,7 @@ class Walk {
     if (!fits({ $ref: "#/$defs/Block" }, top) || typeof def !== "object") {
       this.out.push({ fault: "shape", kind, why: "a block that does not fit its kind" });
     } else {
-      const known = def.properties ?? {};
+      const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
       const why = kind === "steps" ? unplaced(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });

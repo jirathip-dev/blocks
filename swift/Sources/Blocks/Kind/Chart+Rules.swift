@@ -48,7 +48,7 @@ func fixed(_ v: Double, _ d: Int) -> String {
     return out + "." + String(repeating: "0", count: max(0, d - frac.count)) + frac
 }
 
-extension Chart: Rules {
+extension Named: Rules {
     /// Whether a series is drawn as a line, as the crate's `Chart::is_line`.
     public func isLine(_ s: Series) -> Bool { chart == .line || (chart == .combo && s.as == .line) }
 
@@ -139,5 +139,49 @@ extension Chart: Rules {
     public func says(_ grab: PointGrab, _ change: PointMove) -> String {
         guard let (s, _) = point(grab) else { return "\(change.y)" }
         return "\(s.name): \(shown(s, change.y))"
+    }
+}
+
+extension Chart {
+    /// The chart's id, whichever its word.
+    public var id: String? {
+        switch self {
+        case .plot(let p): p.id
+        case .named(let n): n.id
+        }
+    }
+
+    /// The chart's title, whichever its word.
+    public var title: String {
+        switch self {
+        case .plot(let p): p.title
+        case .named(let n): n.title
+        }
+    }
+
+    /// What a tap on a named x does; a plot takes none.
+    public var tap: Tap? {
+        switch self {
+        case .plot: nil
+        case .named(let n): n.tap
+        }
+    }
+}
+
+extension Block {
+    /// The plot in a chart of the word `plot`, or in a block of the older name.
+    package var plotted: Plot? {
+        switch self {
+        case .plot(let p), .chart(.plot(let p)): p
+        default: nil
+        }
+    }
+
+    /// The block with `p` in place of its plot, under the name it had.
+    package func with(plot p: Plot) -> Block {
+        switch self {
+        case .chart: .chart(.plot(p))
+        default: .plot(p)
+        }
     }
 }

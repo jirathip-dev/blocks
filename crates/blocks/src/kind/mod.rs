@@ -13,7 +13,7 @@ mod sample;
 pub(crate) use core::words as timeline_words;
 pub use core::*;
 pub use field::*;
-pub(crate) use fit::Fit;
+pub(crate) use fit::{Fit, Held};
 pub use locale::{Era, Lang, Locale};
 pub use parts::*;
 pub(crate) use read::linkable;

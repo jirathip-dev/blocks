@@ -3,7 +3,7 @@ use std::path::Path;
 use serde_json::Value;
 
 use super::fixtures::tree_of;
-use super::model::{about, defs, js, Case, Def};
+use super::model::{about, body, defs, js, Case, Def};
 use super::Files;
 use crate::{guard, Block, Built};
 
@@ -59,11 +59,9 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
              ## Fields\n\n| field | type | |\n|---|---|---|\n",
             js(kind)
         );
-        if let Some((_, Def::Struct(ps))) = all.iter().find(|(k, _)| k == n) {
-            for p in ps {
-                let need = if p.opt { "optional" } else { "required" };
-                page.push_str(&format!("| `{}` | `{}` | {need} |\n", p.name, p.ty.ts()));
-            }
+        for p in body(&all, n) {
+            let need = if p.opt { "optional" } else { "required" };
+            page.push_str(&format!("| `{}` | `{}` | {need} |\n", p.name, p.ty.ts()));
         }
         if let Some((_, b)) = samples.iter().find(|(k, _)| k == kind) {
             let sample = serde_json::to_string_pretty(b)?;

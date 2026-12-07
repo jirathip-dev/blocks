@@ -3,7 +3,7 @@ import { hooks } from "../gen/hooks.ts";
 import type { Boxplot, Fallback, Gauge, Plot, Table } from "../gen/types.ts";
 import { boxFallback } from "./kind/boxplot.ts";
 import { gaugeFallback } from "./kind/gauge.ts";
-import { fallback as plotted } from "./kind/plot.ts";
+import { isPlotted, fallback as plotted } from "./kind/plot.ts";
 import { fallback as termed, isTerminal } from "./kind/terminal.ts";
 import { worked } from "./kind/table.ts";
 import { total, unit } from "./table.ts";
@@ -21,7 +21,7 @@ const NAMED = ["title", "label", "header", "question", "name", "file", "command"
 
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
 const isTable = (o: Obj): o is Obj & Table => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
-const isPlot = (o: Obj): o is Obj & Plot => o["type"] === "plot" && typeof o["title"] === "string" && Array.isArray(o["series"]);
+const isPlot = (o: Obj): o is Obj & Plot => isPlotted(o) && typeof o["title"] === "string" && Array.isArray(o["series"]);
 const isBoxplot = (o: Obj): o is Obj & Boxplot => o["type"] === "boxplot" && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
 const isGauge = (o: Obj): o is Obj & Gauge => o["type"] === "gauge" && typeof o["title"] === "string";
 const text = (o: Obj, k: string) => (typeof o[k] === "string" && o[k] !== "" ? o[k] : undefined);

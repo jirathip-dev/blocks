@@ -13,7 +13,7 @@ const axisLabel = (a: PlotAxis | null | undefined) => [a?.label ?? "", a?.unit ?
 const tag = (t: string, cls: string, text: string, attrs = "") => `<${t}${cls ? ` class="${cls}"` : ""}${attrs}>${esc(text)}</${t}>`;
 const empty = (p: Plot) => p.series.every((s) => !s.x.length);
 const frame = (d: PlotDrawn): Frame => ({ xf: (v) => (v - d.x[0]) / (d.x[1] - d.x[0]), yf: (v) => 1 - (v - d.y[0]) / (d.y[1] - d.y[0]) });
-const isPlot = (b: Block): b is { type: "plot" } & Plot => b.type === "plot";
+const isPlot = (b: Block): b is Block & Plot => b.type === "plot" || (b.type === "chart" && b.chart === "plot");
 
 function shape(p: Plot, d: PlotDrawn): string {
   return JSON.stringify([p.series.map((s) => [s.name, s.tone]), d.last.map(Boolean), d.band !== null, p.peak != null, empty(p), p.empty, axisLabel(p.x), axisLabel(p.y)]);

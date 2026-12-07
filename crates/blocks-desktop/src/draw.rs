@@ -26,6 +26,10 @@ macro_rules! switch {
         }
 
         pub(crate) fn draw(b: &Block, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) -> Way {
+            if b.plot().is_some() {
+                fallback::draw(b, name, ui, cx);
+                return Way::Fallback;
+            }
             $(if let Block::$v(x) = b {
                 return either($m::DRAW, x, b, name, ui, cx);
             })*

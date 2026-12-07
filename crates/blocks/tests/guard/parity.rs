@@ -65,7 +65,7 @@ fn schema() -> Value {
     serde_json::from_str(&std::fs::read_to_string(root().join("schema/blocks.schema.json")).unwrap()).unwrap()
 }
 
-fn kinds(schema: &Value) -> Vec<(String, String, Vec<String>)> {
+fn kinds(schema: &Value) -> Vec<(String, Vec<String>, Vec<String>)> {
     let defs = &schema["$defs"];
     let mut out = Vec::new();
     for v in defs["Block"]["anyOf"].as_array().unwrap() {
@@ -73,14 +73,17 @@ fn kinds(schema: &Value) -> Vec<(String, String, Vec<String>)> {
             continue;
         };
         let ty = v["$ref"].as_str().unwrap().trim_start_matches("#/$defs/");
-        let fields = defs[ty]["properties"]
-            .as_object()
-            .unwrap()
-            .keys()
-            .filter(|f| !EVERY_BLOCK.contains(&f.as_str()))
-            .cloned()
+        let cases = defs[ty]["anyOf"].as_array().into_iter().flatten();
+        let mut tys = vec![ty.to_owned()];
+        tys.extend(cases.map(|c| c["$ref"].as_str().unwrap().trim_start_matches("#/$defs/").to_owned()));
+        let mut fields: Vec<String> = tys
+            .iter()
+            .filter_map(|t| defs[t]["properties"].as_object())
+            .flat_map(|ps| ps.keys().filter(|f| !EVERY_BLOCK.contains(&f.as_str())).cloned())
             .collect();
-        out.push((kind.to_owned(), ty.to_lowercase(), fields));
+        fields.sort();
+        fields.dedup();
+        out.push((kind.to_owned(), tys.iter().map(|t| t.to_lowercase()).collect(), fields));
     }
     out
 }
@@ -134,9 +137,9 @@ fn unread(schema: &Value, top: &Path) -> BTreeSet<Gap> {
             walk(&top.join(dir), r.ext, &mut files);
         }
         let all = kinds(schema);
-        for (kind, ty, fields) in &all {
-            let mut same: BTreeSet<&str> = all.iter().filter(|k| &k.1 == ty).map(|k| k.0.as_str()).collect();
-            same.insert(ty);
+        for (kind, tys, fields) in &all {
+            let mut same: BTreeSet<&str> = all.iter().filter(|k| k.1[0] == tys[0]).map(|k| k.0.as_str()).collect();
+            same.extend(tys.iter().map(String::as_str));
             same.extend(
                 r.aliases
                     .iter()

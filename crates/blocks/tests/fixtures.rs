@@ -634,7 +634,8 @@ fn stress_rows(table: &Value, kinds: &[&str]) -> Result<(), String> {
         .map(|k| format!("{k}: no row in fixtures/stress/table.json"))
         .collect();
     for (k, row) in rows {
-        if !kinds.contains(&k.as_str()) {
+        let kind = k.split_once('-').map_or(k.as_str(), |(kind, _)| kind);
+        if !kinds.contains(&kind) {
             bad.push(format!("{k}: a row for no kind"));
         }
         let some = VARIANTS.iter().filter(|v| row.get(**v).is_some()).count();
@@ -652,7 +653,7 @@ fn stress_rows(table: &Value, kinds: &[&str]) -> Result<(), String> {
 fn stress(table: &Value) -> Vec<(String, Value)> {
     let mut out = vec![];
     for ((kind, b), (name, _)) in blocks::samples().into_iter().zip(blocks::fixtures()) {
-        let row = &table[kind];
+        let row = table.get(&name).unwrap_or(&table[kind]);
         let kind = name.as_str();
         let sample = serde_json::to_value(b).unwrap();
         if let Some(keys) = row["long"].as_array() {
