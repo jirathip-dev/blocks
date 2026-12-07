@@ -67,6 +67,8 @@ the section's `id` and `values.open` the state it asks for. The app owns it and 
 launches: no renderer opens or shuts it on a tap or stores it, the app's next screen does. `Built::check` refuses a
 folding section without an `id` (`Unnamed`) or a `header` (`Shape`). A section without `fold` draws as before.
 
+Several small pictures that open a viewer are `images`; one picture or video at its size is `media`.
+
 A picture's `src` (in `images`, `media`, a `choice` tile, a `message` file) is a `data:image/` URI, an `http(s)`
 address, or a name with no scheme: SwiftUI draws that name from the host app's bundle (an asset catalog name, or a
 file such as `icon-dark.png`), `Bundle.main` unless the app sets `.environment(\.pictureBundle, bundle)`. A source

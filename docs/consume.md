@@ -12,7 +12,7 @@ npm install @jirathip-dev/blocks@<version>
 blocks = "<version>"
 ```
 
-SwiftPM pins `exact:` on the tag (`exact: "2.3.0"`). An app that needs a commit on blocks' `staging` before it is
+SwiftPM pins `exact:` on the tag (`exact: "3.0.0"`). An app that needs a commit on blocks' `staging` before it is
 released pins it instead: npm `github:jirathip-dev/blocks#<sha>`, Cargo `rev`, SwiftPM `revision`.
 
 ## Client-built from the app's own Rust
@@ -90,6 +90,28 @@ app's own: its rows (an account, settings groups) are no core kind.
   commits merged since the previous tag, so an app owner reads only that. Below it, each commit's subject.
 - A PR that touches a path in `ci/for-apps.paths` (the schema, the wire, a generated builder or type, the look)
   carries a `For apps:` line in its body; CI fails it without one (`scripts/for-apps.sh`).
+
+## 3.0
+
+3.0 is wire version 3 (`docs/architecture/kinds-merge/`). Six kinds fold into four:
+
+- `chart` takes `plot`, `boxplot` and `heat`: `chart: "plot"`, `"box"` and `"heat"`.
+- `text` takes `prose`: `parts` and `streaming`.
+- `nav` takes `sidebar`: a side nav by default, a bar with `variant`.
+- `choice` takes `chips`: `name` and `multi`, an optional `action`.
+- `steps` keeps only the stepper: progress bars are rows with a `bar`.
+- `images` and `media` stay two kinds.
+
+An old name still reads and draws through 3.x, and `blocks check` warns with what to write (`lint/old-kind`); 4.0
+retires them. A client that asks for version 2 gets each block under its 2.x name.
+
+Rust callers change one line in four places: `Choice::new` loses its `action` argument; `Chart::new` is
+`Named::new`; `Sidebar`, `Prose` and `Chips` are `Nav`, `Text` and `Choice`; the old `Nav::new` takes a label and
+groups.
+
+A single pick under a `name` (a `choice` that was `chips`) is sent as a string, not a list, on every renderer; an
+empty multi pick is an empty list. An app on the web, React or the desktop that read a single `chips` pick as a list
+reads a string at 3.0.
 
 ## Registry setup (the owner, once)
 
