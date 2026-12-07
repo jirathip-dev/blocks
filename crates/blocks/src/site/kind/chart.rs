@@ -335,8 +335,11 @@ fn donut(w: &mut W<'_>, c: &Named, b: &Value) {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    if b.get("chart").is_some_and(|c| c == "plot") {
-        return super::plot::draw(w, b);
+    match b.get("chart").and_then(Value::as_str) {
+        Some("plot") => return super::plot::draw(w, b),
+        Some("box") => return super::boxplot::draw(w, b),
+        Some("heat") => return super::heat::draw(w, b),
+        _ => {}
     }
     let Ok(c) = serde_json::from_value::<Named>(b.clone()) else {
         return fallback(w, b);

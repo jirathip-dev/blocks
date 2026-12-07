@@ -1,0 +1,13 @@
+{
+  "axis": "Peak force",
+  "boxes": [],
+  "chart": "box",
+  "id": "box",
+  "selected": "Left",
+  "tap": {
+    "action": "force.hand"
+  },
+  "title": "Peak force per hand",
+  "type": "chart",
+  "unit": "kg"
+}

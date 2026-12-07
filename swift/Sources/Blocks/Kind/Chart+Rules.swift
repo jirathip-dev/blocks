@@ -147,6 +147,8 @@ extension Chart {
     public var id: String? {
         switch self {
         case .plot(let p): p.id
+        case .box(let b): b.id
+        case .heat(let h): h.id
         case .named(let n): n.id
         }
     }
@@ -155,14 +157,18 @@ extension Chart {
     public var title: String {
         switch self {
         case .plot(let p): p.title
+        case .box(let b): b.title
+        case .heat(let h): h.title
         case .named(let n): n.title
         }
     }
 
-    /// What a tap on a named x does; a plot takes none.
+    /// What a tap on a point, a box or a cell does; a plot takes none.
     public var tap: Tap? {
         switch self {
         case .plot: nil
+        case .box(let b): b.tap
+        case .heat(let h): h.tap
         case .named(let n): n.tap
         }
     }

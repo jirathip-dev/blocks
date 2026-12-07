@@ -1355,6 +1355,32 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Boxplot",
+        "properties": {
+          "chart": {
+            "const": "box",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Heat",
+        "properties": {
+          "chart": {
+            "const": "heat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/Named"
       }
     ]

@@ -41,15 +41,15 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`island`](kinds/island.md): A client component the app hosts: its props in, its named events out.
 - [`table`](kinds/table.md): A data table: typed columns, rows by id, sort, filter, totals, row select and export.
 - [`steps`](kinds/steps.md): A stepper of named steps with its current one, or progress bars; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
-- [`chart`](kinds/chart.md): A chart of named series over x values; with the word `plot`, a line plot over a numeric or time x.
+- [`chart`](kinds/chart.md): A chart: series over named x values, or with the word `plot`, `box` or `heat` a line plot, a box plot or a heat map.
 - [`toast`](kinds/toast.md): A short line after an action, in a tone, with an optional undo: an answer's toast, or drawn where it sits.
 - [`pages`](kinds/pages.md): A document as the app's server drew it, one picture a page: paged and zoomed in the view, with its PDF.
 - [`timeline`](kinds/timeline.md): Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`.
 - [`import`](kinds/import.md): A spreadsheet import the app's server reads: upload a file, check the column match and the row errors, confirm one action.
 - [`message`](kinds/message.md): One message of a conversation: who said it, what was said as blocks, and its attachments.
 - [`tool`](kinds/tool.md): One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.
-- [`boxplot`](kinds/boxplot.md): A box plot: one upright box per category on a value axis with its label and unit; a tap picks a box.
-- [`heat`](kinds/heat.md): A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.
+- [`boxplot`](kinds/boxplot.md): The chart kind's box plot under its older name: write `chart` with the word `box`.
+- [`heat`](kinds/heat.md): The chart kind's heat map under its older name: write `chart` with the word `heat`.
 - [`plot`](kinds/plot.md): The chart kind's plot under its older name: write `chart` with the word `plot`.
 - [`glance`](kinds/glance.md): What an island and a widget show of one thing: a head every form draws from, and each form's own part.
 - [`gauge`](kinds/gauge.md): One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.

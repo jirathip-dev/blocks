@@ -22,7 +22,7 @@ const NAMED = ["title", "label", "header", "question", "name", "file", "command"
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
 const isTable = (o: Obj): o is Obj & Table => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
 const isPlot = (o: Obj): o is Obj & Plot => isPlotted(o) && typeof o["title"] === "string" && Array.isArray(o["series"]);
-const isBoxplot = (o: Obj): o is Obj & Boxplot => o["type"] === "boxplot" && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
+const isBoxplot = (o: Obj): o is Obj & Boxplot => (o["type"] === "boxplot" || (o["type"] === "chart" && o["chart"] === "box")) && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
 const isGauge = (o: Obj): o is Obj & Gauge => o["type"] === "gauge" && typeof o["title"] === "string";
 const text = (o: Obj, k: string) => (typeof o[k] === "string" && o[k] !== "" ? o[k] : undefined);
 

@@ -1,0 +1,9 @@
+{
+  "kind": "chart",
+  "id": "box",
+  "variant": null,
+  "drawn": "fallback",
+  "role": "figure",
+  "name": "Peak force per hand",
+  "children": []
+}

@@ -884,6 +884,7 @@
         },
         {
           "$ref": "#/$defs/Boxplot",
+          "description": "The chart kind's box plot under its older name: write `chart` with the word `box`.",
           "properties": {
             "type": {
               "const": "boxplot",
@@ -897,6 +898,7 @@
         },
         {
           "$ref": "#/$defs/Heat",
+          "description": "The chart kind's heat map under its older name: write `chart` with the word `heat`.",
           "properties": {
             "type": {
               "const": "heat",
@@ -1391,10 +1393,36 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/Boxplot",
+          "properties": {
+            "chart": {
+              "const": "box",
+              "type": "string"
+            }
+          },
+          "required": [
+            "chart"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Heat",
+          "properties": {
+            "chart": {
+              "const": "heat",
+              "type": "string"
+            }
+          },
+          "required": [
+            "chart"
+          ],
+          "type": "object"
+        },
+        {
           "$ref": "#/$defs/Named"
         }
       ],
-      "description": "A chart of named series over x values; with the word `plot`, a line plot over a numeric or time x."
+      "description": "A chart: series over named x values, or with the word `plot`, `box` or `heat` a line plot, a box plot or a heat map."
     },
     "ChartFormat": {
       "anyOf": [

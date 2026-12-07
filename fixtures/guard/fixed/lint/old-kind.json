@@ -51,6 +51,42 @@
           ]
         }
       ]
+    },
+    {
+      "type": "chart",
+      "chart": "box",
+      "id": "grip",
+      "title": "Grip",
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "name": "Left",
+          "min": 20,
+          "q1": 24,
+          "median": 26,
+          "q3": 28,
+          "max": 31
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "chart": "heat",
+      "id": "load",
+      "title": "Load",
+      "columns": [
+        "Mon"
+      ],
+      "grid": [
+        {
+          "name": "wk 1",
+          "cells": [
+            {
+              "value": 3
+            }
+          ]
+        }
+      ]
     }
   ]
 }

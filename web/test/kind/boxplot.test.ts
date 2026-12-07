@@ -57,7 +57,7 @@ const boxes = (page) =>
 for (const width of [1440, 390]) {
   test(`a box plot at ${width}: site and render write the same marks; each box sits inside its whiskers, its outliers beyond them`, async () => {
     const page = await open(width);
-    for (const name of ["boxplot", "boxplot-fingers", "boxplot-sessions"]) {
+    for (const name of ["boxplot", "boxplot-fingers", "boxplot-sessions", "chart-box"]) {
       const [site, drawn] = await page.evaluate(draw, [block(`blocks/${name}`), read(`../../../fixtures/html/${name}.html`)]);
       deepStrictEqual(drawn, site, name);
       for (const b of await boxes(page)) {

@@ -1045,7 +1045,7 @@ var NAMED = ["title", "label", "header", "question", "name", "file", "command", 
 var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var isTable = (o) => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
 var isPlot = (o) => isPlotted(o) && typeof o["title"] === "string" && Array.isArray(o["series"]);
-var isBoxplot = (o) => o["type"] === "boxplot" && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
+var isBoxplot = (o) => (o["type"] === "boxplot" || o["type"] === "chart" && o["chart"] === "box") && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
 var isGauge = (o) => o["type"] === "gauge" && typeof o["title"] === "string";
 var text3 = (o, k) => typeof o[k] === "string" && o[k] !== "" ? o[k] : void 0;
 function tabled(t) {
@@ -2446,6 +2446,32 @@ var defs = {
         "properties": {
           "chart": {
             "const": "plot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Boxplot",
+        "properties": {
+          "chart": {
+            "const": "box",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Heat",
+        "properties": {
+          "chart": {
+            "const": "heat",
             "type": "string"
           }
         },

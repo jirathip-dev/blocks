@@ -476,6 +476,8 @@ public struct CellAlign: RawRepresentable, Hashable, Codable, Equatable, Sendabl
 
 public enum Chart: Codable, Equatable, Sendable {
     case plot(Plot)
+    case box(Boxplot)
+    case heat(Heat)
     case named(Named)
 
     private enum Tag: String, CodingKey { case tag = "chart" }
@@ -483,6 +485,8 @@ public enum Chart: Codable, Equatable, Sendable {
     public init(from decoder: any Decoder) throws {
         switch try decoder.container(keyedBy: Tag.self).decode(String.self, forKey: .tag) {
         case "plot": self = .plot(try Plot(from: decoder))
+        case "box": self = .box(try Boxplot(from: decoder))
+        case "heat": self = .heat(try Heat(from: decoder))
         default: self = .named(try Named(from: decoder))
         }
     }
@@ -490,6 +494,8 @@ public enum Chart: Codable, Equatable, Sendable {
     public func encode(to encoder: any Encoder) throws {
         switch self {
         case .plot(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("plot", forKey: .tag)
+        case .box(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("box", forKey: .tag)
+        case .heat(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("heat", forKey: .tag)
         case .named(let v): try v.encode(to: encoder)
         }
     }

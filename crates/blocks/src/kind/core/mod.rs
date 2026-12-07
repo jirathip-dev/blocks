@@ -39,8 +39,8 @@ kinds! {
     import { Import(Import) = "import" }
     message { Message(Message) = "message" }
     tool { Tool(Tool) = "tool" }
-    boxplot { Boxplot(Boxplot) = "boxplot" }
-    heat { Heat(Heat) = "heat" }
+    boxplot { #[doc = "The chart kind's box plot under its older name: write `chart` with the word `box`."] Boxplot(Boxplot) = "boxplot" }
+    heat { #[doc = "The chart kind's heat map under its older name: write `chart` with the word `heat`."] Heat(Heat) = "heat" }
     plot { #[doc = "The chart kind's plot under its older name: write `chart` with the word `plot`."] Plot(Plot) = "plot" }
     glance { Glance(Glance) = "glance" }
     gauge { Gauge(Gauge) = "gauge" }
@@ -48,6 +48,8 @@ kinds! {
 }
 
 olds! {
+    boxplot { Boxplot = "boxplot" => "`chart` with `chart: \"box\"`", 4 }
+    heat { Heat = "heat" => "`chart` with `chart: \"heat\"`", 4 }
     nav { Sidebar = "sidebar" => "`nav`", 4 }
     plot { Plot = "plot" => "`chart` with `chart: \"plot\"`", 4 }
     prose { Prose = "prose" => "`text` with the same `parts`", 4 }

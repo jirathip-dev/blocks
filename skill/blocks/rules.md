@@ -2384,6 +2384,40 @@ Incorrect:
       ],
       "title": "Pull",
       "type": "plot"
+    },
+    {
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "max": 31,
+          "median": 26,
+          "min": 20,
+          "name": "Left",
+          "q1": 24,
+          "q3": 28
+        }
+      ],
+      "id": "grip",
+      "title": "Grip",
+      "type": "boxplot"
+    },
+    {
+      "columns": [
+        "Mon"
+      ],
+      "grid": [
+        {
+          "cells": [
+            {
+              "value": 3
+            }
+          ],
+          "name": "wk 1"
+        }
+      ],
+      "id": "load",
+      "title": "Load",
+      "type": "heat"
     }
   ],
   "id": "s",
@@ -2444,6 +2478,42 @@ Correct:
         }
       ],
       "title": "Pull",
+      "type": "chart"
+    },
+    {
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "max": 31,
+          "median": 26,
+          "min": 20,
+          "name": "Left",
+          "q1": 24,
+          "q3": 28
+        }
+      ],
+      "chart": "box",
+      "id": "grip",
+      "title": "Grip",
+      "type": "chart"
+    },
+    {
+      "chart": "heat",
+      "columns": [
+        "Mon"
+      ],
+      "grid": [
+        {
+          "cells": [
+            {
+              "value": 3
+            }
+          ],
+          "name": "wk 1"
+        }
+      ],
+      "id": "load",
+      "title": "Load",
       "type": "chart"
     }
   ],

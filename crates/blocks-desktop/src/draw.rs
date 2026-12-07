@@ -1,5 +1,5 @@
 use blocks::tree::Drawn as Way;
-use blocks::Block;
+use blocks::{Block, Chart};
 use egui::Ui;
 
 use crate::cx::{Cx, Draw};
@@ -26,7 +26,7 @@ macro_rules! switch {
         }
 
         pub(crate) fn draw(b: &Block, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) -> Way {
-            if b.plot().is_some() {
+            if matches!(b, Block::Chart(c) if !matches!(**c, Chart::Named(_))) {
                 fallback::draw(b, name, ui, cx);
                 return Way::Fallback;
             }

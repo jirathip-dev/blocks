@@ -20,7 +20,7 @@ pub(crate) const VARIANTS: [(&str, &str); 9] = [
     ("tool", "state"),
 ];
 
-const WORDS_DRAWN_AS: [(&str, &str); 1] = [("plot", "plot")];
+const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"), ("heat", "heat")];
 
 pub(crate) const ROLES: [(&str, &str); 15] = [
     ("modal", "dialog"),

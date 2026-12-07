@@ -4,6 +4,8 @@ import { gestured, held } from "../../gesture.ts";
 import { sends } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { esc, nodes } from "../dom.ts";
+import { boxplot } from "./boxplot.ts";
+import { heat } from "./heat.ts";
 import { plot } from "./plot.ts";
 
 const H = 180;
@@ -187,7 +189,9 @@ function donut(c: Named): string {
 const inner = (c: Named) => tag("div", "cht", c.title) + (c.chart === "donut" ? donut(c) : bars(c));
 
 export function chart(b: Chart, ctx: Ctx): HTMLElement {
-  return b.chart === "plot" ? plot(b) : named(b, ctx);
+  if (b.chart === "plot") return plot(b);
+  if (b.chart === "box") return boxplot(b, ctx);
+  return b.chart === "heat" ? heat(b, ctx) : named(b, ctx);
 }
 
 function named(b: Named, ctx: Ctx): HTMLElement {

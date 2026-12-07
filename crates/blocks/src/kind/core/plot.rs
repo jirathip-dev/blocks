@@ -487,7 +487,7 @@ impl Block {
             Self::Plot(p) => Some(p),
             Self::Chart(c) => match &**c {
                 Chart::Plot(p) => Some(p),
-                Chart::Named(_) => None,
+                _ => None,
             },
             _ => None,
         }
@@ -498,7 +498,7 @@ impl Block {
             Self::Plot(p) => Some(p),
             Self::Chart(c) => match &mut **c {
                 Chart::Plot(p) => Some(p),
-                Chart::Named(_) => None,
+                _ => None,
             },
             _ => None,
         }

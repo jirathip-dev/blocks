@@ -1,0 +1,27 @@
+{
+  "chart": "heat",
+  "columns": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ],
+  "grid": [],
+  "id": "heat",
+  "scale": {
+    "unit": "TSS"
+  },
+  "selected": {
+    "column": "Sat",
+    "row": "Week 8"
+  },
+  "tap": {
+    "action": "training.day"
+  },
+  "title": "Training load by day",
+  "tone": "warn",
+  "type": "chart"
+}

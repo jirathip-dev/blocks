@@ -168,8 +168,14 @@ egui button style #492
 egui card fold #492
 egui card kind #492
 egui card push #492
+egui chart boxes #492
+egui chart columns #492
+egui chart edges #492
+egui chart grid #492
 egui chart peak #492
+egui chart scale #492
 egui chart target #492
+egui chart unit #492
 egui chart window #492
 egui chips multi #492
 egui chips selected #492

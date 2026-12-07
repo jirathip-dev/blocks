@@ -306,21 +306,29 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "style", ty: "\"stepper\"|\"dots\"", need: false, names: &[], sends: false },
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "chart", about: "A chart of named series over x values", fields: &[
+    Card { kind: "chart", about: "A chart", fields: &[
         Slot { name: "chart", ty: "ChartKind", need: true, names: &["ChartKind"], sends: false },
         Slot { name: "series", ty: "Series[]", need: true, names: &["Series"], sends: false },
         Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "x", ty: "string[]", need: true, names: &[], sends: false },
+        Slot { name: "axis", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "boxes", ty: "PlotBox[]", need: false, names: &["PlotBox"], sends: false },
+        Slot { name: "columns", ty: "string[]", need: false, names: &[], sends: false },
         Slot { name: "currency", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "edges", ty: "\"steps\"|\"ends\"", need: false, names: &[], sends: false },
         Slot { name: "empty", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "era", ty: "\"ce\"|\"be\"", need: false, names: &[], sends: false },
         Slot { name: "format", ty: "\"count\"|\"money\"|\"percent\"", need: false, names: &[], sends: false },
+        Slot { name: "grid", ty: "HeatRow[]", need: false, names: &["HeatRow"], sends: false },
         Slot { name: "lang", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "move", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
         Slot { name: "peak", ty: "Peak", need: false, names: &["Peak"], sends: false },
+        Slot { name: "scale", ty: "HeatScale", need: false, names: &["HeatScale"], sends: false },
         Slot { name: "selected", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "tap", ty: "Tap", need: false, names: &["Tap"], sends: true },
         Slot { name: "target", ty: "Target", need: false, names: &["Target"], sends: false },
+        Slot { name: "tone", ty: "HeatTone", need: false, names: &["HeatTone"], sends: false },
+        Slot { name: "unit", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "window", ty: "number", need: false, names: &[], sends: false },
         Slot { name: "y", ty: "PlotAxis", need: false, names: &["PlotAxis"], sends: false },
     ] },
@@ -374,7 +382,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "body", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "summary", ty: "string", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "boxplot", about: "A box plot", fields: &[
+    Card { kind: "boxplot", about: "The chart kind's box plot under its older name", fields: &[
         Slot { name: "axis", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "boxes", ty: "PlotBox[]", need: true, names: &["PlotBox"], sends: false },
         Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
@@ -383,7 +391,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "tap", ty: "Tap", need: false, names: &["Tap"], sends: true },
         Slot { name: "unit", ty: "string", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "heat", about: "A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.", fields: &[
+    Card { kind: "heat", about: "The chart kind's heat map under its older name", fields: &[
         Slot { name: "columns", ty: "string[]", need: true, names: &[], sends: false },
         Slot { name: "grid", ty: "HeatRow[]", need: true, names: &["HeatRow"], sends: false },
         Slot { name: "title", ty: "string", need: true, names: &[], sends: false },

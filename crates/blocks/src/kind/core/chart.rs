@@ -2,6 +2,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
+use super::boxplot::Boxplot;
+use super::heat::Heat;
 use super::plot::Plot;
 use crate::kind::{Block, Era, Fallback, Fields, Fit, Gesture, Held, Tap, Tone};
 
@@ -454,7 +456,9 @@ fn plan() -> Named {
 
 pub(super) fn sample() -> Vec<Block> {
     let plot = super::plot::hang().id("plot");
-    [chart().into(), plan().into(), Chart::from(plot)]
+    let boxes = super::boxplot::hands().id("box");
+    let heat = super::heat::load().id("heat");
+    [chart().into(), plan().into(), Chart::from(plot), boxes.into(), heat.into()]
         .map(|c| Block::Chart(Box::new(c)))
         .to_vec()
 }
@@ -463,13 +467,17 @@ impl Fit for Named {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
 }
 
-/// A chart of named series over x values; with the word `plot`, a line plot over a numeric or time x.
+/// A chart: series over named x values, or with the word `plot`, `box` or `heat` a line plot, a box plot or a heat map.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(tag = "chart")]
 pub enum Chart {
     #[serde(rename = "plot")]
     Plot(Plot),
+    #[serde(rename = "box")]
+    Box(Boxplot),
+    #[serde(rename = "heat")]
+    Heat(Heat),
     #[serde(untagged)]
     Named(Named),
 }
@@ -477,9 +485,18 @@ pub enum Chart {
 impl<'de> Deserialize<'de> for Chart {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         let mut v = serde_json::Value::deserialize(d)?;
-        let plot = v.as_object_mut().filter(|o| o.get("chart").is_some_and(|c| c == "plot"));
-        let read = match plot.map(|o| o.remove("chart")) {
-            Some(_) => serde_json::from_value(v).map(Self::Plot),
+        let word = v.as_object_mut().and_then(|o| match o.get("chart")?.as_str()? {
+            w @ ("plot" | "box" | "heat") => {
+                let w = w.to_owned();
+                drop(o.remove("chart"));
+                Some(w)
+            }
+            _ => None,
+        });
+        let read = match word.as_deref() {
+            Some("plot") => serde_json::from_value(v).map(Self::Plot),
+            Some("box") => serde_json::from_value(v).map(Self::Box),
+            Some(_) => serde_json::from_value(v).map(Self::Heat),
             None => serde_json::from_value(v).map(Self::Named),
         };
         read.map_err(serde::de::Error::custom)
@@ -498,10 +515,32 @@ impl From<Plot> for Chart {
     }
 }
 
+impl From<Boxplot> for Chart {
+    fn from(b: Boxplot) -> Self {
+        Self::Box(b)
+    }
+}
+
+impl From<Heat> for Chart {
+    fn from(h: Heat) -> Self {
+        Self::Heat(h)
+    }
+}
+
+fn titled(title: &str, tap: Option<&Tap>) -> Fallback {
+    Fallback {
+        title: if title.is_empty() { "chart".into() } else { title.into() },
+        subtitle: None,
+        tap: tap.cloned(),
+    }
+}
+
 impl Chart {
     fn unfit(&self) -> Option<String> {
         match self {
             Self::Plot(p) => p.unfit(),
+            Self::Box(b) => b.unfit(),
+            Self::Heat(_) => None,
             Self::Named(c) => c.unfit(),
         }
     }
@@ -509,11 +548,9 @@ impl Chart {
     fn fallback(&self) -> Fallback {
         match self {
             Self::Plot(p) => p.fallback(),
-            Self::Named(c) => Fallback {
-                title: if c.title.is_empty() { "chart".into() } else { c.title.clone() },
-                subtitle: None,
-                tap: c.tap.clone(),
-            },
+            Self::Box(b) => b.fallback(),
+            Self::Heat(h) => titled(&h.title, h.tap.as_ref()),
+            Self::Named(c) => titled(&c.title, c.tap.as_ref()),
         }
     }
 }
@@ -522,6 +559,8 @@ impl Held for Chart {
     fn id(&self) -> Option<&str> {
         match self {
             Self::Plot(p) => p.id.as_deref(),
+            Self::Box(b) => b.id.as_deref(),
+            Self::Heat(h) => h.id.as_deref(),
             Self::Named(c) => c.id.as_deref(),
         }
     }
@@ -529,6 +568,8 @@ impl Held for Chart {
     fn more(&self) -> &Fields {
         match self {
             Self::Plot(p) => &p.more,
+            Self::Box(b) => &b.more,
+            Self::Heat(h) => &h.more,
             Self::Named(c) => &c.more,
         }
     }

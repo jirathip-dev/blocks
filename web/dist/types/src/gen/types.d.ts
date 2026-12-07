@@ -206,7 +206,11 @@ export type Cell = string | number | number[] | Label;
 export type CellAlign = "auto" | "start" | "center" | "end";
 export type Chart = ({
     chart: "plot";
-} & Plot) | Named;
+} & Plot) | ({
+    chart: "box";
+} & Boxplot) | ({
+    chart: "heat";
+} & Heat) | Named;
 export type ChartFormat = "count" | "money" | "percent";
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 export type Check = {

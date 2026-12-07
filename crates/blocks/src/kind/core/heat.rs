@@ -1,9 +1,10 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
-use crate::kind::{Block, Tap};
+use crate::kind::{Block, Chart, Fields, Tap};
 
-listed! { 39: Heat(Heat) = "heat" }
+listed! { 39: #[doc = "The chart kind's heat map under its older name: write `chart` with the word `heat`."] Heat(Heat) = "heat" }
+old! { "heat" => "`chart` with `chart: \"heat\"`", gone: 4 }
 
 words!(HeatTone {
     Info,
@@ -124,7 +125,7 @@ fn cell(v: u32) -> HeatCell {
     }
 }
 
-fn load() -> Heat {
+pub(super) fn load() -> Heat {
     let rows: Vec<HeatRow> = (1..=8u32)
         .map(|w| HeatRow {
             name: format!("Week {w}"),
@@ -204,6 +205,17 @@ fn sleep() -> Heat {
         max: Some(100.into()),
         unit: None,
     })
+}
+
+pub(super) fn current(b: Box<Heat>) -> Block {
+    Block::Chart(Box::new(Chart::Heat(*b)))
+}
+
+pub(super) fn before(o: &mut Fields) {
+    if o.get("type").is_some_and(|t| t == "chart") && o.get("chart").is_some_and(|c| c == "heat") {
+        drop(o.remove("chart"));
+        o.insert("type".into(), "heat".into());
+    }
 }
 
 pub(super) fn sample() -> Vec<Block> {

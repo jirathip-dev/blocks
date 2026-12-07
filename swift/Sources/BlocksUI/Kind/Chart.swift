@@ -99,6 +99,8 @@ internal struct ChartBlock: View {
     internal var body: some View {
         switch block {
         case .plot(let p): PlotBlock(block: p)
+        case .box(let b): BoxplotBlock(block: b)
+        case .heat(let h): HeatBlock(block: h)
         case .named(let n): NamedChart(block: n)
         }
     }
