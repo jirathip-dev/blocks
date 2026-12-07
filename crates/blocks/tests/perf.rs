@@ -18,12 +18,7 @@ fn time<T>(runs: u32, mut f: impl FnMut() -> T) -> Duration {
     (0..5).map(|_| batch()).min().unwrap()
 }
 
-fn report(what: &str, took: Duration, budget: Duration) {
-    let line = format!(
-        "| {what} | {:.1} µs | {:.1} µs |",
-        took.as_secs_f64() * 1e6,
-        budget.as_secs_f64() * 1e6
-    );
+fn record(line: &str) {
     println!("{line}");
     if let Ok(path) = std::env::var("GITHUB_STEP_SUMMARY") {
         let mut f = std::fs::OpenOptions::new()
@@ -33,7 +28,32 @@ fn report(what: &str, took: Duration, budget: Duration) {
             .unwrap();
         writeln!(f, "{line}").unwrap();
     }
+}
+
+fn report(what: &str, took: Duration, budget: Duration) {
+    record(&format!(
+        "| {what} | {:.1} µs | {:.1} µs |",
+        took.as_secs_f64() * 1e6,
+        budget.as_secs_f64() * 1e6
+    ));
     assert!(took <= budget, "{what}: {took:?} is over its budget of {budget:?}");
+}
+
+#[test]
+#[ignore = "release only: `just perf`"]
+fn blocks_cold_and_warm_first_paint_are_tracked() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/bench-blocks.json");
+    let bench: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let date = bench["date"].as_str().unwrap_or("?");
+    for (profile, results) in [("desktop", &bench["results"]), ("phone", &bench["phone"])] {
+        for (paint, key) in [("cold", "first_paint_cold_ms"), ("warm", "first_paint_warm_ms")] {
+            let median = results[key]["median"].as_f64();
+            let took = median.map_or_else(|| "missing".to_owned(), |ms| format!("{ms:.1} ms"));
+            record(&format!(
+                "| blocks {paint} first paint, {profile} (bench {date}) | {took} | tracked |"
+            ));
+        }
+    }
 }
 
 fn screens() -> (Block, Block) {

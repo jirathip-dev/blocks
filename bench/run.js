@@ -1,14 +1,19 @@
 import { execFileSync, spawn } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import { gzipSync } from "node:zlib";
-import { webkit } from "playwright";
+import { chromium, webkit } from "playwright";
 import { fresh, KINDS, token } from "./rows.js";
 
 const RUNS = Math.max(10, Number(process.env.BENCH_RUNS ?? 10));
 const UPDATES = Number(process.env.BENCH_UPDATES ?? 1000);
 const GAP_MS = 150;
 const at = (p) => new URL(p, import.meta.url);
+const PROFILES = {
+  desktop: { engine: "webkit", cpu_slowdown: 1, network: "loopback, unthrottled" },
+  phone: { engine: "chromium", cpu_slowdown: 4, network: "Slow 4G", rtt_ms: 150, down_kbps: 1600, up_kbps: 750 },
+};
 const say = (s) => process.stderr.write(`${s}\n`);
 
 function start(cmd, args) {
@@ -17,6 +22,38 @@ function start(cmd, args) {
     p.stdout.once("data", (d) => ok({ url: String(d).split("\n")[0].trim(), p }));
     p.once("exit", (c) => bad(new Error(`${cmd} exited ${c}`)));
   });
+}
+
+function pace(from, to, kbps, delay) {
+  const q = [];
+  let free = 0;
+  const drain = () => {
+    while (q.length && q[0].at <= performance.now()) {
+      const { d } = q.shift();
+      if (!to.destroyed) d ? to.write(d) : to.end();
+    }
+    if (q.length) setTimeout(drain, q[0].at - performance.now());
+  };
+  const add = (d, bytes) => {
+    const now = performance.now();
+    free = Math.max(free, now) + (bytes * 8) / kbps;
+    q.push({ d, at: free + delay });
+    if (q.length === 1) setTimeout(drain, free + delay - now);
+  };
+  from.on("data", (d) => add(d, d.length));
+  from.on("end", () => add(null, 0));
+}
+
+function throttle(url, { rtt_ms, down_kbps, up_kbps }) {
+  const u = new URL(url);
+  const server = net.createServer((client) => {
+    const upstream = net.connect(Number(u.port), u.hostname);
+    pace(client, upstream, up_kbps, rtt_ms / 2);
+    pace(upstream, client, down_kbps, rtt_ms / 2);
+    client.on("error", () => upstream.destroy());
+    upstream.on("error", () => client.destroy());
+  });
+  return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok({ url: `http://127.0.0.1:${server.address().port}`, server })));
 }
 
 function prelude() {
@@ -64,8 +101,14 @@ async function update({ how, kind, tok }) {
 
 const rowsOf = () => [...document.querySelectorAll(".scr > .row")].map((r) => [".rt", ".rs", ".rv"].map((s) => r.querySelector(s)?.textContent ?? "").join("|"));
 
-async function open(ctx, t) {
+async function newPage(ctx) {
   const page = await ctx.newPage();
+  if (ctx.slowdown > 1) await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: ctx.slowdown });
+  return page;
+}
+
+async function open(ctx, t) {
+  const page = await newPage(ctx);
   await page.goto(t.url);
   await page.waitForFunction(
     (how) => window.__bench.painted !== null && (how === "bump" ? typeof window.bump === "function" : how === "fetch" ? document.getElementById("root").dataset.stream === "live" : document.readyState === "complete"),
@@ -74,8 +117,9 @@ async function open(ctx, t) {
   return page;
 }
 
-async function context(browser) {
+async function context(browser, slowdown = 1) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  ctx.slowdown = slowdown;
   await ctx.addInitScript(prelude);
   return ctx;
 }
@@ -122,14 +166,14 @@ async function scriptGzip(browser, t) {
   return n;
 }
 
-async function measure(browser, t) {
+async function measure(browser, t, p) {
   const cold = [];
   for (let i = 0; i < RUNS; i++) {
-    const ctx = await context(browser);
+    const ctx = await context(browser, p.cpu_slowdown);
     cold.push(await (await open(ctx, t)).evaluate(() => window.__bench.painted));
     await ctx.close();
   }
-  const ctx = await context(browser);
+  const ctx = await context(browser, p.cpu_slowdown);
   const page = await open(ctx, t);
   const warm = [];
   for (let i = 0; i < RUNS; i++) {
@@ -138,7 +182,7 @@ async function measure(browser, t) {
     warm.push(await page.evaluate(() => window.__bench.painted));
   }
   await ctx.close();
-  const live = await context(browser);
+  const live = await context(browser, p.cpu_slowdown);
   const lp = await open(live, t);
   const by = Object.fromEntries(KINDS.map((k) => [k, { ms: [], bytes: [] }]));
   let s = 0;
@@ -151,9 +195,11 @@ async function measure(browser, t) {
       by[kind].bytes.push(r.bytes);
     }
   await live.close();
+  const out = { first_paint_cold_ms: cold, first_paint_warm_ms: warm, ...Object.fromEntries(KINDS.flatMap((k) => [[`update_${k}_ms`, by[k].ms], [`update_${k}_bytes`, by[k].bytes]])) };
+  if (p.engine !== "webkit") return out;
   const mem = [];
   for (let i = 0; i < RUNS; i++) mem.push(await memory(t));
-  return { first_paint_cold_ms: cold, first_paint_warm_ms: warm, ...Object.fromEntries(KINDS.flatMap((k) => [[`update_${k}_ms`, by[k].ms], [`update_${k}_bytes`, by[k].bytes]])), script_gzip_bytes: [await scriptGzip(browser, t)], memory_after_updates_mb: mem };
+  return { ...out, script_gzip_bytes: [await scriptGzip(browser, t)], memory_after_updates_mb: mem };
 }
 
 function stat(xs) {
@@ -185,38 +231,48 @@ const fmt = (k, s) => {
 async function main() {
   const dir = JSON.parse(execFileSync("cargo", ["metadata", "--format-version", "1", "--no-deps", "--manifest-path", at("Cargo.toml").pathname], { encoding: "utf8" })).target_directory;
   const servers = await Promise.all([start(`${dir}/release/blocks-bench`, []), start(process.execPath, [at("react/server.js").pathname]), start(`${dir}/release/topcoat-bench`, [])]);
-  const [b, r, tc] = servers.map((s) => s.url);
-  const targets = [
+  const proxies = await Promise.all(servers.map((s) => throttle(s.url, PROFILES.phone)));
+  const targetsAt = ([b, r, tc]) => [
     { name: "blocks", url: `${b}/`, how: "fetch" },
     { name: "react-csr", url: `${r}/csr`, how: "bump" },
     { name: "react-ssr", url: `${r}/ssr`, how: "bump" },
     { name: "topcoat", url: `${tc}/`, how: "click" },
   ];
-  const browser = await webkit.launch();
+  const targets = { desktop: targetsAt(servers.map((s) => s.url)), phone: targetsAt(proxies.map((s) => s.url)) };
+  const browsers = { webkit: await webkit.launch(), chromium: await chromium.launch() };
   try {
-    await same(browser, targets);
-    say(`same rows: all ${targets.length} draw the same 200 rows`);
-    const results = {};
-    for (const t of targets) {
-      say(`measuring ${t.name} (${RUNS} runs)`);
-      results[t.name] = Object.fromEntries(Object.entries(await measure(browser, t)).map(([k, v]) => [k, stat(v)]));
+    await same(browsers.webkit, targets.desktop);
+    say(`same rows: all ${targets.desktop.length} draw the same 200 rows`);
+    const results = Object.fromEntries(targets.desktop.map((t) => [t.name, {}]));
+    for (const [name, p] of Object.entries(PROFILES)) {
+      say(`profile ${name}: ${JSON.stringify(p)}`);
+      for (const t of targets[name]) {
+        say(`measuring ${t.name} on ${name} (${RUNS} runs)`);
+        results[t.name][name] = Object.fromEntries(Object.entries(await measure(browsers[p.engine], t, p)).map(([k, v]) => [k, stat(v)]));
+      }
     }
     const out = {
       date: new Date().toISOString().slice(0, 10),
       runs: RUNS,
       updates_for_memory: UPDATES,
       machine: { cpu: os.cpus()[0]?.model, cores: os.cpus().length, memory_gb: Math.round(os.totalmem() / 2 ** 30), os: `${os.type()} ${os.release()}` },
-      versions: { webkit: browser.version(), playwright: npmVersion("playwright"), react: npmVersion("react"), "react-dom": npmVersion("react-dom"), topcoat: crateVersion("topcoat"), node: process.versions.node },
+      versions: { webkit: browsers.webkit.version(), chromium: browsers.chromium.version(), playwright: npmVersion("playwright"), react: npmVersion("react"), "react-dom": npmVersion("react-dom"), topcoat: crateVersion("topcoat"), node: process.versions.node },
+      profiles: PROFILES,
       results,
     };
     writeFileSync(at("results.json"), `${JSON.stringify(out, null, 2)}\n`);
     const { versions, ...rest } = out;
-    writeFileSync(at("../docs/bench-blocks.json"), `${JSON.stringify({ ...rest, versions: { webkit: versions.webkit }, results: results.blocks }, null, 2)}\n`);
-    const keys = Object.keys(results.blocks);
-    const table = [`| measure | ${targets.map((t) => t.name).join(" | ")} |`, `|---|${targets.map(() => "---|").join("")}`, ...keys.map((k) => `| ${k} | ${targets.map((t) => fmt(k, results[t.name][k])).join(" | ")} |`)].join("\n");
-    process.stdout.write(`${table}\n`);
+    const blocks = { ...rest, versions: { webkit: versions.webkit, chromium: versions.chromium }, results: results.blocks.desktop, phone: results.blocks.phone };
+    writeFileSync(at("../docs/bench-blocks.json"), `${JSON.stringify(blocks, null, 2)}\n`);
+    for (const name of Object.keys(PROFILES)) {
+      const keys = Object.keys(results.blocks[name]);
+      const rows = targets[name].map((t) => results[t.name][name]);
+      const table = [`${name}:`, `| measure | ${targets[name].map((t) => t.name).join(" | ")} |`, `|---|${targets[name].map(() => "---|").join("")}`, ...keys.map((k) => `| ${k} | ${rows.map((r) => fmt(k, r[k])).join(" | ")} |`)].join("\n");
+      process.stdout.write(`${table}\n\n`);
+    }
   } finally {
-    await browser.close();
+    for (const b of Object.values(browsers)) await b.close();
+    for (const s of proxies) s.server.close();
     for (const s of servers) s.p.kill();
   }
 }
