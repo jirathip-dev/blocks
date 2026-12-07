@@ -54,9 +54,10 @@ fn side_link(w: &mut W<'_>, l: &Value, cls: &str, child: bool) {
 }
 
 fn item(w: &mut W<'_>, l: &Value) {
+    let kids = l.get("children").is_some_and(Value::is_array);
     w.open("li", "", &[]);
-    let kids = list(l, "children");
-    if l.get("children").is_some_and(Value::is_array) {
+    if kids {
+        let kids = list(l, "children");
         let current = kids.iter().any(|k| on(k, "current"));
         let open: &[(&str, &str)] = if on(l, "open") || current { &[("open", "")] } else { &[] };
         w.open("details", "", open);
@@ -80,20 +81,49 @@ fn item(w: &mut W<'_>, l: &Value) {
     w.close("li");
 }
 
+fn opener(w: &mut W<'_>, l: &Value, to: &str, id: &str, here: bool) {
+    let name = get(l, "label").unwrap_or("More");
+    let at = [("href", to), ("aria-label", name), ("title", name), ("aria-controls", id), ("aria-haspopup", "dialog")];
+    w.open("a", if here { "sdk sdm in" } else { "sdk sdm" }, &at);
+    if l.is_null() {
+        w.open("i", "sdi", &[("aria-hidden", "true")]);
+        w.text("•••");
+        w.close("i");
+    } else {
+        inner(w, l, false);
+    }
+    w.close("a");
+}
+
+fn tab_bar(w: &mut W<'_>, b: &Value, id: &str) {
+    let all: Vec<&Value> = list(b, "groups").iter().flat_map(|g| list(g, "links")).chain(list(b, "footer")).collect();
+    let tabs: Vec<&Value> = all.iter().copied().take(if all.len() <= 5 { 5 } else { 4 }).collect();
+    let rest = all.get(tabs.len()..).unwrap_or_default();
+    let current = |l: &Value| on(l, "current") || list(l, "children").iter().any(|k| on(k, "current"));
+    let to = format!("#{id}");
+    w.open("ul", "sdtb", &[]);
+    for l in &tabs {
+        w.open("li", "", &[]);
+        if l.get("children").is_some_and(Value::is_array) {
+            opener(w, l, &to, id, list(l, "children").iter().any(|k| on(k, "current")));
+        } else {
+            side_link(w, l, "sdk", false);
+        }
+        w.close("li");
+    }
+    if !rest.is_empty() {
+        w.open("li", "", &[]);
+        opener(w, &Value::Null, &to, id, rest.iter().any(|l| current(l)));
+        w.close("li");
+    }
+    w.close("ul");
+}
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let id = format!("sd-{}", b.get("id").filter(|v| !v.is_null()).map_or_else(|| "side".into(), |v| shown(Some(v))));
     let groups = list(b, "groups");
-    let pages = groups.iter().flat_map(|g| list(g, "links")).flat_map(|l| std::iter::once(l).chain(list(l, "children")));
-    let here = pages.chain(list(b, "footer")).find(|l| on(l, "current"));
-    let title = here.or_else(|| b.get("brand")).and_then(|l| get(l, "label")).or_else(|| get(b, "label"));
     w.open_block("div", "sd", b, &[("data-side", if on(b, "pinned") { "pinned" } else { "rail" })]);
-    let to = format!("#{id}");
-    w.open("a", "sdm", &[("href", &to), ("aria-label", "menu"), ("aria-controls", &id)]);
-    w.el("span", "", "≡");
-    w.close("a");
-    w.el("span", "sdn", title.unwrap_or_default());
-    w.open("a", "sdscrim", &[("href", "#"), ("aria-hidden", "true"), ("tabindex", "-1")]);
-    w.close("a");
+    tab_bar(w, b, &id);
     w.open("div", "sdp", &[("id", &id)]);
     w.open("div", "sdh", &[]);
     if let Some(brand) = b.get("brand").filter(|l| l.is_object()) {
@@ -103,9 +133,6 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.el("span", "", "pin");
     w.el("span", "", "unpin");
     w.close("button");
-    w.open("a", "sdx", &[("href", "#"), ("aria-label", "close menu")]);
-    w.el("span", "", "×");
-    w.close("a");
     w.close("div");
     w.open("div", "sdg", &[]);
     if groups.iter().all(|g| list(g, "links").is_empty()) {

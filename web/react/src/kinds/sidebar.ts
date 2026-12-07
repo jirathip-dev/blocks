@@ -1,6 +1,8 @@
-import { useLayoutEffect, useRef } from "react";
-import { linkable, type Nav, type NavBadge, type NavItem, type NavLink, sideCount, sideIcon, sideTitle } from "../../../src/core/index.ts";
+import { createElement, type ReactNode, useContext, useLayoutEffect, useRef, useState } from "react";
+import { linkable, type NavBadge, type Nav, type NavItem, type NavLink, sideCount, sideIcon, sideSheet, sideTabs } from "../../../src/core/index.ts";
 import { behave } from "../../../src/sidebar.ts";
+import { Cx } from "../act.ts";
+import { kids } from "../block.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
 
@@ -54,9 +56,29 @@ function parent(l: NavItem, id: string) {
 const button = (cls: string, name: string, ...text: string[]) => h("button", cls, { type: "button", "aria-label": name }, ...text.map((t) => h("span", "", null, t)));
 
 export function sidebar({ b, hooks }: V<Nav>) {
+  const cx = useContext(Cx);
   const ref = useRef<HTMLDivElement>(null);
+  const [only, setOnly] = useState<NavItem | null>();
   const id = `sd-${b.id ?? "side"}`;
-  useLayoutEffect(() => (ref.current ? behave(ref.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true) : undefined), [b]);
+  const { tabs, more, here } = sideTabs(b);
+  const parents = useRef(new Map<string, NavItem>());
+  const show = useRef((by: HTMLElement | null) => setOnly(by ? (parents.current.get(by.title) ?? null) : undefined));
+  useLayoutEffect(() => (ref.current ? behave(ref.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true, show.current) : undefined), [b]);
+  const open = only === undefined ? null : sideSheet(b, only);
+  useLayoutEffect(() => {
+    if (open?.here) ref.current?.querySelector(`dialog [data-id="${CSS.escape(open.here)}"]`)?.setAttribute("aria-current", "page");
+  });
+  const go = (t: { values?: Record<string, unknown> | null }) => {
+    const at = t.values?.["at"];
+    const where = typeof at === "number" ? open?.to[at] : undefined;
+    if (typeof where === "string") location.assign(where);
+  };
+  const opener = (cls: string, name: string, ...inner: ReactNode[]) => h("button", cls, { type: "button", title: name, "aria-label": name, "aria-haspopup": "dialog", "aria-expanded": "false" }, ...inner);
+  const tab = (l: NavLink | NavItem) => {
+    if (!("children" in l && l.children)) return link(l, false);
+    parents.current.set(l.label, l);
+    return opener(l.children.some((k) => k.current) ? "sdk sdm in" : "sdk sdm", l.label, icon(l), h("span", "sdl", null, l.label), badge(l.badge));
+  };
   const groups = b.groups.flatMap((g, gi) =>
     g.links.length
       ? [
@@ -75,17 +97,15 @@ export function sidebar({ b, hooks }: V<Nav>) {
     "div",
     "sd",
     { ...hooks, ref },
-    h("button", "sdm", { type: "button", "aria-label": "menu", "aria-controls": id, "aria-expanded": "false" }, h("span", "", null, "≡")),
-    h("span", "sdn", null, sideTitle(b)),
-    h("div", "sdscrim", { "aria-hidden": "true" }),
-    h("div", "sdedge", { "aria-hidden": "true" }),
+    h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "•••"))) : null),
     h(
       "div",
       "sdp",
       { id },
-      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button("sdpin", "pin sidebar", "pin", "unpin"), button("sdx", "close menu", "×")),
+      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button("sdpin", "pin sidebar", "pin", "unpin")),
       h("div", "sdg", null, ...(groups.length ? groups : [h("p", "empty", null, b.empty ?? "No pages yet")])),
       foot,
     ),
+    open ? createElement(Cx.Provider, { value: { ...cx, tap: go } }, ...kids([{ type: "sheet", ...open.sheet }])) : null,
   );
 }

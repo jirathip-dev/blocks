@@ -1,0 +1,62 @@
+use blocks::site;
+use blocks::Built;
+
+fn side(n: usize, current: usize) -> String {
+    let links: Vec<_> = (0..n - 1)
+        .map(|i| serde_json::json!({"label": format!("P{i}"), "href": format!("#p{i}"), "icon": "•", "current": i == current}))
+        .collect();
+    let b = Built::new(
+        serde_json::json!({"type": "sidebar", "id": "side", "label": "main", "groups": [
+        {"links": links[..3.min(n - 1)]},
+        {"title": "Second", "links": links[3.min(n - 1)..]}
+    ], "footer": [{"label": "Help", "href": "#help", "icon": "?"}]}),
+    );
+    site::fragment(&b, "/act")
+}
+
+fn bar(h: &str) -> Vec<String> {
+    let start = h.find("<ul class=\"sdtb\">").unwrap();
+    let end = start + h[start..].find("</ul>").unwrap();
+    h[start..end]
+        .split("title=\"")
+        .skip(1)
+        .map(|t| t.split('"').next().unwrap().to_owned())
+        .collect()
+}
+
+#[test]
+fn the_phone_bar_holds_every_link_up_to_five_else_four_and_more() {
+    for (n, want) in [
+        (4, vec!["P0", "P1", "P2", "Help"]),
+        (5, vec!["P0", "P1", "P2", "P3", "Help"]),
+        (6, vec!["P0", "P1", "P2", "P3", "More"]),
+        (9, vec!["P0", "P1", "P2", "P3", "More"]),
+    ] {
+        let h = side(n, 99);
+        assert_eq!(bar(&h), want, "{n}: {h}");
+    }
+    let more = side(9, 99);
+    assert!(more.contains("<a class=\"sdk sdm\" href=\"#sd-side\" aria-label=\"More\" title=\"More\" aria-controls=\"sd-side\" aria-haspopup=\"dialog\"><i class=\"sdi\" aria-hidden=\"true\">•••</i></a>"), "{more}");
+    assert!(
+        !more.contains("≡") && !more.contains("class=\"sdn\"") && !more.contains("×"),
+        "{more}"
+    );
+}
+
+#[test]
+fn the_current_tab_is_marked_and_a_current_page_behind_more_fills_more() {
+    let h = side(6, 1);
+    assert!(
+        h.contains("<li><a class=\"sdk\" href=\"#p1\" title=\"P1\" aria-current=\"page\">"),
+        "{h}"
+    );
+    assert!(
+        h.contains("<a class=\"sdk sdm\" href=\"#sd-side\" aria-label=\"More\""),
+        "{h}"
+    );
+    let h = side(9, 6);
+    assert!(
+        h.contains("<a class=\"sdk sdm in\" href=\"#sd-side\" aria-label=\"More\""),
+        "{h}"
+    );
+}

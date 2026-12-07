@@ -1,8 +1,46 @@
-import type { Nav, NavBadge } from "../../gen/types.ts";
+import type { Block, Modal, NavBadge, Nav, NavItem, NavLink } from "../../gen/types.ts";
+import { linkable } from "../check.ts";
 
-/// The title a phone's sidebar bar shows: the current page's label, else the brand's, else the sidebar's name.
-export const sideTitle = (b: Nav): string => [...b.groups.flatMap((g) => g.links.flatMap((l) => [l, ...(l.children ?? [])])), ...(b.footer ?? [])].find((l) => l.current)?.label ?? b.brand?.label ?? b.label;
+/// A phone's tab bar: every top-level and footer link when there are 5 or fewer and nothing else goes behind More, else the first 4 and More, which `here` fills when the current page is behind it.
+export const sideTabs = (b: Nav, extra = false): { tabs: (NavItem | NavLink)[]; more: boolean; here: boolean } => {
+  const all = [...b.groups.flatMap((g) => g.links), ...(b.footer ?? [])];
+  const tabs = all.length <= 5 && !extra ? all : all.slice(0, 4);
+  const rest = all.slice(tabs.length);
+  return { tabs, more: rest.length > 0 || extra, here: rest.some((l) => l.current || ("children" in l && l.children?.some((k) => k.current))) };
+};
 /// A link's icon as its glyph and whether it is two capitals drawn as initials; no icon is the label's first letter.
 export const sideIcon = (l: { label: string; icon?: string | null | undefined }): [string, boolean] => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/.test(l.icon ?? "")];
 /// A badge as drawn, capped at 99+, and as read, with the true count.
 export const sideCount = (b: NavBadge): [string, string] => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
+
+/// Where a sheet row goes: a link's href, or the index of a shell menu row.
+export type SideGo = string | number;
+const isParent = (l: NavItem | NavLink): l is NavItem & { children: NavLink[] } => "children" in l && !!l.children?.length;
+
+/// A phone sheet as the `sheet` kind: `only`'s children under its label, else what the bar leaves out by group, then the footer, then `extra` (the shell's menu); a row's tap carries its place in `to`, and `here` is the current row's id.
+export function sideSheet(b: Nav, only: NavItem | null, extra: string[] = [], word = "More"): { sheet: Modal; to: SideGo[]; here: string | null } {
+  const id = b.id ?? "side";
+  const to: SideGo[] = [];
+  let n = 0;
+  let here: string | null = null;
+  const row = (title: string, go: SideGo | null, current?: boolean | null, badge?: NavBadge | null): Block => {
+    const rid = `${id}-r${n++}`;
+    if (current) here = rid;
+    const tap = go === null ? {} : { tap: { action: "side", values: { at: to.push(go) - 1 } }, accessory: "chevron" as const };
+    return { type: "row", id: rid, title, ...(badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}), ...tap };
+  };
+  const named = (l: NavLink | NavItem) => (l.icon && !sideIcon(l)[1] ? `${l.icon}  ${l.label}` : l.label);
+  const list = (k: string, ls: (NavLink | NavItem)[]): Block[] => (ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row(named(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : []);
+  if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: list("only", only.children ?? []) }, to, here };
+  const { tabs } = sideTabs(b, extra.length > 0);
+  const blocks = b.groups.flatMap((g, gi): Block[] => {
+    const left = g.links.filter((l) => !tabs.includes(l));
+    const parents = left.filter(isParent).map((l, pi): Block => ({ type: "section", id: `${id}-g${gi}p${pi}`, header: l.label, blocks: list(`g${gi}p${pi}l`, l.children) }));
+    const inner = [...list(`g${gi}`, left.filter((l) => !isParent(l))), ...parents];
+    return g.title && inner.length ? [{ type: "section", id: `${id}-g${gi}s`, header: g.title, blocks: inner }] : inner;
+  });
+  const foot = list("foot", (b.footer ?? []).filter((l) => !tabs.includes(l)));
+  const rows = extra.map((t, i) => row(t, i));
+  const menu: Block[] = rows.length ? [{ type: "list", id: `${id}-menu`, rows }] : [];
+  return { sheet: { id: `${id}-sheet`, title: word, blocks: [...blocks, ...foot, ...menu] }, to, here };
+}

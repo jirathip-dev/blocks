@@ -344,3 +344,20 @@ test("in a sheet there is no trail and back names the screen before; the look sh
   strictEqual(backOf(sheet).textContent, "‹ menu");
   shell.close();
 });
+
+test("a screen's sidebar folds the shell's menu into its More: the menu-placed screens and the look picker, so More shows even with few links", () => {
+  const root = fresh();
+  const side = { type: "sidebar", id: "side", label: "main", groups: [{ links: [{ label: "Home", href: "#home", icon: "⌂", current: true }, { label: "Inbox", href: "#inbox", icon: "✉" }] }] };
+  kept.set("b:core/screens/queue", JSON.stringify({ ...queue, blocks: [side, ...queue.blocks] }));
+  const shell = mount({ root, layout, url });
+  const bar = find(root, (x) => x.classList.contains("sdtb"));
+  deepStrictEqual(all(bar).filter((x) => x.classList.contains("sdk")).map((x) => x.title), ["Home", "Inbox", "More"]);
+  const more = find(bar, (x) => x.getAttribute("aria-label") === "More");
+  more.listeners.filter(([t]) => t === "click").forEach(([, f]) => f());
+  const sheet0 = find(root, (x) => x.tagName === "DIALOG");
+  deepStrictEqual([sheet0.getAttribute("aria-label"), all(sheet0).filter((x) => x.classList.contains("rt")).map((x) => x.textContent)], ["More", ["About", "look"]], "the real sheet kind lists the shell's menu rows");
+  find(sheet0, (x) => x.classList.contains("rt") && x.textContent === "look").parentNode.parentNode.onclick();
+  const sheet = find(root, (x) => x.classList.contains("b-sheet"));
+  ok(!sheet.hidden && find(sheet, (x) => x.textContent === "look"), "the look row opens the shell's look sheet");
+  shell.close();
+});

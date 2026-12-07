@@ -17,7 +17,7 @@ const READABLE: &[Rule] = &[Rule::sheet(concat!(
                 "input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}",
                 ":is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}",
                 ".mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}",
-                ".scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-size:28px;font-weight:600;letter-spacing:-.022em}}",
+                ".scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:-.022em}}",
             ))];
 
 pub(super) const AXIS: Axis = Axis {

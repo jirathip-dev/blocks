@@ -6,7 +6,7 @@ pick!(
 );
 
 const FILL: &[Rule] = &[Rule::sheet(concat!(
-                ":is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.b-confirm,.st){border-color:transparent;box-shadow:none}",
+                ":is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.b-confirm,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}",
                 ".st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}",
                 ".list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}",
                 ".list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}",

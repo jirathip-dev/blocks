@@ -1,9 +1,10 @@
-import { sideCount, sideIcon, sideTitle } from "../../core/kind/sidebar.ts";
-import type { Nav, NavBadge, NavItem, NavLink } from "../../gen/types.ts";
+import { sideCount, sideIcon, sideSheet, sideTabs } from "../../core/kind/sidebar.ts";
+import type { NavBadge, Nav, NavItem, NavLink } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { behave } from "../../sidebar.ts";
+import { sheet } from "./sheet.ts";
 
 const hidden = <E extends HTMLElement>(e: E) => (e.setAttribute("aria-hidden", "true"), e);
 
@@ -38,8 +39,35 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   const root = el("div", "sd");
   const panel = el("div", "sdp");
   panel.id = id;
-  const menu = button("sdm", "menu", "≡");
-  menu.setAttribute("aria-controls", id);
+  const shell = c.menu ?? [];
+  const { tabs, more, here } = sideTabs(b, shell.length > 0);
+  const opener = (cls: string, name: string, ...kids: HTMLElement[]) => {
+    const o = Object.assign(h("button", cls, ...kids), { type: "button" as const, title: name });
+    o.setAttribute("aria-label", name);
+    o.setAttribute("aria-haspopup", "dialog");
+    return o;
+  };
+  const owner = new Map<HTMLElement, NavItem>();
+  const tab = (l: NavLink | NavItem) => {
+    if (!("children" in l && l.children)) return link(l, false);
+    const o = opener(l.children.some((k) => k.current) ? "sdk sdm in" : "sdk sdm", l.label, icon(l), h("span", "sdl", l.label), ...badge(l.badge));
+    owner.set(o, l);
+    return o;
+  };
+  const show = (by: HTMLElement | null) => {
+    root.querySelector(":scope>dialog")?.remove();
+    if (!by) return;
+    const { sheet: s, to, here } = sideSheet(b, owner.get(by) ?? null, shell.map((m) => m.label));
+    const go = (t: unknown) => {
+      const at = typeof t === "object" && t && "values" in t && typeof t.values === "object" && t.values && "at" in t.values ? t.values.at : null;
+      const where = typeof at === "number" ? to[at] : undefined;
+      if (typeof where === "string") location.assign(where);
+      else if (where !== undefined) shell[where]?.go();
+    };
+    const d = sheet(s, { ...c, tap: go });
+    if (here) d.querySelector(`[data-id="${CSS.escape(here)}"]`)?.setAttribute("aria-current", "page");
+    root.append(d);
+  };
   const brand = b.brand ? [Object.assign(link(b.brand, false), { className: "sdk sdb" })] : [];
   const groups = b.groups.flatMap((g, gi) => {
     if (!g.links.length) return [];
@@ -53,10 +81,11 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
     sec.append(h("ul", "", ...g.links.map((l, li) => h("li", "", ...(l.children ? parent(l, `${id}-g${gi}-${li}`, c) : [link(l, false)])))));
     return [sec];
   });
-  panel.append(h("div", "sdh", ...brand, button("sdpin", "pin sidebar", "pin", "unpin"), button("sdx", "close menu", "×")), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
+  panel.append(h("div", "sdh", ...brand, button("sdpin", "pin sidebar", "pin", "unpin")), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
   if (b.footer?.length) panel.append(h("div", "sdf", h("ul", "", ...b.footer.map((l) => h("li", "", link(l, false))))));
-  root.append(menu, h("span", "sdn", sideTitle(b)), hidden(el("div", "sdscrim")), hidden(el("div", "sdedge")), panel);
-  behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, c.open);
+  const bar = h("ul", "sdtb", ...tabs.map((l) => h("li", "", tab(l))), ...(more ? [h("li", "", opener(here ? "sdk sdm in" : "sdk sdm", "More", hidden(h("i", "sdi", "•••"))))] : []));
+  root.append(bar, panel);
+  behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, show, c.open);
   return root;
 }
 

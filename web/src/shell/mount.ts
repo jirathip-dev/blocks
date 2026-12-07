@@ -55,6 +55,7 @@ type Shell = {
   cmd?: Commands | undefined;
   cmdView?: View | undefined;
   here?: (() => View | undefined) | undefined;
+  menu?: { label: string; go: () => void }[] | undefined;
 };
 
 /// Draws `o.layout` into `o.root`: its tabs, cards and menu, each screen kept and live on its source's one stream.
@@ -168,7 +169,7 @@ function view(s: Shell, source: string, path: string, box: HTMLElement): View {
   const body = el("div", "b-view");
   const screen = () => String(v.model?.id ?? v.path);
   const locale = () => (v.model && (v.model.type === "screen" || v.model.type === "modal" || v.model.type === "sheet") ? (v.model.locale ?? undefined) : undefined);
-  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file };
+  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file, get menu() { return s.menu; } };
   const v: View = { source, path, back: [], box, body, built: new Set(), host: host(own, { screen, locale, act: (a, b) => act(s, v, a, b), tap: (t) => tap(s, v, t) }), sync: () => {} };
   v.sync = behave(body, () => v.model);
   v.body.addEventListener("redraw", () => paint(s, v));
@@ -332,27 +333,23 @@ function strip(s: Shell, nodes: Resolved[], main: HTMLElement, bar: HTMLElement)
 
 function menu(s: Shell, listed: Resolved[], wear: Wear, cur: () => Tab | undefined) {
   const lookSheet = () => s.sheet.show("look", [looks(s.o.schemes ?? {}, s.store, wear, lookSheet)], { title: "menu", go: all });
-  const all = () => {
-    const open = (n: Resolved) => () => {
-      if (!isScreen(n)) return s.sheet.show(n.label ?? n.id, [s.o.components?.[n.type]?.(n) ?? el("div")], { title: "menu", go: all });
-      const at = cur()?.view;
-      if (n.place === "push" && at) {
-        s.sheet.close();
-        return go(s, at, n.path);
-      }
-      openSheet(s, n.source, n.path);
-    };
-    s.sheet.show("menu", [h("div", "list", ...listed.map((n) => row(n.label ?? n.id, open(n))), row("look", lookSheet))]);
+  const open = (n: Resolved) => () => {
+    if (!isScreen(n)) return s.sheet.show(n.label ?? n.id, [s.o.components?.[n.type]?.(n) ?? el("div")], { title: "menu", go: all });
+    const at = cur()?.view;
+    if (n.place === "push" && at) {
+      s.sheet.close();
+      return go(s, at, n.path);
+    }
+    openSheet(s, n.source, n.path);
   };
-  return all;
+  const rows = [...listed.map((n) => ({ label: n.label ?? n.id, go: open(n) })), { label: "look", go: lookSheet }];
+  const all = () => s.sheet.show("menu", [h("div", "list", ...rows.map((r) => row(r.label, r.go)))]);
+  return { all, rows };
 }
 
-function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
-  const every = walk(resolved(o.layout.root, wide));
-  const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
-  const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
+function sources(o: Mount): (source: string) => Source {
   const servers = new Map<string, Source>();
-  const live = (source: string) => {
+  return (source) => {
     const url = o.url;
     const own = o.sources?.[source] ?? servers.get(source);
     if (own) return own;
@@ -361,12 +358,18 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
     servers.set(source, st);
     return st;
   };
+}
+
+function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
+  const every = walk(resolved(o.layout.root, wide));
+  const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
+  const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
   const ask = confirmer();
   const s: Shell = {
     o,
     store,
     theme,
-    live,
+    live: sources(o),
     notes: toasts(),
     ask: ask.ask,
     sheet: sheet(() => {
@@ -392,7 +395,9 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
   const parts = placed.map(() => el("section", "b-part"));
   const always = placed.map((n, i) => part(s, n, parts[i] ?? el("section")));
   const more = btn("menu", "b-tab b-menu");
-  more.onclick = menu(s, nodes.filter((n) => SHEET.includes(n.place) && owned(n)), wear, cur);
+  const m = menu(s, nodes.filter((n) => SHEET.includes(n.place) && owned(n)), wear, cur);
+  more.onclick = m.all;
+  s.menu = m.rows;
   tabsBar.append(more, ...extra);
   o.root.append(...parts, tabsBar, main, s.sheet.box, ask.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
   const first = tabs.find((t) => `#${t.node.id}` === location.hash) ?? tabs[0];

@@ -128,10 +128,10 @@ var rules = {
   type: { "default": ':root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}', "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}", "inter": ':root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:"cv11";-webkit-font-smoothing:antialiased}:is(h1,h2,h3,.b-screen__title,.st b,.sdh .sdl){font-weight:600;letter-spacing:-.011em}.rt{font-weight:500}' },
   figures: { "default": "", "tabular": ".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:tabular-nums}" },
   page: { "dots": "", "plain": ":root{--dot:transparent}" },
-  current: { "bar": "", "fill": '.sd{--icon:16px}.sdp{border-right-color:transparent}:is(.sdh,.sdf,.sdgr+.sdgr){border-color:transparent}.sdgt{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk{color:var(--fg);font-weight:500}.sdk:hover{background:var(--line)}.sdi{color:var(--mute)}img.sdi{width:var(--icon);height:var(--icon)}.sdk[aria-current=page],.sd[data-side=rail] .sdk.in{box-shadow:none;background:var(--edge);color:var(--fg);font-weight:500}.sdk .tag{border:0;padding:0;background:none;color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk .tag.bad::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--r);vertical-align:1px}.chips{gap:var(--s2);padding:0}.chips button{padding:0 var(--s3);border:0;background:none;color:var(--mute);font-weight:500}.chips button.on,.b-tab.on{box-shadow:none;background:var(--edge);color:var(--fg)}@media (min-width:600px){.sdk{min-height:28px;gap:var(--s2);padding:0 var(--s2);font-size:13px}.sdgr{padding:var(--s1) 0}.sdgr+.sdgr{margin-top:var(--s3)}.sdgt{padding:var(--s1) var(--s2);min-height:0;font-size:12px}.sd[data-side=rail] .sdk .tag{position:static}}' },
-  frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.b-confirm,.st){border-color:transparent;box-shadow:none}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
+  current: { "bar": "", "fill": '.sd{--icon:16px}.sdp{border-right-color:transparent}:is(.sdh,.sdf,.sdgr+.sdgr){border-color:transparent}.sdgt{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk{color:var(--fg);font-weight:500}.sdk:hover{background:var(--line)}.sdi{color:var(--mute)}img.sdi{width:var(--icon);height:var(--icon)}.sdk[aria-current=page],.sd[data-side=rail] .sdk.in,.sdtb .sdk:is(.in,[aria-expanded=true]){box-shadow:none;background:var(--edge);color:var(--fg);font-weight:500}.sdk .tag{border:0;padding:0;background:none;color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk .tag.bad::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--r);vertical-align:1px}.chips{gap:var(--s2);padding:0}.chips button{padding:0 var(--s3);border:0;background:none;color:var(--mute);font-weight:500}.chips button.on,.b-tab.on{box-shadow:none;background:var(--edge);color:var(--fg)}@media (min-width:600px){.sdk{min-height:28px;gap:var(--s2);padding:0 var(--s2);font-size:13px}.sdgr{padding:var(--s1) 0}.sdgr+.sdgr{margin-top:var(--s3)}.sdgt{padding:var(--s1) var(--s2);min-height:0;font-size:12px}.sd[data-side=rail] .sdk .tag{position:static}}' },
+  frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.b-confirm,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
   corners: { "one": "", "nested": ":root{--r-row:calc(var(--radius) * 2 / 3);--r-pill:999px}:is(button,a.btn,input,select,.row,.rw,.sdk,.tag){border-radius:var(--r-row)}:is(.chips button,.b-tab,.sdk .tag){border-radius:var(--r-pill)}" },
-  sizes: { "fit": "", "readable": ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}.st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4)}.st b{font-size:calc(1.6 * var(--fs));line-height:1.2;color:var(--fg)}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}.spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}:is(.df,.dff,.dfb){font-size:var(--fs-meta)}@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}:is(label:has(>input[type=checkbox]),label:has(>input[type=radio])){display:inline-flex;align-items:center;min-height:var(--ctl)}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-size:28px;font-weight:600;letter-spacing:-.022em}}" },
+  sizes: { "fit": "", "readable": ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}.st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4)}.st b{font-size:calc(1.6 * var(--fs));line-height:1.2;color:var(--fg)}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}.spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}:is(.df,.dff,.dfb){font-size:var(--fs-meta)}@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}:is(label:has(>input[type=checkbox]),label:has(>input[type=radio])){display:inline-flex;align-items:center;min-height:var(--ctl)}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:-.022em}}" },
   surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
   buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}' },
@@ -937,170 +937,6 @@ var ext = (name) => {
   return dot > 0 ? [name.slice(dot + 1), name.slice(0, dot)] : ["", name];
 };
 var initial = (name) => [...name.trim()][0] ?? "";
-
-// src/core/kind/sidebar.ts
-var sideTitle = (b) => [...b.groups.flatMap((g) => g.links.flatMap((l) => [l, ...l.children ?? []])), ...b.footer ?? []].find((l) => l.current)?.label ?? b.brand?.label ?? b.label;
-var sideIcon = (l) => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/.test(l.icon ?? "")];
-var sideCount = (b) => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
-
-// src/core/kind/diff.ts
-var RUN = 8;
-var KEEP = 3;
-var STATUS = { added: "added", deleted: "deleted", renamed: "renamed", binary: "binary" };
-var TRIM = { lockfile: "lockfile", generated: "generated", "too-big": "too big" };
-function diffMark(line2) {
-  if (line2.startsWith("+")) return "add";
-  return line2.startsWith("-") ? "del" : "ctx";
-}
-function diffHead(b) {
-  const tags = [STATUS[b.status ?? ""], TRIM[b.trimmed ?? ""]].filter((t) => t != null);
-  const counts = [];
-  if (b.added != null) counts.push(["add", `+${b.added}`]);
-  if (b.removed != null) counts.push(["del", `\u2212${b.removed}`]);
-  return { file: b.from != null ? `${b.from} \u2192 ${b.file}` : b.file, tags, counts, hunks: b.trimmed == null && b.hunks.length > 0 };
-}
-function diffNumbers(old, now2, lines2) {
-  if (old == null && now2 == null) return null;
-  let [o, n] = [old ?? null, now2 ?? null];
-  return lines2.map((l) => {
-    const c = l.charAt(0);
-    const [onOld, onNew] = [c !== "+" && c !== "\\", c !== "-" && c !== "\\"];
-    const at2 = [onOld && o != null ? String(o) : "", onNew && n != null ? String(n) : ""];
-    if (onOld && o != null) o += 1;
-    if (onNew && n != null) n += 1;
-    return at2;
-  });
-}
-function diffFolds(lines2) {
-  const out = [];
-  let start2 = 0;
-  [...lines2, "+"].forEach((l, i) => {
-    if (!/^[-+\\]/.test(l)) return;
-    if (i - start2 > RUN) out.push([start2 + KEEP, i - KEEP]);
-    start2 = i + 1;
-  });
-  return out;
-}
-
-// src/core/kind/boxplot.ts
-var close = (v) => Math.abs(v - Math.round(v)) < 1e-6;
-var decimals2 = (v) => [0, 1].find((d) => close(v * 10 ** d)) ?? 2;
-var values = (x) => [x.min, x.q1, x.median, x.q3, x.max, ...x.outliers ?? []];
-function places(p) {
-  return p.boxes.reduce((d, x) => Math.max(d, ...values(x).map(decimals2)), 0);
-}
-function boxFallback(p) {
-  const d = places(p), u = p.unit ? ` ${p.unit}` : "";
-  const f = { title: p.title };
-  if (p.boxes.length) f.subtitle = p.boxes.map((x) => `${x.name} median ${x.median.toFixed(d)}${u}`).join(", ");
-  if (p.tap) f.tap = p.tap;
-  return f;
-}
-
-// src/core/kind/gauge.ts
-var clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
-var has = (v) => typeof v === "number";
-var gaugeEmpty = (g) => g.empty || "No data yet";
-var gaugeNumber = (g) => has(g.value) ? String(clamp(g.value)) : "\u2013";
-function gaugeMark(g) {
-  const v = g.value;
-  if (!has(v)) return null;
-  return (g.marks ?? []).reduce((on, m) => m.at <= v && (!on || m.at > on.at) ? m : on, null);
-}
-function gaugeReading(g) {
-  if (!has(g.value)) return null;
-  const m = gaugeMark(g);
-  return m ? `${gaugeNumber(g)}, ${m.label}` : gaugeNumber(g);
-}
-var sideFigure = (s) => s.text ?? (has(s.value) ? String(clamp(s.value)) : "\u2013");
-var sideReading = (s) => s.sub ? `${sideFigure(s)}, ${s.sub}` : sideFigure(s);
-function gaugeFallback(g) {
-  const sides = (g.sides ?? []).map((s) => `${s.label} ${sideReading(s)}`);
-  return { title: g.title, subtitle: [gaugeReading(g) ?? gaugeEmpty(g), ...sides].join(" \xB7 ") };
-}
-
-// src/core/kind/table.ts
-var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
-function worked(b, r) {
-  if (!b.calc || r.group) return r;
-  const cells = { ...r.cells };
-  for (const c of b.columns) {
-    const e = b.calc[c.id];
-    if (e == null) continue;
-    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, Array.isArray(v2) ? null : typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
-    const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
-    else delete cells[c.id];
-  }
-  return { ...r, cells };
-}
-
-// src/core/built.ts
-var checked = /* @__PURE__ */ Symbol("built");
-var KINDS2 = Object.keys(hooks);
-var LISTS = ["blocks", "rows", "buttons"];
-var DRAWN = ["row", "text", "island"];
-var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
-var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
-var isTable = (o) => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
-var isPlot = (o) => isPlotted(o) && typeof o["title"] === "string" && Array.isArray(o["series"]);
-var isBoxplot = (o) => (o["type"] === "boxplot" || o["type"] === "chart" && o["chart"] === "box") && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
-var isGauge = (o) => o["type"] === "gauge" && typeof o["title"] === "string";
-var text3 = (o, k) => typeof o[k] === "string" && o[k] !== "" ? o[k] : void 0;
-function tabled(t) {
-  const rows = t.rows.filter((r) => !r.group).map((r) => worked(t, r));
-  const n = rows.length;
-  const sum = t.columns.find((c) => c.total === "sum");
-  const v = sum && total(sum, rows);
-  const count = `${n} row${n === 1 ? "" : "s"}`;
-  const sub = sum && v ? `${count} \xB7 total ${sum.label.toLowerCase()} ${unit(sum) ?? ""}${v[1]}` : count;
-  return { title: t.title ?? "Table", subtitle: sub };
-}
-function plain2(o, kind) {
-  if (isTable(o)) return tabled(o);
-  if (isPlot(o)) return fallback(o);
-  if (isBoxplot(o)) return boxFallback(o);
-  if (isGauge(o)) return gaugeFallback(o);
-  if (isTerminal(o)) return fallback2(o);
-  const subtitle = text3(o, "subtitle");
-  const f = { title: NAMED.map((k) => text3(o, k)).find((t) => t !== void 0) ?? kind };
-  if (subtitle !== void 0) f.subtitle = subtitle;
-  if (isObj(o["tap"])) f.tap = o["tap"];
-  return f;
-}
-var copy = (v) => isObj(v) ? fill({ ...v }) : v;
-var each = (l) => Array.isArray(l) ? l.map(copy) : l;
-function fill(o) {
-  const kind = typeof o["type"] === "string" ? o["type"] : "";
-  if (KINDS2.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
-  for (const k of LISTS) if (k in o) o[k] = each(o[k]);
-  if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r);
-  return o;
-}
-function built(screen2) {
-  const out = { ...screen2, [checked]: true };
-  fill(out);
-  return out;
-}
-
-// src/core/share.ts
-var isObj2 = (v) => typeof v === "object" && v !== null;
-function share(prev, next) {
-  if (!isObj2(prev) || !isObj2(next) || Array.isArray(prev) !== Array.isArray(next)) return next;
-  const out = next;
-  const keys = Object.keys(next);
-  let same = keys.length === Object.keys(prev).length;
-  for (const k of keys) {
-    const v = share(prev[k], next[k]);
-    if (v !== next[k]) out[k] = v;
-    same = same && k in prev && v === prev[k];
-  }
-  return same ? prev : next;
-}
-
-// src/core/nonce.ts
-var nonce = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) => n.toString(16).padStart(2, "0")).join("");
 
 // src/gen/shapes.ts
 var kinds = {
@@ -10202,10 +10038,10 @@ var defs = {
 };
 
 // src/core/check.ts
-var LISTS2 = ["blocks", "rows", "buttons"];
+var LISTS = ["blocks", "rows", "buttons"];
 var LINKS = ["url", "href", "link", "open", "src"];
-var KINDS3 = Object.keys(kinds);
-var isObj3 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var KINDS2 = Object.keys(kinds);
+var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var str2 = (v) => typeof v === "string" ? v : void 0;
 var sorted = (o) => Object.keys(o).sort();
 var linkable = (url2) => {
@@ -10213,7 +10049,7 @@ var linkable = (url2) => {
   const at2 = head.indexOf(":");
   return at2 < 0 || ["http", "https", "mailto"].includes(head.slice(0, at2).toLowerCase());
 };
-var typed = (t, v) => t === "null" ? v === null : t === "array" ? Array.isArray(v) : t === "object" ? isObj3(v) : t === "integer" ? Number.isInteger(v) : typeof v === t;
+var typed = (t, v) => t === "null" ? v === null : t === "array" ? Array.isArray(v) : t === "object" ? isObj(v) : t === "integer" ? Number.isInteger(v) : typeof v === t;
 function fits2(s, v) {
   if (typeof s === "boolean") return s;
   if (s.$ref !== void 0 && !fits2(defs[s.$ref.replace("#/$defs/", "")] ?? false, v)) return false;
@@ -10229,7 +10065,7 @@ function fits2(s, v) {
     const items = s.items;
     return items === void 0 || v.every((x) => fits2(items, x));
   }
-  if (!isObj3(v)) return true;
+  if (!isObj(v)) return true;
   if (s.required?.some((k) => !(k in v))) return false;
   return Object.entries(v).every(([k, x]) => {
     const p = s.properties?.[k] ?? s.additionalProperties;
@@ -10243,13 +10079,13 @@ function props(s, v) {
 }
 function shallow(o) {
   const top = { ...o };
-  for (const k of LISTS2) if (k in top) top[k] = [];
-  if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => isObj3(r) && "blocks" in r ? { ...r, blocks: [] } : r);
+  for (const k of LISTS) if (k in top) top[k] = [];
+  if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r);
   return top;
 }
 function sentOnce(top) {
   const seen = /* @__PURE__ */ new Set();
-  const action = (w) => isObj3(top[w]) ? str2(top[w]["action"]) : void 0;
+  const action = (w) => isObj(top[w]) ? str2(top[w]["action"]) : void 0;
   const twice = WORDS.filter((w) => {
     const a = action(w);
     return a !== void 0 && (seen.has(a) || !seen.add(a));
@@ -10259,15 +10095,15 @@ function sentOnce(top) {
   return v;
 }
 function placed(o) {
-  const lists = LISTS2.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && k in o).map((k) => [k, o[k]]);
+  const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
-  rounds.forEach((r, i) => isObj3(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
+  rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
 }
 function unplaced(s) {
   const steps2 = Array.isArray(s["steps"]) ? s["steps"] : [];
   if (steps2.length === 0) return void 0;
-  const at2 = s["current"] == null ? void 0 : steps2.some((x) => isObj3(x) && x["id"] === s["current"]);
+  const at2 = s["current"] == null ? void 0 : steps2.some((x) => isObj(x) && x["id"] === s["current"]);
   const done = s["done"] === true;
   if (s["bars"] != null) return "a steps block with both steps and bars";
   if (at2 === false) return "a stepper whose current names no step";
@@ -10286,7 +10122,7 @@ var Walk = class {
     this.app = app;
   }
   block(v, at2, scope) {
-    if (!isObj3(v)) {
+    if (!isObj(v)) {
       this.out.push({ fault: "shape", kind: "", why: "a block that is no object" });
       return;
     }
@@ -10297,9 +10133,9 @@ var Walk = class {
       const first = this.ids.get(id);
       this.ids.set(id, at2);
       if (first !== void 0) this.out.push({ fault: "twice", id, at: [first, at2] });
-    } else if (kind === "island" || WORDS.some((w) => isObj3(v[w]))) this.out.push({ fault: "unnamed", kind });
-    const core = KINDS3.includes(kind);
-    const fallback3 = isObj3(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
+    } else if (kind === "island" || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
+    const core = KINDS2.includes(kind);
+    const fallback3 = isObj(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
     if ((kind === "island" || this.app.includes(kind) && !core) && !fallback3) this.out.push({ fault: "bare", kind, id: id ?? "" });
     if (core) {
       const inner = id || scope;
@@ -10308,15 +10144,15 @@ var Walk = class {
       this.core(kind, v, top);
       const own2 = kind === "screen" && v["focus"] !== true;
       for (const [p, c] of placed(v)) {
-        if (isObj3(c) && c["type"] === "section" && c["side"] === true && !(own2 && p.startsWith("blocks/")))
+        if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own2 && p.startsWith("blocks/")))
           this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's own block" });
         this.block(c, `${at2}/${p}`, inner);
       }
     } else if (!this.app.includes(kind)) this.out.push({ fault: "unknown", kind });
   }
   sends(v, at2, scope) {
-    if (Array.isArray(v)) return v.forEach((x, i) => (isObj3(x) || Array.isArray(x)) && this.sends(x, `${at2}/${i}`, scope));
-    if (!isObj3(v)) return;
+    if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at2}/${i}`, scope));
+    if (!isObj(v)) return;
     for (const k of LINKS) {
       const url2 = str2(v[k]);
       if (url2 !== void 0 && !linkable(url2)) this.out.push({ fault: "link", at: at2, url: url2 });
@@ -10328,7 +10164,7 @@ var Walk = class {
       this.acts.set(key, at2);
       if (first !== void 0) this.out.push({ fault: "act-twice", block: scope, action, at: [first, at2] });
     }
-    for (const k of sorted(v)) if (k !== "fallback" && (isObj3(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, scope);
+    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, scope);
   }
   core(kind, o, top) {
     const def = defs[kinds[kind] ?? ""];
@@ -10341,16 +10177,16 @@ var Walk = class {
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
     }
     const fields = kind === "form" || kind === "config" ? Array.isArray(o["fields"]) ? o["fields"] : [] : [];
-    const names2 = kind === "chips" ? [o["name"]] : fields.map((f) => isObj3(f) ? f["name"] : void 0);
+    const names2 = kind === "chips" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
     for (const n of names2) if (typeof n === "string") this.keys.push(n);
     const id = str2(o["id"]);
     if ((kind === "list" || kind === "table") && id !== void 0) this.rows.add(id);
-    for (const f of fields) if (isObj3(f) && f["type"] === "search" && typeof f["name"] === "string" && typeof f["filters"] === "string") this.aims.push([f["name"], f["filters"]]);
+    for (const f of fields) if (isObj(f) && f["type"] === "search" && typeof f["name"] === "string" && typeof f["filters"] === "string") this.aims.push([f["name"], f["filters"]]);
   }
 };
 function gets(v, out) {
   if (Array.isArray(v)) return v.forEach((x) => gets(x, out));
-  if (!isObj3(v)) return;
+  if (!isObj(v)) return;
   const keys = Object.keys(v);
   const get2 = str2(v["get"]);
   if (keys.length === 1 && get2 !== void 0) return out.push(get2);
@@ -10358,8 +10194,8 @@ function gets(v, out) {
 }
 function check(screen2, app = []) {
   const w = new Walk(app);
-  for (const kind of app) if (KINDS3.includes(kind)) w.out.push({ fault: "clash", kind });
-  if (isObj3(screen2) && isObj3(screen2["state"])) w.keys.push(...sorted(screen2["state"]));
+  for (const kind of app) if (KINDS2.includes(kind)) w.out.push({ fault: "clash", kind });
+  if (isObj(screen2) && isObj(screen2["state"])) w.keys.push(...sorted(screen2["state"]));
   w.block(screen2, "", "");
   for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });
   const declared = /* @__PURE__ */ new Set();
@@ -10372,7 +10208,7 @@ function check(screen2, app = []) {
 }
 function named3(v, out) {
   if (Array.isArray(v)) return v.forEach((x) => named3(x, out));
-  if (!isObj3(v)) return;
+  if (!isObj(v)) return;
   const action = str2(v["action"]);
   if (action !== void 0) out.add(action);
   for (const x of Object.values(v)) named3(x, out);
@@ -10382,6 +10218,202 @@ function actions(screen2) {
   named3(screen2, out);
   return [...out].sort();
 }
+
+// src/core/kind/sidebar.ts
+var sideTabs = (b, extra = false) => {
+  const all = [...b.groups.flatMap((g) => g.links), ...b.footer ?? []];
+  const tabs = all.length <= 5 && !extra ? all : all.slice(0, 4);
+  const rest = all.slice(tabs.length);
+  return { tabs, more: rest.length > 0 || extra, here: rest.some((l) => l.current || "children" in l && l.children?.some((k) => k.current)) };
+};
+var sideIcon = (l) => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/.test(l.icon ?? "")];
+var sideCount = (b) => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
+var isParent = (l) => "children" in l && !!l.children?.length;
+function sideSheet(b, only, extra = [], word = "More") {
+  const id = b.id ?? "side";
+  const to = [];
+  let n = 0;
+  let here = null;
+  const row2 = (title, go, current, badge) => {
+    const rid = `${id}-r${n++}`;
+    if (current) here = rid;
+    const tap = go === null ? {} : { tap: { action: "side", values: { at: to.push(go) - 1 } }, accessory: "chevron" };
+    return { type: "row", id: rid, title, ...badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}, ...tap };
+  };
+  const named4 = (l) => l.icon && !sideIcon(l)[1] ? `${l.icon}  ${l.label}` : l.label;
+  const list3 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row2(named4(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : [];
+  if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: list3("only", only.children ?? []) }, to, here };
+  const { tabs } = sideTabs(b, extra.length > 0);
+  const blocks = b.groups.flatMap((g, gi) => {
+    const left = g.links.filter((l) => !tabs.includes(l));
+    const parents = left.filter(isParent).map((l, pi) => ({ type: "section", id: `${id}-g${gi}p${pi}`, header: l.label, blocks: list3(`g${gi}p${pi}l`, l.children) }));
+    const inner = [...list3(`g${gi}`, left.filter((l) => !isParent(l))), ...parents];
+    return g.title && inner.length ? [{ type: "section", id: `${id}-g${gi}s`, header: g.title, blocks: inner }] : inner;
+  });
+  const foot = list3("foot", (b.footer ?? []).filter((l) => !tabs.includes(l)));
+  const rows = extra.map((t, i) => row2(t, i));
+  const menu = rows.length ? [{ type: "list", id: `${id}-menu`, rows }] : [];
+  return { sheet: { id: `${id}-sheet`, title: word, blocks: [...blocks, ...foot, ...menu] }, to, here };
+}
+
+// src/core/kind/diff.ts
+var RUN = 8;
+var KEEP = 3;
+var STATUS = { added: "added", deleted: "deleted", renamed: "renamed", binary: "binary" };
+var TRIM = { lockfile: "lockfile", generated: "generated", "too-big": "too big" };
+function diffMark(line2) {
+  if (line2.startsWith("+")) return "add";
+  return line2.startsWith("-") ? "del" : "ctx";
+}
+function diffHead(b) {
+  const tags = [STATUS[b.status ?? ""], TRIM[b.trimmed ?? ""]].filter((t) => t != null);
+  const counts = [];
+  if (b.added != null) counts.push(["add", `+${b.added}`]);
+  if (b.removed != null) counts.push(["del", `\u2212${b.removed}`]);
+  return { file: b.from != null ? `${b.from} \u2192 ${b.file}` : b.file, tags, counts, hunks: b.trimmed == null && b.hunks.length > 0 };
+}
+function diffNumbers(old, now2, lines2) {
+  if (old == null && now2 == null) return null;
+  let [o, n] = [old ?? null, now2 ?? null];
+  return lines2.map((l) => {
+    const c = l.charAt(0);
+    const [onOld, onNew] = [c !== "+" && c !== "\\", c !== "-" && c !== "\\"];
+    const at2 = [onOld && o != null ? String(o) : "", onNew && n != null ? String(n) : ""];
+    if (onOld && o != null) o += 1;
+    if (onNew && n != null) n += 1;
+    return at2;
+  });
+}
+function diffFolds(lines2) {
+  const out = [];
+  let start2 = 0;
+  [...lines2, "+"].forEach((l, i) => {
+    if (!/^[-+\\]/.test(l)) return;
+    if (i - start2 > RUN) out.push([start2 + KEEP, i - KEEP]);
+    start2 = i + 1;
+  });
+  return out;
+}
+
+// src/core/kind/boxplot.ts
+var close = (v) => Math.abs(v - Math.round(v)) < 1e-6;
+var decimals2 = (v) => [0, 1].find((d) => close(v * 10 ** d)) ?? 2;
+var values = (x) => [x.min, x.q1, x.median, x.q3, x.max, ...x.outliers ?? []];
+function places(p) {
+  return p.boxes.reduce((d, x) => Math.max(d, ...values(x).map(decimals2)), 0);
+}
+function boxFallback(p) {
+  const d = places(p), u = p.unit ? ` ${p.unit}` : "";
+  const f = { title: p.title };
+  if (p.boxes.length) f.subtitle = p.boxes.map((x) => `${x.name} median ${x.median.toFixed(d)}${u}`).join(", ");
+  if (p.tap) f.tap = p.tap;
+  return f;
+}
+
+// src/core/kind/gauge.ts
+var clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+var has = (v) => typeof v === "number";
+var gaugeEmpty = (g) => g.empty || "No data yet";
+var gaugeNumber = (g) => has(g.value) ? String(clamp(g.value)) : "\u2013";
+function gaugeMark(g) {
+  const v = g.value;
+  if (!has(v)) return null;
+  return (g.marks ?? []).reduce((on, m) => m.at <= v && (!on || m.at > on.at) ? m : on, null);
+}
+function gaugeReading(g) {
+  if (!has(g.value)) return null;
+  const m = gaugeMark(g);
+  return m ? `${gaugeNumber(g)}, ${m.label}` : gaugeNumber(g);
+}
+var sideFigure = (s) => s.text ?? (has(s.value) ? String(clamp(s.value)) : "\u2013");
+var sideReading = (s) => s.sub ? `${sideFigure(s)}, ${s.sub}` : sideFigure(s);
+function gaugeFallback(g) {
+  const sides = (g.sides ?? []).map((s) => `${s.label} ${sideReading(s)}`);
+  return { title: g.title, subtitle: [gaugeReading(g) ?? gaugeEmpty(g), ...sides].join(" \xB7 ") };
+}
+
+// src/core/kind/table.ts
+var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
+function worked(b, r) {
+  if (!b.calc || r.group) return r;
+  const cells = { ...r.cells };
+  for (const c of b.columns) {
+    const e = b.calc[c.id];
+    if (e == null) continue;
+    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, Array.isArray(v2) ? null : typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
+    const v = evaluate(e, s);
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
+    else delete cells[c.id];
+  }
+  return { ...r, cells };
+}
+
+// src/core/built.ts
+var checked = /* @__PURE__ */ Symbol("built");
+var KINDS3 = Object.keys(hooks);
+var LISTS2 = ["blocks", "rows", "buttons"];
+var DRAWN = ["row", "text", "island"];
+var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
+var isObj2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var isTable = (o) => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
+var isPlot = (o) => isPlotted(o) && typeof o["title"] === "string" && Array.isArray(o["series"]);
+var isBoxplot = (o) => (o["type"] === "boxplot" || o["type"] === "chart" && o["chart"] === "box") && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
+var isGauge = (o) => o["type"] === "gauge" && typeof o["title"] === "string";
+var text3 = (o, k) => typeof o[k] === "string" && o[k] !== "" ? o[k] : void 0;
+function tabled(t) {
+  const rows = t.rows.filter((r) => !r.group).map((r) => worked(t, r));
+  const n = rows.length;
+  const sum = t.columns.find((c) => c.total === "sum");
+  const v = sum && total(sum, rows);
+  const count = `${n} row${n === 1 ? "" : "s"}`;
+  const sub = sum && v ? `${count} \xB7 total ${sum.label.toLowerCase()} ${unit(sum) ?? ""}${v[1]}` : count;
+  return { title: t.title ?? "Table", subtitle: sub };
+}
+function plain2(o, kind) {
+  if (isTable(o)) return tabled(o);
+  if (isPlot(o)) return fallback(o);
+  if (isBoxplot(o)) return boxFallback(o);
+  if (isGauge(o)) return gaugeFallback(o);
+  if (isTerminal(o)) return fallback2(o);
+  const subtitle = text3(o, "subtitle");
+  const f = { title: NAMED.map((k) => text3(o, k)).find((t) => t !== void 0) ?? kind };
+  if (subtitle !== void 0) f.subtitle = subtitle;
+  if (isObj2(o["tap"])) f.tap = o["tap"];
+  return f;
+}
+var copy = (v) => isObj2(v) ? fill({ ...v }) : v;
+var each = (l) => Array.isArray(l) ? l.map(copy) : l;
+function fill(o) {
+  const kind = typeof o["type"] === "string" ? o["type"] : "";
+  if (KINDS3.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
+  for (const k of LISTS2) if (k in o) o[k] = each(o[k]);
+  if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj2(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r);
+  return o;
+}
+function built(screen2) {
+  const out = { ...screen2, [checked]: true };
+  fill(out);
+  return out;
+}
+
+// src/core/share.ts
+var isObj3 = (v) => typeof v === "object" && v !== null;
+function share(prev, next) {
+  if (!isObj3(prev) || !isObj3(next) || Array.isArray(prev) !== Array.isArray(next)) return next;
+  const out = next;
+  const keys = Object.keys(next);
+  let same = keys.length === Object.keys(prev).length;
+  for (const k of keys) {
+    const v = share(prev[k], next[k]);
+    if (v !== next[k]) out[k] = v;
+    same = same && k in prev && v === prev[k];
+  }
+  return same ? prev : next;
+}
+
+// src/core/nonce.ts
+var nonce = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) => n.toString(16).padStart(2, "0")).join("");
 
 // src/core/field/match.ts
 function hits(text5, q) {
@@ -10628,7 +10660,8 @@ export {
   sheet,
   sideCount,
   sideIcon,
-  sideTitle,
+  sideSheet,
+  sideTabs,
   sidebar,
   sized2 as sized,
   start,

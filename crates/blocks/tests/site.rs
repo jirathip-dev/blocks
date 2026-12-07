@@ -4,6 +4,8 @@ mod live;
 use blocks::site::{self, Head, Live, Look, Site};
 use blocks::theme::{self, Style};
 use blocks::{Action, Block, Built, Button, Row, Screen};
+#[path = "site/sidebar.rs"]
+mod sidebar;
 
 fn look() -> Look {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
