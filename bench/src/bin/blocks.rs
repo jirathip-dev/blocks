@@ -8,6 +8,14 @@ use blocks::{Block, Built, Hello, Put, SCHEMA_VERSION, Shelf, Sync, Synced};
 use blocks_bench::{Rows, Update, lock};
 
 const KEY: &str = "/rows";
+const CRITICAL: &str = concat!(
+    include_str!("../../../web/src/css/face.css"),
+    "@layer blocks{",
+    include_str!("../../../web/src/css/base/root.css"),
+    include_str!("../../../web/src/css/kind/screen.css"),
+    include_str!("../../../web/src/css/kind/row.css"),
+    "}"
+);
 const PAGE: &str = r#"<!doctype html><meta charset=utf-8><link rel=stylesheet href=/blocks.css><body><div id=root></div><script type=module>import { mount } from "/blocks.js"; const at = (p) => ({ compact: p, wide: p }); mount({ root: document.getElementById("root"), layout: { format: 1, root: { type: "nav", id: "root", place: at("inline"), transition: "push", slots: { main: [{ type: "screen", id: "rows", source: "core", path: "/rows", place: at("inline"), transition: "push" }] } } }, url: (s, p) => `/${s}${p}` });</script>"#;
 
 struct Server {
@@ -60,7 +68,11 @@ fn drawn() -> io::Result<String> {
             js: "/blocks.js",
             stream: "/core/stream",
             looks: &[],
-            drawn: state.rev.map(|rev| Drawn { epoch: &epoch, rev }),
+            drawn: state.rev.map(|rev| Drawn {
+                epoch: &epoch,
+                rev,
+                critical: CRITICAL,
+            }),
         }),
     };
     Ok(site::page(&screen, &page))

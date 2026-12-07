@@ -208,7 +208,7 @@ fn reading_a_16000_character_model_reply_stays_under_budget() {
 }
 
 #[test]
-fn the_server_drawn_page_paints_from_its_first_response_like_topcoat_in_the_bench() {
+fn the_server_drawn_page_paints_from_its_first_response_alone_in_the_bench() {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../bench/results.json");
     let bench: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
     let date = bench["date"].as_str().unwrap_or("?");
@@ -219,18 +219,24 @@ fn the_server_drawn_page_paints_from_its_first_response_like_topcoat_in_the_benc
             .unwrap_or_else(|| panic!("bench/results.json has no {name} desktop {key}"))
     };
     for name in ["blocks-ssr", "topcoat"] {
-        record(&format!(
-            "| {name} cold first paint, desktop (bench {date}) | {:.1} ms | tracked |",
-            got(name, "first_paint_cold_ms").as_f64().unwrap()
-        ));
+        for paint in ["cold", "warm"] {
+            record(&format!(
+                "| {name} {paint} first paint, desktop (bench {date}) | {:.1} ms | tracked |",
+                got(name, &format!("first_paint_{paint}_ms")).as_f64().unwrap()
+            ));
+        }
         for key in ["first_paint_requests", "first_paint_blocking_scripts"] {
             let n = count(name, key);
-            record(&format!("| {name} {key} (bench {date}) | {n} | 0 |"));
-            assert_eq!(
-                n, 0,
-                "{name} needs {n} {key} beyond its first response before first paint"
-            );
+            let budget = if name == "topcoat" { "tracked" } else { "0" };
+            record(&format!("| {name} {key} (bench {date}) | {n} | {budget} |"));
         }
+    }
+    for key in ["first_paint_requests", "first_paint_blocking_scripts"] {
+        let n = count("blocks-ssr", key);
+        assert_eq!(
+            n, 0,
+            "blocks-ssr's first paint waits on {n} {key} beyond its first response"
+        );
     }
     assert!(
         count("blocks", "first_paint_requests") > 0,

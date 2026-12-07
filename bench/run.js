@@ -173,7 +173,7 @@ async function needs(browser, t) {
   const ctx = await context(browser);
   const page = await ctx.newPage();
   const held = [];
-  await page.route("**/*", (r) => (r.request().isNavigationRequest() || r.request().resourceType() === "stylesheet" ? r.continue() : held.push(r.request())));
+  await page.route("**/*", (r) => (r.request().isNavigationRequest() ? r.continue() : held.push(r.request())));
   await page.goto(t.url, { waitUntil: "commit" });
   const painted = await page.waitForFunction(() => window.__bench.painted !== null, null, { timeout: 5000 }).then(
     () => true,

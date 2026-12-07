@@ -1,4 +1,7 @@
-use blocks::site::{self, Drawn, Head, Live, Look, Site};
+#[path = "site/live.rs"]
+mod live;
+
+use blocks::site::{self, Head, Live, Look, Site};
 use blocks::theme::{self, Style};
 use blocks::{Action, Block, Built, Button, Row, Screen};
 
@@ -114,23 +117,6 @@ fn a_page_links_only_the_stylesheets_it_is_given_and_a_sheet_tap_names_its_sheet
         serde_json::to_value(&theme::default().light).unwrap()
     );
     assert_eq!(looks["still"]["style"], serde_json::to_value(&look.style).unwrap());
-}
-
-#[test]
-fn a_live_page_carries_the_screen_and_the_module_and_nothing_else() {
-    let p = page(Some(Live {
-        js: "/blocks.js",
-        stream: "/stream",
-        looks: &[],
-        drawn: Some(Drawn { epoch: "e1", rev: 7 }),
-    }));
-    assert_eq!(p.matches("<script").count(), 2);
-    assert!(p.contains(">requestAnimationFrame(() => import(new URL(\"/blocks.js\", document.baseURI).href))</"));
-    let at = "id=\"blocks-screen\" data-stream=\"/stream\" data-epoch=\"e1\" data-rev=\"7\" data-action=\"/act\" data-looks=\"{}\">";
-    let json = p.split_once(at).unwrap().1.split_once("</script>").unwrap().0;
-    assert!(!json.contains('<'), "{json}");
-    let back: serde_json::Value = serde_json::from_str(json).unwrap();
-    assert_eq!(&back, screen().value());
 }
 
 #[test]

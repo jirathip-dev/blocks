@@ -25,21 +25,21 @@
   },
   "results": {
     "first_paint_cold_ms": {
-      "median": 34,
-      "min": 26,
-      "max": 52,
+      "median": 40,
+      "min": 32,
+      "max": 82,
       "runs": 10
     },
     "first_paint_warm_ms": {
-      "median": 20,
-      "min": 13,
-      "max": 39,
+      "median": 18.5,
+      "min": 14,
+      "max": 27,
       "runs": 10
     },
     "update_one_ms": {
       "median": 4,
       "min": 3,
-      "max": 6,
+      "max": 10,
       "runs": 10
     },
     "update_one_bytes": {
@@ -49,9 +49,9 @@
       "runs": 10
     },
     "update_insert_ms": {
-      "median": 3.5,
+      "median": 4.5,
       "min": 3,
-      "max": 17,
+      "max": 86,
       "runs": 10
     },
     "update_insert_bytes": {
@@ -61,9 +61,9 @@
       "runs": 10
     },
     "update_twenty_ms": {
-      "median": 16,
-      "min": 6,
-      "max": 44,
+      "median": 11,
+      "min": 7,
+      "max": 23,
       "runs": 10
     },
     "update_twenty_bytes": {
@@ -73,9 +73,9 @@
       "runs": 10
     },
     "first_paint_requests": {
-      "median": 1,
-      "min": 1,
-      "max": 1,
+      "median": 2,
+      "min": 2,
+      "max": 2,
       "runs": 1
     },
     "first_paint_blocking_scripts": {
@@ -85,15 +85,15 @@
       "runs": 1
     },
     "script_gzip_bytes": {
-      "median": 89664,
-      "min": 89664,
-      "max": 89664,
+      "median": 91643,
+      "min": 91643,
+      "max": 91643,
       "runs": 1
     },
     "memory_after_updates_mb": {
-      "median": 461.3125,
-      "min": 453.53125,
-      "max": 466.28125,
+      "median": 462.078125,
+      "min": 453.703125,
+      "max": 478.3125,
       "runs": 10
     }
   },
@@ -103,21 +103,21 @@
   },
   "phone": {
     "first_paint_cold_ms": {
-      "median": 2232.14999999851,
-      "min": 2152.2999999970198,
-      "max": 2649.60000000149,
+      "median": 2158.9500000029802,
+      "min": 2066.60000000149,
+      "max": 2968.5999999940395,
       "runs": 10
     },
     "first_paint_warm_ms": {
-      "median": 375.34999999962747,
-      "min": 318.6000000014901,
-      "max": 459.30000000074506,
+      "median": 282.7500000037253,
+      "min": 225.29999999701977,
+      "max": 498.3999999985099,
       "runs": 10
     },
     "update_one_ms": {
-      "median": 216.80000000074506,
-      "min": 171.20000000298023,
-      "max": 226.09999999776483,
+      "median": 220.94999999925494,
+      "min": 168.10000000149012,
+      "max": 460.1000000014901,
       "runs": 10
     },
     "update_one_bytes": {
@@ -127,9 +127,9 @@
       "runs": 10
     },
     "update_insert_ms": {
-      "median": 200.15000000037253,
-      "min": 162.30000000074506,
-      "max": 298.29999999701977,
+      "median": 195.89999999850988,
+      "min": 173.19999999552965,
+      "max": 1032,
       "runs": 10
     },
     "update_insert_bytes": {
@@ -139,9 +139,9 @@
       "runs": 10
     },
     "update_twenty_ms": {
-      "median": 321,
-      "min": 244.30000000074506,
-      "max": 549,
+      "median": 321.4999999962747,
+      "min": 244.79999999701977,
+      "max": 663.1000000014901,
       "runs": 10
     },
     "update_twenty_bytes": {
