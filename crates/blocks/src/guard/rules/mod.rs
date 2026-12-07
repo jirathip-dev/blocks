@@ -38,6 +38,7 @@ mod nav_depth;
 mod nesting;
 mod no_name;
 mod no_size;
+mod old_kind;
 mod overflow;
 mod overlap;
 mod overlay_stack;
@@ -107,6 +108,7 @@ pub static RULES: &[&Rule] = &[
     &nesting::RULE,
     &no_name::RULE,
     &no_size::RULE,
+    &old_kind::RULE,
     &overflow::RULE,
     &overlap::RULE,
     &overlay_stack::RULE,
@@ -159,6 +161,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     menu_nested::check,
     nav_depth::check,
     nesting::check,
+    old_kind::check,
     overlay_stack::check,
     placeholder::check,
     primary_twice::check,

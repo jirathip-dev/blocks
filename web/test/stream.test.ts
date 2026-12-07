@@ -46,7 +46,7 @@ test("a stream opens on hello, syncs, patches, asks again on a gap, and parks on
   const s = stream({ url: "/stream", state: (x) => states.push(x) });
   s.open("/q", (screen, ops) => seen.push({ screen, ops }));
   const es = sources.at(-1);
-  deepStrictEqual(es.url, "/stream?v=2");
+  deepStrictEqual(es.url, "/stream?v=3");
 
   replies.push({ keys: [{ k: "/q", rev: 1, screen: screen(row("a", "A")) }] });
   es.emit("hello", hello());
@@ -121,9 +121,9 @@ test("a hello more than one version away parks the stream with no sync", async (
   const s = stream({ url: "/stream?d=1", state: (x) => states.push(x) });
   s.open("/q", () => {});
   const es = sources.at(-1);
-  deepStrictEqual(es.url, "/stream?d=1&v=2");
+  deepStrictEqual(es.url, "/stream?d=1&v=3");
   const before = posts.length;
-  es.emit("hello", hello(3));
+  es.emit("hello", hello(4));
   await settle();
   deepStrictEqual([es.closed, states.at(-1), posts.length], [true, "parked", before]);
 });

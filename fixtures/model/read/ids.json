@@ -6,7 +6,7 @@
     "sends": [
       [
         "type",
-        "prose"
+        "text"
       ],
       [
         "action",
@@ -43,7 +43,7 @@
     ],
     "blocks": [
       {
-        "type": "prose",
+        "type": "text",
         "id": "r.0",
         "parts": [
           {

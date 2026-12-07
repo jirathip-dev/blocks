@@ -25,7 +25,7 @@ kinds! {
     diagram { Diagram(Diagram) = "diagram" }
     composer { Composer(Composer) = "composer" }
     lines { Lines(Lines) = "lines" }
-    prose { Prose(Prose) = "prose" }
+    prose { #[doc = "The text kind's parts under their older name: write `text` with the same `parts`."] Prose(Text) = "prose" }
     hero { Hero(Hero) = "hero" }
     media { Media(Media) = "media" }
     nav { Nav(Nav) = "nav" }
@@ -48,4 +48,8 @@ kinds! {
     terminal { Terminal(Terminal) = "terminal" }
 }
 
-fit! { Screen, Modal, List, Row, Card, Choice, Form, Secret, Run, Button, Chips, Stat, Text, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Prose, Hero, Media, Nav, Island, Toast, Pages, Timeline, Import, Message, Tool, Sidebar, Heat, Glance }
+olds! {
+    prose { Prose = "prose" => "`text` with the same `parts`", 4 }
+}
+
+fit! { Screen, Modal, List, Row, Card, Choice, Form, Secret, Run, Button, Chips, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Nav, Island, Toast, Pages, Timeline, Import, Message, Tool, Sidebar, Heat, Glance }

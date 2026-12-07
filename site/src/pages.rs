@@ -1,4 +1,4 @@
-use blocks::{Act, Block, ButtonStyle, ChipOption, Chips, Hero, List, Media, Prose, Shown, Stat, Tile, Tone};
+use blocks::{Act, Block, ButtonStyle, ChipOption, Chips, Hero, List, Media, Shown, Stat, Text, Tile, Tone};
 use serde_json::Value;
 
 use crate::ui::{
@@ -52,7 +52,7 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
     ];
     facts.extend(script_kb(bench).map(|kb| tile(&kb, "KB", "of script, gzipped")));
     facts.push(tile("0", "", "lines of hand-written HTML here"));
-    let what = Prose::new(vec![
+    let what = Text::new().parts(vec![
         heading("One shape for a screen"),
         para(vec![
             span("An app builds a "),
@@ -66,7 +66,7 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
         ]),
     ])
     .id("what");
-    let rust = Prose::new(vec![
+    let rust = Text::new().parts(vec![
         heading("This page, in Rust"),
         listing(
             "rust",
@@ -119,7 +119,7 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
         vec![
             b!(Hero(hero)),
             stats("facts", facts),
-            section("pair-what", "", vec![b!(Prose(what)), b!(Prose(rust))]),
+            section("pair-what", "", vec![b!(Text(what)), b!(Text(rust))]),
             section("tour", "Look around", vec![b!(List(List::new(tour).id("pages")))]),
         ],
     )

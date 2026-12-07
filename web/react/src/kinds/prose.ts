@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type CellAlign, linkable, type Part, type Prose, type Span } from "../../../src/core/index.ts";
+import { type CellAlign, linkable, type Part, type Span, type Text } from "../../../src/core/index.ts";
 import type { V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
@@ -64,6 +64,6 @@ function part(p: Part): ReactNode {
   }
 }
 
-export function prose({ b, hooks }: V<Prose>) {
-  return h("div", "prose", { ...hooks, ...(b.streaming ? { "aria-busy": "true" } : null) }, ...b.parts.map(part));
+export function prose({ b, hooks }: V<Text>) {
+  return h("div", "prose", { ...hooks, ...(b.streaming ? { "aria-busy": "true" } : null) }, ...(b.parts ?? []).map(part));
 }

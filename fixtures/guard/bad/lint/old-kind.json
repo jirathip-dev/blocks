@@ -1,0 +1,21 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Notes",
+  "blocks": [
+    {
+      "type": "prose",
+      "id": "notes",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Shipped on Monday."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

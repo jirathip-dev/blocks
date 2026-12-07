@@ -45,7 +45,7 @@ test("an adopted page opens a tap's or an answer's relative link and never a jav
   const btn = (id, more) => ({ type: "button", id, label: id, ...more });
   const screen = { type: "screen", id: "home", blocks: [btn("ok", { tap: { open: "/next" } }), btn("bad", { tap: { open: "javascript:alert(1)" } }), btn("go", { action: "go" })] };
   answers.push({ keys: [{ k: "/home", rev: 1, screen }] });
-  sources[0].emit("hello", { v: 1, sid: "s1", epoch: "e1", keys: 16 });
+  sources[0].emit("hello", { v: 2, sid: "s1", epoch: "e1", keys: 16 });
   await tick();
   button("ok").onclick();
   button("bad").onclick();

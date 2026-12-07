@@ -10,7 +10,7 @@
       "name": "You",
       "blocks": [
         {
-          "type": "prose",
+          "type": "text",
           "id": "t1-a",
           "parts": [
             {
@@ -32,7 +32,7 @@
       "name": "Scout",
       "blocks": [
         {
-          "type": "prose",
+          "type": "text",
           "id": "t2-a",
           "parts": [],
           "streaming": true

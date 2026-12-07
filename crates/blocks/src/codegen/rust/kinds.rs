@@ -8,7 +8,7 @@ use super::super::Files;
 const DIR: &str = "crates/blocks/src/kind/core";
 
 pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
-    let mut mods = vec![];
+    let (mut mods, mut olds, mut own) = (vec![], vec![], BTreeSet::new());
     for e in std::fs::read_dir(root.join(DIR))? {
         let path = e?.path();
         let stem = path
@@ -27,17 +27,35 @@ pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
         })?;
         listed.sort_by_key(|(at, _)| *at);
         let kinds: Vec<String> = listed.iter().map(|(_, k)| k.clone()).collect();
-        let own = text.contains("impl Fit for ");
-        let types: Vec<String> = kinds.iter().filter(|_| !own).filter_map(|k| ty(k)).collect();
+        own.extend(
+            text.split("impl Fit for ")
+                .skip(1)
+                .filter_map(|t| t.split_whitespace().next())
+                .map(String::from),
+        );
+        if let Some((was, write, gone)) = old(&text) {
+            let v = kinds
+                .iter()
+                .find(|k| k.ends_with(&format!("= {was}")))
+                .and_then(|k| variant(k));
+            let v = v.ok_or_else(|| std::io::Error::other(format!("{DIR}/{stem}.rs: `old!` names no listed kind")))?;
+            olds.push(format!("    {stem} {{ {v} = {was} => {write}, {gone} }}\n"));
+        }
+        let types: Vec<String> = kinds.iter().filter_map(|k| ty(k)).collect();
         mods.push((listed.first().map(|(at, _)| *at), stem, kinds.join(", "), types));
     }
     mods.sort();
+    olds.sort();
     let list: String = mods.iter().map(|(_, m, k, _)| format!("    {m} {{ {k} }}\n")).collect();
     let mut seen = BTreeSet::new();
-    let types = mods.iter().flat_map(|(.., t)| t).filter(|t| seen.insert(*t));
+    let types = mods
+        .iter()
+        .flat_map(|(.., t)| t)
+        .filter(|t| !own.contains(*t) && seen.insert(*t));
     let fit = types.map(String::as_str).collect::<Vec<_>>().join(", ");
+    let olds = olds.concat();
     let text = format!(
-        "use serde::{{Deserialize, Serialize}};\n\nuse super::{{AppBlock, Fields}};\n\nkinds! {{\n{list}}}\n\nfit! {{ {fit} }}\n"
+        "use serde::{{Deserialize, Serialize}};\n\nuse super::{{AppBlock, Fields}};\n\nkinds! {{\n{list}}}\n\nolds! {{\n{olds}}}\n\nfit! {{ {fit} }}\n"
     );
     Ok(vec![(format!("{DIR}/mod.rs"), text)])
 }
@@ -57,6 +75,19 @@ fn listed(text: &str) -> Option<Vec<(u32, String)>> {
         Some((at.trim().parse().ok()?, kind.trim().to_string()))
     })
     .collect()
+}
+
+fn old(text: &str) -> Option<(String, String, String)> {
+    let (_, rest) = text.split_once("old! { ")?;
+    let (body, _) = rest.split_once(" }\n")?;
+    let (was, rest) = body.split_once(" => ")?;
+    let (write, gone) = rest.rsplit_once(", gone: ")?;
+    Some((was.into(), write.into(), gone.into()))
+}
+
+fn variant(kind: &str) -> Option<String> {
+    let (left, _) = kind.rsplit_once('(')?;
+    Some(left.rsplit(|c: char| c == ']' || c.is_whitespace()).next()?.to_string())
 }
 
 fn ty(kind: &str) -> Option<String> {

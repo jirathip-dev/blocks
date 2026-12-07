@@ -2639,7 +2639,7 @@
               ]
             }
           ],
-          "type": "prose"
+          "type": "text"
         },
         {
           "body": "use std::fmt;",
@@ -2653,7 +2653,7 @@
           "id": "chat-b",
           "parts": [],
           "streaming": true,
-          "type": "prose"
+          "type": "text"
         }
       ],
       "files": [
@@ -6547,6 +6547,34 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/text-parts.json",
+    "screen": {
+      "id": "parts",
+      "parts": [
+        {
+          "level": 2,
+          "part": "heading",
+          "spans": [
+            {
+              "text": "Release notes"
+            }
+          ]
+        },
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Text takes a tree of parts."
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/text.json",
     "screen": {
       "id": "note",
@@ -6836,7 +6864,7 @@
       {
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/37"
+          "/blocks/38"
         ],
         "fault": "twice",
         "id": "say"
@@ -6845,7 +6873,7 @@
         "action": "say",
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/37"
+          "/blocks/38"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -6853,7 +6881,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/59"
+          "/blocks/60"
         ],
         "fault": "twice",
         "id": "side"
@@ -7967,6 +7995,29 @@
         {
           "id": "note",
           "markdown": "**Hello**",
+          "type": "text"
+        },
+        {
+          "id": "parts",
+          "parts": [
+            {
+              "level": 2,
+              "part": "heading",
+              "spans": [
+                {
+                  "text": "Release notes"
+                }
+              ]
+            },
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Text takes a tree of parts."
+                }
+              ]
+            }
+          ],
           "type": "text"
         },
         {
@@ -9552,9 +9603,6 @@
           "avatar": "media/sample.svg",
           "blocks": [
             {
-              "fallback": {
-                "title": "prose"
-              },
               "id": "chat-a",
               "parts": [
                 {
@@ -9566,7 +9614,7 @@
                   ]
                 }
               ],
-              "type": "prose"
+              "type": "text"
             },
             {
               "body": "use std::fmt;",
@@ -9580,13 +9628,10 @@
               "type": "tool"
             },
             {
-              "fallback": {
-                "title": "prose"
-              },
               "id": "chat-b",
               "parts": [],
               "streaming": true,
-              "type": "prose"
+              "type": "text"
             }
           ],
           "fallback": {

@@ -11,7 +11,7 @@
       {"type": "button", "id": "data", "label": "Data button", "tap": {"url": "data:text/html,<b>x</b>"}},
       {"type": "button", "id": "mail", "label": "Mail button", "tap": {"url": "mailto:ops@example.org"}},
       {"type": "nav", "id": "nav", "brand": {"label": "Bad brand", "href": "JavaScript:alert(1)"}, "links": [{"label": "Docs", "href": "/docs"}]},
-      {"type": "prose", "id": "about", "parts": [{"part": "para", "spans": [{"text": "Bad span", "link": " javascript:alert(1)"}, {"text": "Good span", "link": "/about"}]}]},
+      {"type": "text", "id": "about", "parts": [{"part": "para", "spans": [{"text": "Bad span", "link": " javascript:alert(1)"}, {"text": "Good span", "link": "/about"}]}]},
       {"type": "images", "id": "pics", "items": [{"src": "javascript:alert(1)", "alt": "Bad image"}]}
     ]
   },

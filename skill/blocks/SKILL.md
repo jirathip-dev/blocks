@@ -24,7 +24,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`button`](kinds/button.md): A button.
 - [`chips`](kinds/chips.md): A row of chips, one or many selected.
 - [`stat`](kinds/stat.md): Figures: a list of tiles, or one tile inline.
-- [`text`](kinds/text.md): Text: markdown, or a plain styled line.
+- [`text`](kinds/text.md): Text: short markdown, a tree of parts, or a plain styled line.
 - [`images`](kinds/images.md): A strip of images.
 - [`web`](kinds/web.md): A web view of a fixed height.
 - [`diff`](kinds/diff.md): A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.
@@ -33,7 +33,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`diagram`](kinds/diagram.md): A diagram from its source, with counts and its nodes.
 - [`composer`](kinds/composer.md): A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.
 - [`lines`](kinds/lines.md): Repeating rows of fields with add and remove, running totals and a balance check.
-- [`prose`](kinds/prose.md): Text as a tree of headings, paragraphs, lists, quotes, code and tables.
+- [`prose`](kinds/prose.md): The text kind's parts under their older name: write `text` with the same `parts`.
 - [`hero`](kinds/hero.md): A page's opening: a title, a line, a picture and its actions.
 - [`media`](kinds/media.md): A picture or a video of a known size.
 - [`nav`](kinds/nav.md): A site's link bar.

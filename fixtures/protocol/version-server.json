@@ -1,13 +1,13 @@
 {
-  "why": "a client at 3 told v 1 is too far ahead: update the server, no sync",
-  "v": 3,
+  "why": "a client at 4 told v 2 is too far ahead: update the server, no sync",
+  "v": 4,
   "steps": [
     {
       "open": "/screens/queue"
     },
     {
       "hello": {
-        "v": 1,
+        "v": 2,
         "sid": "s1",
         "epoch": "e1",
         "keys": 16

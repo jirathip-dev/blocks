@@ -85,9 +85,9 @@ test("a two-tab layout draws its tabs, opens the first tab's key on one stream a
   const tabs = all(root).filter((e) => e.classList.contains("b-tab"));
   deepStrictEqual(tabs.map((t) => t.textContent), ["Queue", "Done", "menu"]);
   strictEqual(sources.length, 1);
-  strictEqual(sources[0].url, "http://app.test/core/stream?v=2");
+  strictEqual(sources[0].url, "http://app.test/core/stream?v=3");
   answers.push({ status: 200, body: { keys: [{ k: "/screens/queue", rev: 3, screen: queue }] } });
-  sources[0].emit("hello", { v: 1, sid: "s1", epoch: "e1", keys: 16 });
+  sources[0].emit("hello", { v: 2, sid: "s1", epoch: "e1", keys: 16 });
   await tick();
   deepStrictEqual(posts[0], { url: "http://app.test/core/stream/s1", body: { open: [{ k: "/screens/queue" }], close: [] } });
   strictEqual(find(byId(root, "r1"), (x) => x.classList.contains("b-row__title"))?.textContent, "first");

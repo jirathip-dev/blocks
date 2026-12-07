@@ -7,6 +7,8 @@ use crate::catalog::{Catalog, NEVER};
 use crate::kind::{Block, Fields};
 use crate::model::{Mend, Wrong};
 
+pub(super) const OLD_KIND: &str = "lint/old-kind";
+
 const HOT: [&str; 16] = [
     "action",
     "values",

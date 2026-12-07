@@ -29,7 +29,7 @@ The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/bui
   "time": "14:32",
   "blocks": [
     {
-      "type": "prose",
+      "type": "text",
       "id": "chat-a",
       "parts": [
         {
@@ -51,7 +51,7 @@ The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/bui
       "body": "use std::fmt;"
     },
     {
-      "type": "prose",
+      "type": "text",
       "id": "chat-b",
       "parts": [],
       "streaming": true
@@ -87,7 +87,7 @@ The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/bui
   "name": "Scout",
   "children": [
     {
-      "kind": "prose",
+      "kind": "text",
       "id": "chat-a",
       "variant": null,
       "drawn": "native",
@@ -105,7 +105,7 @@ The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/bui
       "children": []
     },
     {
-      "kind": "prose",
+      "kind": "text",
       "id": "chat-b",
       "variant": null,
       "drawn": "native",

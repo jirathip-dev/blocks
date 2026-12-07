@@ -24,7 +24,7 @@ public struct BlockNode: View {
         case .list(let list): list.rows.isEmpty && list.empty == nil
         case .chips(let chips): chips.options.isEmpty
         case .images(let images): images.items.isEmpty
-        case .prose(let prose): prose.parts.isEmpty && prose.streaming != true
+        case .prose(let text), .text(let text): text.parts?.isEmpty == true && text.streaming != true
         case .appBlock(let app): appBlocks?.unknown == .nothing && appBlocks?.views[app.type] == nil
         default: false
         }

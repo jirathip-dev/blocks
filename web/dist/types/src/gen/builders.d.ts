@@ -1,4 +1,4 @@
-import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Prose, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
+import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
 export type Of<K extends Kind> = Extract<Block, {
     type: K;
 }>;
@@ -26,7 +26,7 @@ export declare const scene: (fields: Scene) => Of<"scene">;
 export declare const diagram: (fields: Diagram) => Of<"diagram">;
 export declare const composer: (fields: Composer) => Of<"composer">;
 export declare const lines: (fields: Lines) => Of<"lines">;
-export declare const prose: (fields: Prose) => Of<"prose">;
+export declare const prose: (fields: Text) => Of<"prose">;
 export declare const hero: (fields: Hero) => Of<"hero">;
 export declare const media: (fields: Media) => Of<"media">;
 export declare const nav: (fields: Nav) => Of<"nav">;

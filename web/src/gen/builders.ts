@@ -1,4 +1,4 @@
-import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Prose, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
+import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
 
 export type Of<K extends Kind> = Extract<Block, { type: K }>;
 
@@ -26,7 +26,7 @@ export const scene = (fields: Scene): Of<"scene"> => ({ type: "scene", ...fields
 export const diagram = (fields: Diagram): Of<"diagram"> => ({ type: "diagram", ...fields });
 export const composer = (fields: Composer): Of<"composer"> => ({ type: "composer", ...fields });
 export const lines = (fields: Lines): Of<"lines"> => ({ type: "lines", ...fields });
-export const prose = (fields: Prose): Of<"prose"> => ({ type: "prose", ...fields });
+export const prose = (fields: Text): Of<"prose"> => ({ type: "prose", ...fields });
 export const hero = (fields: Hero): Of<"hero"> => ({ type: "hero", ...fields });
 export const media = (fields: Media): Of<"media"> => ({ type: "media", ...fields });
 export const nav = (fields: Nav): Of<"nav"> => ({ type: "nav", ...fields });

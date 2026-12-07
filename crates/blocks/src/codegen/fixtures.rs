@@ -76,10 +76,10 @@ fn html(root: &Path) -> std::io::Result<Files> {
 }
 
 fn site_screen() -> Screen {
-    let on = ["nav", "hero", "prose", "media", "form"];
-    let mut blocks: Vec<Block> = crate::samples()
+    let on = ["nav", "hero", "text-parts", "media", "form"];
+    let mut blocks: Vec<Block> = crate::fixtures()
         .into_iter()
-        .filter(|(k, _)| on.contains(k))
+        .filter(|(k, _)| on.contains(&k.as_str()))
         .map(|(_, b)| b)
         .collect();
     blocks.push(Block::Diagram(Box::new(workflow())));

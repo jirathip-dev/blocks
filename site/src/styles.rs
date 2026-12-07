@@ -1,6 +1,6 @@
 use blocks::site::Look;
 use blocks::theme::{LookCode, SchemeName};
-use blocks::{Block, ButtonStyle, Card, ChipOption, Chips, List, Prose, Section, Tap, Tone};
+use blocks::{Block, ButtonStyle, Card, ChipOption, Chips, List, Section, Tap, Text, Tone};
 use serde_json::Value;
 
 use crate::pages::panel;
@@ -119,8 +119,8 @@ fn sample(axis: &str, looks: &[Named]) -> Vec<Block> {
             "",
             looks.iter().map(|(n, label, _)| panel(n, label)).collect(),
         )],
-        "type" => vec![b!(Prose(
-            Prose::new(vec![
+        "type" => vec![b!(Text(
+            Text::new().parts(vec![
                 heading("Build log, Tuesday"),
                 para(vec![span("Three builds ran; one waits on you. 1,284 ms.")])
             ])
@@ -204,7 +204,7 @@ fn axis(looks: &[Named], (key, title, what): (&str, &str, &str)) -> Block {
 pub fn styles(looks: &[Named]) -> Page {
     let paper = looks.iter().find(|(n, _, _)| *n == "paper").map(|(_, _, l)| l);
     let json = serde_json::to_string_pretty(&paper).unwrap_or_default();
-    let own = Prose::new(vec![
+    let own = Text::new().parts(vec![
         heading("Bring your own"),
         para(vec![
             span("A look is a scheme pair and a "),
@@ -223,7 +223,7 @@ pub fn styles(looks: &[Named]) -> Page {
         )],
         vec![codes(looks)],
         AXES.iter().map(|a| axis(looks, *a)).collect(),
-        vec![b!(Prose(own))],
+        vec![b!(Text(own))],
     ]
     .concat();
     page(
@@ -286,7 +286,7 @@ pub fn format(looks: &[Named]) -> Page {
         .iter()
         .map(|(n, label, l)| b!(Row(row(&format!("ex-{n}"), label, "", &code_of(n, l)))))
         .collect();
-    let usage = Prose::new(vec![
+    let usage = Text::new().parts(vec![
         listing("rust", "let look: LookCode = \"108bd0.paper\".parse()?;\nlook.style();   // a Style, every axis set\nlook.scheme();  // Some(\"paper\"): the app resolves it; None is theme::default()\nlook.to_string() == \"108bd0.paper\""),
         listing("ts", "mount({ root, layout, schemes, look: \"108bd0.paper\" });  // the app's own look\nlookCode.decode(\"108bd0.paper\");   // { style, scheme: \"paper\" }; throws on a bad code\nlookCode.encode(style, \"paper\");    // \"108bd0.paper\""),
     ])
@@ -301,7 +301,7 @@ pub fn format(looks: &[Named]) -> Page {
         section("f-labels", "Labels", vec![text("f-labels-what", "For each decorated role, in the order kind, header, group, section, title, button, chip, back, said, picked: one byte of role × 3 + case (as-is, lower, upper), then the prefix and the suffix, each a length byte and its UTF-8, all as URL-safe base64.")]),
         section("f-scheme", "Scheme", vec![text("f-scheme-what", "The part after the dot only names a pair: a swag pack, or the app's own. blocks keeps no list of names and carries no colours. An app with no pair by that name wears the style on blocks' own pair and says so.")]),
         section("f-examples", "The five", vec![b!(List(List::new(four).id("f-ex")))]),
-        section("f-use", "In an app", vec![b!(Prose(usage))]),
+        section("f-use", "In an app", vec![b!(Text(usage))]),
         text("f-wrong", "A code this reader cannot read (not a code, another version, made by a newer blocks, a bad labels part or scheme name) keeps the look you had and says why."),
     ];
     page(

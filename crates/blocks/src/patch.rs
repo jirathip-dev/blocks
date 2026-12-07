@@ -127,7 +127,7 @@ impl Block {
             (Self::Card(a), Self::Card(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Message(a), Self::Message(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Tool(a), Self::Tool(o)) => a.blocks.clone_from(&o.blocks),
-            (Self::Prose(a), Self::Prose(o)) => a.parts.clone_from(&o.parts),
+            (Self::Text(a), Self::Text(o)) | (Self::Prose(a), Self::Prose(o)) => a.parts.clone_from(&o.parts),
             _ => {}
         }
         b
@@ -347,8 +347,10 @@ pub(crate) fn apply_with(
             }
             Op::Replace { id, block } => replace(root, id, block)?,
             Op::Append { id, keep, parts, text } => match root.find(id) {
-                Some(Block::Prose(p)) => p.grow(*keep, parts, text).map_err(ApplyError::Shape)?,
-                Some(_) => return Err(ApplyError::Shape(format!("`{id}` is no prose block"))),
+                Some(Block::Text(p) | Block::Prose(p)) if p.parts.is_some() => {
+                    p.grow(*keep, parts, text).map_err(ApplyError::Shape)?;
+                }
+                Some(_) => return Err(ApplyError::Shape(format!("`{id}` is no text with parts"))),
                 None => return Err(no(id)),
             },
             Op::Points { id, series, drop, x, y } => match root.find(id) {

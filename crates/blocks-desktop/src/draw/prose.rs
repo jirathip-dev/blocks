@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blocks::{CellAlign, Part, Prose, Span};
+use blocks::{CellAlign, Part, Span, Text};
 use egui::{vec2, Align, Button, Checkbox, Color32, Frame, Grid, Id, Layout, RichText, ScrollArea, Sense, Stroke, TextStyle, Ui, WidgetInfo};
 
 use crate::cx::{Cx, Draw};
@@ -8,15 +8,7 @@ use crate::look::{Look, MARK, TAP};
 use crate::picture::{Crop, Fit, Frame as Fitted, Size};
 use crate::{act, bidi};
 
-pub(super) const DRAW: Option<Draw<Prose>> = Some(draw);
-
-fn draw(b: &Prose, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let streaming = b.streaming == Some(true);
-    if streaming {
-        ui.ctx().accesskit_node_builder(ui.unique_id(), egui::accesskit::Node::set_busy);
-    }
-    parts(&b.parts, b.id.as_deref(), &TextStyle::Body, streaming, ui, cx);
-}
+pub(super) const DRAW: Option<Draw<Text>> = super::text::DRAW;
 
 pub(super) fn parts(all: &[Part], id: Option<&str>, body: &TextStyle, streaming: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;

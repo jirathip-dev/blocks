@@ -62,7 +62,7 @@
       "prompt": "A chat thread where the agent is still writing its answer.",
       "kinds": [
         "message",
-        "prose"
+        "text"
       ],
       "avoid": [
         "lint/stream-no-id"

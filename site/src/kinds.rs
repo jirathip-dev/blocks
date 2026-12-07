@@ -5,9 +5,9 @@ use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, ChipOption, Chips, Choice, ChoiceOption,
     Composer, ComposerChip, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
     Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, Nav, NavLink, Node,
-    Other, Pages, Part, PickerField, Prose, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret,
-    SecretField, Shown, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone,
-    UploadField, Web,
+    Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField,
+    Shown, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, UploadField,
+    Web,
 };
 use serde_json::{Number, Value};
 
@@ -77,8 +77,8 @@ pub fn about(kind: &str) -> &'static str {
         "modal" => "A box over a screen: a dialog dragged by its header, a fixed confirm, or a tool window that resizes and folds to a pill.",
         "sheet" => "The modal kind under its older name: it reads as a dialog.",
         "card" => "A card with a title, a line and its actions.",
-        "text" => "Markdown, or one plain styled line.",
-        "prose" => "Headings, paragraphs, lists, quotes and code.",
+        "text" => "Markdown, a tree of headings, paragraphs, lists, quotes and code, or one plain styled line.",
+        "prose" => "The text kind's parts under their older name: write `text` with `parts`.",
         "hero" => "A page's opening: a title, a line, a picture, its actions.",
         "nav" => "A site's link bar.",
         "sidebar" => "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.",
@@ -212,24 +212,25 @@ fn holders() -> Vec<Block> {
 }
 
 fn words() -> Vec<Block> {
-    let prose = Prose::new(vec![
-        heading("Release notes"),
-        para(vec![span("The diff is now "), bold("typed"), span(" end to end.")]),
-        Part::List {
-            ordered: false,
-            depth: None,
-            start: None,
-            items: vec![
-                vec![span("rows keep their place")],
-                vec![span("forms check as you type")],
-            ],
-        },
-        Part::Quote {
-            spans: vec![span("One shape, three renderers.")],
-        },
-        listing("rust", "Row::new(\"build\").value(Shown::Text(\"2m\".into()))"),
-    ])
-    .id("notes");
+    let prose = Text::new()
+        .parts(vec![
+            heading("Release notes"),
+            para(vec![span("The diff is now "), bold("typed"), span(" end to end.")]),
+            Part::List {
+                ordered: false,
+                depth: None,
+                start: None,
+                items: vec![
+                    vec![span("rows keep their place")],
+                    vec![span("forms check as you type")],
+                ],
+            },
+            Part::Quote {
+                spans: vec![span("One shape, three renderers.")],
+            },
+            listing("rust", "Row::new(\"build\").value(Shown::Text(\"2m\".into()))"),
+        ])
+        .id("notes");
     let chart = Media::new("media/sample.svg", "a bar chart", 640_u32, 360_u32);
     let hero = Hero::new("Weekly report")
         .id("report")
@@ -790,8 +791,8 @@ pub fn kind_page(all: &[(String, Vec<Block>)], at: usize, fields: &str) -> Optio
                     "The sample",
                     vec![
                         b!(Nav(tabs)),
-                        b!(Prose(Prose::new(rust).id("rust"))),
-                        b!(Prose(Prose::new(vec![listing("json", &json)]).id("json"))),
+                        b!(Text(Text::new().parts(rust).id("rust"))),
+                        b!(Text(Text::new().parts(vec![listing("json", &json)]).id("json"))),
                     ],
                 ),
             ],

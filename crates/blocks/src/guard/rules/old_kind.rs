@@ -1,0 +1,24 @@
+use crate::guard::cx::Cx;
+use crate::guard::{Rule, Seen, Severity};
+use crate::kind::Block;
+
+pub(super) const RULE: Rule = Rule {
+    id: "lint/old-kind",
+    severity: Severity::Warn,
+    since: 14,
+    what: "a block under a kind's older name, read and drawn until the version that retires it",
+    fix: "Write the kind that took it, as the finding names.",
+};
+
+pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
+    for b in &cx.blocks {
+        let had = |f: Option<&str>| f.is_none_or(|f| b.o.contains_key(f));
+        if let Some(o) = Block::OLD.iter().find(|o| o.was == b.kind && had(o.field)) {
+            let say = format!(
+                "a `{}` block: write {}; `{}` is gone in {}.0",
+                o.was, o.write, o.was, o.gone
+            );
+            out.push(RULE.saw(&b.at, say));
+        }
+    }
+}

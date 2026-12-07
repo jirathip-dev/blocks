@@ -1,5 +1,5 @@
 import type { Append } from "../../core/kind/prose.ts";
-import type { CellAlign, Part, Prose, Span } from "../../gen/types.ts";
+import type { CellAlign, Part, Span, Text as TextBlock } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
@@ -78,8 +78,8 @@ function part(p: Part, key = "", c?: Ctx): HTMLElement {
   }
 }
 
-export function prose(b: Prose, c: Ctx): HTMLElement {
-  const e = h("div", "prose", ...b.parts.map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c)));
+export function prose(b: TextBlock, c: Ctx): HTMLElement {
+  const e = h("div", "prose", ...(b.parts ?? []).map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c)));
   if (b.streaming) e.setAttribute("aria-busy", "true");
   return e;
 }

@@ -153,7 +153,7 @@ extension JSONValue {
         case .append(let a):
             var grew = true
             let found = edit(a.id) { old in
-                guard old.type == "prose", let new = old.grown(a) else {
+                guard old.type == "prose" || old.type == "text", old["parts"] != nil, let new = old.grown(a) else {
                     grew = false
                     return old
                 }

@@ -686,7 +686,8 @@
           "type": "object"
         },
         {
-          "$ref": "#/$defs/Prose",
+          "$ref": "#/$defs/Text",
+          "description": "The text kind's parts under their older name: write `text` with the same `parts`.",
           "properties": {
             "type": {
               "const": "prose",
@@ -6658,44 +6659,6 @@
       ],
       "type": "object"
     },
-    "Prose": {
-      "additionalProperties": true,
-      "description": "Text as a tree of headings, paragraphs, lists, quotes, code and tables.",
-      "properties": {
-        "id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "parts": {
-          "items": {
-            "$ref": "#/$defs/Part"
-          },
-          "type": "array"
-        },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "streaming": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "parts"
-      ],
-      "type": "object"
-    },
     "Queued": {
       "description": "A message queued for the turn's end.",
       "properties": {
@@ -9755,7 +9718,7 @@
     },
     "Text": {
       "additionalProperties": true,
-      "description": "Text: markdown, or a plain styled line.",
+      "description": "Text: short markdown, a tree of parts, or a plain styled line.",
       "properties": {
         "center": {
           "type": [
@@ -9781,6 +9744,15 @@
             "null"
           ]
         },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -9794,6 +9766,12 @@
         "size": {
           "type": [
             "number",
+            "null"
+          ]
+        },
+        "streaming": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -10934,7 +10912,7 @@
       "type": "object"
     }
   },
-  "$id": "https://github.com/jirathip-dev/blocks/schema/v2",
+  "$id": "https://github.com/jirathip-dev/blocks/schema/v3",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One key's change: ops that apply only on rev `from`, or with no `from` the whole screen.",
   "properties": {

@@ -1,4 +1,4 @@
-public let blocksSchemaVersion = 2
+public let blocksSchemaVersion = 3
 
 public struct Frame: Codable, Equatable, Sendable {
     public var from: UInt64?
@@ -180,7 +180,7 @@ public enum Block: Codable, Equatable, Sendable {
     case diagram(Diagram)
     case composer(Composer)
     case lines(Lines)
-    case prose(Prose)
+    case prose(Text)
     case hero(Hero)
     case media(Media)
     case nav(Nav)
@@ -233,7 +233,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "diagram": self = try (try? Diagram(from: decoder)).map(Self.diagram) ?? .appBlock(JSONValue(from: decoder))
         case "composer": self = try (try? Composer(from: decoder)).map(Self.composer) ?? .appBlock(JSONValue(from: decoder))
         case "lines": self = try (try? Lines(from: decoder)).map(Self.lines) ?? .appBlock(JSONValue(from: decoder))
-        case "prose": self = try (try? Prose(from: decoder)).map(Self.prose) ?? .appBlock(JSONValue(from: decoder))
+        case "prose": self = try (try? Text(from: decoder)).map(Self.prose) ?? .appBlock(JSONValue(from: decoder))
         case "hero": self = try (try? Hero(from: decoder)).map(Self.hero) ?? .appBlock(JSONValue(from: decoder))
         case "media": self = try (try? Media(from: decoder)).map(Self.media) ?? .appBlock(JSONValue(from: decoder))
         case "nav": self = try (try? Nav(from: decoder)).map(Self.nav) ?? .appBlock(JSONValue(from: decoder))
@@ -2675,20 +2675,6 @@ public struct PointMove: Codable, Equatable, Sendable {
     }
 }
 
-public struct Prose: Codable, Equatable, Sendable {
-    public var id: String?
-    public var parts: [Part]
-    public var show: Expr?
-    public var streaming: Bool?
-
-    public init(id: String? = nil, parts: [Part], show: Expr? = nil, streaming: Bool? = nil) {
-        self.id = id
-        self.parts = parts
-        self.show = show
-        self.streaming = streaming
-    }
-}
-
 public struct Queued: Codable, Equatable, Sendable {
     public var q: UInt64
     public var text: String
@@ -3916,8 +3902,10 @@ public struct Text: Codable, Equatable, Sendable {
     public var font: String?
     public var id: String?
     public var markdown: String?
+    public var parts: [Part]?
     public var show: Expr?
     public var size: Double?
+    public var streaming: Bool?
     public var style: TextStyle?
     public var text: String?
     public var tone: Tone?
@@ -3925,13 +3913,15 @@ public struct Text: Codable, Equatable, Sendable {
     public var until: String?
     public var weight: String?
 
-    public init(center: Bool? = nil, font: String? = nil, id: String? = nil, markdown: String? = nil, show: Expr? = nil, size: Double? = nil, style: TextStyle? = nil, text: String? = nil, tone: Tone? = nil, top: Double? = nil, until: String? = nil, weight: String? = nil) {
+    public init(center: Bool? = nil, font: String? = nil, id: String? = nil, markdown: String? = nil, parts: [Part]? = nil, show: Expr? = nil, size: Double? = nil, streaming: Bool? = nil, style: TextStyle? = nil, text: String? = nil, tone: Tone? = nil, top: Double? = nil, until: String? = nil, weight: String? = nil) {
         self.center = center
         self.font = font
         self.id = id
         self.markdown = markdown
+        self.parts = parts
         self.show = show
         self.size = size
+        self.streaming = streaming
         self.style = style
         self.text = text
         self.tone = tone

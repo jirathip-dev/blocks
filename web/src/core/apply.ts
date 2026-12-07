@@ -49,7 +49,7 @@ function grows(root: Rec, op: Extract<Op, { op: "append" | "points" | "paint" }>
   if (!t) return false;
   if (op.op === "paint") return isTerminal(t) && paint(t, op);
   if (op.op === "append") {
-    const parts = t["type"] === "prose" && Array.isArray(t["parts"]) ? grow(t["parts"], op) : undefined;
+    const parts = (t["type"] === "text" || t["type"] === "prose") && Array.isArray(t["parts"]) ? grow(t["parts"], op) : undefined;
     if (parts) t["parts"] = parts;
     return parts !== undefined;
   }

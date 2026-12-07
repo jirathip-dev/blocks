@@ -7,7 +7,7 @@
   "time": "14:32",
   "blocks": [
     {
-      "type": "prose",
+      "type": "text",
       "id": "chat-a",
       "parts": [
         {
@@ -29,7 +29,7 @@
       "body": "use std::fmt;"
     },
     {
-      "type": "prose",
+      "type": "text",
       "id": "chat-b",
       "parts": [],
       "streaming": true

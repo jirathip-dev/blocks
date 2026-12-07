@@ -249,3 +249,29 @@ macro_rules! fit {
 macro_rules! listed {
     ($($at:literal: $(#[$a:meta])* $v:ident($t:ty) = $name:literal),+ $(,)?) => {};
 }
+
+macro_rules! old {
+    ($was:literal => $write:literal, gone: $gone:literal) => {};
+}
+
+macro_rules! olds {
+    ($($m:ident { $v:ident = $was:literal => $write:literal, $gone:literal })*) => {
+        impl Block {
+            /// The old names, from each kind file's `old!` line.
+            pub const OLD: &[$crate::kind::Old] = &[$($crate::kind::Old { was: $was, field: None, write: $write, gone: $gone }),*];
+
+            /// The block under today's names: an old one as the kind that took it; any other as it is.
+            #[must_use]
+            pub fn current(self) -> Block {
+                match self {
+                    $(Self::$v(b) => $m::current(b),)*
+                    b => b,
+                }
+            }
+
+            pub(crate) fn before(o: &mut Fields) {
+                $($m::before(o);)*
+            }
+        }
+    };
+}

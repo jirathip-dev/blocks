@@ -7,10 +7,10 @@
   "name": "Scout",
   "children": [
     {
-      "kind": "prose",
+      "kind": "text",
       "id": "chat-a",
       "variant": null,
-      "drawn": "fallback",
+      "drawn": "native",
       "role": "group",
       "name": "chat-a",
       "children": []
@@ -25,10 +25,10 @@
       "children": []
     },
     {
-      "kind": "prose",
+      "kind": "text",
       "id": "chat-b",
       "variant": null,
-      "drawn": "fallback",
+      "drawn": "native",
       "role": "group",
       "name": "chat-b",
       "children": []

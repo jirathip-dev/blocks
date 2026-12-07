@@ -84,7 +84,7 @@ fn scheme_card(root: &Path, screen: &Value, css: &str, name: &str) {
     let text = serde_json::to_string(card).unwrap();
     assert!(text.contains(&format!("`{name}.json`")), "{name}: no file name");
     let strip = block(card, &format!("strip-{id}")).unwrap_or_else(|| panic!("{name}: no swatch"));
-    assert_eq!(strip["type"], "prose", "{name}: the colour strip is not plain text");
+    assert_eq!(strip["type"], "text", "{name}: the colour strip is not plain text");
     assert_eq!(
         block(card, &format!("wear-{name}")).unwrap()["tap"]["sheet"],
         format!("wear:{id}")

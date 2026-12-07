@@ -1100,6 +1100,29 @@
       "type": "text"
     },
     {
+      "id": "parts",
+      "parts": [
+        {
+          "level": 2,
+          "part": "heading",
+          "spans": [
+            {
+              "text": "Release notes"
+            }
+          ]
+        },
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Text takes a tree of parts."
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    },
+    {
       "fallback": {
         "title": "images"
       },
@@ -2682,9 +2705,6 @@
       "avatar": "media/sample.svg",
       "blocks": [
         {
-          "fallback": {
-            "title": "prose"
-          },
           "id": "chat-a",
           "parts": [
             {
@@ -2696,7 +2716,7 @@
               ]
             }
           ],
-          "type": "prose"
+          "type": "text"
         },
         {
           "body": "use std::fmt;",
@@ -2710,13 +2730,10 @@
           "type": "tool"
         },
         {
-          "fallback": {
-            "title": "prose"
-          },
           "id": "chat-b",
           "parts": [],
           "streaming": true,
-          "type": "prose"
+          "type": "text"
         }
       ],
       "fallback": {

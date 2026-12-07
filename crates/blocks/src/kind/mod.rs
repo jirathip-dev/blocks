@@ -31,6 +31,15 @@ wire! {
     }
 }
 
+/// A name or a field that still reads and draws, and what to write instead.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Old {
+    pub was: &'static str,
+    pub field: Option<&'static str>,
+    pub write: &'static str,
+    pub gone: u8,
+}
+
 fn app_kind<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
     let kind = String::deserialize(d)?;
     if Block::KINDS.contains(&kind.as_str()) {

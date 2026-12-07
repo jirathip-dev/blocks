@@ -2455,7 +2455,7 @@ var kinds = {
   "nav": "Nav",
   "pages": "Pages",
   "plot": "Plot",
-  "prose": "Prose",
+  "prose": "Text",
   "row": "Row",
   "run": "Run",
   "scene": "Scene",
@@ -2749,7 +2749,7 @@ function part2(p) {
   }
 }
 function prose({ b, hooks: hooks4 }) {
-  return h("div", "prose", { ...hooks4, ...b.streaming ? { "aria-busy": "true" } : null }, ...b.parts.map(part2));
+  return h("div", "prose", { ...hooks4, ...b.streaming ? { "aria-busy": "true" } : null }, ...(b.parts ?? []).map(part2));
 }
 
 // react/src/kinds/row.ts
@@ -4066,6 +4066,7 @@ function typing3(b, box, push, refit) {
 import { useContext as useContext27 } from "react";
 function text3({ b, hooks: hooks4 }) {
   const cx = useContext27(Cx);
+  if (b.parts) return prose({ b, hooks: hooks4 });
   return h("div", "txt", { ...hooks4, "data-md": b.markdown ?? "" }, ...md(b.markdown, cx.screen.startsWith("thread-")));
 }
 

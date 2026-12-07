@@ -3,7 +3,7 @@ use std::path::Path;
 
 use blocks::site::Look;
 use blocks::theme::{Mode, PerMode, Scheme, Style};
-use blocks::{Block, Button, ButtonStyle, List, Media, Part, Prose, Tap};
+use blocks::{Block, Button, ButtonStyle, List, Media, Part, Tap, Text};
 use serde_json::Value;
 
 use crate::pages::SWATCHES;
@@ -194,7 +194,7 @@ fn card(s: &Sample) -> Block {
         label,
         vec![
             text(&format!("{id}-is"), &format!("`{}.json` · {mode}", s.name)),
-            b!(Prose(Prose::new(vec![strip]).id(format!("strip-{id}")))),
+            b!(Text(Text::new().parts(vec![strip]).id(format!("strip-{id}")))),
             button(
                 &format!("wear-{}", s.name),
                 "wear it",
@@ -212,7 +212,7 @@ fn card(s: &Sample) -> Block {
 }
 
 fn title(id: &str, words: &str) -> Block {
-    b!(Prose(Prose::new(vec![heading(words)]).id(id)))
+    b!(Text(Text::new().parts(vec![heading(words)]).id(id)))
 }
 
 fn word(theme: &Value, state: &str) -> Option<String> {

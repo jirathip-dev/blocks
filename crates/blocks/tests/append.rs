@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use blocks::{apply, diff, Block, Message, Op, Part, Prose, Role, Section};
+use blocks::{apply, diff, Block, Message, Op, Part, Role, Section, Text};
 use serde_json::{json, Value};
 
 fn cases(dir: &str) -> Vec<(String, Value)> {
@@ -22,7 +22,7 @@ fn cases(dir: &str) -> Vec<(String, Value)> {
 }
 
 fn prose(id: &str, parts: Vec<Part>) -> Block {
-    Block::Prose(Box::new(Prose::new(parts).id(id)))
+    Block::Text(Box::new(Text::new().parts(parts).id(id)))
 }
 
 fn thread(blocks: Vec<Block>) -> Block {
@@ -68,7 +68,7 @@ fn read_gives_every_fixture_its_parts() {
     assert!(all.len() >= 10);
     for (name, case) in all {
         let want: Vec<Part> = serde_json::from_value(case["parts"].clone()).unwrap();
-        assert_eq!(Prose::read(case["markdown"].as_str().unwrap()), want, "{name}");
+        assert_eq!(Text::read(case["markdown"].as_str().unwrap()), want, "{name}");
     }
 }
 
@@ -76,12 +76,8 @@ const REPLY: &str = "I will read the **two files** first, then run `cargo test`.
 - patch.rs\n- diff.rs\n\n```rust\nfn grow() {\n    todo();\n}\n```\n\nAll [green](https://ci.dev).";
 
 fn streamed(upto: &str, writing: bool) -> Block {
-    let p = Prose::new(Prose::read(upto)).id("t7-a");
-    thread(vec![Block::Prose(Box::new(if writing {
-        p.streaming(true)
-    } else {
-        p
-    }))])
+    let p = Text::new().parts(Text::read(upto)).id("t7-a");
+    thread(vec![Block::Text(Box::new(if writing { p.streaming(true) } else { p }))])
 }
 
 #[test]
@@ -118,7 +114,7 @@ fn diff_streams_a_reply_as_appends_that_carry_only_what_changed() {
             assert!(size < 300, "at {at}: a {size}-byte op");
             sent += size;
         }
-        merged += serde_json::to_string(&Prose::read(&REPLY[..at])).unwrap().len();
+        merged += serde_json::to_string(&Text::read(&REPLY[..at])).unwrap().len();
         was = now;
     }
     assert!(texts > 20, "{texts} text appends");
@@ -143,12 +139,12 @@ fn a_streamed_table_and_nested_list_grow_in_place() {
     let mut cell_texts = 0;
     for at in cuts {
         let now = streamed(&GFM[..at], true);
-        let before = Prose::read(&GFM[..at.saturating_sub(1)]).len();
+        let before = Text::read(&GFM[..at.saturating_sub(1)]).len();
         let ops = diff(&was, &now);
         let mut got = was.clone();
         apply(&mut got, &ops).unwrap();
         assert_eq!(got, now, "at {at}");
-        let last = Prose::read(&GFM[..at]).pop();
+        let last = Text::read(&GFM[..at]).pop();
         for op in &ops {
             match op {
                 Op::Append { keep: None, text, .. } => {
@@ -166,12 +162,12 @@ fn a_streamed_table_and_nested_list_grow_in_place() {
     let Some(Block::Message(m)) = s.blocks.first() else {
         panic!()
     };
-    let Some(Block::Prose(p)) = m.blocks.as_ref().unwrap().first() else {
+    let Some(Block::Text(p)) = m.blocks.as_ref().unwrap().first() else {
         panic!()
     };
     assert!(
         matches!(
-            p.parts.as_slice(),
+            p.parts.as_deref().unwrap(),
             [
                 Part::Para { .. },
                 Part::List { .. },
@@ -181,7 +177,7 @@ fn a_streamed_table_and_nested_list_grow_in_place() {
             ]
         ),
         "{:?}",
-        p.parts
+        p.parts.as_ref().unwrap()
     );
 }
 
@@ -195,8 +191,8 @@ fn diff_writes_text_alone_when_only_the_last_text_grew_and_merge_first() {
         vec![Part::Rule, Part::Para { spans }]
     };
     let old = thread(vec![prose("t7-a", p("I will"))]);
-    let grown = Prose::new(p("I will read")).id("t7-a").streaming(true);
-    let new = thread(vec![Block::Prose(Box::new(grown))]);
+    let grown = Text::new().parts(p("I will read")).id("t7-a").streaming(true);
+    let new = thread(vec![Block::Text(Box::new(grown))]);
     assert_eq!(
         serde_json::to_value(diff(&old, &new)).unwrap(),
         json!([
@@ -232,7 +228,7 @@ fn old_turns_an_append_into_a_merge_of_the_parts() {
     let Some(Block::Message(m)) = s.blocks.first() else {
         panic!()
     };
-    let Some(Block::Prose(p)) = m.blocks.as_ref().unwrap().first() else {
+    let Some(Block::Text(p)) = m.blocks.as_ref().unwrap().first() else {
         panic!()
     };
     assert_eq!(

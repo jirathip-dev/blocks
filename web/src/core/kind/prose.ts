@@ -9,7 +9,7 @@ const added = (spans: Span[] | undefined, text: string): Span[] | undefined => {
   return spans && end ? [...spans.slice(0, -1), { ...end, text: end.text + text }] : undefined;
 };
 
-/// Grows `parts` by an `append` as the crate's `Prose::grow` does: keep, then parts, then text on the last part; undefined when it does not fit.
+/// Grows `parts` by an `append` as the crate's `Text::grow` does: keep, then parts, then text on the last part; undefined when it does not fit.
 export function grow(parts: Part[], op: Append): Part[] | undefined {
   if (op.keep != null && op.keep > parts.length) return undefined;
   const out = [...parts.slice(0, op.keep ?? parts.length), ...structuredClone(op.parts ?? [])];

@@ -1,4 +1,4 @@
-export declare const schemaVersion = 2;
+export declare const schemaVersion = 3;
 export type Frame = {
     from?: number | null;
     k: string;
@@ -106,7 +106,7 @@ export type Block = ({
     type: "lines";
 } & Lines) | ({
     type: "prose";
-} & Prose) | ({
+} & Text) | ({
     type: "hero";
 } & Hero) | ({
     type: "media";
@@ -1018,12 +1018,6 @@ export type PointMove = {
     series: string;
     y: number;
 };
-export type Prose = {
-    id?: string | null;
-    parts: Part[];
-    show?: Expr | null;
-    streaming?: boolean | null;
-};
 export type Queued = {
     q: number;
     text: string;
@@ -1520,8 +1514,10 @@ export type Text = {
     font?: string | null;
     id?: string | null;
     markdown?: string | null;
+    parts?: Part[] | null;
     show?: Expr | null;
     size?: number | null;
+    streaming?: boolean | null;
     style?: TextStyle | null;
     text?: string | null;
     tone?: Tone | null;

@@ -30,7 +30,7 @@ export const kinds: Record<string, string> = {
   "nav": "Nav",
   "pages": "Pages",
   "plot": "Plot",
-  "prose": "Prose",
+  "prose": "Text",
   "row": "Row",
   "run": "Run",
   "scene": "Scene",
@@ -672,7 +672,7 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
-        "$ref": "#/$defs/Prose",
+        "$ref": "#/$defs/Text",
         "properties": {
           "type": {
             "const": "prose",
@@ -5725,43 +5725,6 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
-  "Prose": {
-    "additionalProperties": true,
-    "properties": {
-      "id": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "parts": {
-        "items": {
-          "$ref": "#/$defs/Part"
-        },
-        "type": "array"
-      },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "streaming": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      }
-    },
-    "required": [
-      "parts"
-    ],
-    "type": "object"
-  },
   "Queued": {
     "properties": {
       "q": {
@@ -8128,6 +8091,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "parts": {
+        "items": {
+          "$ref": "#/$defs/Part"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -8141,6 +8113,12 @@ export const defs: Record<string, Shape> = {
       "size": {
         "type": [
           "number",
+          "null"
+        ]
+      },
+      "streaming": {
+        "type": [
+          "boolean",
           "null"
         ]
       },

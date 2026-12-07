@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Block, Part, Prose, Span, Tap, Tool, ToolState};
+use crate::kind::{Block, Part, Span, Tap, Text, Tool, ToolState};
 
 listed! { 35: Message(Message) = "message" }
 
@@ -33,7 +33,7 @@ fn said(id: &str, text: &str) -> Block {
         text: text.into(),
         ..Span::default()
     }];
-    Block::Prose(Box::new(Prose::new(vec![Part::Para { spans }]).id(id)))
+    Block::Text(Box::new(Text::new().parts(vec![Part::Para { spans }]).id(id)))
 }
 
 pub(super) fn sample() -> Vec<Block> {
@@ -57,7 +57,7 @@ pub(super) fn sample() -> Vec<Block> {
             .blocks(vec![
                 said("chat-a", "Reading both files."),
                 Block::Tool(Box::new(read)),
-                Block::Prose(Box::new(Prose::new(vec![]).id("chat-b").streaming(true))),
+                Block::Text(Box::new(Text::new().parts(vec![]).id("chat-b").streaming(true))),
             ])
             .files(vec![
                 file("page.svg", false),

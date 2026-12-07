@@ -23,7 +23,7 @@ async function open({ js = true, page: doc = live, synced } = {}) {
     const q = r.request();
     const p = q.url().slice(BASE.length);
     if (!q.url().startsWith(BASE)) return r.abort();
-    if (synced && p.startsWith("stream?")) return r.fulfill({ body: `retry: 600000\nevent: hello\ndata: ${JSON.stringify({ v: 1, sid: "s1", epoch: "e1", keys: 16 })}\n\n`, contentType: "text/event-stream" });
+    if (synced && p.startsWith("stream?")) return r.fulfill({ body: `retry: 600000\nevent: hello\ndata: ${JSON.stringify({ v: 2, sid: "s1", epoch: "e1", keys: 16 })}\n\n`, contentType: "text/event-stream" });
     if (synced && p === "stream/s1") return syncs.push(JSON.parse(q.postData())), r.fulfill({ body: JSON.stringify({ keys: [synced] }), contentType: "application/json" });
     if (q.method() === "POST") {
       posts.push({ path: p, type: q.headers()["content-type"], body: q.postData() });
@@ -60,7 +60,7 @@ const OPENED = { "screen-menus": ["Settings", "Lights, reflectors and every lamp
 test("site and render give the same element per kind: tag, classes, hooks, role, name and text", async () => {
   const { page, close } = await open({ page: "<!doctype html><body>" });
   const kinds = readdirSync(at("../../fixtures/blocks/")).map((f) => f.replace(/\.json$/, ""));
-  strictEqual(kinds.length, 76);
+  strictEqual(kinds.length, JSON.parse(readFileSync(new URL("../../fixtures/built/every.json", import.meta.url), "utf8")).blocks.length);
   for (const k of kinds) {
     const [written, drawn] = await page.evaluate(
       async ([html, b]) => {

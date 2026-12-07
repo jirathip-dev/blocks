@@ -197,7 +197,7 @@ fn a_refusal_says_at_most_six_lines_and_its_plain_text_holds_no_action_or_link()
     assert!(say.starts_with("Not drawn: 8 problems."), "{say}");
     assert_eq!(say.lines().count(), 6);
     let plain = json!(no.plain("r"));
-    assert_eq!(plain["type"], "prose");
+    assert_eq!(plain["type"], "text");
     assert_eq!(plain["id"], "r.0");
     assert!(plain.to_string().contains("B6"));
     let text = "Pro is $10: see [the plans](https://plans.example/).";
@@ -205,6 +205,6 @@ fn a_refusal_says_at_most_six_lines_and_its_plain_text_holds_no_action_or_link()
     let plain = json!(no.plain("r"));
     let mut sends = vec![];
     sent(&plain, &mut sends);
-    assert_eq!(sends, [("type".to_string(), json!("prose"))]);
+    assert_eq!(sends, [("type".to_string(), json!("text"))]);
     assert!(plain.to_string().contains("the plans"));
 }

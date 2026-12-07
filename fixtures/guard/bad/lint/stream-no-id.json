@@ -9,7 +9,7 @@
       "name": "Scout",
       "blocks": [
         {
-          "type": "prose",
+          "type": "text",
           "id": "t1-a",
           "parts": [
             {

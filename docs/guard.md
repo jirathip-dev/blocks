@@ -115,11 +115,12 @@ than a fixture's baseline, `--tighten` may record that rule's findings once.
 
 ## Screen rules
 
-The full rule table, generated, is the skill's `rules.md` (`blocks skill`). The navigation and menu rules:
+The full rule table, generated, is the skill's `rules.md` (`blocks skill`). The navigation, menu and old-name rules:
 
 | Rule | When | Fix |
 |---|---|---|
 | `lint/nav-depth` | a 3rd navigation level: a `nav` or `sidebar` (the kinds that count) in the panel beside another, itself beside a third, such as `sidebar > nav > nav`; 2 levels pass | keep 2 levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open` |
+| `lint/old-kind` | a block under a kind's older name, such as `prose`: it still reads and draws until the version that retires it (a warning) | write the kind the finding names, such as `text` with the same `parts` |
 | `lint/menu-nested` | a menu entry with a menu of its own: an entry of a row's or card's `menu`, or of a screen action's, a swipe act's or a row button's `menu`, that has a `menu` (a menu opens one level deep) | list its entries in the one menu, or open a sheet with `tap.sheet` |
 
 ## In CI

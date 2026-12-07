@@ -20,7 +20,6 @@ swift adds run button-label
 swift adds scene surface
 swift adds scene tint
 swift adds screen mark
-swift adds screen surface
 swift adds screen tint
 swift adds secret button-label
 swift adds steps surface

@@ -1,8 +1,9 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::Block;
+use crate::kind::{Block, Fields, Text};
 
-listed! { 23: Prose(Prose) = "prose" }
+listed! { 23: #[doc = "The text kind's parts under their older name: write `text` with the same `parts`."] Prose(Text) = "prose" }
+old! { "prose" => "`text` with the same `parts`", gone: 4 }
 
 wire! {
     /// A run of text and how it is set.
@@ -64,17 +65,8 @@ pub enum Part {
     },
 }
 
-kind! {
-    /// Text as a tree of headings, paragraphs, lists, quotes, code and tables.
-    pub struct Prose {
-        id: Option<String>,
-        parts: Vec<Part>,
-        streaming: Option<bool>,
-    }
-}
-
 impl Part {
-    fn tail(&mut self) -> Option<&mut String> {
+    pub(super) fn tail(&mut self) -> Option<&mut String> {
         match self {
             Self::Heading { spans, .. } | Self::Para { spans } | Self::Quote { spans } => {
                 spans.last_mut().map(|s| &mut s.text)
@@ -91,26 +83,14 @@ impl Part {
     }
 }
 
-impl Prose {
-    /// The parts of GitHub-flavored `markdown`: headings, paragraphs, nested and task lists, quotes, fenced code, rules, tables; bold, italic, strikethrough, code, links, autolinks and images.
-    #[must_use]
-    pub fn read(markdown: &str) -> Vec<Part> {
-        crate::kind::read::read(markdown)
-    }
+pub(super) fn current(b: Box<Text>) -> Block {
+    Block::Text(b)
+}
 
-    pub(crate) fn grow(&mut self, keep: Option<usize>, parts: &[Part], text: &str) -> Result<(), String> {
-        if let Some(keep) = keep {
-            if keep > self.parts.len() {
-                return Err(format!("keep {keep} of {} parts", self.parts.len()));
-            }
-            self.parts.truncate(keep);
-        }
-        self.parts.extend_from_slice(parts);
-        if !text.is_empty() {
-            let last = self.parts.last_mut().and_then(Part::tail);
-            last.ok_or("no text to add to")?.push_str(text);
-        }
-        Ok(())
+pub(super) fn before(o: &mut Fields) {
+    if o.get("type").is_some_and(|t| t == "text") && o.get("parts").is_some_and(serde_json::Value::is_array) {
+        o.retain(|k, _| ["id", "parts", "streaming", "show"].contains(&k.as_str()));
+        o.insert("type".into(), "prose".into());
     }
 }
 
@@ -122,7 +102,7 @@ fn span(text: &str) -> Span {
 }
 
 pub(super) fn sample() -> Vec<Block> {
-    let prose = Prose::new(vec![
+    let prose = Text::new().parts(vec![
         Part::Heading {
             level: 2,
             spans: vec![span("Blocks")],
@@ -152,7 +132,7 @@ pub(super) fn sample() -> Vec<Block> {
         },
         Part::Rule,
     ]);
-    let gfm = Prose::new(Prose::read(GFM)).id("gfm");
+    let gfm = Text::new().parts(Text::read(GFM)).id("gfm");
     vec![Block::Prose(Box::new(prose.id("about"))), Block::Prose(Box::new(gfm))]
 }
 

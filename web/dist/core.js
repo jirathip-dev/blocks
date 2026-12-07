@@ -871,7 +871,7 @@ function grows(root, op) {
   if (!t) return false;
   if (op.op === "paint") return isTerminal(t) && paint(t, op);
   if (op.op === "append") {
-    const parts = t["type"] === "prose" && Array.isArray(t["parts"]) ? grow2(t["parts"], op) : void 0;
+    const parts = (t["type"] === "text" || t["type"] === "prose") && Array.isArray(t["parts"]) ? grow2(t["parts"], op) : void 0;
     if (parts) t["parts"] = parts;
     return parts !== void 0;
   }
@@ -1130,7 +1130,7 @@ var kinds = {
   "nav": "Nav",
   "pages": "Pages",
   "plot": "Plot",
-  "prose": "Prose",
+  "prose": "Text",
   "row": "Row",
   "run": "Run",
   "scene": "Scene",
@@ -1771,7 +1771,7 @@ var defs = {
         "type": "object"
       },
       {
-        "$ref": "#/$defs/Prose",
+        "$ref": "#/$defs/Text",
         "properties": {
           "type": {
             "const": "prose",
@@ -6824,43 +6824,6 @@ var defs = {
     ],
     "type": "object"
   },
-  "Prose": {
-    "additionalProperties": true,
-    "properties": {
-      "id": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "parts": {
-        "items": {
-          "$ref": "#/$defs/Part"
-        },
-        "type": "array"
-      },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "streaming": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      }
-    },
-    "required": [
-      "parts"
-    ],
-    "type": "object"
-  },
   "Queued": {
     "properties": {
       "q": {
@@ -9227,6 +9190,15 @@ var defs = {
           "null"
         ]
       },
+      "parts": {
+        "items": {
+          "$ref": "#/$defs/Part"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -9240,6 +9212,12 @@ var defs = {
       "size": {
         "type": [
           "number",
+          "null"
+        ]
+      },
+      "streaming": {
+        "type": [
+          "boolean",
           "null"
         ]
       },

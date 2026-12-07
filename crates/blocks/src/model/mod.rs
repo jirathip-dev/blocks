@@ -9,7 +9,7 @@ use serde_json::{Map, Value};
 use crate::built::Built;
 use crate::catalog::Catalog;
 use crate::guard::{self, Severity};
-use crate::kind::{Block, Fields, Part, Prose};
+use crate::kind::{Block, Fields, Part, Text};
 use crate::wire::Action;
 
 pub use prompt::prompt;
@@ -105,9 +105,9 @@ impl Refusal {
         out.join("\n")
     }
 
-    /// What the reply said, as one prose block of plain lines: no action, no link, no file.
+    /// What the reply said, as one text of plain lines: no action, no link, no file.
     pub fn plain(&self, prefix: &str) -> Block {
-        let mut parts = Prose::read(&self.lines.join("\n\n"));
+        let mut parts = Text::read(&self.lines.join("\n\n"));
         for p in &mut parts {
             let spans: Vec<_> = match p {
                 Part::Heading { spans, .. } | Part::Para { spans } | Part::Quote { spans } => vec![spans],
@@ -120,7 +120,7 @@ impl Refusal {
                 .flatten()
                 .for_each(|s| (s.link, s.image) = (None, None));
         }
-        Block::Prose(Box::new(Prose::new(parts).id(format!("{prefix}.0"))))
+        Block::Text(Box::new(Text::new().parts(parts).id(format!("{prefix}.0"))))
     }
 }
 
@@ -144,7 +144,7 @@ fn parts(v: &mut Value) {
         Value::Object(o) => {
             let md = o.get("markdown").and_then(Value::as_str);
             if let Some(md) = md.filter(|_| o.get("type").is_some_and(|t| t == "prose")) {
-                let parts = serde_json::to_value(Prose::read(md)).unwrap_or_default();
+                let parts = serde_json::to_value(Text::read(md)).unwrap_or_default();
                 drop(o.remove("markdown"));
                 o.insert("parts".into(), parts);
             }
@@ -203,7 +203,9 @@ fn check(m: &mend::Mender, raw: Vec<Value>) -> (Vec<Wrong>, Vec<Wrong>) {
     screen.insert("blocks".into(), Value::Array(raw));
     let (mut errors, mut warned) = (vec![], vec![]);
     for s in guard::lint_in(&Built::new(Value::Object(screen)), m.catalog) {
-        let Some(r) = guard::rule(&s.rule) else { continue };
+        let Some(r) = guard::rule(&s.rule).filter(|r| r.id != mend::OLD_KIND) else {
+            continue;
+        };
         let id = s.at.rsplit('/').next().and_then(|l| l.split_once('#'));
         let (at, kind) = id.and_then(|(_, id)| m.places.get(id)).cloned().unwrap_or_default();
         let say = match s.detail.as_str() {
@@ -288,7 +290,7 @@ pub fn read(catalog: &Catalog, prefix: &str, text: &str) -> Result<Fit, Refusal>
         return Err(refuse("read/kept", say, cut, said));
     }
     Ok(Fit {
-        blocks,
+        blocks: blocks.into_iter().map(Block::current).collect(),
         mends,
         warned,
         cut,
