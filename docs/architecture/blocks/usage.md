@@ -154,9 +154,18 @@ SlotView(layout.resolved(for: size)) { component in  // a node whose type is coo
     CooeeComponent(component, store: store)
 }
 
-var mirror = Mirror()                                // the same rules as the crate's `Mirror` and the page's stream.ts
+var mirror = Replica()                              // the same rules as the crate's `Mirror` and the page's stream.ts
 switch mirror.frame(frame) { case .patched, .replaced: draw(); case .old: break; case .gap: reopen(frame.k) }
+
+var saved = SavedScreens()                           // cache-first launch: kept screens and their rev, in Caches
+saved.keep("queue")                                  // the one opt-in line per screen; chat, with private text, has none
+mirror.open("queue"); saved.restore(into: &mirror)   // draw mirror.screen("queue") now, then sync mirror.have
+try saved.save(mirror)                               // after a sync or frame: writes the kept screens, never another
 ```
+
+A launch draws each kept screen from disk at once and opens the stream holding its rev, so the server answers with
+nothing, the ops since, or the whole screen. A saved screen from another wire version, or whose blocks no longer
+decode as their kind, is deleted and never drawn; a server with a new epoch sends the screen whole.
 
 `poster` comes from the slot, never from JSON: a `secret`, `run`, `confirm` or `permissions` card with no poster
 draws the red `source unknown` line, as cooee's `CardBlock` does today.

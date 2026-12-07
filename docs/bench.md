@@ -96,6 +96,20 @@ Phone:
 `crates/blocks/tests/perf.rs` prints blocks' cold and warm first paint on both profiles from `docs/bench-blocks.json`
 as tracked numbers: they never fail the perf gate.
 
+## BlocksUI launch to first row
+
+`swift/Tests/BlocksTests/LaunchTests.swift` prints these as tracked numbers on every `swift test`: they never fail a
+gate. Each run starts a fresh `Replica`, restores from `SavedScreens` and draws the same 200-row screen with
+`Snapshot` until row `r0` is in the tree. Cold has no saved screen and waits for `hello` and the sync answer; warm
+draws the saved screen before the stream answers. Normal is loopback with no wait. Throttled models the phone
+profile: two 150 ms round trips plus the answer's bytes at 1.6 Mbps for cold, and the measured CPU time times 4.
+The draw is the headless snapshot (tree and PNG included), so it dominates and runs vary by ±30%.
+
+| launch to first row (median of 3, 2026-12-07) | cold | warm |
+|---|---|---|
+| normal (ms) | 441.6 | 342.4 |
+| throttled (ms) | 1878.6 | 1794.9 |
+
 ## Where blocks wins
 
 - **Bytes per update**: 93 bytes for one changed row, against 13.5 KB for React and 44 KB for topcoat. Only the
