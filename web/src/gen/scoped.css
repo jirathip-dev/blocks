@@ -1207,7 +1207,10 @@ img.sdi{height:var(--icon);object-fit:contain}
 .tmx{flex:none;width:calc(var(--n) * var(--day))}
 .tmm{display:flex;height:24px}
 .tmm>span{flex:none;box-sizing:border-box;width:calc(var(--k) * var(--day));padding-left:var(--s2);border-left:1px solid var(--edge);line-height:24px;font-size:var(--fs-meta);white-space:nowrap;overflow:clip}
-.tmm>span>b{position:sticky;left:calc(var(--lab) + var(--s2));display:inline-block;font-weight:600}
+.tmm>span>b{position:sticky;left:calc(var(--lab) + var(--s2));display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;max-width:100%;font-weight:600}
+.tmm>span>b>s{grid-area:1/1;display:flex;flex-wrap:wrap;align-content:start;text-decoration:none}
+.tmm>span>b>s:before{content:"\200b"}
+.tmm>span>b>s>i{font-style:normal;background:var(--card)}
 .tmd{display:flex;height:32px;border-top:1px solid var(--line)}
 .tmd>span{flex:none;box-sizing:border-box;width:var(--day);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-meta);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tmd>span>i{font-style:normal;color:var(--mute)}

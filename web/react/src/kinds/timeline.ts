@@ -10,7 +10,7 @@ const MONTH = ["January", "February", "March", "April", "May", "June", "July", "
 const STEPS = [48, 32, 24, 16, 8, 4];
 const WD = "SMTWTFS";
 
-type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; px: number | null; live: boolean; lane: () => number };
+type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; lane: () => number };
 type Ref = RefObject<HTMLElement | null>;
 type Wired = Driven & { tap: (t: Tap) => void };
 type Wire = (c: Wired) => void;
@@ -18,6 +18,11 @@ type Wire = (c: Wired) => void;
 const ref = (): Ref => ({ current: null });
 const vars = (v: Record<string, number | string>) => ({ style: Object.fromEntries(Object.entries(v).map(([k, n]) => [`--${k}`, n])) });
 const clip = (a: number, b: number, x: Axis) => ({ o: Math.max(a, x.f) - x.f, d: Math.min(b, x.t) - Math.max(a, x.f) + 1 });
+const label = (month: number, year: number) => {
+  const full = MONTH[month] ?? "";
+  const forms = [full.slice(0, 3), `${full.slice(0, 3)} ${year}`, `${full} ${year}`];
+  return h("b", "", null, ...forms.map((t, i) => h("s", "", i < 2 ? { "aria-hidden": "true" } : null, h("i", "", null, t))));
+};
 const isSpan = (v: unknown): v is DaySpan => typeof v === "object" && v !== null && "start" in v && "end" in v;
 
 function axis(x: Axis, off: Set<number>): ReactNode {
@@ -27,8 +32,7 @@ function axis(x: Axis, off: Set<number>): ReactNode {
     const { month, year } = parts(d);
     let k = 0;
     while (d + k <= x.t && parts(d + k).month === month) k++;
-    const name = x.z === 3 && x.px !== null && k * x.px < 90 ? (MONTH[month] ?? "").slice(0, 3) : (MONTH[month] ?? "");
-    mo.push(h("span", "", vars({ k }), h("b", "", null, `${name} ${year}`)));
+    mo.push(h("span", "", vars({ k }), label(month, year)));
     d += k;
   }
   for (let d = x.f; d <= x.t; d++) {
@@ -180,7 +184,7 @@ export function timeline({ b, hooks }: V<Timeline>) {
   const [f, t] = [day(b.from), day(b.to)];
   const on = b.move != null || b.stretch != null || b.draw != null;
   const z = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
-  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, px, live: on, lane: () => grid.current?.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
+  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid.current?.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
   const k = JSON.stringify([b, px]);
   const wires: Wire[] = [];
   useLayoutEffect(() => (root.current ? rove(root.current) : undefined), []);

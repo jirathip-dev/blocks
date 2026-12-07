@@ -499,7 +499,7 @@ function useCx(p, screen2) {
     asking?.done(ok);
     setAsking(null);
   };
-  const button3 = (label2, ok, cls = "") => h("button", cls, { type: "button", onClick: () => end(ok) }, h("span", "", null, label2));
+  const button3 = (label3, ok, cls = "") => h("button", cls, { type: "button", onClick: () => end(ok) }, h("span", "", null, label3));
   const ask = asking ? h("div", "b-confirm", { role: "dialog" }, h("p", "", null, h("b", "", null, asking.c.title)), asking.c.message ? h("p", "m", null, asking.c.message) : null, h("div", "bar", null, button3("cancel", false), button3(asking.c.ok ?? "ok", true, asking.c.destructive ? "bad" : ""))) : null;
   return { cx, ask };
 }
@@ -517,9 +517,9 @@ var sends = (t, action) => {
 };
 var out = (url2) => ({ href: url2, target: "_blank", rel: "noopener" });
 var press = (go2) => ({ role: "button", tabIndex: 0, onClick: go2, onKeyDown: (e) => e.key === "Enter" && go2() });
-var btn = (label2, cls, url2, action, attrs, off = false, part3 = "") => {
+var btn = (label3, cls, url2, action, attrs, off = false, part3 = "") => {
   const own3 = { "data-action": typeof action === "string" && action ? action : void 0, ...attrs };
-  const span2 = h("span", part3, null, String(label2 ?? ""));
+  const span2 = h("span", part3, null, String(label3 ?? ""));
   return url2 ? h("a", `btn ${cls}`, { ...own3, ...out(url2) }, span2) : h("button", cls, { type: "button", ...own3, disabled: off || void 0 }, span2);
 };
 var act = (a, cls, cx, url2, go2) => {
@@ -620,12 +620,12 @@ function choice({ b, hooks: hooks4 }) {
     const url2 = urlOf(o.tap);
     const go2 = () => o.tap ? cx.tap(o.tap) : void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm });
     const on = o.value === b.selected;
-    const label2 = h("span", on ? "as-picked-label" : "", null, `${o.label}${o.value === b.recommended ? " \xB7 recommended" : ""}`);
+    const label3 = h("span", on ? "as-picked-label" : "", null, `${o.label}${o.value === b.recommended ? " \xB7 recommended" : ""}`);
     const pressed2 = b.selected == null ? void 0 : String(on);
     const cls = on ? "pick on as-tint" : "pick";
     const face2 = tiled ? pic(o.src) : null;
-    if (url2) return h("a", `btn ${cls}`, { key: o.value, "aria-pressed": pressed2, ...out(url2) }, face2, label2);
-    return h("button", cls, { key: o.value, type: "button", name: "choice", "data-action": sends(o.tap, b.action) || void 0, "aria-pressed": pressed2, onClick: go2 }, face2, label2);
+    if (url2) return h("a", `btn ${cls}`, { key: o.value, "aria-pressed": pressed2, ...out(url2) }, face2, label3);
+    return h("button", cls, { key: o.value, type: "button", name: "choice", "data-action": sends(o.tap, b.action) || void 0, "aria-pressed": pressed2, onClick: go2 }, face2, label3);
   });
   const other = b.other;
   const submit = (e) => {
@@ -959,23 +959,23 @@ function Upload({ x: field2, c, attrs }) {
     changed(next.rows);
     next.send.forEach(go2);
   };
-  const label2 = x.label ?? x.name;
+  const label3 = x.label ?? x.name;
   const choice2 = pick(x, rows2, w);
   const tip = hint(x, w, !!c.file);
   const off = !c.file;
   const shot = rows2.some((r) => r.state !== "refused");
-  const camera = photo ? !shot && btn(w("camera"), "fpb", void 0, void 0, { "aria-label": `${w("camera")}: ${label2}`, onClick: () => open2(true) }, off) : x.capture && btn(w("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off);
+  const camera = photo ? !shot && btn(w("camera"), "fpb", void 0, void 0, { "aria-label": `${w("camera")}: ${label3}`, onClick: () => open2(true) }, off) : x.capture && btn(w("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off);
   const retake = (r) => photo && r.state !== "refused" ? [btn(w("retake"), "", void 0, void 0, { "aria-label": `${w("retake")} ${r.name}`, onClick: () => open2(true) }, off)] : [];
   const fub = h(
     "div",
     "fub",
     null,
     camera || null,
-    photo ? null : btn(choice2, "", void 0, void 0, { "aria-label": `${choice2}: ${label2}`, onClick: () => open2(false) }, off),
+    photo ? null : btn(choice2, "", void 0, void 0, { "aria-label": `${choice2}: ${label3}`, onClick: () => open2(false) }, off),
     tip ? h("span", "fuh", null, tip) : null,
     h("input", "", { ref: input3, type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []), capture: photo ? "environment" : void 0, "aria-hidden": "true", onChange: take })
   );
-  const named4 = { role: "group", "data-field": x.name, "aria-label": fill(w("files"), { label: label2, n: rows2.filter((r) => r.state !== "refused").length }), "aria-invalid": attrs["aria-invalid"] };
+  const named4 = { role: "group", "data-field": x.name, "aria-label": fill(w("files"), { label: label3, n: rows2.filter((r) => r.state !== "refused").length }), "aria-invalid": attrs["aria-invalid"] };
   return h("div", photo ? "fu fp" : "fu", named4, x.error ? h("span", "fe", null, x.error) : null, rows2.length ? h("ul", "fuf", null, ...rows2.map((r) => item(status(x, r, w), r, w, drop, go2, retake(r)))) : null, fub);
 }
 var upload2 = {
@@ -988,7 +988,7 @@ var upload2 = {
 
 // react/src/fields/scan.ts
 function Scan({ x, c, attrs }) {
-  const w = (k) => word(c, k), label2 = x.label ?? x.name, off = !c.file;
+  const w = (k) => word(c, k), label3 = x.label ?? x.name, off = !c.file;
   const [rows2, setRows] = useState7(() => scanHeld(x));
   const live3 = useRef5(rows2), kept2 = useRef5(void 0);
   const changed = (next) => {
@@ -1003,7 +1003,7 @@ function Scan({ x, c, attrs }) {
     changed([]);
   };
   const open2 = async (again2) => {
-    const out2 = await (await scanner()).scan({ label: label2, max: x.max ?? 20, w, pages: again2 ? kept2.current : void 0 });
+    const out2 = await (await scanner()).scan({ label: label3, max: x.max ?? 20, w, pages: again2 ? kept2.current : void 0 });
     if (!out2) return;
     live3.current.forEach((r2) => r2.stop?.abort());
     kept2.current = out2.pages;
@@ -1014,8 +1014,8 @@ function Scan({ x, c, attrs }) {
   const named4 = (k, name, f) => btn(w(k), "", void 0, void 0, { "aria-label": `${w(k)}: ${name}`, onClick: f }, off);
   const list4 = rows2.map((r) => item(scanLine(r, w), r, w, drop, go2, kept2.current ? [named4("editPages", r.name, () => open2(true))] : []));
   const again = rows2.length ? "rescan" : "scan";
-  const group2 = { role: "group", "data-field": x.name, "aria-label": label2, "aria-invalid": attrs["aria-invalid"] };
-  return h("div", "fu", group2, x.error ? h("span", "fe", null, x.error) : null, list4.length ? h("ul", "fuf", null, ...list4) : null, h("div", "fub", null, named4(again, label2, () => open2(false)), h("span", "fuh", null, scanHint(x, w, !off))));
+  const group2 = { role: "group", "data-field": x.name, "aria-label": label3, "aria-invalid": attrs["aria-invalid"] };
+  return h("div", "fu", group2, x.error ? h("span", "fe", null, x.error) : null, list4.length ? h("ul", "fuf", null, ...list4) : null, h("div", "fub", null, named4(again, label3, () => open2(false)), h("span", "fuh", null, scanHint(x, w, !off))));
 }
 var scan = {
   row: " up",
@@ -1247,11 +1247,11 @@ function chart(source) {
   const names2 = /* @__PURE__ */ new Map(), row6 = /* @__PURE__ */ new Map(), side2 = /* @__PURE__ */ new Map(), optional = /* @__PURE__ */ new Set();
   const add = (id2) => void (id2 !== "[*]" && !order2.includes(id2) && order2.push(id2));
   for (const line2 of source.split("\n").map((l) => l.trim())) {
-    const [, label2, id2] = /^state\s+"([^"]+)"\s+as\s+(\w+)$/.exec(line2) ?? [];
+    const [, label3, id2] = /^state\s+"([^"]+)"\s+as\s+(\w+)$/.exec(line2) ?? [];
     const [, alone] = /^state\s+(\w+)$/.exec(line2) ?? [];
     const [, from, into] = /^(\[\*\]|\w+)\s*-->\s*(\[\*\]|\w+)/.exec(line2) ?? [];
-    if (label2 && id2) {
-      names2.set(id2, label2);
+    if (label3 && id2) {
+      names2.set(id2, label3);
       add(id2);
     } else if (alone) add(alone);
     else if (from && into) {
@@ -1323,11 +1323,11 @@ function route(f, t, s, m) {
 }
 function place(g, b, id, at2, counts, was) {
   const n = node(b, id);
-  const name = g.names.get(id) ?? id, label2 = String(n["label"] ?? name), tap = n["tap"];
-  const base = { id, at: at2, title: label2, tap };
+  const name = g.names.get(id) ?? id, label3 = String(n["label"] ?? name), tap = n["tap"];
+  const base = { id, at: at2, title: label3, tap };
   if (n["limit"] != null) {
     const value3 = String(n["value"] ?? "");
-    return { ...base, name: label2, cls: "dgn timer", aria: `${label2} ${value3}, opens its setting`, timer: { value: value3 }, count: null };
+    return { ...base, name: label3, cls: "dgn timer", aria: `${label3} ${value3}, opens its setting`, timer: { value: value3 }, count: null };
   }
   const count = counts[id] ?? 0, before2 = was[id], moved3 = before2 !== void 0 && before2 !== count, opt = g.optional.has(id);
   const cls = `dgn ${String(n["state"] ?? "idle")}${count === 0 ? " zero" : ""}${moved3 ? " moved" : ""}${b["selected"] === id ? " picked" : ""}`;
@@ -2895,7 +2895,7 @@ function paging(s, b, had) {
 }
 
 // react/src/kinds/pages.ts
-var key2 = (label2, name) => h("button", "", { type: "button", "aria-label": name }, h("span", "", null, label2));
+var key2 = (label3, name) => h("button", "", { type: "button", "aria-label": name }, h("span", "", null, label3));
 function pages({ b, hooks: hooks4 }) {
   const root = useRef15(null);
   const a = typeof document === "undefined" ? null : document.activeElement;
@@ -3015,7 +3015,7 @@ function wired(button3, popover) {
 }
 
 // react/src/menu.ts
-function Menu({ name, label: label2, acts: acts2, cls, on }) {
+function Menu({ name, label: label3, acts: acts2, cls, on }) {
   const cx = useContext17(Cx);
   const button3 = useRef16(null);
   const pop = useRef16(null);
@@ -3031,11 +3031,11 @@ function Menu({ name, label: label2, acts: acts2, cls, on }) {
   return createElement17(
     Fragment3,
     null,
-    h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", "", null, label2)),
-    h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label2 }, ...acts2.flatMap(entry))
+    h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", "", null, label3)),
+    h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label3 }, ...acts2.flatMap(entry))
   );
 }
-var menu = (name, label2, acts2, cls, on = {}) => acts2.length ? createElement17(Menu, { key: name, name, label: label2, acts: acts2, cls, on }) : null;
+var menu = (name, label3, acts2, cls, on = {}) => acts2.length ? createElement17(Menu, { key: name, name, label: label3, acts: acts2, cls, on }) : null;
 
 // react/src/kinds/steps.ts
 import { createElement as createElement18, useContext as useContext18 } from "react";
@@ -3513,19 +3513,19 @@ var waits3 = (v, r) => v.b.columns.some((x) => sent(v, r.id, x.id) !== void 0);
 var sort = (v) => v.b.columns.find((x) => x.id === v.st.sort?.by);
 var cellAt = (v, p) => Array.from(v.box.current?.querySelectorAll("tbody td[data-c]") ?? []).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
 var fit3 = (ids3, i, by) => ids3[Math.max(0, Math.min(ids3.length - 1, ids3.indexOf(i) + by))] ?? i;
-function tick(v, on, label2, set, mixed = false, cls = "", off = false) {
+function tick(v, on, label3, set, mixed = false, cls = "", off = false) {
   const ref3 = (e) => {
     if (e) e.indeterminate = mixed;
   };
   const change = (e) => (set(e.target.checked), v.draw());
-  return h("input", cls, { type: "checkbox", checked: on, disabled: off || void 0, "aria-label": label2, ref: ref3, onClick: (e) => e.stopPropagation(), onChange: change });
+  return h("input", cls, { type: "checkbox", checked: on, disabled: off || void 0, "aria-label": label3, ref: ref3, onClick: (e) => e.stopPropagation(), onChange: change });
 }
 var every = (v, d2, cls = "") => tick(v, d2.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d2.items.map((r) => r.id) : []), d2.sel > 0 && !d2.all, cls);
-var menu2 = (v, name, label2) => btn(label2, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) });
+var menu2 = (v, name, label3) => btn(label3, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) });
 function exporter(v, d2, f) {
-  const label2 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
+  const label3 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
   const values2 = () => ({ format: f, columns: d2.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, rows: [...v.st.sel] });
-  return btn(label2, "", void 0, "export", { onClick: () => send3(v, "export", values2()) });
+  return btn(label3, "", void 0, "export", { onClick: () => send3(v, "export", values2()) });
 }
 function sorter(v, d2) {
   const opts = [h("option", "", { value: "" }, "sort: as sent")];
@@ -3573,9 +3573,9 @@ function head3(v, d2) {
   const ths = d2.cols.map((x) => {
     const on = v.st.sort?.by === x.id ? v.st.sort.dir : null;
     const u = unit(x);
-    const label2 = [h("span", "", null, x.label), u ? h("span", "tbu", null, u) : null, h("i", "", null, on === "asc" ? "\u2191" : on === "desc" ? "\u2193" : "")];
+    const label3 = [h("span", "", null, x.label), u ? h("span", "tbu", null, u) : null, h("i", "", null, on === "asc" ? "\u2191" : on === "desc" ? "\u2193" : "")];
     const cycle = () => v.st.sort = on === "desc" ? null : { by: x.id, dir: on === "asc" ? "desc" : "asc" };
-    const kids3 = x.sort === false ? label2 : [h("button", "tsh", { type: "button", ...go(v, cycle) }, ...label2)];
+    const kids3 = x.sort === false ? label3 : [h("button", "tsh", { type: "button", ...go(v, cycle) }, ...label3)];
     return cell2("th", x, "meta", kids3, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : void 0 });
   });
   return h("thead", "", null, h("tr", "", null, d2.handles ? h("th", "tbg", null) : null, d2.pick ? h("th", "tbc", null, every(v, d2)) : null, ...ths));
@@ -4200,6 +4200,11 @@ var WD = "SMTWTFS";
 var ref2 = () => ({ current: null });
 var vars = (v) => ({ style: Object.fromEntries(Object.entries(v).map(([k, n]) => [`--${k}`, n])) });
 var clip = (a, b, x) => ({ o: Math.max(a, x.f) - x.f, d: Math.min(b, x.t) - Math.max(a, x.f) + 1 });
+var label2 = (month, year) => {
+  const full = MONTH[month] ?? "";
+  const forms = [full.slice(0, 3), `${full.slice(0, 3)} ${year}`, `${full} ${year}`];
+  return h("b", "", null, ...forms.map((t, i) => h("s", "", i < 2 ? { "aria-hidden": "true" } : null, h("i", "", null, t))));
+};
 var isSpan = (v) => typeof v === "object" && v !== null && "start" in v && "end" in v;
 function axis(x, off) {
   const mo = [];
@@ -4208,8 +4213,7 @@ function axis(x, off) {
     const { month, year } = parts(d2);
     let k = 0;
     while (d2 + k <= x.t && parts(d2 + k).month === month) k++;
-    const name = x.z === 3 && x.px !== null && k * x.px < 90 ? (MONTH[month] ?? "").slice(0, 3) : MONTH[month] ?? "";
-    mo.push(h("span", "", vars({ k }), h("b", "", null, `${name} ${year}`)));
+    mo.push(h("span", "", vars({ k }), label2(month, year)));
     d2 += k;
   }
   for (let d2 = x.f; d2 <= x.t; d2++) {
@@ -4316,8 +4320,8 @@ function track2(b, r, ax, off, wires) {
     const next = r.bars.filter((q) => L.of.get(q.id) === y && (day(q.start) ?? 0) > e).map((q) => day(q.start) ?? 0);
     return bar5(b, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, wires);
   });
-  const label2 = h("div", "tml", null, h("b", "", null, r.title), r.subtitle ? h("span", "", null, r.subtitle) : null);
-  return h("div", "tmr", null, label2, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks, ...drawn2, ...bars));
+  const label3 = h("div", "tml", null, h("b", "", null, r.title), r.subtitle ? h("span", "", null, r.subtitle) : null);
+  return h("div", "tmr", null, label3, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks, ...drawn2, ...bars));
 }
 function rove(root) {
   const stops2 = () => Array.from(root.querySelectorAll("[data-grab]"));
@@ -4352,7 +4356,7 @@ function timeline2({ b, hooks: hooks4 }) {
   const [f, t] = [day(b.from), day(b.to)];
   const on = b.move != null || b.stretch != null || b.draw != null;
   const z = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
-  const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, px, live: on, lane: () => grid2.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
+  const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid2.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
   const k = JSON.stringify([b, px]);
   const wires = [];
   useLayoutEffect11(() => root.current ? rove(root.current) : void 0, []);
@@ -4373,7 +4377,7 @@ function timeline2({ b, hooks: hooks4 }) {
 function zooms(ax, px, set, wrap, grid2) {
   const fit5 = () => Math.min(48, Math.max(24, ((wrap.current?.clientWidth ?? 0) - (grid2.current?.querySelector(".tml")?.offsetWidth ?? 200)) / ax.n));
   const now2 = () => px ?? fit5();
-  const zoom3 = (name, label2, to, end) => h("button", "", { type: "button", "aria-label": name, disabled: end || void 0, onClick: () => set(to()) }, label2);
+  const zoom3 = (name, label3, to, end) => h("button", "", { type: "button", "aria-label": name, disabled: end || void 0, onClick: () => set(to()) }, label3);
   return h(
     "div",
     "tmz",
