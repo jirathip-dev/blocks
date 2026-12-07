@@ -36,7 +36,8 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`prose`](kinds/prose.md): The text kind's parts under their older name: write `text` with the same `parts`.
 - [`hero`](kinds/hero.md): A page's opening: a title, a line, a picture and its actions.
 - [`media`](kinds/media.md): A picture or a video of a known size.
-- [`nav`](kinds/nav.md): A site's link bar.
+- [`nav`](kinds/nav.md): Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
+- [`sidebar`](kinds/sidebar.md): The nav kind's side nav under its older name: write `nav`.
 - [`island`](kinds/island.md): A client component the app hosts: its props in, its named events out.
 - [`table`](kinds/table.md): A data table: typed columns, rows by id, sort, filter, totals, row select and export.
 - [`steps`](kinds/steps.md): A stepper of named steps with its current one, or progress bars; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
@@ -47,7 +48,6 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`import`](kinds/import.md): A spreadsheet import the app's server reads: upload a file, check the column match and the row errors, confirm one action.
 - [`message`](kinds/message.md): One message of a conversation: who said it, what was said as blocks, and its attachments.
 - [`tool`](kinds/tool.md): One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.
-- [`sidebar`](kinds/sidebar.md): A side navigation: an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin.
 - [`boxplot`](kinds/boxplot.md): A box plot: one upright box per category on a value axis with its label and unit; a tap picks a box.
 - [`heat`](kinds/heat.md): A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.
 - [`plot`](kinds/plot.md): The chart kind's plot under its older name: write `chart` with the word `plot`.

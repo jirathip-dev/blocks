@@ -1,13 +1,13 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use blocks::{SideBadge, SideLink, Sidebar};
+use blocks::{Nav, NavBadge, NavLink};
 use egui::load::TexturePoll;
 use egui::{vec2, Image, ImageSource, RichText, Ui};
 
 use crate::bidi;
 use crate::cx::{Cx, Draw};
 
-pub(super) const DRAW: Option<Draw<Sidebar>> = Some(draw);
+pub(super) const DRAW: Option<Draw<Nav>> = Some(side);
 
 struct Link<'a> {
     label: &'a str,
@@ -15,11 +15,11 @@ struct Link<'a> {
     icon: Option<&'a str>,
     image: Option<&'a str>,
     current: bool,
-    badge: Option<&'a SideBadge>,
+    badge: Option<&'a NavBadge>,
 }
 
-impl<'a> From<&'a SideLink> for Link<'a> {
-    fn from(l: &'a SideLink) -> Self {
+impl<'a> From<&'a NavLink> for Link<'a> {
+    fn from(l: &'a NavLink) -> Self {
         Self {
             label: &l.label,
             href: Some(&l.href),
@@ -31,7 +31,7 @@ impl<'a> From<&'a SideLink> for Link<'a> {
     }
 }
 
-fn draw(b: &Sidebar, ui: &mut Ui, cx: &mut Cx<'_>) {
+pub(super) fn side(b: &Nav, ui: &mut Ui, cx: &mut Cx<'_>) {
     if let Some(brand) = &b.brand {
         row(ui, cx, &Link::from(brand), true);
         ui.separator();
@@ -84,10 +84,17 @@ fn row(ui: &mut Ui, cx: &Cx<'_>, l: &Link<'_>, with_icon: bool) {
             None => bidi::label(ui, text),
         };
         if let Some(b) = l.badge {
-            let count = if b.count > 99 { "99+".into() } else { b.count.to_string() };
-            bidi::label(ui, RichText::new(count).small().color(cx.look.tone(ui, b.tone.as_ref())));
+            bidi::label(ui, RichText::new(count(b.count)).small().color(cx.look.tone(ui, b.tone.as_ref())));
         }
     });
+}
+
+pub(super) fn count(n: u64) -> String {
+    if n > 99 {
+        "99+".into()
+    } else {
+        n.to_string()
+    }
 }
 
 fn icon(ui: &mut Ui, l: &Link<'_>) {

@@ -24,7 +24,7 @@
   "media": { "long": ["caption", "text"], "empty": "marks", "many": "marks" },
   "message": { "long": ["name", "text", "summary", "body"], "empty": "blocks", "many": "blocks" },
   "modal": { "long": ["title", "message", "markdown"], "empty": "blocks", "many": "blocks" },
-  "nav": { "long": ["label"], "empty": "links", "why": "a nav bar holds a few links, never hundreds" },
+  "nav": { "long": ["label", "title"], "empty": "groups", "many": "groups" },
   "pages": { "long": ["title", "note", "alt"], "empty": "pages", "many": "pages" },
   "plot": { "long": ["title", "label"], "empty": "series", "why": "at most 5 series, so no many-row: many points are fixtures/plot/drawn-thin.json and the 60 s check in web/test/kind/plot.test.ts" },
   "prose": { "long": ["text"], "empty": "parts", "many": "parts" },

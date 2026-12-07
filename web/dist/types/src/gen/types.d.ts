@@ -113,6 +113,8 @@ export type Block = ({
 } & Media) | ({
     type: "nav";
 } & Nav) | ({
+    type: "sidebar";
+} & Nav) | ({
     type: "island";
 } & Island) | ({
     type: "table";
@@ -133,8 +135,6 @@ export type Block = ({
 } & Message) | ({
     type: "tool";
 } & Tool) | ({
-    type: "sidebar";
-} & Sidebar) | ({
     type: "boxplot";
 } & Boxplot) | ({
     type: "heat";
@@ -789,15 +789,42 @@ export type Named = {
 };
 export type Nav = {
     brand?: NavLink | null;
+    empty?: string | null;
+    footer?: NavLink[] | null;
+    groups: NavGroup[];
     id?: string | null;
-    links: NavLink[];
+    label: string;
+    pinned?: boolean | null;
     show?: Expr | null;
+    variant?: NavVariant | null;
+};
+export type NavBadge = {
+    count: number;
+    tone?: Tone | null;
+};
+export type NavGroup = {
+    links: NavItem[];
+    title?: string | null;
+};
+export type NavItem = {
+    badge?: NavBadge | null;
+    children?: NavLink[] | null;
+    current?: boolean | null;
+    href?: string | null;
+    icon?: string | null;
+    image?: string | null;
+    label: string;
+    open?: boolean | null;
 };
 export type NavLink = {
+    badge?: NavBadge | null;
     current?: boolean | null;
     href: string;
+    icon?: string | null;
+    image?: string | null;
     label: string;
 };
+export type NavVariant = "side" | "bar";
 export type Node = {
     coat?: string | null;
     id?: string | null;
@@ -1228,42 +1255,6 @@ export type SetState = {
 };
 export type Severity = "error" | "warn";
 export type Shown = string | number | Bound | Time;
-export type SideBadge = {
-    count: number;
-    tone?: Tone | null;
-};
-export type SideGroup = {
-    links: SideItem[];
-    title?: string | null;
-};
-export type SideItem = {
-    badge?: SideBadge | null;
-    children?: SideLink[] | null;
-    current?: boolean | null;
-    href?: string | null;
-    icon?: string | null;
-    image?: string | null;
-    label: string;
-    open?: boolean | null;
-};
-export type SideLink = {
-    badge?: SideBadge | null;
-    current?: boolean | null;
-    href: string;
-    icon?: string | null;
-    image?: string | null;
-    label: string;
-};
-export type Sidebar = {
-    brand?: SideLink | null;
-    empty?: string | null;
-    footer?: SideLink[] | null;
-    groups: SideGroup[];
-    id?: string | null;
-    label: string;
-    pinned?: boolean | null;
-    show?: Expr | null;
-};
 export type Sky = "clear" | "windy" | "fog" | "storm";
 export type SliderField = {
     checks?: Check[] | null;
@@ -1689,4 +1680,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal";

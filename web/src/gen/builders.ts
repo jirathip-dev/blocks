@@ -1,4 +1,4 @@
-import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
+import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
 
 export type Of<K extends Kind> = Extract<Block, { type: K }>;
 
@@ -30,6 +30,7 @@ export const prose = (fields: Text): Of<"prose"> => ({ type: "prose", ...fields 
 export const hero = (fields: Hero): Of<"hero"> => ({ type: "hero", ...fields });
 export const media = (fields: Media): Of<"media"> => ({ type: "media", ...fields });
 export const nav = (fields: Nav): Of<"nav"> => ({ type: "nav", ...fields });
+export const sidebar = (fields: Nav): Of<"sidebar"> => ({ type: "sidebar", ...fields });
 export const island = (fields: Island): Of<"island"> => ({ type: "island", ...fields });
 export const table = (fields: Table): Of<"table"> => ({ type: "table", ...fields });
 export const steps = (fields: Steps): Of<"steps"> => ({ type: "steps", ...fields });
@@ -40,7 +41,6 @@ export const timeline = (fields: Timeline): Of<"timeline"> => ({ type: "timeline
 export const import_ = (fields: Import): Of<"import"> => ({ type: "import", ...fields });
 export const message = (fields: Message): Of<"message"> => ({ type: "message", ...fields });
 export const tool = (fields: Tool): Of<"tool"> => ({ type: "tool", ...fields });
-export const sidebar = (fields: Sidebar): Of<"sidebar"> => ({ type: "sidebar", ...fields });
 export const boxplot = (fields: Boxplot): Of<"boxplot"> => ({ type: "boxplot", ...fields });
 export const heat = (fields: Heat): Of<"heat"> => ({ type: "heat", ...fields });
 export const plot = (fields: Plot): Of<"plot"> => ({ type: "plot", ...fields });

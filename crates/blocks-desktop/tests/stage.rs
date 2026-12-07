@@ -573,10 +573,10 @@ fn a_tap_on_a_nav_link_opens_its_href_and_the_current_link_says_it_is_the_page()
     let ctx = egui::Context::default();
     ctx.enable_accesskit();
     let mut stage = Stage::default();
-    let nav = serde_json::json!({"type": "nav", "id": "n", "brand": {"label": "Blocks", "href": "/"}, "links": [
+    let nav = serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "brand": {"label": "Blocks", "href": "/"}, "groups": [{"links": [
         {"label": "Docs", "href": "https://example.com/docs", "current": true},
         {"label": "Blog", "href": "/blog"}
-    ]});
+    ]}]});
     stage.set(Some(&serde_json::from_value(nav).unwrap()));
     let (update, _) = frame(&ctx, &mut stage, vec![]);
     let links: Vec<_> = update

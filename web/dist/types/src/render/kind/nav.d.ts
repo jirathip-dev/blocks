@@ -1,2 +1,3 @@
 import type { Nav } from "../../gen/types.ts";
-export declare function nav(b: Nav): HTMLElement;
+import type { Ctx } from "../ctx.ts";
+export declare function nav(b: Nav, c: Ctx): HTMLElement;

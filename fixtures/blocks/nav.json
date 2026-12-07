@@ -1,14 +1,67 @@
 {
   "type": "nav",
   "id": "nav",
+  "label": "main",
   "brand": {
-    "label": "Blocks",
-    "href": "/"
+    "label": "Workspace",
+    "href": "#home",
+    "icon": "◈"
   },
-  "links": [
+  "groups": [
     {
-      "label": "Docs",
-      "href": "/docs"
+      "links": [
+        {
+          "label": "Home",
+          "href": "#home",
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
+        },
+        {
+          "label": "Inbox",
+          "href": "#inbox",
+          "icon": "✉",
+          "current": true,
+          "badge": {
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "title": "Work",
+      "links": [
+        {
+          "label": "Projects",
+          "icon": "◆",
+          "open": true,
+          "children": [
+            {
+              "label": "Spring launch",
+              "href": "#spring"
+            },
+            {
+              "label": "Archive",
+              "href": "#archive"
+            }
+          ]
+        },
+        {
+          "label": "Alerts",
+          "href": "#alerts",
+          "icon": "⚑",
+          "badge": {
+            "count": 3,
+            "tone": "bad"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "footer": [
+    {
+      "label": "Settings",
+      "href": "#settings",
+      "icon": "⚙"
+    }
+  ],
+  "empty": "No pages yet"
 }

@@ -5,6 +5,8 @@ use serde_json::{json, Value};
 
 #[path = "check/gauge.rs"]
 mod gauge;
+#[path = "check/nav.rs"]
+mod nav;
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -83,7 +85,7 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                 {"type": "row", "id": "b", "title": "b", "tap": {"open": " JaVa\tscript:x"}},
                 {"type": "row", "id": "c", "title": "c", "tap": {"url": "mailto:a@b.c"}},
                 {"type": "row", "id": "d", "title": "d", "tap": {"open": "/next?x=a:b"}},
-                {"type": "nav", "id": "n", "links": [{"label": "x", "href": "data:text/html,hi"}, {"label": "y", "href": "https://x.y"}]}
+                {"type": "nav", "id": "n", "label": "n", "variant": "bar", "groups": [{"links": [{"label": "x", "href": "data:text/html,hi"}, {"label": "y", "href": "https://x.y"}]}]}
             ]}),
             vec![],
         ),

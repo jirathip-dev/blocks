@@ -71,7 +71,9 @@
     "modal": [
       "button"
     ],
-    "nav": [],
+    "nav": [
+      "button"
+    ],
     "pages": [
       "button"
     ],

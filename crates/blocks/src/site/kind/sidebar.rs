@@ -22,6 +22,10 @@ fn inner(w: &mut W<'_>, l: &Value, child: bool) {
         icon(w, l);
     }
     w.el("span", "sdl", get(l, "label").unwrap_or_default());
+    badge(w, l);
+}
+
+pub(super) fn badge(w: &mut W<'_>, l: &Value) {
     let Some(b) = l.get("badge").filter(|b| b.is_object()) else {
         return;
     };

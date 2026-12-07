@@ -106,7 +106,7 @@ test("--check fails a node whose role or name is not the expected one, a node wi
   strictEqual(r.status, 1);
   strictEqual(r.stderr, 'button: render/tree button#save: drew button "Save", expected link "Send"\n');
   const bare = join(out, "bare.json");
-  writeFileSync(bare, JSON.stringify({ type: "screen", id: "bare", blocks: [{ type: "" }, { type: "nav", links: [{ label: "", href: "/x" }] }] }));
+  writeFileSync(bare, JSON.stringify({ type: "screen", id: "bare", blocks: [{ type: "" }, { type: "nav", label: "n", variant: "bar", groups: [{ links: [{ label: "", href: "/x" }] }] }] }));
   const b = run("--screen", bare, "--check", "--out", join(out, "bare"));
   strictEqual(b.status, 1);
   strictEqual(b.stderr, "bare: render/no-name screen#bare/~0: the block has no name\nbare: render/no-name screen#bare/nav~0: an unnamed a\n");

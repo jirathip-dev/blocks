@@ -1,4 +1,4 @@
-import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Sidebar, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
+import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
 export type Of<K extends Kind> = Extract<Block, {
     type: K;
 }>;
@@ -30,6 +30,7 @@ export declare const prose: (fields: Text) => Of<"prose">;
 export declare const hero: (fields: Hero) => Of<"hero">;
 export declare const media: (fields: Media) => Of<"media">;
 export declare const nav: (fields: Nav) => Of<"nav">;
+export declare const sidebar: (fields: Nav) => Of<"sidebar">;
 export declare const island: (fields: Island) => Of<"island">;
 export declare const table: (fields: Table) => Of<"table">;
 export declare const steps: (fields: Steps) => Of<"steps">;
@@ -40,7 +41,6 @@ export declare const timeline: (fields: Timeline) => Of<"timeline">;
 export declare const import_: (fields: Import) => Of<"import">;
 export declare const message: (fields: Message) => Of<"message">;
 export declare const tool: (fields: Tool) => Of<"tool">;
-export declare const sidebar: (fields: Sidebar) => Of<"sidebar">;
 export declare const boxplot: (fields: Boxplot) => Of<"boxplot">;
 export declare const heat: (fields: Heat) => Of<"heat">;
 export declare const plot: (fields: Plot) => Of<"plot">;

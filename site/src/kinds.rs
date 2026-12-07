@@ -4,15 +4,16 @@ use blocks::site::fragment;
 use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, ChipOption, Chips, Choice, ChoiceOption,
     Composer, ComposerChip, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
-    Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, Nav, NavLink, Node,
-    Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField,
-    Shown, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, UploadField,
-    Web,
+    Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other,
+    Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Shown,
+    SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
 use crate::play;
-use crate::ui::{b, bold, heading, link_row, listing, marked, open, page, para, row, section, span, text, Page};
+use crate::ui::{
+    b, bold, brand, heading, link_bar, link_row, listing, marked, open, page, para, row, section, span, text, Page,
+};
 
 const GROUPS: [(&str, &[&str]); 4] = [
     ("Layout", &["screen", "section", "modal", "sheet", "card"]),
@@ -80,8 +81,8 @@ pub fn about(kind: &str) -> &'static str {
         "text" => "Markdown, a tree of headings, paragraphs, lists, quotes and code, or one plain styled line.",
         "prose" => "The text kind's parts under their older name: write `text` with `parts`.",
         "hero" => "A page's opening: a title, a line, a picture, its actions.",
-        "nav" => "A site's link bar.",
-        "sidebar" => "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.",
+        "nav" => "Navigation: a side nav, an icon rail that opens on hover or pin and a drawer on a phone, or one bar of links.",
+        "sidebar" => "The nav kind's side nav under its older name: write `nav`.",
         "media" => "A picture or a video of a known size.",
         "images" => "A strip of images.",
         "pages" => "A document as the app's pictures of its pages: paged and zoomed, with its PDF.",
@@ -241,14 +242,14 @@ fn words() -> Vec<Block> {
             tap: Some(open("gallery.html#kind-hero")),
             ..Act::default()
         }]);
-    let link = |label: &str| NavLink {
+    let link = |label: &str| NavItem {
         label: label.into(),
-        href: "gallery.html#kind-nav".into(),
+        href: Some("gallery.html#kind-nav".into()),
         current: (label == "docs").then_some(true),
+        ..NavItem::default()
     };
-    let nav = Nav::new(vec![link("docs"), link("guides"), link("changelog")])
-        .id("acme-nav")
-        .brand(link("Acme"));
+    let nav = link_bar("acme-nav", vec![link("docs"), link("guides"), link("changelog")])
+        .brand(brand("Acme", "gallery.html#kind-nav"));
     let shots = ["home", "list", "form", "dark"].map(sample_svg).to_vec();
     vec![
         b!(Text(Text::new().id("green").markdown(
@@ -668,18 +669,18 @@ pub fn gallery(all: &[(String, Vec<Block>)]) -> Page {
             crate::BASE
         ),
     );
-    let jump = Nav::new(
+    let jump = link_bar(
+        "jump",
         groups
             .iter()
             .flat_map(|(_, ks)| ks.iter())
-            .map(|k| NavLink {
+            .map(|k| NavItem {
                 label: k.clone(),
-                href: format!("#kind-{k}"),
-                current: None,
+                href: Some(format!("#kind-{k}")),
+                ..NavItem::default()
             })
-            .collect::<Vec<_>>(),
-    )
-    .id("jump");
+            .collect(),
+    );
     let mut body = vec![intro, b!(Nav(jump))];
     for (i, (g, ks)) in groups.iter().enumerate() {
         let tiles = ks
@@ -744,23 +745,28 @@ pub fn kind_page(all: &[(String, Vec<Block>)], at: usize, fields: &str) -> Optio
         ))),
         b!(Row(row("hook-id", &format!("[data-id={id}]"), "this one block", ""))),
     ];
-    let link = |label: &str, href: String, current: bool| NavLink {
+    let link = |label: &str, href: String, current: bool| NavItem {
         label: label.into(),
-        href,
+        href: Some(href),
         current: current.then_some(true),
+        ..NavItem::default()
     };
-    let around = Nav::new(vec![
-        link(&format!("← {}", prev.0), format!("kind-{}.html", prev.0), false),
-        link("gallery", format!("gallery.html#kind-{kind}"), false),
-        link(&format!("{} →", next.0), format!("kind-{}.html", next.0), false),
-    ])
-    .id("around");
-    let tabs = Nav::new(vec![
-        link("Rust", "#rust".into(), true),
-        link("JSON", "#json".into(), false),
-        link("edit in the playground →", format!("playground.html#k={kind}"), false),
-    ])
-    .id("tabs");
+    let around = link_bar(
+        "around",
+        vec![
+            link(&format!("← {}", prev.0), format!("kind-{}.html", prev.0), false),
+            link("gallery", format!("gallery.html#kind-{kind}"), false),
+            link(&format!("{} →", next.0), format!("kind-{}.html", next.0), false),
+        ],
+    );
+    let tabs = link_bar(
+        "tabs",
+        vec![
+            link("Rust", "#rust".into(), true),
+            link("JSON", "#json".into(), false),
+            link("edit in the playground →", format!("playground.html#k={kind}"), false),
+        ],
+    );
     let rust: Vec<Part> = play::cuts(sample)
         .iter()
         .flat_map(|c| {

@@ -51,8 +51,8 @@ extension RenderTests {
             a > 200 && !grounds.contains { n in [r, g, b].allSatisfy { abs(Int($0) - n) < 4 } }
         }
         let labels = (64.0 / 1440)...(224.0 / 1440)
-        let wide = { (s: Sidebar) in try self.pixels(BlocksView(.sidebar(s), source: .core), width: 1440, columns: labels, ink) }
-        let phone = { (s: Sidebar) in try self.pixels(BlocksView(.sidebar(s), source: .core), ink) }
+        let wide = { (s: Nav) in try self.pixels(BlocksView(.sidebar(s), source: .core), width: 1440, columns: labels, ink) }
+        let phone = { (s: Nav) in try self.pixels(BlocksView(.sidebar(s), source: .core), ink) }
 
         let rail = try wide(plain)
         let pinned = try wide(asks)

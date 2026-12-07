@@ -7,13 +7,13 @@ private struct Entry {
     let icon: String?
     let image: String?
     let current: Bool
-    let badge: SideBadge?
+    let badge: NavBadge?
 
-    init(_ l: SideLink) {
+    init(_ l: NavLink) {
         (label, href, icon, image, current, badge) = (l.label, l.href, l.icon, l.image, l.current == true, l.badge)
     }
 
-    init(_ i: SideItem) {
+    init(_ i: NavItem) {
         (label, href, icon, image, current, badge) = (i.label, i.href, i.icon, i.image, i.current == true, i.badge)
     }
 
@@ -29,9 +29,9 @@ internal struct SidebarBlock: View {
     @Environment(\.open) private var open
     @Environment(\.openURL) private var openURL
     @AppStorage private var stored: String?
-    internal let block: Sidebar
+    internal let block: Nav
 
-    internal init(block: Sidebar) {
+    internal init(block: Nav) {
         self.block = block
         _stored = AppStorage("sidebar:\(block.id ?? "side")")
     }

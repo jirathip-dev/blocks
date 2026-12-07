@@ -26,7 +26,7 @@ fn a_sidebar_the_screen_pins_is_written_pinned_and_each_link_carries_its_label_a
     let side = |pinned: serde_json::Value| {
         site::fragment(
             &Built::new(
-                serde_json::json!({"type": "sidebar", "id": "side", "label": "main", "pinned": pinned,
+                serde_json::json!({"type": "nav", "id": "side", "label": "main", "pinned": pinned,
                 "groups": [{"links": [{"label": "Home", "href": "#home", "icon": "⌂"},
                     {"label": "Projects", "icon": "◆", "children": [{"label": "Archive", "href": "#archive"}]}]}]}),
             ),

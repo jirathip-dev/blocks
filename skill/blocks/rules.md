@@ -2049,41 +2049,53 @@ Incorrect:
       ],
       "id": "side",
       "label": "main",
-      "type": "sidebar"
+      "type": "nav"
     },
     {
       "blocks": [
         {
-          "id": "views",
-          "links": [
+          "groups": [
             {
-              "current": true,
-              "href": "#open",
-              "label": "Open"
-            },
-            {
-              "href": "#done",
-              "label": "Done"
+              "links": [
+                {
+                  "current": true,
+                  "href": "#open",
+                  "label": "Open"
+                },
+                {
+                  "href": "#done",
+                  "label": "Done"
+                }
+              ]
             }
           ],
-          "type": "nav"
+          "id": "views",
+          "label": "views",
+          "type": "nav",
+          "variant": "bar"
         },
         {
           "blocks": [
             {
-              "id": "sort",
-              "links": [
+              "groups": [
                 {
-                  "current": true,
-                  "href": "#newest",
-                  "label": "Newest"
-                },
-                {
-                  "href": "#oldest",
-                  "label": "Oldest"
+                  "links": [
+                    {
+                      "current": true,
+                      "href": "#newest",
+                      "label": "Newest"
+                    },
+                    {
+                      "href": "#oldest",
+                      "label": "Oldest"
+                    }
+                  ]
                 }
               ],
-              "type": "nav"
+              "id": "sort",
+              "label": "sort",
+              "type": "nav",
+              "variant": "bar"
             },
             {
               "markdown": "Three orders wait to ship.",
@@ -2129,24 +2141,30 @@ Correct:
       ],
       "id": "side",
       "label": "main",
-      "type": "sidebar"
+      "type": "nav"
     },
     {
       "blocks": [
         {
-          "id": "views",
-          "links": [
+          "groups": [
             {
-              "current": true,
-              "href": "#open",
-              "label": "Open"
-            },
-            {
-              "href": "#done",
-              "label": "Done"
+              "links": [
+                {
+                  "current": true,
+                  "href": "#open",
+                  "label": "Open"
+                },
+                {
+                  "href": "#done",
+                  "label": "Done"
+                }
+              ]
             }
           ],
-          "type": "nav"
+          "id": "views",
+          "label": "views",
+          "type": "nav",
+          "variant": "bar"
         },
         {
           "blocks": [
@@ -2320,6 +2338,22 @@ Incorrect:
 {
   "blocks": [
     {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#notes",
+              "label": "Notes"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "sidebar"
+    },
+    {
       "id": "notes",
       "parts": [
         {
@@ -2363,6 +2397,22 @@ Correct:
 ```json
 {
   "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#notes",
+              "label": "Notes"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    },
     {
       "id": "notes",
       "parts": [

@@ -39,6 +39,7 @@ swift lacks import button
 swift lacks import section-label
 swift lacks island title-label
 swift lacks modal button
+swift lacks nav button
 swift lacks pages button
 swift lacks row button
 swift lacks row title-label

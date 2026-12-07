@@ -1,0 +1,11 @@
+{
+  "brand": {
+    "href": "/",
+    "label": "Blocks"
+  },
+  "groups": [],
+  "id": "bar",
+  "label": "site",
+  "type": "nav",
+  "variant": "bar"
+}

@@ -1,5 +1,5 @@
 import { sideCount, sideIcon, sideTitle } from "../../core/kind/sidebar.ts";
-import type { SideBadge, Sidebar, SideItem, SideLink } from "../../gen/types.ts";
+import type { Nav, NavBadge, NavItem, NavLink } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
@@ -7,19 +7,19 @@ import { behave } from "../../sidebar.ts";
 
 const hidden = <E extends HTMLElement>(e: E) => (e.setAttribute("aria-hidden", "true"), e);
 
-function badge(b: SideBadge | null | undefined): HTMLElement[] {
+function badge(b: NavBadge | null | undefined): HTMLElement[] {
   if (!b) return [];
   const [shown, said] = sideCount(b);
   return [h("span", b.tone === "bad" ? "tag bad" : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said))];
 }
 
-const icon = (l: SideLink | SideItem) => {
+const icon = (l: NavLink | NavItem) => {
   if (l.image) return hidden(Object.assign(el("img", "sdi"), { src: l.image, alt: "" }));
   const [g, initials] = sideIcon(l);
   return hidden(h("i", initials ? "sdi av" : "sdi", g));
 };
 
-function link(l: SideLink | SideItem, child: boolean): HTMLElement {
+function link(l: NavLink | NavItem, child: boolean): HTMLElement {
   const a = linkable(l.href ?? "") ? Object.assign(el("a", "sdk"), { href: l.href ?? "" }) : el("span", "sdk");
   if (l.current) a.setAttribute("aria-current", "page");
   a.title = l.label;
@@ -33,7 +33,7 @@ function button(cls: string, name: string, ...text: string[]): HTMLButtonElement
   return b;
 }
 
-export function sidebar(b: Sidebar, c: Ctx): HTMLElement {
+export function sidebar(b: Nav, c: Ctx): HTMLElement {
   const id = `sd-${b.id ?? "side"}`;
   const root = el("div", "sd");
   const panel = el("div", "sdp");
@@ -60,7 +60,7 @@ export function sidebar(b: Sidebar, c: Ctx): HTMLElement {
   return root;
 }
 
-function parent(l: SideItem, id: string, c: Ctx): HTMLElement[] {
+function parent(l: NavItem, id: string, c: Ctx): HTMLElement[] {
   const kids = l.children ?? [];
   const key = `sidebar:${id}`;
   const inner = kids.some((k) => k.current);

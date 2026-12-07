@@ -729,6 +729,7 @@ dialog.md.alert{width:min(var(--md-alert-phone),calc(100% - 2 * var(--s4)))}
 @media (prefers-reduced-motion:no-preference){dialog.md{transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}dialog.md[data-phase=pressed],dialog.md[data-phase=previewing]{transition:none}}
 dialog.md:not([data-live]){position:relative;z-index:auto;inset:auto;transform:none;margin:var(--s2) 0}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);padding:var(--s2)}
+.nav>a,.nav>span{display:inline-flex;align-items:center;gap:var(--s1)}
 .nav .brand{margin-right:auto;font-weight:700}
 .nav a[aria-current=page]{color:var(--fg)}
 .dcs{margin:var(--seam) 0;background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}

@@ -1,3 +1,4 @@
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);padding:var(--s2)}
+.nav>a,.nav>span{display:inline-flex;align-items:center;gap:var(--s1)}
 .nav .brand{margin-right:auto;font-weight:700}
 .nav a[aria-current=page]{color:var(--fg)}

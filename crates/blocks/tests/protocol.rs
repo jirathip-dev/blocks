@@ -157,6 +157,31 @@ fn a_version_2_client_is_sent_each_old_name_and_today_names_at_3() {
 }
 
 #[test]
+fn a_version_2_client_is_sent_a_nav_bar_as_the_old_nav_and_a_side_nav_as_a_sidebar() {
+    let bar = json!({"type": "nav", "id": "top", "label": "site", "variant": "bar",
+        "brand": {"label": "Blocks", "href": "/", "icon": "◈"},
+        "groups": [{"title": "Docs", "links": [
+            {"label": "Guides", "href": "/guides", "current": true, "badge": {"count": 2}},
+            {"label": "Empty"}
+        ]}],
+        "footer": [{"label": "Help", "href": "/help"}]});
+    let side = json!({"type": "nav", "id": "side", "label": "main", "variant": "side", "groups": []});
+    let block = |v: &Value| serde_json::from_value::<Block>(v.clone()).unwrap();
+    let screen = Block::Screen(Box::new(Screen::new().id("s").blocks(vec![block(&bar), block(&side)])));
+    let m = MediaType::pick("application/vnd.blocks+json;v=2").unwrap();
+    let old: Value = serde_json::from_slice(&m.write(&screen).unwrap()).unwrap();
+    assert_eq!(
+        old["blocks"][0],
+        json!({"type": "nav", "id": "top", "brand": {"label": "Blocks", "href": "/"},
+            "links": [{"label": "Guides", "href": "/guides", "current": true}, {"label": "Help", "href": "/help"}]})
+    );
+    assert_eq!(
+        old["blocks"][1],
+        json!({"type": "sidebar", "id": "side", "label": "main", "groups": []})
+    );
+}
+
+#[test]
 fn each_old_name_reads_as_the_kind_that_took_it_and_goes_back_to_its_sample_one_version_behind() {
     let m = MediaType::pick("application/vnd.blocks+json;v=2").unwrap();
     for old in Block::OLD {

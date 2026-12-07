@@ -6,29 +6,48 @@ internal struct NavBlock: View {
     internal let block: Nav
 
     internal var body: some View {
-        HStack(spacing: 16) {
-            if let brand = block.brand { link(brand).ui(16, .bold, look) }
-            Spacer(minLength: 8)
+        if block.variant == .bar { bar } else { SidebarBlock(block: block) }
+    }
+
+    private var bar: some View {
+        HStack(spacing: Token.s4) {
+            if let brand = block.brand { link(brand.label, href: brand.href).ui(Token.s4, .bold, look) }
+            Spacer(minLength: Token.s2)
             ViewThatFits(in: .horizontal) {
                 links
                 ScrollView(.horizontal) { links }.scrollIndicators(.hidden)
             }
         }
-        .foregroundStyle(look.palette.foreground).padding(.horizontal, 16).frame(minHeight: 48)
+        .foregroundStyle(look.palette.foreground).padding(.horizontal, Token.s4).frame(minHeight: 44)
+    }
+
+    private var items: [NavItem] {
+        block.groups.flatMap(\.links)
+            + (block.footer ?? []).map {
+                NavItem(badge: $0.badge, current: $0.current, href: $0.href, icon: $0.icon, image: $0.image, label: $0.label)
+            }
     }
 
     private var links: some View {
-        HStack(spacing: 16) {
-            ForEach(Array(block.links.enumerated()), id: \.offset) { _, item in
+        HStack(spacing: Token.s4) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                 let current = item.current == true
-                link(item).ui(14, .regular, look).underline(current)
-                    .foregroundStyle(current ? look.palette.foreground : look.palette.mute)
+                HStack(spacing: Scale.pad) {
+                    if let icon = item.icon, !icon.isEmpty { Text(icon).accessibilityHidden(true) }
+                    link(item.label, href: item.href).underline(current)
+                    if let badge = item.badge {
+                        Text(badge.count > 99 ? "99+" : String(badge.count)).ui(Token.meta, .regular, look)
+                            .foregroundStyle(badge.tone == .bad ? look.palette.red : look.palette.mute)
+                    }
+                }
+                .ui(Token.fs, .regular, look)
+                .foregroundStyle(current ? look.palette.foreground : look.palette.mute)
             }
         }
     }
 
-    private func link(_ item: NavLink) -> some View {
-        Text(item.label).modifier(Linked(href: item.href))
+    private func link(_ label: String, href: String?) -> some View {
+        Text(label).modifier(Linked(href: href))
     }
 }
 

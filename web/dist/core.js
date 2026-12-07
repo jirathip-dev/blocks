@@ -34,6 +34,7 @@ var hooks = {
   hero: { variant: null, parts: ["title", "subtitle", "actions"] },
   media: { variant: null, parts: [] },
   nav: { variant: null, parts: [] },
+  sidebar: { variant: null, parts: [] },
   island: { variant: null, parts: [] },
   table: { variant: null, parts: ["title"] },
   steps: { variant: null, parts: ["title"] },
@@ -44,7 +45,6 @@ var hooks = {
   import: { variant: null, parts: ["title"] },
   message: { variant: "role", parts: [] },
   tool: { variant: "state", parts: [] },
-  sidebar: { variant: null, parts: [] },
   boxplot: { variant: null, parts: ["title"] },
   heat: { variant: null, parts: ["title"] },
   plot: { variant: null, parts: ["title"] },
@@ -673,6 +673,7 @@ var prose = (fields) => ({ type: "prose", ...fields });
 var hero = (fields) => ({ type: "hero", ...fields });
 var media = (fields) => ({ type: "media", ...fields });
 var nav = (fields) => ({ type: "nav", ...fields });
+var sidebar = (fields) => ({ type: "sidebar", ...fields });
 var island = (fields) => ({ type: "island", ...fields });
 var table = (fields) => ({ type: "table", ...fields });
 var steps = (fields) => ({ type: "steps", ...fields });
@@ -683,7 +684,6 @@ var timeline = (fields) => ({ type: "timeline", ...fields });
 var import_ = (fields) => ({ type: "import", ...fields });
 var message = (fields) => ({ type: "message", ...fields });
 var tool = (fields) => ({ type: "tool", ...fields });
-var sidebar = (fields) => ({ type: "sidebar", ...fields });
 var boxplot = (fields) => ({ type: "boxplot", ...fields });
 var heat = (fields) => ({ type: "heat", ...fields });
 var plot = (fields) => ({ type: "plot", ...fields });
@@ -1139,7 +1139,7 @@ var kinds = {
   "secret": "Secret",
   "section": "Section",
   "sheet": "Modal",
-  "sidebar": "Sidebar",
+  "sidebar": "Nav",
   "stat": "Stat",
   "steps": "Steps",
   "table": "Table",
@@ -1323,6 +1323,7 @@ var defs = {
             "hero",
             "media",
             "nav",
+            "sidebar",
             "island",
             "table",
             "steps",
@@ -1333,7 +1334,6 @@ var defs = {
             "import",
             "message",
             "tool",
-            "sidebar",
             "boxplot",
             "heat",
             "plot",
@@ -1824,6 +1824,19 @@ var defs = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Nav",
+        "properties": {
+          "type": {
+            "const": "sidebar",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/Island",
         "properties": {
           "type": {
@@ -1945,19 +1958,6 @@ var defs = {
         "properties": {
           "type": {
             "const": "tool",
-            "type": "string"
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "type": "object"
-      },
-      {
-        "$ref": "#/$defs/Sidebar",
-        "properties": {
-          "type": {
-            "const": "sidebar",
             "type": "string"
           }
         },
@@ -5983,17 +5983,41 @@ var defs = {
           }
         ]
       },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "footer": {
+        "items": {
+          "$ref": "#/$defs/NavLink"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "groups": {
+        "items": {
+          "$ref": "#/$defs/NavGroup"
+        },
+        "type": "array"
+      },
       "id": {
         "type": [
           "string",
           "null"
         ]
       },
-      "links": {
-        "items": {
-          "$ref": "#/$defs/NavLink"
-        },
-        "type": "array"
+      "label": {
+        "type": "string"
+      },
+      "pinned": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "show": {
         "anyOf": [
@@ -6004,6 +6028,59 @@ var defs = {
             "type": "null"
           }
         ]
+      },
+      "variant": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavVariant"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label",
+      "groups"
+    ],
+    "type": "object"
+  },
+  "NavBadge": {
+    "properties": {
+      "count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "count"
+    ],
+    "type": "object"
+  },
+  "NavGroup": {
+    "properties": {
+      "links": {
+        "items": {
+          "$ref": "#/$defs/NavItem"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [
@@ -6011,8 +6088,78 @@ var defs = {
     ],
     "type": "object"
   },
+  "NavItem": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "children": {
+        "items": {
+          "$ref": "#/$defs/NavLink"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "href": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "NavLink": {
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "current": {
         "type": [
           "boolean",
@@ -6021,6 +6168,18 @@ var defs = {
       },
       "href": {
         "type": "string"
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "label": {
         "type": "string"
@@ -6031,6 +6190,20 @@ var defs = {
       "href"
     ],
     "type": "object"
+  },
+  "NavVariant": {
+    "anyOf": [
+      {
+        "enum": [
+          "side",
+          "bar"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Node": {
     "properties": {
@@ -8085,217 +8258,6 @@ var defs = {
         "$ref": "#/$defs/Time"
       }
     ]
-  },
-  "SideBadge": {
-    "properties": {
-      "count": {
-        "minimum": 0,
-        "type": "integer"
-      },
-      "tone": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Tone"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
-    "required": [
-      "count"
-    ],
-    "type": "object"
-  },
-  "SideGroup": {
-    "properties": {
-      "links": {
-        "items": {
-          "$ref": "#/$defs/SideItem"
-        },
-        "type": "array"
-      },
-      "title": {
-        "type": [
-          "string",
-          "null"
-        ]
-      }
-    },
-    "required": [
-      "links"
-    ],
-    "type": "object"
-  },
-  "SideItem": {
-    "properties": {
-      "badge": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/SideBadge"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "children": {
-        "items": {
-          "$ref": "#/$defs/SideLink"
-        },
-        "type": [
-          "array",
-          "null"
-        ]
-      },
-      "current": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      },
-      "href": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "icon": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "image": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "label": {
-        "type": "string"
-      },
-      "open": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      }
-    },
-    "required": [
-      "label"
-    ],
-    "type": "object"
-  },
-  "SideLink": {
-    "properties": {
-      "badge": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/SideBadge"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "current": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      },
-      "href": {
-        "type": "string"
-      },
-      "icon": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "image": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "label": {
-        "type": "string"
-      }
-    },
-    "required": [
-      "label",
-      "href"
-    ],
-    "type": "object"
-  },
-  "Sidebar": {
-    "additionalProperties": true,
-    "properties": {
-      "brand": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/SideLink"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "empty": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "footer": {
-        "items": {
-          "$ref": "#/$defs/SideLink"
-        },
-        "type": [
-          "array",
-          "null"
-        ]
-      },
-      "groups": {
-        "items": {
-          "$ref": "#/$defs/SideGroup"
-        },
-        "type": "array"
-      },
-      "id": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "label": {
-        "type": "string"
-      },
-      "pinned": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
-    "required": [
-      "label",
-      "groups"
-    ],
-    "type": "object"
   },
   "Sky": {
     "anyOf": [

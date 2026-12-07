@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { linkable, type SideBadge, type Sidebar, type SideItem, type SideLink, sideCount, sideIcon, sideTitle } from "../../../src/core/index.ts";
+import { linkable, type Nav, type NavBadge, type NavItem, type NavLink, sideCount, sideIcon, sideTitle } from "../../../src/core/index.ts";
 import { behave } from "../../../src/sidebar.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -19,19 +19,19 @@ const kept = {
   },
 };
 
-const badge = (b: SideBadge | null | undefined) => {
+const badge = (b: NavBadge | null | undefined) => {
   if (!b) return null;
   const [shown, said] = sideCount(b);
   return h("span", b.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown), h("span", "b-sr", null, said));
 };
 
-const icon = (l: SideLink | SideItem) => {
+const icon = (l: NavLink | NavItem) => {
   if (l.image) return h("img", "sdi", { src: l.image, alt: "", "aria-hidden": "true" });
   const [g, initials] = sideIcon(l);
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };
 
-const link = (l: SideLink | SideItem, child: boolean, cls = "sdk") =>
+const link = (l: NavLink | NavItem, child: boolean, cls = "sdk") =>
   h(
     linkable(l.href ?? "") ? "a" : "span",
     cls,
@@ -41,7 +41,7 @@ const link = (l: SideLink | SideItem, child: boolean, cls = "sdk") =>
     badge(l.badge),
   );
 
-function parent(l: SideItem, id: string) {
+function parent(l: NavItem, id: string) {
   const kids = l.children ?? [];
   const inner = kids.some((k) => k.current);
   const open = l.open === true || inner;
@@ -53,7 +53,7 @@ function parent(l: SideItem, id: string) {
 
 const button = (cls: string, name: string, ...text: string[]) => h("button", cls, { type: "button", "aria-label": name }, ...text.map((t) => h("span", "", null, t)));
 
-export function sidebar({ b, hooks }: V<Sidebar>) {
+export function sidebar({ b, hooks }: V<Nav>) {
   const ref = useRef<HTMLDivElement>(null);
   const id = `sd-${b.id ?? "side"}`;
   useLayoutEffect(() => (ref.current ? behave(ref.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true) : undefined), [b]);

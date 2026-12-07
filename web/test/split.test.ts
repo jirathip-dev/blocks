@@ -75,7 +75,7 @@ const side = {
   id: "side",
   blocks: [
     {
-      type: "sidebar",
+      type: "nav",
       id: "bar",
       label: "workspace",
       brand: link("Workspace", "#inbox"),

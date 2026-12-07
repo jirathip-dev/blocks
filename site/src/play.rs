@@ -1,7 +1,7 @@
-use blocks::{Block, Built, Fallback, Fields, Island, Nav, NavLink, Screen};
+use blocks::{Block, Built, Fallback, Fields, Island, NavItem, Screen};
 use serde_json::{json, Value};
 
-use crate::ui::{b, open, page, section, Page, REPO};
+use crate::ui::{b, link_bar, open, page, section, Page, REPO};
 
 const SITE: (&str, &str) = ("site/src/kinds.rs", include_str!("kinds.rs"));
 macro_rules! core {
@@ -23,7 +23,7 @@ const CRATE: [(&str, &str); 16] = [
     core!("toast"),
     core!("timeline"),
     core!("tool"),
-    core!("sidebar"),
+    core!("nav"),
     core!("heat"),
     core!("plot"),
     core!("boxplot"),
@@ -105,16 +105,16 @@ pub fn playground(home: &Page, all: &[(String, Vec<Block>)]) -> Page {
     let mut samples = vec![sample("home", &json(&home.screen), &[])];
     samples.extend(all.iter().map(|(k, s)| sample(k, &json(&screen(k, s)), &cuts(s))));
     let names = std::iter::once("home").chain(all.iter().map(|(k, _)| k.as_str()));
-    let pick = Nav::new(
+    let pick = link_bar(
+        "pick",
         names
-            .map(|k| NavLink {
+            .map(|k| NavItem {
                 label: k.into(),
-                href: format!("playground.html#k={k}"),
-                current: None,
+                href: Some(format!("playground.html#k={k}")),
+                ..NavItem::default()
             })
-            .collect::<Vec<_>>(),
-    )
-    .id("pick");
+            .collect(),
+    );
     let props: Fields = [
         ("samples".to_string(), Value::Array(samples)),
         (

@@ -184,6 +184,7 @@ public enum Block: Codable, Equatable, Sendable {
     case hero(Hero)
     case media(Media)
     case nav(Nav)
+    case sidebar(Nav)
     case island(Island)
     case table(Table)
     case steps(Steps)
@@ -194,7 +195,6 @@ public enum Block: Codable, Equatable, Sendable {
     case `import`(Import)
     case message(Message)
     case tool(Tool)
-    case sidebar(Sidebar)
     case boxplot(Boxplot)
     case heat(Heat)
     case plot(Plot)
@@ -203,7 +203,7 @@ public enum Block: Codable, Equatable, Sendable {
     case terminal(Terminal)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "sidebar", "boxplot", "heat", "plot", "glance", "gauge", "terminal"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -237,6 +237,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "hero": self = try (try? Hero(from: decoder)).map(Self.hero) ?? .appBlock(JSONValue(from: decoder))
         case "media": self = try (try? Media(from: decoder)).map(Self.media) ?? .appBlock(JSONValue(from: decoder))
         case "nav": self = try (try? Nav(from: decoder)).map(Self.nav) ?? .appBlock(JSONValue(from: decoder))
+        case "sidebar": self = try (try? Nav(from: decoder)).map(Self.sidebar) ?? .appBlock(JSONValue(from: decoder))
         case "island": self = try (try? Island(from: decoder)).map(Self.island) ?? .appBlock(JSONValue(from: decoder))
         case "table": self = try (try? Table(from: decoder)).map(Self.table) ?? .appBlock(JSONValue(from: decoder))
         case "steps": self = try (try? Steps(from: decoder)).map(Self.steps) ?? .appBlock(JSONValue(from: decoder))
@@ -247,7 +248,6 @@ public enum Block: Codable, Equatable, Sendable {
         case "import": self = try (try? Import(from: decoder)).map(Self.`import`) ?? .appBlock(JSONValue(from: decoder))
         case "message": self = try (try? Message(from: decoder)).map(Self.message) ?? .appBlock(JSONValue(from: decoder))
         case "tool": self = try (try? Tool(from: decoder)).map(Self.tool) ?? .appBlock(JSONValue(from: decoder))
-        case "sidebar": self = try (try? Sidebar(from: decoder)).map(Self.sidebar) ?? .appBlock(JSONValue(from: decoder))
         case "boxplot": self = try (try? Boxplot(from: decoder)).map(Self.boxplot) ?? .appBlock(JSONValue(from: decoder))
         case "heat": self = try (try? Heat(from: decoder)).map(Self.heat) ?? .appBlock(JSONValue(from: decoder))
         case "plot": self = try (try? Plot(from: decoder)).map(Self.plot) ?? .appBlock(JSONValue(from: decoder))
@@ -288,6 +288,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .hero(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("hero", forKey: .tag)
         case .media(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("media", forKey: .tag)
         case .nav(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("nav", forKey: .tag)
+        case .sidebar(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("sidebar", forKey: .tag)
         case .island(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("island", forKey: .tag)
         case .table(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("table", forKey: .tag)
         case .steps(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("steps", forKey: .tag)
@@ -298,7 +299,6 @@ public enum Block: Codable, Equatable, Sendable {
         case .`import`(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("import", forKey: .tag)
         case .message(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("message", forKey: .tag)
         case .tool(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tool", forKey: .tag)
-        case .sidebar(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("sidebar", forKey: .tag)
         case .boxplot(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("boxplot", forKey: .tag)
         case .heat(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("heat", forKey: .tag)
         case .plot(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("plot", forKey: .tag)
@@ -2033,28 +2033,94 @@ public struct Named: Codable, Equatable, Sendable {
 
 public struct Nav: Codable, Equatable, Sendable {
     public var brand: NavLink?
+    public var empty: String?
+    public var footer: [NavLink]?
+    public var groups: [NavGroup]
     public var id: String?
-    public var links: [NavLink]
+    public var label: String
+    public var pinned: Bool?
     public var show: Expr?
+    public var variant: NavVariant?
 
-    public init(brand: NavLink? = nil, id: String? = nil, links: [NavLink], show: Expr? = nil) {
+    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavLink]? = nil, groups: [NavGroup], id: String? = nil, label: String, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
         self.brand = brand
+        self.empty = empty
+        self.footer = footer
+        self.groups = groups
         self.id = id
-        self.links = links
+        self.label = label
+        self.pinned = pinned
         self.show = show
+        self.variant = variant
+    }
+}
+
+public struct NavBadge: Codable, Equatable, Sendable {
+    public var count: UInt64
+    public var tone: Tone?
+
+    public init(count: UInt64, tone: Tone? = nil) {
+        self.count = count
+        self.tone = tone
+    }
+}
+
+public struct NavGroup: Codable, Equatable, Sendable {
+    public var links: [NavItem]
+    public var title: String?
+
+    public init(links: [NavItem], title: String? = nil) {
+        self.links = links
+        self.title = title
+    }
+}
+
+public struct NavItem: Codable, Equatable, Sendable {
+    public var badge: NavBadge?
+    public var children: [NavLink]?
+    public var current: Bool?
+    public var href: String?
+    public var icon: String?
+    public var image: String?
+    public var label: String
+    public var open: Bool?
+
+    public init(badge: NavBadge? = nil, children: [NavLink]? = nil, current: Bool? = nil, href: String? = nil, icon: String? = nil, image: String? = nil, label: String, open: Bool? = nil) {
+        self.badge = badge
+        self.children = children
+        self.current = current
+        self.href = href
+        self.icon = icon
+        self.image = image
+        self.label = label
+        self.open = open
     }
 }
 
 public struct NavLink: Codable, Equatable, Sendable {
+    public var badge: NavBadge?
     public var current: Bool?
     public var href: String
+    public var icon: String?
+    public var image: String?
     public var label: String
 
-    public init(current: Bool? = nil, href: String, label: String) {
+    public init(badge: NavBadge? = nil, current: Bool? = nil, href: String, icon: String? = nil, image: String? = nil, label: String) {
+        self.badge = badge
         self.current = current
         self.href = href
+        self.icon = icon
+        self.image = image
         self.label = label
     }
+}
+
+public struct NavVariant: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let side = Self(rawValue: "side")
+    public static let bar = Self(rawValue: "bar")
+    public static let all: [Self] = [.side, .bar]
 }
 
 public struct Node: Codable, Equatable, Sendable {
@@ -3190,88 +3256,6 @@ public enum Shown: Codable, Equatable, Sendable {
         case .bound(let v): try v.encode(to: encoder)
         case .time(let v): try v.encode(to: encoder)
         }
-    }
-}
-
-public struct SideBadge: Codable, Equatable, Sendable {
-    public var count: UInt64
-    public var tone: Tone?
-
-    public init(count: UInt64, tone: Tone? = nil) {
-        self.count = count
-        self.tone = tone
-    }
-}
-
-public struct SideGroup: Codable, Equatable, Sendable {
-    public var links: [SideItem]
-    public var title: String?
-
-    public init(links: [SideItem], title: String? = nil) {
-        self.links = links
-        self.title = title
-    }
-}
-
-public struct SideItem: Codable, Equatable, Sendable {
-    public var badge: SideBadge?
-    public var children: [SideLink]?
-    public var current: Bool?
-    public var href: String?
-    public var icon: String?
-    public var image: String?
-    public var label: String
-    public var open: Bool?
-
-    public init(badge: SideBadge? = nil, children: [SideLink]? = nil, current: Bool? = nil, href: String? = nil, icon: String? = nil, image: String? = nil, label: String, open: Bool? = nil) {
-        self.badge = badge
-        self.children = children
-        self.current = current
-        self.href = href
-        self.icon = icon
-        self.image = image
-        self.label = label
-        self.open = open
-    }
-}
-
-public struct SideLink: Codable, Equatable, Sendable {
-    public var badge: SideBadge?
-    public var current: Bool?
-    public var href: String
-    public var icon: String?
-    public var image: String?
-    public var label: String
-
-    public init(badge: SideBadge? = nil, current: Bool? = nil, href: String, icon: String? = nil, image: String? = nil, label: String) {
-        self.badge = badge
-        self.current = current
-        self.href = href
-        self.icon = icon
-        self.image = image
-        self.label = label
-    }
-}
-
-public struct Sidebar: Codable, Equatable, Sendable {
-    public var brand: SideLink?
-    public var empty: String?
-    public var footer: [SideLink]?
-    public var groups: [SideGroup]
-    public var id: String?
-    public var label: String
-    public var pinned: Bool?
-    public var show: Expr?
-
-    public init(brand: SideLink? = nil, empty: String? = nil, footer: [SideLink]? = nil, groups: [SideGroup], id: String? = nil, label: String, pinned: Bool? = nil, show: Expr? = nil) {
-        self.brand = brand
-        self.empty = empty
-        self.footer = footer
-        self.groups = groups
-        self.id = id
-        self.label = label
-        self.pinned = pinned
-        self.show = show
     }
 }
 

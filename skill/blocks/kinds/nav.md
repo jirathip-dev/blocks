@@ -1,6 +1,6 @@
 # `nav`
 
-A site's link bar.
+Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
 
 The Rust type `Nav`; in TS, `nav(fields: Nav)` from `web/src/gen/builders.ts`.
 
@@ -9,9 +9,14 @@ The Rust type `Nav`; in TS, `nav(fields: Nav)` from `web/src/gen/builders.ts`.
 | field | type | |
 |---|---|---|
 | `brand` | `NavLink` | optional |
+| `empty` | `string` | optional |
+| `footer` | `NavLink[]` | optional |
+| `groups` | `NavGroup[]` | required |
 | `id` | `string` | optional |
-| `links` | `NavLink[]` | required |
+| `label` | `string` | required |
+| `pinned` | `boolean` | optional |
 | `show` | `Expr` | optional |
+| `variant` | `NavVariant` | optional |
 
 ## A sample
 
@@ -19,16 +24,69 @@ The Rust type `Nav`; in TS, `nav(fields: Nav)` from `web/src/gen/builders.ts`.
 {
   "type": "nav",
   "id": "nav",
+  "label": "main",
   "brand": {
-    "label": "Blocks",
-    "href": "/"
+    "label": "Workspace",
+    "href": "#home",
+    "icon": "◈"
   },
-  "links": [
+  "groups": [
     {
-      "label": "Docs",
-      "href": "/docs"
+      "links": [
+        {
+          "label": "Home",
+          "href": "#home",
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
+        },
+        {
+          "label": "Inbox",
+          "href": "#inbox",
+          "icon": "✉",
+          "current": true,
+          "badge": {
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "title": "Work",
+      "links": [
+        {
+          "label": "Projects",
+          "icon": "◆",
+          "open": true,
+          "children": [
+            {
+              "label": "Spring launch",
+              "href": "#spring"
+            },
+            {
+              "label": "Archive",
+              "href": "#archive"
+            }
+          ]
+        },
+        {
+          "label": "Alerts",
+          "href": "#alerts",
+          "icon": "⚑",
+          "badge": {
+            "count": 3,
+            "tone": "bad"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "footer": [
+    {
+      "label": "Settings",
+      "href": "#settings",
+      "icon": "⚙"
+    }
+  ],
+  "empty": "No pages yet"
 }
 ```
 
@@ -41,7 +99,7 @@ The Rust type `Nav`; in TS, `nav(fields: Nav)` from `web/src/gen/builders.ts`.
   "variant": null,
   "drawn": "native",
   "role": "navigation",
-  "name": "nav",
+  "name": "main",
   "children": []
 }
 ```

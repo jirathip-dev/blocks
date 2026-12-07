@@ -1,9 +1,27 @@
-import { linkable, type Nav, type NavLink } from "../../../src/core/index.ts";
+import { createElement } from "react";
+import { linkable, type Nav, type NavItem, type NavLink, sideCount } from "../../../src/core/index.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
+import { sidebar } from "./sidebar.ts";
 
-const link = (l: NavLink, cls = "") => h(linkable(l.href) ? "a" : "span", cls, { href: linkable(l.href) ? l.href : undefined, "aria-current": l.current ? "page" : undefined }, l.label);
+const badge = (l: NavLink | NavItem) => {
+  if (!l.badge) return null;
+  const [shown, said] = sideCount(l.badge);
+  return h("span", l.badge.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown), h("span", "b-sr", null, said));
+};
+
+const link = (l: NavLink | NavItem, cls = "") =>
+  h(
+    linkable(l.href ?? "") ? "a" : "span",
+    cls,
+    { href: linkable(l.href ?? "") ? (l.href ?? undefined) : undefined, "aria-current": l.current ? "page" : undefined },
+    l.icon ? h("i", "", { "aria-hidden": "true" }, l.icon) : null,
+    l.label,
+    badge(l),
+  );
 
 export function nav({ b, hooks }: V<Nav>) {
-  return h("nav", "nav", hooks, b.brand ? link(b.brand, "brand") : null, ...b.links.map((l) => link(l)));
+  if (b.variant !== "bar") return createElement(sidebar, { b, hooks });
+  const links = [...b.groups.flatMap((g) => g.links), ...(b.footer ?? [])];
+  return h("nav", "nav", hooks, b.brand ? link(b.brand, "brand") : null, ...links.map((l) => link(l)));
 }

@@ -80,7 +80,7 @@ fn html(root: &Path) -> std::io::Result<Files> {
 }
 
 fn site_screen() -> Screen {
-    let on = ["nav", "hero", "text-parts", "media", "form"];
+    let on = ["nav-bar", "hero", "text-parts", "media", "form"];
     let mut blocks: Vec<Block> = crate::fixtures()
         .into_iter()
         .filter(|(k, _)| on.contains(&k.as_str()))
@@ -134,7 +134,7 @@ fn workflow() -> Diagram {
         ))
 }
 
-const SWIFT_FALLBACKS: [&str; 6] = ["composer", "prose", "hero", "media", "nav", "island"];
+const SWIFT_FALLBACKS: [&str; 5] = ["composer", "prose", "hero", "media", "island"];
 
 fn trees(root: &Path) -> std::io::Result<Files> {
     let web = super::ts::kinds::native(root)?;

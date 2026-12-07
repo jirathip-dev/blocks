@@ -38,7 +38,7 @@ export const kinds: Record<string, string> = {
   "secret": "Secret",
   "section": "Section",
   "sheet": "Modal",
-  "sidebar": "Sidebar",
+  "sidebar": "Nav",
   "stat": "Stat",
   "steps": "Steps",
   "table": "Table",
@@ -223,6 +223,7 @@ export const defs: Record<string, Shape> = {
             "hero",
             "media",
             "nav",
+            "sidebar",
             "island",
             "table",
             "steps",
@@ -233,7 +234,6 @@ export const defs: Record<string, Shape> = {
             "import",
             "message",
             "tool",
-            "sidebar",
             "boxplot",
             "heat",
             "plot",
@@ -724,6 +724,19 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Nav",
+        "properties": {
+          "type": {
+            "const": "sidebar",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/Island",
         "properties": {
           "type": {
@@ -845,19 +858,6 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "tool",
-            "type": "string"
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "type": "object"
-      },
-      {
-        "$ref": "#/$defs/Sidebar",
-        "properties": {
-          "type": {
-            "const": "sidebar",
             "type": "string"
           }
         },
@@ -4883,17 +4883,41 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "footer": {
+        "items": {
+          "$ref": "#/$defs/NavLink"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "groups": {
+        "items": {
+          "$ref": "#/$defs/NavGroup"
+        },
+        "type": "array"
+      },
       "id": {
         "type": [
           "string",
           "null"
         ]
       },
-      "links": {
-        "items": {
-          "$ref": "#/$defs/NavLink"
-        },
-        "type": "array"
+      "label": {
+        "type": "string"
+      },
+      "pinned": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "show": {
         "anyOf": [
@@ -4904,6 +4928,59 @@ export const defs: Record<string, Shape> = {
             "type": "null"
           }
         ]
+      },
+      "variant": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavVariant"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label",
+      "groups"
+    ],
+    "type": "object"
+  },
+  "NavBadge": {
+    "properties": {
+      "count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "count"
+    ],
+    "type": "object"
+  },
+  "NavGroup": {
+    "properties": {
+      "links": {
+        "items": {
+          "$ref": "#/$defs/NavItem"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [
@@ -4911,8 +4988,78 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "NavItem": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "children": {
+        "items": {
+          "$ref": "#/$defs/NavLink"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "href": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "NavLink": {
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "current": {
         "type": [
           "boolean",
@@ -4921,6 +5068,18 @@ export const defs: Record<string, Shape> = {
       },
       "href": {
         "type": "string"
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "label": {
         "type": "string"
@@ -4931,6 +5090,20 @@ export const defs: Record<string, Shape> = {
       "href"
     ],
     "type": "object"
+  },
+  "NavVariant": {
+    "anyOf": [
+      {
+        "enum": [
+          "side",
+          "bar"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Node": {
     "properties": {
@@ -6985,217 +7158,6 @@ export const defs: Record<string, Shape> = {
         "$ref": "#/$defs/Time"
       }
     ]
-  },
-  "SideBadge": {
-    "properties": {
-      "count": {
-        "minimum": 0,
-        "type": "integer"
-      },
-      "tone": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Tone"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
-    "required": [
-      "count"
-    ],
-    "type": "object"
-  },
-  "SideGroup": {
-    "properties": {
-      "links": {
-        "items": {
-          "$ref": "#/$defs/SideItem"
-        },
-        "type": "array"
-      },
-      "title": {
-        "type": [
-          "string",
-          "null"
-        ]
-      }
-    },
-    "required": [
-      "links"
-    ],
-    "type": "object"
-  },
-  "SideItem": {
-    "properties": {
-      "badge": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/SideBadge"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "children": {
-        "items": {
-          "$ref": "#/$defs/SideLink"
-        },
-        "type": [
-          "array",
-          "null"
-        ]
-      },
-      "current": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      },
-      "href": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "icon": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "image": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "label": {
-        "type": "string"
-      },
-      "open": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      }
-    },
-    "required": [
-      "label"
-    ],
-    "type": "object"
-  },
-  "SideLink": {
-    "properties": {
-      "badge": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/SideBadge"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "current": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      },
-      "href": {
-        "type": "string"
-      },
-      "icon": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "image": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "label": {
-        "type": "string"
-      }
-    },
-    "required": [
-      "label",
-      "href"
-    ],
-    "type": "object"
-  },
-  "Sidebar": {
-    "additionalProperties": true,
-    "properties": {
-      "brand": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/SideLink"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "empty": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "footer": {
-        "items": {
-          "$ref": "#/$defs/SideLink"
-        },
-        "type": [
-          "array",
-          "null"
-        ]
-      },
-      "groups": {
-        "items": {
-          "$ref": "#/$defs/SideGroup"
-        },
-        "type": "array"
-      },
-      "id": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "label": {
-        "type": "string"
-      },
-      "pinned": {
-        "type": [
-          "boolean",
-          "null"
-        ]
-      },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
-    "required": [
-      "label",
-      "groups"
-    ],
-    "type": "object"
   },
   "Sky": {
     "anyOf": [

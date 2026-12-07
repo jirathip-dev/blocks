@@ -231,6 +231,7 @@
               "hero",
               "media",
               "nav",
+              "sidebar",
               "island",
               "table",
               "steps",
@@ -241,7 +242,6 @@
               "import",
               "message",
               "tool",
-              "sidebar",
               "boxplot",
               "heat",
               "plot",
@@ -739,6 +739,20 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/Nav",
+          "description": "The nav kind's side nav under its older name: write `nav`.",
+          "properties": {
+            "type": {
+              "const": "sidebar",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
           "$ref": "#/$defs/Island",
           "properties": {
             "type": {
@@ -860,19 +874,6 @@
           "properties": {
             "type": {
               "const": "tool",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type"
-          ],
-          "type": "object"
-        },
-        {
-          "$ref": "#/$defs/Sidebar",
-          "properties": {
-            "type": {
-              "const": "sidebar",
               "type": "string"
             }
           },
@@ -5284,7 +5285,7 @@
     },
     "Nav": {
       "additionalProperties": true,
-      "description": "A site's link bar.",
+      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
       "properties": {
         "brand": {
           "anyOf": [
@@ -5296,17 +5297,41 @@
             }
           ]
         },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "footer": {
+          "items": {
+            "$ref": "#/$defs/NavLink"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/NavGroup"
+          },
+          "type": "array"
+        },
         "id": {
           "type": [
             "string",
             "null"
           ]
         },
-        "links": {
-          "items": {
-            "$ref": "#/$defs/NavLink"
-          },
-          "type": "array"
+        "label": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "show": {
           "anyOf": [
@@ -5317,6 +5342,62 @@
               "type": "null"
             }
           ]
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavVariant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "groups"
+      ],
+      "type": "object"
+    },
+    "NavBadge": {
+      "description": "A count on a link; the `bad` tone draws it as needing attention.",
+      "properties": {
+        "count": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
+    "NavGroup": {
+      "description": "A run of rows under an optional title.",
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/$defs/NavItem"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -5324,9 +5405,80 @@
       ],
       "type": "object"
     },
-    "NavLink": {
-      "description": "A link of a site's bar.",
+    "NavItem": {
+      "description": "A group's row: a link, or with `children` a parent that opens to show its links.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavBadge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/NavLink"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "current": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "href": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "NavLink": {
+      "description": "A nav link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavBadge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "current": {
           "type": [
             "boolean",
@@ -5335,6 +5487,18 @@
         },
         "href": {
           "type": "string"
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "label": {
           "type": "string"
@@ -5345,6 +5509,20 @@
         "href"
       ],
       "type": "object"
+    },
+    "NavVariant": {
+      "anyOf": [
+        {
+          "enum": [
+            "side",
+            "bar"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Node": {
       "description": "A node of a diagram.",
@@ -8047,223 +8225,6 @@
         }
       ],
       "description": "A shown value (a row's or tile's value, a card's meta, a label's text): a string, a number, a state key's value, or a time."
-    },
-    "SideBadge": {
-      "description": "A count on a link; the `bad` tone draws it as needing attention.",
-      "properties": {
-        "count": {
-          "format": "uint64",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "tone": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Tone"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "count"
-      ],
-      "type": "object"
-    },
-    "SideGroup": {
-      "description": "A run of rows under an optional title.",
-      "properties": {
-        "links": {
-          "items": {
-            "$ref": "#/$defs/SideItem"
-          },
-          "type": "array"
-        },
-        "title": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "links"
-      ],
-      "type": "object"
-    },
-    "SideItem": {
-      "description": "A group's row: a link, or with `children` a parent that opens to show its links.",
-      "properties": {
-        "badge": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SideBadge"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "children": {
-          "items": {
-            "$ref": "#/$defs/SideLink"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "current": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "href": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "icon": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "image": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "label": {
-          "type": "string"
-        },
-        "open": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "label"
-      ],
-      "type": "object"
-    },
-    "SideLink": {
-      "description": "A sidebar link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.",
-      "properties": {
-        "badge": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SideBadge"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "current": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "href": {
-          "type": "string"
-        },
-        "icon": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "image": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "label": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "label",
-        "href"
-      ],
-      "type": "object"
-    },
-    "Sidebar": {
-      "additionalProperties": true,
-      "description": "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin.",
-      "properties": {
-        "brand": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SideLink"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "empty": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "footer": {
-          "items": {
-            "$ref": "#/$defs/SideLink"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "groups": {
-          "items": {
-            "$ref": "#/$defs/SideGroup"
-          },
-          "type": "array"
-        },
-        "id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "label": {
-          "type": "string"
-        },
-        "pinned": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "label",
-        "groups"
-      ],
-      "type": "object"
     },
     "Sky": {
       "anyOf": [

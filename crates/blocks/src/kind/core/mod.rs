@@ -28,7 +28,7 @@ kinds! {
     prose { #[doc = "The text kind's parts under their older name: write `text` with the same `parts`."] Prose(Text) = "prose" }
     hero { Hero(Hero) = "hero" }
     media { Media(Media) = "media" }
-    nav { Nav(Nav) = "nav" }
+    nav { Nav(Nav) = "nav", #[doc = "The nav kind's side nav under its older name: write `nav`."] Sidebar(Nav) = "sidebar" }
     island { Island(Island) = "island" }
     table { Table(Table) = "table" }
     steps { Steps(Steps) = "steps" }
@@ -39,7 +39,6 @@ kinds! {
     import { Import(Import) = "import" }
     message { Message(Message) = "message" }
     tool { Tool(Tool) = "tool" }
-    sidebar { Sidebar(Sidebar) = "sidebar" }
     boxplot { Boxplot(Boxplot) = "boxplot" }
     heat { Heat(Heat) = "heat" }
     plot { #[doc = "The chart kind's plot under its older name: write `chart` with the word `plot`."] Plot(Plot) = "plot" }
@@ -49,8 +48,9 @@ kinds! {
 }
 
 olds! {
+    nav { Sidebar = "sidebar" => "`nav`", 4 }
     plot { Plot = "plot" => "`chart` with `chart: \"plot\"`", 4 }
     prose { Prose = "prose" => "`text` with the same `parts`", 4 }
 }
 
-fit! { Screen, Modal, List, Row, Card, Choice, Form, Secret, Run, Button, Chips, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Nav, Island, Toast, Pages, Timeline, Import, Message, Tool, Sidebar, Heat, Glance }
+fit! { Screen, Modal, List, Row, Card, Choice, Form, Secret, Run, Button, Chips, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Message, Tool, Heat, Glance }
