@@ -69,7 +69,7 @@ The ranch strip is herd.js's own `scene()`/`clouds()`/`night()` code, copied unc
 calm (load under 50 % of the limit), windy (≥ 50 %: trees, grass and clouds ×1–3, live in the HTML, frozen at a gust peak
 in the PNGs) and storm (the spawn gate refuses: darker sky, rain, manes blown). Fog and night are untouched too.
 `load_scene` maps #241's levels to these: `calm → calm`, `busy → windy`, `held → storm`. The Host tab's MACHINE header
-gets the miniature (`mini-calm`, `mini-windy`, `mini-storm`, 40 × 16). The demo's 1.20 / 2.5 is calm.
+gets the miniature (`badge-calm`, `badge-windy`, `badge-storm`, 40 × 16). The demo's 1.20 / 2.5 is calm.
 
 ## Row sprites (Queue and Events)
 

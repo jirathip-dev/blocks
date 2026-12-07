@@ -302,7 +302,7 @@ export function station(u = 4) {
 }
 
 // #241 `load_scene` in miniature for the Host card header: three burners, flame height by level (48 × 16, 1 px).
-export function mini(level) {
+export function badge(level) {
   const hgt = { calm: 2, busy: 4, held: 6 }[level];
   let s = '<rect width="48" height="16" fill="#2a2522"/>';
   for (const x of [3, 19, 35]) {

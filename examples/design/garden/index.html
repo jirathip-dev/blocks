@@ -147,7 +147,7 @@ serve.js's gate (<code>node check.mjs</code>). The rows below are serve.js's che
 
 <script type=module>
 import { mode, scheme } from './scheme.mjs';
-import { symbols, style, sv, speciesOf, shop, mini, ASCII, ASCII_ROWS, ASCII_STAGES, ASCII_LOAD } from './art.mjs';
+import { symbols, style, sv, speciesOf, shop, badge, ASCII, ASCII_ROWS, ASCII_STAGES, ASCII_LOAD } from './art.mjs';
 import { gate } from './gate.mjs';
 const $ = s => document.querySelector(s);
 if (new URLSearchParams(location.search).has('still')) document.body.classList.add('still');
@@ -195,7 +195,7 @@ addEventListener('resize', fit); requestAnimationFrame(fit);
 const win = (l, cap, still) => `<figure class="light-${l}${still ? ' still' : ''}"><div class="hr loop" style="--fk:var(--fk-g)">${SHOP}</div><figcaption>${cap}</figcaption></figure>`;
 $('#lights').innerHTML = win('sun', 'sun (calm): blue sky, the sun, a sunbeam over the counter') + win('overcast', 'overcast (busy): grey cloud, no beam, the room 10 % dimmer') +
   win('rain', 'rain (held): dark cloud, rain on the glass, the room 22 % dimmer') + win('rain', 'rain, Reduce Motion: one static frame (drops still on the glass)', 1) +
-  `<figure><div class=tab style="padding-bottom:0">${['sun', 'overcast', 'rain'].map((l, i) => `<p class=grp><i class=dt></i><span class=gn>MACHINE</span><span class=lsm>${mini(l)}<span>${l} · ${['calm', 'busy', 'held'][i]}</span></span></p>`).join('')}</div>` +
+  `<figure><div class=tab style="padding-bottom:0">${['sun', 'overcast', 'rain'].map((l, i) => `<p class=grp><i class=dt></i><span class=gn>MACHINE</span><span class=lsm>${badge(l)}<span>${l} · ${['calm', 'busy', 'held'][i]}</span></span></p>`).join('')}</div>` +
   '<figcaption>Host card header (#370 minis): the window at 72 × 24, 1 pixel = 1; rain loops two frames</figcaption></figure>';
 
 // Rows: the 28 px slot, the 24 × 24 art at 24 px. Queue rows by stage and species; Events rows by the role's tool.
@@ -244,7 +244,7 @@ $('#te').insertAdjacentHTML('beforeend', '<p class=tsub2>the ledger <span class=
   er(rs('r-repot', sv('alocasia'), 'update'), 36, '<b>repot</b> <span class=pw>· update</span> merges staging', '2m') +
   er(rs('r-thirsty', sv('calathea'), 'asks you'), 46, '<b class=r>thirsty</b> <span class=pw>· asks you</span> (q4) How should it ship?', '12m') +
   '<p class=tsub2>the shop <span class=pw>· host</span></p>' +
-  `<p class=grp><i class=dt></i><span class=gn>MACHINE</span><span class=lsm>${mini('overcast')}<span>overcast · busy</span></span></p>`);
+  `<p class=grp><i class=dt></i><span class=gn>MACHINE</span><span class=lsm>${badge('overcast')}<span>overcast · busy</span></span></p>`);
 
 // ASCII: Lanes cells (≤ 3 lines of 8, the farm's 48 × 40 box) and the row figures (3 characters).
 const cell = t => `<span class=av><i class=asc><b>${t.replace(/</g, '&lt;')}</b></i></span>`;

@@ -352,7 +352,7 @@ export function signLayer(level, u = 4) {
   return sign(SIGN_AT.x, SIGN_AT.y, level) + load(r, 98, level);
 }
 
-export function mini(level, frame = 0) {
+export function badge(level, frame = 0) {
   let s = '<rect width="48" height="16" rx="1" fill="#1d4a2c"/><rect x="1" y="1" width="46" height="14" fill="#f4efe2"/>';
   s += dial(24, 15, 5, 13.4, 1) + needle(24, 15, 12, NEEDLE[level] - frame * 5, 1, 0, 0) + '<rect x="22" y="13" width="4" height="2" fill="#1b1b1b"/>';
   return `<svg class="hm" viewBox="0 0 48 16" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`;

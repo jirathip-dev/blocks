@@ -635,7 +635,7 @@ export function shop() {
 
 // The window light in miniature for the Host card header (#370 `minis`): 72 × 24 at one pixel = 1 (drawn at 72 × 24):
 // a window with sun, cloud or rain.
-export function mini(level) {
+export function badge(level) {
   const sky = { sun: '#8fcbe8', overcast: '#aab3b8', rain: '#4f5d68' }[level];
   const R = (x, y, w, h, f, ex = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${ex}/>`;
   let s = R(0, 0, 72, 24, '#7a5236') + R(0, 0, 72, 1, '#9a6a44') + R(2, 2, 68, 19, sky) + R(2, 16, 68, 5, '#5f8a4a');

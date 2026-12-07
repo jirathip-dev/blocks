@@ -32,6 +32,6 @@ fetch('sprites.svg').then(r => r.text()).then(t => {
   m.innerHTML = gs('moment').map(g => `<figure class=b>${use(g.id, '0 0 132 100', C[1])}${g.id}</figure>`).join('');
   rl.innerHTML = gs('rail').map(g => `<figure class=rl>${use(g.id, g.id === 'paddock-bay' ? '0 0 52 30' : '0 0 40 28', '--fk:#7fd06a')}${g.id}</figure>`).join('');
   r.innerHTML = gs('row').map(g => `<figure class="r d">${use(g.id, '0 0 16 16', '--fk:#7fd06a', 'width:16px;height:16px;margin-bottom:4px')}${use(g.id, '0 0 16 16', '--fk:#7fd06a', 'width:64px;height:64px')}${g.id}</figure>`).join('') +
-    gs('mini').map(g => `<figure class=d>${use(g.id, '0 0 40 16', '', 'width:40px;height:16px;margin-bottom:4px')}${use(g.id, '0 0 40 16', '', 'width:160px;height:64px')}${g.id}</figure>`).join('');
+    gs('badge').map(g => `<figure class=d>${use(g.id, '0 0 40 16', '', 'width:40px;height:16px;margin-bottom:4px')}${use(g.id, '0 0 40 16', '', 'width:160px;height:64px')}${g.id}</figure>`).join('');
 });
 </script>

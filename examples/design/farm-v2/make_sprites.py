@@ -413,19 +413,19 @@ def mini_cloud(x, y, fill="#e3f1e9", k=1.0):
 
 
 MINI_GROUND = '<path d="M 0 13 Q 20 11 40 13 L 40 16 L 0 16 Z" fill="#7f8f50"/>'
-MINI = {
-    "mini-calm": '<rect width="40" height="16" rx="3" fill="#8ebbc6"/>'
+BADGE = {
+    "badge-calm": '<rect width="40" height="16" rx="3" fill="#8ebbc6"/>'
     + '<circle cx="33" cy="4.6" r="2.8" fill="#ffe7a0"/>'
     + mini_cloud(8, 6)
     + MINI_GROUND
     + '<path d="M 24 13 l 0 -3.6" stroke="#5f7d36" stroke-width="1.2"/>',
-    "mini-windy": '<rect width="40" height="16" rx="3" fill="#8ebbc6"/>'
+    "badge-windy": '<rect width="40" height="16" rx="3" fill="#8ebbc6"/>'
     + mini_cloud(4, 5)
     + mini_cloud(24, 7, k=0.8)
     + '<path d="M 3 10 h 12 M 9 12 h 14 M 20 9.6 h 9" stroke="#f4ecd8" stroke-width="0.9" stroke-linecap="round"/>'
     + MINI_GROUND
     + '<path d="M 26 13 q 2 -2 4 -3.4 M 30 13 q 2 -2 4 -3.4" stroke="#5f7d36" stroke-width="1.2" fill="none"/>',
-    "mini-storm": '<rect width="40" height="16" rx="3" fill="#4f5a63"/>'
+    "badge-storm": '<rect width="40" height="16" rx="3" fill="#4f5a63"/>'
     + mini_cloud(6, 5, "#2a323c")
     + mini_cloud(22, 4.4, "#2a323c")
     + '<path d="M 7 9 l -1.4 3.6 M 13 9 l -1.4 3.6 M 27 9 l -1.4 3.6 M 33 9 l -1.4 3.6" stroke="#d8e6f5" stroke-width="0.8"/>'
@@ -673,7 +673,7 @@ def main():
     out += [g(k, v, "moment") for k, v in MOMENTS.items()]
     out += [g(k, v, "rail") for k, v in RAIL.items()]
     out += [g(k, pixels(v), "row") for k, v in ROWS.items()]
-    out += [g(k, v, "mini") for k, v in MINI.items()]
+    out += [g(k, v, "badge") for k, v in BADGE.items()]
     Path(__file__).with_name("sprites.svg").write_text("\n".join(out) + "\n")
 
 

@@ -127,7 +127,7 @@ Green, amber and red still mean what they mean, and each stays clear of copper a
 </div>
 
 <script type=module>
-import { symbols, style, station, mini, HEAT, SCHEME } from './art.mjs';
+import { symbols, style, station, badge, HEAT, SCHEME } from './art.mjs';
 import { ratio } from './contrast.mjs';
 const $ = s => document.querySelector(s);
 $('#defs').innerHTML = symbols();
@@ -214,7 +214,7 @@ $('#te').insertAdjacentHTML('beforeend', '<div class=eg><h3><span>now</span><spa
   '</div><p class=tl2>Mapping: merged → serve, PASS → serve, FAIL → sent back, spawn → the role\'s action, ask/needs → bell; alerts, drive and host rows keep their glyph.</p>');
 
 // Host: the MACHINE group header gains the load scene in miniature (48 × 16), left of the summary text.
-const grp = (lvl, t, gs) => `<details class=grp data-t=${t}><summary><i class=dt></i><span class=gn>MACHINE</span>${mini(lvl)}<span class=gs>${gs}</span><i class=cv></i></summary></details>`;
+const grp = (lvl, t, gs) => `<details class=grp data-t=${t}><summary><i class=dt></i><span class=gn>MACHINE</span>${badge(lvl)}<span class=gs>${gs}</span><i class=cv></i></summary></details>`;
 $('#th').insertAdjacentHTML('beforeend', grp('calm', 'g', 'load/cpu 0.40 / 2.5 · calm') + grp('busy', 'g', 'load/cpu 1.80 / 2.5 · busy') + grp('held', 'r', 'held · load/cpu 3.25 > 2.5') +
   '<p class=tl2>Open, the card keeps its rows. Multi-host (#157): each host\'s card gets its own miniature. Farm: wind and clouds. Terminal: none.</p>');
 
@@ -261,7 +261,7 @@ $('#board').querySelectorAll('details.q>summary>span:nth-of-type(2)').forEach(c 
 });
 $('#board').querySelectorAll('.gr').forEach(r => { if (r.querySelector('.k')?.textContent === 'theme') r.querySelector('.w').innerHTML = '<b>kitchen</b> <span class=mt>this phone · board default farm</span>'; });
 $('#board').querySelectorAll('.grp').forEach((g, i) => { if (i < 2) g.open = true; });
-$('#board').querySelectorAll('.grp>summary').forEach(s => { if (s.querySelector('.gn').textContent === 'MACHINE') s.querySelector('.gn').insertAdjacentHTML('afterend', mini('calm')); });
+$('#board').querySelectorAll('.grp>summary').forEach(s => { if (s.querySelector('.gn').textContent === 'MACHINE') s.querySelector('.gn').insertAdjacentHTML('afterend', badge('calm')); });
 // the contrast table, computed from the same tokens
 const rows = [['fg', 'text'], ['mute', 'secondary'], ['l', 'controls, links (copper)'], ['brass', 'title, group names'], ['g', 'ok / working'], ['a', 'waiting'], ['r', 'needs you / error'], ['p', 'fleet colour'], ['c', 'fleet colour']];
 $('#ctab').innerHTML = `<table class=ctab><tr><th>token</th><th>use</th><th>on bg ${SCHEME['--bg']}</th><th>on card ${SCHEME.card}</th><th>on a needs-you card</th></tr>` +

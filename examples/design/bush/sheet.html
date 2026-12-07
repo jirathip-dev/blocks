@@ -3,7 +3,7 @@
 <title>cooee · bush theme pack: the sprite sheet (#22)</title>
 <link rel=icon href=icon/favicon-32.png>
 <!-- cooee#22 sprite sheet: every action in its looks and frame 2, the first design's 4 px art beside revision 1's 2 px,
-     the moments and the rail, the sign at its three levels and its Host mini, the row sprites, the icon, the ASCII
+     the moments and the rail, the sign at its three levels and its Host badge, the row sprites, the icon, the ASCII
      figures and the two schemes through cooee's gate. Drawn from art.mjs; ?s=light|dark pins the scheme. -->
 <link rel=stylesheet href=../../../design-system/app.css>
 <link rel=stylesheet href=bush.css>
@@ -44,7 +44,7 @@ the log (pulse). Rail: a joey per queued issue; the egg is drawn as the alternat
 <div class=grid id=moms></div>
 <h2>4 · the Fire Danger Rating sign: small, about a kangaroo's height</h2>
 <p>32 × 22 art pixels on two posts (64 × 60 px), at the edge of each clearing; shown at 1:1 beside a bounding kangaroo, then at 2×. The needle wobbles 5° on
-frame 2; Reduce Motion keeps frame 1. No flames. The Host card's 48 × 16 mini is the dial alone (at 3× here).</p>
+frame 2; Reduce Motion keeps frame 1. No flames. The Host card's 48 × 16 badge is the dial alone (at 3× here).</p>
 <div class=flex id=signs></div>
 <h2>5 · row sprites (16 × 16 at 24 px, unchanged size) · icon · ASCII</h2>
 <div class=flex id=rows></div>
@@ -55,7 +55,7 @@ frame 2; Reduce Motion keeps frame 1. No flames. The Host card's 48 × 16 mini i
 </div>
 <script type=module>
 import { mode, scheme } from './scheme.mjs';
-import { symbols, style, ACTIONS, ACT_WORD, ROWS, mini, LEVELS, signAlone, ASCII, ASCII_ROWS, ASCII_LOAD, ASCII_LOADING } from './art.mjs';
+import { symbols, style, ACTIONS, ACT_WORD, ROWS, badge, LEVELS, signAlone, ASCII, ASCII_ROWS, ASCII_LOAD, ASCII_LOADING } from './art.mjs';
 import { gate } from '../look/gate.mjs';
 const $ = s => document.querySelector(s);
 if (new URLSearchParams(location.search).has('still')) document.body.classList.add('still');
@@ -73,7 +73,7 @@ $('#moms').innerHTML = M.map(([id, f, t]) => `<figure><span class="cell${f ? ' f
 const SG = signAlone();
 $('#signs').innerHTML = `<figure><span class=cell style="width:220px;align-items:end;gap:8px"><span class="sign-high" style="margin-bottom:6px">${SG.replace('<svg', '<svg class="sg x1"')}</span>${use('a-bound', style(0, 'g')).replace('<svg', '<svg style="width:132px;height:100px;flex:none"')}</span>1:1 beside the kangaroo</figure>` +
   LEVELS.flatMap(l => [0, 1].map(f => `<figure class="sign-${l}${f ? ' f2v' : ''}">${SG.replace('<svg', '<svg class=sg')}${l}${f ? ' · frame 2' : ''}</figure>`)).join('') +
-  LEVELS.map(l => `<figure>${mini(l)}mini · ${l}</figure>`).join('');
+  LEVELS.map(l => `<figure>${badge(l)}badge · ${l}</figure>`).join('');
 const K = Object.keys(ROWS), px = (id, cls) => `<svg class="${cls}" viewBox="0 0 16 16" style="${style(0, 'g')}"><use href="#r-${id}"/></svg>`;
 $('#rows').innerHTML = K.map(k => `<figure class=loop>${px('r-' + k, 'px24').replace('#r-r-', '#r-')}${px(k, 'x4')}${k}</figure>`).join('');
 $('#icons').innerHTML = `<figure><img class=i512 src=icon/icon-512.png alt="">512</figure><figure><img class=i192 src=icon/icon-192.png alt="">192</figure><figure><img class=i180 src=icon/icon-180.png alt="">180</figure>` +

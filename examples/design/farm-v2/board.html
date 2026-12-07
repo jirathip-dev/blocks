@@ -31,7 +31,7 @@ html.farm body{background:linear-gradient(var(--bg),var(--bg) 60%,#15160f) fixed
 html.farm details.q{--gw:calc(2 * var(--d, 0) * 1ch + 16px)}
 .kg .rsp{margin:0}
 /* The Host header's load scene in miniature (#241 load_scene). */
-.mini{display:inline-block;width:40px;height:16px;vertical-align:-3px;margin-left:var(--s2);border-radius:3px}
+.badge{display:inline-block;width:40px;height:16px;vertical-align:-3px;margin-left:var(--s2);border-radius:3px}
 .sdefs{position:absolute;width:0;height:0}
 </style>
 <body data-mode="horse" class="hz">
@@ -110,7 +110,7 @@ Promise.all(['sprites.svg', '../../../assets/themes/farm/sprites.svg'].map(u => 
   const a = document.createElementNS(NS, 'svg'), b = document.createElementNS(NS, 'svg');
   a.innerHTML = v2; b.innerHTML = v1;
   a.querySelectorAll('g.row').forEach(g => sym(g, g.id, '0 0 16 16'));
-  a.querySelectorAll('g.mini').forEach(g => sym(g, g.id, '0 0 40 16'));
+  a.querySelectorAll('g.badge').forEach(g => sym(g, g.id, '0 0 40 16'));
   sym(b.querySelector('#horse-stand'), 'hp2', '0 0 132 100');
   // The tab bar follows ?tab; needs-you cards stay as on every tab, three folded by [later] into the red line (#154).
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + document.documentElement.dataset.tab));
@@ -132,6 +132,6 @@ Promise.all(['sprites.svg', '../../../assets/themes/farm/sprites.svg'].map(u => 
     if (k && id) k.innerHTML = use(id, (j.type || '') + (j.verdict ? ' ' + j.verdict : ''));
   });
   const g = document.querySelector('#host .grp .gn');
-  if (g) g.insertAdjacentHTML('afterend', use('mini-' + (Q.get('wx') || 'calm'), 'load: ' + (Q.get('wx') || 'calm'), 'mini', '0 0 40 16'));
+  if (g) g.insertAdjacentHTML('afterend', use('badge-' + (Q.get('wx') || 'calm'), 'load: ' + (Q.get('wx') || 'calm'), 'badge', '0 0 40 16'));
 });
 </script>

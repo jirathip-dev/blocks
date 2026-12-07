@@ -14,8 +14,10 @@ out/
 DerivedData/
 *.xcresult
 /debug
-/manifest.pif
-/workspace-state.json
-/.buildSystem_debug
+/swift/debug
+manifest.pif
+workspace-state.json
+.buildSystem_debug
 /.lock
-/CACHEDIR.TAG
+/swift/.lock
+CACHEDIR.TAG

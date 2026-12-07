@@ -16,7 +16,7 @@ The first mockup (105ea9d) drew at 4 screen px per art pixel, the farm's and the
 | lane (keeper + plant), moments | 132 × 100 | 66 × 50 (33 × 25) | 2 CSS px |
 | row sprites (Queue, Events, the look sheet) | the board's 24 px slot | 24 × 24 (16 × 16 at 1.5×) | 1 CSS px, 2 device px on a phone |
 | the shop scene | 392 × 188 | 196 × 94 (98 × 47) | 2 |
-| the Host mini | 72 × 24 | 72 × 24 (48 × 16 at 1.5×) | 1 |
+| the Host badge | 72 × 24 | 72 × 24 (48 × 16 at 1.5×) | 1 |
 | icon 512 / favicon 32 / 16 | | 64 / 32 / 16 (32 / 16 / 16 zoomed) | 8 / 1 / 1 |
 
 What the extra pixels carry:
@@ -65,7 +65,7 @@ light/dark setting. `?s=light` or `?s=dark` pins one. `?still=1` or Reduce Motio
    lit.
 3. **Window light = load.** Sun (load/limit < 0.5): blue sky, the sun, a sunbeam across the counter. Overcast (≥ 0.5):
    grey cloud, the room 10 % dimmer. Rain (spawns held): dark cloud, rain running down the glass on two frames, the room
-   22 % dimmer. Reduce Motion: one static frame. The Host card's 72 × 24 mini is the same window.
+   22 % dimmer. Reduce Motion: one static frame. The Host card's 72 × 24 badge is the same window.
 4. **Growth.** Queued is a cutting in a jar with roots in water. Impl is rooted in a pot with two small leaves. Review
    and fix have a few leaves; fix also shows a snipped stem. Ready is the full plant with its mature leaf (the monstera's
    is split). Merged is wrapped in kraft paper with twine and a tag. Blocked droops: yellowed leaves hang over the rim
