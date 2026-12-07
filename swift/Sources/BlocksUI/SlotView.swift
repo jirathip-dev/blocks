@@ -1,7 +1,7 @@
 import Blocks
 import SwiftUI
 
-/// A resolved layout drawn: `nav` sets its `column` nodes beside its first `main` node, every other node is the app's.
+/// A resolved layout drawn: `nav` sets its `column` nodes beside its first `main` node, or splits by its route with a `detail` slot; every other node is the app's.
 public struct SlotView<Content: View>: View {
     internal let node: LayoutNode<LayoutPlace>
     private let content: (LayoutNode<LayoutPlace>) -> Content
@@ -13,7 +13,13 @@ public struct SlotView<Content: View>: View {
     public var body: some View {
         if node.place != .hidden {
             Group {
-                if node.content == .component("nav") { nav } else { content(node) }
+                if node.content != .component("nav") {
+                    content(node)
+                } else if node.slots["detail"]?.isEmpty == false {
+                    SplitNav(node: node, content: content)
+                } else {
+                    nav
+                }
             }
             .transition(node.transition.entering)
         }

@@ -17,6 +17,7 @@ import { type Commands, commands } from "./command.ts";
 import { looks, row, wearer } from "./look.ts";
 import { confirmer, type Sheet, sheet } from "./sheet.ts";
 import { type Source, Refused, served } from "./source.ts";
+import { type Split, split } from "./split.ts";
 import { local } from "./store.ts";
 
 type FromServers = { url: (source: string, path: string) => string; sources?: Record<string, Source> };
@@ -39,7 +40,7 @@ export type Mount = {
 
 type Wear = (name: string | null, keep?: Store) => void;
 type Step = { path: string; title: string };
-type View = { source: string; path: string; back: Step[]; box: HTMLElement; body: HTMLElement; model?: Block | undefined; built: Set<string>; host: Host; stop?: (() => void) | undefined; sync: () => void };
+type View = { source: string; path: string; back: Step[]; box: HTMLElement; body: HTMLElement; model?: Block | undefined; built: Set<string>; host: Host; stop?: (() => void) | undefined; sync: () => void; drawn?: () => void };
 type Tab = { node: Resolved; button: HTMLElement; pane: HTMLElement; view?: View | undefined };
 type Shell = {
   o: Mount;
@@ -50,6 +51,7 @@ type Shell = {
   ask: (c: Blk) => Promise<boolean>;
   sheet: Sheet;
   sheetView?: View | undefined;
+  split?: Split | undefined;
   cmd?: Commands | undefined;
   cmdView?: View | undefined;
   here?: (() => View | undefined) | undefined;
@@ -155,6 +157,7 @@ function paint(s: Shell, v: View) {
   const prev = v.back[v.back.length - 1];
   v.box.replaceChildren(...(prev && v !== s.sheetView ? [trail(s, v, prev)] : []), v.body);
   v.sync();
+  v.drawn?.();
   if (v === s.sheetView) s.sheet.frame(String(obj(v.model)["title"] ?? ""), prev && { title: prev.title, go: () => back(s, v) }, v.model?.type === "modal" || v.model?.type === "sheet");
   if (!e || v.built.has(v.path)) return;
   v.built.add(v.path);
@@ -227,8 +230,14 @@ function openSheet(s: Shell, source: string, path: string) {
 function tap(s: Shell, from: View, t: unknown) {
   const x = obj(t);
   const v = from === s.cmdView ? (s.cmd?.close(), s.here?.()) ?? from : from;
-  if (typeof x["sheet"] === "string") openSheet(s, v.source, x["sheet"]);
-  else if (typeof x["open"] === "string") go(s, v, x["open"]);
+  const routed = s.split;
+  if (typeof x["sheet"] === "string") {
+    if (routed) routed.sheet(x["sheet"]);
+    else openSheet(s, v.source, x["sheet"]);
+  } else if (typeof x["thread"] === "string" && routed) routed.thread(x["thread"]);
+  else if (typeof x["open"] === "string") {
+    if (!(v.box.dataset["slot"] === "main" && routed?.open(x["open"]))) go(s, v, x["open"]);
+  }
   else if (typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]).then(() => say(s, v, { title: "copied" }));
   else if (typeof x["action"] === "string") void act(s, v, { action: x["action"], values: x["values"] });
 }
@@ -366,22 +375,31 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
     }),
   };
   const tabsBar = el("nav", "b-tabs");
-  const main = el("main", "b-main");
   const key = keyed?.config?.["key"];
   if (keyed && isScreen(keyed) && typeof key === "string") s.cmd = bar(s, keyed, key);
-  const { tabs, pick, cur } = strip(s, nodes, main, tabsBar);
+  const pane = (source: string, path: string, box: HTMLElement, drawn: () => void) => {
+    const v = view(s, source, path, box);
+    v.drawn = drawn;
+    show(s, v);
+    return { path: () => v.path, to: (p: string) => go(s, v, p, false), title: () => titled(v), close: () => hide(v) };
+  };
+  s.split = o.layout.root.slots?.["detail"]?.length ? split(resolved(o.layout.root, wide), { pane, part: (n, box) => part(s, n, box) }) : undefined;
+  const owned = (n: Resolved) => !s.split?.owns.has(n.id);
+  const main = s.split?.box ?? el("main", "b-main");
+  const { tabs, pick, cur } = strip(s, nodes.filter(owned), main, tabsBar);
   s.here = () => cur()?.view;
-  const placed = nodes.filter((n) => ALWAYS.includes(n.place));
+  const placed = nodes.filter((n) => ALWAYS.includes(n.place) && owned(n));
   const parts = placed.map(() => el("section", "b-part"));
   const always = placed.map((n, i) => part(s, n, parts[i] ?? el("section")));
   const more = btn("menu", "b-tab b-menu");
-  more.onclick = menu(s, nodes.filter((n) => SHEET.includes(n.place)), wear, cur);
+  more.onclick = menu(s, nodes.filter((n) => SHEET.includes(n.place) && owned(n)), wear, cur);
   tabsBar.append(more, ...extra);
   o.root.append(...parts, tabsBar, main, s.sheet.box, ask.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
   const first = tabs.find((t) => `#${t.node.id}` === location.hash) ?? tabs[0];
   if (first) pick(first);
   return {
     close() {
+      s.split?.close();
       s.cmd?.end();
       for (const v of [...tabs.map((t) => t.view), ...always, s.sheetView, s.cmdView]) hide(v);
       for (const e of [...parts, tabsBar, main, s.sheet.box, ask.box]) e.remove();

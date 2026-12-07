@@ -102,6 +102,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
     r.tabIndex = 0;
     r.setAttribute("role", "button");
     acts(r, sends(b.tap));
+    if (b.tap?.sheet) r.dataset["sheet"] = b.tap.sheet;
     r.onclick = () => (b.tap ? c.tap(b.tap) : toggle(r, b.id, c));
   }
   if (!swipe.length) return r;

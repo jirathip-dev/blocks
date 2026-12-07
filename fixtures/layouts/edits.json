@@ -6,7 +6,8 @@
   "nav": [
    "side",
    "main",
-   "menu"
+   "menu",
+   "detail"
   ],
   "sidebar": [
    "top",
@@ -114,6 +115,13 @@
     "edit": "move",
     "id": "bar",
     "into": "root",
+    "slot": "detail",
+    "before": null
+   },
+   {
+    "edit": "move",
+    "id": "bar",
+    "into": "root",
     "slot": "main",
     "before": "home"
    },
@@ -200,6 +208,13 @@
    }
   ],
   "inbox": [
+   {
+    "edit": "move",
+    "id": "inbox",
+    "into": "root",
+    "slot": "detail",
+    "before": null
+   },
    {
     "edit": "move",
     "id": "inbox",

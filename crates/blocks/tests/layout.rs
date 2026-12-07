@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 use blocks::layout::{
     check, drops, edit, merge, slots, Component, Content, Contract, Edit, Layout, Node, Place, PlaceEntry, PlaceKind,
-    SizeClass, Transition,
+    Route, SizeClass, Transition,
 };
 use serde_json::Value;
 
@@ -294,6 +294,45 @@ fn every_drop_of_every_node_passes_check_on_both_size_classes() {
         }
         assert!(n > 40, "{n} drops");
     }
+}
+
+#[test]
+fn routes_parse_format_and_mark_the_current_link_as_fixtures_layouts_routes_says() {
+    let f: Value = serde_json::from_str(&read("routes.json")).unwrap();
+    for case in f["parse"].as_array().unwrap() {
+        let hash = case["hash"].as_str().unwrap();
+        let route = Route::parse(hash);
+        assert_eq!(serde_json::to_value(&route).unwrap(), case["route"], "{hash}");
+        assert_eq!(route.format(), hash);
+        assert_eq!(Route::parse(&hash[1..]), route, "{hash} without its #");
+    }
+    for case in f["format"].as_array().unwrap() {
+        let route: Route = serde_json::from_value(case["route"].clone()).unwrap();
+        assert_eq!(route.format(), case["hash"]);
+    }
+    let links: Vec<&str> = f["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|l| l.as_str().unwrap())
+        .collect();
+    for case in f["current"].as_array().unwrap() {
+        let hash = case["hash"].as_str().unwrap();
+        let want = case["link"].as_u64().map(|i| usize::try_from(i).unwrap());
+        assert_eq!(Route::parse(hash).current(&links), want, "{hash}");
+    }
+}
+
+#[test]
+fn a_nav_holds_a_detail_slot_and_names_its_home_and_thread_nodes() {
+    let text = r#"{"format": 1, "root": {"type": "nav", "config": {"home": "inbox", "thread": "threads"}, "slots": {
+        "main": [{"type": "screen", "id": "inbox", "source": "core", "path": "/screens/inbox"}],
+        "detail": [{"type": "screen", "id": "detail", "source": "core", "path": "/screens/detail", "place": {"wide": "panel", "compact": "push"}}]
+    }}}"#;
+    let l = check(text, &COOEE).unwrap();
+    assert_eq!(l.root.config["home"], "inbox");
+    assert_eq!(l.resolved(SizeClass::Wide).slots["detail"][0].place, Place::Panel);
+    assert_eq!(l.resolved(SizeClass::Compact).slots["detail"][0].place, Place::Push);
 }
 
 #[test]

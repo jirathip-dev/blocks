@@ -99,12 +99,40 @@ final class LayoutTests: XCTestCase {
         var keys = try XCTUnwrap(Driven(rules, "inbox"))
         keys.on(.press)
         keys.nudge(Nudge(.up))
-        XCTAssertEqual(keys.on(.release), .send(inbox[18]))
+        XCTAssertEqual(keys.on(.release), .send(inbox[19]))
         var named = try XCTUnwrap(Driven(rules, "inbox"))
-        XCTAssertEqual(named.named(Nudge(.left)), .send(inbox[15]))
+        XCTAssertEqual(named.named(Nudge(.left)), .send(inbox[16]))
         XCTAssertNil(named.named(Nudge(.right)))
-        XCTAssertEqual([rules.candidate("inbox", -1), rules.candidate("inbox", 1)], [inbox[18], inbox[19]])
-        XCTAssertEqual(rules.says("inbox", inbox[18]), "before pane in list of bar")
+        XCTAssertEqual([rules.candidate("inbox", -1), rules.candidate("inbox", 1)], [inbox[19], inbox[20]])
+        XCTAssertEqual(rules.says("inbox", inbox[19]), "before pane in list of bar")
         XCTAssertNil(Driven(rules, "root"))
+    }
+}
+
+final class RouteTests: XCTestCase {
+    struct Routes: Decodable {
+        struct Parse: Decodable {
+            let hash: String
+            let route: Route
+        }
+        struct Current: Decodable {
+            let hash: String
+            let link: Int?
+        }
+        let parse: [Parse]
+        let format: [Parse]
+        let links: [String]
+        let current: [Current]
+    }
+
+    func testRoutesParseFormatAndMarkTheCurrentLinkAsFixturesLayoutsRoutesSays() throws {
+        let f = try JSONDecoder().decode(Routes.self, from: layoutFixture("routes.json"))
+        for c in f.parse {
+            XCTAssertEqual(Route(parsing: c.hash), c.route, c.hash)
+            XCTAssertEqual(c.route.hash, c.hash)
+            XCTAssertEqual(Route(parsing: String(c.hash.dropFirst())), c.route, c.hash)
+        }
+        for c in f.format { XCTAssertEqual(c.route.hash, c.hash) }
+        for c in f.current { XCTAssertEqual(Route(parsing: c.hash).current(f.links), c.link, c.hash) }
     }
 }

@@ -80,7 +80,7 @@ public struct Layout: Sendable, Equatable {
         }
     }
 
-    fileprivate static let nav = Component(kind: "nav", slots: ["side", "main", "menu"])
+    fileprivate static let nav = Component(kind: "nav", slots: ["side", "main", "menu", "detail"], config: ["home", "thread"])
     fileprivate static let maxBytes = 64 * 1024
 
     public let format: Int

@@ -4,6 +4,7 @@ import SwiftUI
 internal struct RowBlock: View {
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
+    @Environment(\.route) private var route
     @Environment(\.commandRow) private var commandRow
     @State private var open: Bool?
     private let fire = Fire()
@@ -31,11 +32,14 @@ internal struct RowBlock: View {
                 line(more: true)
             } else {
                 let confirm = Confirmation(nil, label: nil, destructive: block.style?.rawValue == "destructive")
+                let here = block.tap?.sheet != nil && block.tap?.sheet == route.detail
                 let source = Source(tap: block.tap, confirm: confirm)
                 HStack(spacing: 0) {
                     ActButton(source: source) { line(more: false) }
                     more
                 }
+                .overlay(alignment: .leading) { if here { look.palette.link.frame(width: Scale.mark) } }
+                .accessibilityAddTraits(here ? .isSelected : [])
                 .modifier(CommandOption(id: source.confirm == nil ? block.id : nil) { fire(source) })
             }
         }

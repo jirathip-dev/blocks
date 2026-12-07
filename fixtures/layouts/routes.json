@@ -1,0 +1,28 @@
+{
+  "parse": [
+    { "hash": "#issues", "route": { "node": "issues" } },
+    { "hash": "#issues/open?sort=new", "route": { "node": "issues", "rest": "open", "query": "sort=new" } },
+    { "hash": "#issues/open~issue?id=52", "route": { "node": "issues", "rest": "open", "detail": "issue?id=52" } },
+    {
+      "hash": "#issues/open?sort=new~/screens/issue/52?tab=log",
+      "route": { "node": "issues", "rest": "open", "query": "sort=new", "detail": "/screens/issue/52?tab=log" }
+    },
+    { "hash": "#threads/t4", "route": { "node": "threads", "rest": "t4" } },
+    { "hash": "#a/b/c?x=1/2", "route": { "node": "a", "rest": "b/c", "query": "x=1/2" } },
+    { "hash": "#a/b%7Ec?q=%7E", "route": { "node": "a", "rest": "b%7Ec", "query": "q=%7E" } },
+    { "hash": "#", "route": { "node": "" } }
+  ],
+  "format": [
+    { "route": { "node": "a", "rest": "b~c", "query": "q=~", "detail": "d~e" }, "hash": "#a/b%7Ec?q=%7E~d~e" },
+    { "route": { "node": "inbox" }, "hash": "#inbox" }
+  ],
+  "links": ["#inbox", "#issues", "#threads/t4", "#threads/t2", "#threads", "https://example.com/issues", "#issues/open"],
+  "current": [
+    { "hash": "#issues", "link": 1 },
+    { "hash": "#issues/open~issue?id=52", "link": 6 },
+    { "hash": "#issues/opened", "link": 1 },
+    { "hash": "#threads/t4", "link": 2 },
+    { "hash": "#threads/t9?x=1", "link": 4 },
+    { "hash": "#nope", "link": null }
+  ]
+}
