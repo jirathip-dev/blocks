@@ -1,0 +1,13 @@
+import type { Heat, HeatCell } from "../../gen/types.ts";
+export declare const num: (x: number) => string;
+export declare const th: (b: Heat) => boolean;
+export declare const peakWord: (b: Heat) => "Peak" | "สูงสุด";
+export declare const NONE: HeatCell;
+export declare const TONES: string[];
+export declare function unit(b: Heat): string;
+export declare function values(b: Heat): number[];
+export declare function range(b: Heat): [number, number];
+export declare function step(v: number, [min, max]: [number, number]): number;
+export declare function said(b: Heat, row: string, col: string, c: HeatCell): string;
+export declare function peak(b: Heat): [number, number] | null;
+export declare function picked(b: Heat): [number, number] | null;

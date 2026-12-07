@@ -1,18 +1,13 @@
-import { drawn, type PlotDrawn } from "../../core/kind/plot.ts";
-import type { Block, Plot, PlotAxis } from "../../gen/types.ts";
+import { axisLabel, drawn, edgeOf, empty, type Frame, frame, path, type PlotDrawn, px } from "../../core/kind/plot.ts";
+import type { Block, Plot } from "../../gen/types.ts";
 import { esc, nodes } from "../dom.ts";
 import { colour } from "./chart.ts";
 
-type Frame = { xf: (v: number) => number; yf: (v: number) => number };
 type Mark = { cls: string; at: [string, string][]; text?: string };
 
 const num = (x: number) => String(Math.floor(x * 100 + 0.5) / 100 + 0);
-const px = (f: number) => String(Math.floor(f * 10000 + 0.5) + 0);
 const shapes = new WeakMap<Element, string>();
-const axisLabel = (a: PlotAxis | null | undefined) => [a?.label ?? "", a?.unit ? `(${a.unit})` : ""].filter(Boolean).join(" ");
 const tag = (t: string, cls: string, text: string, attrs = "") => `<${t}${cls ? ` class="${cls}"` : ""}${attrs}>${esc(text)}</${t}>`;
-const empty = (p: Plot) => p.series.every((s) => !s.x.length);
-const frame = (d: PlotDrawn): Frame => ({ xf: (v) => (v - d.x[0]) / (d.x[1] - d.x[0]), yf: (v) => 1 - (v - d.y[0]) / (d.y[1] - d.y[0]) });
 const isPlot = (b: Block): b is Block & Plot => b.type === "plot" || (b.type === "chart" && b.chart === "plot");
 
 function shape(p: Plot, d: PlotDrawn): string {
@@ -21,12 +16,6 @@ function shape(p: Plot, d: PlotDrawn): string {
 
 const html = (t: string, ms: Mark[]) =>
   ms.map((m) => `<${t}${m.cls ? ` class="${m.cls}"` : ""}${m.at.map(([k, v]) => ` ${k}="${v}"`).join("")}${m.text === undefined ? "/>" : `>${esc(m.text)}</${t}>`}`).join("");
-
-function edgeOf(at: number): string {
-  if (at < 0.001) return "lo";
-  if (at > 0.999) return "hi";
-  return at < 0.04 || at > 0.96 ? "near" : "";
-}
 
 const yTicks = (d: PlotDrawn, f: Frame): Mark[] => d.yTicks.map((t) => ({ cls: "", at: [["style", `top:${num(f.yf(t.at) * 100)}%`]], text: t.text }));
 
@@ -56,13 +45,6 @@ function marks(p: Plot, f: Frame): Mark[] {
     out.push({ cls: "plbe", at: across(px(top)) }, { cls: "plbe", at: across(px(bottom)) });
   }
   if (p.peak) out.push({ cls: "peak", at: across(px(f.yf(p.peak.y))) });
-  return out;
-}
-
-function path(p: Plot, d: PlotDrawn, f: Frame, i: number): string {
-  const [s, line] = [p.series[i], d.lines[i] ?? []];
-  let out = "";
-  for (const j of line) out += `${out ? "L" : "M"}${px(f.xf(s?.x[j] ?? 0))} ${px(f.yf(s?.y[j] ?? 0))}`;
   return out;
 }
 

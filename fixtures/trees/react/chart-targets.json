@@ -2,7 +2,7 @@
   "kind": "chart",
   "id": "targets",
   "variant": null,
-  "drawn": "fallback",
+  "drawn": "native",
   "role": "figure",
   "name": "Revenue plan",
   "children": []

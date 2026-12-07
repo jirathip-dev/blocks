@@ -7,7 +7,7 @@ export const decimals = (v: number) => [0, 1].find((d) => close(v * 10 ** d)) ??
 export const colour = (tone: Tone | null | undefined) => `var(${TONES[tone ?? ""] ?? "--l"})`;
 const values = (x: PlotBox) => [x.min, x.q1, x.median, x.q3, x.max, ...(x.outliers ?? [])];
 
-export function places(p: Boxplot): number {
+function places(p: Boxplot): number {
   return p.boxes.reduce((d, x) => Math.max(d, ...values(x).map(decimals)), 0);
 }
 
@@ -35,4 +35,25 @@ export function boxFallback(p: Boxplot): Fallback {
   if (p.boxes.length) f.subtitle = p.boxes.map((x) => `${x.name} median ${x.median.toFixed(d)}${u}`).join(", ");
   if (p.tap) f.tap = p.tap;
   return f;
+}
+
+/// A box's readout: its median, quartiles, range and any outliers, each a name and its value.
+export function readings(p: Boxplot, x: PlotBox): [string, string][] {
+  const d = places(p), s = (v: number) => v.toFixed(d), u = p.unit ? ` ${p.unit}` : "", o = x.outliers ?? [];
+  const items: [string, string][] = [["median", s(x.median) + u], ["Q1–Q3", `${s(x.q1)} – ${s(x.q3)}`], ["min–max", `${s(x.min)} – ${s(x.max)}`]];
+  if (o.length) items.push(["outliers", o.map(s).join(", ")]);
+  return items;
+}
+
+/// The value axis' ticks, bottom to top, one each step.
+export function ticks([lo, hi, step]: [number, number, number]): number[] {
+  const out: number[] = [];
+  for (let i = 0; lo + i * step <= hi + step / 2; i++) out.push(lo + i * step);
+  return out;
+}
+
+/// The boxes as the table under the plot writes them: the head row, then a row a box.
+export function grid(p: Boxplot): string[][] {
+  const d = places(p), s = (v: number) => v.toFixed(d);
+  return [["", "Min", "Q1", "Median", "Q3", "Max", "Outliers"], ...p.boxes.map((x) => [x.name, ...[x.min, x.q1, x.median, x.q3, x.max].map(s), (x.outliers ?? []).map(s).join(", ") || "—"])];
 }
