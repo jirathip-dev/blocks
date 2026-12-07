@@ -1,0 +1,47 @@
+[
+  {
+    "rule": "render/contrast",
+    "at": "sheet#lane-tidepool-impl-12/button#act-clean",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/contrast",
+    "at": "sheet#lane-tidepool-impl-12/button#act-kill",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/contrast",
+    "at": "sheet#lane-tidepool-impl-12/button#act-stop",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/contrast",
+    "at": "sheet#lane-tidepool-impl-12/section#facts",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/contrast",
+    "at": "sheet#lane-tidepool-impl-12/section#transcript",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "sheet#lane-tidepool-impl-12/button#act-clean",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "sheet#lane-tidepool-impl-12/button#act-kill",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "sheet#lane-tidepool-impl-12/button#act-stop",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "sheet#lane-tidepool-impl-12/section#transcript/text#t-0",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  }
+]

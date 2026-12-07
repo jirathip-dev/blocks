@@ -1,0 +1,26 @@
+{
+  "type": "sheet", "id": "fleets", "title": "Fleets",
+  "cancel": "Cancel", "done": { "label": "Save", "action": "save-fleets" },
+  "blocks": [
+    { "type": "section", "header": "foreman", "footer": "Drive runs every 5 minutes on atlas. Pause stops new lanes; live ones finish.", "blocks": [
+      { "type": "form", "id": "f-foreman", "fields": [
+        { "type": "toggle", "name": "foreman.drive", "label": "Drive", "value": true },
+        { "type": "picker", "name": "foreman.host", "label": "Host", "value": "atlas", "options": ["atlas", "nova", "least busy"] },
+        { "type": "picker", "name": "foreman.impl", "label": "Impl", "value": "Claude Code · opus 5.5 · high",
+          "options": ["Claude Code · opus 5.5 · high", "Claude Code · sonnet 5.5", "Codex · gpt-5.6-luna"] },
+        { "type": "picker", "name": "foreman.rev", "label": "Review", "value": "Codex · gpt-5.6-luna",
+          "options": ["Claude Code · opus 5.5 · high", "Codex · gpt-5.6-luna"] },
+        { "type": "picker", "name": "foreman.rounds", "label": "Rounds", "value": "3", "options": ["2", "3", "4", "5"] } ] } ] },
+    { "type": "section", "header": "relay", "blocks": [
+      { "type": "form", "id": "f-relay", "fields": [
+        { "type": "toggle", "name": "relay.drive", "label": "Drive", "value": false },
+        { "type": "picker", "name": "relay.host", "label": "Host", "value": "atlas", "options": ["atlas", "nova"] },
+        { "type": "text", "name": "relay.integration", "label": "Branch", "value": "staging", "placeholder": "integration branch" },
+        { "type": "secret", "name": "relay.GH_TOKEN", "label": "GH_TOKEN", "set": true, "placeholder": "paste to replace" } ] } ] },
+    { "type": "list", "rows": [
+      { "type": "row", "id": "add-fleet", "title": "Add a fleet…", "style": "link", "tap": { "sheet": "/screens/fleets/new" } } ] },
+    { "type": "button", "id": "rm-relay", "label": "Remove relay…", "style": "destructive", "action": "remove-fleet",
+      "values": { "fleet": "relay" },
+      "confirm": { "title": "Remove relay?", "message": "Its queue and lanes stay on disk; drive stops for it.", "ok": "Remove" } }
+  ]
+}

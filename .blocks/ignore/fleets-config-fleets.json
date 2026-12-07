@@ -1,0 +1,12 @@
+[
+  {
+    "rule": "render/contrast",
+    "at": "screen#fleets/section~1/list~0/row#f-relay",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/contrast",
+    "at": "screen#fleets/section~1/list~0/row#f-tidepool",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  }
+]

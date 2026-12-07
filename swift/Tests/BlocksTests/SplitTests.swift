@@ -17,7 +17,7 @@ final class SplitTests: XCTestCase {
                 "detail": [{"type": "screen", "id": "detail", "source": "core", "path": "/screens/detail",
                     "place": {"wide": "panel", "compact": "push"}}]}}}
             """#
-        return try Blocks.Layout(json: Data(json.utf8), contract: cooeeContract).resolved(for: .wide)
+        return try Blocks.Layout(json: Data(json.utf8), contract: chatContract).resolved(for: .wide)
     }
 
     func testNoHashOrANodeNoSlotHoldsIsConfigHomeAndAHashKeepsItsRestQueryAndDetail() throws {

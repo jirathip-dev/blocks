@@ -94,7 +94,7 @@ final class RenderTests: XCTestCase {
     }
 
     func testSlotViewDrawsAResolvedLayoutsNodesThroughTheAppsClosure() throws {
-        let layout = try Blocks.Layout(json: layoutFixture("cooee.json"), contract: cooeeContract)
+        let layout = try Blocks.Layout(json: layoutFixture("sample-chat.json"), contract: chatContract)
         let tint = { (r: UInt8, g: UInt8, b: UInt8) in
             { (pr: UInt8, pg: UInt8, pb: UInt8, a: UInt8) in
                 a > 200 && (pr > 200) == (r > 0) && (pg > 200) == (g > 0) && (pb > 200) == (b > 0)

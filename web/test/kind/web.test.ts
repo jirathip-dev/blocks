@@ -11,8 +11,8 @@ test("a web block draws its page in a sandboxed frame at its height, with its ad
   );
   strictEqual(f?.style.height, "240px");
   strictEqual(part(e, "wu")?.textContent, "/doc");
-  const abs = render({ type: "web", src: "https://cooee.app/doc/?v=1#top", height: 9 }, ctx());
-  strictEqual(part(abs, "wu")?.textContent, "cooee.app/doc");
+  const abs = render({ type: "web", src: "https://parrot.app/doc/?v=1#top", height: 9 }, ctx());
+  strictEqual(part(abs, "wu")?.textContent, "parrot.app/doc");
   const a = e.querySelector("a");
   deepStrictEqual([a?.href, a?.target, a?.rel, a?.textContent], ["http://blocks.test/doc", "_blank", "noopener", "open ↗"]);
 });

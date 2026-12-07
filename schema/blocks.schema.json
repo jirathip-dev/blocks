@@ -5397,7 +5397,7 @@
       "description": "A diagram's nodes: a list of nodes by `id`, or a map of nodes by name."
     },
     "OldFrame": {
-      "description": "A frame of the old per-screen stream, `{\"seq\", \"ops\"}`, as cooee reads it today.",
+      "description": "A frame of the old per-screen stream, `{\"seq\", \"ops\"}`, as older clients read it today.",
       "properties": {
         "ops": {
           "items": {

@@ -2,7 +2,7 @@ import Blocks
 import Foundation
 import XCTest
 
-let cooeeContract = Blocks.Layout.Contract(
+let chatContract = Blocks.Layout.Contract(
     components: [
         .init(kind: "sidebar", slots: ["top", "list"], config: ["width", "pinned"]),
         .init(kind: "chat", slots: ["strip", "cards"], config: ["composer", "stop", "back"]),
@@ -28,7 +28,7 @@ final class LayoutTests: XCTestCase {
         for (name, why) in refused {
             let json = try layoutFixture("bad/\(name).json")
             do {
-                _ = try Blocks.Layout(json: json, contract: cooeeContract)
+                _ = try Blocks.Layout(json: json, contract: chatContract)
                 XCTFail("\(name) passed")
             } catch {
                 XCTAssertEqual(error.why, why, name)
@@ -36,8 +36,8 @@ final class LayoutTests: XCTestCase {
         }
     }
 
-    func testCooeesDefaultPassesWithCooeesContractAndResolvesPerSize() throws {
-        let layout = try Blocks.Layout(json: layoutFixture("cooee.json"), contract: cooeeContract)
+    func testTheChatDefaultPassesWithTheChatContractAndResolvesPerSize() throws {
+        let layout = try Blocks.Layout(json: layoutFixture("sample-chat.json"), contract: chatContract)
         let wide = layout.resolved(for: .wide)
         let compact = layout.resolved(for: .compact)
         XCTAssertEqual(wide.content, .component("nav"))
@@ -51,7 +51,7 @@ final class LayoutTests: XCTestCase {
 
     func testOneScreenNodeCarriesTheCommandBarKeyAndAsksItsScreenWithQ() throws {
         let json = #"{"format": 1, "root": {"type": "nav", "slots": {"menu": [{"type": "screen", "source": "core", "path": "/screens/commands", "id": "commands", "place": "menu", "config": {"key": "mod+k"}}]}}}"#
-        let layout = try Blocks.Layout(json: Data(json.utf8), contract: cooeeContract)
+        let layout = try Blocks.Layout(json: Data(json.utf8), contract: chatContract)
         let node = try XCTUnwrap(layout.resolved(for: .wide).slots["menu"]?.first)
         XCTAssertEqual(node.commandKey?.key, "k")
         XCTAssertEqual(node.commandKey?.mod, true)
@@ -63,7 +63,7 @@ final class LayoutTests: XCTestCase {
     func testTheLimitsAreRefused() {
         func why(_ json: String) -> String? {
             do {
-                _ = try Blocks.Layout(json: Data(json.utf8), contract: cooeeContract)
+                _ = try Blocks.Layout(json: Data(json.utf8), contract: chatContract)
                 return nil
             } catch {
                 return error.why

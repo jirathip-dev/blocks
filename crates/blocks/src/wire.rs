@@ -188,7 +188,7 @@ pub struct KeyState {
     pub gone: Option<u16>,
 }
 
-/// A frame of the old per-screen stream, `{"seq", "ops"}`, as cooee reads it today.
+/// A frame of the old per-screen stream, `{"seq", "ops"}`, as older clients read it today.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct OldFrame {

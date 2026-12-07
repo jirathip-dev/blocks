@@ -1,4 +1,4 @@
-/* cooee#22 bush mockup only: the frame loop, day/night and sign levels, the moments, and the mockup's own framing.
+/* #22 bush mockup only: the frame loop, day/night and sign levels, the moments, and the mockup's own framing.
    Every colour outside the art is a scheme token. Impl maps the loops onto the pack's .f1/.f2 and the Scene's layers. */
 @property --o1{syntax:"<number>";inherits:true;initial-value:1}@property --o2{syntax:"<number>";inherits:true;initial-value:0}
 .f1{opacity:var(--o1,1)}.f2{opacity:var(--o2,0)}

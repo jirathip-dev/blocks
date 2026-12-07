@@ -13,7 +13,7 @@ fn read(path: &Path) -> Value {
 
 fn fixtures() -> Vec<(String, Value)> {
     let mut out = vec![];
-    for app in ["cooee", "drover", "drover-staging"] {
+    for app in ["sample-chat", "sample-dashboard", "sample-dashboard-next"] {
         let dir = root().join("fixtures/screens").join(app);
         for e in std::fs::read_dir(&dir).unwrap() {
             let p = e.unwrap().path();
@@ -242,9 +242,11 @@ fn the_schema_and_the_types_refuse_a_core_kind_of_the_wrong_shape() {
 }
 
 #[test]
-fn an_insert_lands_before_then_after_then_at_the_end_as_cooee_draws_it() {
-    let frames: Vec<OldFrame> =
-        serde_json::from_value(read(&root().join("fixtures/screens/cooee/screen-tests-insert.json"))).unwrap();
+fn an_insert_lands_before_then_after_then_at_the_end_as_a_chat_app_draws_it() {
+    let frames: Vec<OldFrame> = serde_json::from_value(read(
+        &root().join("fixtures/screens/sample-chat/screen-tests-insert.json"),
+    ))
+    .unwrap();
     let mut screen: Block = serde_json::from_str(r#"{"type": "screen", "title": ""}"#).unwrap();
     for f in &frames {
         apply(&mut screen, &f.ops).unwrap();
@@ -271,8 +273,8 @@ fn find<'a>(v: &'a Value, id: &str) -> Option<&'a Value> {
 }
 
 #[test]
-fn the_queue_stream_patches_the_queue_by_id_as_cooee_reads_it() {
-    let dir = root().join("fixtures/screens/cooee");
+fn the_queue_stream_patches_the_queue_by_id_as_a_chat_app_reads_it() {
+    let dir = root().join("fixtures/screens/sample-chat");
     let mut screen: Block = serde_json::from_value(read(&dir.join("screens-as-data-queue.json"))).unwrap();
     let frames: Vec<OldFrame> = serde_json::from_value(read(&dir.join("screens-as-data-queue-stream.json"))).unwrap();
     for f in &frames {
@@ -281,7 +283,7 @@ fn the_queue_stream_patches_the_queue_by_id_as_cooee_reads_it() {
     let root = serde_json::to_value(&screen).unwrap();
     let q722 = find(&root, "q-722").unwrap();
     assert_eq!(q722["badge"]["text"], "review 1");
-    assert_eq!(q722["subtitle"], "impl ✓ · review 1 ▸ herdsman-rev-722 · mini");
+    assert_eq!(q722["subtitle"], "impl ✓ · review 1 ▸ foreman-rev-722 · atlas");
     assert!(q722.get("tap").is_some());
     assert!(find(&root, "q-708").is_none());
     assert_eq!(find(&root, "done-today").unwrap()["value"], "7");
@@ -313,7 +315,7 @@ fn blocks_in(v: &Value, out: &mut Vec<Value>) {
     }
 }
 
-const COOEE: &[&str] = &[
+const CHAT_KINDS: &[&str] = &[
     "pinned",
     "chats",
     "account",
@@ -342,22 +344,26 @@ const COOEE: &[&str] = &[
     "confirm",
 ];
 
-fn drovers_age_twice(name: &str, f: &Fault) -> bool {
-    name == "drover-staging/scene.json" && matches!(f, Fault::Twice { id, .. } if id == "age")
+fn dashboards_age_twice(name: &str, f: &Fault) -> bool {
+    name == "sample-dashboard-next/scene.json" && matches!(f, Fault::Twice { id, .. } if id == "age")
 }
 
 #[test]
 fn every_golden_parses_with_no_fault() {
     let (mut bad, mut seen) = (vec![], 0);
     for (name, v) in fixtures() {
-        let app = if name.starts_with("cooee/") { COOEE } else { &[] };
+        let app = if name.starts_with("sample-chat/") {
+            CHAT_KINDS
+        } else {
+            &[]
+        };
         let mut found = vec![];
         blocks_in(&v, &mut found);
         seen += found.len();
         for b in found {
             for f in Built::new(b).check(app) {
                 match f {
-                    _ if drovers_age_twice(&name, &f) => {}
+                    _ if dashboards_age_twice(&name, &f) => {}
                     Fault::Shape { .. }
                     | Fault::Extra { .. }
                     | Fault::Unknown { .. }

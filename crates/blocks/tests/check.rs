@@ -176,7 +176,7 @@ fn cases() -> String {
     for (name, v) in files("fixtures/blocks").into_iter().chain(files("fixtures/built")) {
         all.push((name, v, vec![]));
     }
-    for app in ["cooee", "drover"] {
+    for app in ["sample-chat", "sample-dashboard"] {
         for (name, v) in files(&format!("fixtures/screens/{app}")) {
             let mut found = vec![];
             blocks_in(&v, &mut found);

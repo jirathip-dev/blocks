@@ -1,0 +1,8 @@
+{
+  "type": "screen",
+  "id": "home",
+  "title": "parrot",
+  "blocks": [{ "type": "pinned", "id": "pinned" }, { "type": "chats", "id": "chats" }],
+  "threads": [],
+  "personas": []
+}

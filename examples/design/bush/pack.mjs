@@ -30,7 +30,7 @@ function paths(svg) {
   return out;
 }
 
-let sprites = '<svg xmlns="http://www.w3.org/2000/svg"><!-- cooee#22: written by docs/design/bush/pack.mjs from art.mjs; do not edit. -->';
+let sprites = '<svg xmlns="http://www.w3.org/2000/svg"><!-- #22: written by docs/design/bush/pack.mjs from art.mjs; do not edit. -->';
 sprites += '<style>.f2{display:none}</style>';
 for (const [s, r] of Object.entries(rows)) sprites += sym(`s-${s}`, '0 0 16 16', draw(ROWS[r], 1));
 for (const [s, fn] of Object.entries(lanes)) sprites += sym(`s-${s}`, '0 0 132 100', fine(fn()));

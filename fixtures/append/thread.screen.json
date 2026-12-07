@@ -11,7 +11,7 @@
           "type": "message",
           "id": "t5",
           "role": "system",
-          "name": "drover",
+          "name": "relay",
           "blocks": [
             {
               "type": "prose",

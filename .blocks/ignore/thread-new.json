@@ -1,0 +1,7 @@
+[
+  {
+    "rule": "render/tap-target",
+    "at": "screen#thread-new-tidepool/composer#say",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  }
+]

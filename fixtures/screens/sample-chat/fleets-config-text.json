@@ -1,0 +1,37 @@
+{
+ "type": "screen",
+ "id": "text",
+ "title": "fleet.toml",
+ "back": "parrot",
+ "done": {
+  "label": "Review",
+  "off": true,
+  "action": "review"
+ },
+ "blocks": [
+  {
+   "type": "card",
+   "tone": "bad",
+   "title": "2 errors · fix them to review",
+   "subtitle": "foreman checks each keystroke; nothing is written yet"
+  },
+  {
+   "type": "editor",
+   "id": "toml",
+   "first": 160,
+   "text": "[fleet.parrot]\nrepo = \"example-org/parrot\"\nlocal = \"~/src/parrot\"\nintegration = \"main\"\nui_paths = [\"web/**\"]   # t21 owner q619\n[fleet.parrot.runtime]\nkind = \"hive-acp\"\n[fleet.parrot.role.impl]\naccounts = [\"A\", \"B\", \"C\"]   # q1080\nharness = \"claude\"\nhost = \"main\"\nprofile = \"fleet-impl\"\nmodel = \"claude-opus-5-5\"\n[fleet.parrot.role.rev]\naccounts = [\"A\", \"C\", \"B\"]\nharness = \"claude\"\nmodel = \"claude-sonnet-5-5\"\neffort = \"max\"",
+   "errors": [
+    {
+     "line": 163,
+     "message": "MAIN_TARGET: integration can't be main; fleet never merges to main"
+    },
+    {
+     "line": 177,
+     "message": "effort: one of none, low, medium, high, xhigh"
+    }
+   ],
+   "name": "toml",
+   "action": "check"
+  }
+ ]
+}

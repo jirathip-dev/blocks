@@ -7,7 +7,7 @@ const settings = (more = {}) => ({
   type: "config",
   id: "edgar",
   fields: [
-    { type: "text", name: "agent", label: "User agent", value: "cooee", doc: "sent to SEC" },
+    { type: "text", name: "agent", label: "User agent", value: "parrot", doc: "sent to SEC" },
     { type: "text", name: "base", value: "https://x.test", keyboard: "url", was: "https://www.sec.gov" },
     { type: "text", name: "every", value: 4.5, keyboard: "number", error: "must be under 4", doc: "minutes" },
     { type: "toggle", name: "on", label: "On", value: true },
@@ -86,7 +86,7 @@ test("a config draws every field as a settings row: name, one note, its control"
   deepStrictEqual(
     c.map((i) => [i.tagName, i.name, i.type, i.value, i.placeholder, i.inputMode]),
     [
-      ["INPUT", "agent", "text", "cooee", "", undefined],
+      ["INPUT", "agent", "text", "parrot", "", undefined],
       ["INPUT", "base", "url", "https://x.test", "", "url"],
       ["INPUT", "every", "text", "4.5", "", "decimal"],
       ["INPUT", "on", "checkbox", undefined, undefined, undefined],
@@ -150,7 +150,7 @@ test("a config with a submit sends every field over its values from its button, 
   deepStrictEqual(sent[0][0], {
     action: "store",
     block: "edgar",
-    values: { app: "edgar", agent: "cooee", base: "https://x.test", every: "4.5", on: true, form: "10-K", token: "t0k" },
+    values: { app: "edgar", agent: "parrot", base: "https://x.test", every: "4.5", on: true, form: "10-K", token: "t0k" },
   });
   strictEqual(sent[0][1], go);
   const off = render(settings({ submit: { action: "store", label: "save", off: true } }), c);
