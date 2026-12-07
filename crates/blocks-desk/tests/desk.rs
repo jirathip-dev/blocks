@@ -238,7 +238,12 @@ fn a_scripted_tap_on_each_control_sends_the_action_its_fixture_names() {
         (
             json!({"type": "chips", "id": "effort", "name": "effort", "action": "pick", "options": [{"value": "low", "label": "low"}]}),
             "effort",
-            json!({"screen": "effort", "block": "effort", "action": "pick", "values": {"effort": ["low"]}}),
+            json!({"screen": "effort", "block": "effort", "action": "pick", "values": {"effort": "low"}}),
+        ),
+        (
+            json!({"type": "choice", "id": "runs", "name": "runs", "multi": true, "action": "pick", "options": [{"value": "lint", "label": "lint"}]}),
+            "runs",
+            json!({"screen": "runs", "block": "runs", "action": "pick", "values": {"runs": ["lint"]}}),
         ),
         (
             json!({"type": "card", "id": "c", "title": "Open", "tap": {"action": "open", "values": {"n": 1}}}),

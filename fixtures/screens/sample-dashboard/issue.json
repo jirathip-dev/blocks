@@ -22,7 +22,7 @@
      "selected": [
       "impl · fix"
      ],
-     "type": "chips"
+     "type": "choice"
     },
     {
      "id": "status-list",

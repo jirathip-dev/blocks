@@ -279,7 +279,7 @@ function start(screen2) {
   const s = {};
   const seed = (b) => {
     for (const f of named(b)) s[String(f["name"])] = lit(f, f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null));
-    if (b["type"] === "chips" && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : null);
+    if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : b["selected"] ?? null);
     kids(b).forEach(seed);
   };
   if (rec(screen2)) {
@@ -944,7 +944,7 @@ var kinds = {
   "button": "Button",
   "card": "Card",
   "chart": "Chart",
-  "chips": "Chips",
+  "chips": "Choice",
   "choice": "Choice",
   "composer": "Composer",
   "config": "Form",
@@ -1465,7 +1465,7 @@ var defs = {
         "type": "object"
       },
       {
-        "$ref": "#/$defs/Chips",
+        "$ref": "#/$defs/Choice",
         "properties": {
           "type": {
             "const": "chips",
@@ -2368,28 +2368,23 @@ var defs = {
     ],
     "type": "object"
   },
-  "ChipOption": {
-    "properties": {
-      "label": {
-        "type": "string"
-      },
-      "value": {
-        "type": "string"
-      }
-    },
-    "required": [
-      "value",
-      "label"
-    ],
-    "type": "object"
-  },
-  "Chips": {
+  "Choice": {
     "additionalProperties": true,
     "properties": {
       "action": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
@@ -2405,57 +2400,6 @@ var defs = {
         ]
       },
       "name": {
-        "type": "string"
-      },
-      "options": {
-        "items": {
-          "$ref": "#/$defs/ChipOption"
-        },
-        "type": "array"
-      },
-      "selected": {
-        "items": {
-          "type": "string"
-        },
-        "type": [
-          "array",
-          "null"
-        ]
-      },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
-    "required": [
-      "name",
-      "options"
-    ],
-    "type": "object"
-  },
-  "Choice": {
-    "additionalProperties": true,
-    "properties": {
-      "action": {
-        "type": "string"
-      },
-      "default": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/ChoiceDefault"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "id": {
         "type": [
           "string",
           "null"
@@ -2490,9 +2434,13 @@ var defs = {
         ]
       },
       "selected": {
-        "type": [
-          "string",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Picked"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -2514,7 +2462,6 @@ var defs = {
       }
     },
     "required": [
-      "action",
       "options"
     ],
     "type": "object"
@@ -6590,6 +6537,19 @@ var defs = {
       }
     ]
   },
+  "Picked": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    ]
+  },
   "PickerField": {
     "additionalProperties": true,
     "properties": {
@@ -10177,7 +10137,7 @@ var Walk = class {
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
     }
     const fields = kind === "form" || kind === "config" ? Array.isArray(o["fields"]) ? o["fields"] : [] : [];
-    const names2 = kind === "chips" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
+    const names2 = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
     for (const n of names2) if (typeof n === "string") this.keys.push(n);
     const id = str2(o["id"]);
     if ((kind === "list" || kind === "table") && id !== void 0) this.rows.add(id);

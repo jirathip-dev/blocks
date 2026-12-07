@@ -169,7 +169,7 @@ public enum Block: Codable, Equatable, Sendable {
     case secret(Secret)
     case run(Run)
     case button(Button)
-    case chips(Chips)
+    case chips(Choice)
     case stat(Stat)
     case text(Text)
     case images(Images)
@@ -222,7 +222,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "secret": self = try (try? Secret(from: decoder)).map(Self.secret) ?? .appBlock(JSONValue(from: decoder))
         case "run": self = try (try? Run(from: decoder)).map(Self.run) ?? .appBlock(JSONValue(from: decoder))
         case "button": self = try (try? Button(from: decoder)).map(Self.button) ?? .appBlock(JSONValue(from: decoder))
-        case "chips": self = try (try? Chips(from: decoder)).map(Self.chips) ?? .appBlock(JSONValue(from: decoder))
+        case "chips": self = try (try? Choice(from: decoder)).map(Self.chips) ?? .appBlock(JSONValue(from: decoder))
         case "stat": self = try (try? Stat(from: decoder)).map(Self.stat) ?? .appBlock(JSONValue(from: decoder))
         case "text": self = try (try? Text(from: decoder)).map(Self.text) ?? .appBlock(JSONValue(from: decoder))
         case "images": self = try (try? Images(from: decoder)).map(Self.images) ?? .appBlock(JSONValue(from: decoder))
@@ -551,52 +551,26 @@ public enum Child: Codable, Equatable, Sendable {
     }
 }
 
-public struct ChipOption: Codable, Equatable, Sendable {
-    public var label: String
-    public var value: String
-
-    public init(label: String, value: String) {
-        self.label = label
-        self.value = value
-    }
-}
-
-public struct Chips: Codable, Equatable, Sendable {
-    public var action: String?
-    public var id: String?
-    public var multi: Bool?
-    public var name: String
-    public var options: [ChipOption]
-    public var selected: [String]?
-    public var show: Expr?
-
-    public init(action: String? = nil, id: String? = nil, multi: Bool? = nil, name: String, options: [ChipOption], selected: [String]? = nil, show: Expr? = nil) {
-        self.action = action
-        self.id = id
-        self.multi = multi
-        self.name = name
-        self.options = options
-        self.selected = selected
-        self.show = show
-    }
-}
-
 public struct Choice: Codable, Equatable, Sendable {
-    public var action: String
+    public var action: String?
     public var `default`: ChoiceDefault?
     public var id: String?
+    public var multi: Bool?
+    public var name: String?
     public var options: [ChoiceOption]
     public var other: Other?
     public var question: String?
     public var recommended: String?
-    public var selected: String?
+    public var selected: Picked?
     public var show: Expr?
     public var values: [String: JSONValue]?
 
-    public init(action: String, `default`: ChoiceDefault? = nil, id: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: String? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.`default` = `default`
         self.id = id
+        self.multi = multi
+        self.name = name
         self.options = options
         self.other = other
         self.question = question
@@ -2594,6 +2568,22 @@ public struct PhonePart: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let meta = Self(rawValue: "meta")
     public static let hide = Self(rawValue: "hide")
     public static let all: [Self] = [.title, .tag, .value, .meta, .hide]
+}
+
+public enum Picked: Codable, Equatable, Sendable {
+    case string(String)
+    case list([String])
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? [String](from: decoder) { self = .list(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Picked")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .string(let v): try v.encode(to: encoder)
+        case .list(let v): try v.encode(to: encoder)
+        }
+    }
 }
 
 public struct PickerField: Codable, Equatable, Sendable {

@@ -8,10 +8,6 @@
     {
       "rule": "render/tap-target",
       "at": "screen#queue"
-    },
-    {
-      "rule": "render/tap-target",
-      "at": "screen#queue/chips#repo"
     }
   ]
 }

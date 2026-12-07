@@ -20,7 +20,7 @@
    ]
   },
   {
-   "type": "chips", "id": "repo", "name": "repo", "selected": ["foreman"], "action": "filter",
+   "type": "choice", "id": "repo", "name": "repo", "selected": ["foreman"], "action": "filter",
    "options": [{ "value": "all", "label": "all" }, { "value": "parrot", "label": "parrot" }, { "value": "foreman", "label": "foreman" }, { "value": "parrot-relay", "label": "parrot-relay" }]
   },
   {

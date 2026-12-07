@@ -177,7 +177,7 @@ macro_rules! fields {
 
 macro_rules! kinds {
     ($($m:ident { $($(#[$a:meta])* $v:ident($t:ty) = $name:literal),+ })*) => {
-        $(mod $m; pub use $m::*;)*
+        $(mod $m; #[allow(unused_imports, reason = "an old name's file holds no type of its own")] pub use $m::*;)*
 
         pub(super) fn samples() -> Vec<Block> {
             [$($m::sample()),*].concat()

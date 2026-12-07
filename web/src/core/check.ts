@@ -159,7 +159,7 @@ class Walk {
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
     }
     const fields = kind === "form" || kind === "config" ? (Array.isArray(o["fields"]) ? o["fields"] : []) : [];
-    const names = kind === "chips" ? [o["name"]] : fields.map((f) => (isObj(f) ? f["name"] : undefined));
+    const names = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => (isObj(f) ? f["name"] : undefined));
     for (const n of names) if (typeof n === "string") this.keys.push(n);
     const id = str(o["id"]);
     if ((kind === "list" || kind === "table") && id !== undefined) this.rows.add(id);

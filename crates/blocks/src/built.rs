@@ -304,7 +304,7 @@ impl Walk<'_> {
         let fields = o.get("fields").and_then(Value::as_array).into_iter().flatten();
         let names = fields.filter_map(|f| f.get("name").and_then(Value::as_str));
         match k {
-            "chips" => self.keys.extend(chip.map(Into::into)),
+            "chips" | "choice" => self.keys.extend(chip.map(Into::into)),
             "form" | "config" => self.keys.extend(names.map(Into::into)),
             "list" | "table" => self.rows.extend(o.get("id").and_then(Value::as_str).map(Into::into)),
             _ => {}

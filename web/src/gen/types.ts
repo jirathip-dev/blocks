@@ -24,7 +24,7 @@ export type Band = { blocks?: Block[] | null; header?: string | null; id: string
 
 export type Bar = { label: string; sub?: string | null; tone?: Tone | null; value: number };
 
-export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Chips) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | (AppBlock & { [key: string]: unknown });
+export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
 
@@ -56,11 +56,7 @@ export type Check = { ok: Expr; say: string };
 
 export type Child = Block | Lane | Round | TableRow;
 
-export type ChipOption = { label: string; value: string };
-
-export type Chips = { action?: string | null; id?: string | null; multi?: boolean | null; name: string; options: ChipOption[]; selected?: string[] | null; show?: Expr | null };
-
-export type Choice = { action: string; default?: ChoiceDefault | null; id?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: string | null; show?: Expr | null; values?: Record<string, unknown> | null };
+export type Choice = { action?: string | null; default?: ChoiceDefault | null; id?: string | null; multi?: boolean | null; name?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: Picked | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
 export type ChoiceDefault = { label?: string | null; until: string; value: string };
 
@@ -275,6 +271,8 @@ export type Peak = { label: string; y: number };
 export type Pending = { count: string; discard: Tap; review: Tap; text: string };
 
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
+
+export type Picked = string | string[];
 
 export type PickerField = { as?: PickerLook | null; checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; options?: string[] | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
 

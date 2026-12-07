@@ -84,7 +84,7 @@ export type Block = ({
     type: "button";
 } & Button) | ({
     type: "chips";
-} & Chips) | ({
+} & Choice) | ({
     type: "stat";
 } & Stat) | ({
     type: "text";
@@ -218,28 +218,17 @@ export type Check = {
     say: string;
 };
 export type Child = Block | Lane | Round | TableRow;
-export type ChipOption = {
-    label: string;
-    value: string;
-};
-export type Chips = {
-    action?: string | null;
-    id?: string | null;
-    multi?: boolean | null;
-    name: string;
-    options: ChipOption[];
-    selected?: string[] | null;
-    show?: Expr | null;
-};
 export type Choice = {
-    action: string;
+    action?: string | null;
     default?: ChoiceDefault | null;
     id?: string | null;
+    multi?: boolean | null;
+    name?: string | null;
     options: ChoiceOption[];
     other?: Other | null;
     question?: string | null;
     recommended?: string | null;
-    selected?: string | null;
+    selected?: Picked | null;
     show?: Expr | null;
     values?: Record<string, unknown> | null;
 };
@@ -978,6 +967,7 @@ export type Pending = {
     text: string;
 };
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
+export type Picked = string | string[];
 export type PickerField = {
     as?: PickerLook | null;
     checks?: Check[] | null;

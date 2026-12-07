@@ -599,12 +599,13 @@ function card({ b, hooks: hooks4 }) {
 import { useContext as useContext3 } from "react";
 function chips({ b, hooks: hooks4 }) {
   const cx = useContext3(Cx);
-  const sel = b.selected ?? [];
-  const pick2 = (v) => {
-    const next = !b.multi || v === "all" ? [v] : sel.includes(v) ? sel.filter((x) => x !== v) : [...sel.filter((x) => x !== "all"), v];
-    void cx.act({ action: b.action ?? "", block: b.id, values: { [b.name]: next.length ? next : ["all"] } });
+  const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
+  const pick2 = (o) => {
+    const v = o.value;
+    const next = v === "all" ? [v] : sel.includes(v) ? sel.filter((x) => x !== v) : [...sel.filter((x) => x !== "all"), v];
+    if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: b.multi ? next : v } });
   };
-  const chip = (o) => btn(o.label, sel.includes(o.value) ? "on as-tint" : "", void 0, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), onClick: () => pick2(o.value) }, false, "as-chip-label");
+  const chip = (o) => btn(o.label, sel.includes(o.value) ? "on as-tint" : "", void 0, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), onClick: () => pick2(o) }, false, "as-chip-label");
   return h("div", "chips", hooks4, ...b.options.map(chip));
 }
 
@@ -616,10 +617,12 @@ function choice({ b, hooks: hooks4 }) {
   const [v, setV] = useState4("");
   const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   const tiled = b.options.some((o) => o.src != null);
+  if (b.name && !tiled) return chips({ b, hooks: hooks4 });
+  const picked2 = Array.isArray(b.selected) ? b.selected[0] : b.selected;
   const picks = opts.map((o) => {
     const url2 = urlOf(o.tap);
-    const go2 = () => o.tap ? cx.tap(o.tap) : void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, choice: o.value }, confirm: o.confirm });
-    const on = o.value === b.selected;
+    const go2 = () => o.tap ? cx.tap(o.tap) : b.action && void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: o.value }, confirm: o.confirm });
+    const on = o.value === picked2;
     const label3 = h("span", on ? "as-picked-label" : "", null, `${o.label}${o.value === b.recommended ? " \xB7 recommended" : ""}`);
     const pressed2 = b.selected == null ? void 0 : String(on);
     const cls = on ? "pick on as-tint" : "pick";
@@ -630,7 +633,7 @@ function choice({ b, hooks: hooks4 }) {
   const other = b.other;
   const submit = (e) => {
     e.preventDefault();
-    if (other && v.trim()) void cx.act({ action: b.action, block: b.id, values: { ...b.values, choice: other.for ?? "", other: v } }).then((ok) => ok && setV(""));
+    if (other && b.action && v.trim()) void cx.act({ action: b.action, block: b.id, values: { ...b.values, choice: other.for ?? "", other: v } }).then((ok) => ok && setV(""));
   };
   const draft = `draft:${cx.screen}:${String(b.id)}:other`;
   const input3 = h("input", "", { name: "other", value: v, placeholder: other?.placeholder ?? "other\u2026", autoComplete: "off", "data-draft": draft, onChange: (e) => setV(e.target.value) });
@@ -2643,7 +2646,7 @@ var kinds = {
   "button": "Button",
   "card": "Card",
   "chart": "Chart",
-  "chips": "Chips",
+  "chips": "Choice",
   "choice": "Choice",
   "composer": "Composer",
   "config": "Form",

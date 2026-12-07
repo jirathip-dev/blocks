@@ -7,7 +7,7 @@ export const kinds: Record<string, string> = {
   "button": "Button",
   "card": "Card",
   "chart": "Chart",
-  "chips": "Chips",
+  "chips": "Choice",
   "choice": "Choice",
   "composer": "Composer",
   "config": "Form",
@@ -529,7 +529,7 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
-        "$ref": "#/$defs/Chips",
+        "$ref": "#/$defs/Choice",
         "properties": {
           "type": {
             "const": "chips",
@@ -1432,28 +1432,23 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
-  "ChipOption": {
-    "properties": {
-      "label": {
-        "type": "string"
-      },
-      "value": {
-        "type": "string"
-      }
-    },
-    "required": [
-      "value",
-      "label"
-    ],
-    "type": "object"
-  },
-  "Chips": {
+  "Choice": {
     "additionalProperties": true,
     "properties": {
       "action": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
@@ -1469,57 +1464,6 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "name": {
-        "type": "string"
-      },
-      "options": {
-        "items": {
-          "$ref": "#/$defs/ChipOption"
-        },
-        "type": "array"
-      },
-      "selected": {
-        "items": {
-          "type": "string"
-        },
-        "type": [
-          "array",
-          "null"
-        ]
-      },
-      "show": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/Expr"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
-    "required": [
-      "name",
-      "options"
-    ],
-    "type": "object"
-  },
-  "Choice": {
-    "additionalProperties": true,
-    "properties": {
-      "action": {
-        "type": "string"
-      },
-      "default": {
-        "anyOf": [
-          {
-            "$ref": "#/$defs/ChoiceDefault"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "id": {
         "type": [
           "string",
           "null"
@@ -1554,9 +1498,13 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "selected": {
-        "type": [
-          "string",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Picked"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -1578,7 +1526,6 @@ export const defs: Record<string, Shape> = {
       }
     },
     "required": [
-      "action",
       "options"
     ],
     "type": "object"
@@ -5651,6 +5598,19 @@ export const defs: Record<string, Shape> = {
       },
       {
         "type": "string"
+      }
+    ]
+  },
+  "Picked": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
       }
     ]
   },

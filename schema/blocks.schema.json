@@ -543,7 +543,8 @@
           "type": "object"
         },
         {
-          "$ref": "#/$defs/Chips",
+          "$ref": "#/$defs/Choice",
+          "description": "The choice kind's chips under their older name: write `choice` with its `name`.",
           "properties": {
             "type": {
               "const": "chips",
@@ -1489,30 +1490,24 @@
       ],
       "description": "What an `insert` adds: a block, a scene's lane, a row's round or a table's row."
     },
-    "ChipOption": {
-      "description": "One chip.",
-      "properties": {
-        "label": {
-          "type": "string"
-        },
-        "value": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "value",
-        "label"
-      ],
-      "type": "object"
-    },
-    "Chips": {
+    "Choice": {
       "additionalProperties": true,
-      "description": "A row of chips, one or many selected.",
+      "description": "Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name.",
       "properties": {
         "action": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChoiceDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "id": {
@@ -1528,58 +1523,6 @@
           ]
         },
         "name": {
-          "type": "string"
-        },
-        "options": {
-          "items": {
-            "$ref": "#/$defs/ChipOption"
-          },
-          "type": "array"
-        },
-        "selected": {
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "name",
-        "options"
-      ],
-      "type": "object"
-    },
-    "Choice": {
-      "additionalProperties": true,
-      "description": "A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.",
-      "properties": {
-        "action": {
-          "type": "string"
-        },
-        "default": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ChoiceDefault"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "id": {
           "type": [
             "string",
             "null"
@@ -1614,9 +1557,13 @@
           ]
         },
         "selected": {
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Picked"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {
@@ -1638,7 +1585,6 @@
         }
       },
       "required": [
-        "action",
         "options"
       ],
       "type": "object"
@@ -6444,6 +6390,20 @@
           "type": "string"
         }
       ]
+    },
+    "Picked": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "What is picked: one value, or several under `multi`."
     },
     "PickerField": {
       "additionalProperties": true,

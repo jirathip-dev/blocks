@@ -51,7 +51,7 @@
   { "name": "button.confirm", "note": "drawn by the client, never by the plugin",
     "block": { "type": "confirm", "title": "Remove parrot-relay?", "message": "Its queue and lanes stay on disk.", "ok": "Remove", "destructive": true } },
   { "name": "chips", "note": "filters: one or many selected",
-    "block": { "type": "chips", "id": "repo", "name": "repo", "multi": false, "selected": ["foreman"], "action": "filter",
+    "block": { "type": "choice", "id": "repo", "name": "repo", "multi": false, "selected": ["foreman"], "action": "filter",
       "options": [ { "value": "all", "label": "all" }, { "value": "parrot", "label": "parrot" }, { "value": "foreman", "label": "foreman" } ] } },
   { "name": "stat + sparkline", "note": "one tile, or a row of them",
     "block": { "type": "stat", "id": "s", "items": [

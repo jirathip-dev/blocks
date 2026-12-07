@@ -446,14 +446,6 @@ wire! {
 }
 
 wire! {
-    /// One chip.
-    pub struct ChipOption {
-        value: String,
-        label: String,
-    }
-}
-
-wire! {
     /// One figure of a stat.
     pub struct Tile {
         label: String,

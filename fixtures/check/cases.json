@@ -1907,6 +1907,28 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-chips.json",
+    "screen": {
+      "action": "filter",
+      "id": "chips",
+      "name": "effort",
+      "options": [
+        {
+          "label": "low",
+          "value": "low"
+        },
+        {
+          "label": "high",
+          "value": "high"
+        }
+      ],
+      "selected": "low",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice-icon.json",
     "screen": {
       "action": "set-icon",
@@ -1930,6 +1952,36 @@
       ],
       "question": "App icon",
       "selected": "dark",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/choice-multi.json",
+    "screen": {
+      "action": "filter",
+      "id": "multi",
+      "multi": true,
+      "name": "runs",
+      "options": [
+        {
+          "label": "lint",
+          "value": "lint"
+        },
+        {
+          "label": "test",
+          "value": "test"
+        },
+        {
+          "label": "bench",
+          "value": "bench"
+        }
+      ],
+      "selected": [
+        "lint",
+        "test"
+      ],
       "type": "choice"
     }
   },
@@ -7464,7 +7516,7 @@
       {
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/38"
+          "/blocks/40"
         ],
         "fault": "twice",
         "id": "say"
@@ -7473,7 +7525,7 @@
         "action": "say",
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/38"
+          "/blocks/40"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -7481,7 +7533,7 @@
       {
         "at": [
           "/blocks/5",
-          "/blocks/45"
+          "/blocks/47"
         ],
         "fault": "twice",
         "id": "bar"
@@ -7489,7 +7541,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/46"
+          "/blocks/48"
         ],
         "fault": "twice",
         "id": "side"
@@ -7497,6 +7549,10 @@
       {
         "fault": "state",
         "key": "archivable"
+      },
+      {
+        "fault": "state",
+        "key": "effort"
       },
       {
         "fault": "state",
@@ -8477,6 +8533,54 @@
             }
           ],
           "question": "Apps",
+          "type": "choice"
+        },
+        {
+          "action": "filter",
+          "fallback": {
+            "title": "effort"
+          },
+          "id": "chips",
+          "name": "effort",
+          "options": [
+            {
+              "label": "low",
+              "value": "low"
+            },
+            {
+              "label": "high",
+              "value": "high"
+            }
+          ],
+          "selected": "low",
+          "type": "choice"
+        },
+        {
+          "action": "filter",
+          "fallback": {
+            "title": "runs"
+          },
+          "id": "multi",
+          "multi": true,
+          "name": "runs",
+          "options": [
+            {
+              "label": "lint",
+              "value": "lint"
+            },
+            {
+              "label": "test",
+              "value": "test"
+            },
+            {
+              "label": "bench",
+              "value": "bench"
+            }
+          ],
+          "selected": [
+            "lint",
+            "test"
+          ],
           "type": "choice"
         },
         {
@@ -15880,7 +15984,7 @@
           "selected": [
             "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "id": "stats",
@@ -16790,7 +16894,7 @@
       "selected": [
         "foreman"
       ],
-      "type": "chips"
+      "type": "choice"
     }
   },
   {
@@ -17108,7 +17212,7 @@
           "selected": [
             "all"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "blocks": [
@@ -17565,7 +17669,7 @@
           "selected": [
             "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "id": "stats",
@@ -17944,7 +18048,7 @@
           "selected": [
             "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "counts": {
@@ -18378,7 +18482,7 @@
           "selected": [
             "all"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "blocks": [
@@ -19132,7 +19236,7 @@
               "selected": [
                 "gates"
               ],
-              "type": "chips"
+              "type": "choice"
             },
             {
               "id": "status-list",
@@ -19350,7 +19454,7 @@
               "selected": [
                 "impl · fix"
               ],
-              "type": "chips"
+              "type": "choice"
             },
             {
               "id": "status-list",
@@ -19856,7 +19960,7 @@
           "selected": [
             "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "id": "stats",

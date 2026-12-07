@@ -2420,6 +2420,22 @@ Incorrect:
       "type": "heat"
     },
     {
+      "action": "filter",
+      "id": "effort",
+      "name": "effort",
+      "options": [
+        {
+          "label": "low",
+          "value": "low"
+        },
+        {
+          "label": "high",
+          "value": "high"
+        }
+      ],
+      "type": "chips"
+    },
+    {
       "bars": [
         {
           "label": "CPU",
@@ -2528,6 +2544,22 @@ Correct:
       "id": "load",
       "title": "Load",
       "type": "chart"
+    },
+    {
+      "action": "filter",
+      "id": "effort",
+      "name": "effort",
+      "options": [
+        {
+          "label": "low",
+          "value": "low"
+        },
+        {
+          "label": "high",
+          "value": "high"
+        }
+      ],
+      "type": "choice"
     },
     {
       "blocks": [

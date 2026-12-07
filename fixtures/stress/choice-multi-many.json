@@ -1,0 +1,813 @@
+{
+  "action": "filter",
+  "id": "multi",
+  "multi": true,
+  "name": "runs",
+  "options": [
+    {
+      "label": "lint",
+      "value": "lint-0"
+    },
+    {
+      "label": "test",
+      "value": "test-1"
+    },
+    {
+      "label": "bench",
+      "value": "bench-2"
+    },
+    {
+      "label": "lint",
+      "value": "lint-3"
+    },
+    {
+      "label": "test",
+      "value": "test-4"
+    },
+    {
+      "label": "bench",
+      "value": "bench-5"
+    },
+    {
+      "label": "lint",
+      "value": "lint-6"
+    },
+    {
+      "label": "test",
+      "value": "test-7"
+    },
+    {
+      "label": "bench",
+      "value": "bench-8"
+    },
+    {
+      "label": "lint",
+      "value": "lint-9"
+    },
+    {
+      "label": "test",
+      "value": "test-10"
+    },
+    {
+      "label": "bench",
+      "value": "bench-11"
+    },
+    {
+      "label": "lint",
+      "value": "lint-12"
+    },
+    {
+      "label": "test",
+      "value": "test-13"
+    },
+    {
+      "label": "bench",
+      "value": "bench-14"
+    },
+    {
+      "label": "lint",
+      "value": "lint-15"
+    },
+    {
+      "label": "test",
+      "value": "test-16"
+    },
+    {
+      "label": "bench",
+      "value": "bench-17"
+    },
+    {
+      "label": "lint",
+      "value": "lint-18"
+    },
+    {
+      "label": "test",
+      "value": "test-19"
+    },
+    {
+      "label": "bench",
+      "value": "bench-20"
+    },
+    {
+      "label": "lint",
+      "value": "lint-21"
+    },
+    {
+      "label": "test",
+      "value": "test-22"
+    },
+    {
+      "label": "bench",
+      "value": "bench-23"
+    },
+    {
+      "label": "lint",
+      "value": "lint-24"
+    },
+    {
+      "label": "test",
+      "value": "test-25"
+    },
+    {
+      "label": "bench",
+      "value": "bench-26"
+    },
+    {
+      "label": "lint",
+      "value": "lint-27"
+    },
+    {
+      "label": "test",
+      "value": "test-28"
+    },
+    {
+      "label": "bench",
+      "value": "bench-29"
+    },
+    {
+      "label": "lint",
+      "value": "lint-30"
+    },
+    {
+      "label": "test",
+      "value": "test-31"
+    },
+    {
+      "label": "bench",
+      "value": "bench-32"
+    },
+    {
+      "label": "lint",
+      "value": "lint-33"
+    },
+    {
+      "label": "test",
+      "value": "test-34"
+    },
+    {
+      "label": "bench",
+      "value": "bench-35"
+    },
+    {
+      "label": "lint",
+      "value": "lint-36"
+    },
+    {
+      "label": "test",
+      "value": "test-37"
+    },
+    {
+      "label": "bench",
+      "value": "bench-38"
+    },
+    {
+      "label": "lint",
+      "value": "lint-39"
+    },
+    {
+      "label": "test",
+      "value": "test-40"
+    },
+    {
+      "label": "bench",
+      "value": "bench-41"
+    },
+    {
+      "label": "lint",
+      "value": "lint-42"
+    },
+    {
+      "label": "test",
+      "value": "test-43"
+    },
+    {
+      "label": "bench",
+      "value": "bench-44"
+    },
+    {
+      "label": "lint",
+      "value": "lint-45"
+    },
+    {
+      "label": "test",
+      "value": "test-46"
+    },
+    {
+      "label": "bench",
+      "value": "bench-47"
+    },
+    {
+      "label": "lint",
+      "value": "lint-48"
+    },
+    {
+      "label": "test",
+      "value": "test-49"
+    },
+    {
+      "label": "bench",
+      "value": "bench-50"
+    },
+    {
+      "label": "lint",
+      "value": "lint-51"
+    },
+    {
+      "label": "test",
+      "value": "test-52"
+    },
+    {
+      "label": "bench",
+      "value": "bench-53"
+    },
+    {
+      "label": "lint",
+      "value": "lint-54"
+    },
+    {
+      "label": "test",
+      "value": "test-55"
+    },
+    {
+      "label": "bench",
+      "value": "bench-56"
+    },
+    {
+      "label": "lint",
+      "value": "lint-57"
+    },
+    {
+      "label": "test",
+      "value": "test-58"
+    },
+    {
+      "label": "bench",
+      "value": "bench-59"
+    },
+    {
+      "label": "lint",
+      "value": "lint-60"
+    },
+    {
+      "label": "test",
+      "value": "test-61"
+    },
+    {
+      "label": "bench",
+      "value": "bench-62"
+    },
+    {
+      "label": "lint",
+      "value": "lint-63"
+    },
+    {
+      "label": "test",
+      "value": "test-64"
+    },
+    {
+      "label": "bench",
+      "value": "bench-65"
+    },
+    {
+      "label": "lint",
+      "value": "lint-66"
+    },
+    {
+      "label": "test",
+      "value": "test-67"
+    },
+    {
+      "label": "bench",
+      "value": "bench-68"
+    },
+    {
+      "label": "lint",
+      "value": "lint-69"
+    },
+    {
+      "label": "test",
+      "value": "test-70"
+    },
+    {
+      "label": "bench",
+      "value": "bench-71"
+    },
+    {
+      "label": "lint",
+      "value": "lint-72"
+    },
+    {
+      "label": "test",
+      "value": "test-73"
+    },
+    {
+      "label": "bench",
+      "value": "bench-74"
+    },
+    {
+      "label": "lint",
+      "value": "lint-75"
+    },
+    {
+      "label": "test",
+      "value": "test-76"
+    },
+    {
+      "label": "bench",
+      "value": "bench-77"
+    },
+    {
+      "label": "lint",
+      "value": "lint-78"
+    },
+    {
+      "label": "test",
+      "value": "test-79"
+    },
+    {
+      "label": "bench",
+      "value": "bench-80"
+    },
+    {
+      "label": "lint",
+      "value": "lint-81"
+    },
+    {
+      "label": "test",
+      "value": "test-82"
+    },
+    {
+      "label": "bench",
+      "value": "bench-83"
+    },
+    {
+      "label": "lint",
+      "value": "lint-84"
+    },
+    {
+      "label": "test",
+      "value": "test-85"
+    },
+    {
+      "label": "bench",
+      "value": "bench-86"
+    },
+    {
+      "label": "lint",
+      "value": "lint-87"
+    },
+    {
+      "label": "test",
+      "value": "test-88"
+    },
+    {
+      "label": "bench",
+      "value": "bench-89"
+    },
+    {
+      "label": "lint",
+      "value": "lint-90"
+    },
+    {
+      "label": "test",
+      "value": "test-91"
+    },
+    {
+      "label": "bench",
+      "value": "bench-92"
+    },
+    {
+      "label": "lint",
+      "value": "lint-93"
+    },
+    {
+      "label": "test",
+      "value": "test-94"
+    },
+    {
+      "label": "bench",
+      "value": "bench-95"
+    },
+    {
+      "label": "lint",
+      "value": "lint-96"
+    },
+    {
+      "label": "test",
+      "value": "test-97"
+    },
+    {
+      "label": "bench",
+      "value": "bench-98"
+    },
+    {
+      "label": "lint",
+      "value": "lint-99"
+    },
+    {
+      "label": "test",
+      "value": "test-100"
+    },
+    {
+      "label": "bench",
+      "value": "bench-101"
+    },
+    {
+      "label": "lint",
+      "value": "lint-102"
+    },
+    {
+      "label": "test",
+      "value": "test-103"
+    },
+    {
+      "label": "bench",
+      "value": "bench-104"
+    },
+    {
+      "label": "lint",
+      "value": "lint-105"
+    },
+    {
+      "label": "test",
+      "value": "test-106"
+    },
+    {
+      "label": "bench",
+      "value": "bench-107"
+    },
+    {
+      "label": "lint",
+      "value": "lint-108"
+    },
+    {
+      "label": "test",
+      "value": "test-109"
+    },
+    {
+      "label": "bench",
+      "value": "bench-110"
+    },
+    {
+      "label": "lint",
+      "value": "lint-111"
+    },
+    {
+      "label": "test",
+      "value": "test-112"
+    },
+    {
+      "label": "bench",
+      "value": "bench-113"
+    },
+    {
+      "label": "lint",
+      "value": "lint-114"
+    },
+    {
+      "label": "test",
+      "value": "test-115"
+    },
+    {
+      "label": "bench",
+      "value": "bench-116"
+    },
+    {
+      "label": "lint",
+      "value": "lint-117"
+    },
+    {
+      "label": "test",
+      "value": "test-118"
+    },
+    {
+      "label": "bench",
+      "value": "bench-119"
+    },
+    {
+      "label": "lint",
+      "value": "lint-120"
+    },
+    {
+      "label": "test",
+      "value": "test-121"
+    },
+    {
+      "label": "bench",
+      "value": "bench-122"
+    },
+    {
+      "label": "lint",
+      "value": "lint-123"
+    },
+    {
+      "label": "test",
+      "value": "test-124"
+    },
+    {
+      "label": "bench",
+      "value": "bench-125"
+    },
+    {
+      "label": "lint",
+      "value": "lint-126"
+    },
+    {
+      "label": "test",
+      "value": "test-127"
+    },
+    {
+      "label": "bench",
+      "value": "bench-128"
+    },
+    {
+      "label": "lint",
+      "value": "lint-129"
+    },
+    {
+      "label": "test",
+      "value": "test-130"
+    },
+    {
+      "label": "bench",
+      "value": "bench-131"
+    },
+    {
+      "label": "lint",
+      "value": "lint-132"
+    },
+    {
+      "label": "test",
+      "value": "test-133"
+    },
+    {
+      "label": "bench",
+      "value": "bench-134"
+    },
+    {
+      "label": "lint",
+      "value": "lint-135"
+    },
+    {
+      "label": "test",
+      "value": "test-136"
+    },
+    {
+      "label": "bench",
+      "value": "bench-137"
+    },
+    {
+      "label": "lint",
+      "value": "lint-138"
+    },
+    {
+      "label": "test",
+      "value": "test-139"
+    },
+    {
+      "label": "bench",
+      "value": "bench-140"
+    },
+    {
+      "label": "lint",
+      "value": "lint-141"
+    },
+    {
+      "label": "test",
+      "value": "test-142"
+    },
+    {
+      "label": "bench",
+      "value": "bench-143"
+    },
+    {
+      "label": "lint",
+      "value": "lint-144"
+    },
+    {
+      "label": "test",
+      "value": "test-145"
+    },
+    {
+      "label": "bench",
+      "value": "bench-146"
+    },
+    {
+      "label": "lint",
+      "value": "lint-147"
+    },
+    {
+      "label": "test",
+      "value": "test-148"
+    },
+    {
+      "label": "bench",
+      "value": "bench-149"
+    },
+    {
+      "label": "lint",
+      "value": "lint-150"
+    },
+    {
+      "label": "test",
+      "value": "test-151"
+    },
+    {
+      "label": "bench",
+      "value": "bench-152"
+    },
+    {
+      "label": "lint",
+      "value": "lint-153"
+    },
+    {
+      "label": "test",
+      "value": "test-154"
+    },
+    {
+      "label": "bench",
+      "value": "bench-155"
+    },
+    {
+      "label": "lint",
+      "value": "lint-156"
+    },
+    {
+      "label": "test",
+      "value": "test-157"
+    },
+    {
+      "label": "bench",
+      "value": "bench-158"
+    },
+    {
+      "label": "lint",
+      "value": "lint-159"
+    },
+    {
+      "label": "test",
+      "value": "test-160"
+    },
+    {
+      "label": "bench",
+      "value": "bench-161"
+    },
+    {
+      "label": "lint",
+      "value": "lint-162"
+    },
+    {
+      "label": "test",
+      "value": "test-163"
+    },
+    {
+      "label": "bench",
+      "value": "bench-164"
+    },
+    {
+      "label": "lint",
+      "value": "lint-165"
+    },
+    {
+      "label": "test",
+      "value": "test-166"
+    },
+    {
+      "label": "bench",
+      "value": "bench-167"
+    },
+    {
+      "label": "lint",
+      "value": "lint-168"
+    },
+    {
+      "label": "test",
+      "value": "test-169"
+    },
+    {
+      "label": "bench",
+      "value": "bench-170"
+    },
+    {
+      "label": "lint",
+      "value": "lint-171"
+    },
+    {
+      "label": "test",
+      "value": "test-172"
+    },
+    {
+      "label": "bench",
+      "value": "bench-173"
+    },
+    {
+      "label": "lint",
+      "value": "lint-174"
+    },
+    {
+      "label": "test",
+      "value": "test-175"
+    },
+    {
+      "label": "bench",
+      "value": "bench-176"
+    },
+    {
+      "label": "lint",
+      "value": "lint-177"
+    },
+    {
+      "label": "test",
+      "value": "test-178"
+    },
+    {
+      "label": "bench",
+      "value": "bench-179"
+    },
+    {
+      "label": "lint",
+      "value": "lint-180"
+    },
+    {
+      "label": "test",
+      "value": "test-181"
+    },
+    {
+      "label": "bench",
+      "value": "bench-182"
+    },
+    {
+      "label": "lint",
+      "value": "lint-183"
+    },
+    {
+      "label": "test",
+      "value": "test-184"
+    },
+    {
+      "label": "bench",
+      "value": "bench-185"
+    },
+    {
+      "label": "lint",
+      "value": "lint-186"
+    },
+    {
+      "label": "test",
+      "value": "test-187"
+    },
+    {
+      "label": "bench",
+      "value": "bench-188"
+    },
+    {
+      "label": "lint",
+      "value": "lint-189"
+    },
+    {
+      "label": "test",
+      "value": "test-190"
+    },
+    {
+      "label": "bench",
+      "value": "bench-191"
+    },
+    {
+      "label": "lint",
+      "value": "lint-192"
+    },
+    {
+      "label": "test",
+      "value": "test-193"
+    },
+    {
+      "label": "bench",
+      "value": "bench-194"
+    },
+    {
+      "label": "lint",
+      "value": "lint-195"
+    },
+    {
+      "label": "test",
+      "value": "test-196"
+    },
+    {
+      "label": "bench",
+      "value": "bench-197"
+    },
+    {
+      "label": "lint",
+      "value": "lint-198"
+    },
+    {
+      "label": "test",
+      "value": "test-199"
+    }
+  ],
+  "selected": [
+    "lint",
+    "test"
+  ],
+  "type": "choice"
+}

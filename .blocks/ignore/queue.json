@@ -23,5 +23,10 @@
     "rule": "render/tap-target",
     "at": "screen#queue/card#fleet-foreman/button#pause",
     "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "screen#queue/choice#repo",
+    "reason": "the same finding the baseline held before #728 renamed this sample's chips to choice"
   }
 ]

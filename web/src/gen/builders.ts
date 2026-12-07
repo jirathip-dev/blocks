@@ -1,4 +1,4 @@
-import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
+import type { Block, Boxplot, Button, Card, Chart, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
 
 export type Of<K extends Kind> = Extract<Block, { type: K }>;
 
@@ -15,7 +15,7 @@ export const config = (fields: Form): Of<"config"> => ({ type: "config", ...fiel
 export const secret = (fields: Secret): Of<"secret"> => ({ type: "secret", ...fields });
 export const run = (fields: Run): Of<"run"> => ({ type: "run", ...fields });
 export const button = (fields: Button): Of<"button"> => ({ type: "button", ...fields });
-export const chips = (fields: Chips): Of<"chips"> => ({ type: "chips", ...fields });
+export const chips = (fields: Choice): Of<"chips"> => ({ type: "chips", ...fields });
 export const stat = (fields: Stat): Of<"stat"> => ({ type: "stat", ...fields });
 export const text = (fields: Text): Of<"text"> => ({ type: "text", ...fields });
 export const images = (fields: Images): Of<"images"> => ({ type: "images", ...fields });

@@ -5,10 +5,10 @@ internal struct ChipsBlock: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
     @State private var picked: [String]?
-    internal let block: Chips
+    internal let block: Choice
 
     internal var body: some View {
-        let selected = picked ?? block.selected ?? []
+        let selected = picked ?? block.picks
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
                 ForEach(block.options.map(\.value), id: \.self) { value in
@@ -38,8 +38,20 @@ internal struct ChipsBlock: View {
         let next = multi ? (selected.contains(value) ? selected.filter { $0 != value } : selected + [value]) : [value]
         picked = next
         let chosen: JSONValue = multi ? .array(next.map(JSONValue.string)) : .string(value)
+        let own = block.options.first { $0.value == value }?.values ?? [:]
         if let action = block.action {
-            act(BlockAction(action: action, values: [block.name: chosen]))
+            let values = (block.values ?? [:]).merging(own) { $1 }.merging([block.name ?? "choice": chosen]) { $1 }
+            act(BlockAction(action: action, values: values))
+        }
+    }
+}
+
+extension Choice {
+    internal var picks: [String] {
+        switch self.selected {
+        case .string(let one): [one]
+        case .list(let all): all
+        case nil: []
         }
     }
 }

@@ -1,4 +1,4 @@
-import type { Block, Boxplot, Button, Card, Chart, Chips, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
+import type { Block, Boxplot, Button, Card, Chart, Choice, Composer, Diagram, Diff, Editor, Expr, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tool, Web } from "./types.ts";
 export type Of<K extends Kind> = Extract<Block, {
     type: K;
 }>;
@@ -15,7 +15,7 @@ export declare const config: (fields: Form) => Of<"config">;
 export declare const secret: (fields: Secret) => Of<"secret">;
 export declare const run: (fields: Run) => Of<"run">;
 export declare const button: (fields: Button) => Of<"button">;
-export declare const chips: (fields: Chips) => Of<"chips">;
+export declare const chips: (fields: Choice) => Of<"chips">;
 export declare const stat: (fields: Stat) => Of<"stat">;
 export declare const text: (fields: Text) => Of<"text">;
 export declare const images: (fields: Images) => Of<"images">;

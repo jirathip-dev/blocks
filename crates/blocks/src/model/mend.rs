@@ -119,7 +119,7 @@ impl Mender<'_> {
 
     fn names(&self, kind: &str, o: &mut Fields) {
         let named: Vec<&mut Value> = match kind {
-            "chips" => o.get_mut("name").into_iter().collect(),
+            "chips" | "choice" => o.get_mut("name").into_iter().collect(),
             "form" | "config" => o
                 .get_mut("fields")
                 .and_then(Value::as_array_mut)

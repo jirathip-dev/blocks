@@ -26,7 +26,7 @@
       ],
       [
         "type",
-        "chips"
+        "choice"
       ],
       [
         "action",
@@ -71,7 +71,7 @@
         ]
       },
       {
-        "type": "chips",
+        "type": "choice",
         "id": "r.3",
         "name": "r.plan",
         "action": "filter",

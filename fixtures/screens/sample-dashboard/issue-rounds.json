@@ -22,7 +22,7 @@
           "selected": [
             "gates"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "id": "status-list",

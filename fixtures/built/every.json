@@ -974,6 +974,54 @@
       "type": "choice"
     },
     {
+      "action": "filter",
+      "fallback": {
+        "title": "effort"
+      },
+      "id": "chips",
+      "name": "effort",
+      "options": [
+        {
+          "label": "low",
+          "value": "low"
+        },
+        {
+          "label": "high",
+          "value": "high"
+        }
+      ],
+      "selected": "low",
+      "type": "choice"
+    },
+    {
+      "action": "filter",
+      "fallback": {
+        "title": "runs"
+      },
+      "id": "multi",
+      "multi": true,
+      "name": "runs",
+      "options": [
+        {
+          "label": "lint",
+          "value": "lint"
+        },
+        {
+          "label": "test",
+          "value": "test"
+        },
+        {
+          "label": "bench",
+          "value": "bench"
+        }
+      ],
+      "selected": [
+        "lint",
+        "test"
+      ],
+      "type": "choice"
+    },
+    {
       "action": "sign-up",
       "fallback": {
         "title": "form"

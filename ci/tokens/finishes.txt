@@ -29,6 +29,7 @@ swift lacks card title-label
 swift lacks chart button
 swift lacks chips button
 swift lacks chips chip-label
+swift lacks choice chip-label
 swift lacks choice picked-label
 swift lacks choice surface
 swift lacks choice tint

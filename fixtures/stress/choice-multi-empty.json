@@ -1,0 +1,12 @@
+{
+  "action": "filter",
+  "id": "multi",
+  "multi": true,
+  "name": "runs",
+  "options": [],
+  "selected": [
+    "lint",
+    "test"
+  ],
+  "type": "choice"
+}

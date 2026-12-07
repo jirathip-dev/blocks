@@ -61,7 +61,7 @@
   },
   {
     "rule": "render/tap-target",
-    "at": "sheet#issue-tidepool-12/section#status/chips#stage",
+    "at": "sheet#issue-tidepool-12/section#status/choice#stage",
     "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
   }
 ]

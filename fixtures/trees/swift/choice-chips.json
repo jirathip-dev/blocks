@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "chips",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "effort",
+  "children": []
+}

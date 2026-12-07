@@ -4,9 +4,14 @@ use crate::site::write::{fields, get, link, list, one, shown, ticked, Go, Pic, W
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let rec = b.get("recommended");
-    let sel = b.get("selected").filter(|s| !s.is_null());
+    let sel = b.get("selected").map(|s| s.as_array().map_or(s, |a| a.first().unwrap_or(&Value::Null)));
+    let sel = sel.filter(|s| !s.is_null());
     let mut opts: Vec<&Value> = list(b, "options").iter().filter(|o| o.is_object()).collect();
     let tiled = opts.iter().any(|o| o.get("src").is_some_and(|s| !s.is_null()));
+    if !tiled && b.get("name").is_some_and(Value::is_string) {
+        return super::chips::draw(w, b);
+    }
+    let key = b.get("name").and_then(Value::as_str).unwrap_or("choice");
     let cls = if tiled {
         "choice as-surface tiles"
     } else {
@@ -16,7 +21,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     opts.sort_by_key(|o| o.get("value") != rec || rec.is_none());
     let action = shown(b.get("action"));
     for o in opts {
-        let v = fields(&[b.get("values"), o.get("values"), Some(&one("choice", o.get("value")))]);
+        let v = fields(&[b.get("values"), o.get("values"), Some(&one(key, o.get("value")))]);
         let mine = rec.is_some() && o.get("value") == rec;
         let label = format!("{}{}", shown(o.get("label")), if mine { " · recommended" } else { "" });
         let on = sel.is_some() && o.get("value") == sel;

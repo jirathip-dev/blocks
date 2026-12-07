@@ -2,12 +2,11 @@ use std::collections::BTreeMap;
 
 use blocks::site::fragment;
 use blocks::{
-    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, ChipOption, Chips, Choice, ChoiceOption,
-    Composer, ComposerChip, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
-    Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other,
-    Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section,
-    Shown, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, Toned,
-    UploadField, Web,
+    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, Composer, ComposerChip,
+    Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Label,
+    Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part, PickerField,
+    Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown, SliderField, Span,
+    Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -100,9 +99,9 @@ pub fn about(kind: &str) -> &'static str {
         "boxplot" => "The chart kind's box plot under its older name: write `chart` with `chart: \"box\"`.",
         "gauge" => "One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.",
         "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
-        "chips" => "A row of chips, one or many picked.",
+        "chips" => "The choice kind's chips under their older name: write `choice` with its `name`.",
         "button" => "A button that posts its action.",
-        "choice" => "A question with options and a free answer, or a grid of pictures with one selected.",
+        "choice" => "Options to pick: a question's buttons with a free answer, a grid of pictures, or chips kept under a name.",
         "form" => "Fields and a submit.",
         "composer" => "A message box, its pickers and its send action.",
         "run" => "A command someone approves to run.",
@@ -134,10 +133,11 @@ fn button(id: &str, label: &str, style: ButtonStyle) -> Block {
     b!(Button(Button::new(label).id(id).style(style).action(id)))
 }
 
-fn chip(v: &str) -> ChipOption {
-    ChipOption {
+fn chip(v: &str) -> ChoiceOption {
+    ChoiceOption {
         value: v.into(),
         label: v.into(),
+        ..ChoiceOption::default()
     }
 }
 
@@ -174,8 +174,9 @@ fn holders() -> Vec<Block> {
         "Add a check",
         vec![
             text("add-note", "Pick what runs on each push."),
-            b!(Chips(
-                Chips::new("runs", vec![chip("lint"), chip("test"), chip("bench")])
+            b!(Choice(
+                Choice::new(vec![chip("lint"), chip("test"), chip("bench")])
+                    .name("runs")
                     .id("add-runs")
                     .multi(true)
                     .selected(vec!["lint".to_string(), "test".to_string()])
@@ -367,6 +368,20 @@ fn figures() -> Vec<Block> {
             tile("p50", 12, Some("ms"), None),
             tile("failing", 2, None, Some(Tone::Warn)),
         ]))),
+    ]
+    .into_iter()
+    .chain(plans())
+    .chain(
+        blocks::samples()
+            .into_iter()
+            .filter(|(k, _)| *k == "chart")
+            .map(|(_, b)| b),
+    )
+    .collect()
+}
+
+fn plans() -> [Block; 3] {
+    [
         b!(Steps(
             Steps::new()
                 .id("stop")
@@ -379,20 +394,13 @@ fn figures() -> Vec<Block> {
                 .current("lines")
         )),
         planner(),
-        b!(Chips(
-            Chips::new("effort", vec![chip("low"), chip("medium"), chip("high"), chip("max")])
-                .id("effort")
-                .selected(vec!["medium".to_string()])
+        b!(Choice(
+            Choice::new(vec![chip("low"), chip("medium"), chip("high"), chip("max")])
+                .name("level")
+                .id("level")
+                .selected("medium")
         )),
     ]
-    .into_iter()
-    .chain(
-        blocks::samples()
-            .into_iter()
-            .filter(|(k, _)| *k == "chart")
-            .map(|(_, b)| b),
-    )
-    .collect()
 }
 
 fn input() -> Vec<Block> {
@@ -401,14 +409,12 @@ fn input() -> Vec<Block> {
         label: label.into(),
         ..ChoiceOption::default()
     };
-    let choice = Choice::new(
-        "when",
-        vec![
-            option("friday", "Ship on Friday"),
-            option("now", "Ship now"),
-            option("later", "Hold for 0.5"),
-        ],
-    )
+    let choice = Choice::new(vec![
+        option("friday", "Ship on Friday"),
+        option("now", "Ship now"),
+        option("later", "Hold for 0.5"),
+    ])
+    .action("when")
     .id("when")
     .question("When do the 0.4 notes ship?")
     .recommended("friday")
@@ -420,15 +426,13 @@ fn input() -> Vec<Block> {
         src: Some(format!("media/{value}.svg")),
         ..option(value, label)
     };
-    let icons = Choice::new(
-        "set-icon",
-        vec![
-            icon("sample", "Chart"),
-            icon("page", "Page"),
-            icon("tiles", "Tiles"),
-            icon("hero-paper", "Paper"),
-        ],
-    )
+    let icons = Choice::new(vec![
+        icon("sample", "Chart"),
+        icon("page", "Page"),
+        icon("tiles", "Tiles"),
+        icon("hero-paper", "Paper"),
+    ])
+    .action("set-icon")
     .id("icon")
     .question("App icon")
     .selected("page");
@@ -595,6 +599,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("sidebar"),
         picked("heat"),
         picked("plot"),
+        picked("chips"),
         picked("boxplot"),
         picked("glance"),
         picked("gauge"),

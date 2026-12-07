@@ -1,6 +1,6 @@
 use blocks::site::Look;
 use blocks::theme::{LookCode, SchemeName};
-use blocks::{Block, ButtonStyle, Card, ChipOption, Chips, List, Section, Tap, Text, Tone};
+use blocks::{Block, ButtonStyle, Card, Choice, ChoiceOption, List, Section, Tap, Text, Tone};
 use serde_json::Value;
 
 use crate::pages::panel;
@@ -88,14 +88,16 @@ fn codes(looks: &[Named]) -> Block {
 }
 
 fn chips(id: &str) -> Block {
-    let chip = |v: &str| ChipOption {
+    let chip = |v: &str| ChoiceOption {
         value: v.into(),
         label: v.into(),
+        ..ChoiceOption::default()
     };
-    b!(Chips(
-        Chips::new(id, vec![chip("open"), chip("closed")])
+    b!(Choice(
+        Choice::new(vec![chip("open"), chip("closed")])
+            .name(id)
             .id(id)
-            .selected(vec!["open".to_string()])
+            .selected("open")
     ))
 }
 

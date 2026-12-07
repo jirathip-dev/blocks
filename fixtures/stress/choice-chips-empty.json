@@ -1,0 +1,8 @@
+{
+  "action": "filter",
+  "id": "chips",
+  "name": "effort",
+  "options": [],
+  "selected": "low",
+  "type": "choice"
+}

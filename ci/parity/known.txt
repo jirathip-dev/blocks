@@ -3,6 +3,7 @@ html card color #492
 html card menu #492
 html card push #492
 html card tap #492
+html chips question #492
 html choice question #492
 html config live #492
 html config more #492
@@ -58,6 +59,7 @@ react card color #492
 react card menu #492
 react card push #492
 react card tap #492
+react chips question #492
 react choice question #492
 react config more #492
 react diagram nodes #492
@@ -177,8 +179,6 @@ egui chart scale #492
 egui chart target #492
 egui chart unit #492
 egui chart window #492
-egui chips multi #492
-egui chips selected #492
 egui config live #492
 egui config more #492
 egui form live #492

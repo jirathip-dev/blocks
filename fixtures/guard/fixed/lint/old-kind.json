@@ -89,6 +89,22 @@
       ]
     },
     {
+      "type": "choice",
+      "id": "effort",
+      "name": "effort",
+      "action": "filter",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ]
+    },
+    {
       "type": "section",
       "id": "usage",
       "header": "Usage",

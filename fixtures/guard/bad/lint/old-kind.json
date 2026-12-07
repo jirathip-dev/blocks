@@ -86,6 +86,22 @@
       ]
     },
     {
+      "type": "chips",
+      "id": "effort",
+      "name": "effort",
+      "action": "filter",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ]
+    },
+    {
       "type": "steps",
       "id": "usage",
       "title": "Usage",

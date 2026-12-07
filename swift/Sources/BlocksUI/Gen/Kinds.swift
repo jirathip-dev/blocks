@@ -27,7 +27,7 @@ extension Block {
         case .secret(let b): Source(action: b.action, values: b.values)
         case .run(let b): Source(action: b.action)
         case .button(let b): Source(action: b.action, tap: b.tap, values: b.values)
-        case .chips(let b): Source(action: b.action)
+        case .chips(let b): Source(action: b.action, values: b.values)
         case .editor(let b): Source(action: b.action)
         case .composer(let b): Source(action: b.action, values: b.values)
         case .lines(let b): Source(action: b.action)
@@ -48,11 +48,11 @@ extension Block {
         case .section(let b): [b.header]
         case .row(let b): [b.title]
         case .card(let b): [b.title]
-        case .choice(let b): [b.question]
+        case .choice(let b): [b.question, b.name]
         case .secret(let b): [b.label, b.placeholder, b.name]
         case .run(let b): [b.command]
         case .button(let b): [b.label]
-        case .chips(let b): [b.name]
+        case .chips(let b): [b.question, b.name]
         case .stat(let b): [b.label]
         case .diff(let b): [b.file]
         case .editor(let b): [b.name]

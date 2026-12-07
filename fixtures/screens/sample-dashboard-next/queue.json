@@ -24,7 +24,7 @@
  ],
  "blocks": [
   {
-   "type": "chips",
+   "type": "choice",
    "id": "repo",
    "name": "repo",
    "selected": [

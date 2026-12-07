@@ -5,7 +5,7 @@
  "stream": "/screens/events/stream",
  "blocks": [
   {
-   "type": "chips",
+   "type": "choice",
    "id": "kind",
    "name": "kind",
    "multi": true,

@@ -14,7 +14,7 @@ kinds! {
     secret { Secret(Secret) = "secret" }
     run { Run(Run) = "run" }
     button { Button(Button) = "button" }
-    chips { Chips(Chips) = "chips" }
+    chips { #[doc = "The choice kind's chips under their older name: write `choice` with its `name`."] Chips(Choice) = "chips" }
     stat { Stat(Stat) = "stat" }
     text { Text(Text) = "text" }
     images { Images(Images) = "images" }
@@ -49,6 +49,7 @@ kinds! {
 
 olds! {
     boxplot { Boxplot = "boxplot" => "`chart` with `chart: \"box\"`", 4 }
+    chips { Chips = "chips" => "`choice` with its `name`", 4 }
     heat { Heat = "heat" => "`chart` with `chart: \"heat\"`", 4 }
     nav { Sidebar = "sidebar" => "`nav`", 4 }
     plot { Plot = "plot" => "`chart` with `chart: \"plot\"`", 4 }
@@ -56,4 +57,4 @@ olds! {
     steps { Steps = "steps" . "bars" => "a `section` of rows, each with its `bar`", 4 }
 }
 
-fit! { Screen, Modal, List, Row, Card, Choice, Form, Secret, Run, Button, Chips, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Message, Tool, Heat, Glance }
+fit! { Screen, Modal, List, Row, Card, Form, Secret, Run, Button, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Message, Tool, Heat, Glance }
