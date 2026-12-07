@@ -1,9 +1,10 @@
 import { cases, curves, rules, type Scale } from "../gen/schemes.ts";
 
 type Case = keyof typeof cases;
-const TYPES = ["default", "mono", "serif"] as const satisfies readonly (keyof typeof rules.type)[];
+const TYPES = ["default", "mono", "serif", "inter"] as const satisfies readonly (keyof typeof rules.type)[];
 const EASINGS = ["standard", "calm", "bouncy", "spring"] as const satisfies readonly (keyof typeof curves)[];
 const CURVES = 3;
+const KINDS = 3;
 const FIGURES = ["default", "tabular"] as const satisfies readonly (keyof typeof rules.figures)[];
 const PAGES = ["dots", "plain"] as const satisfies readonly (keyof typeof rules.page)[];
 const SURFACES = ["glass", "dashed", "solid"] as const satisfies readonly (keyof typeof rules.surface)[];
@@ -11,10 +12,14 @@ const FILLS = ["tint", "outline", "solid"] as const satisfies readonly (keyof ty
 const BUTTONS = ["plain", "filled"] as const satisfies readonly (keyof typeof rules.buttons)[];
 const MARKS = ["symbols", "text"] as const satisfies readonly (keyof typeof rules.marks)[];
 const SECTIONS = ["title", "quiet"] as const satisfies readonly (keyof typeof rules.sections)[];
+const CURRENTS = ["bar", "fill"] as const satisfies readonly (keyof typeof rules.current)[];
+const FRAMES = ["line", "fill"] as const satisfies readonly (keyof typeof rules.frames)[];
+const CORNERS = ["one", "nested"] as const satisfies readonly (keyof typeof rules.corners)[];
+const SIZES = ["fit", "readable"] as const satisfies readonly (keyof typeof rules.sizes)[];
 const CASES = ["as-is", "lower", "upper"] as const satisfies readonly Case[];
 const ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 const STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 6;
+const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 11;
 const MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 
 /// A look code's style and the scheme pair it names (null: blocks' own pair).
@@ -32,7 +37,7 @@ function step(x: number, axis: string): number {
 /// The code of `style` worn on `scheme` (null: blocks' own pair); throws naming an axis off a quarter step.
 export function encode(style: Scale, scheme: string | null = null): string {
   const digits: [number, number][] = [
-    [TYPES.indexOf(style.type ?? "default"), 3],
+    [TYPES.indexOf(style.type ?? "default") % KINDS, KINDS],
     [step(style.space ?? 1, "space"), 17],
     [step(style.radius ?? 0, "radius"), 17],
     [step(style.motion ?? 1, "motion"), 17],
@@ -45,6 +50,11 @@ export function encode(style: Scale, scheme: string | null = null): string {
     [FIGURES.indexOf(style.figures ?? "default"), 2],
     [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2],
     [PAGES.indexOf(style.page ?? "dots"), 2],
+    [Math.floor(TYPES.indexOf(style.type ?? "default") / KINDS), 2],
+    [CURRENTS.indexOf(style.current ?? "bar"), 2],
+    [FRAMES.indexOf(style.frames ?? "line"), 2],
+    [CORNERS.indexOf(style.corners ?? "one"), 2],
+    [SIZES.indexOf(style.sizes ?? "fit"), 2],
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes: number[] = [];
@@ -83,7 +93,7 @@ function labels(bytes: number[]): NonNullable<Scale["labels"]> {
 
 /// The style and scheme a code carries; throws saying why for a bad one.
 export function decode(code: string): Decoded {
-  const m = /^([0-9a-z])([0-9a-z]{5})(?:~([A-Za-z0-9_-]+))?(?:\.(.*))?$/.exec(code);
+  const m = /^([0-9a-z])([0-9a-z]{5,6})(?:~([A-Za-z0-9_-]+))?(?:\.(.*))?$/.exec(code);
   if (!m || m[1] === undefined || m[2] === undefined) throw new Error("not a look code");
   if (m[1] !== "1") throw new Error(`version ${m[1]}: this reader takes 1`);
   const scheme = m[4] ?? null;
@@ -102,16 +112,18 @@ export function decode(code: string): Decoded {
     n = Math.floor(n / radix);
     return d;
   };
-  const type = take(TYPES);
+  const kind = digit(KINDS);
   const space = take(STEPS);
   const radius = take(STEPS);
   const motion = take(STEPS);
   const curve = digit(CURVES);
   const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
   const easing = EASINGS[curve + CURVES * digit(2)];
-  if (easing === undefined) throw new Error("an axis value this reader does not know: made by a newer blocks");
   const page = take(PAGES);
-  const style: Scale = { type, space, radius, motion, easing, ...rest, page, labels: {} };
+  const type = TYPES[kind + KINDS * digit(2)];
+  const more = { page, current: take(CURRENTS), frames: take(FRAMES), corners: take(CORNERS), sizes: take(SIZES) };
+  if (easing === undefined || type === undefined) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style: Scale = { type, space, radius, motion, easing, ...rest, ...more, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));

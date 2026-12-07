@@ -143,12 +143,13 @@ impl At {
     }
 }
 
-/// What a row lands on: the parts that wear a finish, the whole page, or every block of the named kinds.
+/// What a row lands on: the parts that wear a finish, the whole page, every block of the named kinds, or the selectors its own sheet names.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum On {
     Finish(Finish),
     Page,
     Kinds(&'static [&'static str]),
+    Sheet,
 }
 
 impl On {
@@ -157,7 +158,7 @@ impl On {
     pub const fn finish(self) -> Option<Finish> {
         match self {
             Self::Finish(f) => Some(f),
-            Self::Page | Self::Kinds(_) => None,
+            Self::Page | Self::Kinds(_) | Self::Sheet => None,
         }
     }
 
@@ -166,6 +167,7 @@ impl On {
             Self::Finish(f) => f.selector().map(str::to_owned),
             Self::Page => Some(":root".to_owned()),
             Self::Kinds(kinds) => Some(kinds.iter().map(|k| format!(".b-{k}")).collect::<Vec<_>>().join(",")),
+            Self::Sheet => None,
         }
     }
 }
@@ -209,6 +211,16 @@ impl Rule {
         }
     }
 
+    /// A sheet of whole rules, selectors and media queries included, written as it stands.
+    #[must_use]
+    pub const fn sheet(put: &'static str) -> Self {
+        Self {
+            on: On::Sheet,
+            at: At::Part,
+            put,
+        }
+    }
+
     /// The same row at `at`.
     #[must_use]
     pub const fn at(self, at: At) -> Self {
@@ -223,6 +235,9 @@ impl Rule {
 }
 
 pub(super) fn write(on: On, at: At, put: &str) -> String {
+    if on == On::Sheet {
+        return put.to_owned();
+    }
     let Some(selector) = on.selector() else {
         return String::new();
     };

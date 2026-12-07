@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use blocks::theme::{
-    css, default, Backdrop, Easing, Figures, Finish, LabelCase, LabelRole, Mode, PerMode, Scheme, Style, TypeDesign,
-    AXES, DEFAULT_STYLE,
+    css, default, Backdrop, Corners, Current, Easing, Figures, Finish, Frames, LabelCase, LabelRole, Mode, PerMode,
+    Scheme, Sizes, Style, TypeDesign, AXES, DEFAULT_STYLE,
 };
 
 fn root() -> PathBuf {
@@ -56,7 +56,7 @@ fn a_serif_style_sets_labels_in_a_serif_system_stack_and_the_others_set_no_font(
     assert!(serde_json::from_str::<Style>(r#"{"format": 1, "type": "sans"}"#)
         .unwrap_err()
         .to_string()
-        .contains("expected one of `default`, `mono`, `serif`"));
+        .contains("expected one of `default`, `mono`, `serif`, `inter`"));
 }
 
 #[test]
@@ -66,6 +66,29 @@ fn tabular_figures_set_number_and_money_cells_tiles_and_chart_labels_and_the_def
     let plain = css(default(), &style("fixtures/styles/still.json").unwrap());
     assert!(!plain.contains("tabular-nums"), "{plain}");
     assert_eq!(Figures::default(), Figures::Default);
+}
+
+#[test]
+fn the_clean_settings_are_off_by_default_and_a_style_without_them_writes_none_of_their_rules() {
+    let plain = style_of(r#""format": 2, "type": "default", "radius": 1"#);
+    assert_eq!(
+        (plain.page, plain.current, plain.frames, plain.corners, plain.sizes),
+        (Backdrop::Dots, Current::Bar, Frames::Line, Corners::One, Sizes::Fit)
+    );
+    let out = css(default(), &plain);
+    let added = AXES
+        .iter()
+        .filter(|a| ["page", "current", "frames", "corners", "sizes", "type"].contains(&a.name))
+        .flat_map(|a| a.values.iter().filter(|(v, _)| a.name != "type" || *v == "inter"))
+        .filter(|(v, _)| !["dots", "bar", "line", "one", "fit"].contains(v));
+    for (value, rows) in added {
+        assert!(!rows.is_empty(), "{value}");
+        for rule in rows.iter().map(|r| r.css()) {
+            assert!(!out.contains(&rule), "{value}: {rule}");
+        }
+    }
+    let inter = css(default(), &style_of(r#""format": 2, "type": "inter", "radius": 1"#));
+    assert!(inter.contains(":root{font-family:Inter,-apple-system,"), "{inter}");
 }
 
 #[test]

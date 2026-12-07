@@ -29,8 +29,8 @@ mod scheme;
 mod style;
 
 pub use axis::{
-    buttons::Buttons, figures::Figures, fills::Fills, marks::Marks, page::Backdrop, sections::Sections,
-    surface::Surface, type_::TypeDesign, AXES,
+    buttons::Buttons, corners::Corners, current::Current, figures::Figures, fills::Fills, frames::Frames, marks::Marks,
+    page::Backdrop, sections::Sections, sizes::Sizes, surface::Surface, type_::TypeDesign, AXES,
 };
 pub use brand::{Brand, Family, Fonts, FontsOver, Name, Over, ThemeError, ThemeFormat, ThemeVariant};
 pub use code::{CodeError, LookCode, SchemeName};

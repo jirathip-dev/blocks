@@ -228,5 +228,92 @@
       "sections": "title",
       "labels": {}
     }
+  },
+  "clean": {
+    "schemes": {
+      "light": {
+        "label": "Clean light",
+        "color-scheme": "light",
+        "tokens": {
+          "--bg": "#ffffff",
+          "--card": "#f7f7f8",
+          "--edge": "#e4e4e7",
+          "--line": "#ededf0",
+          "--scrim": "#0f0f1433",
+          "--fg": "#18181b",
+          "--mute": "#5d5d68",
+          "--l": "#4b55c9",
+          "--link": "#4b55c9",
+          "--g": "#1e7a43",
+          "--a": "#a15c00",
+          "--r": "#c8312b",
+          "--p": "#6e6e7a",
+          "--c": "#5a5a66",
+          "--fk-l": "#3f48b0",
+          "--fk-p": "#5d5d68",
+          "--fk-c": "#4c4c57",
+          "--fk-g": "#196b3a",
+          "--fk-a": "#8a4f00"
+        }
+      },
+      "dark": {
+        "label": "Clean dark",
+        "color-scheme": "dark",
+        "tokens": {
+          "--bg": "#161618",
+          "--card": "#1f1f23",
+          "--edge": "#2c2c31",
+          "--line": "#242428",
+          "--scrim": "#00000099",
+          "--fg": "#ededf0",
+          "--mute": "#a1a1ab",
+          "--l": "#8f97ff",
+          "--link": "#8f97ff",
+          "--g": "#4cc38a",
+          "--a": "#e8a83a",
+          "--r": "#ff6b63",
+          "--p": "#9a9aa5",
+          "--c": "#b1b1bb",
+          "--fk-l": "#a7adff",
+          "--fk-p": "#a1a1ab",
+          "--fk-c": "#bdbdc6",
+          "--fk-g": "#6fd3a1",
+          "--fk-a": "#f0bb5e"
+        }
+      }
+    },
+    "style": {
+      "format": 2,
+      "type": "inter",
+      "space": 0.75,
+      "radius": 1.0,
+      "motion": 1,
+      "easing": "standard",
+      "figures": "tabular",
+      "surface": "solid",
+      "fills": "tint",
+      "marks": "symbols",
+      "sections": "quiet",
+      "labels": {
+        "button": {
+          "case": "as-is"
+        },
+        "screen": {
+          "case": "as-is"
+        },
+        "title": {
+          "case": "as-is"
+        },
+        "chip": {
+          "case": "as-is"
+        }
+      },
+      "buttons": "filled",
+      "page": "plain",
+      "current": "fill",
+      "frames": "fill",
+      "corners": "nested",
+      "sizes": "readable"
+    }
   }
 }

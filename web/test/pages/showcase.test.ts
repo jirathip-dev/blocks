@@ -104,7 +104,7 @@ const bg = (page, sel = ":root") => page.evaluate((s) => getComputedStyle(docume
 
 test("JS off: Styles pins each look's colours side by side; JS on: the nav's switcher restyles in place, follows the device and holds across pages", async () => {
   const off = await open("styles.html", { js: false });
-  deepStrictEqual(await Promise.all(["default", "paper", "console", "playful"].map((s) => bg(off.page, `[data-id="s-${s}"]`))), ["#f6f6f6", "#f4ecdc", "#fbfaf6", "#ffffff"]);
+  deepStrictEqual(await Promise.all(["default", "paper", "console", "playful", "clean"].map((s) => bg(off.page, `[data-id="s-${s}"]`))), ["#f6f6f6", "#f4ecdc", "#fbfaf6", "#ffffff", "#ffffff"]);
   await off.close();
   const on = await open("index.html", { width: 1440 });
   const root = (k) => on.page.evaluate((p) => getComputedStyle(document.documentElement).getPropertyValue(p).trim(), k);
@@ -145,6 +145,52 @@ test("JS off: Styles pins each look's colours side by side; JS on: the nav's swi
   await ctx.close();
 });
 
+test("home's link row values: the accent in Default, muted grey in Clean", async () => {
+  const { page, close } = await open("index.html", { width: 1440 });
+  const values = () =>
+    page.evaluate(() => {
+      const probe = (v) => {
+        const i = document.body.appendChild(document.createElement("i"));
+        i.style.color = `var(${v})`;
+        const c = getComputedStyle(i).color;
+        i.remove();
+        return c;
+      };
+      const seen = new Set(Array.from(document.querySelectorAll("a.row .rv"), (e) => getComputedStyle(e).color));
+      const names = { [probe("--l")]: "accent", [probe("--mute")]: "mute" };
+      return [...seen].map((c) => names[c] ?? c);
+    });
+  deepStrictEqual(await values(), ["accent"]);
+  await page.click('[data-id="look-clean"]');
+  deepStrictEqual(await values(), ["mute"]);
+  await close();
+});
+
+test("the gallery's go-rows on a phone: at least 44 px tall in Clean", async () => {
+  const { page, close } = await open("gallery.html");
+  const low = () => page.$$eval('[data-id^="kind-"]>[data-id^="go-"]', (rs) => rs.map((r) => r.getBoundingClientRect().height).filter((h) => h < 44));
+  ok((await low()).length > 0, "Default keeps its compact go-rows");
+  await page.click('[data-id="look-clean"]');
+  deepStrictEqual(await low(), []);
+  await close();
+});
+
+test("the gallery's stat sample in Clean on a phone: tiles wrap two to a row and a warning keeps its figure in the text colour", async () => {
+  const { page, close } = await open("gallery.html");
+  const tiles = () =>
+    page.$$eval('[data-id="kind-stat"] .st', (ts) => {
+      const fg = getComputedStyle(document.body).color;
+      return ts.map((t) => ({ top: Math.round(t.getBoundingClientRect().top), plain: getComputedStyle(t.querySelector("b")).color === fg }));
+    });
+  const before = await tiles();
+  strictEqual(new Set(before.map((t) => t.top)).size, 1, "Default keeps the tiles on one row");
+  ok(before.some((t) => !t.plain), "Default tints the warning figure");
+  await page.click('[data-id="look-clean"]');
+  const after = await tiles();
+  deepStrictEqual([after.length, new Set(after.map((t) => t.top)).size, after.every((t) => t.plain)], [3, 2, true]);
+  await close();
+});
+
 test("Styles shows the worn look's code and copies it or its link; a link with ?look= wears that look, keeps it and offers undo; a bad one changes nothing", async () => {
   const on = await open("styles.html", { width: 1440 });
   const { page } = on;
@@ -156,7 +202,7 @@ test("Styles shows the worn look's code and copies it or its link; a link with ?
   const state = () => page.evaluate(() => [document.documentElement.dataset.look ?? null, "shared" in document.documentElement.dataset, localStorage.getItem("b:look"), location.search]);
   const toast = () => page.textContent(".tsts .tsx");
   strictEqual((await shown()).trim(), "101yx6");
-  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=101yx6", "styles.html?look=11hioq~BQAA.paper", "styles.html?look=10lspy~BAMvLyAAEAFbAV0.console", "styles.html?look=108bd0.playful"]);
+  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=101yx6", "styles.html?look=11hioq~BQAA.paper", "styles.html?look=10lspy~BAMvLyAAEAFbAV0.console", "styles.html?look=108bd0.playful", "styles.html?look=1dcscw0~DAAADwAAEgAAHgAA.clean"]);
   await page.click('[data-id="look-console"]');
   strictEqual(await shown(), "10lspy~BAMvLyAAEAFbAV0.console");
   await page.click('[data-id="copy-code"]');

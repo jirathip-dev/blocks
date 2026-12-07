@@ -136,3 +136,18 @@ fn pack_section(root: &Path, out: &Path, screen: &Value, pack: &str) {
         "{pack}: {design} is no folder"
     );
 }
+
+#[test]
+fn the_new_style_axes_draw_no_control_that_does_nothing() {
+    let out = build("styles");
+    let html = fs::read_to_string(out.join("styles.html")).unwrap();
+    for axis in ["page", "current", "frames", "corners", "sizes"] {
+        let at = html.find(&format!("data-id=\"axis-{axis}\"")).unwrap();
+        let rest = &html[at + 1..];
+        let s = &rest[..rest.find("data-id=\"axis-").unwrap_or(rest.len())];
+        for kind in ["button", "chips"] {
+            assert!(!s.contains(&format!("data-block=\"{kind}\"")), "{axis}: draws {kind}");
+        }
+        assert!(s.contains("data-block=\"card\""), "{axis}: no sample card");
+    }
+}

@@ -4,8 +4,9 @@ use serde::{Deserialize, Serialize};
 
 use super::brand::over;
 use super::{
-    gate, Backdrop, Brand, Buttons, Easing, Family, Figures, Fills, FontsOver, Format, Marks, Mode, Name, Over,
-    PerMode, Scale, Scheme, Sections, Style, Surface, ThemeError, ThemeFormat, ThemeVariant, Tokens, TypeDesign,
+    gate, Backdrop, Brand, Buttons, Corners, Current, Easing, Family, Figures, Fills, FontsOver, Format, Frames, Marks,
+    Mode, Name, Over, PerMode, Scale, Scheme, Sections, Sizes, Style, Surface, ThemeError, ThemeFormat, ThemeVariant,
+    Tokens, TypeDesign,
 };
 
 const CODE: &str = "ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -91,6 +92,10 @@ pub fn resolve(brand: Brand, under: &Name, variant: Option<ThemeVariant>) -> Res
         easing: Easing::default(),
         figures: Figures::default(),
         page: Backdrop::default(),
+        current: Current::default(),
+        frames: Frames::default(),
+        corners: Corners::default(),
+        sizes: Sizes::default(),
         surface: Surface::default(),
         fills: Fills::default(),
         buttons: Buttons::default(),
@@ -123,6 +128,7 @@ fn text_stack(type_: TypeDesign) -> Option<&'static str> {
     match type_ {
         TypeDesign::Default => Some("system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"),
         TypeDesign::Serif => Some("ui-serif, Georgia, Cambria, serif"),
+        TypeDesign::Inter => Some("Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"),
         TypeDesign::Mono => None,
     }
 }

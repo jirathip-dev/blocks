@@ -135,6 +135,14 @@
       ],
       "plain": []
     },
+    "corners": {
+      "nested": [],
+      "one": []
+    },
+    "current": {
+      "bar": [],
+      "fill": []
+    },
     "figures": {
       "default": [],
       "tabular": []
@@ -147,6 +155,10 @@
         "tint"
       ],
       "tint": []
+    },
+    "frames": {
+      "fill": [],
+      "line": []
     },
     "labels": {
       "back": [
@@ -200,6 +212,10 @@
       ],
       "title": []
     },
+    "sizes": {
+      "fit": [],
+      "readable": []
+    },
     "surface": {
       "dashed": [
         "surface"
@@ -211,6 +227,7 @@
     },
     "type": {
       "default": [],
+      "inter": [],
       "mono": [],
       "serif": []
     }

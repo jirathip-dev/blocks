@@ -85,8 +85,8 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
         link_row(
             "to-styles",
             "Styles",
-            "four looks, and each part of a style drawn in the one you wear",
-            "4 looks",
+            "five looks, and each part of a style drawn in the one you wear",
+            "5 looks",
             "styles.html",
         ),
         link_row(

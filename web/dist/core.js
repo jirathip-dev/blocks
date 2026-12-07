@@ -125,9 +125,13 @@ var defaultStyle = {
   "--stagger": "40ms"
 };
 var rules = {
-  type: { "default": ':root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}', "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}" },
+  type: { "default": ':root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}', "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}", "inter": ':root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:"cv11";-webkit-font-smoothing:antialiased}:is(h1,h2,h3,.b-screen__title,.st b,.sdh .sdl){font-weight:600;letter-spacing:-.011em}.rt{font-weight:500}' },
   figures: { "default": "", "tabular": ".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:tabular-nums}" },
   page: { "dots": "", "plain": ":root{--dot:transparent}" },
+  current: { "bar": "", "fill": '.sd{--icon:16px}.sdp{border-right-color:transparent}:is(.sdh,.sdf,.sdgr+.sdgr){border-color:transparent}.sdgt{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk{color:var(--fg);font-weight:500}.sdk:hover{background:var(--line)}.sdi{color:var(--mute)}img.sdi{width:var(--icon);height:var(--icon)}.sdk[aria-current=page],.sd[data-side=rail] .sdk.in{box-shadow:none;background:var(--edge);color:var(--fg);font-weight:500}.sdk .tag{border:0;padding:0;background:none;color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk .tag.bad::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--r);vertical-align:1px}.chips{gap:var(--s2);padding:0}.chips button{padding:0 var(--s3);border:0;background:none;color:var(--mute);font-weight:500}.chips button.on,.b-tab.on{box-shadow:none;background:var(--edge);color:var(--fg)}@media (min-width:600px){.sdk{min-height:28px;gap:var(--s2);padding:0 var(--s2);font-size:13px}.sdgr{padding:var(--s1) 0}.sdgr+.sdgr{margin-top:var(--s3)}.sdgt{padding:var(--s1) var(--s2);min-height:0;font-size:12px}.sd[data-side=rail] .sdk .tag{position:static}}' },
+  frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.b-confirm,.st){border-color:transparent;box-shadow:none}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
+  corners: { "one": "", "nested": ":root{--r-row:calc(var(--radius) * 2 / 3);--r-pill:999px}:is(button,a.btn,input,select,.row,.rw,.sdk,.tag){border-radius:var(--r-row)}:is(.chips button,.b-tab,.sdk .tag){border-radius:var(--r-pill)}" },
+  sizes: { "fit": "", "readable": ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}.st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4)}.st b{font-size:calc(1.6 * var(--fs));line-height:1.2;color:var(--fg)}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}.spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}:is(.df,.dff,.dfb){font-size:var(--fs-meta)}@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}:is(label:has(>input[type=checkbox]),label:has(>input[type=radio])){display:inline-flex;align-items:center;min-height:var(--ctl)}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-size:28px;font-weight:600;letter-spacing:-.022em}}" },
   surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
   buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}' },
@@ -517,9 +521,10 @@ __export(code_exports, {
   decode: () => decode,
   encode: () => encode
 });
-var TYPES = ["default", "mono", "serif"];
+var TYPES = ["default", "mono", "serif", "inter"];
 var EASINGS = ["standard", "calm", "bouncy", "spring"];
 var CURVES = 3;
+var KINDS = 3;
 var FIGURES = ["default", "tabular"];
 var PAGES = ["dots", "plain"];
 var SURFACES = ["glass", "dashed", "solid"];
@@ -527,10 +532,14 @@ var FILLS = ["tint", "outline", "solid"];
 var BUTTONS = ["plain", "filled"];
 var MARKS = ["symbols", "text"];
 var SECTIONS = ["title", "quiet"];
+var CURRENTS = ["bar", "fill"];
+var FRAMES = ["line", "fill"];
+var CORNERS = ["one", "nested"];
+var SIZES = ["fit", "readable"];
 var CASES = ["as-is", "lower", "upper"];
 var ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 var STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 6;
+var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 11;
 var MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 var b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var unb64 = (t) => Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -541,7 +550,7 @@ function step(x, axis) {
 }
 function encode(style, scheme = null) {
   const digits = [
-    [TYPES.indexOf(style.type ?? "default"), 3],
+    [TYPES.indexOf(style.type ?? "default") % KINDS, KINDS],
     [step(style.space ?? 1, "space"), 17],
     [step(style.radius ?? 0, "radius"), 17],
     [step(style.motion ?? 1, "motion"), 17],
@@ -553,7 +562,12 @@ function encode(style, scheme = null) {
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
     [FIGURES.indexOf(style.figures ?? "default"), 2],
     [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2],
-    [PAGES.indexOf(style.page ?? "dots"), 2]
+    [PAGES.indexOf(style.page ?? "dots"), 2],
+    [Math.floor(TYPES.indexOf(style.type ?? "default") / KINDS), 2],
+    [CURRENTS.indexOf(style.current ?? "bar"), 2],
+    [FRAMES.indexOf(style.frames ?? "line"), 2],
+    [CORNERS.indexOf(style.corners ?? "one"), 2],
+    [SIZES.indexOf(style.sizes ?? "fit"), 2]
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes = [];
@@ -589,7 +603,7 @@ function labels(bytes) {
   return out;
 }
 function decode(code) {
-  const m = /^([0-9a-z])([0-9a-z]{5})(?:~([A-Za-z0-9_-]+))?(?:\.(.*))?$/.exec(code);
+  const m = /^([0-9a-z])([0-9a-z]{5,6})(?:~([A-Za-z0-9_-]+))?(?:\.(.*))?$/.exec(code);
   if (!m || m[1] === void 0 || m[2] === void 0) throw new Error("not a look code");
   if (m[1] !== "1") throw new Error(`version ${m[1]}: this reader takes 1`);
   const scheme = m[4] ?? null;
@@ -608,16 +622,18 @@ function decode(code) {
     n = Math.floor(n / radix);
     return d;
   };
-  const type = take(TYPES);
+  const kind = digit(KINDS);
   const space = take(STEPS);
   const radius = take(STEPS);
   const motion = take(STEPS);
   const curve = digit(CURVES);
   const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
   const easing = EASINGS[curve + CURVES * digit(2)];
-  if (easing === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
   const page = take(PAGES);
-  const style = { type, space, radius, motion, easing, ...rest, page, labels: {} };
+  const type = TYPES[kind + KINDS * digit(2)];
+  const more = { page, current: take(CURRENTS), frames: take(FRAMES), corners: take(CORNERS), sizes: take(SIZES) };
+  if (easing === void 0 || type === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style = { type, space, radius, motion, easing, ...rest, ...more, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));
@@ -1021,7 +1037,7 @@ function worked(b, r) {
 
 // src/core/built.ts
 var checked = /* @__PURE__ */ Symbol("built");
-var KINDS = Object.keys(hooks);
+var KINDS2 = Object.keys(hooks);
 var LISTS = ["blocks", "rows", "buttons"];
 var DRAWN = ["row", "text", "island"];
 var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
@@ -1056,7 +1072,7 @@ var copy = (v) => isObj(v) ? fill({ ...v }) : v;
 var each = (l) => Array.isArray(l) ? l.map(copy) : l;
 function fill(o) {
   const kind = typeof o["type"] === "string" ? o["type"] : "";
-  if (KINDS.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
+  if (KINDS2.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
   for (const k of LISTS) if (k in o) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r);
   return o;
@@ -10201,7 +10217,7 @@ var defs = {
 // src/core/check.ts
 var LISTS2 = ["blocks", "rows", "buttons"];
 var LINKS = ["url", "href", "link", "open", "src"];
-var KINDS2 = Object.keys(kinds);
+var KINDS3 = Object.keys(kinds);
 var isObj3 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var str2 = (v) => typeof v === "string" ? v : void 0;
 var sorted = (o) => Object.keys(o).sort();
@@ -10290,7 +10306,7 @@ var Walk = class {
       this.ids.set(id, at2);
       if (first !== void 0) this.out.push({ fault: "twice", id, at: [first, at2] });
     } else if (kind === "island" || WORDS.some((w) => isObj3(v[w]))) this.out.push({ fault: "unnamed", kind });
-    const core = KINDS2.includes(kind);
+    const core = KINDS3.includes(kind);
     const fallback3 = isObj3(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
     if ((kind === "island" || this.app.includes(kind) && !core) && !fallback3) this.out.push({ fault: "bare", kind, id: id ?? "" });
     if (core) {
@@ -10350,7 +10366,7 @@ function gets(v, out) {
 }
 function check(screen2, app = []) {
   const w = new Walk(app);
-  for (const kind of app) if (KINDS2.includes(kind)) w.out.push({ fault: "clash", kind });
+  for (const kind of app) if (KINDS3.includes(kind)) w.out.push({ fault: "clash", kind });
   if (isObj3(screen2) && isObj3(screen2["state"])) w.keys.push(...sorted(screen2["state"]));
   w.block(screen2, "", "");
   for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });

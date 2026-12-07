@@ -5,7 +5,7 @@ use blocks::Block;
 fn every_row_puts_declarations_only() {
     for axis in AXES {
         for (value, rows) in axis.values {
-            for row in *rows {
+            for row in rows.iter().filter(|r| r.on != On::Sheet) {
                 let named = row
                     .put
                     .as_bytes()

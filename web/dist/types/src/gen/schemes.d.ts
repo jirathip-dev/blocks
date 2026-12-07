@@ -12,6 +12,7 @@ export declare const rules: {
         default: string;
         mono: string;
         serif: string;
+        inter: string;
     };
     figures: {
         default: string;
@@ -20,6 +21,22 @@ export declare const rules: {
     page: {
         dots: string;
         plain: string;
+    };
+    current: {
+        bar: string;
+        fill: string;
+    };
+    frames: {
+        line: string;
+        fill: string;
+    };
+    corners: {
+        one: string;
+        nested: string;
+    };
+    sizes: {
+        fit: string;
+        readable: string;
     };
     surface: {
         glass: string;
