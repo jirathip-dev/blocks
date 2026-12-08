@@ -51,6 +51,7 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 name = "blocks"
 version = "3.1.1"
 dependencies = [
+ "blocks-macros",
  "schemars",
  "serde",
  "serde_json",
@@ -86,6 +87,15 @@ dependencies = [
  "image",
  "serde_json",
  "unicode-bidi",
+]
+
+[[package]]
+name = "blocks-macros"
+version = "3.1.1"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]

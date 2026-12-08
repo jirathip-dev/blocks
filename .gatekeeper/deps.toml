@@ -4,9 +4,12 @@ growth = 10
 egui = "the desktop renderer's toolkit, in blocks-desktop and blocks-desk only; never in the blocks crate"
 image = "the PNG, JPEG and WebP decoders, for pictures in blocks-desktop only; no other format and no rayon"
 icu_segmenter = "ICU4X's line segmenter with its dictionaries, for Thai word breaks in blocks-desktop only"
+proc-macro2 = "the token types of the FromValues derive, in blocks-macros only; already built for serde_derive"
+quote = "writes the FromValues derive's output, in blocks-macros only; already built for serde_derive"
 schemars = "the JSON Schema behind the schema feature, so codegen only; never in drover's build"
 serde = "the wire types' derive"
 serde_json = "the wire format, serialize and parse"
+syn = "parses the struct the FromValues derive is on, in blocks-macros only; serde_derive's version and features"
 unicode-bidi = "the Unicode bidirectional algorithm, for right-to-left text in blocks-desktop only; no dependencies of its own"
 
 [npm]

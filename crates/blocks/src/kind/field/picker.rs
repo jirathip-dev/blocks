@@ -57,3 +57,20 @@ pub(crate) fn segments(x: &Value) -> Option<Vec<String>> {
     }
     (out.len() <= PickerField::SEGMENTS).then_some(out)
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for PickerField {
+    fn refuses(&self, sent: &Value) -> Option<crate::kind::Misfit> {
+        let options = self.options.as_deref().filter(|o| !o.is_empty())?;
+        let text = crate::kind::sent::text(sent).ok();
+        (!options.iter().any(|o| Some(o) == text.as_ref())).then_some(crate::kind::Misfit::Choice)
+    }
+
+    fn keep(&mut self, sent: &Value) {
+        if self.refuses(sent).is_none() {
+            self.value = crate::kind::sent::text(sent).ok().map(FieldValue::Text);
+        }
+    }
+}
+
+reads!(PickerField: text => [String]);

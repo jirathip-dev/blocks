@@ -27,3 +27,21 @@ impl ToggleField {
         ToggleField::new("ack").label("I agree").value(FieldValue::Flag(true))
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for ToggleField {
+    fn keep(&mut self, sent: &serde_json::Value) {
+        self.value = crate::kind::sent::flag(sent).ok().map(FieldValue::Flag);
+    }
+}
+
+#[cfg(feature = "input")]
+impl crate::kind::FromField<ToggleField> for bool {
+    fn read(sent: &serde_json::Value) -> Result<Self, crate::kind::Misfit> {
+        crate::kind::sent::flag(sent)
+    }
+
+    fn absent() -> Option<Self> {
+        Some(false)
+    }
+}

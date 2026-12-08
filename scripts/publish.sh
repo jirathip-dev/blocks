@@ -30,7 +30,7 @@ else
   npm publish --access public $prov
 fi
 token=
-for c in blocks blocks-cli; do
+for c in blocks-macros blocks blocks-cli; do
   if curl -sfL "https://index.crates.io/$(printf %s "$c" | cut -c1-2)/$(printf %s "$c" | cut -c3-4)/$c" | grep -q "\"vers\":\"$want\""; then
     echo "publish: $c $want is on crates.io already"
   else

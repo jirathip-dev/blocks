@@ -44,3 +44,20 @@ impl TickField {
             .keyboard(Keyboard::Number)
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for TickField {
+    fn nothing(sent: &Value) -> bool {
+        crate::kind::sent::blank(sent) || *sent == Value::Bool(false)
+    }
+
+    fn keep(&mut self, sent: &Value) {
+        let on = *sent != Value::Bool(false);
+        self.on = Some(on);
+        if on {
+            self.value = crate::kind::sent::held(sent);
+        }
+    }
+}
+
+reads!(TickField: numbers, text => [String]);

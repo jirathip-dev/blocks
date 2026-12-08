@@ -271,6 +271,18 @@ mods = ["crate::codegen", "blocks::codegen"]
 may_use = ["expr", "kind", "built", "wire", "patch", "diff", "shelf", "mirror", "theme", "layout", "behave", "tree", "site", "guard", "gesture", "catalog", "model"]
 
 [[layer]]
+name = "input"
+paths = ["crates/blocks/src/input.rs"]
+mods = ["crate::input", "blocks::input"]
+may_use = ["kind"]
+
+[[layer]]
+name = "macros"
+paths = ["crates/blocks-macros/src/**"]
+mods = ["blocks_macros"]
+may_use = ["input"]
+
+[[layer]]
 name = "cli"
 paths = ["crates/blocks-cli/src/**"]
 mods = ["blocks_cli"]

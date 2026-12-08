@@ -81,3 +81,17 @@ impl UploadField {
             .files(vec![photo])
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for UploadField {}
+
+#[cfg(feature = "input")]
+impl crate::kind::FromField<UploadField> for Vec<String> {
+    fn read(sent: &serde_json::Value) -> Result<Self, crate::kind::Misfit> {
+        crate::kind::sent::ids(sent)
+    }
+
+    fn absent() -> Option<Self> {
+        Some(vec![])
+    }
+}

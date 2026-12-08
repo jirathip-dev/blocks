@@ -32,3 +32,12 @@ impl SearchField {
             .placeholder("Search every app")
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for SearchField {
+    fn keep(&mut self, sent: &serde_json::Value) {
+        self.value = crate::kind::sent::text(sent).ok();
+    }
+}
+
+reads!(SearchField: text => [String]);

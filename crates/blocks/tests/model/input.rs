@@ -1,0 +1,280 @@
+#![cfg(feature = "input")]
+
+use blocks::input::Read;
+use blocks::{
+    Action, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit, PickerField, SecretField,
+    SliderField, Sometimes, TextField, TickField, ToggleField, UploadField,
+};
+use serde_json::{json, Value};
+
+#[derive(Debug, PartialEq, FromValues)]
+struct SignUp {
+    #[input(label = "Email", placeholder = "you@example.org")]
+    email: String,
+    #[input(slider(1, 50), label = "Seats")]
+    seats: u32,
+    #[input(label = "Send me updates")]
+    updates: bool,
+    #[input(picker, label = "Plan", options = ["free", "team"])]
+    plan: String,
+    note: Option<String>,
+    #[input(tick, name = "ada-hours", label = "Ada Lovelace")]
+    ada: Option<f64>,
+    #[input(secret)]
+    key: Option<String>,
+    #[input(upload)]
+    files: Vec<String>,
+    age: Option<u8>,
+}
+
+#[derive(Debug, PartialEq, FromValues)]
+struct Settings {
+    #[input(slider(80, 130), label = "Text size", unit = "%")]
+    size: Sometimes<u32>,
+    #[input(label = "Display name")]
+    name: Sometimes<Option<String>>,
+}
+
+fn values(v: Value) -> Fields {
+    serde_json::from_value(v).unwrap()
+}
+
+fn sign_up(v: Value) -> Result<SignUp, Invalid> {
+    SignUp::from_values(&values(v))
+}
+
+fn misfits(no: &Invalid) -> Vec<(String, Misfit)> {
+    no.iter().map(|(n, m)| (n.to_string(), m.clone())).collect()
+}
+
+fn ada() -> SignUp {
+    SignUp {
+        email: "a@b.c".into(),
+        seats: 8,
+        updates: true,
+        plan: "team".into(),
+        note: None,
+        ada: None,
+        key: None,
+        files: vec![],
+        age: None,
+    }
+}
+
+#[test]
+fn fields_are_the_hand_written_form() {
+    let by_hand: Vec<Field> = vec![
+        TextField::new("email")
+            .label("Email")
+            .placeholder("you@example.org")
+            .into(),
+        SliderField::new("seats", 1, 50).label("Seats").into(),
+        ToggleField::new("updates").label("Send me updates").into(),
+        PickerField::new("plan")
+            .label("Plan")
+            .options(vec!["free".to_string(), "team".to_string()])
+            .into(),
+        TextField::new("note").into(),
+        TickField::new("ada-hours").label("Ada Lovelace").into(),
+        SecretField::new("key").into(),
+        UploadField::new("files").into(),
+        TextField::new("age").keyboard(Keyboard::Number).into(),
+    ];
+    assert_eq!(
+        serde_json::to_value(SignUp::fields()).unwrap(),
+        serde_json::to_value(by_hand).unwrap()
+    );
+}
+
+#[test]
+fn every_renderer_reads_to_one_struct() {
+    let sent = [
+        json!({"email": "a@b.c", "seats": 8, "updates": true, "plan": "team", "note": "", "ada-hours": false, "files": []}),
+        json!({"email": "a@b.c", "seats": 8, "updates": true, "plan": "team"}),
+        json!({"email": "a@b.c", "seats": 8.0, "updates": "on", "plan": "team", "note": null, "age": " "}),
+    ];
+    for v in sent {
+        assert_eq!(sign_up(v.clone()), Ok(ada()), "{v}");
+    }
+}
+
+#[test]
+fn a_post_reads_to_the_same_struct() {
+    let post = "_screen=s&_action=save&email=a%40b.c&seats=8&updates=on&plan=team&note=&ada-hours=7.5&age=41";
+    let action = Action::from_form(post).unwrap();
+    let want = SignUp {
+        ada: Some(7.5),
+        age: Some(41),
+        ..ada()
+    };
+    assert_eq!(SignUp::from_values(&action.values), Ok(want));
+    let off = Action::from_form("_screen=s&_action=save&email=a%40b.c&seats=8&plan=team").unwrap();
+    assert_eq!(
+        SignUp::from_values(&off.values),
+        Ok(SignUp {
+            updates: false,
+            ..ada()
+        })
+    );
+}
+
+#[test]
+fn every_value_type_reads_its_own_kinds() {
+    let v = sign_up(json!({
+        "email": "  spaced  ", "seats": "12", "updates": "true", "plan": "free",
+        "note": 7, "ada-hours": "8", "key": "hunter2", "files": ["f1", "f2"], "age": "9"
+    }))
+    .unwrap();
+    assert_eq!(v.email, "  spaced  ");
+    assert_eq!(v.seats, 12);
+    assert_eq!(v.note.as_deref(), Some("7"));
+    assert_eq!(v.ada, Some(8.0));
+    assert_eq!(v.key.as_deref(), Some("hunter2"));
+    assert_eq!(v.files, ["f1", "f2"]);
+    assert_eq!(v.age, Some(9));
+}
+
+fn one<T: FromField<K>, K: blocks::Sends>(sent: Value, field: &K) -> Result<T, Vec<(String, Misfit)>> {
+    let values = values(sent);
+    let mut r = Read::new(&values);
+    r.take::<T, K>("x", field).ok_or_else(|| misfits(&r.invalid()))
+}
+
+#[test]
+fn left_out_null_and_blank() {
+    let text = TextField::new("x");
+    let toggle = ToggleField::new("x");
+    let required = vec![("x".to_string(), Misfit::Required)];
+    for nothing in [json!({}), json!({"x": null}), json!({"x": ""}), json!({"x": "  "})] {
+        assert_eq!(
+            one::<String, _>(nothing.clone(), &text),
+            Err(required.clone()),
+            "{nothing}"
+        );
+        assert_eq!(one::<bool, _>(nothing.clone(), &toggle), Ok(false), "{nothing}");
+        assert_eq!(one::<Option<String>, _>(nothing.clone(), &text), Ok(None), "{nothing}");
+    }
+    for nothing in [json!({"x": null}), json!({"x": ""})] {
+        assert_eq!(
+            one::<Sometimes<Option<String>>, _>(nothing.clone(), &text),
+            Ok(Sometimes::Sent(None))
+        );
+        assert_eq!(
+            one::<Sometimes<String>, _>(nothing.clone(), &text),
+            Err(required.clone())
+        );
+        assert_eq!(one::<Sometimes<bool>, _>(nothing, &toggle), Ok(Sometimes::Sent(false)));
+    }
+    assert_eq!(one::<Sometimes<String>, _>(json!({}), &text), Ok(Sometimes::Unsent));
+    assert_eq!(one::<Sometimes<bool>, _>(json!({}), &toggle), Ok(Sometimes::Unsent));
+    let upload = UploadField::new("x");
+    assert_eq!(one::<Vec<String>, _>(json!({"x": []}), &upload), Ok(vec![]));
+    assert_eq!(
+        one::<Option<String>, _>(json!({"x": false}), &TickField::new("x")),
+        Ok(None)
+    );
+}
+
+#[test]
+fn a_live_form_reads_one_field() {
+    let read = |v: Value| Settings::from_values(&values(v));
+    assert_eq!(
+        read(json!({"size": 110})),
+        Ok(Settings {
+            size: Sometimes::Sent(110),
+            name: Sometimes::Unsent
+        })
+    );
+    assert_eq!(
+        read(json!({"name": ""})),
+        Ok(Settings {
+            size: Sometimes::Unsent,
+            name: Sometimes::Sent(None)
+        })
+    );
+    assert_eq!(
+        read(json!({"name": "Ada"})),
+        Ok(Settings {
+            size: Sometimes::Unsent,
+            name: Sometimes::Sent(Some("Ada".into()))
+        })
+    );
+    assert_eq!(
+        read(json!({"size": ""})).map_err(|e| misfits(&e)),
+        Err(vec![("size".into(), Misfit::Required)])
+    );
+}
+
+#[test]
+fn every_misfit_is_named_in_order() {
+    let no = sign_up(json!({
+        "email": "  ", "seats": "7.5", "updates": 3, "plan": "gold", "ada-hours": "lots",
+        "files": "f1", "age": 300
+    }))
+    .unwrap_err();
+    let want = [
+        ("email", Misfit::Required),
+        ("seats", Misfit::Whole),
+        ("updates", Misfit::Shape),
+        ("plan", Misfit::Choice),
+        ("ada-hours", Misfit::Number),
+        ("files", Misfit::Shape),
+        ("age", Misfit::Range),
+    ];
+    assert_eq!(misfits(&no), want.map(|(n, m)| (n.to_string(), m)));
+    assert_eq!(
+        misfits(&sign_up(json!({"email": "x", "seats": 99, "plan": "free"})).unwrap_err()),
+        [("seats".to_string(), Misfit::Range)]
+    );
+    assert_eq!(
+        no.to_string(),
+        "email: required; seats: not a whole number; updates: not what this field sends; plan: not one of the \
+         options; ada-hours: not a number; files: not what this field sends; age: out of range"
+    );
+}
+
+#[test]
+fn onto_puts_each_finding_on_its_field_and_keeps_what_was_typed() {
+    let sent = json!({"email": "ada", "seats": "7.5", "updates": true, "plan": "gold", "note": "hi", "key": "hunter2", "ada-hours": "6"});
+    let no = sign_up(sent.clone()).unwrap_err().say("email", "That email is taken");
+    let drawn = no.onto(SignUp::fields(), "th");
+    let by_name = |name: &str| drawn.iter().find(|f| f.name() == name).cloned().unwrap();
+    let Field::Text(email) = by_name("email") else { panic!() };
+    assert_eq!(email.value, Some(FieldValue::Text("ada".into())));
+    assert_eq!(email.error.as_deref(), Some("That email is taken"));
+    let Field::Slider(seats) = by_name("seats") else {
+        panic!()
+    };
+    assert_eq!(seats.error.as_deref(), Some("ต้องเป็นจำนวนเต็ม"));
+    assert_eq!(serde_json::to_value(&seats.value).unwrap(), json!(7.5));
+    let Field::Toggle(updates) = by_name("updates") else {
+        panic!()
+    };
+    assert_eq!((updates.value, updates.error), (Some(FieldValue::Flag(true)), None));
+    let Field::Picker(plan) = by_name("plan") else { panic!() };
+    assert_eq!((plan.value, plan.error.as_deref()), (None, Some("ไม่อยู่ในตัวเลือก")));
+    let Field::Tick(tick) = by_name("ada-hours") else {
+        panic!()
+    };
+    assert_eq!((tick.on, tick.value), (Some(true), Some(FieldValue::Text("6".into()))));
+    let Field::Secret(key) = by_name("key") else { panic!() };
+    assert_eq!((key.value, key.error), (None, None));
+    let english = no.onto(SignUp::fields(), "en");
+    assert_eq!(
+        english.iter().find_map(|f| match f {
+            Field::Slider(s) => s.error.clone(),
+            _ => None,
+        }),
+        Some("not a whole number".into())
+    );
+}
+
+#[test]
+fn an_apps_own_finding_reads_like_a_misfit() {
+    let sent = values(json!({"email": "a@b.c"}));
+    let no = Invalid::of(&sent).say("email", "That email is taken");
+    assert_eq!(
+        misfits(&no),
+        [("email".to_string(), Misfit::Other("That email is taken".into()))]
+    );
+}
