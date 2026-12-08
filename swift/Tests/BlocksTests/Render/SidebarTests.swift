@@ -1,12 +1,12 @@
 import Blocks
-import BlocksUI
+@testable import BlocksUI
 import Foundation
 import AppKit
 import SwiftUI
 import XCTest
 
 extension RenderTests {
-    func testASidebarDrawsAnImageIconAndAGlyphIconInTheRailAt1440AndInTheDrawerAt390() throws {
+    func testASidebarDrawsAnImageIconAndAGlyphIconInTheRailAt1440AndInTheTabBarAt390() throws {
         let side = try fixture("sidebar")
         guard case .sidebar(let sample) = side else { return XCTFail("not a sidebar") }
         let image = try XCTUnwrap(sample.groups.first?.links.first?.image)
@@ -31,11 +31,55 @@ extension RenderTests {
             try pixels(rail(links("⚑")), width: 1440, columns: inRail, ink),
             try pixels(rail(links(" ")), width: 1440, columns: inRail, ink), "the glyph draws in the rail")
 
-        XCTAssertEqual(try pixels(rail(links("⚑")), blue), 0, "the drawer is shut at 390")
-        XCTAssertGreaterThanOrEqual(try pixels(drawer(links("⚑")), blue), icon, "the image icon in the open drawer")
-        XCTAssertGreaterThan(try pixels(drawer(links("⚑")), ink), try pixels(drawer(links(" ")), ink), "the glyph in the open drawer")
+        XCTAssertGreaterThanOrEqual(try pixels(rail(links("⚑")), blue), icon, "the image icon in the tab bar at 390")
+        XCTAssertGreaterThan(try pixels(rail(links("⚑")), ink), try pixels(rail(links(" ")), ink), "the glyph in the tab bar")
+        XCTAssertEqual(try pixels(drawer(links("⚑")), blue), try pixels(rail(links("⚑")), blue), "two links leave nothing behind More")
 
         XCTAssertGreaterThanOrEqual(try pixels(rail(side), width: 1440, blue), icon, "the sample's image link in the rail")
-        XCTAssertGreaterThanOrEqual(try pixels(drawer(side), blue), icon, "the sample's image link in the drawer")
+        XCTAssertGreaterThanOrEqual(try pixels(rail(side), blue), icon, "the sample's image link in the tab bar")
+    }
+
+    func testAScreensPinnedSidebarDrawsLabelledAt1440UntilTheUsersOwnPinAndStaysTheBarAt390() throws {
+        guard case .sidebar(let plain) = try fixture("sidebar") else { return XCTFail("not a sidebar") }
+        var asks = plain
+        asks.pinned = true
+        let key = "sidebar:side"
+        UserDefaults.standard.removeObject(forKey: key)
+        defer { UserDefaults.standard.removeObject(forKey: key) }
+        let grounds = [0xff, 0xf6, 0x1f, 0x16]
+        let ink = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in
+            a > 200 && !grounds.contains { n in [r, g, b].allSatisfy { abs(Int($0) - n) < 4 } }
+        }
+        let labels = (64.0 / 1440)...(224.0 / 1440)
+        let wide = { (s: Nav) in try self.pixels(BlocksView(.sidebar(s), source: .core), width: 1440, columns: labels, ink) }
+        let phone = { (s: Nav) in try self.pixels(BlocksView(.sidebar(s), source: .core), ink) }
+
+        let rail = try wide(plain)
+        let pinned = try wide(asks)
+        XCTAssertGreaterThan(pinned, rail + 500, "the screen's pin draws the labels beside the icons")
+        XCTAssertEqual(try phone(asks), try phone(plain), "the phone keeps its bar")
+        UserDefaults.standard.set("0", forKey: key)
+        XCTAssertEqual(try wide(asks), rail, "a stored unpin beats the screen")
+        UserDefaults.standard.set("1", forKey: key)
+        XCTAssertEqual(try wide(plain), pinned, "a stored pin beats its absence")
+    }
+
+    func testThePhoneBarHoldsEveryLinkUpToFiveElseFourAndMoreWhichUnfoldsOnlyTheRest() throws {
+        let side = { (n: Int) in
+            let links = (0..<(n - 1)).map { ##"{"label": "P\##($0)", "href": "#p\##($0)", "icon": "•"}"## }
+            return try self.block(
+                ##"{"type": "sidebar", "id": "side", "label": "main", "groups": [{"links": [\##(links.joined(separator: ","))]}], "footer": [{"label": "Help", "href": "#help", "icon": "?"}]}"##)
+        }
+        for (n, tabs, rest) in [(4, ["P0", "P1", "P2", "Help"], [String]()), (5, ["P0", "P1", "P2", "P3", "Help"], []), (6, ["P0", "P1", "P2", "P3"], ["P4", "Help"]), (9, ["P0", "P1", "P2", "P3"], ["P4", "P5", "P6", "P7", "Help"])] {
+            guard case .sidebar(let s) = try side(n) else { return XCTFail("not a sidebar") }
+            let cut = SidebarBlock.cut(s)
+            XCTAssertEqual(cut.tabs.map(\.label), tabs, "\(n) links")
+            XCTAssertEqual(cut.rest.map(\.label), rest, "\(n) links")
+        }
+        let ink = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in a > 200 && [r, g, b].allSatisfy { $0 < 128 } }
+        let shut = try pixels(BlocksView(try side(9), source: .core), ink)
+        let open = try pixels(BlocksView(try side(9), source: .core).opened(["sidebar:side"]), ink)
+        XCTAssertGreaterThan(open, shut, "More unfolds the links behind it")
+        XCTAssertEqual(try pixels(BlocksView(try side(5), source: .core).opened(["sidebar:side"]), ink), try pixels(BlocksView(try side(5), source: .core), ink), "five links leave nothing behind More")
     }
 }

@@ -28,10 +28,15 @@ fn cases(prefix: &str) -> Vec<(String, Value)> {
 
 fn plot_in(s: &Block) -> &Plot {
     let Block::Screen(s) = s else { panic!("no screen") };
-    let Some(Block::Plot(p)) = s.blocks.as_ref().and_then(|b| b.first()) else {
-        panic!("no plot")
-    };
-    p
+    s.blocks
+        .as_ref()
+        .and_then(|b| b.first())
+        .and_then(Block::plot)
+        .expect("no plot")
+}
+
+fn chart(p: Plot) -> Block {
+    Block::Chart(Box::new(p.into()))
 }
 
 fn trace(name: &str, x: &[f64], y: &[f64]) -> Trace {
@@ -107,7 +112,7 @@ fn live() -> Plot {
 
 fn stream() -> Stream {
     let mut plot = live();
-    let start = screen(vec![Block::Plot(Box::new(plot.clone()))]);
+    let start = screen(vec![chart(plot.clone())]);
     let (mut best, mut sample) = (0.0_f64, 0_u32);
     record("/live", start, 360, |n| {
         while sample * 3 <= u32::from(n) * 4 && sample < 480 {
@@ -123,7 +128,7 @@ fn stream() -> Stream {
             }
             sample += 1;
         }
-        screen(vec![Block::Plot(Box::new(plot.clone()))])
+        screen(vec![chart(plot.clone())])
     })
 }
 
@@ -186,9 +191,9 @@ fn diff_writes_a_merge_of_series_when_a_series_is_renamed_or_a_point_edited() {
     let renamed = Plot::new("P", vec![trace("B", &[0.0, 1.0], &[1.0, 2.0])]).id("p");
     let edited = Plot::new("P", vec![trace("A", &[0.0, 1.0], &[1.0, 3.0])]).id("p");
     let grown = Plot::new("P", vec![trace("A", &[1.0, 2.0], &[2.0, 4.0])]).id("p");
-    let was = screen(vec![Block::Plot(Box::new(a))]);
+    let was = screen(vec![chart(a)]);
     for (to, points) in [(renamed, false), (edited, false), (grown, true)] {
-        let ops = diff(&was, &screen(vec![Block::Plot(Box::new(to))]));
+        let ops = diff(&was, &screen(vec![chart(to)]));
         assert_eq!(
             ops.iter().any(|o| matches!(o, Op::Points { drop: Some(1), .. })),
             points,
@@ -263,7 +268,7 @@ fn unfit_names_each_plot_that_cannot_be_sent() {
     ] {
         let why = plot.unfit().unwrap_or_default();
         assert!(why.contains(says), "{why}");
-        let faults = Built::of(&Screen::new().id("s").blocks(vec![Block::Plot(Box::new(plot))])).check(&[]);
+        let faults = Built::of(&Screen::new().id("s").blocks(vec![chart(plot)])).check(&[]);
         assert!(!faults.is_empty(), "{says}");
     }
     assert!(p(vec![a()]).unfit().is_none());
@@ -283,7 +288,7 @@ fn an_older_client_reads_the_title_and_each_lines_latest_value() {
         unit: Some("kg".into()),
         ..PlotAxis::default()
     });
-    let built = Built::of(&Screen::new().id("s").blocks(vec![Block::Plot(Box::new(p))]));
+    let built = Built::of(&Screen::new().id("s").blocks(vec![chart(p)]));
     let fb = &built.value()["blocks"][0]["fallback"];
     assert_eq!(fb["title"], "Set 3");
     assert_eq!(fb["subtitle"], "Force 30.9 kg, Set 2 0.2 kg");

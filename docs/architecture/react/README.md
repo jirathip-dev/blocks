@@ -7,7 +7,7 @@ stylesheet) and a React adapter that draws each kind as a real React component, 
 same-markup test. Hosting the HTML renderer inside React was built and measured, then rejected. check is a TS port.
 Slices: seven, about 1,400 counted lines: core entry, builders, check, scoped CSS, adapter frame, 9 kinds, 3 kinds.
 Answered (q2271): 13 kinds now, the other 14 as fallbacks in one later issue; the cap stays at 19,000 (#120), with
-one more raise sized by `drover cap` before R5, which starts counting `web/react/`; one package `@jirathip-dev/blocks`
+one more raise sized by the cap count before R5, which starts counting `web/react/`; one package `@jirathip-dev/blocks`
 with the `/react` path; react-dom, @types/react and @types/react-dom approved as dev-only tools.
 
 ## Read in this order
@@ -15,7 +15,7 @@ with the `/react` path; react-dom, @types/react and @types/react-dom approved as
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: a client app route end to end (screen, loader, view, actions, island, brand, test), and a second adapter |
-| `adr.md` | the question, the two modes, the options, the decision in ten parts, consequences, open questions, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, the two modes, the options, the decision in ten parts, consequences, open questions, hot files, the `arch.toml` lines |
 | `shapes.md` | the layout, the data shapes: builders, `Built`, `Fault`, the view's props, islands, the look, the adapter's boot |
 | `boundaries.md` | which module may call which and what enforces it, the adapter contract with its conformance fixtures, two statecharts |
 | `measured.md` | the spike of both ways to draw in React with its numbers, and json-render and A2UI as tried: what ran, what blocks takes as its own |
@@ -24,7 +24,7 @@ with the `/react` path; react-dom, @types/react and @types/react-dom approved as
 
 | | Mode A, server-driven | Mode B, client-built |
 |---|---|---|
-| Who | drover, cooee | the client app |
+| Who | the two server apps | the client app |
 | The screen is built by | a Rust server, with the kinds' `new` and setters | TS builders in a route loader |
 | It changes by | row ops over the device stream | the loader running again: a new screen |
 | Drawn by | the HTML shell, SwiftUI, the static site | the React adapter |
@@ -36,7 +36,7 @@ The screen is data in both: a tree of typed blocks that is checked, then drawn.
 ## The slices, in order
 
 Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414). The cap is 19,000 (#120); the seven slices
-need about 1,400, and one more raise, sized by `drover cap`, lands before R5 (q2271). R2's move of `codegen.rs` into
+need about 1,400, and one more raise, sized by the cap count, lands before R5 (q2271). R2's move of `codegen.rs` into
 the `codegen/` folder is one slice shared with #79's G1, filed once.
 
 | | Slice | Builds | Counted lines | After |

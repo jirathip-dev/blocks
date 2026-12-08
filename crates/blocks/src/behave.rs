@@ -71,7 +71,7 @@ pub fn lit(_field: &Value, held: &Value) -> Lit {
     }
 }
 
-/// The screen's start state: its `state`, each field's `value` and each chips' first `selected`.
+/// The screen's start state: its `state`, each field's `value` and each named choice's first `selected`.
 pub fn start(screen: &Built) -> State {
     start_of(screen.value())
 }
@@ -104,8 +104,11 @@ fn seed(b: &Value, s: &mut State) {
         let held = f.get("value").or_else(|| f.get("files")).or(one.as_ref()).or(low);
         s.insert(name.into(), lit(f, held.unwrap_or(&Value::Null)));
     }
-    if let (Some("chips"), Some(Value::String(name))) = (o.get("type").and_then(Value::as_str), o.get("name")) {
-        let first = o.get("selected").and_then(Value::as_array).and_then(|a| a.first());
+    if let (Some("chips" | "choice"), Some(Value::String(name))) =
+        (o.get("type").and_then(Value::as_str), o.get("name"))
+    {
+        let sel = o.get("selected");
+        let first = sel.and_then(Value::as_array).map_or(sel, |a| a.first());
         s.insert(
             name.clone(),
             first

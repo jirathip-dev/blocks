@@ -1,0 +1,1 @@
+.as-gauge{display:block;aspect-ratio:1;border-radius:100%;background:conic-gradient(var(--l) calc(var(--fraction,0) * 1turn),var(--line) 0);mask:radial-gradient(farthest-side,transparent calc(100% - var(--gw,var(--s2)) - 1px),var(--fg) calc(100% - var(--gw,var(--s2))))}

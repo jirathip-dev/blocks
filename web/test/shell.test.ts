@@ -85,9 +85,9 @@ test("a two-tab layout draws its tabs, opens the first tab's key on one stream a
   const tabs = all(root).filter((e) => e.classList.contains("b-tab"));
   deepStrictEqual(tabs.map((t) => t.textContent), ["Queue", "Done", "menu"]);
   strictEqual(sources.length, 1);
-  strictEqual(sources[0].url, "http://app.test/core/stream?v=2");
+  strictEqual(sources[0].url, "http://app.test/core/stream?v=3");
   answers.push({ status: 200, body: { keys: [{ k: "/screens/queue", rev: 3, screen: queue }] } });
-  sources[0].emit("hello", { v: 1, sid: "s1", epoch: "e1", keys: 16 });
+  sources[0].emit("hello", { v: 2, sid: "s1", epoch: "e1", keys: 16 });
   await tick();
   deepStrictEqual(posts[0], { url: "http://app.test/core/stream/s1", body: { open: [{ k: "/screens/queue" }], close: [] } });
   strictEqual(find(byId(root, "r1"), (x) => x.classList.contains("b-row__title"))?.textContent, "first");
@@ -286,15 +286,15 @@ const backOf = (e) => find(e, (x) => x.classList.contains("b-back"));
 
 test("a screen three deep draws its trail: earlier screens are links, the current one is the page, and back names the screen before", () => {
   const root = fresh();
-  chain(["Queue", "Fleets", "cooee", "rev"]);
+  chain(["Queue", "Fleets", "parrot", "rev"]);
   const shell = mount({ root, layout, url });
   strictEqual(trailOf(root), undefined);
   strictEqual(backOf(root), undefined);
   deep(root, 3);
   const nav = trailOf(root);
   const items = crumbs(nav);
-  deepStrictEqual(items.map((e) => [e.tagName, e.textContent, e.getAttribute("aria-current")]), [["A", "Queue", null], ["A", "Fleets", null], ["A", "cooee", null], ["SPAN", "rev", "page"]]);
-  strictEqual(backOf(nav).textContent, "‹ cooee");
+  deepStrictEqual(items.map((e) => [e.tagName, e.textContent, e.getAttribute("aria-current")]), [["A", "Queue", null], ["A", "Fleets", null], ["A", "parrot", null], ["SPAN", "rev", "page"]]);
+  strictEqual(backOf(nav).textContent, "‹ parrot");
   items[1].onclick({ preventDefault() {} });
   ok(byId(root, "next1"));
   deepStrictEqual(crumbs(trailOf(root)).map((e) => e.textContent), ["Queue", "Fleets"]);
@@ -306,23 +306,23 @@ test("a screen three deep draws its trail: earlier screens are links, the curren
 
 test("six deep, the trail keeps the first, a menu of the hidden screens and the last two; a long title ends in … and keeps its full name", () => {
   const root = fresh();
-  chain(["Queue", "Fleets", "cooee", "roles", "herdsman-staging-mirror-west", "accounts"]);
+  chain(["Queue", "Fleets", "parrot", "roles", "shepherd-staging-mirror-west", "accounts"]);
   const shell = mount({ root, layout, url });
   deep(root, 5);
   const items = crumbs(trailOf(root));
-  deepStrictEqual(items.map((e) => e.textContent), ["Queue", "…", "herdsman-staging-mi…", "accounts"]);
-  deepStrictEqual([items[2].getAttribute("aria-label"), items[0].getAttribute("aria-label")], ["herdsman-staging-mirror-west", null]);
-  strictEqual(backOf(root).textContent, "‹ herdsman-staging-mirror-west");
+  deepStrictEqual(items.map((e) => e.textContent), ["Queue", "…", "shepherd-staging-mi…", "accounts"]);
+  deepStrictEqual([items[2].getAttribute("aria-label"), items[0].getAttribute("aria-label")], ["shepherd-staging-mirror-west", null]);
+  strictEqual(backOf(root).textContent, "‹ shepherd-staging-mirror-west");
   const more = items[1];
   const menu = find(more.parentNode, (x) => x.getAttribute("role") === "menu");
   deepStrictEqual([more.getAttribute("aria-label"), more.getAttribute("aria-expanded"), menu.hidden], ["3 more screens", "false", true]);
   more.onclick();
   deepStrictEqual([more.getAttribute("aria-expanded"), menu.hidden], ["true", false]);
   const hidden = menu.children;
-  deepStrictEqual(hidden.map((a) => [a.textContent, a.getAttribute("role")]), [["Fleets", "menuitem"], ["cooee", "menuitem"], ["roles", "menuitem"]]);
+  deepStrictEqual(hidden.map((a) => [a.textContent, a.getAttribute("role")]), [["Fleets", "menuitem"], ["parrot", "menuitem"], ["roles", "menuitem"]]);
   hidden[1].onclick({ preventDefault() {} });
   ok(byId(root, "next2"));
-  deepStrictEqual(crumbs(trailOf(root)).map((e) => e.textContent), ["Queue", "Fleets", "cooee"]);
+  deepStrictEqual(crumbs(trailOf(root)).map((e) => e.textContent), ["Queue", "Fleets", "parrot"]);
   shell.close();
 });
 
@@ -342,5 +342,22 @@ test("in a sheet there is no trail and back names the screen before; the look sh
   find(root, (x) => x.classList.contains("b-menu")).onclick();
   find(sheet, (x) => x.classList.contains("rt") && x.textContent === "look").parentNode.parentNode.onclick();
   strictEqual(backOf(sheet).textContent, "‹ menu");
+  shell.close();
+});
+
+test("a screen's sidebar folds the shell's menu into its More: the menu-placed screens and the look picker, so More shows even with few links", () => {
+  const root = fresh();
+  const side = { type: "sidebar", id: "side", label: "main", groups: [{ links: [{ label: "Home", href: "#home", icon: "⌂", current: true }, { label: "Inbox", href: "#inbox", icon: "✉" }] }] };
+  kept.set("b:core/screens/queue", JSON.stringify({ ...queue, blocks: [side, ...queue.blocks] }));
+  const shell = mount({ root, layout, url });
+  const bar = find(root, (x) => x.classList.contains("sdtb"));
+  deepStrictEqual(all(bar).filter((x) => x.classList.contains("sdk")).map((x) => x.title), ["Home", "Inbox", "More"]);
+  const more = find(bar, (x) => x.getAttribute("aria-label") === "More");
+  more.listeners.filter(([t]) => t === "click").forEach(([, f]) => f());
+  const sheet0 = find(root, (x) => x.tagName === "DIALOG");
+  deepStrictEqual([sheet0.getAttribute("aria-label"), all(sheet0).filter((x) => x.classList.contains("rt")).map((x) => x.textContent)], ["More", ["About", "look"]], "the real sheet kind lists the shell's menu rows");
+  find(sheet0, (x) => x.classList.contains("rt") && x.textContent === "look").parentNode.parentNode.onclick();
+  const sheet = find(root, (x) => x.classList.contains("b-sheet"));
+  ok(!sheet.hidden && find(sheet, (x) => x.textContent === "look"), "the look row opens the shell's look sheet");
   shell.close();
 });

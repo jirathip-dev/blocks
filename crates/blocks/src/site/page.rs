@@ -15,11 +15,19 @@ pub struct Head<'a> {
     pub lang: &'a str,
 }
 
-/// Where the live renderer and the stream are (empty: none), and the looks its switcher and look sheet offer by name.
+/// Where the live renderer and the stream are (empty: none), the looks its switcher and look sheet offer by name, and the sync point the screen was drawn at.
 pub struct Live<'a> {
     pub js: &'a str,
     pub stream: &'a str,
     pub looks: &'a [(&'a str, &'a Look)],
+    pub drawn: Option<Drawn<'a>>,
+}
+
+/// The stream's epoch and the key's rev a page's screen was drawn at, and the CSS that screen needs inlined (empty: none): the stream opens holding it, and the module loads after the first frame, with the stylesheets when the CSS is inlined.
+pub struct Drawn<'a> {
+    pub epoch: &'a str,
+    pub rev: u64,
+    pub critical: &'a str,
 }
 
 /// The schemes for both modes and the style a page wears, as CSS variables in its head.
@@ -65,13 +73,7 @@ pub fn page(screen: &Built, site: &Site<'_>) -> String {
     };
     meta("name", "twitter:card", card);
     out.push_str(&format!("<link rel=\"canonical\" href=\"{}\">", esc(h.canonical)));
-    out.push_str(&format!(
-        "<style>{}</style>",
-        css(&site.look.schemes, &site.look.style).replace('<', "\\3c ")
-    ));
-    for href in site.css {
-        out.push_str(&format!("<link rel=\"stylesheet\" href=\"{}\">", esc(href)));
-    }
+    out.push_str(&style(site));
     out.push_str(&format!("</head><body><main>{}</main>{}", w.out, w.forms));
     if let Some(l) = &site.live {
         let json = serde_json::to_string(screen.value())
@@ -82,15 +84,54 @@ pub fn page(screen: &Built, site: &Site<'_>) -> String {
             .iter()
             .map(|(n, s)| ((*n).to_string(), serde_json::to_value(s).unwrap_or_default()))
             .collect();
+        let (drawn, module) = l.drawn.as_ref().map_or_else(
+            || (String::new(), format!("<script type=\"module\" src=\"{}\"></script>", esc(l.js))),
+            |d| {
+                let js = serde_json::to_string(l.js).unwrap_or_default().replace('<', "\\u003c");
+                let load = format!("import(new URL({js}, document.baseURI).href)");
+                let load = if d.critical.is_empty() {
+                    load
+                } else {
+                    let hrefs = serde_json::to_string(site.css).unwrap_or_default().replace('<', "\\u003c");
+                    format!("{{ for (const href of {hrefs}) document.head.append(Object.assign(document.createElement(\"link\"), {{ rel: \"stylesheet\", href }})); {load}; }}")
+                };
+                (
+                    format!(" data-epoch=\"{}\" data-rev=\"{}\"", esc(d.epoch), d.rev),
+                    format!("<script type=\"module\">requestAnimationFrame(() => {load})</script>"),
+                )
+            },
+        );
         out.push_str(&format!(
-            "<script type=\"application/vnd.blocks+json\" id=\"blocks-screen\" data-stream=\"{}\" data-action=\"{}\" data-looks=\"{}\">{json}</script><script type=\"module\" src=\"{}\"></script>",
+            "<script type=\"application/vnd.blocks+json\" id=\"blocks-screen\" data-stream=\"{}\"{drawn} data-action=\"{}\" data-looks=\"{}\">{json}</script>{module}",
             esc(l.stream),
             esc(site.action),
             esc(&Value::Object(looks).to_string()),
-            esc(l.js)
         ));
     }
     out + "</body></html>"
+}
+
+fn style(site: &Site<'_>) -> String {
+    let critical = site
+        .live
+        .as_ref()
+        .and_then(|l| l.drawn.as_ref())
+        .map_or("", |d| d.critical);
+    let links: String = site
+        .css
+        .iter()
+        .map(|href| format!("<link rel=\"stylesheet\" href=\"{}\">", esc(href)))
+        .collect();
+    let links = if critical.is_empty() {
+        links
+    } else {
+        format!("<noscript>{links}</noscript>")
+    };
+    format!(
+        "<style>{}{}</style>{links}",
+        css(&site.look.schemes, &site.look.style).replace('<', "\\3c "),
+        critical.replace('<', "\\3c ")
+    )
 }
 
 /// One built block as the elements `page` writes for it, then the forms its actions post.

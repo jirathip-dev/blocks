@@ -1,0 +1,6 @@
+{
+  "type": "button",
+  "id": "go",
+  "label": "שלח עכשיו",
+  "action": "go"
+}

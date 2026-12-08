@@ -22,7 +22,7 @@ wire! {
 pub enum Word { Reorder, Move, Stretch, Edit, Draw, Remove }
 ```
 
-`{"action": "order", "name": "accounts"}` is the JSON a `list`'s `reorder` has today, so cooee's screens read
+`{"action": "order", "name": "accounts"}` is the JSON a `list`'s `reorder` has today, so the chat app's screens read
 unchanged. A field left out means the gesture is not allowed. An item with `fixed: true` takes none.
 
 | Word | What the user does | The result under `name` | Taken by |

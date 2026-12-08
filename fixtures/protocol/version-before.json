@@ -1,10 +1,10 @@
 {
-  "why": "a client at 2 reads a server at 1: the stream runs at 1",
-  "v": 2,
+  "why": "a client at 3 reads a server at 2: the stream runs at 2",
+  "v": 3,
   "steps": [
     {
       "hello": {
-        "v": 1,
+        "v": 2,
         "sid": "s1",
         "epoch": "e1",
         "keys": 16

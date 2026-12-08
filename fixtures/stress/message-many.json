@@ -13,7 +13,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -27,7 +27,7 @@
       "id": "chat-b-2",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-3",
@@ -41,7 +41,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -55,7 +55,7 @@
       "id": "chat-b-5",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-6",
@@ -69,7 +69,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -83,7 +83,7 @@
       "id": "chat-b-8",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-9",
@@ -97,7 +97,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -111,7 +111,7 @@
       "id": "chat-b-11",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-12",
@@ -125,7 +125,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -139,7 +139,7 @@
       "id": "chat-b-14",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-15",
@@ -153,7 +153,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -167,7 +167,7 @@
       "id": "chat-b-17",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-18",
@@ -181,7 +181,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -195,7 +195,7 @@
       "id": "chat-b-20",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-21",
@@ -209,7 +209,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -223,7 +223,7 @@
       "id": "chat-b-23",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-24",
@@ -237,7 +237,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -251,7 +251,7 @@
       "id": "chat-b-26",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-27",
@@ -265,7 +265,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -279,7 +279,7 @@
       "id": "chat-b-29",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-30",
@@ -293,7 +293,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -307,7 +307,7 @@
       "id": "chat-b-32",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-33",
@@ -321,7 +321,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -335,7 +335,7 @@
       "id": "chat-b-35",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-36",
@@ -349,7 +349,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -363,7 +363,7 @@
       "id": "chat-b-38",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-39",
@@ -377,7 +377,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -391,7 +391,7 @@
       "id": "chat-b-41",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-42",
@@ -405,7 +405,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -419,7 +419,7 @@
       "id": "chat-b-44",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-45",
@@ -433,7 +433,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -447,7 +447,7 @@
       "id": "chat-b-47",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-48",
@@ -461,7 +461,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -475,7 +475,7 @@
       "id": "chat-b-50",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-51",
@@ -489,7 +489,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -503,7 +503,7 @@
       "id": "chat-b-53",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-54",
@@ -517,7 +517,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -531,7 +531,7 @@
       "id": "chat-b-56",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-57",
@@ -545,7 +545,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -559,7 +559,7 @@
       "id": "chat-b-59",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-60",
@@ -573,7 +573,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -587,7 +587,7 @@
       "id": "chat-b-62",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-63",
@@ -601,7 +601,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -615,7 +615,7 @@
       "id": "chat-b-65",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-66",
@@ -629,7 +629,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -643,7 +643,7 @@
       "id": "chat-b-68",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-69",
@@ -657,7 +657,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -671,7 +671,7 @@
       "id": "chat-b-71",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-72",
@@ -685,7 +685,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -699,7 +699,7 @@
       "id": "chat-b-74",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-75",
@@ -713,7 +713,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -727,7 +727,7 @@
       "id": "chat-b-77",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-78",
@@ -741,7 +741,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -755,7 +755,7 @@
       "id": "chat-b-80",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-81",
@@ -769,7 +769,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -783,7 +783,7 @@
       "id": "chat-b-83",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-84",
@@ -797,7 +797,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -811,7 +811,7 @@
       "id": "chat-b-86",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-87",
@@ -825,7 +825,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -839,7 +839,7 @@
       "id": "chat-b-89",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-90",
@@ -853,7 +853,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -867,7 +867,7 @@
       "id": "chat-b-92",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-93",
@@ -881,7 +881,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -895,7 +895,7 @@
       "id": "chat-b-95",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-96",
@@ -909,7 +909,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -923,7 +923,7 @@
       "id": "chat-b-98",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-99",
@@ -937,7 +937,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -951,7 +951,7 @@
       "id": "chat-b-101",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-102",
@@ -965,7 +965,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -979,7 +979,7 @@
       "id": "chat-b-104",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-105",
@@ -993,7 +993,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1007,7 +1007,7 @@
       "id": "chat-b-107",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-108",
@@ -1021,7 +1021,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1035,7 +1035,7 @@
       "id": "chat-b-110",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-111",
@@ -1049,7 +1049,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1063,7 +1063,7 @@
       "id": "chat-b-113",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-114",
@@ -1077,7 +1077,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1091,7 +1091,7 @@
       "id": "chat-b-116",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-117",
@@ -1105,7 +1105,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1119,7 +1119,7 @@
       "id": "chat-b-119",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-120",
@@ -1133,7 +1133,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1147,7 +1147,7 @@
       "id": "chat-b-122",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-123",
@@ -1161,7 +1161,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1175,7 +1175,7 @@
       "id": "chat-b-125",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-126",
@@ -1189,7 +1189,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1203,7 +1203,7 @@
       "id": "chat-b-128",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-129",
@@ -1217,7 +1217,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1231,7 +1231,7 @@
       "id": "chat-b-131",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-132",
@@ -1245,7 +1245,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1259,7 +1259,7 @@
       "id": "chat-b-134",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-135",
@@ -1273,7 +1273,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1287,7 +1287,7 @@
       "id": "chat-b-137",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-138",
@@ -1301,7 +1301,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1315,7 +1315,7 @@
       "id": "chat-b-140",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-141",
@@ -1329,7 +1329,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1343,7 +1343,7 @@
       "id": "chat-b-143",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-144",
@@ -1357,7 +1357,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1371,7 +1371,7 @@
       "id": "chat-b-146",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-147",
@@ -1385,7 +1385,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1399,7 +1399,7 @@
       "id": "chat-b-149",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-150",
@@ -1413,7 +1413,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1427,7 +1427,7 @@
       "id": "chat-b-152",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-153",
@@ -1441,7 +1441,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1455,7 +1455,7 @@
       "id": "chat-b-155",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-156",
@@ -1469,7 +1469,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1483,7 +1483,7 @@
       "id": "chat-b-158",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-159",
@@ -1497,7 +1497,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1511,7 +1511,7 @@
       "id": "chat-b-161",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-162",
@@ -1525,7 +1525,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1539,7 +1539,7 @@
       "id": "chat-b-164",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-165",
@@ -1553,7 +1553,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1567,7 +1567,7 @@
       "id": "chat-b-167",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-168",
@@ -1581,7 +1581,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1595,7 +1595,7 @@
       "id": "chat-b-170",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-171",
@@ -1609,7 +1609,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1623,7 +1623,7 @@
       "id": "chat-b-173",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-174",
@@ -1637,7 +1637,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1651,7 +1651,7 @@
       "id": "chat-b-176",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-177",
@@ -1665,7 +1665,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1679,7 +1679,7 @@
       "id": "chat-b-179",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-180",
@@ -1693,7 +1693,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1707,7 +1707,7 @@
       "id": "chat-b-182",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-183",
@@ -1721,7 +1721,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1735,7 +1735,7 @@
       "id": "chat-b-185",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-186",
@@ -1749,7 +1749,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1763,7 +1763,7 @@
       "id": "chat-b-188",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-189",
@@ -1777,7 +1777,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1791,7 +1791,7 @@
       "id": "chat-b-191",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-192",
@@ -1805,7 +1805,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1819,7 +1819,7 @@
       "id": "chat-b-194",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-195",
@@ -1833,7 +1833,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",
@@ -1847,7 +1847,7 @@
       "id": "chat-b-197",
       "parts": [],
       "streaming": true,
-      "type": "prose"
+      "type": "text"
     },
     {
       "id": "chat-a-198",
@@ -1861,7 +1861,7 @@
           ]
         }
       ],
-      "type": "prose"
+      "type": "text"
     },
     {
       "body": "use std::fmt;",

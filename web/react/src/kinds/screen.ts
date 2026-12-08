@@ -18,10 +18,11 @@ export function screen({ b, hooks }: V<Screen>) {
   const attrs = { ...hooks, "data-id": String(b.id) };
   const bs = b.blocks ?? [];
   const split = columns(b);
+  const cls = b.narrow ? "scr narrow" : "scr";
   if (split)
     return h(
       "div",
-      "scr split",
+      `${cls} split`,
       attrs,
       head,
       h(
@@ -32,9 +33,9 @@ export function screen({ b, hooks }: V<Screen>) {
         h("aside", "scr-side", { "aria-label": split[1].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids(split[1])),
       ),
     );
-  if (!b.focus) return h("div", "scr", attrs, head, ...kids(bs));
+  if (!b.focus) return h("div", cls, attrs, head, ...kids(bs));
   const kept = bs.filter(stays);
   const at = kept.findIndex((x) => x.type === "composer");
   const cut = at < 0 ? kept.length : at;
-  return h("div", "scr", attrs, ...kids(kept.slice(0, cut)), h("div", "msgs", null, head, ...kids(bs.filter((x) => !stays(x)))), ...kids(kept.slice(cut)));
+  return h("div", cls, attrs, ...kids(kept.slice(0, cut)), h("div", "msgs", null, head, ...kids(bs.filter((x) => !stays(x)))), ...kids(kept.slice(cut)));
 }

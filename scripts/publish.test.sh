@@ -8,14 +8,14 @@ cat > "$t/bin/npm" <<'NPM'
 #!/bin/sh
 case "$*" in
 "view @jirathip-dev/blocks@"*" version") cat "$FAKE/npm-has" 2>/dev/null || { echo "npm error code E404" >&2; exit 1; } ;;
-"publish --access public") echo "npm $*" >> "$FAKE/calls" ;;
+"publish --access public" | "publish --access public --provenance") echo "npm $*" >> "$FAKE/calls" ;;
 *) echo "fake npm: $*" >&2; exit 1 ;;
 esac
 NPM
 cat > "$t/bin/cargo" <<'CARGO'
 #!/bin/sh
 case "$*" in
-"publish -p blocks --locked" | "publish -p blocks-cli --locked") echo "cargo $*" >> "$FAKE/calls" ;;
+"publish -p blocks --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
 *) echo "fake cargo: $*" >&2; exit 1 ;;
 esac
 CARGO
@@ -24,6 +24,7 @@ cat > "$t/bin/curl" <<'CURL'
 case "$*" in
 "-sfL https://index.crates.io/bl/oc/blocks") cat "$FAKE/crate-blocks" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks-cli") cat "$FAKE/crate-blocks-cli" 2>/dev/null || exit 22 ;;
+"-sf -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; echo '{"token":"cio-short"}' ;;
 *) echo "fake curl: $*" >&2; exit 1 ;;
 esac
 CURL
@@ -32,23 +33,36 @@ run() {
   rm -f "$t/calls"
   printf '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "%s"\nedition = "2021"\n\n[workspace.lints.rust]\nversion = "9.9.9"\n' "$2" > "$t/Cargo.toml"
   printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n  "type": "module"\n}\n' "$3" > "$t/package.json"
-  (cd "$t" && FAKE="$t" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
+  (cd "$t" && FAKE="$t" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" CI_PROJECT_VISIBILITY="$vis" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
 }
+vis=
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
 rm -f "$t/npm-has" "$t/crate-blocks" "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a fresh v3.2 failed"
 want='npm publish --access public
-cargo publish -p blocks --locked
-cargo publish -p blocks-cli --locked'
+exchange
+cargo publish -p blocks --locked --token cio-short
+cargo publish -p blocks-cli --locked --token cio-short'
 test "$(cat "$t/calls")" = "$want" || fail "fresh v3.2 published: $(cat "$t/calls" 2>/dev/null)"
+vis=private
+run v3.2 3.2.0 3.2.0 || fail "a private project's v3.2 failed"
+test "$(cat "$t/calls")" = "$want" || fail "a private project published: $(cat "$t/calls" 2>/dev/null)"
+vis=public
+run v3.2 3.2.0 3.2.0 || fail "a public project's v3.2 failed"
+test "$(head -1 "$t/calls")" = "npm publish --access public --provenance" || fail "a public project published: $(cat "$t/calls" 2>/dev/null)"
+vis=
 run v2.10 2.10.0 2.10.0 || fail "v2.10 is 2.10.0"
 printf '3.2.0\n' > "$t/npm-has"
 printf '{"name":"blocks","vers":"3.1.0"}\n{"name":"blocks","vers":"3.2.0"}\n' > "$t/crate-blocks"
 printf '{"name":"blocks-cli","vers":"3.1.0"}\n' > "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a partial publish failed"
-test "$(cat "$t/calls")" = "cargo publish -p blocks-cli --locked" || fail "partial publish: $(cat "$t/calls" 2>/dev/null)"
+test "$(cat "$t/calls")" = "exchange
+cargo publish -p blocks-cli --locked --token cio-short" || fail "partial publish: $(cat "$t/calls" 2>/dev/null)"
 grep -qx 'publish: @jirathip-dev/blocks@3.2.0 is on npm already' "$t/out.log" || fail "no npm no-op line"
 grep -qx 'publish: blocks 3.2.0 is on crates.io already' "$t/out.log" || fail "no crates.io no-op line"
+if ID= run v3.2 3.2.0 3.2.0; then fail "a crate published with no ID token"; fi
+test ! -e "$t/calls" || fail "no ID token still called: $(cat "$t/calls")"
+grep -qx 'publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job' "$t/err.log" || fail "no ID-token line"
 printf '{"name":"blocks-cli","vers":"3.2.0"}\n' > "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "an already-published v3.2 failed"
 test ! -e "$t/calls" || fail "an already-published v3.2 published: $(cat "$t/calls")"

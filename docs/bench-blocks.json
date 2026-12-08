@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-19",
+  "date": "2026-12-07",
   "runs": 10,
   "updates_for_memory": 1000,
   "machine": {
@@ -8,35 +8,50 @@
     "memory_gb": 32,
     "os": "Darwin 27.2.0"
   },
+  "profiles": {
+    "desktop": {
+      "engine": "webkit",
+      "cpu_slowdown": 1,
+      "network": "loopback, unthrottled"
+    },
+    "phone": {
+      "engine": "chromium",
+      "cpu_slowdown": 4,
+      "network": "Slow 4G",
+      "rtt_ms": 150,
+      "down_kbps": 1600,
+      "up_kbps": 750
+    }
+  },
   "results": {
     "first_paint_cold_ms": {
-      "median": 20.5,
-      "min": 18,
-      "max": 24,
+      "median": 40,
+      "min": 32,
+      "max": 82,
       "runs": 10
     },
     "first_paint_warm_ms": {
-      "median": 11.5,
-      "min": 8,
-      "max": 18,
+      "median": 18.5,
+      "min": 14,
+      "max": 27,
       "runs": 10
     },
     "update_one_ms": {
-      "median": 2,
-      "min": 2,
-      "max": 6,
+      "median": 4,
+      "min": 3,
+      "max": 10,
       "runs": 10
     },
     "update_one_bytes": {
-      "median": 154.5,
-      "min": 150,
-      "max": 156,
+      "median": 92.5,
+      "min": 89,
+      "max": 93,
       "runs": 10
     },
     "update_insert_ms": {
-      "median": 2,
-      "min": 2,
-      "max": 3,
+      "median": 4.5,
+      "min": 3,
+      "max": 86,
       "runs": 10
     },
     "update_insert_bytes": {
@@ -46,31 +61,94 @@
       "runs": 10
     },
     "update_twenty_ms": {
-      "median": 3,
-      "min": 3,
-      "max": 4,
+      "median": 11,
+      "min": 7,
+      "max": 23,
       "runs": 10
     },
     "update_twenty_bytes": {
-      "median": 2392.5,
-      "min": 2344,
-      "max": 2409,
+      "median": 1140,
+      "min": 1124,
+      "max": 1149,
       "runs": 10
     },
+    "first_paint_requests": {
+      "median": 2,
+      "min": 2,
+      "max": 2,
+      "runs": 1
+    },
+    "first_paint_blocking_scripts": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "runs": 1
+    },
     "script_gzip_bytes": {
-      "median": 14022,
-      "min": 14022,
-      "max": 14022,
+      "median": 91643,
+      "min": 91643,
+      "max": 91643,
       "runs": 1
     },
     "memory_after_updates_mb": {
-      "median": 251.03125,
-      "min": 229.203125,
-      "max": 301.953125,
+      "median": 462.078125,
+      "min": 453.703125,
+      "max": 478.3125,
       "runs": 10
     }
   },
   "versions": {
-    "webkit": "26.6"
+    "webkit": "26.6",
+    "chromium": "153.0.8010.12"
+  },
+  "phone": {
+    "first_paint_cold_ms": {
+      "median": 2158.9500000029802,
+      "min": 2066.60000000149,
+      "max": 2968.5999999940395,
+      "runs": 10
+    },
+    "first_paint_warm_ms": {
+      "median": 282.7500000037253,
+      "min": 225.29999999701977,
+      "max": 498.3999999985099,
+      "runs": 10
+    },
+    "update_one_ms": {
+      "median": 220.94999999925494,
+      "min": 168.10000000149012,
+      "max": 460.1000000014901,
+      "runs": 10
+    },
+    "update_one_bytes": {
+      "median": 92.5,
+      "min": 89,
+      "max": 93,
+      "runs": 10
+    },
+    "update_insert_ms": {
+      "median": 195.89999999850988,
+      "min": 173.19999999552965,
+      "max": 1032,
+      "runs": 10
+    },
+    "update_insert_bytes": {
+      "median": 170.5,
+      "min": 167,
+      "max": 171,
+      "runs": 10
+    },
+    "update_twenty_ms": {
+      "median": 321.4999999962747,
+      "min": 244.79999999701977,
+      "max": 663.1000000014901,
+      "runs": 10
+    },
+    "update_twenty_bytes": {
+      "median": 1140,
+      "min": 1124,
+      "max": 1149,
+      "runs": 10
+    }
   }
 }

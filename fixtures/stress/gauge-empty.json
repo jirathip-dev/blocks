@@ -1,0 +1,21 @@
+{
+  "id": "ready",
+  "marks": [
+    {
+      "at": 0,
+      "label": "REST"
+    },
+    {
+      "at": 40,
+      "label": "TRAIN"
+    },
+    {
+      "at": 75,
+      "label": "SEND"
+    }
+  ],
+  "sides": [],
+  "title": "Send-o-meter",
+  "type": "gauge",
+  "value": 82
+}

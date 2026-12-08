@@ -6,6 +6,14 @@ internal struct TextBlock: View {
     internal let block: Blocks.Text
 
     internal var body: some View {
+        if block.parts != nil {
+            ProseBlock(block: block)
+        } else {
+            line
+        }
+    }
+
+    @ViewBuilder private var line: some View {
         let markdown = block.markdown ?? block.text ?? ""
         let until = block.until?.date
         let footnote = block.style?.rawValue == "footnote"

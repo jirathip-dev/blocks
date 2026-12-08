@@ -1,8 +1,8 @@
 # terminal: how the callers read (#499)
 
-Sketches, written before the code. Names are the ones in `shapes.md`. `shed.input`, `keys` and `resize` stand
-for shed's `terminal.input`, `terminal.keys` and `terminal.resize`; `paste` and `read_history` for the calls
-`shed.md` maps them to; `run`, `shed_key`, `rows_of` and `paint_of` are the adapter's few lines.
+Sketches, written before the code. Names are the ones in `shapes.md`. `svc.input`, `keys` and `resize` stand
+for the terminal service's `terminal.input`, `terminal.keys` and `terminal.resize`; `paste` and `read_history`
+for the calls `shed.md` maps them to; `run`, `term_key`, `rows_of` and `paint_of` are the adapter's few lines.
 
 ## 1. An app builds the screen
 
@@ -42,41 +42,41 @@ fn on_tick(state: &State, shelf: &mut Shelf<Key>) -> Result<Option<Arc<str>>, Br
 }
 ```
 
-`run` copies a shed run field for field: the names and the colour form are the same. The app writes no op:
-`diff` writes the `paint` of `shapes.md` part 2. shed sends at most 20 updates a second, so `on_tick` runs as
-often at most.
+`run` copies a terminal-service run field for field: the names and the colour form are the same. The app writes
+no op: `diff` writes the `paint` of `shapes.md` part 2. The terminal service sends at most 20 updates a second, so
+`on_tick` runs as often at most.
 
 ## 3. The action comes back
 
 ```rust
-fn on_action(state: &mut State, shed: &Shed, a: &Action) -> Result<Answer, Refused> {
+fn on_action(state: &mut State, svc: &Service, a: &Action) -> Result<Answer, Refused> {
     match a.action.as_str() {
         "type" => {
             for e in a.read::<Vec<TermEvent>>("events")? {
                 match e {
-                    TermEvent::Text { text } => shed.input(&state.name, &text)?,
-                    TermEvent::Key(k) => shed.keys(&state.name, &[shed_key(&k)?])?,
-                    TermEvent::Paste { text } => shed.paste(&state.name, &text)?,
-                    TermEvent::Resize { cols, rows } => shed.resize(&state.name, cols, rows)?,
+                    TermEvent::Text { text } => svc.input(&state.name, &text)?,
+                    TermEvent::Key(k) => svc.keys(&state.name, &[term_key(&k)?])?,
+                    TermEvent::Paste { text } => svc.paste(&state.name, &text)?,
+                    TermEvent::Resize { cols, rows } => svc.resize(&state.name, cols, rows)?,
                     TermEvent::Focus | TermEvent::Blur => {}
                 }
             }
             Ok(Answer::default())
         }
-        "earlier" => earlier(state, shed, a.read("cursor")?),
+        "earlier" => earlier(state, svc, a.read("cursor")?),
         _ => Err(Refused::unknown()),
     }
 }
 ```
 
 The app checks who may type, as it does today: an action on a terminal it served with no `input` is refused.
-The answer carries no ops: the screen changes when shed's next update arrives.
+The answer carries no ops: the screen changes when the terminal service's next update arrives.
 
 ## 4. Earlier lines
 
 ```rust
-fn earlier(state: &mut State, shed: &Shed, cursor: String) -> Result<Answer, Refused> {
-    let page = shed.read_history(&state.name, &cursor, 500)?;
+fn earlier(state: &mut State, svc: &Service, cursor: String) -> Result<Answer, Refused> {
+    let page = svc.read_history(&state.name, &cursor, 500)?;
     let mut rows = rows_of(&page.text);
     rows.extend(state.term.history.take().unwrap_or_default());
     state.term.history = Some(rows);

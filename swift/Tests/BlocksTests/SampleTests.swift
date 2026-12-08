@@ -31,7 +31,7 @@ final class SampleTests: XCTestCase {
     func testEveryScreenFixtureDecodesAndRoundTrips() throws {
         let dir = root.appendingPathComponent("fixtures/screens")
         var count = 0
-        for app in ["cooee", "drover"] {
+        for app in ["sample-chat", "sample-dashboard"] {
             for name in try FileManager.default.contentsOfDirectory(atPath: dir.appendingPathComponent(app).path) {
                 let data = try Data(contentsOf: dir.appendingPathComponent(app).appendingPathComponent(name))
                 let items: [JSONValue]

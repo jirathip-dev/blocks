@@ -2,7 +2,7 @@
 
 ## Which module gains what
 
-No layer in `.drover/arch.toml` changes. Each row stays inside what its layer may use today.
+No layer in `arch.toml` changes. Each row stays inside what its layer may use today.
 
 | Module | Slice | Gains | Calls |
 |---|---|---|---|
@@ -25,14 +25,14 @@ No layer in `.drover/arch.toml` changes. Each row stays inside what its layer ma
 Who may call whom:
 
 ```text
-the source (shed)  ──updates──▶  the app's adapter  ──put, or its own paint──▶  blocks' stream  ──frames──▶  the view
-the source (shed)  ◀──calls────  the app's adapter  ◀──────────── one Action ──────────────────────────────  the view
+the source (the terminal service)  ──updates──▶  the app's adapter  ──put, or its own paint──▶  blocks' stream  ──frames──▶  the view
+the source (the terminal service)  ◀──calls────  the app's adapter  ◀──────────── one Action ──────────────────────────────  the view
 ```
 
 - A view calls the shared rules and the host's `act` and `tap`. It calls no transport, no clock but its
   host's timers, and no other kind's view.
 - The shared rules call nothing: no time, no I/O, no pixels but the four numbers `fit` is handed.
-- The adapter is the app's, outside blocks. blocks never imports shed.
+- The adapter is the app's, outside blocks. blocks never imports the terminal service.
 
 ## The rules, each with its check
 

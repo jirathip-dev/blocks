@@ -20,6 +20,8 @@ pub(crate) const VARIANTS: [(&str, &str); 9] = [
     ("tool", "state"),
 ];
 
+const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"), ("heat", "heat")];
+
 pub(crate) const ROLES: [(&str, &str); 15] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
@@ -354,7 +356,12 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
     let form = ["form", "config"].contains(&kind.as_str());
     let variant = VARIANTS.iter().find(|(k, _)| *k == kind).and_then(|(_, f)| text(f));
     let hidden = text("id").is_some_and(|i| hide.contains(&i));
-    let native = kinds.contains(&kind.as_str());
+    let word = text("chart").filter(|_| kind == "chart");
+    let drawn_as = WORDS_DRAWN_AS
+        .iter()
+        .find(|(w, _)| word.as_deref() == Some(*w))
+        .map(|(_, k)| *k);
+    let native = kinds.contains(&kind.as_str()) && drawn_as.is_none_or(|k| kinds.contains(&k));
     let drawn = match (hidden, native) {
         (true, _) => Drawn::Hidden,
         (false, true) => Drawn::Native,
@@ -392,7 +399,11 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
 }
 
 fn shut(v: &Value) -> bool {
-    text_of(v, "type") == Some("section") && v.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false))
+    match text_of(v, "type") {
+        Some("tool") => true,
+        Some("section") => v.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false)),
+        _ => false,
+    }
 }
 
 fn who(n: &Node) -> String {

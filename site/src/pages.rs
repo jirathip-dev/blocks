@@ -1,4 +1,4 @@
-use blocks::{Act, Block, ButtonStyle, ChipOption, Chips, Hero, List, Media, Prose, Shown, Stat, Tile, Tone};
+use blocks::{Act, Block, ButtonStyle, Choice, ChoiceOption, Hero, List, Media, Shown, Stat, Text, Tile, Tone};
 use serde_json::Value;
 
 use crate::ui::{
@@ -52,7 +52,7 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
     ];
     facts.extend(script_kb(bench).map(|kb| tile(&kb, "KB", "of script, gzipped")));
     facts.push(tile("0", "", "lines of hand-written HTML here"));
-    let what = Prose::new(vec![
+    let what = Text::new().parts(vec![
         heading("One shape for a screen"),
         para(vec![
             span("An app builds a "),
@@ -66,7 +66,7 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
         ]),
     ])
     .id("what");
-    let rust = Prose::new(vec![
+    let rust = Text::new().parts(vec![
         heading("This page, in Rust"),
         listing(
             "rust",
@@ -85,8 +85,8 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
         link_row(
             "to-styles",
             "Styles",
-            "four looks, and each part of a style drawn in the one you wear",
-            "4 looks",
+            "five looks, and each part of a style drawn in the one you wear",
+            "5 looks",
             "styles.html",
         ),
         link_row(
@@ -119,7 +119,7 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
         vec![
             b!(Hero(hero)),
             stats("facts", facts),
-            section("pair-what", "", vec![b!(Prose(what)), b!(Prose(rust))]),
+            section("pair-what", "", vec![b!(Text(what)), b!(Text(rust))]),
             section("tour", "Look around", vec![b!(List(List::new(tour).id("pages")))]),
         ],
     )
@@ -130,14 +130,18 @@ pub const SWATCHES: [&str; 10] = [
 ];
 
 pub fn panel(id: &str, label: &str) -> Block {
-    let chip = |v: &str| ChipOption {
+    let chip = |v: &str| ChoiceOption {
         value: v.into(),
         label: v.into(),
+        ..ChoiceOption::default()
     };
-    let swatches = Chips::new(format!("sw-{id}"), SWATCHES.map(chip).to_vec()).id(format!("sw-{id}"));
-    let picks = Chips::new(format!("pick-{id}"), vec![chip("low"), chip("high")])
+    let swatches = Choice::new(SWATCHES.map(chip).to_vec())
+        .name(format!("sw-{id}"))
+        .id(format!("sw-{id}"));
+    let picks = Choice::new(vec![chip("low"), chip("high")])
+        .name(format!("pick-{id}"))
         .id(format!("pick-{id}"))
-        .selected(vec!["low".to_string()]);
+        .selected("low");
     let rows = vec![
         marked(
             &format!("{id}-build"),
@@ -158,13 +162,13 @@ pub fn panel(id: &str, label: &str) -> Block {
         &format!("s-{id}"),
         label,
         vec![
-            b!(Chips(swatches)),
+            b!(Choice(swatches)),
             b!(List(List::new(rows).id(format!("{id}-rows")))),
             stats(
                 &format!("{id}-figures"),
                 vec![tile("3", "", "open"), tile("12", "ms", "p50")],
             ),
-            b!(Chips(picks)),
+            b!(Choice(picks)),
             button("save", ButtonStyle::Primary),
             button("delete", ButtonStyle::Destructive),
         ],

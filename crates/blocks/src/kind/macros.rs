@@ -33,6 +33,19 @@ macro_rules! words {
 }
 
 macro_rules! kind {
+    ($(#[$m:meta])* pub struct $name:ident { id: Option<String>, $($body:tt)* }) => {
+        kind!(@field [$(#[$m])* $name] [] [] [] id: Option<String>, $($body)*);
+
+        impl $crate::kind::Held for $name {
+            fn id(&self) -> Option<&str> {
+                self.id.as_deref()
+            }
+
+            fn more(&self) -> &$crate::kind::Fields {
+                &self.more
+            }
+        }
+    };
     ($(#[$m:meta])* pub struct $name:ident { $($body:tt)* }) => {
         kind!(@field [$(#[$m])* $name] [] [] [] $($body)*);
     };
@@ -164,7 +177,7 @@ macro_rules! fields {
 
 macro_rules! kinds {
     ($($m:ident { $($(#[$a:meta])* $v:ident($t:ty) = $name:literal),+ })*) => {
-        $(mod $m; pub use $m::*;)*
+        $(mod $m; #[allow(unused_imports, reason = "an old name's file holds no type of its own")] pub use $m::*;)*
 
         pub(super) fn samples() -> Vec<Block> {
             [$($m::sample()),*].concat()
@@ -209,7 +222,7 @@ macro_rules! kinds {
             /// The block's id, when it has one.
             pub fn id(&self) -> Option<&str> {
                 match self {
-                    $(Self::$v(b) => b.id.as_deref(),)*
+                    $(Self::$v(b) => $crate::kind::Held::id(&**b),)*
                     Self::App(b) => b.id.as_deref(),
                 }
             }
@@ -217,14 +230,61 @@ macro_rules! kinds {
             /// The fields of a core kind its type lacks: kept on the wire, a fault in a server's own screen.
             pub fn more(&self) -> Option<&Fields> {
                 match self {
-                    $(Self::$v(b) => Some(&b.more),)*
+                    $(Self::$v(b) => Some($crate::kind::Held::more(&**b)),)*
                     Self::App(_) => None,
+                }
+            }
+
+            pub(crate) fn unfit(&self) -> Option<String> {
+                match self {
+                    $(Self::$v(b) => <$t as $crate::kind::Fit>::UNFIT.and_then(|f| f(b)),)*
+                    Self::App(_) => None,
+                }
+            }
+
+            pub(crate) fn fallback_of(kind: &str, o: &Fields) -> Option<$crate::kind::Fallback> {
+                match kind {
+                    $($name => <$t as $crate::kind::Fit>::FALLBACK.and_then(|f| {
+                        let b = serde_json::from_value::<$t>(serde_json::Value::Object(o.clone())).ok()?;
+                        Some(f(&b))
+                    }),)*
+                    _ => None,
                 }
             }
         }
     };
 }
 
+macro_rules! fit {
+    ($($t:ty),* $(,)?) => { $(impl $crate::kind::Fit for $t {})* };
+}
+
 macro_rules! listed {
     ($($at:literal: $(#[$a:meta])* $v:ident($t:ty) = $name:literal),+ $(,)?) => {};
+}
+
+macro_rules! old {
+    ($was:literal $(. $field:literal)? => $write:literal, gone: $gone:literal) => {};
+}
+
+macro_rules! olds {
+    ($($m:ident { $v:ident = $was:literal $(. $field:literal)? => $write:literal, $gone:literal })*) => {
+        impl Block {
+            /// The old names, from each kind file's `old!` line.
+            pub const OLD: &[$crate::kind::Old] = &[$($crate::kind::Old { was: $was, field: [$(Some($field),)? None][0], write: $write, gone: $gone }),*];
+
+            /// The block under today's names: an old one as the kind that took it; any other as it is.
+            #[must_use]
+            pub fn current(self) -> Block {
+                match self {
+                    $(Self::$v(b) => $m::current(b),)*
+                    b => b,
+                }
+            }
+
+            pub(crate) fn before(o: &mut Fields) {
+                $($m::before(o);)*
+            }
+        }
+    };
 }

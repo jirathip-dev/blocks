@@ -3,7 +3,7 @@
   "ask": "What is a stand-up meeting?",
   "expect": {
     "kinds": [
-      "prose"
+      "text"
     ],
     "says": [
       "stand-up"

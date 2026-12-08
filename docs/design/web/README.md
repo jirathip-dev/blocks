@@ -8,7 +8,7 @@ Open questions: (1) Should we keep the caption? Swift has none, but the caption 
 
 | Image | What it shows |
 |---|---|
-| `web-light-1440.png`, `web-dark-1440.png` | A cooee update screen: a header tile, three stats, then the "What's new" tile with the embedded release notes at the fixture's 240 px, and a row below it. The frame is a square box with a 1px `--edge` line. The embedded page keeps its own look, so it stays light in dark mode. Under it is the muted caption `cooee.app/doc` with "open ↗" (ink, underlined) |
+| `web-light-1440.png`, `web-dark-1440.png` | A chat app update screen: a header tile, three stats, then the "What's new" tile with the embedded release notes at the fixture's 240 px, and a row below it. The frame is a square box with a 1px `--edge` line. The embedded page keeps its own look, so it stays light in dark mode. Under it is the muted caption `example.app/doc` with "open ↗" (ink, underlined) |
 | `web-light-390.png`, `web-dark-390.png` | The same at phone width. The frame keeps its height and fills the tile's width. The page inside scrolls on its own |
 | `states-light-*.png`, `states-dark-*.png` | 1 drawn. 2 loading: the box shows `--bg` at the full height, with no spinner and no layout shift. 3 refused: the browser's own error page shows (the renderer can't detect this), and "open ↗" is the way out. 4 not shown: a `javascript:`/`data:`/unreadable `src` draws a muted box with "This page can't be shown here." and no frame or link. 5 a long address is cut with "…", and a 1400 px frame is held to 80% of the window. 6 the frame's attributes |
 

@@ -3,7 +3,7 @@ fix = "git rm --cached any tracked build output and keep it in .gitignore; rerun
 budget_secs = 600
 setup = ["rust", "node"]
 run = """
-built=$(git ls-files | grep -E '^(debug|manifest\\.pif|workspace-state\\.json|\\.buildSystem_debug|\\.lock|CACHEDIR\\.TAG)$|(^|/)(out|DerivedData)/|\\.xcresult(/|$)' || true)
+built=$(git ls-files | grep -E '^(swift/)?(debug|manifest\\.pif|workspace-state\\.json|\\.buildSystem_debug|\\.lock|CACHEDIR\\.TAG)$|(^|/)(out|DerivedData)/|\\.xcresult(/|$)' || true)
 if [ -n "$built" ]; then printf '%s\\n' "$built"; echo "build output is tracked"; exit 1; fi
 if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "gen: core/arch runs scripts/gen.sh on this host"; exit 0; fi
 sh scripts/gen.sh

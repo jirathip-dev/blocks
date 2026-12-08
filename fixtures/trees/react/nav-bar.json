@@ -1,0 +1,9 @@
+{
+  "kind": "nav",
+  "id": "bar",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "site",
+  "children": []
+}

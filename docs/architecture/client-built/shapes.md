@@ -19,7 +19,7 @@ fixtures/client/screen.json, send.json   new, generated
 swift/Tests/BlocksTests/ClientBuiltTests.swift   new
 scripts/gen.sh                        changed: one line, the example's `generated` test under BLOCKS_GEN=1
 docs/client-built.md                  new: the mode for an app's author; README.md's Mode B sentence and docs/consume.md point at it
-.drover/arch.toml                     changed: the lines at the end of adr.md
+arch.toml                             changed: the lines at the end of adr.md
 ```
 
 Nothing changes under `crates/`, `swift/Sources/` or `web/src/stream.ts`. `web/dist/` is rebuilt by `just gen`.

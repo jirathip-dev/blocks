@@ -13,9 +13,11 @@ import { plain, type Theme } from "../theme.ts";
 import { type Settle, toasts, type Undo } from "../toasts.ts";
 import { type AppBlocks, type Host, host } from "./host.ts";
 import { ALWAYS, isScreen, type Layout, type Resolved, resolved, SHEET, walk } from "./layout.ts";
+import { type Commands, commands } from "./command.ts";
 import { looks, row, wearer } from "./look.ts";
 import { confirmer, type Sheet, sheet } from "./sheet.ts";
 import { type Source, Refused, served } from "./source.ts";
+import { type Split, split } from "./split.ts";
 import { local } from "./store.ts";
 
 type FromServers = { url: (source: string, path: string) => string; sources?: Record<string, Source> };
@@ -38,7 +40,7 @@ export type Mount = {
 
 type Wear = (name: string | null, keep?: Store) => void;
 type Step = { path: string; title: string };
-type View = { source: string; path: string; back: Step[]; box: HTMLElement; body: HTMLElement; model?: Block | undefined; built: Set<string>; host: Host; stop?: (() => void) | undefined; sync: () => void };
+type View = { source: string; path: string; back: Step[]; box: HTMLElement; body: HTMLElement; model?: Block | undefined; built: Set<string>; host: Host; stop?: (() => void) | undefined; sync: () => void; drawn?: () => void };
 type Tab = { node: Resolved; button: HTMLElement; pane: HTMLElement; view?: View | undefined };
 type Shell = {
   o: Mount;
@@ -49,6 +51,11 @@ type Shell = {
   ask: (c: Blk) => Promise<boolean>;
   sheet: Sheet;
   sheetView?: View | undefined;
+  split?: Split | undefined;
+  cmd?: Commands | undefined;
+  cmdView?: View | undefined;
+  here?: (() => View | undefined) | undefined;
+  menu?: { label: string; go: () => void }[] | undefined;
 };
 
 /// Draws `o.layout` into `o.root`: its tabs, cards and menu, each screen kept and live on its source's one stream.
@@ -135,12 +142,23 @@ function trail(s: Shell, v: View, prev: Step) {
   return nav;
 }
 
+const inner = (m: Block): Block => {
+  const blocks: unknown = obj(m)["blocks"];
+  return m.type === "modal" || m.type === "screen" ? { type: "screen", id: m.id ?? null, blocks: Array.isArray(blocks) ? blocks : null } : m;
+};
+
 function paint(s: Shell, v: View) {
-  const e = v.model ? v.host.draw(v.model) : null;
+  const e = v.model ? v.host.draw(v === s.cmdView ? inner(v.model) : v.model) : null;
   v.body.replaceChildren(...(e ? [e] : []));
-  v.sync();
+  if (e && s.cmd && v.box.classList.contains("b-pane")) {
+    const top = e.querySelector(".tabh");
+    if (top) top.append(s.cmd.button());
+    else e.prepend(h("p", "tabh", s.cmd.button()));
+  }
   const prev = v.back[v.back.length - 1];
   v.box.replaceChildren(...(prev && v !== s.sheetView ? [trail(s, v, prev)] : []), v.body);
+  v.sync();
+  v.drawn?.();
   if (v === s.sheetView) s.sheet.frame(String(obj(v.model)["title"] ?? ""), prev && { title: prev.title, go: () => back(s, v) }, v.model?.type === "modal" || v.model?.type === "sheet");
   if (!e || v.built.has(v.path)) return;
   v.built.add(v.path);
@@ -151,7 +169,7 @@ function view(s: Shell, source: string, path: string, box: HTMLElement): View {
   const body = el("div", "b-view");
   const screen = () => String(v.model?.id ?? v.path);
   const locale = () => (v.model && (v.model.type === "screen" || v.model.type === "modal" || v.model.type === "sheet") ? (v.model.locale ?? undefined) : undefined);
-  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file };
+  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file, get menu() { return s.menu; } };
   const v: View = { source, path, back: [], box, body, built: new Set(), host: host(own, { screen, locale, act: (a, b) => act(s, v, a, b), tap: (t) => tap(s, v, t) }), sync: () => {} };
   v.sync = behave(body, () => v.model);
   v.body.addEventListener("redraw", () => paint(s, v));
@@ -159,15 +177,15 @@ function view(s: Shell, source: string, path: string, box: HTMLElement): View {
 }
 
 function show(s: Shell, v: View) {
-  const kept = `b:${v.source}${v.path}`;
-  const was = s.store.get(kept);
+  const kept = v.path.includes("?") ? null : `b:${v.source}${v.path}`;
+  const was = kept && s.store.get(kept);
   if (!v.model && was) v.model = JSON.parse(was);
   paint(s, v);
   const p = v.host.patch(v.body, () => v.model ?? { type: "screen" }, v.sync);
   const st = s.live(v.source);
   st.open(v.path, (screen, ops) => {
     v.model = screen;
-    s.store.put(kept, JSON.stringify(screen));
+    if (kept) s.store.put(kept, JSON.stringify(screen));
     if (!ops) return paint(s, v);
     p.queue(ops);
     p.flush();
@@ -210,10 +228,17 @@ function openSheet(s: Shell, source: string, path: string) {
   show(s, v);
 }
 
-function tap(s: Shell, v: View, t: unknown) {
+function tap(s: Shell, from: View, t: unknown) {
   const x = obj(t);
-  if (typeof x["sheet"] === "string") openSheet(s, v.source, x["sheet"]);
-  else if (typeof x["open"] === "string") go(s, v, x["open"]);
+  const v = from === s.cmdView ? (s.cmd?.close(), s.here?.()) ?? from : from;
+  const routed = s.split;
+  if (typeof x["sheet"] === "string") {
+    if (routed) routed.sheet(x["sheet"]);
+    else openSheet(s, v.source, x["sheet"]);
+  } else if (typeof x["thread"] === "string" && routed) routed.thread(x["thread"]);
+  else if (typeof x["open"] === "string") {
+    if (!(v.box.dataset["slot"] === "main" && routed?.open(x["open"]))) go(s, v, x["open"]);
+  }
   else if (typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]).then(() => say(s, v, { title: "copied" }));
   else if (typeof x["action"] === "string") void act(s, v, { action: x["action"], values: x["values"] });
 }
@@ -255,6 +280,30 @@ function part(s: Shell, n: Resolved, box: HTMLElement): View | undefined {
   return v;
 }
 
+function bar(s: Shell, n: Resolved & { source: string; path: string }, key: string): Commands {
+  const box = el("div", "b-cmd__rows");
+  return commands({
+    label: n.label ?? n.id,
+    key,
+    body: box,
+    read(q) {
+      const path = q ? `${n.path}?q=${encodeURIComponent(q)}` : n.path;
+      let v = s.cmdView;
+      if (!v) {
+        v = view(s, n.source, path, box);
+        const own = v.sync;
+        v.sync = () => (own(), s.cmd?.drawn());
+        s.cmdView = v;
+      } else {
+        hide(v);
+        v.path = path;
+      }
+      show(s, v);
+    },
+    stop: () => hide(s.cmdView),
+  });
+}
+
 function strip(s: Shell, nodes: Resolved[], main: HTMLElement, bar: HTMLElement) {
   const tabs: Tab[] = nodes.filter((n) => n.place === "strip").map((node) => ({ node, button: btn(node.label ?? node.id, "b-tab"), pane: el("section", "b-pane") }));
   let cur: Tab | undefined;
@@ -284,25 +333,23 @@ function strip(s: Shell, nodes: Resolved[], main: HTMLElement, bar: HTMLElement)
 
 function menu(s: Shell, listed: Resolved[], wear: Wear, cur: () => Tab | undefined) {
   const lookSheet = () => s.sheet.show("look", [looks(s.o.schemes ?? {}, s.store, wear, lookSheet)], { title: "menu", go: all });
-  const all = () => {
-    const open = (n: Resolved) => () => {
-      if (!isScreen(n)) return s.sheet.show(n.label ?? n.id, [s.o.components?.[n.type]?.(n) ?? el("div")], { title: "menu", go: all });
-      const at = cur()?.view;
-      if (n.place === "push" && at) {
-        s.sheet.close();
-        return go(s, at, n.path);
-      }
-      openSheet(s, n.source, n.path);
-    };
-    s.sheet.show("menu", [h("div", "list", ...listed.map((n) => row(n.label ?? n.id, open(n))), row("look", lookSheet))]);
+  const open = (n: Resolved) => () => {
+    if (!isScreen(n)) return s.sheet.show(n.label ?? n.id, [s.o.components?.[n.type]?.(n) ?? el("div")], { title: "menu", go: all });
+    const at = cur()?.view;
+    if (n.place === "push" && at) {
+      s.sheet.close();
+      return go(s, at, n.path);
+    }
+    openSheet(s, n.source, n.path);
   };
-  return all;
+  const rows = [...listed.map((n) => ({ label: n.label ?? n.id, go: open(n) })), { label: "look", go: lookSheet }];
+  const all = () => s.sheet.show("menu", [h("div", "list", ...rows.map((r) => row(r.label, r.go)))]);
+  return { all, rows };
 }
 
-function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
-  const nodes = walk(resolved(o.layout.root, wide)).filter((n) => n.place !== "hidden");
+function sources(o: Mount): (source: string) => Source {
   const servers = new Map<string, Source>();
-  const live = (source: string) => {
+  return (source) => {
     const url = o.url;
     const own = o.sources?.[source] ?? servers.get(source);
     if (own) return own;
@@ -311,12 +358,18 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
     servers.set(source, st);
     return st;
   };
+}
+
+function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
+  const every = walk(resolved(o.layout.root, wide));
+  const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
+  const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
   const ask = confirmer();
   const s: Shell = {
     o,
     store,
     theme,
-    live,
+    live: sources(o),
     notes: toasts(),
     ask: ask.ask,
     sheet: sheet(() => {
@@ -324,22 +377,37 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
       s.sheetView = undefined;
     }),
   };
-  const bar = el("nav", "b-tabs");
-  const main = el("main", "b-main");
-  const { tabs, pick, cur } = strip(s, nodes, main, bar);
-  const placed = nodes.filter((n) => ALWAYS.includes(n.place));
+  const tabsBar = el("nav", "b-tabs");
+  const key = keyed?.config?.["key"];
+  if (keyed && isScreen(keyed) && typeof key === "string") s.cmd = bar(s, keyed, key);
+  const pane = (source: string, path: string, box: HTMLElement, drawn: () => void) => {
+    const v = view(s, source, path, box);
+    v.drawn = drawn;
+    show(s, v);
+    return { path: () => v.path, to: (p: string) => go(s, v, p, false), title: () => titled(v), close: () => hide(v) };
+  };
+  s.split = o.layout.root.slots?.["detail"]?.length ? split(resolved(o.layout.root, wide), { pane, part: (n, box) => part(s, n, box) }) : undefined;
+  const owned = (n: Resolved) => !s.split?.owns.has(n.id);
+  const main = s.split?.box ?? el("main", "b-main");
+  const { tabs, pick, cur } = strip(s, nodes.filter(owned), main, tabsBar);
+  s.here = () => cur()?.view;
+  const placed = nodes.filter((n) => ALWAYS.includes(n.place) && owned(n));
   const parts = placed.map(() => el("section", "b-part"));
   const always = placed.map((n, i) => part(s, n, parts[i] ?? el("section")));
   const more = btn("menu", "b-tab b-menu");
-  more.onclick = menu(s, nodes.filter((n) => SHEET.includes(n.place)), wear, cur);
-  bar.append(more, ...extra);
-  o.root.append(...parts, bar, main, s.sheet.box, ask.box, s.notes.box);
+  const m = menu(s, nodes.filter((n) => SHEET.includes(n.place) && owned(n)), wear, cur);
+  more.onclick = m.all;
+  s.menu = m.rows;
+  tabsBar.append(more, ...extra);
+  o.root.append(...parts, tabsBar, main, s.sheet.box, ask.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
   const first = tabs.find((t) => `#${t.node.id}` === location.hash) ?? tabs[0];
   if (first) pick(first);
   return {
     close() {
-      for (const v of [...tabs.map((t) => t.view), ...always, s.sheetView]) hide(v);
-      for (const e of [...parts, bar, main, s.sheet.box, ask.box]) e.remove();
+      s.split?.close();
+      s.cmd?.end();
+      for (const v of [...tabs.map((t) => t.view), ...always, s.sheetView, s.cmdView]) hide(v);
+      for (const e of [...parts, tabsBar, main, s.sheet.box, ask.box]) e.remove();
       s.notes.close();
     },
   };

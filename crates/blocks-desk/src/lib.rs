@@ -4,7 +4,7 @@ mod png;
 mod raster;
 mod stopwatch;
 
-use blocks::tree::{expect, Node, On, Report, Step, Timings};
+use blocks::tree::{expect, KeyFrom, Node, On, Pressing, Report, Step, Timings};
 use blocks::{apply, Block, Built, Fields, Op};
 use blocks_desktop::{bidi, kinds, Event, Island, Kit, Out, Stage};
 use egui::emath::Numeric;
@@ -105,6 +105,17 @@ struct Live {
     canvas: Canvas,
     frames: Option<Vec<f64>>,
     order: Vec<String>,
+    now: f64,
+}
+
+fn key_of(name: &str) -> Option<Key> {
+    let cap = |w: &str| {
+        let mut c = w.chars();
+        c.next()
+            .map(|f| f.to_uppercase().chain(c).collect::<String>())
+            .unwrap_or_default()
+    };
+    Key::from_name(name).or_else(|| Key::from_name(&name.split('-').map(cap).collect::<String>()))
 }
 
 impl Desk {
@@ -211,6 +222,7 @@ impl Live {
             canvas: Canvas::new(d.width, d.height),
             frames: None,
             order: vec![],
+            now: 0.0,
         };
         live.land();
         live
@@ -225,7 +237,9 @@ impl Live {
             };
             let clock = Stopwatch::start();
             let mut did = vec![];
-            let mut full = self.ctx.run_ui(input, |ui| did = self.stage.show(ui, &self.kit, 0.0));
+            let mut full = self
+                .ctx
+                .run_ui(input, |ui| did = self.stage.show(ui, &self.kit, self.now));
             self.textures.update(&full.textures_delta);
             self.order = bidi::faults(&full.shapes);
             let prims = self.ctx.tessellate(full.shapes, full.pixels_per_point);
@@ -282,11 +296,11 @@ impl Live {
                 menu: Some(menu),
                 entry,
             }) => return self.tap_menu(id, menu, entry.as_deref()),
-            Step::Key(k) => match Key::from_name(&k.key) {
-                Some(key) => return self.key(key),
+            Step::Key(k) => match key_of(&k.key).filter(|_| k.via != Some(KeyFrom::Row)) {
+                Some(key) => return self.key(k, key),
                 None => format!("key {}", k.key),
             },
-            Step::Paste(p) => format!("paste {}", p.id),
+            Step::Paste(p) => return self.paste(&p.id, &p.text),
             Step::Frame(f) => {
                 if let Some(screen) = &f.screen {
                     self.screen = screen.clone();
@@ -296,7 +310,10 @@ impl Live {
             }
             Step::Answer(a) => return self.ops(&a.ops),
             Step::Shot(shot) => return self.shot(&shot.name),
-            Step::Clock(_) => return,
+            Step::Clock(c) => {
+                self.now += f64::from(u32::try_from(c.ms).unwrap_or(u32::MAX)) / 1000.0;
+                return self.passes(vec![]);
+            }
             Step::Type(t) => return self.type_in(&t.id, &t.text),
             Step::Scroll(on) => format!("scroll {}", on.id),
             Step::Gesture(g) => format!("gesture {}", g.id),
@@ -327,24 +344,50 @@ impl Live {
         self.run.report.dropped.push(format!("tap {id} menu {menu}{entry}"));
     }
 
-    fn key(&mut self, key: Key) {
+    fn field(&mut self, id: &str) -> bool {
+        let hit = self.stage.drawn().and_then(|d| d.hits.get(id));
+        let Some(at) = hit.filter(|h| h.live).and_then(|h| h.field) else {
+            return false;
+        };
+        self.click(at);
+        true
+    }
+
+    fn key(&mut self, k: &Pressing, key: Key) {
+        if let Some(id) = &k.id {
+            if !self.field(id) {
+                return self.run.report.dropped.push(format!("key {}", k.key));
+            }
+        }
+        let on = |m: Option<bool>| m == Some(true);
+        let modifiers = Modifiers {
+            ctrl: on(k.ctrl),
+            alt: on(k.alt),
+            shift: on(k.shift),
+            ..Modifiers::NONE
+        };
         let press = |pressed| egui::Event::Key {
             key,
             physical_key: None,
             pressed,
             repeat: false,
-            modifiers: Modifiers::NONE,
+            modifiers,
         };
         self.passes(vec![press(true)]);
         self.passes(vec![press(false)]);
     }
 
+    fn paste(&mut self, id: &str, text: &str) {
+        if !self.field(id) {
+            return self.run.report.dropped.push(format!("paste {id}"));
+        }
+        self.passes(vec![egui::Event::Paste(text.into())]);
+    }
+
     fn type_in(&mut self, id: &str, text: &str) {
-        let hit = self.stage.drawn().and_then(|d| d.hits.get(id));
-        let Some(at) = hit.filter(|h| h.live).and_then(|h| h.field) else {
+        if !self.field(id) {
             return self.run.report.dropped.push(format!("type {id}"));
-        };
-        self.click(at);
+        }
         let all = egui::Event::Key {
             key: Key::A,
             physical_key: None,

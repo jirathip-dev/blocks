@@ -23,11 +23,7 @@ internal struct ScreenBlock: View {
             }
             stack
         }
-        .background {
-            if let tiles = look.tiles {
-                DotGrid(tiles: tiles, color: look.palette.token(tiles.dot)).padding(-BlocksView.inset)
-            }
-        }
+        .modifier(Grounded())
         .modifier(BuildsUp())
     }
 

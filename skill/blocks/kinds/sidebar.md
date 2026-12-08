@@ -1,20 +1,22 @@
 # `sidebar`
 
-A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.
+The nav kind's side nav under its older name: write `nav`.
 
-The Rust type `Sidebar`; in TS, `sidebar(fields: Sidebar)` from `web/src/gen/builders.ts`.
+The Rust type `Nav`; in TS, `sidebar(fields: Nav)` from `web/src/gen/builders.ts`.
 
 ## Fields
 
 | field | type | |
 |---|---|---|
-| `brand` | `SideLink` | optional |
+| `brand` | `NavLink` | optional |
 | `empty` | `string` | optional |
-| `footer` | `SideLink[]` | optional |
-| `groups` | `SideGroup[]` | required |
+| `footer` | `NavLink[]` | optional |
+| `groups` | `NavGroup[]` | required |
 | `id` | `string` | optional |
 | `label` | `string` | required |
+| `pinned` | `boolean` | optional |
 | `show` | `Expr` | optional |
+| `variant` | `NavVariant` | optional |
 
 ## A sample
 

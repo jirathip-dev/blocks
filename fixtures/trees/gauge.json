@@ -1,0 +1,9 @@
+{
+  "kind": "gauge",
+  "id": "ready",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Send-o-meter",
+  "children": []
+}

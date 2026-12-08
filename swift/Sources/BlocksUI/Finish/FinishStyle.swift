@@ -18,6 +18,8 @@ public struct FinishPart {
     public let text: String?
     public let size: CGFloat
     public let weight: Font.Weight
+    /// How full a gauge's face is, 0 to 1; nil with no reading, and for every other finish.
+    public let fraction: Double?
 
     /// The radius of a pill: larger than any pill is tall, so a rounded rectangle clamps it.
     public static let pill: CGFloat = 99
@@ -25,7 +27,7 @@ public struct FinishPart {
     fileprivate init(_ facts: Facts, _ finish: Finish, _ content: AnyView, _ isPressed: Bool) {
         (self.finish, self.content, self.isPressed) = (finish, content, isPressed)
         (variant, tint, radius) = (facts.variant, facts.tint, facts.radius)
-        (text, size, weight) = (facts.text, facts.size, facts.weight)
+        (text, size, weight, fraction) = (facts.text, facts.size, facts.weight, facts.fraction)
     }
 
     internal struct Facts {
@@ -36,6 +38,7 @@ public struct FinishPart {
         fileprivate var text: String?
         fileprivate var size: CGFloat = 0
         fileprivate var weight = Font.Weight.regular
+        fileprivate var fraction: Double?
 
         internal static func ground(
             _ finish: Finish, radius: CGFloat, tint: Color? = nil, variant: Finish.Variant? = nil
@@ -45,6 +48,13 @@ public struct FinishPart {
 
         internal static func lettered(_ finish: Finish?, _ text: String, _ size: CGFloat, _ weight: Font.Weight) -> Self {
             Self(finish: finish, text: text, size: size, weight: weight)
+        }
+
+        internal static func scaled(
+            _ finish: Finish, fraction: Double?, variant: Finish.Variant?, text: String?, _ size: CGFloat,
+            _ weight: Font.Weight
+        ) -> Self {
+            Self(finish: finish, variant: variant, text: text, size: size, weight: weight, fraction: fraction)
         }
     }
 }

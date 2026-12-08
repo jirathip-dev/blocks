@@ -142,6 +142,52 @@ impl Gen<'_> {
     fn sends(&self, name: &str, refs: &BTreeSet<String>) -> bool {
         name == "action" || refs.iter().any(|n| self.def(n).pointer("/properties/action").is_some())
     }
+
+    fn body<'v>(&'v self, name: &str, skip: &[&str]) -> Vec<(&'v str, bool, &'v Value)> {
+        let v = self.def(name);
+        let Some(alts) = alts(v) else { return slots(v, skip) };
+        let (rest, words): (Vec<&Value>, Vec<&Value>) = alts.iter().partition(|a| a.get("properties").is_none());
+        let defs = |l: Vec<&'v Value>| l.into_iter().filter_map(named).map(|n| self.def(n)).collect::<Vec<_>>();
+        let mut out: Vec<_> = defs(rest).into_iter().flat_map(|d| slots(d, skip)).collect();
+        for (k, _, p) in defs(words).into_iter().flat_map(|d| slots(d, skip)) {
+            if !out.iter().any(|(o, ..)| *o == k) {
+                out.push((k, false, p));
+            }
+        }
+        out.sort_by_key(|(k, need, _)| (!need, *k));
+        out
+    }
+
+    fn card(&self, s: &Value, kind: &str, def: &str, todo: &mut Vec<String>) -> String {
+        let about = about(s, kind).split([':', ';']).next().unwrap_or_default();
+        let mut out = format!("    Card {{ kind: {kind:?}, about: {about:?}, fields: &[\n");
+        let mut skip = vec!["type", "id"];
+        skip.extend(HIDDEN);
+        if kind == "text" {
+            skip.extend(["parts", "streaming"]);
+        }
+        let prose = [("markdown", true, &Value::Null)];
+        let slots = if kind == "prose" {
+            prose.to_vec()
+        } else {
+            self.body(def, &skip)
+        };
+        for (name, need, p) in slots {
+            let mut refs = BTreeSet::new();
+            let ty = if kind == "prose" {
+                "string".into()
+            } else {
+                self.ty(p, &mut refs)
+            };
+            let (names, sends) = (self.names(&refs), self.sends(name, &refs));
+            out.push_str(&format!(
+                "        Slot {{ name: {name:?}, ty: {ty:?}, need: {need}, names: &{names:?}, sends: {sends} }},\n"
+            ));
+            todo.extend(names);
+        }
+        out.push_str("    ] },\n");
+        out
+    }
 }
 
 pub(super) fn files(_: &Path, s: &Value) -> std::io::Result<Files> {
@@ -156,31 +202,7 @@ pub(super) fn files(_: &Path, s: &Value) -> std::io::Result<Files> {
         String::from("use super::{Card, Part, Slot};\n\n#[rustfmt::skip]\npub(crate) static KINDS: &[Card] = &[\n");
     let mut todo: Vec<String> = tagged(g.def("Field")).into_iter().map(|(_, n)| n.into()).collect();
     for (kind, def) in &g.kinds {
-        let v = g.def(def);
-        let about = about(s, kind).split([':', ';']).next().unwrap_or_default();
-        out.push_str(&format!("    Card {{ kind: {kind:?}, about: {about:?}, fields: &[\n"));
-        let mut skip = vec!["type", "id"];
-        skip.extend(HIDDEN);
-        let prose = [("markdown", true, &Value::Null)];
-        let slots = if *kind == "prose" {
-            prose.to_vec()
-        } else {
-            slots(v, &skip)
-        };
-        for (name, need, p) in slots {
-            let mut refs = BTreeSet::new();
-            let ty = if *kind == "prose" {
-                "string".into()
-            } else {
-                g.ty(p, &mut refs)
-            };
-            let (names, sends) = (g.names(&refs), g.sends(name, &refs));
-            out.push_str(&format!(
-                "        Slot {{ name: {name:?}, ty: {ty:?}, need: {need}, names: &{names:?}, sends: {sends} }},\n"
-            ));
-            todo.extend(names);
-        }
-        out.push_str("    ] },\n");
+        out.push_str(&g.card(s, kind, def, &mut todo));
     }
     out.push_str("];\n\n#[rustfmt::skip]\npub(crate) static PARTS: &[Part] = &[\n");
     let mut parts = BTreeMap::new();

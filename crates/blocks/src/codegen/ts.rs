@@ -68,12 +68,23 @@ pub(super) fn ts_defs(s: &Value) -> Out {
                 let cases = cases.iter().map(|(k, t)| format!("{{ {k}: {} }}", t.ts()));
                 cases.chain(rest.map(String::from)).collect::<Vec<_>>().join(" | ")
             }
-            Def::Tagged { tag, cases, rest } => {
+            Def::Tagged {
+                tag,
+                cases,
+                rest,
+                typed,
+            } => {
                 let case = |(c, p): &(&str, Case<'_>)| match p {
                     Case::Ref(n) => format!("({{ {tag}: \"{c}\" }} & {n})"),
                     Case::Props(ps) => ts_props(ps, Some(format!("{tag}: \"{c}\""))),
                 };
-                let rest = rest.map(|r| format!("({r} & {{ [key: string]: unknown }})"));
+                let rest = rest.map(|r| {
+                    if *typed {
+                        r.to_string()
+                    } else {
+                        format!("({r} & {{ [key: string]: unknown }})")
+                    }
+                });
                 cases.iter().map(case).chain(rest).collect::<Vec<_>>().join(" | ")
             }
         };

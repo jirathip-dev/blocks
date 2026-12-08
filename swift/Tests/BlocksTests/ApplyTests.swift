@@ -243,7 +243,7 @@ final class ApplyTests: XCTestCase {
     func testTheReplicaKeepsTheBadgeAndDotOfThePatchesItApplies() throws {
         let frame = { (json: String) in try JSONDecoder().decode(Frame.self, from: Data(json.utf8)) }
         var replica = Replica()
-        replica.hello(try JSONDecoder().decode(Hello.self, from: Data(#"{"v": 1, "sid": "s", "epoch": "e", "keys": 16}"#.utf8)))
+        replica.hello(try JSONDecoder().decode(Hello.self, from: Data(#"{"v": 2, "sid": "s", "epoch": "e", "keys": 16}"#.utf8)))
         replica.open("k")
         XCTAssertEqual(replica.frame(try frame(#"{"k": "k", "rev": 1, "screen": \#(base)}"#)), .replaced)
         let marks = #"[{"op": "badge", "count": 2}, {"op": "dot", "on": true}]"#
@@ -260,7 +260,7 @@ final class ApplyTests: XCTestCase {
     func testABurstOfFramesChangesTheReplicaOnceAndEndsAsEachFrameInTurnWould() throws {
         let frame = { (json: String) in try JSONDecoder().decode(Frame.self, from: Data(json.utf8)) }
         var one = Replica()
-        one.hello(try JSONDecoder().decode(Hello.self, from: Data(#"{"v": 1, "sid": "s", "epoch": "e", "keys": 16}"#.utf8)))
+        one.hello(try JSONDecoder().decode(Hello.self, from: Data(#"{"v": 2, "sid": "s", "epoch": "e", "keys": 16}"#.utf8)))
         one.open("k")
         _ = one.frame(try frame(#"{"k": "k", "rev": 1, "screen": \#(base)}"#))
         let burst = try (1...3).map { i in

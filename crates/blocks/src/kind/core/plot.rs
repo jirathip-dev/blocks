@@ -2,9 +2,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use super::chart::{decimals, fixed, nice, whole};
-use crate::kind::{Block, Fallback, Tone};
+use crate::kind::{Block, Chart, Fallback, Fields, Fit, Tone};
 
-listed! { 39: Plot(Plot) = "plot" }
+listed! { 39: #[doc = "The chart kind's plot under its older name: write `chart` with the word `plot`."] Plot(Plot) = "plot" }
+old! { "plot" => "`chart` with `chart: \"plot\"`", gone: 4 }
 
 words!(AxisScale { Number, Time });
 
@@ -412,7 +413,7 @@ fn trace(name: &str, tone: Option<Tone>, points: impl Iterator<Item = (f64, f64)
     }
 }
 
-fn hang() -> Plot {
+pub(super) fn hang() -> Plot {
     let force = |t: f64| match t {
         t if t < 0.5 => 0.0,
         t if t < 8.5 => (300.0 + 120.0 * (-(t - 1.2) * (t - 1.2) * 3.0).exp() - 9.0 * (t - 1.0)).round() / 10.0,
@@ -478,6 +479,48 @@ fn set() -> Plot {
         })
 }
 
+impl Block {
+    /// The plot in a chart of the word `plot`, or in a block of the older name.
+    #[must_use]
+    pub fn plot(&self) -> Option<&Plot> {
+        match self {
+            Self::Plot(p) => Some(p),
+            Self::Chart(c) => match &**c {
+                Chart::Plot(p) => Some(p),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    pub(crate) fn plot_mut(&mut self) -> Option<&mut Plot> {
+        match self {
+            Self::Plot(p) => Some(p),
+            Self::Chart(c) => match &mut **c {
+                Chart::Plot(p) => Some(p),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+}
+
+pub(super) fn current(b: Box<Plot>) -> Block {
+    Block::Chart(Box::new(Chart::Plot(*b)))
+}
+
+pub(super) fn before(o: &mut Fields) {
+    if o.get("type").is_some_and(|t| t == "chart") && o.get("chart").is_some_and(|c| c == "plot") {
+        drop(o.remove("chart"));
+        o.insert("type".into(), "plot".into());
+    }
+}
+
 pub(super) fn sample() -> Vec<Block> {
     vec![Block::Plot(Box::new(hang())), Block::Plot(Box::new(set()))]
+}
+
+impl Fit for Plot {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

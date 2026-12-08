@@ -33,15 +33,21 @@
           "tone": "ok"
         },
         {
-          "type": "steps",
+          "type": "section",
           "id": "clock",
-          "title": "Clock",
-          "bars": [
+          "header": "Clock",
+          "blocks": [
             {
-              "label": "Time left",
-              "value": 100,
-              "tone": "ok",
-              "sub": "4 s, was 1.4 s; queue unchanged"
+              "type": "row",
+              "title": "Time left",
+              "subtitle": "4 s, was 1.4 s; queue unchanged",
+              "value": "100%",
+              "bar": {
+                "label": "Time left",
+                "value": 100,
+                "tone": "ok",
+                "sub": "4 s, was 1.4 s; queue unchanged"
+              }
             }
           ]
         }

@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 13. A new error fails `blocks check`; a warning never fails.
+Guard version 14. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -44,6 +44,7 @@ Guard version 13. A new error fails `blocks check`; a warning never fails.
 | `lint/nesting` | error | 8 | a card or section inside a card or section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
+| `lint/old-kind` | warn | 14 | a block under a kind's older name, read and drawn until the version that retires it | Write the kind that took it, as the finding names. |
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
 | `render/overlap` | error | 2 | two sibling blocks cover each other | Remove the app rule that positions the block; let the layout place it. |
 | `lint/overlay-stack` | error | 11 | a control inside a modal or sheet whose `tap.sheet` opens another overlay; not a `tap.open` screen, an action that closes it or a destructive `confirm` | Keep one overlay deep: open the next part as a screen with `tap.open`, or send an action that closes this overlay first. |
@@ -53,11 +54,11 @@ Guard version 13. A new error fails `blocks check`; a warning never fails.
 | `css/raw-colour` | error | 2 | an app colour property set to anything but a scheme token (`var(--fg)`, `var(--card)`, …), `currentColor`, `transparent` or `inherit` | Use the scheme token for that role, or add the colour to the app's scheme so the gate checks it. |
 | `guard/seed-missing` | warn | 1 | a screen with a list has no `empty` fixture, or no `long` one | Add the fixture from the app's fixture writer. |
 | `explore/sent-differs` | error | 1 | the renderer sent other actions than the screen declares for the step | Send the action from the block that declares it; an app view posts through the `act` it is handed. |
-| `lint/stream-no-id` | error | 3 | a message, a tool, or a prose with `streaming`, that has no id | Give it an `id`: ops reach a block by its id, and without one each change replaces its parent. |
+| `lint/stream-no-id` | error | 3 | a message, a tool, or a text or prose with `streaming`, that has no id | Give it an `id`: ops reach a block by its id, and without one each change replaces its parent. |
 | `lint/summary-long` | warn | 3 | a tool's summary over 80 characters | Keep one line that says what it did; put the output in `body`. |
 | `lint/tap-empty` | error | 3 | an attachment whose tap opens nothing | Give its `tap` a `url`, an `open`, a `sheet` or an `action`. |
 | `render/tap-target` | error | 2 | a control under 44 by 44 px; a link inside running text is exempt | Give the control at least 44 px each way: use the kind's own button, or drop the app rule that shrinks it. |
-| `lint/text-wall` | warn | 1 | a text block's markdown over 600 characters | Use `prose`, or split it under section headers. |
+| `lint/text-wall` | warn | 1 | a text block's markdown over 600 characters | Write it as `text` with `parts`, or split it under section headers. |
 | `theme/stale` | error | 6 | a generated theme file is not what the pinned theme writes | Run `blocks theme write` and commit the result; never edit the file. |
 | `theme/unpinned` | warn | 6 | no theme pinned: the screens are drawn in Blocks' default look | Pin the app's theme (docs/theme.md), or set `"theme": "default"` to keep Blocks' default. |
 | `lint/title-long` | error | 1 | a title, header or question over 60 characters | Shorten it to 60 characters or fewer; move the detail to `subtitle` or to a `text` block. |
@@ -2048,41 +2049,53 @@ Incorrect:
       ],
       "id": "side",
       "label": "main",
-      "type": "sidebar"
+      "type": "nav"
     },
     {
       "blocks": [
         {
-          "id": "views",
-          "links": [
+          "groups": [
             {
-              "current": true,
-              "href": "#open",
-              "label": "Open"
-            },
-            {
-              "href": "#done",
-              "label": "Done"
+              "links": [
+                {
+                  "current": true,
+                  "href": "#open",
+                  "label": "Open"
+                },
+                {
+                  "href": "#done",
+                  "label": "Done"
+                }
+              ]
             }
           ],
-          "type": "nav"
+          "id": "views",
+          "label": "views",
+          "type": "nav",
+          "variant": "bar"
         },
         {
           "blocks": [
             {
-              "id": "sort",
-              "links": [
+              "groups": [
                 {
-                  "current": true,
-                  "href": "#newest",
-                  "label": "Newest"
-                },
-                {
-                  "href": "#oldest",
-                  "label": "Oldest"
+                  "links": [
+                    {
+                      "current": true,
+                      "href": "#newest",
+                      "label": "Newest"
+                    },
+                    {
+                      "href": "#oldest",
+                      "label": "Oldest"
+                    }
+                  ]
                 }
               ],
-              "type": "nav"
+              "id": "sort",
+              "label": "sort",
+              "type": "nav",
+              "variant": "bar"
             },
             {
               "markdown": "Three orders wait to ship.",
@@ -2128,24 +2141,30 @@ Correct:
       ],
       "id": "side",
       "label": "main",
-      "type": "sidebar"
+      "type": "nav"
     },
     {
       "blocks": [
         {
-          "id": "views",
-          "links": [
+          "groups": [
             {
-              "current": true,
-              "href": "#open",
-              "label": "Open"
-            },
-            {
-              "href": "#done",
-              "label": "Done"
+              "links": [
+                {
+                  "current": true,
+                  "href": "#open",
+                  "label": "Open"
+                },
+                {
+                  "href": "#done",
+                  "label": "Done"
+                }
+              ]
             }
           ],
-          "type": "nav"
+          "id": "views",
+          "label": "views",
+          "type": "nav",
+          "variant": "bar"
         },
         {
           "blocks": [
@@ -2307,6 +2326,264 @@ Correct:
   ],
   "id": "s",
   "title": "Bad",
+  "type": "screen"
+}
+```
+
+### `lint/old-kind`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#notes",
+              "label": "Notes"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "sidebar"
+    },
+    {
+      "id": "notes",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Shipped on Monday."
+            }
+          ]
+        }
+      ],
+      "type": "prose"
+    },
+    {
+      "id": "pull",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            20,
+            24
+          ]
+        }
+      ],
+      "title": "Pull",
+      "type": "plot"
+    },
+    {
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "max": 31,
+          "median": 26,
+          "min": 20,
+          "name": "Left",
+          "q1": 24,
+          "q3": 28
+        }
+      ],
+      "id": "grip",
+      "title": "Grip",
+      "type": "boxplot"
+    },
+    {
+      "columns": [
+        "Mon"
+      ],
+      "grid": [
+        {
+          "cells": [
+            {
+              "value": 3
+            }
+          ],
+          "name": "wk 1"
+        }
+      ],
+      "id": "load",
+      "title": "Load",
+      "type": "heat"
+    },
+    {
+      "action": "filter",
+      "id": "effort",
+      "name": "effort",
+      "options": [
+        {
+          "label": "low",
+          "value": "low"
+        },
+        {
+          "label": "high",
+          "value": "high"
+        }
+      ],
+      "type": "chips"
+    },
+    {
+      "bars": [
+        {
+          "label": "CPU",
+          "sub": "4 of 8 cores",
+          "tone": "warn",
+          "value": 62
+        }
+      ],
+      "id": "usage",
+      "title": "Usage",
+      "type": "steps"
+    }
+  ],
+  "id": "s",
+  "title": "Notes",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#notes",
+              "label": "Notes"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    },
+    {
+      "id": "notes",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Shipped on Monday."
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "chart": "plot",
+      "id": "pull",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            20,
+            24
+          ]
+        }
+      ],
+      "title": "Pull",
+      "type": "chart"
+    },
+    {
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "max": 31,
+          "median": 26,
+          "min": 20,
+          "name": "Left",
+          "q1": 24,
+          "q3": 28
+        }
+      ],
+      "chart": "box",
+      "id": "grip",
+      "title": "Grip",
+      "type": "chart"
+    },
+    {
+      "chart": "heat",
+      "columns": [
+        "Mon"
+      ],
+      "grid": [
+        {
+          "cells": [
+            {
+              "value": 3
+            }
+          ],
+          "name": "wk 1"
+        }
+      ],
+      "id": "load",
+      "title": "Load",
+      "type": "chart"
+    },
+    {
+      "action": "filter",
+      "id": "effort",
+      "name": "effort",
+      "options": [
+        {
+          "label": "low",
+          "value": "low"
+        },
+        {
+          "label": "high",
+          "value": "high"
+        }
+      ],
+      "type": "choice"
+    },
+    {
+      "blocks": [
+        {
+          "bar": {
+            "label": "CPU",
+            "sub": "4 of 8 cores",
+            "tone": "warn",
+            "value": 62
+          },
+          "id": "cpu",
+          "subtitle": "4 of 8 cores",
+          "title": "CPU",
+          "type": "row",
+          "value": "62%"
+        }
+      ],
+      "header": "Usage",
+      "id": "usage",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Notes",
   "type": "screen"
 }
 ```
@@ -2603,7 +2880,7 @@ Incorrect:
               ]
             }
           ],
-          "type": "prose"
+          "type": "text"
         }
       ],
       "name": "Scout",
@@ -2636,7 +2913,7 @@ Correct:
               ]
             }
           ],
-          "type": "prose"
+          "type": "text"
         }
       ],
       "id": "t1",
@@ -2728,7 +3005,7 @@ Incorrect:
               ]
             }
           ],
-          "type": "prose"
+          "type": "text"
         }
       ],
       "files": [
@@ -2768,7 +3045,7 @@ Correct:
               ]
             }
           ],
-          "type": "prose"
+          "type": "text"
         }
       ],
       "files": [
@@ -2909,7 +3186,7 @@ Incorrect:
     {
       "id": "g",
       "title": "Load",
-      "type": "gauge"
+      "type": "dial"
     }
   ],
   "id": "s",

@@ -25,8 +25,8 @@ An app kind's rows change by `merge`, so the frame column is today's cost with n
 1. **A row-level op is worth its rules.** Today one key typed sends every row: 4.1 KB at 80 by 24 and 44.5 KB
    at 200 by 60. With `paint` it is the row and the cursor: about 0.25 KB and 0.8 KB (the row's bytes above,
    plus the op's name, id and cursor).
-2. **The stream blocks has is fast enough for a terminal alone on its screen.** At shed's 20 updates a second,
-   `put` takes 3 ms a second of one core at 80 by 24 and 60 ms a second at 200 by 60 in full colour.
+2. **The stream blocks has is fast enough for a terminal alone on its screen.** At the terminal service's 20 updates a
+   second, `put` takes 3 ms a second of one core at 80 by 24 and 60 ms a second at 200 by 60 in full colour.
 3. **History in the block is paid on every update.** `put` costs the whole screen: 7 to 8 ms with 1,000 rows
    held, 42 ms with 5,000. At 20 updates a second, 5,000 rows is most of a core. So scrollback is not sent with
    the frame (option 3A): it is fetched in pages, held at most 2,000 rows, and an app may drop it again.
@@ -37,9 +37,9 @@ An app kind's rows change by `merge`, so the frame column is today's cost with n
 
 - The typed `Terminal` and the real `paint`: the numbers above are an app kind's, whose rows are untyped JSON.
   Typed rows are not expected to cost more.
-- Drawing, in any renderer. cooee's tab draws shed's stream as spans today, one row replaced per changed row.
-  The HTML gate (every frame in 16.7 ms, each patch in 4 ms on `fixtures/terminal/stream.json`) and the Swift
-  gate (each frame applied in 2 ms) are where drawing is held to a number.
+- Drawing, in any renderer. The chat app's tab draws the terminal service's stream as spans today, one row replaced
+  per changed row. The HTML gate (every frame in 16.7 ms, each patch in 4 ms on `fixtures/terminal/stream.json`) and
+  the Swift gate (each frame applied in 2 ms) are where drawing is held to a number.
 - The TS client's copy of the screen for each stream frame. `docs/architecture/plot/measured.md` has it at 1.1
   to 1.3 ms for a 102 KB screen of objects, so a terminal with 1,000 rows of history is near 2 ms a frame.
 - Swift's `apply`. Its JSON walk took 7 to 13 ms on the plot's screen, which is why `paint` gets the typed walk.

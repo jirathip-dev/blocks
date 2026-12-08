@@ -213,13 +213,6 @@ swift/Sources/BlocksUI/Kind/List.swift radius: 16
 swift/Sources/BlocksUI/Kind/Media.swift .ui(13
 swift/Sources/BlocksUI/Kind/Media.swift maxWidth: 720
 swift/Sources/BlocksUI/Kind/Media.swift spacing: 6
-swift/Sources/BlocksUI/Kind/Nav.swift .padding(.horizontal, 16
-swift/Sources/BlocksUI/Kind/Nav.swift .ui(14
-swift/Sources/BlocksUI/Kind/Nav.swift .ui(16
-swift/Sources/BlocksUI/Kind/Nav.swift minHeight: 48
-swift/Sources/BlocksUI/Kind/Nav.swift minLength: 8
-swift/Sources/BlocksUI/Kind/Nav.swift spacing: 16
-swift/Sources/BlocksUI/Kind/Nav.swift spacing: 16
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(.leading, 12
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(12
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(6

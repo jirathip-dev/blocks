@@ -1,6 +1,6 @@
 # Was pages.yml's build job. Each merge into staging builds the showcase site and checks it in WebKit (same PNG and
 # tree before and after blocks.js, links, the look sheet). The egui demo's wasm build is egui-demo's `wasm` step.
-# The deploy to GitHub Pages has no home off GitHub, so no step publishes the site.
+# The GitLab mirror's CI publishes the site: its staging-only `pages` job deploys to Cloudflare Pages.
 on = ["merge"]
 branch = ["staging"]
 

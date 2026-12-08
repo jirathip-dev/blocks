@@ -22,3 +22,6 @@ platform = "macos"
 
 [docs]
 skip = [".drover/**"]
+
+[off]
+"core/actionlint" = "no GitHub workflows: CI is the GitLab mirror's .gitlab-ci.yml"

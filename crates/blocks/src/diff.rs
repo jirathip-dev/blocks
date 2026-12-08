@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::kind::{Block, Fields, Part, Plot, Prose, Table, TableRow, Trace};
+use crate::kind::{Block, Fields, Part, Plot, Table, TableRow, Text, Trace};
 use crate::patch::{apply_with, merge_value, ApplyError, Spot};
 use crate::wire::{Child, Op};
 
@@ -105,8 +105,20 @@ fn changed(old: &Block, new: &Block, id: &str) -> Vec<Op> {
 fn block_ops(old: &Block, new: &Block, id: &str) -> Option<Vec<Op>> {
     let mut fields = own_fields(old, new)?;
     let grown = match (old, new) {
-        (Block::Prose(a), Block::Prose(b)) if fields.remove("parts").is_some() => vec![append(id, a, b)],
-        (Block::Plot(a), Block::Plot(b)) if fields.contains_key("series") => match points(id, a, b) {
+        (Block::Text(a), Block::Text(b)) | (Block::Prose(a), Block::Prose(b))
+            if a.parts.is_some() && b.parts.is_some() && fields.remove("parts").is_some() =>
+        {
+            vec![append(id, a, b)]
+        }
+        (Block::Terminal(a), Block::Terminal(b)) => {
+            let paint = a.painted(b, id, &mut fields).map(Op::Paint);
+            let merge = (!fields.is_empty()).then(|| Op::Merge {
+                id: id.into(),
+                fields: std::mem::take(&mut fields),
+            });
+            paint.into_iter().chain(merge).collect()
+        }
+        (a, b) if fields.contains_key("series") => match a.plot().zip(b.plot()).and_then(|(a, b)| points(id, a, b)) {
             Some(mut ops) => {
                 fields.remove("series");
                 if !fields.is_empty() {
@@ -119,31 +131,29 @@ fn block_ops(old: &Block, new: &Block, id: &str) -> Option<Vec<Op>> {
             }
             None => vec![],
         },
-        (Block::Terminal(a), Block::Terminal(b)) => {
-            let paint = a.painted(b, id, &mut fields).map(Op::Paint);
-            let merge = (!fields.is_empty()).then(|| Op::Merge {
-                id: id.into(),
-                fields: std::mem::take(&mut fields),
-            });
-            paint.into_iter().chain(merge).collect()
-        }
         _ => vec![],
     };
     let merge = (!fields.is_empty()).then(|| Op::Merge { id: id.into(), fields });
     Some(merge.into_iter().chain(grown).chain(kid_ops(old, new)?).collect())
 }
 
-fn append(id: &str, old: &Prose, new: &Prose) -> Op {
-    let (a, b) = (&old.parts, &new.parts);
+fn append(id: &str, old: &Text, new: &Text) -> Op {
+    let (a, b) = (
+        old.parts.as_deref().unwrap_or_default(),
+        new.parts.as_deref().unwrap_or_default(),
+    );
     let keep = a.iter().zip(b).take_while(|(x, y)| x == y).count();
     let last = |p: &[Part]| p.last().and_then(Part::last_text);
     let added = last(a)
         .zip(last(b))
         .and_then(|(x, y)| Some(y.strip_prefix(&x)?.to_string()));
     let mut grown = old.clone();
-    if let Some(text) = added
-        .filter(|t| a.len() == b.len() && keep + 1 == a.len() && grown.grow(None, &[], t).is_ok() && grown.parts == *b)
-    {
+    if let Some(text) = added.filter(|t| {
+        a.len() == b.len()
+            && keep + 1 == a.len()
+            && grown.grow(None, &[], t).is_ok()
+            && grown.parts.as_deref() == Some(b)
+    }) {
         return Op::Append {
             id: id.into(),
             keep: None,

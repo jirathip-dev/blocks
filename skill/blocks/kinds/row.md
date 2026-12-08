@@ -1,6 +1,6 @@
 # `row`
 
-One row of a list.
+One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
 
 The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 
@@ -10,6 +10,7 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 |---|---|---|
 | `accessory` | `Accessory` | optional |
 | `badge` | `Label` | optional |
+| `bar` | `Bar` | optional |
 | `button` | `Act` | optional |
 | `changed` | `boolean` | optional |
 | `figure` | `Figure` | optional |

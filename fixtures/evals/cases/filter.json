@@ -3,7 +3,7 @@
   "ask": "Let me filter the tickets by status.",
   "expect": {
     "kinds": [
-      "chips"
+      "choice"
     ],
     "actions": [
       "filter"

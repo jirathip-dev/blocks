@@ -13,7 +13,7 @@ Example: buttons look too round. Set a smaller `radius` in the app's `Style`; no
 ## 2. A finish, drawn the app's way
 
 When the look is the app's own drawing and not a value: a shader on every tile, its own button, its own label face.
-A finish is a named way the look draws a part: `surface`, `tint`, `button`, `mark` and a label for each role.
+A finish is a named way the look draws a part: `surface`, `tint`, `button`, `mark`, `gauge` and a label for each role.
 
 - Web: style the finish's class in the app's stylesheet.
 - SwiftUI: register a style for the finish; it paints every part that wears it.
@@ -37,8 +37,9 @@ BlocksView(screen, source: source, act: send)
 ```
 
 A finish with no style draws as before. `part.content` arrives laid out and unpainted; a label's style also gets
-its `text`, `size` and `weight`, and a ground's (`surface`, `tint`, `button`) its `radius`, `tint`, `variant` and
-`isPressed`.
+its `text`, `size` and `weight`, a ground's (`surface`, `tint`, `button`) its `radius`, `tint`, `variant` and
+`isPressed`, and a gauge's face how full it is (`part.fraction`, on the web `--fraction`) with, on the main face
+(`primary`), the number as its `content` and `text`.
 
 ## 3. A named variant
 
@@ -53,7 +54,7 @@ and the web, site and SwiftUI renderers each draw it.
 When two apps need the block, or one app needs it on many screens. Design first, then one PR in this repo
 that adds the kind to every renderer (`docs/architecture/blocks/usage.md`, "A new core kind").
 
-Example: two apps each show a progress gauge. A `gauge` kind lands here, and both use it.
+Example: two apps each show a score on a scale. The `gauge` kind landed here (#470), and both use it.
 
 ## 5. The app's own kind, or an island
 

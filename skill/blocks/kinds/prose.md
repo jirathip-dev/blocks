@@ -1,17 +1,27 @@
 # `prose`
 
-Text as a tree of headings, paragraphs, lists, quotes, code and tables.
+The text kind's parts under their older name: write `text` with the same `parts`.
 
-The Rust type `Prose`; in TS, `prose(fields: Prose)` from `web/src/gen/builders.ts`.
+The Rust type `Text`; in TS, `prose(fields: Text)` from `web/src/gen/builders.ts`.
 
 ## Fields
 
 | field | type | |
 |---|---|---|
+| `center` | `boolean` | optional |
+| `font` | `string` | optional |
 | `id` | `string` | optional |
-| `parts` | `Part[]` | required |
+| `markdown` | `string` | optional |
+| `parts` | `Part[]` | optional |
 | `show` | `Expr` | optional |
+| `size` | `number` | optional |
 | `streaming` | `boolean` | optional |
+| `style` | `TextStyle` | optional |
+| `text` | `string` | optional |
+| `tone` | `Tone` | optional |
+| `top` | `number` | optional |
+| `until` | `string` | optional |
+| `weight` | `string` | optional |
 
 ## A sample
 

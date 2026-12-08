@@ -12,9 +12,10 @@ final class BlocksAPITests: XCTestCase {
                 .stat(Stat(id: "open", label: "open", value: .number(3))),
                 .row(Row(id: "build", subtitle: .string("green"), title: "Build", value: .string("2m"))),
                 .chart(
-                    Chart(
-                        chart: .bar, id: "sends", series: [Series(name: "Sent", values: [4, 7])], title: "Sends",
-                        x: ["Mon", "Tue"])),
+                    .named(
+                        Named(
+                            chart: .bar, id: "sends", series: [Series(name: "Sent", values: [4, 7])], title: "Sends",
+                            x: ["Mon", "Tue"]))),
             ],
             id: "today",
             title: "Today")

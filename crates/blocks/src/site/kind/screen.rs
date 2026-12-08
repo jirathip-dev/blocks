@@ -7,7 +7,14 @@ use crate::tree::columns;
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let split = columns(b);
-    w.open_block("div", if split.is_some() { "scr split" } else { "scr" }, b, &[]);
+    let narrow = b.get("narrow").and_then(Value::as_bool) == Some(true);
+    let cls = match (narrow, split.is_some()) {
+        (true, true) => "scr narrow split",
+        (true, false) => "scr narrow",
+        (false, true) => "scr split",
+        (false, false) => "scr",
+    };
+    w.open_block("div", cls, b, &[]);
     let back = get(b, "back").filter(|t| !t.is_empty());
     let acts = list(b, "actions");
     if get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() {

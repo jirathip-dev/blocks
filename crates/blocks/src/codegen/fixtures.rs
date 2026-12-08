@@ -53,6 +53,11 @@ fn html(root: &Path) -> std::io::Result<Files> {
         js: "/blocks.js",
         stream: "/stream",
         looks: &[],
+        drawn: Some(site::Drawn {
+            epoch: "e1",
+            rev: 3,
+            critical: "",
+        }),
     };
     for (file, live) in [("index.html", None), ("live.html", Some(live))] {
         let head = site::Head {
@@ -75,10 +80,10 @@ fn html(root: &Path) -> std::io::Result<Files> {
 }
 
 fn site_screen() -> Screen {
-    let on = ["nav", "hero", "prose", "media", "form"];
-    let mut blocks: Vec<Block> = crate::samples()
+    let on = ["nav-bar", "hero", "text-parts", "media", "form"];
+    let mut blocks: Vec<Block> = crate::fixtures()
         .into_iter()
-        .filter(|(k, _)| on.contains(k))
+        .filter(|(k, _)| on.contains(&k.as_str()))
         .map(|(_, b)| b)
         .collect();
     blocks.push(Block::Diagram(Box::new(workflow())));
@@ -129,7 +134,7 @@ fn workflow() -> Diagram {
         ))
 }
 
-const SWIFT_FALLBACKS: [&str; 6] = ["composer", "prose", "hero", "media", "nav", "island"];
+const SWIFT_FALLBACKS: [&str; 5] = ["composer", "prose", "hero", "media", "island"];
 
 fn trees(root: &Path) -> std::io::Result<Files> {
     let web = super::ts::kinds::native(root)?;

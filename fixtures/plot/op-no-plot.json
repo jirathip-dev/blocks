@@ -1,7 +1,8 @@
 {
   "why": "an id that is no plot does not fit",
   "plot": {
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "id": "p",
     "title": "Pull",
     "series": [

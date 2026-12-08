@@ -1,69 +1,65 @@
 # blocks
 
-blocks is an opinionated UI framework whose screens are data: typed blocks, checked, then drawn by a renderer. It has
-two modes. Mode A, server-driven (drover, cooee): a Rust server builds screens and sends row ops over the device
-stream. Mode B, client-built (a client-built app): TS builders in a route loader build the screen and the React adapter draws it,
-or the app's own Rust builds it and its ops and the HTML shell (from wasm) or SwiftUI draws them (`docs/client-built.md`),
-with no server and no stream; it uses the kinds, the generated types, the builders, check, `blocks.css` and the guard
-kit, and not shelf, mirror, the stream, wire versioning or site.
+blocks is an opinionated UI framework whose screens are data: typed blocks, checked, then drawn by a renderer. One set
+of Rust types defines a screen; the JSON Schema, TS and Swift types are generated from them
+([docs/schema.md](docs/schema.md)). It ships the crate (blocks, their row diff and ops, the device stream protocol),
+the theme rules with one neutral default, an HTML renderer and shell, a React adapter, a SwiftUI package, a static
+site renderer and headless harnesses that check every renderer. The site: [blocks-ui.pages.dev](https://blocks-ui.pages.dev).
 
-Shipped: the crate (typed blocks, their row diff and ops, the device stream protocol) with the codegen that turns its
-Rust types into JSON Schema, TS and Swift; the theme rules (scheme tokens, the gate, styles, the pack check) and one
-neutral default pair; the SwiftUI package; the HTML renderer and shell, the static site renderer, and the headless
-harnesses (`docs/architecture/blocks/migration.md`). Install: `npm install @jirathip-dev/blocks`, `cargo add blocks`,
-`cargo install blocks-cli`; how an app pins and upgrades blocks: [docs/consume.md](docs/consume.md).
+## Two modes
 
-## Intent
+- **A server-rendered app**: a Rust server builds each screen, `diff`s it against the last one and sends row ops over
+  the device stream; the client `apply`s them and resumes the stream after a reconnect.
+- **A client-built app**: the app builds its screens itself, with no server and no stream: TS builders in a route
+  loader drawn by the React adapter, or the app's own Rust (wasm in a page, native on iOS) drawn by the HTML shell or
+  SwiftUI ([docs/client-built.md](docs/client-built.md)). It uses the kinds, the generated types, the builders,
+  check, `blocks.css` and the guard kit, and not shelf, mirror, the stream, wire versioning or site.
 
-- One definition of a screen: Rust types, with the schema, TS and Swift generated from them (`docs/schema.md`).
-- Screens change by row ops in Mode A: `diff` two screens, `apply` the ops, and resume a stream after a reconnect.
-- Held to drover's standard from the first commit: every gate below runs in CI and in `./.gatekeeper/run check`.
+## Install
 
-## Non-goals
+```sh
+npm install @jirathip-dev/blocks
+cargo add blocks
+cargo install blocks-cli
+```
 
-- No drover or cooee imports. They depend on blocks, never the other way.
-- No transport: no tokio, HTTP or sockets. Streams are carried by drover and cooee; the command fetches a pinned theme with git.
-- No named colour scheme or theme pack: those live in jirathip-dev/swag, which an app pins beside blocks.
+SwiftPM: `.package(url: "https://github.com/jirathip-dev/blocks", exact: "<tag>")`. A release tag is
+`v<SCHEMA_VERSION>.<n>`; how an app pins and upgrades: [docs/consume.md](docs/consume.md).
+
+## Quick start
+
+```rust
+use blocks::{Block, Button, Screen, Shown, Stat};
+
+let screen = Block::Screen(Box::new(Screen::new().id("meter").title("Meter").blocks(vec![
+    Block::Stat(Box::new(Stat::new().id("count").label("sent").value(Shown::Number(0.into())))),
+    Block::Button(Box::new(Button::new("Send one").id("send").action("send"))),
+])));
+let json = serde_json::to_string(&screen)?;
+```
+
+Hand that JSON to `mount` in a page or to `BlocksView` in SwiftUI; on the next change send `blocks::diff(&old, &new)`.
+`demo/client` is the whole worked example. Check screens headlessly with `blocks check --shot`
+([docs/guard.md](docs/guard.md)); an agent starts from the usage skill in `skill/blocks/`.
 
 ## Gates
 
-`./.gatekeeper/run check` (or `just check`) runs every gate, the same command as CI's `gates / done` and `drover turn
-done`; the wrapper fetches the pinned gatekeeper (`.gatekeeper/config.toml`), so only the repo's toolchains are needed:
-Rust, node 24 and WebKit for the web gates. `./.gatekeeper/run list` names them; `--gate <id>` reruns one.
+`./.gatekeeper/run check` (or `just check`) runs every gate, the same command CI runs at each PR head. It needs only
+Rust, node 24 and WebKit; `./.gatekeeper/run list` names the gates and `--gate <id>` reruns one. They cover format,
+lint, the dependency list, the architecture layers, the tests, generated files, the guard, the web and React
+contracts, the package contents, and the Swift package on macOS. What runs where: [docs/ci.md](docs/ci.md).
 
-- gatekeeper's packs: `core` (pin, arch-check on `.drover/arch.toml`, the rules file,
-  actionlint, the dependency list in `.gatekeeper/deps.toml`), `rust` (fmt, clippy pedantic and the banned APIs, the
-  lint floor and its fixtures, cargo-deny) and `ts` (tsc strict, oxlint, knip; their old findings in
-  `.gatekeeper/baseline/`, which only shrinks)
-- `.gatekeeper/gates/`, blocks' own: `test`, `gen` (in CI; core/arch runs the generator on a lane), `guard` (`blocks check`), `perf` and `soak` in release, `no-egui` (the
-  `blocks` crate's tree), `for-apps`, `package` (one version, the npm tarball's and the crates' files against `ci/package/`, publint and attw), `web` (`web/lint.mjs`, the node tests, the lint fixtures, the token baseline),
-  `react` (the adapter's contract) and, on the macOS `swift` leg in CI only, `swift-lint`, `swift-test`,
-  `swift-snap`, `swift-plan` and `swift-stress`
-- `just sim 2000`: random op sequences on random screens, then one seeded corpus through Rust, TS and Swift; also run
-  nightly (the `sim` pipeline)
-- outside gatekeeper: `just swift` (the Swift package on a macOS host) and drover pipelines in `.drover/pipelines/`:
-  `compat` (the last release against today's fixtures, each PR), `bench`, `desktop`, `egui-demo` and `pages` (each merge into
-  staging), `sim` and `guard` (nightly) and `release` (each merge into main)
+## Non-goals
 
-## For agents
+- No app imports: apps depend on blocks, never the other way.
+- No transport: no tokio, HTTP or sockets. An app carries the stream; the command fetches a pinned theme with git.
+- No named colour scheme or theme pack in the library: samples live under `examples/`; an app owns its own look.
 
-Start a screen with the usage skill `skill/blocks/` (an app's lanes get it from `blocks skill --to <dir>`), from an
-example screen in `skill/blocks/examples/`, and check it headlessly with `blocks check --shot` (`docs/guard.md`).
+## Used by
 
-## The Swift package
+None public yet.
 
-The root `Package.swift` ships `Blocks` (the generated types, `JSONValue`, op `apply`, `Replica`: the ADR's Swift `Mirror`, renamed so it does not shadow Swift's own) and `BlocksUI`
-(`BlocksView`, `.appBlocks` for an app's own kinds, `.blockStyle`). An app pins a release tag, the
-`v<SCHEMA_VERSION>.<n>` the release workflow cuts on a green `main`:
-`.package(url: "https://github.com/jirathip-dev/blocks", exact: "<tag>")`.
+## More
 
-An app block is built from public pieces: `BlockNode` and `BlockStack` (blocks inside it), `ActButton` with a `Source`
-(a tap or action), `MenuItems` (acts as menu buttons), `RelativeValue` (a text redrawn each minute), the `card`
-environment entry's `CardContext`, `Refreshing` (pull to refresh) and `LayoutTransition.entering`. An app with its own
-`Look`, `Palette` or `look` entry keeps them: its own names shadow BlocksUI's, and `.blocksLook(Look(palette:
-Palette(...), tiles: nil))` hands BlocksUI the app's colours with no dot grid and no build-up. A menu screen stays the
-app's own: its rows (an account, settings groups) are no core kind.
-
-## Licence
-
-MIT, see `LICENSE`.
+The docs index: [docs/README.md](docs/README.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Reporting a
+vulnerability: [SECURITY.md](SECURITY.md). Licence: MIT, see [LICENSE](LICENSE).

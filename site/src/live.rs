@@ -1,7 +1,7 @@
 use blocks::expr::{Expr, Lit, Match, Pattern, State};
 use blocks::{
-    Block, Bound, Button, Check, Fallback, Field, FieldValue, Fields, Form, Island, IslandSize, List, PickerField,
-    Prose, Set, Shown, Stat, Tap, TextField, Tile, ToggleField,
+    Block, Bound, Button, Check, Fallback, Field, FieldValue, Fields, Form, Island, IslandSize, List, PickerField, Set,
+    Shown, Stat, Tap, Text, TextField, Tile, ToggleField,
 };
 
 use crate::ui::{b, heading, listing, page, row, section, text, Page};
@@ -93,7 +93,7 @@ pub fn behaviours() -> Page {
                     ]))),
                 ],
             ),
-            b!(Prose(Prose::new(vec![heading("The rules on this screen"), listing("json", &rules)]).id("rules"))),
+            b!(Text(Text::new().parts(vec![heading("The rules on this screen"), listing("json", &rules)]).id("rules"))),
             section(
                 "where",
                 "Where they run",
@@ -168,7 +168,7 @@ pub fn islands() -> Page {
                     ],
                 )],
             ),
-            b!(Prose(Prose::new(vec![heading("In Rust"), listing(
+            b!(Text(Text::new().parts(vec![heading("In Rust"), listing(
                 "rust",
                 "Island::new(\"x-echo\", fallback)\n  .props(props)\n  .events(vec![\"echo\".to_string()])\n  .size(IslandSize { aspect: Some(\"16:7\".into()), ..IslandSize::default() })",
             )])
@@ -217,7 +217,7 @@ pub fn streams() -> Page {
                 "Force at 80 samples a second through a 3 s window, as an app's server streams it: each frame is one `points` op that adds the new samples and drops what left the window, and a `merge` when the peak moves. The page applies each frame and draws the plot once per display frame, into the same elements.",
             ),
             b!(Island(island)),
-            b!(Prose(Prose::new(vec![heading("In Rust"), listing(
+            b!(Text(Text::new().parts(vec![heading("In Rust"), listing(
                 "rust",
                 "if plot.push(\"Force\", seconds, kg) {\n    shelf.put(&key, \"/live\", &screen)?; // diff writes the points op\n}",
             )])

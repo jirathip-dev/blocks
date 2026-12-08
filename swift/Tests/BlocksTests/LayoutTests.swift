@@ -2,7 +2,7 @@ import Blocks
 import Foundation
 import XCTest
 
-let cooeeContract = Blocks.Layout.Contract(
+let chatContract = Blocks.Layout.Contract(
     components: [
         .init(kind: "sidebar", slots: ["top", "list"], config: ["width", "pinned"]),
         .init(kind: "chat", slots: ["strip", "cards"], config: ["composer", "stop", "back"]),
@@ -24,11 +24,11 @@ final class LayoutTests: XCTestCase {
         let refused = try JSONDecoder().decode([String: String].self, from: layoutFixture("refused.json"))
         let files = try FileManager.default.contentsOfDirectory(atPath: layoutsDir.appendingPathComponent("bad").path)
         XCTAssertEqual(files.map { $0.replacingOccurrences(of: ".json", with: "") }.sorted(), refused.keys.sorted())
-        XCTAssertEqual(files.count, 12)
+        XCTAssertEqual(files.count, 14)
         for (name, why) in refused {
             let json = try layoutFixture("bad/\(name).json")
             do {
-                _ = try Blocks.Layout(json: json, contract: cooeeContract)
+                _ = try Blocks.Layout(json: json, contract: chatContract)
                 XCTFail("\(name) passed")
             } catch {
                 XCTAssertEqual(error.why, why, name)
@@ -36,8 +36,8 @@ final class LayoutTests: XCTestCase {
         }
     }
 
-    func testCooeesDefaultPassesWithCooeesContractAndResolvesPerSize() throws {
-        let layout = try Blocks.Layout(json: layoutFixture("cooee.json"), contract: cooeeContract)
+    func testTheChatDefaultPassesWithTheChatContractAndResolvesPerSize() throws {
+        let layout = try Blocks.Layout(json: layoutFixture("sample-chat.json"), contract: chatContract)
         let wide = layout.resolved(for: .wide)
         let compact = layout.resolved(for: .compact)
         XCTAssertEqual(wide.content, .component("nav"))
@@ -49,10 +49,21 @@ final class LayoutTests: XCTestCase {
         XCTAssertEqual(wide.slots["main"]?.first?.content, .screen(source: "core", path: "/screens/home"))
     }
 
+    func testOneScreenNodeCarriesTheCommandBarKeyAndAsksItsScreenWithQ() throws {
+        let json = #"{"format": 1, "root": {"type": "nav", "slots": {"menu": [{"type": "screen", "source": "core", "path": "/screens/commands", "id": "commands", "place": "menu", "config": {"key": "mod+k"}}]}}}"#
+        let layout = try Blocks.Layout(json: Data(json.utf8), contract: chatContract)
+        let node = try XCTUnwrap(layout.resolved(for: .wide).slots["menu"]?.first)
+        XCTAssertEqual(node.commandKey?.key, "k")
+        XCTAssertEqual(node.commandKey?.mod, true)
+        XCTAssertEqual(node.querying("chec ok").content, .screen(source: "core", path: "/screens/commands?q=chec%20ok"))
+        XCTAssertEqual(node.querying(""), node)
+        XCTAssertNil(layout.resolved(for: .wide).commandKey)
+    }
+
     func testTheLimitsAreRefused() {
         func why(_ json: String) -> String? {
             do {
-                _ = try Blocks.Layout(json: Data(json.utf8), contract: cooeeContract)
+                _ = try Blocks.Layout(json: Data(json.utf8), contract: chatContract)
                 return nil
             } catch {
                 return error.why
@@ -88,12 +99,40 @@ final class LayoutTests: XCTestCase {
         var keys = try XCTUnwrap(Driven(rules, "inbox"))
         keys.on(.press)
         keys.nudge(Nudge(.up))
-        XCTAssertEqual(keys.on(.release), .send(inbox[18]))
+        XCTAssertEqual(keys.on(.release), .send(inbox[19]))
         var named = try XCTUnwrap(Driven(rules, "inbox"))
-        XCTAssertEqual(named.named(Nudge(.left)), .send(inbox[15]))
+        XCTAssertEqual(named.named(Nudge(.left)), .send(inbox[16]))
         XCTAssertNil(named.named(Nudge(.right)))
-        XCTAssertEqual([rules.candidate("inbox", -1), rules.candidate("inbox", 1)], [inbox[18], inbox[19]])
-        XCTAssertEqual(rules.says("inbox", inbox[18]), "before pane in list of bar")
+        XCTAssertEqual([rules.candidate("inbox", -1), rules.candidate("inbox", 1)], [inbox[19], inbox[20]])
+        XCTAssertEqual(rules.says("inbox", inbox[19]), "before pane in list of bar")
         XCTAssertNil(Driven(rules, "root"))
+    }
+}
+
+final class RouteTests: XCTestCase {
+    struct Routes: Decodable {
+        struct Parse: Decodable {
+            let hash: String
+            let route: Route
+        }
+        struct Current: Decodable {
+            let hash: String
+            let link: Int?
+        }
+        let parse: [Parse]
+        let format: [Parse]
+        let links: [String]
+        let current: [Current]
+    }
+
+    func testRoutesParseFormatAndMarkTheCurrentLinkAsFixturesLayoutsRoutesSays() throws {
+        let f = try JSONDecoder().decode(Routes.self, from: layoutFixture("routes.json"))
+        for c in f.parse {
+            XCTAssertEqual(Route(parsing: c.hash), c.route, c.hash)
+            XCTAssertEqual(c.route.hash, c.hash)
+            XCTAssertEqual(Route(parsing: String(c.hash.dropFirst())), c.route, c.hash)
+        }
+        for c in f.format { XCTAssertEqual(c.route.hash, c.hash) }
+        for c in f.current { XCTAssertEqual(Route(parsing: c.hash).current(f.links), c.link, c.hash) }
     }
 }

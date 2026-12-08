@@ -1,6 +1,6 @@
 # Usage: how the callers read (#359)
 
-Sketches, not code to copy. A Rust host (cooee's persona reply), then the command and the evals. Every name is
+Sketches, not code to copy. A Rust host (the chat app's persona reply), then the command and the evals. Every name is
 specified in `shapes.md`. Nothing here exists yet.
 
 ## 1. The host writes a catalog, once

@@ -110,7 +110,8 @@
       }
     ],
     "title": "Pull",
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "x": {
       "label": "Edge",
       "unit": "mm"

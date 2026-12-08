@@ -1,0 +1,25 @@
+{
+  "type": "nav",
+  "id": "bar",
+  "label": "site",
+  "brand": {
+    "label": "Blocks",
+    "href": "/"
+  },
+  "groups": [
+    {
+      "links": [
+        {
+          "label": "Docs",
+          "href": "/docs",
+          "current": true
+        },
+        {
+          "label": "Guides",
+          "href": "/guides"
+        }
+      ]
+    }
+  ],
+  "variant": "bar"
+}

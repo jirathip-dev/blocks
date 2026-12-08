@@ -48,9 +48,9 @@ final class LiveTests: XCTestCase {
         view.subviews.flatMap { sub in (sub as? NSTextField).map { [$0] } ?? fields(sub) }
     }
 
-    private func click(_ window: NSWindow, _ frames: Frames, _ id: String, top: Bool = false) async throws {
+    private func click(_ window: NSWindow, _ frames: Frames, _ id: String, top: Bool = false, end: Bool = false) async throws {
         let rect = try XCTUnwrap(frames.all[id], "no block \(id)")
-        let at = CGPoint(x: rect.midX, y: window.frame.height - (top ? rect.minY + 6 : rect.midY))
+        let at = CGPoint(x: end ? rect.maxX - 30 : rect.midX, y: window.frame.height - (top ? rect.minY + 6 : rect.midY))
         for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
             let event = try XCTUnwrap(
                 NSEvent.mouseEvent(
@@ -133,5 +133,30 @@ final class LiveTests: XCTestCase {
                 BlockAction(action: "fold", block: "working", values: ["open": .bool(false)]),
                 BlockAction(action: "fold", block: "needs", values: ["open": .bool(true)]),
             ])
+    }
+
+    func testAToastsUndoAtItsEndSendsTheUndoWithItsValuesThenTheToastCloses() async throws {
+        let screen = try block(
+            #"""
+            {"type": "screen", "id": "s", "blocks": [
+              {"type": "toast", "id": "archived", "tone": "ok", "title": "Archived 3 orders",
+               "undo": {"action": "unarchive", "values": {"ids": ["o-4821"]}}}]}
+            """#)
+        var sent = [BlockAction]()
+        let frames = Frames()
+        let (host, window) = hosted(
+            BlocksView(screen, source: .core, act: { sent.append($0) })
+                .frame(width: 390, height: 600, alignment: .topLeading).reportsBlocks()
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks.blocks, $0) } })
+        defer { window.orderOut(nil) }
+        host.layout()
+        let drawn = try XCTUnwrap(frames.all["archived"]).height
+        XCTAssertGreaterThan(drawn, 40)
+        try await click(window, frames, "archived", end: true)
+        XCTAssertEqual(sent, [BlockAction(action: "unarchive", block: "archived", values: ["ids": .array([.string("o-4821")])])])
+        frames.all = [:]
+        host.layout()
+        host.display()
+        XCTAssertLessThan(frames.all["archived"]?.height ?? 0, drawn, "the toast closes once its undo went")
     }
 }

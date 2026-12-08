@@ -80,7 +80,7 @@ const axisRows = AXES.map(([k, v], i) => {
 const examples = [
   ...NAMES.map(([n, l]) => row(`ex-${n}`, l, n === "default" ? "blocks' own pair: no scheme part" : `the site's own ${n} pair`, `<span class="lc">${painted(codeOf(n))}</span>`, true)),
   row("ex-mix", "Paper's colours, Playful's style", "any scheme with any style", `<span class="lc">${painted(shared)}</span>`, true),
-  row("ex-swag", "A swag pack's colours", "blocks reads the name, never the colours", `<span class="lc">${painted(encode(looks.default.style, "dusk"))}</span>`, true),
+  row("ex-swag", "A theme pack's colours", "blocks reads the name, never the colours", `<span class="lc">${painted(encode(looks.default.style, "dusk"))}</span>`, true),
 ];
 const rust = `use blocks::theme::LookCode;
 
@@ -104,7 +104,7 @@ const body =
     ])) +
   sec("f-axes", "Style axes, in order", txt("f-axes-what", "Each axis is a digit of the number, in this order; its first value is the default. A newer blocks adds an axis as a higher digit, so every old code still reads the same. Space, radius and motion go in quarter steps; a style off a step has no code, and encoding it says which axis.") + list("f-axis-list", axisRows)) +
   sec("f-labels", "Labels", txt("f-labels-what", `For each decorated role, in this order: ${ROLES.join(", ")}. Each gives its case (${CASES.join(", ")}), its prefix and its suffix, as bytes, then all of it as URL-safe base64.`)) +
-  sec("f-scheme", "Scheme", txt("f-scheme-what", "The part after the dot only names a pair: a swag pack, or the app's own look. blocks keeps no list of names and carries no colours. An app that has no pair by that name wears the style on blocks' own pair and says so.")) +
+  sec("f-scheme", "Scheme", txt("f-scheme-what", "The part after the dot only names a pair: a theme pack, or the app's own look. blocks keeps no list of names and carries no colours. An app that has no pair by that name wears the style on blocks' own pair and says so.")) +
   sec("f-examples", "Examples", list("f-ex", examples)) +
   sec("f-use", "In an app", listing("rust", rust) + listing("ts", ts)) +
   sec("f-wrong", "When a code is wrong", txt("f-wrong-what", "Opening the site with a code it cannot read keeps the look you had. Each case shows one toast:") +

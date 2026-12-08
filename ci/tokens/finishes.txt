@@ -20,7 +20,6 @@ swift adds run button-label
 swift adds scene surface
 swift adds scene tint
 swift adds screen mark
-swift adds screen surface
 swift adds screen tint
 swift adds secret button-label
 swift adds steps surface
@@ -30,6 +29,7 @@ swift lacks card title-label
 swift lacks chart button
 swift lacks chips button
 swift lacks chips chip-label
+swift lacks choice chip-label
 swift lacks choice picked-label
 swift lacks choice surface
 swift lacks choice tint
@@ -40,6 +40,7 @@ swift lacks import button
 swift lacks import section-label
 swift lacks island title-label
 swift lacks modal button
+swift lacks nav button
 swift lacks pages button
 swift lacks row button
 swift lacks row title-label

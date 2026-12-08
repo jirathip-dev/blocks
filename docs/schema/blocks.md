@@ -1,9 +1,9 @@
 # Blocks
 
-A block is a JSON object whose `type` names its kind, as drover and cooee send it: `{"type": "row", "title": "Hi"}`.
-The core kinds are the superset of both apps': cooee's 21 (`screen`, `sheet`, `section`, `list`, `row`, `card`,
+A block is a JSON object whose `type` names its kind, as the host apps send it: `{"type": "row", "title": "Hi"}`.
+The core kinds are the superset of both apps': the chat app's 21 (`screen`, `sheet`, `section`, `list`, `row`, `card`,
 `choice`, `form`, `config`, `secret`, `run`, `button`, `chips`, `stat`, `text`, `images`, `web`, `diff`, `editor`,
-`scene`, `diagram`), drover's `composer`, the content kinds `prose`, `hero`, `media`, `nav`, the `island`, the
+`scene`, `diagram`), the queue app's `composer`, the content kinds `prose`, `hero`, `media`, `nav`, the `island`, the
 line-item editor `lines`, `steps` (a stepper or progress bars), the data `table`, the `toast` an action's answer
 carries, the `timeline`, and the chat's `message` and `tool`, with every field either app sends.
 Each kind has `new(<its required fields>)` and a setter per optional one; a server builds its blocks so, never with
@@ -30,6 +30,18 @@ bounded (one point before the window kept; with no window, halved at 20,000 poin
 highest), and `diff` sends the change as `points` (stream.md). `Plot::drawn` (and its TS and Swift ports) gives every
 renderer the ranges, ticks, the points to join and the readouts.
 
+A `gauge` is one `value` from 0 to 100 on a face, with its number, named `marks` (each a `label` and the value `at`
+which it starts, rising, at most five) and up to three `sides`, small gauges each with a `label`, its own `value`, the
+figure it shows (`text`) and a quiet `sub` line. The current mark is the highest one the value has reached; every
+client works it out (`Gauge::mark`). With no `value` the face is empty, the number a dash and the `empty` text stands
+where the marks would. `Built::check` refuses a value or mark over 100, marks that do not rise, an empty label and
+more than five marks or three sides. Its face is the `gauge` finish (`docs/architecture/gauge/`). A client with no
+gauge view draws the title over the reading and each side's.
+
+A `sidebar` with `pinned` starts pinned on wide screens: labels and group titles in view, the page pushed aside. The
+user's own pin or unpin, kept by the client under the sidebar's id, wins once set; a phone keeps its drawer. Each
+link's label is its tooltip in the icon rail.
+
 A `terminal` is a live screen its source keeps (`docs/architecture/terminal/`): `rows`, top down, each a list of runs
 of one pen (`fg`, `bg`, `bold`, `italic`, `underline`, `inverse`, a `link`, and `cells` when its width is not one cell
 a character), `cols` wide, a `cursor` (`row`, `col`, `shape`, `hidden`), a `title` (its accessible name), and the
@@ -46,13 +58,16 @@ A `choice` sends its `action` with `values.choice` the tapped option's `value`. 
 buttons. `selected` names the current answer's `value`: that option is marked and says pressed, the rest say not
 pressed, and a value that names no option marks none. The app owns it: no renderer moves the mark on a tap, the
 app's next screen does (`diff` sends it as a `merge`). A client with no picture decoder (the desktop) draws the
-tiles' labels.
+tiles' labels. An option with a `tap` runs that tap instead (a `url` opens, an `action` sends its own `values`): a
+grid of such tiles with no `selected` is a launcher (`fixtures/blocks/choice-apps.json`).
 
 A `section` with `fold` folds: its header is a button that says whether it is expanded, and `fold.open` says whether
 the screen draws it open; a shut one draws its header alone. A tap on the header sends the action `fold` with `block`
 the section's `id` and `values.open` the state it asks for. The app owns it and keeps it per section id across
 launches: no renderer opens or shuts it on a tap or stores it, the app's next screen does. `Built::check` refuses a
 folding section without an `id` (`Unnamed`) or a `header` (`Shape`). A section without `fold` draws as before.
+
+Several small pictures that open a viewer are `images`; one picture or video at its size is `media`.
 
 A picture's `src` (in `images`, `media`, a `choice` tile, a `message` file) is a `data:image/` URI, an `http(s)`
 address, or a name with no scheme: SwiftUI draws that name from the host app's bundle (an asset catalog name, or a
@@ -72,8 +87,8 @@ A `toast` is a short line after an action: a `title`, a `tone` (`ok`, `warn`, `b
 (plain, ok), 6 s (warn) or 8 s (with an undo), a `bad` one only when dismissed. Placed in a screen, every renderer
 draws it as one quiet line with no undo. An empty `title` draws the fallback, "Done" unless it has its own.
 
-`fixtures/screens/` holds both apps' screens as they sent them, copied verbatim (cooee at `8ca09a316`, drover at
-`dd475fcf0`), and `cooee/screen-tests-insert.json`, cooee's `ScreenTests` inserts written out as frames. Each
+`fixtures/screens/` holds both apps' screens as they sent them, copied verbatim (the chat app at `8ca09a316`, the queue
+app at `dd475fcf0`), and the chat app's screen-test inserts written out as frames. Each
 parses into the Rust types and serializes back equal, fits the schema, and decodes in Swift. None has a fault a
-reader sees (a wrong shape, an unknown field or kind) but drover's `scene` of the herd, its own shape, which
-becomes drover's app kind `herd`.
+reader sees (a wrong shape, an unknown field or kind) but the queue app's `scene` of the herd, its own shape,
+which becomes the queue app's app kind `herd`.

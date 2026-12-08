@@ -1,7 +1,7 @@
 use std::path::Path;
 
-use blocks::{Action, Answer, Block, Frame, Have, Hello, MediaType, Mirror, Outdated, Synced, Toast, Tone, Undo};
-use serde_json::Value;
+use blocks::{Action, Block, Child, Frame, Have, Hello, MediaType, Mirror, Op, Outdated, Screen, Synced, Text};
+use serde_json::{json, Value};
 
 #[path = "support/stream.rs"]
 mod stream;
@@ -77,60 +77,164 @@ fn the_mirror_runs_every_protocol_fixture() {
 #[test]
 fn a_media_type_runs_at_the_lower_version_and_refuses_one_more_than_one_apart() {
     let pick = |s: &str| MediaType::pick(s).map(|m| m.to_string());
-    let (v1, v2) = (
-        Ok("application/vnd.blocks+json;v=1".to_string()),
+    let (v2, v3) = (
         Ok("application/vnd.blocks+json;v=2".to_string()),
+        Ok("application/vnd.blocks+json;v=3".to_string()),
     );
-    assert_eq!(pick("application/vnd.blocks+json;v=1"), v1);
-    assert_eq!(pick("text/html, application/vnd.blocks+json; v=2"), v2);
-    assert_eq!(pick("application/vnd.blocks+json; v=3"), v2);
-    assert_eq!(pick("application/json"), v2);
-    assert_eq!(pick(""), v2);
-    assert_eq!(pick("application/vnd.blocks+json;v=4"), Err(Outdated::Server));
-    assert_eq!(pick("application/vnd.blocks+json;v=0"), Err(Outdated::App));
+    assert_eq!(pick("application/vnd.blocks+json;v=2"), v2);
+    assert_eq!(pick("text/html, application/vnd.blocks+json; v=3"), v3);
+    assert_eq!(pick("application/vnd.blocks+json; v=4"), v3);
+    assert_eq!(pick("application/json"), v3);
+    assert_eq!(pick(""), v3);
+    assert_eq!(pick("application/vnd.blocks+json;v=5"), Err(Outdated::Server));
+    assert_eq!(pick("application/vnd.blocks+json;v=1"), Err(Outdated::App));
     assert_eq!(
-        pick("application/vnd.blocks+json;v=4, application/vnd.blocks+json;v=1"),
-        v1
+        pick("application/vnd.blocks+json;v=5, application/vnd.blocks+json;v=2"),
+        v2
     );
-    let m = MediaType::pick("application/vnd.blocks+json;v=1").unwrap();
+    let m = MediaType::pick("application/vnd.blocks+json;v=2").unwrap();
     let hello = Hello {
-        v: 1,
+        v: 2,
         sid: "s".into(),
         epoch: "e".into(),
         keys: 16,
     };
     let bytes = m.write(&hello).unwrap();
     assert_eq!(m.read::<Hello>(&bytes).unwrap(), hello);
-    assert!(m.read::<Hello>(b"{\"v\": 1}").is_err());
+    assert!(m.read::<Hello>(b"{\"v\": 2}").is_err());
     assert_eq!(Outdated::App.to_string(), "update the app");
 }
 
 #[test]
-fn an_answers_toast_is_an_object_at_v2_and_its_plain_text_one_version_behind() {
-    let undo = Undo {
-        action: "unarchive".into(),
-        ..Undo::default()
-    };
-    let answer = |title: &str| Answer {
-        toast: Some(Toast::new(title).tone(Tone::Ok).undo(undo.clone())),
-        close: true,
-        ..Answer::default()
-    };
-    let at = |v: &str, a: &Answer| {
+fn a_version_2_client_is_sent_each_old_name_and_today_names_at_3() {
+    let parts = Text::read("Shipped on **Monday**.");
+    let said = Text::new().id("said").parts(parts.clone()).streaming(true);
+    let screen = Screen::new().id("s").blocks(vec![
+        Block::Text(Box::new(said.clone())),
+        Block::Text(Box::new(Text::new().id("note").markdown("**Hi**"))),
+    ]);
+    let ops = vec![
+        Op::Screen {
+            screen: Block::Screen(Box::new(screen)),
+        },
+        Op::Replace {
+            id: "said".into(),
+            block: Child::Block(Block::Text(Box::new(said.clone()))),
+        },
+        Op::Insert {
+            into: "s".into(),
+            before: None,
+            after: None,
+            block: Child::Block(Block::Text(Box::new(said))),
+        },
+    ];
+    let at = |v: &str| {
         let m = MediaType::pick(&format!("application/vnd.blocks+json;v={v}")).unwrap();
-        serde_json::from_slice::<Value>(&m.write(a).unwrap()).unwrap()
+        serde_json::from_slice::<Value>(&m.write(&ops).unwrap()).unwrap()
     };
-    let now = at("2", &answer("Archived 3 orders"));
+    let prose = json!({"type": "prose", "id": "said", "parts": parts, "streaming": true});
+    let old = at("2");
+    assert_eq!(old[0]["screen"]["blocks"][0], prose);
     assert_eq!(
-        serde_json::from_value::<Answer>(now.clone()).unwrap(),
-        answer("Archived 3 orders")
+        old[0]["screen"]["blocks"][1],
+        json!({"type": "text", "id": "note", "markdown": "**Hi**"})
     );
-    assert_eq!(now["toast"]["undo"]["action"], "unarchive");
-    let old = at("1", &answer("Archived 3 orders"));
+    assert_eq!(old[1]["block"], prose);
+    assert_eq!(old[2]["block"], prose);
+    let back: Vec<Op> = serde_json::from_value(old).unwrap();
+    let Op::Replace {
+        block: Child::Block(b @ Block::Prose(_)),
+        ..
+    } = &back[1]
+    else {
+        panic!("{:?}", back[1]);
+    };
     assert_eq!(
-        old,
-        serde_json::from_str::<Value>(r#"{"toast": "Archived 3 orders", "close": true}"#).unwrap()
+        b.clone().current(),
+        Block::Text(Box::new(Text::new().id("said").parts(parts).streaming(true)))
     );
-    assert_eq!(at("1", &answer(""))["toast"], "Done");
-    assert_eq!(at("1", &Answer::default()), Value::Object(serde_json::Map::new()));
+    assert_eq!(at("3"), serde_json::to_value(&ops).unwrap());
+}
+
+#[test]
+fn a_version_2_client_is_sent_a_nav_bar_as_the_old_nav_and_a_side_nav_as_a_sidebar() {
+    let bar = json!({"type": "nav", "id": "top", "label": "site", "variant": "bar",
+        "brand": {"label": "Blocks", "href": "/", "icon": "◈"},
+        "groups": [{"title": "Docs", "links": [
+            {"label": "Guides", "href": "/guides", "current": true, "badge": {"count": 2}},
+            {"label": "Empty"}
+        ]}],
+        "footer": [{"label": "Help", "href": "/help"}]});
+    let side = json!({"type": "nav", "id": "side", "label": "main", "variant": "side", "groups": []});
+    let block = |v: &Value| serde_json::from_value::<Block>(v.clone()).unwrap();
+    let screen = Block::Screen(Box::new(Screen::new().id("s").blocks(vec![block(&bar), block(&side)])));
+    let m = MediaType::pick("application/vnd.blocks+json;v=2").unwrap();
+    let old: Value = serde_json::from_slice(&m.write(&screen).unwrap()).unwrap();
+    assert_eq!(
+        old["blocks"][0],
+        json!({"type": "nav", "id": "top", "brand": {"label": "Blocks", "href": "/"},
+            "links": [{"label": "Guides", "href": "/guides", "current": true}, {"label": "Help", "href": "/help"}]})
+    );
+    assert_eq!(
+        old["blocks"][1],
+        json!({"type": "sidebar", "id": "side", "label": "main", "groups": []})
+    );
+}
+
+#[test]
+fn each_old_name_reads_as_the_kind_that_took_it_and_goes_back_to_its_sample_one_version_behind() {
+    let m = MediaType::pick("application/vnd.blocks+json;v=2").unwrap();
+    for old in Block::OLD.iter().filter(|o| o.field.is_none()) {
+        let samples: Vec<Block> = blocks::samples()
+            .into_iter()
+            .filter(|(k, _)| *k == old.was)
+            .map(|(_, b)| b)
+            .collect();
+        assert!(!samples.is_empty(), "{}: no sample", old.was);
+        for b in samples {
+            let now = b.clone().current();
+            assert_ne!(now.kind(), old.was, "{}", old.was);
+            let before: Value = serde_json::from_slice(&m.write(&now).unwrap()).unwrap();
+            assert_eq!(before, serde_json::to_value(&b).unwrap(), "{}", old.was);
+        }
+        let retired = old.gone <= blocks::SCHEMA_VERSION;
+        assert_eq!(
+            Block::KINDS.contains(&old.was),
+            !retired,
+            "{}: gone at {}",
+            old.was,
+            old.gone
+        );
+    }
+}
+
+#[test]
+fn steps_with_bars_reads_as_a_section_of_rows_each_with_its_bar_and_a_stepper_stays_a_stepper() {
+    let old = Block::OLD.iter().find(|o| o.was == "steps").unwrap();
+    assert_eq!(old.field, Some("bars"));
+    let bars: Block = serde_json::from_value(json!({"type": "steps", "id": "load", "title": "Load",
+        "bars": [{"label": "CPU", "value": 62, "tone": "warn", "sub": "4 of 8 cores"}, {"label": "Disk", "value": 10}]}))
+    .unwrap();
+    assert_eq!(
+        serde_json::to_value(bars.current()).unwrap(),
+        json!({"type": "section", "id": "load", "header": "Load", "blocks": [
+            {"type": "row", "title": "CPU", "subtitle": "4 of 8 cores", "value": "62%",
+                "bar": {"label": "CPU", "value": 62, "tone": "warn", "sub": "4 of 8 cores"}},
+            {"type": "row", "title": "Disk", "value": "10%", "bar": {"label": "Disk", "value": 10}}]})
+    );
+    let stepper = blocks::samples().into_iter().find(|(k, _)| *k == "steps").unwrap().1;
+    assert_eq!(stepper.clone().current(), stepper);
+    let warned = |b: Value| {
+        let screen = json!({"type": "screen", "id": "s", "title": "S", "blocks": [b]});
+        blocks::guard::lint(&blocks::Built::new(screen), &[])
+            .into_iter()
+            .filter(|s| s.rule == "lint/old-kind")
+            .map(|s| s.detail)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        warned(json!({"type": "steps", "id": "load", "bars": [{"label": "CPU", "value": 62}]})),
+        ["a `steps` block with `bars`: write a `section` of rows, each with its `bar`; `bars` is gone in 4.0"]
+    );
+    assert_eq!(warned(serde_json::to_value(&stepper).unwrap()), Vec::<String>::new());
 }

@@ -1,4 +1,4 @@
-import type { Chart, PointMove, Series } from "../../gen/types.ts";
+import type { Named, PointMove, Series, Tone } from "../../gen/types.ts";
 import type { Nudge, Rules } from "../gesture.ts";
 import { SIGN } from "../table.ts";
 
@@ -31,11 +31,11 @@ export function fixed(v: number, d: number): string {
   return d > 0 ? `${out}.${String(n - whole * p).padStart(d, "0")}` : out;
 }
 
-/// Whether a series is drawn as a line, as the crate's `Chart::is_line`.
-export const isLine = (c: Chart, s: Series) => c.chart === "line" || (c.chart === "combo" && s.as === "line");
+/// Whether a series is drawn as a line, as the crate's `Named::is_line`.
+export const isLine = (c: Named, s: Series) => c.chart === "line" || (c.chart === "combo" && s.as === "line");
 
-/// The value axis, bottom and top, as the crate's `Chart::axis`: a line's spans its values, the others start at zero.
-export function axis(c: Chart): [number, number] {
+/// The value axis, bottom and top, as the crate's `Named::axis`: a line's spans its values, the others start at zero.
+export function axis(c: Named): [number, number] {
   const all = c.series.flatMap((s) => s.values);
   if (c.chart === "line") {
     if (!all.length) return [0, 1];
@@ -56,18 +56,17 @@ export function axis(c: Chart): [number, number] {
   return [0, nice(max * 1.04)];
 }
 
-/// The step a series' point moves by, as the crate's `Chart::step`: its `step`, else what the format shows.
-export function stepOf(c: Chart, s: Series): number {
+/// The step a series' point moves by, as the crate's `Named::step`: its `step`, else what the format shows.
+export function stepOf(c: Named, s: Series): number {
   if (s.step != null && s.step > 0) return s.step;
   if (c.format === "money") return 1e5;
   return c.format === "percent" ? 0.1 : 1;
 }
 
-/// What a money chart writes before a value, as the crate's `Chart::money`: the currency's sign, else its code and a space.
-export const money = (c: Chart) => (c.currency ? (SIGN[c.currency] ?? `${c.currency} `) : "");
+const money = (c: Named) => (c.currency ? (SIGN[c.currency] ?? `${c.currency} `) : "");
 
-/// A value at its series' step precision, as the crate's `Chart::shown`: ฿1.35M for a 50K step.
-export function shown(c: Chart, s: Series, v: number): string {
+/// A value at its series' step precision, as the crate's `Named::shown`: ฿1.35M for a 50K step.
+export function shown(c: Named, s: Series, v: number): string {
   const sign = v < 0 ? "-" : "", a = Math.abs(v), st = stepOf(c, s);
   const m = money(c);
   if (c.format === "money" && a >= 1e6) return `${sign}${m}${fixed(a / 1e6, Math.max(1, decimals(st / 1e6)))}M`;
@@ -76,14 +75,14 @@ export function shown(c: Chart, s: Series, v: number): string {
   return `${sign}${fixed(a, decimals(st))}${c.format === "percent" ? "%" : ""}`;
 }
 
-const point = (c: Chart, g: PointGrab): [Series, number] | null => {
+const point = (c: Named, g: PointGrab): [Series, number] | null => {
   const i = c.x.indexOf(g.at);
   const s = c.series.find((x) => x.name === g.series);
   const v = s?.values[i];
   return s && i >= 0 && v !== undefined ? [s, v] : null;
 };
 
-function moved(c: Chart, g: PointGrab, from: number, by: number): PointMove | null {
+function moved(c: Named, g: PointGrab, from: number, by: number): PointMove | null {
   const p = point(c, g);
   if (!p) return null;
   const st = stepOf(c, p[0]), [lo, hi] = axis(c), k = 10 ** decimals(st);
@@ -91,8 +90,8 @@ function moved(c: Chart, g: PointGrab, from: number, by: number): PointMove | nu
   return { series: g.series, at: g.at, y: round(n * st * k) / k };
 }
 
-/// A chart's rules, as the crate's `impl Rules for Chart`: a grab is a point, a reach whole steps of its series.
-export const chart: Rules<Chart, PointGrab, PointReach, PointMove> = {
+/// A chart's rules, as the crate's `impl Rules for Named`: a grab is a point, a reach whole steps of its series.
+export const chart: Rules<Named, PointGrab, PointReach, PointMove> = {
   word: (c, g) => {
     const p = point(c, g);
     return p && c.move != null && p[0].fixed !== true && (c.chart === "line" || c.chart === "bar" || c.chart === "combo") ? "move" : null;
@@ -120,3 +119,104 @@ export const chart: Rules<Chart, PointGrab, PointReach, PointMove> = {
     return p ? `${p[0].name}: ${shown(c, p[0], m.y)}` : String(m.y);
   },
 };
+
+const ORDER = ["--l", "--c", "--a", "--p", "--g"];
+const EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+const TONES: Record<string, string> = { ok: "--g", warn: "--a", bad: "--r", info: "--c", accent: "--p", mute: "--mute" };
+
+/// A donut's slice: an x, its value and, for the folded rest, its tone.
+export type Slice = { name: string; v: number; tone?: Tone };
+
+export const th = (c: Named) => c.lang === "th";
+
+function group(v: number, tenths: boolean): string {
+  const scaled = Math.round(v * (tenths ? 10 : 1));
+  const whole = tenths ? Math.trunc(scaled / 10) : scaled;
+  const tenth = scaled - whole * 10;
+  return whole.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (tenths && tenth > 0 ? `.${tenth}` : "");
+}
+
+/// A value as a chart's axis, legend and table write it: in its format, money grouped to K or M.
+export function value(v: number | undefined, c: Named): string {
+  if (v === undefined) return "—";
+  const a = Math.abs(v), f = c.format, m = money(c);
+  const sign = v < 0 ? "-" : "";
+  if (f === "percent") return `${sign}${group(a, true)}%`;
+  if (f !== "money") return sign + group(a, false);
+  if (a >= 1e6) return `${sign}${m}${group(a / 1e6, true)}M`;
+  if (a >= 1e3) return `${sign}${m}${group(a / 1e3, false)}K`;
+  return `${sign}${m}${group(a, false)}`;
+}
+
+/// An x as a chart writes it: a `yyyy-mm` as its month and year, long or short, in the chart's language and era.
+export function label(c: Named, x: string, long: boolean): string {
+  const m = /^(\d{4})-(\d{2})$/.exec(x);
+  const name = m ? (th(c) ? TH : EN)[Number(m[2]) - 1] : undefined;
+  if (!m || name === undefined) return x;
+  const y = Number(m[1]) + (c.era === "be" ? 543 : 0);
+  return `${name} ${long ? y : String(y % 100).padStart(2, "0")}`;
+}
+
+/// A series' colour token: its tone's, else the next in the order.
+export const tint = (tone: Tone | null | undefined, i: number) => `var(${TONES[tone ?? ""] ?? ORDER[i % ORDER.length]})`;
+
+export const at = (s: Series, i: number): number | undefined => s.values[i];
+export const isEmpty = (c: Named) => c.x.length === 0 || c.series.every((s) => !s.values.length);
+export const pickOf = (c: Named) => (isEmpty(c) || c.x.indexOf(c.selected ?? "") < 0 ? null : c.x.indexOf(c.selected ?? ""));
+/// The x the legend reads: the hovered one, else the selected, else the last.
+export const readout = (c: Named, hover: number | null) => (isEmpty(c) ? null : (hover ?? pickOf(c) ?? Math.max(0, c.x.length - 1)));
+
+/// A donut's slices, biggest first, the rest past four folded into one.
+export function slices(c: Named): Slice[] {
+  const s = c.series[0];
+  const parts: Slice[] = c.x.map((name, i) => ({ name, v: (s && at(s, i)) ?? 0 }));
+  parts.sort((a, b) => b.v - a.v);
+  if (parts.length <= 5) return parts;
+  const rest = parts.slice(4);
+  return [...parts.slice(0, 4), { name: `${th(c) ? "อื่นๆ" : "Other"} (${rest.length})`, v: rest.reduce((a, p) => a + p.v, 0), tone: "mute" }];
+}
+
+/// The height of a chart's SVG box; each x is 10 wide.
+export const H = 180;
+
+/// A bar as the SVG draws it: its box and the series it is of.
+export type Bar = { x: number; width: number; y: number; height: number; tone: Tone | null | undefined; si: number };
+
+const num = (x: number) => String(Math.round(x * 100) / 100 + 0);
+const tall = (v: number, lo: number, hi: number) => H - ((v - lo) / (hi - lo)) * H;
+
+/// The bars of the chart between `lo` and `hi`: side by side for `bar`, stacked for the others.
+export function rects(c: Named, lo: number, hi: number): Bar[] {
+  const n = c.x.length, gap = n > 16 ? 1.5 : 2.5, out: Bar[] = [];
+  const bars = c.series.map((s, i) => [s, i] as const).filter(([s]) => !isLine(c, s));
+  const rect = (x: number, width: number, top: number, bottom: number, s: Series, si: number) => out.push({ x, width, y: top, height: Math.max(0, bottom - top), tone: s.tone, si });
+  for (let i = 0; i < n; i++) {
+    const left = i * 10 + gap;
+    if (c.chart === "bar") {
+      const each = (10 - 2 * gap) / Math.max(1, bars.length), thin = bars.length > 1 ? 0.4 : 0;
+      bars.forEach(([s, si], j) => {
+        const v = at(s, i);
+        if (v !== undefined) rect(left + j * each, Math.max(0.2, each - thin), tall(Math.max(v, lo), lo, hi), H, s, si);
+      });
+      continue;
+    }
+    let base = 0;
+    for (const [s, si] of bars) {
+      const v = at(s, i);
+      if (v === undefined || v <= 0) continue;
+      rect(left, 10 - 2 * gap, tall(base + v, lo, hi), tall(base, lo, hi) - (base > 0 ? 2 : 0), s, si);
+      base += v;
+    }
+  }
+  return out;
+}
+
+/// A line series as an SVG path through its values, a point at each x's middle.
+export function trace(c: Named, s: Series, lo: number, hi: number): string {
+  const pts = c.x.flatMap((_, i) => {
+    const v = at(s, i);
+    return v === undefined ? [] : [`${num(i * 10 + 5)} ${num(tall(v, lo, hi))}`];
+  });
+  return `M${pts.join("L")}`;
+}

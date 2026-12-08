@@ -3,11 +3,11 @@ use std::path::{Path, PathBuf};
 
 use blocks::layout::{
     check, drops, edit, merge, slots, Component, Content, Contract, Edit, Layout, Node, Place, PlaceEntry, PlaceKind,
-    SizeClass, Transition,
+    Route, SizeClass, Transition,
 };
 use serde_json::Value;
 
-static COOEE: Contract = Contract {
+static CHAT: Contract = Contract {
     components: &[
         Component {
             kind: "sidebar",
@@ -65,9 +65,9 @@ fn each_bad_fixture_is_refused_with_its_reason() {
         .collect();
     files.sort();
     assert_eq!(files, refused.keys().cloned().collect::<Vec<_>>());
-    assert_eq!(files.len(), 12);
+    assert_eq!(files.len(), 14);
     for (name, why) in &refused {
-        let broken = check(&read(&format!("bad/{name}.json")), &COOEE).unwrap_err();
+        let broken = check(&read(&format!("bad/{name}.json")), &CHAT).unwrap_err();
         assert_eq!(&broken.why, why, "{name}");
         assert!(broken.line >= 1 && broken.col >= 1, "{name}: {broken:?}");
     }
@@ -75,15 +75,15 @@ fn each_bad_fixture_is_refused_with_its_reason() {
 
 #[test]
 fn a_refusal_points_at_the_offending_text() {
-    let broken = check(&read("bad/locked-replaced.json"), &COOEE).unwrap_err();
+    let broken = check(&read("bad/locked-replaced.json"), &CHAT).unwrap_err();
     assert_eq!((broken.line, broken.col), (8, 55));
-    let broken = check(&read("bad/not-json.json"), &COOEE).unwrap_err();
+    let broken = check(&read("bad/not-json.json"), &CHAT).unwrap_err();
     assert_eq!(broken.line, 2);
 }
 
 #[test]
-fn cooees_default_passes_with_cooees_contract_and_resolves_per_size() {
-    let layout = check(&read("cooee.json"), &COOEE).unwrap();
+fn the_chat_default_passes_with_the_chat_contract_and_resolves_per_size() {
+    let layout = check(&read("sample-chat.json"), &CHAT).unwrap();
     let wide = layout.resolved(SizeClass::Wide);
     let compact = layout.resolved(SizeClass::Compact);
     assert_eq!(wide.content, Content::Component { kind: "nav".into() });
@@ -104,9 +104,9 @@ fn cooees_default_passes_with_cooees_contract_and_resolves_per_size() {
 
 #[test]
 fn a_served_layout_reads_back_the_same() {
-    let layout = check(&read("cooee.json"), &COOEE).unwrap();
+    let layout = check(&read("sample-chat.json"), &CHAT).unwrap();
     let served = serde_json::to_string(&layout).unwrap();
-    assert_eq!(check(&served, &COOEE).unwrap(), layout);
+    assert_eq!(check(&served, &CHAT).unwrap(), layout);
     let resolved = serde_json::to_value(layout.resolved(SizeClass::Wide)).unwrap();
     assert_eq!(resolved["slots"]["side"][0]["place"], "column");
 }
@@ -120,15 +120,15 @@ fn the_limits_are_refused() {
         r#"{{"format": 1, "root": {{"type": "nav", "slots": {{"main": [{}]}}}}}}"#,
         rows.join(",")
     );
-    assert_eq!(check(&many, &COOEE).unwrap_err().why, "over 200 nodes");
+    assert_eq!(check(&many, &CHAT).unwrap_err().why, "over 200 nodes");
     let big = format!(
         "{}{}",
         " ".repeat(64 * 1024),
         r#"{"format": 1, "root": {"type": "nav"}}"#
     );
-    assert_eq!(check(&big, &COOEE).unwrap_err().why, "over 65536 bytes");
+    assert_eq!(check(&big, &CHAT).unwrap_err().why, "over 65536 bytes");
     let hidden = r#"{"format": 1, "root": {"type": "nav", "place": {"compact": "hidden"}}}"#;
-    assert_eq!(check(hidden, &COOEE).unwrap_err().why, "root: may not be hidden");
+    assert_eq!(check(hidden, &CHAT).unwrap_err().why, "root: may not be hidden");
     let no_contract = Contract {
         components: &[],
         locked: &[],
@@ -152,20 +152,20 @@ fn entry(kind: PlaceKind, source: &str, id: &str, screen: &str) -> PlaceEntry {
 
 #[test]
 fn merge_places_a_plugin_the_file_does_not_and_says_why_it_skips_the_rest() {
-    let layout = check(&read("cooee.json"), &COOEE).unwrap();
+    let layout = check(&read("sample-chat.json"), &CHAT).unwrap();
     let places = [
-        entry(PlaceKind::HeaderStrip, "drover", "drover-0", "/screens/queue"),
-        entry(PlaceKind::MenuRow, "drover", "drover-1", "/screens/herd"),
+        entry(PlaceKind::HeaderStrip, "relay", "relay-0", "/screens/queue"),
+        entry(PlaceKind::MenuRow, "relay", "relay-1", "/screens/herd"),
         entry(PlaceKind::ChatCards, "core", "home-card", "/screens/home-card"),
         entry(PlaceKind::MenuRow, "evil", "evil-0", "/screens/pairing"),
         entry(PlaceKind::MenuRow, "dup", "home", "/screens/x"),
     ];
-    let (merged, skipped) = merge(layout.clone(), &places, &COOEE);
+    let (merged, skipped) = merge(layout.clone(), &places, &CHAT);
     let chat = &merged.root.slots["main"][1];
-    assert_eq!(chat.slots["strip"][0].id, "drover-0");
+    assert_eq!(chat.slots["strip"][0].id, "relay-0");
     assert_eq!(chat.slots["strip"][0].place.wide, Place::Strip);
     let menu: Vec<&str> = merged.root.slots["menu"].iter().map(|n| n.id.as_str()).collect();
-    assert_eq!(menu, ["menu", "settings", "terminal", "drover-1"]);
+    assert_eq!(menu, ["menu", "settings", "terminal", "relay-1"]);
     assert_eq!(
         skipped,
         [
@@ -174,10 +174,10 @@ fn merge_places_a_plugin_the_file_does_not_and_says_why_it_skips_the_rest() {
         ]
     );
     let served = serde_json::to_string(&merged).unwrap();
-    assert_eq!(check(&served, &COOEE).unwrap(), merged);
-    let bare = check(r#"{"format": 1, "root": {"type": "nav"}}"#, &COOEE).unwrap();
-    let (_, skipped) = merge(bare, &places[..1], &COOEE);
-    assert_eq!(skipped, ["drover: /screens/queue: no node holds a strip slot"]);
+    assert_eq!(check(&served, &CHAT).unwrap(), merged);
+    let bare = check(r#"{"format": 1, "root": {"type": "nav"}}"#, &CHAT).unwrap();
+    let (_, skipped) = merge(bare, &places[..1], &CHAT);
+    assert_eq!(skipped, ["relay: /screens/queue: no node holds a strip slot"]);
 }
 
 static EDITS: Contract = Contract {
@@ -275,7 +275,7 @@ fn an_edit_gives_its_checked_layout_or_its_refusal_and_leaves_the_layout_as_it_w
 fn every_drop_of_every_node_passes_check_on_both_size_classes() {
     for (l, c) in [
         (edits().1, &EDITS),
-        (check(&read("cooee.json"), &COOEE).unwrap(), &COOEE),
+        (check(&read("sample-chat.json"), &CHAT).unwrap(), &CHAT),
     ] {
         let mut all = Vec::new();
         ids(&l.root, &mut all);
@@ -294,4 +294,53 @@ fn every_drop_of_every_node_passes_check_on_both_size_classes() {
         }
         assert!(n > 40, "{n} drops");
     }
+}
+
+#[test]
+fn routes_parse_format_and_mark_the_current_link_as_fixtures_layouts_routes_says() {
+    let f: Value = serde_json::from_str(&read("routes.json")).unwrap();
+    for case in f["parse"].as_array().unwrap() {
+        let hash = case["hash"].as_str().unwrap();
+        let route = Route::parse(hash);
+        assert_eq!(serde_json::to_value(&route).unwrap(), case["route"], "{hash}");
+        assert_eq!(route.format(), hash);
+        assert_eq!(Route::parse(&hash[1..]), route, "{hash} without its #");
+    }
+    for case in f["format"].as_array().unwrap() {
+        let route: Route = serde_json::from_value(case["route"].clone()).unwrap();
+        assert_eq!(route.format(), case["hash"]);
+    }
+    let links: Vec<&str> = f["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|l| l.as_str().unwrap())
+        .collect();
+    for case in f["current"].as_array().unwrap() {
+        let hash = case["hash"].as_str().unwrap();
+        let want = case["link"].as_u64().map(|i| usize::try_from(i).unwrap());
+        assert_eq!(Route::parse(hash).current(&links), want, "{hash}");
+    }
+}
+
+#[test]
+fn a_nav_holds_a_detail_slot_and_names_its_home_and_thread_nodes() {
+    let text = r#"{"format": 1, "root": {"type": "nav", "config": {"home": "inbox", "thread": "threads"}, "slots": {
+        "main": [{"type": "screen", "id": "inbox", "source": "core", "path": "/screens/inbox"}],
+        "detail": [{"type": "screen", "id": "detail", "source": "core", "path": "/screens/detail", "place": {"wide": "panel", "compact": "push"}}]
+    }}}"#;
+    let l = check(text, &CHAT).unwrap();
+    assert_eq!(l.root.config["home"], "inbox");
+    assert_eq!(l.resolved(SizeClass::Wide).slots["detail"][0].place, Place::Panel);
+    assert_eq!(l.resolved(SizeClass::Compact).slots["detail"][0].place, Place::Push);
+}
+
+#[test]
+fn one_screen_node_may_carry_the_command_bar_key() {
+    let text = r#"{"format": 1, "root": {"type": "nav", "slots": {"menu": [{"type": "screen", "source": "core", "path": "/screens/commands", "id": "commands", "place": "menu", "config": {"key": "mod+k"}}]}}}"#;
+    let layout = check(text, &CHAT).unwrap();
+    let node = &layout.root.slots["menu"][0];
+    assert_eq!(node.config["key"], "mod+k");
+    let unprefixed = text.replace("mod+k", "k");
+    assert!(check(&unprefixed, &CHAT).is_ok());
 }

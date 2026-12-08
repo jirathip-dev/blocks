@@ -1,5 +1,5 @@
-use blocks::{Row, Toned};
-use egui::{RichText, Ui};
+use blocks::{Bar, Row, Toned};
+use egui::{vec2, Rect, RichText, Sense, Ui};
 
 use crate::act;
 use crate::bidi;
@@ -32,6 +32,9 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             if let Some(s) = &b.subtitle {
                 toned(ui, cx, s);
             }
+            if let Some(r) = &b.bar {
+                bar(ui, cx, r);
+            }
         });
         if let Some(v) = &b.value {
             bidi::label(ui, RichText::new(text(v)).color(look.mute(ui)));
@@ -43,6 +46,25 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             menu::act(ui, cx, a);
         }
     });
+}
+
+const TRACK: f32 = 4.0;
+const ABOVE: f32 = 6.0;
+const TICK: f32 = 3.0;
+
+fn bar(ui: &mut Ui, cx: &Cx<'_>, r: &Bar) {
+    let look = cx.look;
+    let v = f32::from(r.value.min(100)) / 100.0;
+    ui.add_space(ABOVE);
+    let (track, _) = ui.allocate_exact_size(vec2(ui.available_width(), TRACK), Sense::hover());
+    let fill = track.width() * v;
+    let p = ui.painter();
+    p.rect_filled(track, 0.0, look.line(ui));
+    p.rect_filled(Rect::from_min_size(track.min, vec2(fill, TRACK)), 0.0, look.lead(ui));
+    if let Some(t) = r.tone.as_ref().filter(|_| r.value > 0) {
+        let at = track.min + vec2((fill - TICK).max(0.0), -TRACK / 2.0);
+        p.rect_filled(Rect::from_min_size(at, vec2(TICK, TRACK * 2.0)), 0.0, look.tone(ui, Some(t)));
+    }
 }
 
 pub(super) fn toned(ui: &mut Ui, cx: &Cx<'_>, s: &Toned) {

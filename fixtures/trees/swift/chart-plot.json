@@ -1,0 +1,9 @@
+{
+  "kind": "chart",
+  "id": "plot",
+  "variant": null,
+  "drawn": "native",
+  "role": "figure",
+  "name": "Max hang, 20 mm",
+  "children": []
+}

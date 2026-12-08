@@ -2,7 +2,7 @@
   "kind": "heat",
   "id": "rides",
   "variant": null,
-  "drawn": "fallback",
+  "drawn": "native",
   "role": "figure",
   "name": "When you ride",
   "children": []

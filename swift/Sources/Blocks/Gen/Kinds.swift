@@ -1,5 +1,5 @@
 extension Block {
-    package static let hosts: [String: String] = ["screen": "blocks", "modal": "blocks", "sheet": "blocks", "section": "blocks", "card": "blocks", "message": "blocks", "list": "rows", "scene": "lanes", "row": "rounds", "table": "rows"]
+    package static let hosts: [String: String] = ["screen": "blocks", "modal": "blocks", "sheet": "blocks", "section": "blocks", "card": "blocks", "message": "blocks", "tool": "blocks", "list": "rows", "scene": "lanes", "row": "rounds", "table": "rows"]
     package static let walked = ["blocks", "rows", "buttons", "rounds", "lanes"]
 
     package var typeAndID: (type: String, id: String?) {
@@ -32,6 +32,7 @@ extension Block {
         case .hero(let b): ("hero", b.id)
         case .media(let b): ("media", b.id)
         case .nav(let b): ("nav", b.id)
+        case .sidebar(let b): ("sidebar", b.id)
         case .island(let b): ("island", b.id)
         case .table(let b): ("table", b.id)
         case .steps(let b): ("steps", b.id)
@@ -42,11 +43,11 @@ extension Block {
         case .import(let b): ("import", b.id)
         case .message(let b): ("message", b.id)
         case .tool(let b): ("tool", b.id)
-        case .sidebar(let b): ("sidebar", b.id)
         case .boxplot(let b): ("boxplot", b.id)
         case .heat(let b): ("heat", b.id)
         case .plot(let b): ("plot", b.id)
         case .glance(let b): ("glance", b.id)
+        case .gauge(let b): ("gauge", b.id)
         case .terminal(let b): ("terminal", b.id)
         case .appBlock(let b): (b.type, b.id)
         }

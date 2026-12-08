@@ -2,7 +2,7 @@
   "kind": "heat",
   "id": "sleep",
   "variant": null,
-  "drawn": "fallback",
+  "drawn": "native",
   "role": "figure",
   "name": "Sleep score",
   "children": []

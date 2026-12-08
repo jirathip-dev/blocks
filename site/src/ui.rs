@@ -1,4 +1,7 @@
-use blocks::{Block, Button, Figure, Nav, NavLink, Part, Row, Screen, Section, Shown, Span, Tap, Text, Tone, Toned};
+use blocks::{
+    Block, Button, Figure, Nav, NavGroup, NavItem, NavLink, NavVariant, Part, Row, Screen, Section, Shown, Span, Tap,
+    Text, Tone, Toned,
+};
 
 use crate::looks::NAMES;
 
@@ -20,7 +23,7 @@ pub struct Page {
     pub md: Option<String>,
 }
 
-const LINKS: [(&str, &str); 8] = [
+const LINKS: [(&str, &str); 9] = [
     ("gallery", "gallery.html"),
     ("styles", "styles.html"),
     ("numbers", "numbers.html"),
@@ -28,18 +31,20 @@ const LINKS: [(&str, &str); 8] = [
     ("islands", "islands.html"),
     ("streams", "streams.html"),
     ("layout", "layout.html"),
+    ("examples", "examples.html"),
     ("playground", "playground.html"),
 ];
 
 fn nav(current: &str) -> Block {
-    let link = |label: &str, href: &str| NavLink {
+    let link = |label: &str, href: &str| NavItem {
         label: label.into(),
-        href: href.into(),
+        href: Some(href.into()),
         current: (label == current).then_some(true),
+        ..NavItem::default()
     };
-    let mut links: Vec<NavLink> = LINKS.iter().map(|(l, h)| link(l, h)).collect();
+    let mut links: Vec<NavItem> = LINKS.iter().map(|(l, h)| link(l, h)).collect();
     links.push(link("github", REPO));
-    let nav = b!(Nav(Nav::new(links).id("site-nav").brand(link("blocks", "index.html"))));
+    let nav = b!(Nav(link_bar("site-nav", links).brand(brand("blocks", "index.html"))));
     let looks = NAMES
         .iter()
         .chain([&("shared", "Shared")])
@@ -52,6 +57,20 @@ fn nav(current: &str) -> Block {
         })
         .collect();
     section("site-top", "", vec![nav, section("looks", "look", looks)])
+}
+
+pub(crate) fn link_bar(label: &str, links: Vec<NavItem>) -> Nav {
+    let groups = vec![NavGroup { title: None, links }];
+    Nav::new(label, groups).id(label).variant(NavVariant::Bar)
+}
+
+/// A bar's brand: its `label` linking to `href`.
+pub fn brand(label: &str, href: &str) -> NavLink {
+    NavLink {
+        label: label.into(),
+        href: href.into(),
+        ..NavLink::default()
+    }
 }
 
 pub fn page(id: &str, file: &str, title: &str, description: &str, body: Vec<Block>) -> Page {

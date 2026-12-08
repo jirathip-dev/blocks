@@ -5,7 +5,7 @@ pub(super) const RULE: Rule = Rule {
     severity: Severity::Warn,
     since: 1,
     what: "a text block's markdown over 600 characters",
-    fix: "Use `prose`, or split it under section headers.",
+    fix: "Write it as `text` with `parts`, or split it under section headers.",
 };
 
 pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {

@@ -1,10 +1,11 @@
-use blocks::theme::{At, Finish, Rule, Variant, AXES};
+use blocks::theme::{At, Finish, On, Rule, Variant, AXES};
+use blocks::Block;
 
 #[test]
 fn every_row_puts_declarations_only() {
     for axis in AXES {
         for (value, rows) in axis.values {
-            for row in *rows {
+            for row in rows.iter().filter(|r| r.on != On::Sheet) {
                 let named = row
                     .put
                     .as_bytes()
@@ -34,9 +35,26 @@ fn a_row_lands_on_every_selector_of_its_finish() {
 }
 
 #[test]
-fn the_fifteen_finishes_have_distinct_names() {
+fn the_sixteen_finishes_have_distinct_names() {
     let mut names: Vec<&str> = Finish::ALL.map(Finish::name).to_vec();
     names.sort_unstable();
     names.dedup();
-    assert_eq!(names.len(), 15);
+    assert_eq!(names.len(), 16);
+}
+
+#[test]
+fn every_kind_a_row_names_is_a_kind() {
+    let named: Vec<&str> = AXES
+        .iter()
+        .flat_map(|a| a.values.iter().flat_map(|(_, rows)| rows.iter()))
+        .filter_map(|r| match r.on {
+            On::Kinds(kinds) => Some(kinds.iter().copied()),
+            _ => None,
+        })
+        .flatten()
+        .collect();
+    assert_ne!(named.len(), 0);
+    for kind in named {
+        assert!(Block::KINDS.contains(&kind), "{kind} is no kind");
+    }
 }

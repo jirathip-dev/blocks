@@ -14,7 +14,7 @@ Open questions: (1) elapsed time only on the time axis, clock time later? (2) ad
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: an app that streams, the frame it sends, a web page, a Swift app, the tests |
-| `adr.md` | the question, what exists, four options with their measured cost, the decision in eleven parts, consequences, hot files, the `.drover/arch.toml` line |
+| `adr.md` | the question, what exists, four options with their measured cost, the decision in eleven parts, consequences, hot files, the `arch.toml` line |
 | `shapes.md` | the kind, what is unfit, the op and its three rules, what `diff` writes, the builder, `drawn`, the fixtures |
 | `boundaries.md` | which module gains what, what happens to a frame in each renderer, three statecharts |
 | `measured.md` | the shape of a series, drawing, the crate and Swift, measured; what was not |
@@ -34,7 +34,7 @@ Open questions: (1) elapsed time only on the time axis, clock time later? (2) ad
 ## The slices, in order
 
 One PR on this branch. Counted lines are an estimate from `chart`'s size in each renderer; the cap has 21,900
-lines of room (`drover cap blocks`).
+lines of room (the build orchestrator's cap count).
 
 | | Slice | Builds | Needs the design | Counted |
 |---|---|---|---|---|
@@ -85,5 +85,5 @@ At 1,440 and 390, light and dark, on the default look:
   `shelf.rs`, `mirror.rs`, `built.rs`, `tree.rs`, `site/kind/chart.rs`; `web/src/patch.ts`, `stream.ts`,
   `core/apply.ts`, `core/kind/prose.ts`, `render/kind/chart.ts` and `prose.ts`, `shell/host.ts`, `web/shot/shot.ts`,
   `web/test/shot.test.ts`; `Apply.swift`, `JSONValue.swift`, `Kind/Chart.swift`; `blocks-desktop`'s `draw.rs`;
-  `blocks-cli`'s `new.rs`; `docs/schema/`, `docs/headless.md`, `docs/extending.md`, `.drover/arch.toml`.
+  `blocks-cli`'s `new.rs`; `docs/schema/`, `docs/headless.md`, `docs/extending.md`, `arch.toml`.
 - `docs/architecture/message/` (the `append` op, #296), for the op's precedent.

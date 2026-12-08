@@ -22,6 +22,7 @@
     ],
     "choice": [
       "button",
+      "chip-label",
       "picked-label",
       "surface",
       "tint"
@@ -38,6 +39,11 @@
     "form": [
       "button",
       "surface"
+    ],
+    "gauge": [
+      "gauge",
+      "surface",
+      "title-label"
     ],
     "glance": [
       "title-label"
@@ -66,7 +72,9 @@
     "modal": [
       "button"
     ],
-    "nav": [],
+    "nav": [
+      "button"
+    ],
     "pages": [
       "button"
     ],
@@ -119,7 +127,9 @@
     "terminal": [],
     "text": [],
     "timeline": [],
-    "toast": [],
+    "toast": [
+      "button"
+    ],
     "tool": [],
     "web": []
   },
@@ -130,6 +140,18 @@
       ],
       "plain": []
     },
+    "corners": {
+      "nested": [],
+      "one": []
+    },
+    "current": {
+      "bar": [],
+      "fill": []
+    },
+    "figures": {
+      "default": [],
+      "tabular": []
+    },
     "fills": {
       "outline": [
         "tint"
@@ -138,6 +160,10 @@
         "tint"
       ],
       "tint": []
+    },
+    "frames": {
+      "fill": [],
+      "line": []
     },
     "labels": {
       "back": [
@@ -180,12 +206,20 @@
         "mark"
       ]
     },
+    "page": {
+      "dots": [],
+      "plain": []
+    },
     "sections": {
       "quiet": [
         "header-label",
         "section-label"
       ],
       "title": []
+    },
+    "sizes": {
+      "fit": [],
+      "readable": []
     },
     "surface": {
       "dashed": [
@@ -195,6 +229,12 @@
       "solid": [
         "surface"
       ]
+    },
+    "type": {
+      "default": [],
+      "inter": [],
+      "mono": [],
+      "serif": []
     }
   }
 }

@@ -1,9 +1,10 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
-use crate::kind::{Block, Fallback, Tap, Tone};
+use crate::kind::{Block, Chart, Fallback, Fields, Fit, Tap, Tone};
 
-listed! { 39: Boxplot(Boxplot) = "boxplot" }
+listed! { 39: #[doc = "The chart kind's box plot under its older name: write `chart` with the word `box`."] Boxplot(Boxplot) = "boxplot" }
+old! { "boxplot" => "`chart` with `chart: \"box\"`", gone: 4 }
 
 /// One category's box: its five numbers in order, the outliers beyond its whiskers and its tone.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -179,7 +180,7 @@ impl Boxplot {
     }
 }
 
-fn hands() -> Boxplot {
+pub(super) fn hands() -> Boxplot {
     Boxplot::new(
         "Peak force per hand",
         "Peak force",
@@ -247,9 +248,25 @@ fn sessions() -> Boxplot {
         })
 }
 
+pub(super) fn current(b: Box<Boxplot>) -> Block {
+    Block::Chart(Box::new(Chart::Box(*b)))
+}
+
+pub(super) fn before(o: &mut Fields) {
+    if o.get("type").is_some_and(|t| t == "chart") && o.get("chart").is_some_and(|c| c == "box") {
+        drop(o.remove("chart"));
+        o.insert("type".into(), "boxplot".into());
+    }
+}
+
 pub(super) fn sample() -> Vec<Block> {
     [hands(), fingers(), sessions()]
         .into_iter()
         .map(|b| Block::Boxplot(Box::new(b)))
         .collect()
+}
+
+impl Fit for Boxplot {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+    const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

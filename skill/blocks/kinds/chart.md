@@ -1,6 +1,6 @@
 # `chart`
 
-A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.
+A chart: series over named x values, or with the word `plot`, `box` or `heat` a line plot, a box plot or a heat map.
 
 The Rust type `Chart`; in TS, `chart(fields: Chart)` from `web/src/gen/builders.ts`.
 

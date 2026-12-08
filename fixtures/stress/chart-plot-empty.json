@@ -1,0 +1,15 @@
+{
+  "chart": "plot",
+  "id": "plot",
+  "series": [],
+  "title": "Max hang, 20 mm",
+  "type": "chart",
+  "x": {
+    "label": "Time",
+    "scale": "time"
+  },
+  "y": {
+    "label": "Force",
+    "unit": "kg"
+  }
+}

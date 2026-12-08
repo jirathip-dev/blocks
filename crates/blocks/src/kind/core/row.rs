@@ -1,9 +1,9 @@
-use crate::kind::{Accessory, Act, Block, Figure, Label, Round, RowStyle, Shown, Tap, Toned};
+use crate::kind::{Accessory, Act, Bar, Block, Figure, Label, Round, RowStyle, Shown, Tap, Toned};
 
 listed! { 4: Row(Row) = "row" }
 
 kind! {
-    /// One row of a list.
+    /// One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
     pub struct Row {
         id: Option<String>,
         #[serde(default)]
@@ -24,6 +24,7 @@ kind! {
         changed: Option<bool>,
         sticky: Option<bool>,
         rounds: Option<Vec<Round>>,
+        bar: Option<Bar>,
     }
 }
 

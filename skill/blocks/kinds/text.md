@@ -1,6 +1,6 @@
 # `text`
 
-Text: markdown, or a plain styled line.
+Text: short markdown, a tree of parts, or a plain styled line.
 
 The Rust type `Text`; in TS, `text(fields: Text)` from `web/src/gen/builders.ts`.
 
@@ -12,8 +12,10 @@ The Rust type `Text`; in TS, `text(fields: Text)` from `web/src/gen/builders.ts`
 | `font` | `string` | optional |
 | `id` | `string` | optional |
 | `markdown` | `string` | optional |
+| `parts` | `Part[]` | optional |
 | `show` | `Expr` | optional |
 | `size` | `number` | optional |
+| `streaming` | `boolean` | optional |
 | `style` | `TextStyle` | optional |
 | `text` | `string` | optional |
 | `tone` | `Tone` | optional |

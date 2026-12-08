@@ -1,6 +1,6 @@
 # `choice`
 
-A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.
+Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name.
 
 The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builders.ts`.
 
@@ -8,14 +8,16 @@ The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builde
 
 | field | type | |
 |---|---|---|
-| `action` | `string` | required |
+| `action` | `string` | optional |
 | `default` | `ChoiceDefault` | optional |
 | `id` | `string` | optional |
+| `multi` | `boolean` | optional |
+| `name` | `string` | optional |
 | `options` | `ChoiceOption[]` | required |
 | `other` | `Other` | optional |
 | `question` | `string` | optional |
 | `recommended` | `string` | optional |
-| `selected` | `string` | optional |
+| `selected` | `Picked` | optional |
 | `show` | `Expr` | optional |
 | `values` | `Record<string, unknown>` | optional |
 

@@ -49,10 +49,11 @@ const css = ["base", "kind", "shell", "look"]
       .map((file) => readFileSync(at("src/css", dir, file), "utf8")),
   )
   .join("");
+const face = readFileSync(at("src/css/face.css"), "utf8");
 const minified = async (source) => (await transform(source, { loader: "css", minify: true })).code;
 
-writeFileSync(at("dist/blocks.css"), await minified(`@layer blocks{\n${css}}\n`));
-const scoped = `@layer blocks{@scope (.b-view) to (:is(.b-island, .b-app):not([data-fallback]) > *){\n${css
+writeFileSync(at("dist/blocks.css"), await minified(`${face}@layer blocks{\n${css}}\n`));
+const scoped = `${face}@layer blocks{@scope (.b-view) to (:is(.b-island, .b-app):not([data-fallback]) > *){\n${css
   .replaceAll(":root", ":scope")
   .replace(/^html\{/gm, ":scope{")}}}\n`;
 writeFileSync(at("src/gen/scoped.css"), scoped);

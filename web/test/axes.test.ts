@@ -20,6 +20,7 @@ const rows = [
   ["button label case", { labels: { button: { case: "as-is" } } }, ".b-button>span", "", "textTransform", (v) => v === "none"],
   ["marks", { marks: "text" }, ".spi.done .spm", "::after", "content", (v) => v === '"done"'],
   ["sections", { sections: "quiet" }, ".sec>.sh", "", "fontSize", (v) => v === "11px"],
+  ["page plain", { page: "plain" }, "html", "", "backgroundImage", (v) => v.includes("rgba(0, 0, 0, 0) 25%")],
   ["figures tabular", { figures: "tabular" }, ".st b", "", "fontVariantNumeric", (v) => v === "tabular-nums"],
   ["easing calm", { easing: "calm" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.4, 0, 0.2, 1)"],
   ["easing bouncy", { easing: "bouncy" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.34, 1.3, 0.64, 1)"],
@@ -59,7 +60,19 @@ test("each style axis changes what the tiles draw, from the default look", async
 });
 
 test("an axis adds no animation or transition: motion stays the --motion scaled transforms and fades", () => {
-  const all = { easing: "bouncy", type: "default", figures: "tabular", radius: 2, surface: "dashed", fills: "outline", buttons: "filled", marks: "text", sections: "quiet", labels: { header: { prefix: "[" } } };
+  const all = { easing: "bouncy", type: "default", figures: "tabular", page: "plain", radius: 2, surface: "dashed", fills: "outline", buttons: "filled", marks: "text", sections: "quiet", labels: { header: { prefix: "[" } } };
   const text = css(defaultPair, all);
   strictEqual(/animation|transition|(?<!-)transform/.test(text), false, text);
+});
+
+test("a plain page draws no dot grid: its page is the bare background, where the default page draws dots", async () => {
+  const look = await browser.newPage({ viewport: { width: 64, height: 64 } });
+  const ground = async (own) => {
+    await look.setContent(`<!doctype html><style>${sheet}</style><style>${own}</style><body>`);
+    return look.screenshot();
+  };
+  const bare = await ground(`${css(defaultPair)}html{background:var(--bg)}`);
+  strictEqual((await ground(css(defaultPair, { page: "plain" }))).equals(bare), true);
+  strictEqual((await ground(css(defaultPair))).equals(bare), false);
+  await look.close();
 });

@@ -13,7 +13,9 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
         let mut labels: Vec<&str> = acts(b.o).into_iter().filter_map(|a| text(a, "label")).collect();
         match b.kind {
             "button" => labels.extend(text(b.o, "label")),
-            "chips" => labels.extend(list(b.o, "options").filter_map(|o| text(o, "label"))),
+            "chips" | "choice" if b.o.get("name").is_some() => {
+                labels.extend(list(b.o, "options").filter_map(|o| text(o, "label")));
+            }
             "message" | "tool" => labels.extend(text(b.o, "name")),
             _ => {}
         }

@@ -35,7 +35,7 @@ refused. It is never sent to a client, so no client changes.
 
 `Catalog::read(json)` refuses an unknown key, a kind that is no core kind, a field its kind lacks, a field that is
 never offered (`id`, `fallback`, local state, a tap's `open`, `sheet` or `thread`), and an example that does not fit.
-`guard::lint_in(screen, catalog)` holds any screen to a catalog with the eight `catalog/` rules in `docs/guard.md`.
+`guard::lint_in(screen, catalog)` holds any screen to a catalog with the `catalog/` rules in `docs/guard/catalogs.md`.
 
 ## The prompt
 

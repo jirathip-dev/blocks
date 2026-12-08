@@ -1,30 +1,11 @@
-import type { Field, LineItem, Lines, Lit } from "../../gen/types.ts";
-import { evaluate } from "../../core/eval.ts";
+import type { Field, LineItem, Lines } from "../../gen/types.ts";
+import { balance, errors, fixed, hint, holds, label, minor, money, num, ro, rows, shown, total } from "../../core/kind/lines.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 
 type Draft = { base: string; rows: LineItem[] };
 const drafts = new Map<string, Draft>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
-
-/// A decimal as a whole count of minor units, rounded half up, as the crate's site writer: never a float sum.
-export function minor(v: unknown, scale: number): number | null {
-  const s = typeof v === "number" || typeof v === "string" ? String(v) : "";
-  const m = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(s.replace(/[,\s]/g, ""));
-  const [int, frac] = [m?.[2] ?? "", m?.[3] ?? ""];
-  if (!m || (!int && !frac)) return null;
-  const n = Number(int + frac.padEnd(scale, "0").slice(0, scale)) + (frac.charAt(scale) >= "5" ? 1 : 0);
-  return m[1] === "-" ? -n : n;
-}
-
-/// Minor units as grouped money with `scale` decimals.
-export function money(m: number, scale: number): string {
-  const d = String(Math.abs(m)).padStart(scale + 1, "0");
-  const int = d.slice(0, d.length - scale).replace(/\B(?=(\d{3})+$)/g, ",");
-  return `${m < 0 ? "-" : ""}${int}${scale ? "." + d.slice(d.length - scale) : ""}`;
-}
-
-const hint = (x: Field) => ("placeholder" in x && typeof x.placeholder === "string" ? x.placeholder : undefined);
 
 const picker = (x: Field) => {
   const s = el("select");
@@ -37,36 +18,7 @@ const off = (e: HTMLElement, on: boolean) => {
   if (on) e.setAttribute("disabled", "");
 };
 
-const lit = (v: unknown): Lit => {
-  const t = typeof v === "string" ? v.replace(/[,\s]/g, "") : "";
-  if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return Number(t);
-  return typeof v === "string" || typeof v === "number" || typeof v === "boolean" ? v : null;
-};
-
 type K = { b: Lines; c: Ctx; d: Draft; key: string; scale: number; sums: Set<string>; root: HTMLElement; foot: HTMLElement };
-
-const label = (x: Field) => x.label ?? x.name;
-const num = (k: K, x: Field) => k.sums.has(x.name) || ("keyboard" in x && x.keyboard === "number");
-const ro = (k: K, x: Field) => x.enabled === false || k.b.calc?.[x.name] != null;
-const fixed = (k: K) => k.b.add == null;
-const errors = (k: K) => (k.b.errors ?? []).filter((e) => e.row == null || k.d.rows.some((r) => r.id === e.row));
-
-function cell(k: K, r: LineItem, x: Field): unknown {
-  const calc = k.b.calc?.[x.name];
-  if (calc == null) return r.values[x.name];
-  const state: Record<string, Lit> = {};
-  for (const [n, v] of Object.entries(r.values)) state[n] = lit(v);
-  return evaluate(calc, state);
-}
-
-function shown(k: K, r: LineItem, x: Field): string {
-  const v = cell(k, r, x);
-  const m = minor(v, k.scale);
-  return k.sums.has(x.name) && m !== null ? money(m, k.scale) : v == null || v === "" ? "—" : String(v);
-}
-
-const rows = (k: K) => k.d.rows.map((r) => ({ id: r.id, values: Object.fromEntries(k.b.columns.map((x) => [x.name, cell(k, r, x) ?? ""])) }));
-const total = (k: K, n: string) => k.d.rows.reduce((t, r) => t + (minor(cell(k, r, k.b.columns.find((x) => x.name === n) ?? { type: "text", name: n }), k.scale) ?? 0), 0);
 
 function check(k: K) {
   const a = k.b.action;
@@ -89,11 +41,9 @@ function totals(k: K): HTMLElement {
   return t;
 }
 
-function balance(k: K, [dr = "", cr = ""]: string[]): HTMLElement {
-  const name = (n: string) => (k.b.columns.find((x) => x.name === n)?.label ?? n).toLowerCase();
-  const gap = total(k, dr) - total(k, cr);
-  const say = gap ? `out of balance · ${name(gap > 0 ? cr : dr)} short by ${money(Math.abs(gap), k.scale)}` : `balanced · ${name(dr)} = ${name(cr)}`;
-  const p = h("p", gap ? "lqb off" : "lqb ok", say);
+function balanced(k: K, cols: string[]): HTMLElement {
+  const { off, say } = balance(k, cols);
+  const p = h("p", off ? "lqb off" : "lqb ok", say);
   p.setAttribute("role", "status");
   return p;
 }
@@ -105,13 +55,11 @@ function paint(k: K) {
     const x = b.columns.find((y) => y.name === v.dataset["cell"]);
     if (r && x) v.textContent = shown(k, r, x);
   });
-  foot.replaceChildren(...(k.sums.size ? [totals(k)] : []), ...(b.balance ? [balance(k, b.balance)] : []));
+  foot.replaceChildren(...(k.sums.size ? [totals(k)] : []), ...(b.balance ? [balanced(k, b.balance)] : []));
   const out = foot.querySelector(".lqb.off") !== null;
   const s = b.submit;
   if (!s) return;
-  const errs = errors(k);
-  const bad = new Set(errs.flatMap((e) => (e.row == null ? [] : [e.row]))).size;
-  const note = [bad ? `fix ${bad === 1 ? "1 line" : `${bad} lines`}` : errs.length ? "fix the error" : "", out ? "balance the entry" : ""].filter(Boolean).join(" and ");
+  const note = holds(k, out);
   const go = btn(s.label, "", undefined, s.action);
   off(go, Boolean(note) || s.off === true);
   go.onclick = () =>

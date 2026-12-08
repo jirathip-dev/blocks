@@ -150,12 +150,12 @@ const plain = (v: unknown): Lit => (v === null || typeof v === "boolean" || type
 /// What `field` holding `held` puts in local state: null, a switch, a number or a string; a list puts its length, an empty one null.
 export const lit = (_field: unknown, held: unknown): Lit => (Array.isArray(held) ? held.length || null : plain(held));
 
-/// The screen's start state: its `state`, each field's `value` and each chips' first `selected`.
+/// The screen's start state: its `state`, each field's `value` and each named choice's first `selected`.
 export function start(screen: unknown): State {
   const s: State = {};
   const seed = (b: Rec) => {
     for (const f of named(b)) s[String(f["name"])] = lit(f, f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null));
-    if (b["type"] === "chips" && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : null);
+    if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : (b["selected"] ?? null));
     kids(b).forEach(seed);
   };
   if (rec(screen)) {

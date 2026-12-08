@@ -1,0 +1,25 @@
+{
+  "type": "sidebar",
+  "id": "side",
+  "label": "ראשי",
+  "groups": [
+    {
+      "title": "עבודה",
+      "links": [
+        {
+          "label": "הזמנות",
+          "href": "#orders",
+          "icon": "✉",
+          "current": true,
+          "badge": {
+            "count": 3
+          }
+        },
+        {
+          "label": "لوحة",
+          "href": "#board"
+        }
+      ]
+    }
+  ]
+}

@@ -39,3 +39,7 @@
 .rdk{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .rdb>.txt{margin:0}
 .rw>.row{border-bottom:0}
+.rpg{position:relative;flex-basis:100%;height:var(--s1);margin-top:calc(var(--s2) * .75);overflow-x:clip;background:var(--line);border-radius:var(--radius);--tk:transparent}
+.rpg>b{display:block;height:100%;background:var(--l);border-radius:var(--radius);transform:scaleX(calc(var(--v) / 100));transform-origin:left;transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}
+.rpg::after{content:"";position:absolute;top:calc(-1 * var(--ring));left:0;width:100%;height:calc(var(--s1) + 2 * var(--ring));background:linear-gradient(var(--tk),var(--tk)) 0 0/var(--mark) 100% no-repeat;transform:translateX(calc(var(--v) / 100 * (100% - var(--mark))));transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}
+.rpg:is(.ok,.working){--tk:var(--g)}.rpg:is(.warn,.needs){--tk:var(--a)}.rpg:is(.bad,.fail){--tk:var(--r)}.rpg.info{--tk:var(--c)}.rpg.accent{--tk:var(--p)}.rpg.zero{--tk:transparent}

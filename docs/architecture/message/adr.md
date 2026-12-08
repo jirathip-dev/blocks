@@ -33,7 +33,7 @@ reach them without sending again, or drawing again, what is already there?
 - `Built::check` refuses two objects of one block that send the same action.
 - A client that meets an op it does not know drops the frame and asks for the whole screen
   (`docs/schema/versioning.md`). Release `v2.0` exists, so the compat job runs it on today's `fixtures/protocol/`.
-- `web/src/patch.ts` is at its 200-line limit. The cap has 292 lines left (`drover cap blocks`).
+- `web/src/patch.ts` is at its 200-line limit. The cap has 292 lines left (the build orchestrator's cap count).
 
 ## Options
 
@@ -156,7 +156,7 @@ rule table test asks; each widened rule gets a test of its new case.
 - **Docs** are already one file per area: the op goes in `docs/schema/stream.md`, the kinds in
   `docs/schema/blocks.md`.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 The slice that adds the op adds, in the same PR that moves `apply`:
 

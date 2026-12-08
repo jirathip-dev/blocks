@@ -54,13 +54,30 @@ fn the_right_to_left_sample_is_the_checked_in_png_in_light_and_dark() {
 }
 
 #[test]
-fn the_right_to_left_sample_holds_every_kind_drawn_natively() {
-    let text = std::fs::read_to_string(dir("rtl").join("screen.json")).unwrap();
-    for kind in blocks_desktop::kinds() {
-        assert!(
-            text.contains(&format!("\"type\": \"{kind}\"")),
-            "{kind} is not in tests/rtl/screen.json"
-        );
+fn each_kind_egui_draws_has_one_right_to_left_block_drawn_alone_in_reading_order() {
+    let mut files: Vec<String> = std::fs::read_dir(dir("rtl/kind"))
+        .unwrap()
+        .map(|e| e.unwrap().path().file_stem().unwrap().to_string_lossy().into_owned())
+        .collect();
+    files.sort();
+    let mut kinds: Vec<String> = blocks_desktop::kinds().iter().map(ToString::to_string).collect();
+    kinds.sort();
+    assert_eq!(
+        files, kinds,
+        "tests/rtl/kind/ holds one <kind>.json per kind egui draws natively"
+    );
+    for kind in kinds {
+        let text = std::fs::read_to_string(dir("rtl/kind").join(format!("{kind}.json"))).unwrap();
+        let block: serde_json::Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(block["type"], kind.as_str(), "rtl/kind/{kind}.json");
+        let mut desk = Desk::new(serde_json::from_value(block).unwrap()).size(390, 844);
+        for f in RTL_FONTS {
+            desk = desk.font(std::fs::read(dir(f)).unwrap());
+        }
+        let steps: Vec<Step> = serde_json::from_value(json!([{"shot": {"name": "s"}}])).unwrap();
+        let mut run = desk.run(&steps);
+        run.check(&Want::default());
+        assert!(run.faults.is_empty(), "rtl/kind/{kind}.json: {:?}", run.faults);
     }
 }
 

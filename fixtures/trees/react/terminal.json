@@ -2,7 +2,7 @@
   "kind": "terminal",
   "id": "term",
   "variant": null,
-  "drawn": "fallback",
+  "drawn": "native",
   "role": "log",
   "name": "Shell",
   "children": []

@@ -2,7 +2,7 @@
 
 Decision: a slow action shows a "working…" toast only after 400 ms and keeps it at least 600 ms, then the same toast morphs into the answer. A toast whose id is already showing updates in place with its clock restarted, and its id never queues twice. Dragging a toast down past 40 % of its height, or flicking it down, dismisses it. A shorter drag springs back. A new `spring` easing is open to any look. Only transform and opacity move.
 Screens: the pending toast (fast answer, still working, the morph), the same-id update (before, after, turning bad, id gone), and swipe to dismiss (mid-drag, let go, the spring curve), each at 1440 and 390.
-Open questions: (1) No swag pack is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's own default theme. (2) A toast id that is still *waiting* in the queue: I replace it in its place, so the queue never holds two of one id. Is that right, or should it queue as new?
+Open questions: (1) No pack from the theme repo is pinned in Cargo.toml, package.json or Package.swift, so these are drawn on the repo's own default theme. (2) A toast id that is still *waiting* in the queue: I replace it in its place, so the queue never holds two of one id. Is that right, or should it queue as new?
 
 ## Images
 

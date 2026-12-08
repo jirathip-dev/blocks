@@ -2,7 +2,7 @@
 
 ## Which module gains what
 
-No layer in `.drover/arch.toml` changes. Each row stays inside what its layer may use today.
+No layer in `arch.toml` changes. Each row stays inside what its layer may use today.
 
 | Module | Gains | Calls |
 |---|---|---|

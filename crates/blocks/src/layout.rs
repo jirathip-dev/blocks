@@ -5,12 +5,70 @@ use serde_json::{Map, Value};
 
 const NAV: Component = Component {
     kind: "nav",
-    slots: &["side", "main", "menu"],
-    config: &[],
+    slots: &["side", "main", "menu", "detail"],
+    config: &["home", "thread"],
 };
+const SCREEN: &[&str] = &["key"];
 const MAX_BYTES: usize = 64 * 1024;
 const MAX_DEPTH: usize = 6;
 const MAX_NODES: usize = 200;
+
+/// Where a split `nav` is: `#<node>[/<rest>][?<query>][~<detail>]`, the hash that is its only state.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Route {
+    pub node: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rest: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub query: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detail: Option<String>,
+}
+
+impl Route {
+    /// `hash` read at its first `~`, then its first `?`, then its first `/`; a bare node id is `{ node }`.
+    pub fn parse(hash: &str) -> Self {
+        fn cut(s: &str, at: char) -> (&str, Option<String>) {
+            s.split_once(at)
+                .map_or((s, None), |(a, b)| (a, (!b.is_empty()).then(|| b.to_owned())))
+        }
+        let (head, detail) = cut(hash.strip_prefix('#').unwrap_or(hash), '~');
+        let (head, query) = cut(head, '?');
+        let (node, rest) = cut(head, '/');
+        Self {
+            node: node.into(),
+            rest,
+            query,
+            detail,
+        }
+    }
+
+    /// The hash, `#` first, with a `~` in rest or query written `%7E`.
+    pub fn format(&self) -> String {
+        let part = |mark: &str, s: Option<String>| s.map_or_else(String::new, |s| format!("{mark}{s}"));
+        let esc = |s: Option<&str>| s.map(|s| s.replace('~', "%7E"));
+        format!(
+            "#{}{}{}{}",
+            self.node,
+            part("/", esc(self.rest.as_deref())),
+            part("?", esc(self.query.as_deref())),
+            part("~", self.detail.clone())
+        )
+    }
+
+    /// The index of the link whose href best matches: same node, its rest a whole-segment prefix of ours, the longest.
+    pub fn current(&self, hrefs: &[&str]) -> Option<usize> {
+        let rest = self.rest.as_deref().unwrap_or_default();
+        let score = |href: &str| {
+            let l = Self::parse(href.strip_prefix('#')?);
+            let at = l.rest.as_deref().unwrap_or_default();
+            let under = at.is_empty() || rest == at || rest.strip_prefix(at).is_some_and(|r| r.starts_with('/'));
+            (l.node == self.node && under).then_some(at.len())
+        };
+        let found = hrefs.iter().enumerate().filter_map(|(i, h)| Some((score(h)?, i)));
+        found.rev().max_by_key(|&(s, _)| s).map(|(_, i)| i)
+    }
+}
 
 /// The owner's `layout.json`, checked against an app's `Contract`.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -276,6 +334,7 @@ pub fn check(text: &str, c: &Contract) -> Result<Layout, Broken> {
         c,
         ids: HashSet::new(),
         count: 0,
+        keyed: false,
     };
     let root = reader
         .node(root, "root", 1)
@@ -313,6 +372,7 @@ struct Reader<'c> {
     c: &'c Contract,
     ids: HashSet<String>,
     count: usize,
+    keyed: bool,
 }
 
 impl Reader<'_> {
@@ -362,9 +422,12 @@ impl Reader<'_> {
             }
         };
         let config = n.get("config").and_then(Value::as_object).cloned().unwrap_or_default();
-        let (slots, keys) = component.map_or((&[][..], &[][..]), |c| (c.slots, c.config));
+        let (slots, keys) = component.map_or((&[][..], SCREEN), |c| (c.slots, c.config));
         if let Some(k) = config.keys().find(|k| !keys.contains(&k.as_str())) {
             return Err(fail("unknown config", k));
+        }
+        if component.is_none() {
+            self.key(&config).map_err(|(what, bad)| fail(what, &bad))?;
         }
         let mut children = BTreeMap::new();
         for (slot, list) in n.get("slots").and_then(Value::as_object).into_iter().flatten() {
@@ -387,6 +450,28 @@ impl Reader<'_> {
             slots: children,
         })
     }
+}
+
+impl Reader<'_> {
+    fn key(&mut self, config: &Map<String, Value>) -> Result<(), (&'static str, String)> {
+        let Some(k) = config.get("key") else {
+            return Ok(());
+        };
+        let k = k.as_str().unwrap_or_default();
+        if !is_key(k) {
+            return Err(("a key is a letter or digit after an optional mod+, not", k.to_owned()));
+        }
+        if self.keyed {
+            return Err(("a second node with a key", k.to_owned()));
+        }
+        self.keyed = true;
+        Ok(())
+    }
+}
+
+fn is_key(k: &str) -> bool {
+    let mut c = k.strip_prefix("mod+").unwrap_or(k).chars();
+    c.next().is_some_and(|c| c.is_ascii_alphanumeric()) && c.next().is_none()
 }
 
 fn placement(v: Option<&Value>) -> Result<Placement, &str> {

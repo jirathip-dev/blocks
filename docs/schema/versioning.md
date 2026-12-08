@@ -18,3 +18,4 @@
 | Version | Change | One version behind gets |
 |---|---|---|
 | 2 | an `Answer`'s `toast` is a `toast` object (`title`, `tone`, `undo`), not a string | its `title` as the string, "Done" when empty; `MediaType::write` does it |
+| 3 | six kinds are written under four names (`chart`, `text`, `nav`, `choice`); one version behind gets each under its old name | each block under its 2.x name: a `text` with `parts` as `prose`; `MediaType::write` does it |

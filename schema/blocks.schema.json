@@ -231,6 +231,7 @@
               "hero",
               "media",
               "nav",
+              "sidebar",
               "island",
               "table",
               "steps",
@@ -241,11 +242,11 @@
               "import",
               "message",
               "tool",
-              "sidebar",
               "boxplot",
               "heat",
               "plot",
               "glance",
+              "gauge",
               "terminal"
             ]
           },
@@ -542,7 +543,8 @@
           "type": "object"
         },
         {
-          "$ref": "#/$defs/Chips",
+          "$ref": "#/$defs/Choice",
+          "description": "The choice kind's chips under their older name: write `choice` with its `name`.",
           "properties": {
             "type": {
               "const": "chips",
@@ -685,7 +687,8 @@
           "type": "object"
         },
         {
-          "$ref": "#/$defs/Prose",
+          "$ref": "#/$defs/Text",
+          "description": "The text kind's parts under their older name: write `text` with the same `parts`.",
           "properties": {
             "type": {
               "const": "prose",
@@ -728,6 +731,20 @@
           "properties": {
             "type": {
               "const": "nav",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Nav",
+          "description": "The nav kind's side nav under its older name: write `nav`.",
+          "properties": {
+            "type": {
+              "const": "sidebar",
               "type": "string"
             }
           },
@@ -867,20 +884,8 @@
           "type": "object"
         },
         {
-          "$ref": "#/$defs/Sidebar",
-          "properties": {
-            "type": {
-              "const": "sidebar",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type"
-          ],
-          "type": "object"
-        },
-        {
           "$ref": "#/$defs/Boxplot",
+          "description": "The chart kind's box plot under its older name: write `chart` with the word `box`.",
           "properties": {
             "type": {
               "const": "boxplot",
@@ -894,6 +899,7 @@
         },
         {
           "$ref": "#/$defs/Heat",
+          "description": "The chart kind's heat map under its older name: write `chart` with the word `heat`.",
           "properties": {
             "type": {
               "const": "heat",
@@ -907,6 +913,7 @@
         },
         {
           "$ref": "#/$defs/Plot",
+          "description": "The chart kind's plot under its older name: write `chart` with the word `plot`.",
           "properties": {
             "type": {
               "const": "plot",
@@ -923,6 +930,19 @@
           "properties": {
             "type": {
               "const": "glance",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Gauge",
+          "properties": {
+            "type": {
+              "const": "gauge",
               "type": "string"
             }
           },
@@ -1359,115 +1379,51 @@
       ]
     },
     "Chart": {
-      "additionalProperties": true,
-      "description": "A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.",
-      "properties": {
-        "chart": {
-          "$ref": "#/$defs/ChartKind"
-        },
-        "currency": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "empty": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "era": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Era"
-            },
-            {
-              "type": "null"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Plot",
+          "properties": {
+            "chart": {
+              "const": "plot",
+              "type": "string"
             }
-          ]
-        },
-        "format": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ChartFormat"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "lang": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "move": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Gesture"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "selected": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "series": {
-          "items": {
-            "$ref": "#/$defs/Series"
           },
-          "type": "array"
+          "required": [
+            "chart"
+          ],
+          "type": "object"
         },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
+        {
+          "$ref": "#/$defs/Boxplot",
+          "properties": {
+            "chart": {
+              "const": "box",
+              "type": "string"
             }
-          ]
-        },
-        "tap": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Tap"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "title": {
-          "type": "string"
-        },
-        "x": {
-          "items": {
-            "type": "string"
           },
-          "type": "array"
+          "required": [
+            "chart"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Heat",
+          "properties": {
+            "chart": {
+              "const": "heat",
+              "type": "string"
+            }
+          },
+          "required": [
+            "chart"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Named"
         }
-      },
-      "required": [
-        "title",
-        "chart",
-        "x",
-        "series"
       ],
-      "type": "object"
+      "description": "A chart: series over named x values, or with the word `plot`, `box` or `heat` a line plot, a box plot or a heat map."
     },
     "ChartFormat": {
       "anyOf": [
@@ -1534,30 +1490,24 @@
       ],
       "description": "What an `insert` adds: a block, a scene's lane, a row's round or a table's row."
     },
-    "ChipOption": {
-      "description": "One chip.",
-      "properties": {
-        "label": {
-          "type": "string"
-        },
-        "value": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "value",
-        "label"
-      ],
-      "type": "object"
-    },
-    "Chips": {
+    "Choice": {
       "additionalProperties": true,
-      "description": "A row of chips, one or many selected.",
+      "description": "Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name.",
       "properties": {
         "action": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChoiceDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "id": {
@@ -1573,58 +1523,6 @@
           ]
         },
         "name": {
-          "type": "string"
-        },
-        "options": {
-          "items": {
-            "$ref": "#/$defs/ChipOption"
-          },
-          "type": "array"
-        },
-        "selected": {
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "name",
-        "options"
-      ],
-      "type": "object"
-    },
-    "Choice": {
-      "additionalProperties": true,
-      "description": "A question with options, as buttons or as a grid of pictures, one of them selected; a free answer and a default.",
-      "properties": {
-        "action": {
-          "type": "string"
-        },
-        "default": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ChoiceDefault"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "id": {
           "type": [
             "string",
             "null"
@@ -1659,9 +1557,13 @@
           ]
         },
         "selected": {
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Picked"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {
@@ -1683,7 +1585,6 @@
         }
       },
       "required": [
-        "action",
         "options"
       ],
       "type": "object"
@@ -1711,7 +1612,7 @@
       "type": "object"
     },
     "ChoiceOption": {
-      "description": "One answer of a choice; `src` is its picture.",
+      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.",
       "properties": {
         "confirm": {
           "anyOf": [
@@ -1730,6 +1631,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "value": {
@@ -3094,6 +3005,120 @@
       "required": [
         "k",
         "rev"
+      ],
+      "type": "object"
+    },
+    "Gauge": {
+      "additionalProperties": true,
+      "description": "One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.",
+      "properties": {
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "marks": {
+          "items": {
+            "$ref": "#/$defs/GaugeMark"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sides": {
+          "items": {
+            "$ref": "#/$defs/GaugeSide"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "value": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "GaugeMark": {
+      "description": "A named point on the scale, 0 to 100: the value reaches it at `at`.",
+      "properties": {
+        "at": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "at"
+      ],
+      "type": "object"
+    },
+    "GaugeSide": {
+      "description": "A small gauge beside the main one: how full its face is, 0 to 100, and the figure it shows.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "sub": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
       ],
       "type": "object"
     },
@@ -5121,14 +5146,39 @@
       ],
       "description": "A list's next page: a link to it, or an action that loads it in place."
     },
-    "Nav": {
+    "Named": {
       "additionalProperties": true,
-      "description": "A site's link bar.",
+      "description": "A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.",
       "properties": {
-        "brand": {
+        "chart": {
+          "$ref": "#/$defs/ChartKind"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "era": {
           "anyOf": [
             {
-              "$ref": "#/$defs/NavLink"
+              "$ref": "#/$defs/Era"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChartFormat"
             },
             {
               "type": "null"
@@ -5141,9 +5191,31 @@
             "null"
           ]
         },
-        "links": {
+        "lang": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "move": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "series": {
           "items": {
-            "$ref": "#/$defs/NavLink"
+            "$ref": "#/$defs/Series"
           },
           "type": "array"
         },
@@ -5156,6 +5228,150 @@
               "type": "null"
             }
           ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "x": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "chart",
+        "x",
+        "series"
+      ],
+      "type": "object"
+    },
+    "Nav": {
+      "additionalProperties": true,
+      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
+      "properties": {
+        "brand": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavLink"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "footer": {
+          "items": {
+            "$ref": "#/$defs/NavLink"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/NavGroup"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavVariant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "groups"
+      ],
+      "type": "object"
+    },
+    "NavBadge": {
+      "description": "A count on a link; the `bad` tone draws it as needing attention.",
+      "properties": {
+        "count": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
+    "NavGroup": {
+      "description": "A run of rows under an optional title.",
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/$defs/NavItem"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -5163,9 +5379,80 @@
       ],
       "type": "object"
     },
-    "NavLink": {
-      "description": "A link of a site's bar.",
+    "NavItem": {
+      "description": "A group's row: a link, or with `children` a parent that opens to show its links.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavBadge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/NavLink"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "current": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "href": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "NavLink": {
+      "description": "A nav link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavBadge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "current": {
           "type": [
             "boolean",
@@ -5174,6 +5461,18 @@
         },
         "href": {
           "type": "string"
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "label": {
           "type": "string"
@@ -5184,6 +5483,20 @@
         "href"
       ],
       "type": "object"
+    },
+    "NavVariant": {
+      "anyOf": [
+        {
+          "enum": [
+            "side",
+            "bar"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Node": {
       "description": "A node of a diagram.",
@@ -5259,7 +5572,7 @@
       "description": "A diagram's nodes: a list of nodes by `id`, or a map of nodes by name."
     },
     "OldFrame": {
-      "description": "A frame of the old per-screen stream, `{\"seq\", \"ops\"}`, as cooee reads it today.",
+      "description": "A frame of the old per-screen stream, `{\"seq\", \"ops\"}`, as older clients read it today.",
       "properties": {
         "ops": {
           "items": {
@@ -6078,6 +6391,20 @@
         }
       ]
     },
+    "Picked": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "What is picked: one value, or several under `multi`."
+    },
     "PickerField": {
       "additionalProperties": true,
       "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control.",
@@ -6520,44 +6847,6 @@
       ],
       "type": "object"
     },
-    "Prose": {
-      "additionalProperties": true,
-      "description": "Text as a tree of headings, paragraphs, lists, quotes, code and tables.",
-      "properties": {
-        "id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "parts": {
-          "items": {
-            "$ref": "#/$defs/Part"
-          },
-          "type": "array"
-        },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "streaming": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "parts"
-      ],
-      "type": "object"
-    },
     "Queued": {
       "description": "A message queued for the turn's end.",
       "properties": {
@@ -6747,7 +7036,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list.",
+      "description": "One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -6763,6 +7052,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bar": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bar"
             },
             {
               "type": "null"
@@ -7279,7 +7578,7 @@
     },
     "Screen": {
       "additionalProperties": true,
-      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; the Swift views and the desktop draw the title and actions and leave Back to the host app.",
+      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app.",
       "properties": {
         "actions": {
           "items": {
@@ -7349,6 +7648,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "narrow": {
+          "type": [
+            "boolean",
+            "null"
           ]
         },
         "pending": {
@@ -7908,217 +8213,6 @@
         }
       ],
       "description": "A shown value (a row's or tile's value, a card's meta, a label's text): a string, a number, a state key's value, or a time."
-    },
-    "SideBadge": {
-      "description": "A count on a link; the `bad` tone draws it as needing attention.",
-      "properties": {
-        "count": {
-          "format": "uint64",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "tone": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Tone"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "count"
-      ],
-      "type": "object"
-    },
-    "SideGroup": {
-      "description": "A run of rows under an optional title.",
-      "properties": {
-        "links": {
-          "items": {
-            "$ref": "#/$defs/SideItem"
-          },
-          "type": "array"
-        },
-        "title": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "links"
-      ],
-      "type": "object"
-    },
-    "SideItem": {
-      "description": "A group's row: a link, or with `children` a parent that opens to show its links.",
-      "properties": {
-        "badge": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SideBadge"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "children": {
-          "items": {
-            "$ref": "#/$defs/SideLink"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "current": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "href": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "icon": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "image": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "label": {
-          "type": "string"
-        },
-        "open": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "label"
-      ],
-      "type": "object"
-    },
-    "SideLink": {
-      "description": "A sidebar link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.",
-      "properties": {
-        "badge": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SideBadge"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "current": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "href": {
-          "type": "string"
-        },
-        "icon": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "image": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "label": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "label",
-        "href"
-      ],
-      "type": "object"
-    },
-    "Sidebar": {
-      "additionalProperties": true,
-      "description": "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.",
-      "properties": {
-        "brand": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SideLink"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "empty": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "footer": {
-          "items": {
-            "$ref": "#/$defs/SideLink"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "groups": {
-          "items": {
-            "$ref": "#/$defs/SideGroup"
-          },
-          "type": "array"
-        },
-        "id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "label": {
-          "type": "string"
-        },
-        "show": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Expr"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "label",
-        "groups"
-      ],
-      "type": "object"
     },
     "Sky": {
       "anyOf": [
@@ -8783,7 +8877,7 @@
     },
     "Steps": {
       "additionalProperties": true,
-      "description": "A stepper of named steps with its current one, or progress bars; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper).",
+      "description": "A stepper of named steps with its current one; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper).",
       "properties": {
         "bars": {
           "items": {
@@ -9595,7 +9689,7 @@
     },
     "Text": {
       "additionalProperties": true,
-      "description": "Text: markdown, or a plain styled line.",
+      "description": "Text: short markdown, a tree of parts, or a plain styled line.",
       "properties": {
         "center": {
           "type": [
@@ -9621,6 +9715,15 @@
             "null"
           ]
         },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -9634,6 +9737,12 @@
         "size": {
           "type": [
             "number",
+            "null"
+          ]
+        },
+        "streaming": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -10303,8 +10412,17 @@
     },
     "Tool": {
       "additionalProperties": true,
-      "description": "One tool call: its name, a one-line summary, its state, and a body shown when it is opened.",
+      "description": "One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.",
       "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "body": {
           "type": [
             "string",
@@ -10765,7 +10883,7 @@
       "type": "object"
     }
   },
-  "$id": "https://github.com/jirathip-dev/blocks/schema/v2",
+  "$id": "https://github.com/jirathip-dev/blocks/schema/v3",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One key's change: ops that apply only on rev `from`, or with no `from` the whole screen.",
   "properties": {

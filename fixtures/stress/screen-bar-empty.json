@@ -12,6 +12,7 @@
   "back": "Runs",
   "blocks": [],
   "id": "bar",
+  "narrow": true,
   "title": "Run 14",
   "type": "screen"
 }

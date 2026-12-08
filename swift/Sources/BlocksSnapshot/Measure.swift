@@ -5,13 +5,14 @@ import ImageIO
 import SwiftUI
 
 extension Snapshot {
-    /// The facts a look's tiles and palette promise, measured on a kinds page's rects and its PNG: seam, corner, edge, fill, page and dot grid.
+    /// The facts a look's tiles and palette promise, measured on a kinds page's rects and its PNG: seam, corner, edge, fill, page and dot grid, none on a plain page.
     public static func measure(_ png: Data, _ tree: TreeNode, look: Look, scale: CGFloat = 2) -> [String] {
         guard let tiles = look.tiles, let at = Pixels(png, scale: scale), let pair = rows(tree), tree.children.count > 1
         else { return ["look: no tiles, PNG, two sibling rows or two sections to measure"] }
         let (a, b, s0, s1) = (box(pair.0), box(pair.1), box(tree.children[0]), box(tree.children[1]))
         let (size, gap) = (tiles.dotSize, tiles.dotGap)
-        let (bg, card, edge, dot) = (rgb(look.palette.background), rgb(look.palette.card), rgb(look.palette.edge), rgb(look.palette.token(tiles.dot)))
+        let (bg, card, edge) = (rgb(look.palette.background), rgb(look.palette.card), rgb(look.palette.edge))
+        let dot = look.style.page == .plain ? bg : rgb(look.palette.token(tiles.dot))
         func ground(_ x: CGFloat, _ y: CGFloat) -> [Int] {
             x.truncatingRemainder(dividingBy: gap) >= gap - size && y.truncatingRemainder(dividingBy: gap) >= gap - size ? dot : bg
         }

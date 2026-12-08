@@ -13,7 +13,7 @@ fn read(path: &Path) -> Value {
 
 fn fixtures() -> Vec<(String, Value)> {
     let mut out = vec![];
-    for app in ["cooee", "drover", "drover-staging"] {
+    for app in ["sample-chat", "sample-dashboard", "sample-dashboard-next"] {
         let dir = root().join("fixtures/screens").join(app);
         for e in std::fs::read_dir(&dir).unwrap() {
             let p = e.unwrap().path();
@@ -242,9 +242,11 @@ fn the_schema_and_the_types_refuse_a_core_kind_of_the_wrong_shape() {
 }
 
 #[test]
-fn an_insert_lands_before_then_after_then_at_the_end_as_cooee_draws_it() {
-    let frames: Vec<OldFrame> =
-        serde_json::from_value(read(&root().join("fixtures/screens/cooee/screen-tests-insert.json"))).unwrap();
+fn an_insert_lands_before_then_after_then_at_the_end_as_a_chat_app_draws_it() {
+    let frames: Vec<OldFrame> = serde_json::from_value(read(
+        &root().join("fixtures/screens/sample-chat/screen-tests-insert.json"),
+    ))
+    .unwrap();
     let mut screen: Block = serde_json::from_str(r#"{"type": "screen", "title": ""}"#).unwrap();
     for f in &frames {
         apply(&mut screen, &f.ops).unwrap();
@@ -271,8 +273,8 @@ fn find<'a>(v: &'a Value, id: &str) -> Option<&'a Value> {
 }
 
 #[test]
-fn the_queue_stream_patches_the_queue_by_id_as_cooee_reads_it() {
-    let dir = root().join("fixtures/screens/cooee");
+fn the_queue_stream_patches_the_queue_by_id_as_a_chat_app_reads_it() {
+    let dir = root().join("fixtures/screens/sample-chat");
     let mut screen: Block = serde_json::from_value(read(&dir.join("screens-as-data-queue.json"))).unwrap();
     let frames: Vec<OldFrame> = serde_json::from_value(read(&dir.join("screens-as-data-queue-stream.json"))).unwrap();
     for f in &frames {
@@ -281,7 +283,7 @@ fn the_queue_stream_patches_the_queue_by_id_as_cooee_reads_it() {
     let root = serde_json::to_value(&screen).unwrap();
     let q722 = find(&root, "q-722").unwrap();
     assert_eq!(q722["badge"]["text"], "review 1");
-    assert_eq!(q722["subtitle"], "impl ✓ · review 1 ▸ herdsman-rev-722 · mini");
+    assert_eq!(q722["subtitle"], "impl ✓ · review 1 ▸ foreman-rev-722 · atlas");
     assert!(q722.get("tap").is_some());
     assert!(find(&root, "q-708").is_none());
     assert_eq!(find(&root, "done-today").unwrap()["value"], "7");
@@ -313,7 +315,7 @@ fn blocks_in(v: &Value, out: &mut Vec<Value>) {
     }
 }
 
-const COOEE: &[&str] = &[
+const CHAT_KINDS: &[&str] = &[
     "pinned",
     "chats",
     "account",
@@ -342,22 +344,26 @@ const COOEE: &[&str] = &[
     "confirm",
 ];
 
-fn drovers_age_twice(name: &str, f: &Fault) -> bool {
-    name == "drover-staging/scene.json" && matches!(f, Fault::Twice { id, .. } if id == "age")
+fn dashboards_age_twice(name: &str, f: &Fault) -> bool {
+    name == "sample-dashboard-next/scene.json" && matches!(f, Fault::Twice { id, .. } if id == "age")
 }
 
 #[test]
 fn every_golden_parses_with_no_fault() {
     let (mut bad, mut seen) = (vec![], 0);
     for (name, v) in fixtures() {
-        let app = if name.starts_with("cooee/") { COOEE } else { &[] };
+        let app = if name.starts_with("sample-chat/") {
+            CHAT_KINDS
+        } else {
+            &[]
+        };
         let mut found = vec![];
         blocks_in(&v, &mut found);
         seen += found.len();
         for b in found {
             for f in Built::new(b).check(app) {
                 match f {
-                    _ if drovers_age_twice(&name, &f) => {}
+                    _ if dashboards_age_twice(&name, &f) => {}
                     Fault::Shape { .. }
                     | Fault::Extra { .. }
                     | Fault::Unknown { .. }
@@ -375,11 +381,11 @@ fn every_golden_parses_with_no_fault() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-const KINDS: [&str; 44] = [
+const KINDS: [&str; 45] = [
     "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
     "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "prose",
     "hero", "media", "nav", "island", "lines", "steps", "table", "chart", "toast", "pages", "timeline", "import",
-    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal",
+    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal", "gauge",
 ];
 
 #[test]
@@ -445,7 +451,7 @@ fn check_finds_each_fault() {
             {"type": "row", "id": "a", "title": "two"},
             {"type": "row", "id": "b", "title": 3},
             {"type": "text", "id": "", "markdown": "x", "show": {"get": "nope"}},
-            {"type": "gauge", "id": "g"},
+            {"type": "dial", "id": "g"},
             {"type": "herd", "id": "h"},
             {"type": "island", "name": "x-map", "fallback": {"title": ""}},
             {"type": "form", "id": "f", "fields": [{"type": "text", "name": "email"}]}
@@ -466,7 +472,7 @@ fn check_finds_each_fault() {
         },
         Fault::Unnamed { kind: s("text") },
         Fault::Unnamed { kind: s("island") },
-        Fault::Unknown { kind: s("gauge") },
+        Fault::Unknown { kind: s("dial") },
         Fault::Extra {
             kind: s("row"),
             field: s("colour"),
@@ -628,7 +634,8 @@ fn stress_rows(table: &Value, kinds: &[&str]) -> Result<(), String> {
         .map(|k| format!("{k}: no row in fixtures/stress/table.json"))
         .collect();
     for (k, row) in rows {
-        if !kinds.contains(&k.as_str()) {
+        let kind = k.split_once('-').map_or(k.as_str(), |(kind, _)| kind);
+        if !kinds.contains(&kind) {
             bad.push(format!("{k}: a row for no kind"));
         }
         let some = VARIANTS.iter().filter(|v| row.get(**v).is_some()).count();
@@ -646,7 +653,7 @@ fn stress_rows(table: &Value, kinds: &[&str]) -> Result<(), String> {
 fn stress(table: &Value) -> Vec<(String, Value)> {
     let mut out = vec![];
     for ((kind, b), (name, _)) in blocks::samples().into_iter().zip(blocks::fixtures()) {
-        let row = &table[kind];
+        let row = table.get(&name).unwrap_or(&table[kind]);
         let kind = name.as_str();
         let sample = serde_json::to_value(b).unwrap();
         if let Some(keys) = row["long"].as_array() {
@@ -731,10 +738,10 @@ fn every_kind_has_a_stress_row_and_each_variant_is_its_file_and_valid() {
 #[test]
 fn a_kind_with_no_stress_row_or_no_why_fails_the_table_check() {
     let table = read(&root().join("fixtures/stress/table.json"));
-    let kinds: Vec<&str> = Block::KINDS.iter().copied().chain(["gauge"]).collect();
+    let kinds: Vec<&str> = Block::KINDS.iter().copied().chain(["dial"]).collect();
     assert_eq!(
         stress_rows(&table, &kinds),
-        Err("gauge: no row in fixtures/stress/table.json".into())
+        Err("dial: no row in fixtures/stress/table.json".into())
     );
     let mut quiet = table.clone();
     quiet["secret"].as_object_mut().unwrap().remove("why");

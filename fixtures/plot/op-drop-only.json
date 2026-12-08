@@ -1,7 +1,8 @@
 {
   "why": "a drop with nothing added",
   "plot": {
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "id": "p",
     "title": "Pull",
     "series": [

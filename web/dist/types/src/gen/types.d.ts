@@ -1,4 +1,4 @@
-export declare const schemaVersion = 2;
+export declare const schemaVersion = 3;
 export type Frame = {
     from?: number | null;
     k: string;
@@ -84,7 +84,7 @@ export type Block = ({
     type: "button";
 } & Button) | ({
     type: "chips";
-} & Chips) | ({
+} & Choice) | ({
     type: "stat";
 } & Stat) | ({
     type: "text";
@@ -106,12 +106,14 @@ export type Block = ({
     type: "lines";
 } & Lines) | ({
     type: "prose";
-} & Prose) | ({
+} & Text) | ({
     type: "hero";
 } & Hero) | ({
     type: "media";
 } & Media) | ({
     type: "nav";
+} & Nav) | ({
+    type: "sidebar";
 } & Nav) | ({
     type: "island";
 } & Island) | ({
@@ -133,8 +135,6 @@ export type Block = ({
 } & Message) | ({
     type: "tool";
 } & Tool) | ({
-    type: "sidebar";
-} & Sidebar) | ({
     type: "boxplot";
 } & Boxplot) | ({
     type: "heat";
@@ -143,6 +143,8 @@ export type Block = ({
 } & Plot) | ({
     type: "glance";
 } & Glance) | ({
+    type: "gauge";
+} & Gauge) | ({
     type: "terminal";
 } & Terminal) | (AppBlock & {
     [key: string]: unknown;
@@ -202,22 +204,13 @@ export type Card = {
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 export type Cell = string | number | number[] | Label;
 export type CellAlign = "auto" | "start" | "center" | "end";
-export type Chart = {
-    chart: ChartKind;
-    currency?: string | null;
-    empty?: string | null;
-    era?: Era | null;
-    format?: ChartFormat | null;
-    id?: string | null;
-    lang?: string | null;
-    move?: Gesture | null;
-    selected?: string | null;
-    series: Series[];
-    show?: Expr | null;
-    tap?: Tap | null;
-    title: string;
-    x: string[];
-};
+export type Chart = ({
+    chart: "plot";
+} & Plot) | ({
+    chart: "box";
+} & Boxplot) | ({
+    chart: "heat";
+} & Heat) | Named;
 export type ChartFormat = "count" | "money" | "percent";
 export type ChartKind = "bar" | "stacked" | "line" | "combo" | "donut";
 export type Check = {
@@ -225,28 +218,17 @@ export type Check = {
     say: string;
 };
 export type Child = Block | Lane | Round | TableRow;
-export type ChipOption = {
-    label: string;
-    value: string;
-};
-export type Chips = {
-    action?: string | null;
-    id?: string | null;
-    multi?: boolean | null;
-    name: string;
-    options: ChipOption[];
-    selected?: string[] | null;
-    show?: Expr | null;
-};
 export type Choice = {
-    action: string;
+    action?: string | null;
     default?: ChoiceDefault | null;
     id?: string | null;
+    multi?: boolean | null;
+    name?: string | null;
     options: ChoiceOption[];
     other?: Other | null;
     question?: string | null;
     recommended?: string | null;
-    selected?: string | null;
+    selected?: Picked | null;
     show?: Expr | null;
     values?: Record<string, unknown> | null;
 };
@@ -259,6 +241,7 @@ export type ChoiceOption = {
     confirm?: Confirm | null;
     label: string;
     src?: string | null;
+    tap?: Tap | null;
     value: string;
     values?: Record<string, unknown> | null;
 };
@@ -461,6 +444,25 @@ export type Form = {
     more?: string | null;
     show?: Expr | null;
     submit?: Submit | null;
+};
+export type Gauge = {
+    empty?: string | null;
+    id?: string | null;
+    marks?: GaugeMark[] | null;
+    show?: Expr | null;
+    sides?: GaugeSide[] | null;
+    title: string;
+    value?: number | null;
+};
+export type GaugeMark = {
+    at: number;
+    label: string;
+};
+export type GaugeSide = {
+    label: string;
+    sub?: string | null;
+    text?: string | null;
+    value?: number | null;
 };
 export type Gesture = {
     action: string;
@@ -762,17 +764,60 @@ export type Modal = {
 };
 export type ModalVariant = "dialog" | "alert" | "tool";
 export type More = string | Page;
+export type Named = {
+    chart: ChartKind;
+    currency?: string | null;
+    empty?: string | null;
+    era?: Era | null;
+    format?: ChartFormat | null;
+    id?: string | null;
+    lang?: string | null;
+    move?: Gesture | null;
+    selected?: string | null;
+    series: Series[];
+    show?: Expr | null;
+    tap?: Tap | null;
+    title: string;
+    x: string[];
+};
 export type Nav = {
     brand?: NavLink | null;
+    empty?: string | null;
+    footer?: NavLink[] | null;
+    groups: NavGroup[];
     id?: string | null;
-    links: NavLink[];
+    label: string;
+    pinned?: boolean | null;
     show?: Expr | null;
+    variant?: NavVariant | null;
+};
+export type NavBadge = {
+    count: number;
+    tone?: Tone | null;
+};
+export type NavGroup = {
+    links: NavItem[];
+    title?: string | null;
+};
+export type NavItem = {
+    badge?: NavBadge | null;
+    children?: NavLink[] | null;
+    current?: boolean | null;
+    href?: string | null;
+    icon?: string | null;
+    image?: string | null;
+    label: string;
+    open?: boolean | null;
 };
 export type NavLink = {
+    badge?: NavBadge | null;
     current?: boolean | null;
     href: string;
+    icon?: string | null;
+    image?: string | null;
     label: string;
 };
+export type NavVariant = "side" | "bar";
 export type Node = {
     coat?: string | null;
     id?: string | null;
@@ -922,6 +967,7 @@ export type Pending = {
     text: string;
 };
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
+export type Picked = string | string[];
 export type PickerField = {
     as?: PickerLook | null;
     checks?: Check[] | null;
@@ -996,12 +1042,6 @@ export type PointMove = {
     series: string;
     y: number;
 };
-export type Prose = {
-    id?: string | null;
-    parts: Part[];
-    show?: Expr | null;
-    streaming?: boolean | null;
-};
 export type Queued = {
     q: number;
     text: string;
@@ -1035,6 +1075,7 @@ export type RoundLane = {
 export type Row = {
     accessory?: Accessory | null;
     badge?: Label | null;
+    bar?: Bar | null;
     button?: Act | null;
     changed?: boolean | null;
     figure?: Figure | null;
@@ -1120,6 +1161,7 @@ export type Screen = {
     id?: string | null;
     large?: boolean | null;
     locale?: Locale | null;
+    narrow?: boolean | null;
     pending?: Pending | null;
     personas?: Record<string, unknown>[] | null;
     refresh?: boolean | null;
@@ -1207,41 +1249,6 @@ export type SetState = {
 };
 export type Severity = "error" | "warn";
 export type Shown = string | number | Bound | Time;
-export type SideBadge = {
-    count: number;
-    tone?: Tone | null;
-};
-export type SideGroup = {
-    links: SideItem[];
-    title?: string | null;
-};
-export type SideItem = {
-    badge?: SideBadge | null;
-    children?: SideLink[] | null;
-    current?: boolean | null;
-    href?: string | null;
-    icon?: string | null;
-    image?: string | null;
-    label: string;
-    open?: boolean | null;
-};
-export type SideLink = {
-    badge?: SideBadge | null;
-    current?: boolean | null;
-    href: string;
-    icon?: string | null;
-    image?: string | null;
-    label: string;
-};
-export type Sidebar = {
-    brand?: SideLink | null;
-    empty?: string | null;
-    footer?: SideLink[] | null;
-    groups: SideGroup[];
-    id?: string | null;
-    label: string;
-    show?: Expr | null;
-};
 export type Sky = "clear" | "windy" | "fog" | "storm";
 export type SliderField = {
     checks?: Check[] | null;
@@ -1495,8 +1502,10 @@ export type Text = {
     font?: string | null;
     id?: string | null;
     markdown?: string | null;
+    parts?: Part[] | null;
     show?: Expr | null;
     size?: number | null;
+    streaming?: boolean | null;
     style?: TextStyle | null;
     text?: string | null;
     tone?: Tone | null;
@@ -1594,6 +1603,7 @@ export type ToggleLook = "switch" | "check";
 export type Tone = "ok" | "warn" | "bad" | "info" | "mute" | "accent" | "working" | "needs" | "done" | "fail" | "idle";
 export type Toned = string | Label;
 export type Tool = {
+    blocks?: Block[] | null;
     body?: string | null;
     id?: string | null;
     name: string;
@@ -1664,4 +1674,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "sidebar" | "boxplot" | "heat" | "plot" | "glance" | "terminal";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal";

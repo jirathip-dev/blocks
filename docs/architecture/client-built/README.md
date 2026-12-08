@@ -14,7 +14,7 @@ follow-up that slims the check (floor measured: 125 KB)? Recommended: yes, as it
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: the app's Rust, its wasm glue, the page, the Swift view, a push, the tests |
-| `adr.md` | the question, what exists, the options, the decision in nine parts, what stays the app's job, consequences, the open question, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what exists, the options, the decision in nine parts, what stays the app's job, consequences, the open question, hot files, the `arch.toml` lines |
 | `shapes.md` | the layout, the TS types (`Source`, `Local`, `Refused`, `Mount`), the example's exports, the fixtures, the two gate files |
 | `boundaries.md` | which module may call which and what enforces it, and the statechart of one local screen |
 | `measured.md` | what was built and run: the two targets, the wasm sizes and where the bytes go, the glue run in node, what was not measured |
@@ -23,7 +23,7 @@ follow-up that slims the check (floor measured: 125 KB)? Recommended: yes, as it
 
 | | Mode A, server-driven | Mode B in TS (#81) | Mode B in Rust (this ADR) |
 |---|---|---|---|
-| Who | drover, cooee | the client app | Sendmeter |
+| Who | the two server apps | the client app | the native app |
 | The screen is built by | a Rust server | TS builders in a route loader | the app's own Rust: wasm in the page, native behind its FFI on iOS |
 | It changes by | row ops over the device stream | the loader running again: a new screen | row ops from `diff`, handed over by local code |
 | Drawn by | the HTML shell, SwiftUI, the static site | the React adapter | the HTML shell and SwiftUI, the same entry points as Mode A |

@@ -1,0 +1,7 @@
+{
+  "type": "stat",
+  "id": "open",
+  "label": "פתוחות",
+  "value": 3,
+  "unit": "בקשות"
+}

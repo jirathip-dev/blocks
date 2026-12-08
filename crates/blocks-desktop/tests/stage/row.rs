@@ -1,0 +1,83 @@
+use crate::support::{centre, click_at, step, tap, tapped, taps_stage};
+use blocks::Fields;
+use blocks_desktop::Stage;
+
+#[test]
+fn a_button_a_chip_and_a_tappable_row_ask_for_the_pointer_and_the_row_taps() {
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        {"type": "button", "id": "save", "label": "Save", "action": "save"},
+        {"type": "chips", "id": "effort", "name": "effort", "options": [{"value": "low", "label": "low"}]},
+        {"type": "list", "id": "rows", "rows": [
+            {"type": "row", "id": "build", "title": "Build", "tap": {"action": "open-build"}},
+            {"type": "row", "id": "plain", "title": "Plain"}
+        ]}
+    ]});
+    stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    step(&ctx, &mut stage, vec![]);
+    let hits = stage.drawn().unwrap().hits.clone();
+    let at = |id: &str| centre(hits[id].tap.unwrap_or(hits[id].rect));
+    for id in ["save", "effort", "build"] {
+        step(&ctx, &mut stage, vec![egui::Event::PointerMoved(at(id))]);
+        let (_, cursor) = step(&ctx, &mut stage, vec![]);
+        assert_eq!(cursor, egui::CursorIcon::PointingHand, "{id}");
+    }
+    step(&ctx, &mut stage, vec![egui::Event::PointerMoved(at("plain"))]);
+    assert_ne!(step(&ctx, &mut stage, vec![]).1, egui::CursorIcon::PointingHand);
+    let events = tap(&ctx, &mut stage, at("build"));
+    assert!(
+        matches!(&events[..], [blocks_desktop::Event::Act(a)] if a.action == "open-build" && a.block.as_deref() == Some("build")),
+        "{events:?}"
+    );
+}
+
+#[test]
+fn a_click_on_a_rows_text_its_button_its_swipe_acts_and_anywhere_on_a_card_sends_its_action() {
+    let ctx = egui::Context::default();
+    let mut stage = taps_stage(&ctx);
+    let hits = stage.drawn().unwrap().hits.clone();
+    let at = |key: &str, fx: f64, fy: f64| {
+        let [x, y, w, h] = hits[key].tap.unwrap_or_else(|| panic!("{key} has no tap target"));
+        let f = |v: f64| egui::emath::Numeric::from_f64(v);
+        egui::pos2(f(x + w * fx), f(y + h * fy))
+    };
+    let card = hits["digest"].tap.unwrap();
+    assert!(
+        card[3] > 40.0 && card[2] > 200.0,
+        "the card's tap target is its whole box: {card:?}"
+    );
+    let thread = serde_json::from_value(serde_json::json!({"thread": "1"})).unwrap();
+    let none = Fields::new;
+    for (pos, want) in [
+        (at("thread-1", 0.05, 0.3), ("thread-1", "open-thread", thread)),
+        (at("mute", 0.5, 0.5), ("thread-2", "mute", none())),
+        (at("archive", 0.5, 0.5), ("thread-3", "archive", none())),
+        (at("delete", 0.5, 0.5), ("thread-3", "delete", none())),
+        (at("digest", 0.5, 0.5), ("digest", "open-digest", none())),
+        (at("digest", 0.05, 0.2), ("digest", "open-digest", none())),
+        (at("digest", 0.9, 0.85), ("digest", "open-digest", none())),
+    ] {
+        let sent = click_at(&ctx, &mut stage, pos);
+        assert_eq!(sent, [(want.0.to_owned(), want.1.to_owned(), want.2)], "{pos:?}");
+    }
+}
+
+#[test]
+fn tab_focuses_the_first_tappable_row_and_enter_sends_its_tap() {
+    let ctx = egui::Context::default();
+    let mut stage = taps_stage(&ctx);
+    let key = |key, pressed| egui::Event::Key {
+        key,
+        physical_key: None,
+        pressed,
+        repeat: false,
+        modifiers: egui::Modifiers::NONE,
+    };
+    let mut sent = tapped(&ctx, &mut stage, vec![key(egui::Key::Tab, true)]);
+    sent.extend(tapped(&ctx, &mut stage, vec![key(egui::Key::Tab, false)]));
+    sent.extend(tapped(&ctx, &mut stage, vec![key(egui::Key::Enter, true)]));
+    sent.extend(tapped(&ctx, &mut stage, vec![key(egui::Key::Enter, false)]));
+    let acts: Vec<_> = sent.into_iter().map(|(_, a, _)| a).collect();
+    assert_eq!(acts, ["open-thread"]);
+}

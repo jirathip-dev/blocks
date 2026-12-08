@@ -26,7 +26,7 @@ extension EnvironmentValues {
 }
 
 internal struct Reported: ViewModifier {
-    private static let gaps: Set = ["composer", "prose", "hero", "media", "nav"]
+    private static let gaps: Set = ["composer", "prose", "hero", "media"]
     @Environment(\.reportsBlocks) private var reports
     @Environment(\.appBlocks) private var appBlocks
     @Environment(\.islands) private var islands

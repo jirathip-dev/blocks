@@ -36,15 +36,15 @@ public enum Outdated: String, Error, Sendable {
 
 /// The ADR's Swift `Mirror`: the epoch, per key opened the rev held and the screen, and the badge and dot.
 public struct Replica: Equatable, Sendable {
-    private struct Held: Equatable, Sendable {
+    struct Held: Equatable, Sendable {
         var rev: UInt64?
         var screen: Block?
     }
 
     public let v: UInt8
-    private var epoch: String?
-    private var outdated: Outdated?
-    private var keys: [String: Held] = [:]
+    var epoch: String?
+    var outdated: Outdated?
+    var keys: [String: Held] = [:]
     public private(set) var badge: UInt64?
     public private(set) var dot = false
 
@@ -153,7 +153,7 @@ extension JSONValue {
         case .append(let a):
             var grew = true
             let found = edit(a.id) { old in
-                guard old.type == "prose", let new = old.grown(a) else {
+                guard old.type == "prose" || old.type == "text", old["parts"] != nil, let new = old.grown(a) else {
                     grew = false
                     return old
                 }
@@ -222,7 +222,7 @@ extension JSONValue {
         return spans.dropLast() + [.object(span)]
     }
 
-    private var fits: Bool {
+    var fits: Bool {
         guard Block.tags.contains(type), case .appBlock? = try? decode(Block.self) else { return true }
         return false
     }

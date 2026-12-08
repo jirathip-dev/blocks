@@ -20,21 +20,6 @@
     {"type": "form", "id": "contact", "action": "save", "fields": [{"type": "text", "name": "name", "label": "שם מלא", "placeholder": "ישראל ישראלי", "doc": "כפי שבתעודה"}]},
     {"type": "config", "id": "settings", "action": "save", "fields": [{"type": "picker", "name": "lang", "label": "שפה", "options": ["עברית", "العربية"]}]},
     {"type": "secret", "id": "token", "name": "token", "action": "save-token", "label": "אסימון"},
-    {"type": "run", "id": "run", "action": "approve", "command": "cargo test", "sha": "4f2a9c1", "dir": "תיקייה"},
-    {"type": "images", "id": "shots", "items": [{"src": "/media/a.png", "alt": "צילום מסך"}]},
-    {"type": "media", "id": "chart", "src": "/media/chart.png", "alt": "תרשים עמודות", "width": 320, "height": 180, "caption": "השבוע"},
-    {"type": "message", "id": "chat", "role": "agent", "name": "סקאוט", "time": "14:32", "blocks": [
-      {"type": "prose", "id": "chat-a", "parts": [{"part": "para", "spans": [{"text": "קורא את "}, {"text": "שני", "bold": true}, {"text": " הקבצים."}]}]},
-      {"type": "tool", "id": "chat-read", "name": "קריאה", "state": "done", "summary": "patch.rs, 238 שורות"}
-    ]},
-    {"type": "nav", "id": "top", "brand": {"label": "בלוקים", "href": "#"}, "links": [{"label": "הזמנות", "href": "#orders", "current": true}, {"label": "لوحة", "href": "#board"}]},
-    {"type": "chart", "id": "sales", "title": "מכירות", "chart": "bar", "x": ["2024-01", "2024-02"], "series": [{"name": "הכנסות", "values": [3, 5]}]},
-    {"type": "table", "id": "bills", "title": "חשבונות", "filter": false, "columns": [{"id": "who", "label": "לקוח", "kind": "text"}, {"id": "sum", "label": "סכום", "kind": "number", "total": "sum"}], "rows": [{"id": "a", "cells": {"who": "מרפאה", "sum": 1250}}, {"id": "b", "cells": {"who": "عيادة", "sum": 300}}]},
-    {"type": "lines", "id": "entry", "name": "lines", "label": "שורות יומן", "columns": [{"type": "text", "name": "memo", "label": "תיאור"}, {"type": "text", "name": "debit", "label": "חובה", "keyboard": "number"}], "items": [{"id": "a", "values": {"memo": "שכירות", "debit": "2400"}}, {"id": "b", "values": {"memo": "إيجار", "debit": "300"}}], "sum": ["debit"]},
-    {"type": "diff", "id": "edit", "file": "src/שלום.rs", "summary": "+1 −1", "hunks": [{"at": "@@ -1 +1 @@", "lines": ["-שלום", "+مرحبا"]}]},
-    {"type": "toast", "id": "archived", "tone": "ok", "title": "הועברו 3 הזמנות לארכיון", "undo": {"label": "ביטול", "action": "unarchive"}},
-    {"type": "sidebar", "id": "side", "label": "ראשי", "groups": [{"title": "עבודה", "links": [{"label": "הזמנות", "href": "#orders", "icon": "✉", "current": true, "badge": {"count": 3}}, {"label": "لوحة", "href": "#board"}]}]},
-    {"type": "sheet", "id": "add", "title": "הוספת מאגר", "blocks": [{"type": "text", "id": "sheet-note", "text": "בחרו אחד"}]},
-    {"type": "modal", "id": "drop", "title": "מחיקת מאגר", "blocks": [{"type": "text", "id": "drop-note", "text": "לא ניתן לבטל"}]}
+    {"type": "run", "id": "run", "action": "approve", "command": "cargo test", "sha": "4f2a9c1", "dir": "תיקייה"}
   ]
 }

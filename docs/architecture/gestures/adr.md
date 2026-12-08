@@ -22,7 +22,7 @@ writing a gesture rule of their own?
 ## What exists, read from the code
 
 - One gesture has a shape: a `list`'s `reorder` is `{action, name}` (`kind/parts.rs:440`), and a row has `handle`
-  and `lifted` (`kind/mod.rs:90`). cooee sends it (`fixtures/screens/cooee/fleets-config-role.json`).
+  and `lifted` (`kind/mod.rs:90`). The chat app sends it (its role-settings screen fixture).
 - SwiftUI runs it with `.draggable` and `.dropDestination` (`BlockEdits.swift:142`) and sends the new order on the
   drop. It has no keys, no VoiceOver action, no pending look and nothing for a refusal.
 - The HTML renderer does not run it at all: `render/list.ts` is 8 lines and draws no handle.
@@ -165,9 +165,9 @@ kind is new files. It adds no shared list, and steps around three:
 | `tree::Step` and `web/shot/shot.ts` (196 of its 200 lines) | one `gesture` step for every kind, added once by the core slice, its runner in the new `web/shot/gesture.ts` |
 
 Docs go in a new `docs/schema/gestures.md`, in the collected folder; the frozen `docs/schema.md` is not edited.
-The cross-language rules line of `.drover/rules.md` gains `gesture` and `fixtures/gesture`.
+The cross-language rules line of the rules file (`rules.md`) gains `gesture` and `fixtures/gesture`.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 The core slice adds these in the PR that adds the files they name.
 

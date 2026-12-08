@@ -140,5 +140,6 @@
       ]
     }
   ],
-  "back": "Runs"
+  "back": "Runs",
+  "narrow": true
 }

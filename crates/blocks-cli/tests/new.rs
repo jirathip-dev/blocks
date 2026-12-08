@@ -40,18 +40,18 @@ fn keys(dir: &Path) -> Vec<String> {
 
 #[test]
 fn new_kind_writes_the_five_files_named_for_the_kind_and_its_stress_row_in_order() {
-    let dir = repo("new-gauge");
-    let (code, out, err) = new(&dir, "gauge");
+    let dir = repo("new-dial");
+    let (code, out, err) = new(&dir, "dial");
     assert_eq!((code, err.as_str()), (0, ""));
     let written: Vec<&str> = out.lines().collect();
     assert_eq!(
         written,
         [
-            "crates/blocks/src/kind/core/gauge.rs",
-            "crates/blocks/src/site/kind/gauge.rs",
-            "web/src/render/kind/gauge.ts",
-            "web/src/css/kind/gauge.css",
-            "swift/Sources/BlocksUI/Kind/Gauge.swift",
+            "crates/blocks/src/kind/core/dial.rs",
+            "crates/blocks/src/site/kind/dial.rs",
+            "web/src/render/kind/dial.ts",
+            "web/src/css/kind/dial.css",
+            "swift/Sources/BlocksUI/Kind/Dial.swift",
             "fixtures/stress/table.json",
         ]
     );
@@ -62,22 +62,22 @@ fn new_kind_writes_the_five_files_named_for_the_kind_and_its_stress_row_in_order
     let kind = std::fs::read_to_string(dir.join(written[0])).unwrap();
     let at = blocks::Block::KINDS.len();
     assert!(
-        kind.contains(&format!("listed! {{ {at}: Gauge(Gauge) = \"gauge\" }}")),
+        kind.contains(&format!("listed! {{ {at}: Dial(Dial) = \"dial\" }}")),
         "{kind}"
     );
     let swift = std::fs::read_to_string(dir.join(written[4])).unwrap();
     assert!(
-        swift.contains("struct GaugeBlock: View") && swift.contains("Blocks.Gauge"),
+        swift.contains("struct DialBlock: View") && swift.contains("Blocks.Dial"),
         "{swift}"
     );
-    let mut want: Vec<String> = keys(&repo("new-was")).into_iter().chain(["gauge".into()]).collect();
+    let mut want: Vec<String> = keys(&repo("new-was")).into_iter().chain(["dial".into()]).collect();
     want.sort();
     let got = keys(&dir);
     assert_eq!(got, want);
     let text = std::fs::read_to_string(dir.join("fixtures/stress/table.json")).unwrap();
     let lines: Vec<&str> = text.lines().collect();
     let at = |k: &str| lines.iter().position(|l| l.starts_with(&format!("  \"{k}\": ")));
-    assert_eq!(at("gauge"), at("form").map(|f| f + 1), "{text}");
+    assert_eq!(at("dial"), at("diagram").map(|f| f + 1), "{text}");
 }
 
 #[test]
@@ -90,15 +90,15 @@ fn a_name_that_sorts_last_is_the_table_s_last_row() {
 #[test]
 fn new_kind_refuses_a_second_run_a_core_kind_and_a_bad_name_and_writes_nothing() {
     let dir = repo("new-twice");
-    assert_eq!(new(&dir, "gauge").0, 0);
+    assert_eq!(new(&dir, "dial").0, 0);
     let table = std::fs::read_to_string(dir.join("fixtures/stress/table.json")).unwrap();
-    let (code, _, err) = new(&dir, "gauge");
+    let (code, _, err) = new(&dir, "dial");
     assert_eq!(code, 2);
-    assert!(err.contains("gauge.rs: exists already"), "{err}");
+    assert!(err.contains("dial.rs: exists already"), "{err}");
     let (code, _, err) = new(&dir, "stat");
     assert_eq!(code, 2);
     assert!(err.contains("stat: a core kind already"), "{err}");
-    for bad in ["Gauge", "gauge2", "my-kind", ""] {
+    for bad in ["Dial", "dial2", "my-kind", ""] {
         let (code, _, err) = new(&dir, bad);
         assert_eq!(code, 2, "{bad}");
         assert!(err.contains("lowercase letters a-z"), "{bad}: {err}");
@@ -109,8 +109,8 @@ fn new_kind_refuses_a_second_run_a_core_kind_and_a_bad_name_and_writes_nothing()
     );
     let empty = repo("new-nowhere");
     std::fs::remove_dir_all(empty.join("web")).unwrap();
-    let (code, _, err) = new(&empty, "gauge");
+    let (code, _, err) = new(&empty, "dial");
     assert_eq!(code, 2);
     assert!(err.contains("no such folder"), "{err}");
-    assert!(!empty.join("crates/blocks/src/kind/core/gauge.rs").exists());
+    assert!(!empty.join("crates/blocks/src/kind/core/dial.rs").exists());
 }

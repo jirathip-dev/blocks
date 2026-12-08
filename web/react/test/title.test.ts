@@ -92,3 +92,34 @@ test("a screen with no title, back or actions draws no bar in React or HTML", as
   ]);
   await p.close();
 });
+
+for (const [width, height, cap] of [
+  [390, 844, false],
+  [1440, 900, true],
+]) {
+  test(`a narrow screen at ${width} draws Back and ${cap ? "keeps its bar and blocks in one centred 640 px column" : "fills the width as before"}, in HTML and React`, async () => {
+    const p = await open(width, height);
+    await boot(p, fixture, "stop-1");
+    await p.evaluate((b) => {
+      const ctx = { screen: "bar", act: async () => true, tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() };
+      document.getElementById("html").replaceChildren(window.H.render(b, ctx));
+    }, fixture);
+    const boxes = await p.evaluate(() =>
+      ["#html", "#react"].map((r) => {
+        const host = document.querySelector(r).getBoundingClientRect();
+        const s = document.querySelector(`${r} .scr`).getBoundingClientRect();
+        const bar = document.querySelector(`${r} .tabh`).getBoundingClientRect();
+        return { width: s.width, left: s.left - host.left, right: host.right - s.right, host: host.width, bar: bar.width <= s.width, back: document.querySelector(`${r} .tabh .b-back`).textContent };
+      }),
+    );
+    for (const b of boxes) {
+      strictEqual(b.back, "‹ Runs");
+      ok(b.bar, `the bar stays inside the column: ${JSON.stringify(b)}`);
+      if (cap) {
+        strictEqual(b.width, 640);
+        strictEqual(b.left, b.right);
+      } else strictEqual(b.width, b.host);
+    }
+    await p.close();
+  });
+}

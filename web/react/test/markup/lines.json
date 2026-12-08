@@ -1,0 +1,4 @@
+[
+  {"type":"lines","id":"inv","name":"rows","columns":[{"type":"text","name":"qty","label":"Qty","keyboard":"number"},{"type":"text","name":"price","label":"Price"},{"type":"text","name":"amt","label":"Amount"}],"calc":{"amt":{"mul":[{"get":"qty"},{"get":"price"}]}},"sum":["price","amt"],"items":[{"id":"a","values":{"qty":"2","price":"1,250.5"}}]},
+  {"type":"lines","id":"nol","name":"rows","columns":[{"type":"text","name":"memo"}],"items":[],"add":"add","empty":"none yet"}
+]

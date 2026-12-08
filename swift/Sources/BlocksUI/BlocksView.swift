@@ -8,10 +8,10 @@ public struct BlocksView: View {
     private let block: Block
     private let source: LayoutSource?
     private let act: @MainActor (BlockAction) -> Void
-    private let open: @MainActor (String) -> Void
+    private let open: (@MainActor (String) -> Void)?
     private let openBeside: (@MainActor (String) -> Void)?
     private let pending: Set<String>
-    private let openThread: @MainActor (String) -> Void
+    private let openThread: (@MainActor (String) -> Void)?
     private let refresh: (@MainActor () -> Void)?
     private let acted: (@MainActor (BlockAction) async -> Bool)?
     private let focus: String?
@@ -20,6 +20,8 @@ public struct BlocksView: View {
     private let edits: BlockState
     @State private var own: BlockState = [:]
     @Environment(\.opened) private var opened
+    @Environment(\.open) private var openAbove
+    @Environment(\.openThread) private var threadAbove
     @State private var flipped: Set<String> = []
 
     public var body: some View {
@@ -36,9 +38,9 @@ public struct BlocksView: View {
                 BlockNode(block: block)
             }
         }
-        .environment(\.act, act).environment(\.acted, acted).environment(\.open, open).environment(\.refresh, refresh)
+        .environment(\.act, act).environment(\.acted, acted).environment(\.open, open ?? openAbove).environment(\.refresh, refresh)
         .environment(\.openBeside, openBeside).environment(\.pending, pending)
-        .environment(\.openThread, openThread).environment(\.focus, focus).environment(\.picked, picked)
+        .environment(\.openThread, openThread ?? threadAbove).environment(\.focus, focus).environment(\.picked, picked)
         .environment(\.card, CardContext(poster: source)).environment(\.screenId, block.id)
         .environment(\.behaved, Behaved(view: Behaviour(json, state: state), state: state, edited: Set(edited.keys), seek: seeks(json, state: state)))
         .environment(\.edit) { own.merge($0) { $1 } }
@@ -53,10 +55,10 @@ public struct BlocksView: View {
         beside: Block? = nil,
         state: BlockState = [:],
         act: @escaping @MainActor (BlockAction) -> Void = { _ in },
-        open: @escaping @MainActor (String) -> Void = { _ in },
+        open: (@MainActor (String) -> Void)? = nil,
         openBeside: (@MainActor (String) -> Void)? = nil,
         pending: Set<String> = [],
-        openThread: @escaping @MainActor (String) -> Void = { _ in },
+        openThread: (@MainActor (String) -> Void)? = nil,
         refresh: (@MainActor () -> Void)? = nil,
         acted: (@MainActor (BlockAction) async -> Bool)? = nil
     ) {

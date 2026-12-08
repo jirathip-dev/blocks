@@ -113,12 +113,16 @@ fn dots(w: &mut W<'_>, b: &Value, steps: &[Value], at: usize) {
     w.close("div");
 }
 
-fn bar(w: &mut W<'_>, r: &Value) {
-    let v = r.get("value").and_then(Value::as_u64).unwrap_or_default().min(100);
+pub(super) fn value(r: &Value) -> u64 {
+    r.get("value").and_then(Value::as_u64).unwrap_or_default().min(100)
+}
+
+pub(super) fn meter(w: &mut W<'_>, tag: &str, base: &str, r: &Value, more: &[(&str, &str)]) {
+    let v = value(r);
     let label = get(r, "label").unwrap_or_default();
     let sub = get(r, "sub").filter(|s| !s.is_empty());
     let cls = format!(
-        "pgr{}{}",
+        "{base}{}{}",
         get(r, "tone").map(|t| format!(" {t}")).unwrap_or_default(),
         if v == 0 { " zero" } else { "" }
     );
@@ -131,7 +135,15 @@ fn bar(w: &mut W<'_>, r: &Value) {
         ("aria-label", label),
     ];
     attrs.extend(text.as_deref().map(|t| ("aria-valuetext", t)));
-    w.open("div", &cls, &attrs);
+    attrs.extend_from_slice(more);
+    w.open(tag, &cls, &attrs);
+}
+
+fn bar(w: &mut W<'_>, r: &Value) {
+    let v = value(r);
+    let label = get(r, "label").unwrap_or_default();
+    let sub = get(r, "sub").filter(|s| !s.is_empty());
+    meter(w, "div", "pgr", r, &[]);
     w.el("span", "pgn", label);
     w.el("span", "pgv", &format!("{v}%"));
     w.open("span", "pgt", &[("style", &format!("--v:{v}"))]);

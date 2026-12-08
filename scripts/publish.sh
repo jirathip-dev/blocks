@@ -24,16 +24,21 @@ name=$(sed -n 's/^  "name": "\(.*\)",$/\1/p' package.json)
 if [ "$(npm view "$name@$want" version 2>/dev/null || true)" = "$want" ]; then
   echo "publish: $name@$want is on npm already"
 else
-  rc=$(mktemp)
-  trap 'rm -f "$rc"' EXIT
-  printf '%s\n' '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > "$rc"
-  NPM_CONFIG_USERCONFIG="$rc" npm publish --access public
+  prov=
+  [ "${CI_PROJECT_VISIBILITY:-}" != public ] || prov=--provenance
+  npm publish --access public $prov
 fi
+token=
 for c in blocks blocks-cli; do
   if curl -sfL "https://index.crates.io/$(printf %s "$c" | cut -c1-2)/$(printf %s "$c" | cut -c3-4)/$c" | grep -q "\"vers\":\"$want\""; then
     echo "publish: $c $want is on crates.io already"
   else
-    cargo publish -p "$c" --locked
+    if [ -z "$token" ]; then
+      [ -n "${CRATES_IO_ID_TOKEN:-}" ] || { echo "publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job" >&2; exit 1; }
+      token=$(curl -sf -X POST -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}" https://crates.io/api/v1/trusted_publishing/tokens | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
+      [ -n "$token" ] || { echo "publish: crates.io gave no trusted-publishing token" >&2; exit 1; }
+    fi
+    cargo publish -p "$c" --locked --token "$token"
   fi
 done
 echo "publish: $tag done"

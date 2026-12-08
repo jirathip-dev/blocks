@@ -151,4 +151,11 @@ final class AppFixtureTests: XCTestCase {
         XCTAssertTrue(tiled.buildsUp(reduceMotion: false))
         XCTAssertFalse(bridged.buildsUp(reduceMotion: false))
     }
+
+    func testAPlainPageStyleDrawsNoDotGridAndTheDefaultPageStillDoes() throws {
+        var plain = Blocks.Style.bundled
+        plain.page = .plain
+        XCTAssertGreaterThan(try dots(BlocksUI.Look(palette: Self.red)), 0)
+        XCTAssertEqual(try dots(BlocksUI.Look(palette: Self.red, style: plain)), 0)
+    }
 }

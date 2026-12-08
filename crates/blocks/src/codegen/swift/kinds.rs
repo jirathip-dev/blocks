@@ -9,7 +9,7 @@ use crate::{patch, tree, Block};
 const DIR: &str = "swift/Sources/BlocksUI/Kind";
 const WATCH_OFF: &str = "#if !os(watchOS)";
 
-pub(in crate::codegen) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
+pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     let (mut drawn, mut off, mut seen) = (vec![], vec![], vec![]);
     for e in std::fs::read_dir(root.join(DIR))? {
         let e = e?;

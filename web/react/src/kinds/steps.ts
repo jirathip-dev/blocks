@@ -1,9 +1,9 @@
-import { createElement, useContext } from "react";
+import { createElement, type ReactNode, useContext } from "react";
 import type { Bar, Stage, Steps } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { Fallen } from "../block.ts";
 import { out, press, sends, urlOf, type V } from "../draw.ts";
-import { h } from "../h.ts";
+import { type Attrs, h } from "../h.ts";
 
 const WORD = { done: "done", now: "current", todo: "to do" } as const;
 
@@ -31,11 +31,18 @@ function dots(list: Stage[], at: number) {
   return h("ol", "spo", { "aria-label": cur ? `Step ${at + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list.map(dot));
 }
 
-function bar(r: Bar) {
-  const v = Math.max(0, Math.min(100, Math.round(r.value)));
+export const percent = (r: Bar) => Math.max(0, Math.min(100, Math.round(r.value)));
+
+export function meter(tag: "div" | "span", base: string, r: Bar, more: Attrs | null, ...kids: ReactNode[]) {
+  const v = percent(r);
   const aria = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v), "aria-label": r.label, "aria-valuetext": r.sub ? `${v}%, ${r.sub}` : undefined };
+  return h(tag, `${base}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, { ...aria, ...more }, ...kids);
+}
+
+function bar(r: Bar) {
+  const v = percent(r);
   const t = h("span", "pgt", null, h("b", "", { style: { "--v": v } }));
-  return h("div", `pgr${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, aria, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
+  return meter("div", "pgr", r, null, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
 }
 
 export function steps({ b, hooks }: V<Steps>) {

@@ -44,11 +44,19 @@ function dots(list: Stage[], at: number): HTMLElement {
   return ol;
 }
 
+export const percent = (r: Bar) => Math.max(0, Math.min(100, Math.round(r.value)));
+
+export function meter(tag: "div" | "span", base: string, r: Bar, ...kids: (Node | string)[]): HTMLElement {
+  const v = percent(r);
+  const x = h(tag, `${base}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, ...kids);
+  for (const [k, a] of [["role", "progressbar"], ["aria-valuemin", "0"], ["aria-valuemax", "100"], ["aria-valuenow", String(v)], ["aria-label", r.label]] satisfies [string, string][]) x.setAttribute(k, a);
+  if (r.sub) x.setAttribute("aria-valuetext", `${v}%, ${r.sub}`);
+  return x;
+}
+
 function bar(r: Bar): HTMLElement {
-  const v = Math.max(0, Math.min(100, Math.round(r.value)));
-  const row = h("div", `pgr${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, h("span", "pgn", r.label), h("span", "pgv", `${v}%`));
-  for (const [k, x] of [["role", "progressbar"], ["aria-valuemin", "0"], ["aria-valuemax", "100"], ["aria-valuenow", String(v)], ["aria-label", r.label]] satisfies [string, string][]) row.setAttribute(k, x);
-  if (r.sub) row.setAttribute("aria-valuetext", `${v}%, ${r.sub}`);
+  const v = percent(r);
+  const row = meter("div", "pgr", r, h("span", "pgn", r.label), h("span", "pgv", `${v}%`));
   const t = h("span", "pgt", el("b"));
   t.setAttribute("style", `--v:${v}`);
   row.append(t);

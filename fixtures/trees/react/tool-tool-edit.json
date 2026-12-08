@@ -1,0 +1,9 @@
+{
+  "kind": "tool",
+  "id": "tool-edit",
+  "variant": "done",
+  "drawn": "native",
+  "role": "group",
+  "name": "Edit",
+  "children": []
+}

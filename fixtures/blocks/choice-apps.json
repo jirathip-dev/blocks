@@ -1,0 +1,37 @@
+{
+  "type": "choice",
+  "id": "apps",
+  "action": "open-app",
+  "question": "Apps",
+  "options": [
+    {
+      "value": "mail",
+      "label": "Mail",
+      "src": "/media/icon-mail.png",
+      "tap": {
+        "url": "https://mail.example.com"
+      }
+    },
+    {
+      "value": "files",
+      "label": "Files",
+      "src": "/media/icon-files.png",
+      "tap": {
+        "url": "https://files.example.com"
+      }
+    },
+    {
+      "value": "calendar",
+      "label": "Calendar",
+      "src": "/media/icon-calendar.png",
+      "tap": {
+        "url": "https://calendar.example.com"
+      }
+    },
+    {
+      "value": "people",
+      "label": "People",
+      "src": "/media/icon-people.png"
+    }
+  ]
+}

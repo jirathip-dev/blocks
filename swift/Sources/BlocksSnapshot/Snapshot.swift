@@ -163,10 +163,10 @@ public struct Snapshot {
     private func draw(_ run: Run) -> Drawn {
         let seen = Drawn()
         var view = AnyView(
-            BlocksView(run.screen, source: .core, state: run.edits).padding(BlocksView.inset)
+            BlocksView(run.screen, source: .core, state: run.edits, act: run.acts.keep).padding(BlocksView.inset)
                 .frame(width: size.width, height: size.height, alignment: .topLeading))
         for wrap in wraps { view = wrap(view) }
-        let root = view.opened(run.opened).fileRows(run.picks.rows).onFile { _, about in FileRef(about.name) }.islands(["x-echo": Self.echo]).hearsIslands { seen.heard[$0] = ($1, $2) }.reportsBlocks().background(look.palette.background).environment(\.look, look).environment(\.fixedNow, run.now)
+        let root = view.opened(run.opened).terms(run.terms).fileRows(run.picks.rows).onFile { _, about in FileRef(about.name) }.islands(["x-echo": Self.echo]).hearsIslands { seen.heard[$0] = ($1, $2) }.reportsBlocks().background(look.palette.background).environment(\.look, look).environment(\.fixedNow, run.now)
             .environment(\.colorScheme, look.palette.dark ? .dark : .light)
             .overlayPreferenceValue(DrawnBlocks.self) { blocks in
                 GeometryReader { proxy in seen.keep(blocks.blocks, proxy) }

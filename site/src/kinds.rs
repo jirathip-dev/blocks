@@ -2,17 +2,18 @@ use std::collections::BTreeMap;
 
 use blocks::site::fragment;
 use blocks::{
-    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, ChipOption, Chips, Choice, ChoiceOption,
-    Composer, ComposerChip, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
-    Island, IslandSize, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, Nav, NavLink, Node,
-    Other, Pages, Part, PickerField, Prose, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret,
-    SecretField, Shown, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone,
-    UploadField, Web,
+    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, Composer, ComposerChip,
+    Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Label,
+    Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part, PickerField,
+    Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown, SliderField, Span,
+    Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
 use crate::play;
-use crate::ui::{b, bold, heading, link_row, listing, marked, open, page, para, row, section, span, text, Page};
+use crate::ui::{
+    b, bold, brand, heading, link_bar, link_row, listing, marked, open, page, para, row, section, span, text, Page,
+};
 
 const GROUPS: [(&str, &[&str]); 4] = [
     ("Layout", &["screen", "section", "modal", "sheet", "card"]),
@@ -25,7 +26,8 @@ const GROUPS: [(&str, &[&str]); 4] = [
     (
         "Lists and figures",
         &[
-            "list", "row", "stat", "chart", "heat", "plot", "boxplot", "glance", "table", "steps", "chips", "timeline",
+            "list", "row", "stat", "chart", "heat", "plot", "boxplot", "glance", "gauge", "table", "steps", "chips",
+            "timeline",
         ],
     ),
     (
@@ -76,11 +78,11 @@ pub fn about(kind: &str) -> &'static str {
         "modal" => "A box over a screen: a dialog dragged by its header, a fixed confirm, or a tool window that resizes and folds to a pill.",
         "sheet" => "The modal kind under its older name: it reads as a dialog.",
         "card" => "A card with a title, a line and its actions.",
-        "text" => "Markdown, or one plain styled line.",
-        "prose" => "Headings, paragraphs, lists, quotes and code.",
+        "text" => "Markdown, a tree of headings, paragraphs, lists, quotes and code, or one plain styled line.",
+        "prose" => "The text kind's parts under their older name: write `text` with `parts`.",
         "hero" => "A page's opening: a title, a line, a picture, its actions.",
-        "nav" => "A site's link bar.",
-        "sidebar" => "A side navigation: an icon rail that opens on hover or pin, a drawer on a phone.",
+        "nav" => "Navigation: a side nav, an icon rail that opens on hover or pin and a drawer on a phone, or one bar of links.",
+        "sidebar" => "The nav kind's side nav under its older name: write `nav`.",
         "media" => "A picture or a video of a known size.",
         "images" => "A strip of images.",
         "pages" => "A document as the app's pictures of its pages: paged and zoomed, with its PDF.",
@@ -91,14 +93,15 @@ pub fn about(kind: &str) -> &'static str {
         "row" => "One row: a title, a line, a value.",
         "stat" => "Figures: one tile, or a list of tiles.",
         "steps" => "A stepper with its current step, or progress bars.",
-        "chart" => "Bars, stacked bars, a line, a combo or a donut, with its legend and table.",
-        "heat" => "A grid of cells coloured by value, with row and column labels and a legend.",
-        "plot" => "Lines over a number or time axis that stream in, with a window, a target band and a peak.",
-        "boxplot" => "One box per category: median, quartiles, range and outliers, with its table.",
+        "chart" => "Bars, stacked bars, a line, a combo or a donut, with its legend and table; with the word `plot`, lines over a number or time axis that stream in; with `box`, one box per category; with `heat`, a grid of cells coloured by value.",
+        "heat" => "The chart kind's heat map under its older name: write `chart` with `chart: \"heat\"`.",
+        "plot" => "The chart kind's plot under its older name: write `chart` with `chart: \"plot\"`.",
+        "boxplot" => "The chart kind's box plot under its older name: write `chart` with `chart: \"box\"`.",
+        "gauge" => "One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.",
         "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
-        "chips" => "A row of chips, one or many picked.",
+        "chips" => "The choice kind's chips under their older name: write `choice` with its `name`.",
         "button" => "A button that posts its action.",
-        "choice" => "A question with options and a free answer, or a grid of pictures with one selected.",
+        "choice" => "Options to pick: a question's buttons with a free answer, a grid of pictures, or chips kept under a name.",
         "form" => "Fields and a submit.",
         "composer" => "A message box, its pickers and its send action.",
         "run" => "A command someone approves to run.",
@@ -130,10 +133,11 @@ fn button(id: &str, label: &str, style: ButtonStyle) -> Block {
     b!(Button(Button::new(label).id(id).style(style).action(id)))
 }
 
-fn chip(v: &str) -> ChipOption {
-    ChipOption {
+fn chip(v: &str) -> ChoiceOption {
+    ChoiceOption {
         value: v.into(),
         label: v.into(),
+        ..ChoiceOption::default()
     }
 }
 
@@ -170,8 +174,9 @@ fn holders() -> Vec<Block> {
         "Add a check",
         vec![
             text("add-note", "Pick what runs on each push."),
-            b!(Chips(
-                Chips::new("runs", vec![chip("lint"), chip("test"), chip("bench")])
+            b!(Choice(
+                Choice::new(vec![chip("lint"), chip("test"), chip("bench")])
+                    .name("runs")
                     .id("add-runs")
                     .multi(true)
                     .selected(vec!["lint".to_string(), "test".to_string()])
@@ -210,24 +215,25 @@ fn holders() -> Vec<Block> {
 }
 
 fn words() -> Vec<Block> {
-    let prose = Prose::new(vec![
-        heading("Release notes"),
-        para(vec![span("The diff is now "), bold("typed"), span(" end to end.")]),
-        Part::List {
-            ordered: false,
-            depth: None,
-            start: None,
-            items: vec![
-                vec![span("rows keep their place")],
-                vec![span("forms check as you type")],
-            ],
-        },
-        Part::Quote {
-            spans: vec![span("One shape, three renderers.")],
-        },
-        listing("rust", "Row::new(\"build\").value(Shown::Text(\"2m\".into()))"),
-    ])
-    .id("notes");
+    let prose = Text::new()
+        .parts(vec![
+            heading("Release notes"),
+            para(vec![span("The diff is now "), bold("typed"), span(" end to end.")]),
+            Part::List {
+                ordered: false,
+                depth: None,
+                start: None,
+                items: vec![
+                    vec![span("rows keep their place")],
+                    vec![span("forms check as you type")],
+                ],
+            },
+            Part::Quote {
+                spans: vec![span("One shape, three renderers.")],
+            },
+            listing("rust", "Row::new(\"build\").value(Shown::Text(\"2m\".into()))"),
+        ])
+        .id("notes");
     let chart = Media::new("media/sample.svg", "a bar chart", 640_u32, 360_u32);
     let hero = Hero::new("Weekly report")
         .id("report")
@@ -238,14 +244,14 @@ fn words() -> Vec<Block> {
             tap: Some(open("gallery.html#kind-hero")),
             ..Act::default()
         }]);
-    let link = |label: &str| NavLink {
+    let link = |label: &str| NavItem {
         label: label.into(),
-        href: "gallery.html#kind-nav".into(),
+        href: Some("gallery.html#kind-nav".into()),
         current: (label == "docs").then_some(true),
+        ..NavItem::default()
     };
-    let nav = Nav::new(vec![link("docs"), link("guides"), link("changelog")])
-        .id("acme-nav")
-        .brand(link("Acme"));
+    let nav = link_bar("acme-nav", vec![link("docs"), link("guides"), link("changelog")])
+        .brand(brand("Acme", "gallery.html#kind-nav"));
     let shots = ["home", "list", "form", "dark"].map(sample_svg).to_vec();
     vec![
         b!(Text(Text::new().id("green").markdown(
@@ -308,13 +314,29 @@ fn stage(id: &str, label: &str, sub: Option<&str>, tap: bool) -> Stage {
     }
 }
 
-fn bar(label: &str, value: u8, tone: Option<Tone>, sub: &str) -> Bar {
-    Bar {
-        label: label.into(),
+fn bar(label: &str, value: u8, tone: Option<Tone>, sub: &str) -> Block {
+    let bar = Bar {
+        label: format!("{label} progress"),
         value,
         tone,
-        sub: Some(sub.into()),
-    }
+        sub: None,
+    };
+    let row = Row::new(label)
+        .subtitle(Toned::Text(sub.into()))
+        .value(Shown::Text(format!("{value}%")));
+    Block::Row(Box::new(row.bar(bar)))
+}
+
+fn planner() -> Block {
+    b!(Section(
+        Section::new(vec![
+            bar("Boiler service", 100, Some(Tone::Ok), "done Mon"),
+            bar("Roof gutters", 40, None, "2 of 5 blocks"),
+            bar("Fire door closers", 15, Some(Tone::Bad), "overdue since Fri"),
+        ])
+        .id("planner")
+        .header("Planned maintenance")
+    ))
 }
 
 fn figures() -> Vec<Block> {
@@ -346,6 +368,20 @@ fn figures() -> Vec<Block> {
             tile("p50", 12, Some("ms"), None),
             tile("failing", 2, None, Some(Tone::Warn)),
         ]))),
+    ]
+    .into_iter()
+    .chain(plans())
+    .chain(
+        blocks::samples()
+            .into_iter()
+            .filter(|(k, _)| *k == "chart")
+            .map(|(_, b)| b),
+    )
+    .collect()
+}
+
+fn plans() -> [Block; 3] {
+    [
         b!(Steps(
             Steps::new()
                 .id("stop")
@@ -357,27 +393,14 @@ fn figures() -> Vec<Block> {
                 ])
                 .current("lines")
         )),
-        b!(Steps(Steps::new().id("planner").title("Planned maintenance").bars(
-            vec![
-                bar("Boiler service", 100, Some(Tone::Ok), "done Mon"),
-                bar("Roof gutters", 40, None, "2 of 5 blocks"),
-                bar("Fire door closers", 15, Some(Tone::Bad), "overdue since Fri"),
-            ]
-        ))),
-        b!(Chips(
-            Chips::new("effort", vec![chip("low"), chip("medium"), chip("high"), chip("max")])
-                .id("effort")
-                .selected(vec!["medium".to_string()])
+        planner(),
+        b!(Choice(
+            Choice::new(vec![chip("low"), chip("medium"), chip("high"), chip("max")])
+                .name("level")
+                .id("level")
+                .selected("medium")
         )),
     ]
-    .into_iter()
-    .chain(
-        blocks::samples()
-            .into_iter()
-            .filter(|(k, _)| *k == "chart")
-            .map(|(_, b)| b),
-    )
-    .collect()
 }
 
 fn input() -> Vec<Block> {
@@ -386,14 +409,12 @@ fn input() -> Vec<Block> {
         label: label.into(),
         ..ChoiceOption::default()
     };
-    let choice = Choice::new(
-        "when",
-        vec![
-            option("friday", "Ship on Friday"),
-            option("now", "Ship now"),
-            option("later", "Hold for 0.5"),
-        ],
-    )
+    let choice = Choice::new(vec![
+        option("friday", "Ship on Friday"),
+        option("now", "Ship now"),
+        option("later", "Hold for 0.5"),
+    ])
+    .action("when")
     .id("when")
     .question("When do the 0.4 notes ship?")
     .recommended("friday")
@@ -405,15 +426,13 @@ fn input() -> Vec<Block> {
         src: Some(format!("media/{value}.svg")),
         ..option(value, label)
     };
-    let icons = Choice::new(
-        "set-icon",
-        vec![
-            icon("sample", "Chart"),
-            icon("page", "Page"),
-            icon("tiles", "Tiles"),
-            icon("hero-paper", "Paper"),
-        ],
-    )
+    let icons = Choice::new(vec![
+        icon("sample", "Chart"),
+        icon("page", "Page"),
+        icon("tiles", "Tiles"),
+        icon("hero-paper", "Paper"),
+    ])
+    .action("set-icon")
     .id("icon")
     .question("App icon")
     .selected("page");
@@ -580,8 +599,10 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("sidebar"),
         picked("heat"),
         picked("plot"),
+        picked("chips"),
         picked("boxplot"),
         picked("glance"),
+        picked("gauge"),
         picked("terminal"),
         vec![paperwork()],
     ]
@@ -664,18 +685,18 @@ pub fn gallery(all: &[(String, Vec<Block>)]) -> Page {
             crate::BASE
         ),
     );
-    let jump = Nav::new(
+    let jump = link_bar(
+        "jump",
         groups
             .iter()
             .flat_map(|(_, ks)| ks.iter())
-            .map(|k| NavLink {
+            .map(|k| NavItem {
                 label: k.clone(),
-                href: format!("#kind-{k}"),
-                current: None,
+                href: Some(format!("#kind-{k}")),
+                ..NavItem::default()
             })
-            .collect::<Vec<_>>(),
-    )
-    .id("jump");
+            .collect(),
+    );
     let mut body = vec![intro, b!(Nav(jump))];
     for (i, (g, ks)) in groups.iter().enumerate() {
         let tiles = ks
@@ -740,23 +761,28 @@ pub fn kind_page(all: &[(String, Vec<Block>)], at: usize, fields: &str) -> Optio
         ))),
         b!(Row(row("hook-id", &format!("[data-id={id}]"), "this one block", ""))),
     ];
-    let link = |label: &str, href: String, current: bool| NavLink {
+    let link = |label: &str, href: String, current: bool| NavItem {
         label: label.into(),
-        href,
+        href: Some(href),
         current: current.then_some(true),
+        ..NavItem::default()
     };
-    let around = Nav::new(vec![
-        link(&format!("← {}", prev.0), format!("kind-{}.html", prev.0), false),
-        link("gallery", format!("gallery.html#kind-{kind}"), false),
-        link(&format!("{} →", next.0), format!("kind-{}.html", next.0), false),
-    ])
-    .id("around");
-    let tabs = Nav::new(vec![
-        link("Rust", "#rust".into(), true),
-        link("JSON", "#json".into(), false),
-        link("edit in the playground →", format!("playground.html#k={kind}"), false),
-    ])
-    .id("tabs");
+    let around = link_bar(
+        "around",
+        vec![
+            link(&format!("← {}", prev.0), format!("kind-{}.html", prev.0), false),
+            link("gallery", format!("gallery.html#kind-{kind}"), false),
+            link(&format!("{} →", next.0), format!("kind-{}.html", next.0), false),
+        ],
+    );
+    let tabs = link_bar(
+        "tabs",
+        vec![
+            link("Rust", "#rust".into(), true),
+            link("JSON", "#json".into(), false),
+            link("edit in the playground →", format!("playground.html#k={kind}"), false),
+        ],
+    );
     let rust: Vec<Part> = play::cuts(sample)
         .iter()
         .flat_map(|c| {
@@ -787,8 +813,8 @@ pub fn kind_page(all: &[(String, Vec<Block>)], at: usize, fields: &str) -> Optio
                     "The sample",
                     vec![
                         b!(Nav(tabs)),
-                        b!(Prose(Prose::new(rust).id("rust"))),
-                        b!(Prose(Prose::new(vec![listing("json", &json)]).id("json"))),
+                        b!(Text(Text::new().parts(rust).id("rust"))),
+                        b!(Text(Text::new().parts(vec![listing("json", &json)]).id("json"))),
                     ],
                 ),
             ],

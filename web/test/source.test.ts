@@ -122,7 +122,7 @@ test("one page mixes a local source with a served one; a source with neither fai
   ok(byId(root, "send"));
   deepStrictEqual(requests, []);
   find(root, (x) => x.classList.contains("b-tab") && x.textContent === "queue").onclick();
-  deepStrictEqual(requests, ["http://app.test/core/stream?v=2"]);
+  deepStrictEqual(requests, ["http://app.test/core/stream?v=3"]);
   page.close();
   throws(() => mount({ root: fresh(), layout: layout(node("queue", "core", "/queue")), sources: { meter }, store }), /"core" is not in sources/);
 });

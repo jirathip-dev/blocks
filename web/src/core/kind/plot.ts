@@ -2,6 +2,9 @@ import type { Fallback, Op, Plot, PlotAxis, Trace } from "../../gen/types.ts";
 import { decimals, fixed, nice } from "./chart.ts";
 
 export type Points = Extract<Op, { op: "points" }>;
+
+/// Whether `o` is a plot: a chart of the word `plot`, or a block of the older name.
+export const isPlotted = (o: Record<string, unknown>) => o["type"] === "plot" || (o["type"] === "chart" && o["chart"] === "plot");
 type PlotTick = { at: number; text: string; odd: boolean };
 /// What every renderer draws of a plot, as the crate's `PlotDrawn`.
 export type PlotDrawn = { x: [number, number]; y: [number, number]; xTicks: PlotTick[]; yTicks: PlotTick[]; lines: number[][]; last: string[]; band: string | null };
@@ -157,4 +160,27 @@ export function fallback(p: Plot): Fallback {
   const u = p.y?.unit ?? "";
   const lines = p.series.flatMap((s) => (s.y.length ? [`${s.name} ${unit(shown(s.y[s.y.length - 1] ?? 0), u)}`] : []));
   return lines.length ? { title: p.title, subtitle: lines.join(", ") } : { title: p.title };
+}
+
+/// Where a plot's values land in its box, each from 0 to 1: x left to right, y top to bottom.
+export type Frame = { xf: (v: number) => number; yf: (v: number) => number };
+
+export const px = (f: number) => String(Math.floor(f * 10000 + 0.5) + 0);
+export const axisLabel = (a: PlotAxis | null | undefined) => [a?.label ?? "", a?.unit ? `(${a.unit})` : ""].filter(Boolean).join(" ");
+export const empty = (p: Plot) => p.series.every((s) => !s.x.length);
+export const frame = (d: PlotDrawn): Frame => ({ xf: (v) => (v - d.x[0]) / (d.x[1] - d.x[0]), yf: (v) => 1 - (v - d.y[0]) / (d.y[1] - d.y[0]) });
+
+/// An x tick's place at the box's edge: `lo`, `hi`, `near` one, else none.
+export function edgeOf(at: number): string {
+  if (at < 0.001) return "lo";
+  if (at > 0.999) return "hi";
+  return at < 0.04 || at > 0.96 ? "near" : "";
+}
+
+/// Series `i`'s line as an SVG path in the 10000-wide box.
+export function path(p: Plot, d: PlotDrawn, f: Frame, i: number): string {
+  const [s, line] = [p.series[i], d.lines[i] ?? []];
+  let out = "";
+  for (const j of line) out += `${out ? "L" : "M"}${px(f.xf(s?.x[j] ?? 0))} ${px(f.yf(s?.y[j] ?? 0))}`;
+  return out;
 }

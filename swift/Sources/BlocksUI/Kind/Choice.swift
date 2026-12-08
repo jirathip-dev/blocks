@@ -12,6 +12,14 @@ internal struct ChoiceBlock: View {
     }
 
     internal var body: some View {
+        if block.name != nil, !block.options.contains(where: { $0.src != nil }) {
+            ChipsBlock(block: block)
+        } else {
+            answers
+        }
+    }
+
+    @ViewBuilder private var answers: some View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: 8) {
             if let question = block.question { Text(question).ui(15, .semibold, look) }
@@ -53,13 +61,15 @@ internal struct ChoiceBlock: View {
     }
 
     private func pick<L: View>(_ option: ChoiceOption, @ViewBuilder label: () -> L) -> some View {
-        let source = Source(values: option.values, confirm: Confirmation(option.confirm, label: option.label))
-        return ActButton(action: block.action, source: source, values: values(option), label: label)
-            .accessibilityAddTraits(option.value == block.selected ? .isSelected : [])
+        let confirm = Confirmation(option.confirm, label: option.label)
+        let own = option.tap == nil
+        let source = own ? Source(values: option.values, confirm: confirm) : Source(tap: option.tap, confirm: nil)
+        return ActButton(action: own ? block.action : nil, source: source, values: own ? values(option) : [:], label: label)
+            .accessibilityAddTraits(option.value == block.picks.first ? .isSelected : [])
     }
 
     private func marked(_ option: ChoiceOption) -> Bool {
-        option.value == (block.selected ?? block.recommended)
+        option.value == (block.picks.first ?? block.recommended)
     }
 
     private func title(_ option: ChoiceOption) -> String {
@@ -70,6 +80,6 @@ internal struct ChoiceBlock: View {
     private func values(_ option: ChoiceOption) -> [String: JSONValue] {
         let tied = block.other?.for
         let text = tied == nil || tied == option.value ? other : ""
-        return ["choice": .string(option.value), "other": .string(text)]
+        return [block.name ?? "choice": .string(option.value), "other": .string(text)]
     }
 }

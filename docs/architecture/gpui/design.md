@@ -1,6 +1,6 @@
 # Shapes, boundaries and states (#299)
 
-The decision keeps egui, so nothing here is new in `crates/`. This file states what cooee's desktop app builds on,
+The decision keeps egui, so nothing here is new in `crates/`. This file states what the chat app's desktop app builds on,
 and, in the last section, what a GPUI renderer would have been.
 
 ## Data shapes: what the app holds (all exist today)
@@ -23,13 +23,13 @@ pub struct Look { pub schemes: PerMode<Scheme>, pub mode: Option<Mode>, pub styl
 pub enum Event { Act(Action), Open(String), Sheet(String), Thread(String), Refresh, Dropped(String) }
 ```
 
-Cooee's app adds its own: the window (eframe), the transport that feeds `Mirror`, the clock it passes to `show`, and
+The chat app adds its own: the window (eframe), the transport that feeds `Mirror`, the clock it passes to `show`, and
 the fonts and type sizes it sets on egui's `Context`.
 
 ## Module boundaries
 
 ```
-cooee desktop app   eframe, winit, wgpu, the transport, the clock, files        (cooee's repo, its own lock)
+chat desktop app    eframe, winit, wgpu, the transport, the clock, files        (the chat app's repo, its own lock)
       │ may call
       ▼
 blocks-desktop      egui only: draws into the Ui it is handed                    (this workspace)
@@ -44,7 +44,7 @@ docs/architecture/gpui/proto   the spike's four crates                          
 
 | Rule | Enforced by |
 |---|---|
-| `blocks` links no toolkit | `.drover/arch.toml`'s `egui` ban; `just desktop` |
+| `blocks` links no toolkit | `arch.toml`'s `egui` ban; `just desktop` |
 | No crate in `crates/` opens a window or links a GPU crate | `arch.toml`'s `eframe`, `winit` and `wgpu` bans; `deny.toml`'s bans |
 | No crate in `crates/` comes from git or carries a licence outside the allow-list | `deny.toml`, CI `deny` |
 | Nothing in `crates/`, `web/`, `swift/` or `site/` imports the prototype | it is in no workspace and no manifest names it; `arch.toml`'s layers list no path under `docs/` |
@@ -77,7 +77,7 @@ on GPUI, where `cx.notify()` is the ask.
 Recorded so the next look at this question starts from a design, not from zero.
 
 - **Where it lives.** Not in this workspace: `gpui` alone, with no window crate, brings 357 packages to a lock, 12 of them
-  from git and 6 under licences `deny.toml` refuses (`measured.md`). A `blocks-gpui` crate would sit in its own lock, as `bench/` does, or in cooee.
+  from git and 6 under licences `deny.toml` refuses (`measured.md`). A `blocks-gpui` crate would sit in its own lock, as `bench/` does, or in the chat app.
   `blocks-desktop` and `blocks-desk` would be deleted once it drew the same 16 kinds.
 - **The stage** becomes an entity: `Entity<Stage>` with `apply(&mut self, ops, cx)`, `EventEmitter<Event>` in place
   of the `Vec<Event>` return, and one `Entity<Field>` kept per text field. `proto/gpui/src/stage.rs` is this shape.

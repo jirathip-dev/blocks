@@ -4,9 +4,14 @@ use crate::site::write::{fields, get, link, list, one, shown, ticked, Go, Pic, W
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let rec = b.get("recommended");
-    let sel = b.get("selected").filter(|s| !s.is_null());
+    let sel = b.get("selected").map(|s| s.as_array().map_or(s, |a| a.first().unwrap_or(&Value::Null)));
+    let sel = sel.filter(|s| !s.is_null());
     let mut opts: Vec<&Value> = list(b, "options").iter().filter(|o| o.is_object()).collect();
     let tiled = opts.iter().any(|o| o.get("src").is_some_and(|s| !s.is_null()));
+    if !tiled && b.get("name").is_some_and(Value::is_string) {
+        return super::chips::draw(w, b);
+    }
+    let key = b.get("name").and_then(Value::as_str).unwrap_or("choice");
     let cls = if tiled {
         "choice as-surface tiles"
     } else {
@@ -16,7 +21,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     opts.sort_by_key(|o| o.get("value") != rec || rec.is_none());
     let action = shown(b.get("action"));
     for o in opts {
-        let v = fields(&[b.get("values"), o.get("values"), Some(&one("choice", o.get("value")))]);
+        let v = fields(&[b.get("values"), o.get("values"), Some(&one(key, o.get("value")))]);
         let mine = rec.is_some() && o.get("value") == rec;
         let label = format!("{}{}", shown(o.get("label")), if mine { " · recommended" } else { "" });
         let on = sel.is_some() && o.get("value") == sel;
@@ -31,18 +36,29 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             w.pic = Some(link(o, "src").map_or(Pic::Empty, |s| Pic::Src(s.into())));
         }
         let cls = if on { "pick on as-tint" } else { "pick" };
-        w.submit(&label, cls, b.get("id"), &action, &v, &pressed);
+        match o.get("tap") {
+            Some(t) => {
+                let go = w.tap(Some(t), b.get("id"));
+                w.btn(&label, cls, &go, &pressed, None);
+            }
+            None => w.submit(&label, cls, b.get("id"), &action, &v, &pressed),
+        }
     }
     if let Some(d) = b.get("default").filter(|d| d.is_object()) {
         let t = fields(&[Some(&one("until", d.get("until"))), Some(&one("label", d.get("label")))]);
         ticked(w, "p", "m", Some(&Value::Object(t)));
     }
+    other(w, b, &action);
+    w.close("div");
+}
+
+fn other(w: &mut W<'_>, b: &Value, action: &str) {
     if let Some(other) = b.get("other").filter(|o| o.is_object()) {
         let v = fields(&[
             b.get("values"),
             Some(&one("choice", Some(&Value::from(shown(other.get("for")))))),
         ]);
-        let f = w.post(b.get("id"), &action, &v);
+        let f = w.post(b.get("id"), action, &v);
         let hint = get(other, "placeholder").unwrap_or("other…");
         w.open("form", "other", &[]);
         w.open(
@@ -55,8 +71,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
                 ("form", &f),
             ],
         );
-        w.btn("send", "", &Go::Post(f, action.clone()), &[], None);
+        w.btn("send", "", &Go::Post(f, action.into()), &[], None);
         w.close("form");
     }
-    w.close("div");
 }

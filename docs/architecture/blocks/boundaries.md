@@ -3,20 +3,21 @@
 ## The repos
 
 ```
-jirathip-dev/blocks               the rules; names nothing of drover's, cooee's or swag's
+jirathip-dev/blocks               the rules; names nothing of either app's or the theme repo's
       ▲ a dev-dependency (its gate tests)
-jirathip-dev/swag                 the looks: every scheme and pack, compiled into its crate
-      ▲ apps pin both: blocks by one commit in every manifest, swag by one Cargo rev beside it
-drover:  drover-server (Cargo rev) · web/ (npm #sha)
-cooee:   cooee-core, cooee-server (Cargo rev) · apple/ (SwiftPM revision)
+the theme repo (since folded into examples/) the looks: every scheme and pack, compiled into its crate
+      ▲ apps pin both: blocks by one commit in every manifest, the theme repo by one Cargo rev beside it
+queue app:  its server (Cargo rev) · web/ (npm #sha)
+chat app:   its core and server crates (Cargo rev) · apple/ (SwiftPM revision)
 ```
 
-drover and cooee never depend on each other. blocks holds no scheme or pack but its default pair (q2115): an app
-takes them from swag's crate, parses them with blocks' types and checks them with blocks' gate and `check_pack`.
+The queue app (a server app with a phone page) and the chat app (a server with a native SwiftUI client) never
+depend on each other. blocks holds no scheme or pack but its default pair (q2115): an app takes them from the theme
+repo's crate, parses them with blocks' types and checks them with blocks' gate and `check_pack`.
 
 ## The crate's layers
 
-`.drover/arch.toml` `[[layer]]` rules, checked by `drover arch-check` (they replace blocks#1's four).
+`arch.toml` `[[layer]]` rules, checked by arch-check (they replace blocks#1's four).
 
 ```
 expr ◄── kind ◄── built ◄── diff  ◄── shelf
@@ -39,19 +40,19 @@ layout · theme · web: each alone          codegen: uses every layer; nothing u
 | `tree` | `Node`, `Step`, `Report`, `expect` | `expr`, `kind`, `built`, `behave`, `wire` | measure or draw: no rect comes from here |
 | `site` | `page`, `fragment`, `Head`, one writer per kind | `kind`, `built`, `behave`, `theme` | write a `<script>` but the two of `live`; take a string as HTML (every text is escaped) |
 | `layout` | `Layout`, `Contract`, `check`, `merge`, `resolved` | serde, serde_json | name a component but `nav`; read a file |
-| `theme` | `Scheme`, `gate`, `Style`, `Theme`, `check_pack`, `css`, the default pair | serde, serde_json | draw; read a file; hold a named scheme or a pack (swag's) |
+| `theme` | `Scheme`, `gate`, `Style`, `Theme`, `check_pack`, `css`, the default pair | serde, serde_json | draw; read a file; hold a named scheme or a pack (the theme repo's) |
 | `web` | `JS`, `CSS` | nothing | |
 | `codegen` | the schema, the TS and Swift writers | every layer, `std::fs`, schemars | be linked by an app (`schema` feature) |
 
 The crate's bans stay as blocks#1 wrote them: no tokio, `std::net`, `std::process`, clock, or `std::fs` outside
-codegen; no `drover`. This ADR adds `cooee` and `json!` to them. Those bans are also what keeps the core ready for
-the wasm build (L2): nothing in `expr`, `diff`, `patch`, `mirror` or `behave` touches the host.
+codegen; no queue app name. This ADR adds the chat app's name and `json!` to them. Those bans are also what keeps
+the core ready for the wasm build (L2): nothing in `expr`, `diff`, `patch`, `mirror` or `behave` touches the host.
 
 ## The TS package
 
 ```
-gen/types.ts, gen/schemes.ts <── stream.ts          one EventSource, hello, sync, revs (screen-hub)
-                             <── patch.ts           ops onto a view through the `draw` it is given (screen-hub)
+gen/types.ts, gen/schemes.ts <── stream.ts          one EventSource, hello, sync, revs (screen prototype)
+                             <── patch.ts           ops onto a view through the `draw` it is given (screen prototype)
                              <── theme.ts           the `Theme` port, `packs`, a scheme as CSS
                              <── render/<kind>.ts   one block as DOM, with its hooks from gen/hooks.ts
                              <── behave.ts          `eval` and `view`, as the crate's; binds fields to state
@@ -69,7 +70,7 @@ web/shot/ ──> the built bundle, Playwright          `blocks-shot` and `shot(
 | `theme.ts` | `gen` | `fetch` but for a pack's `sprites.svg` |
 | `behave.ts` | `gen` | `eval(`, `new Function` (lint); `fetch` (ban): state never leaves but in an action |
 | `island.ts` | `gen` | create a `<script>`, import a URL (ban): the app defines the element |
-| `shell.ts` | everything in `web/src` | know a screen's path, a tab's name or an app's block (the `drover` and `cooee` bans) |
+| `shell.ts` | everything in `web/src` | know a screen's path, a tab's name or an app's block (the bans on the two apps' names) |
 | `web/shot` | the bundle, `gen`, Playwright | be imported by `web/src` (ban on `playwright` there) |
 
 `render/index.ts` is a `Record<Kind, Renderer>`: a core kind with no renderer does not compile. A kind HTML does
@@ -86,7 +87,7 @@ not draw yet is written `gap(<issue>)`, which draws the fallback, so each gap is
 `BlocksView` switches over the generated `Kind`, exhaustively; a kind SwiftUI does not draw yet is `Gap(<issue>)`.
 It wraps every block in one modifier, which applies the app's `BlockStyle`, reports the block to the tree and
 registers its tap and binding for scripted input: one place, so a hook, a tree node and a step cannot disagree.
-The package builds in Swift 6 mode with complete concurrency checking and warnings as errors, as cooee's does.
+The package builds in Swift 6 mode with complete concurrency checking and warnings as errors, as the chat app's does.
 
 ## Who may call whom, across repos
 
@@ -96,12 +97,12 @@ The package builds in Swift 6 mode with complete concurrency checking and warnin
 | an app's page | `mount`, the package's types, `el` and `kids` for its own blocks, its own CSS and custom elements | open an `EventSource`; apply an op; draw a core kind; evaluate an expression |
 | an app's Swift code | `Blocks`, `BlocksUI`; `BlocksSnapshot` in its tests | decode a core block by hand; keep its own `JSONValue` |
 | an app's verify recipe and perf gate | `blocks-shot`, `blocks-snap`, `report.json` | drive a browser of its own for a blocks screen |
-| this repo | serde, serde_json (schemars, esbuild, typescript and Playwright to build and test) | drover, cooee, a transport, a clock |
+| this repo | serde, serde_json (schemars, esbuild, typescript and Playwright to build and test) | either app, a transport, a clock |
 
 ## Statechart: a key on a client whose version may differ from its server's
 
-screen-hub's page chart (`screen-hub/boundaries.md`), with the transitions this ADR adds, marked `new`. The crate's
-`Mirror`, `stream.ts` and the Swift `Mirror` all follow it and run `fixtures/protocol/`.
+The earlier screen prototype's page chart (its `boundaries.md`), with the transitions this ADR adds, marked `new`.
+The crate's `Mirror`, `stream.ts` and the Swift `Mirror` all follow it and run `fixtures/protocol/`.
 
 ```mermaid
 stateDiagram-v2
@@ -123,7 +124,7 @@ every transition but a whole new screen.
 
 The charts of one block, a field's checks, an island and a static page being taken over are in `renderers.md`.
 
-## Statechart: a layout (cooee's, now for both shells)
+## Statechart: a layout (the chat app's, now for both shells)
 
 ```mermaid
 stateDiagram-v2

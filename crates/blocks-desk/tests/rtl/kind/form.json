@@ -1,0 +1,14 @@
+{
+  "type": "form",
+  "id": "contact",
+  "action": "save",
+  "fields": [
+    {
+      "type": "text",
+      "name": "name",
+      "label": "שם מלא",
+      "placeholder": "ישראל ישראלי",
+      "doc": "כפי שבתעודה"
+    }
+  ]
+}

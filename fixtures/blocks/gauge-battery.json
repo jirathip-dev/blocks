@@ -1,0 +1,6 @@
+{
+  "type": "gauge",
+  "id": "battery",
+  "title": "Battery",
+  "value": 40
+}

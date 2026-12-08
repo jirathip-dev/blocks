@@ -1,7 +1,8 @@
 {
   "why": "x and y of two lengths do not fit",
   "plot": {
-    "type": "plot",
+    "type": "chart",
+    "chart": "plot",
     "id": "p",
     "title": "Pull",
     "series": [

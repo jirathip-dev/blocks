@@ -1,6 +1,11 @@
+#[path = "site/live.rs"]
+mod live;
+
 use blocks::site::{self, Head, Live, Look, Site};
 use blocks::theme::{self, Style};
 use blocks::{Action, Block, Built, Button, Row, Screen};
+#[path = "site/sidebar.rs"]
+mod sidebar;
 
 fn look() -> Look {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -88,6 +93,7 @@ fn a_page_links_only_the_stylesheets_it_is_given_and_a_sheet_tap_names_its_sheet
             js: "blocks.js",
             stream: "",
             looks: &[("still", &look)],
+            drawn: None,
         }),
     };
     let p = site::page(&screen, &site);
@@ -113,25 +119,6 @@ fn a_page_links_only_the_stylesheets_it_is_given_and_a_sheet_tap_names_its_sheet
         serde_json::to_value(&theme::default().light).unwrap()
     );
     assert_eq!(looks["still"]["style"], serde_json::to_value(&look.style).unwrap());
-}
-
-#[test]
-fn a_live_page_carries_the_screen_and_the_module_and_nothing_else() {
-    let p = page(Some(Live {
-        js: "/blocks.js",
-        stream: "/stream",
-        looks: &[],
-    }));
-    assert_eq!(p.matches("<script").count(), 2);
-    assert!(p.contains("<script type=\"module\" src=\"/blocks.js\"></script>"));
-    let json = p
-        .split("id=\"blocks-screen\" data-stream=\"/stream\" data-action=\"/act\" data-looks=\"{}\">")
-        .nth(1)
-        .and_then(|s| s.split("</script>").next())
-        .unwrap();
-    assert!(!json.contains('<'), "{json}");
-    let back: serde_json::Value = serde_json::from_str(json).unwrap();
-    assert_eq!(&back, screen().value());
 }
 
 #[test]

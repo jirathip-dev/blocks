@@ -1,6 +1,6 @@
 use blocks::expr::{Expr, Lit, State};
 use blocks::layout::{self, Content, Contract, Node, Place};
-use blocks::{Block, Button, List, Prose, Set, Stat, Tap, Tile, Tone};
+use blocks::{Block, Button, List, Set, Stat, Tap, Text, Tile, Tone};
 
 use crate::ui::{b, heading, listing, marked, page, row, section, text, Page};
 
@@ -152,8 +152,12 @@ pub fn layout() -> Result<Page, String> {
             }]),
             ..Tap::default()
         });
-    let file = Prose::new(vec![heading("layout.json"), listing("json", LAYOUT.trim_end())]).id("json");
-    let contract = Prose::new(vec![listing("rust", GARDEN_RUST)]).id("contract-rust");
+    let file = Text::new()
+        .parts(vec![heading("layout.json"), listing("json", LAYOUT.trim_end())])
+        .id("json");
+    let contract = Text::new()
+        .parts(vec![listing("rust", GARDEN_RUST)])
+        .id("contract-rust");
     let p = page(
         "layout",
         "layout.html",
@@ -185,7 +189,7 @@ pub fn layout() -> Result<Page, String> {
                             section("where", "Where each screen goes", vec![b!(List(List::new(goes).id("goes")))]),
                         ],
                     ),
-                    section("file", "", vec![b!(Button(open)), b!(Prose(file))]),
+                    section("file", "", vec![b!(Button(open)), b!(Text(file))]),
                 ],
             ),
             section(
@@ -196,7 +200,7 @@ pub fn layout() -> Result<Page, String> {
                         "c-why",
                         "The site declares its own contract: no components beyond `nav`, and one screen no file may place. A file that breaks a rule stops the build, with its line and column.",
                     ),
-                    b!(Prose(contract)),
+                    b!(Text(contract)),
                     text("refused", &format!("**refused** {refused}")),
                 ],
             ),

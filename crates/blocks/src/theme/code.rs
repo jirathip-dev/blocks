@@ -3,14 +3,15 @@ use std::fmt;
 use std::str::FromStr;
 
 use super::{
-    Affix, Buttons, Easing, Figures, Fills, Format, LabelCase, LabelRole, Marks, Scale, Sections, Style, StyleLabel,
-    Surface, TypeDesign,
+    Affix, Backdrop, Buttons, Corners, Current, Easing, Figures, Fills, Format, Frames, LabelCase, LabelRole, Marks,
+    Scale, Sections, Sizes, Style, StyleLabel, Surface, TypeDesign,
 };
 
 const B64: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const STEPS: u32 = 17;
-const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2 * 2;
+const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2;
 const CURVES: u32 = 3;
+const TYPES: u32 = 3;
 
 /// Why a look code was refused.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -163,7 +164,7 @@ impl LookCode {
     /// The code of `style` worn on `scheme` (none: blocks' own pair); [`CodeError::OffStep`] names an axis off a quarter step.
     pub fn new(style: Style, scheme: Option<SchemeName>) -> Result<Self, CodeError> {
         let digits = [
-            (place(TypeDesign::ALL, &style.type_), 3),
+            (place(TypeDesign::ALL, &style.type_) % TYPES, TYPES),
             (step(style.space, "space")?, STEPS),
             (step(style.radius, "radius")?, STEPS),
             (step(style.motion, "motion")?, STEPS),
@@ -175,14 +176,20 @@ impl LookCode {
             (place(Sections::ALL, &style.sections), 2),
             (place(Figures::ALL, &style.figures), 2),
             (place(Easing::ALL, &style.easing) / CURVES, 2),
+            (place(Backdrop::ALL, &style.page), 2),
+            (place(TypeDesign::ALL, &style.type_) / TYPES, 2),
+            (place(Current::ALL, &style.current), 2),
+            (place(Frames::ALL, &style.frames), 2),
+            (place(Corners::ALL, &style.corners), 2),
+            (place(Sizes::ALL, &style.sizes), 2),
         ];
         let mut n = digits.iter().rev().fold(0, |n, (d, radix)| n * radix + d);
-        let mut axes = ['0'; 5];
-        for c in axes.iter_mut().rev() {
-            *c = char::from_digit(n % 36, 36).unwrap_or('0');
+        let mut axes = vec![];
+        while axes.len() < 5 || n > 0 {
+            axes.push(char::from_digit(n % 36, 36).unwrap_or('0'));
             n /= 36;
         }
-        let mut code: String = std::iter::once('1').chain(axes).collect();
+        let mut code: String = std::iter::once('1').chain(axes.into_iter().rev()).collect();
         let mut bytes = Vec::new();
         for (role, l) in &style.labels {
             bytes.push(u8::try_from(place(LabelRole::ALL, role) * 3 + place(LabelCase::ALL, &l.case)).unwrap_or(0));
@@ -228,14 +235,14 @@ impl FromStr for LookCode {
         let mut chars = head.chars();
         let version = chars.next().filter(|c| base36(*c)).ok_or(CodeError::NotACode)?;
         let axes = chars.as_str();
-        if axes.len() != 5 || !axes.chars().all(base36) || !packed.is_none_or(b64ish) {
+        if !(5..=6).contains(&axes.len()) || !axes.chars().all(base36) || !packed.is_none_or(b64ish) {
             return Err(CodeError::NotACode);
         }
         if version != '1' {
             return Err(CodeError::Version(version));
         }
         let scheme = scheme.map(SchemeName::new).transpose()?;
-        let mut n = u32::from_str_radix(axes, 36).map_err(|_| CodeError::NotACode)?;
+        let n = u32::from_str_radix(axes, 36).map_err(|_| CodeError::NotACode)?;
         if n >= SPAN {
             return Err(CodeError::Newer);
         }
@@ -243,33 +250,7 @@ impl FromStr for LookCode {
             Some(l) => unb64(l).and_then(labels).ok_or(CodeError::Labels)?,
             None => BTreeMap::new(),
         };
-        let type_ = pick(TypeDesign::ALL, &mut n)?;
-        let space = scale(&mut n)?;
-        let radius = scale(&mut n)?;
-        let motion = scale(&mut n)?;
-        let curve = digit(&mut n, CURVES);
-        let surface = pick(Surface::ALL, &mut n)?;
-        let fills = pick(Fills::ALL, &mut n)?;
-        let buttons = pick(Buttons::ALL, &mut n)?;
-        let marks = pick(Marks::ALL, &mut n)?;
-        let sections = pick(Sections::ALL, &mut n)?;
-        let figures = pick(Figures::ALL, &mut n)?;
-        let curve = usize::try_from(curve + CURVES * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
-        let style = Style {
-            format: Format::try_from(2).map_err(|_| CodeError::Newer)?,
-            type_,
-            space,
-            radius,
-            motion,
-            easing: Easing::ALL.get(curve).copied().ok_or(CodeError::Newer)?,
-            surface,
-            fills,
-            buttons,
-            marks,
-            sections,
-            figures,
-            labels,
-        };
+        let style = decode(n, labels)?;
         let look = Self::new(style, scheme)?;
         if look.code == code {
             Ok(look)
@@ -277,4 +258,41 @@ impl FromStr for LookCode {
             Err(CodeError::Labels)
         }
     }
+}
+
+fn decode(mut n: u32, labels: BTreeMap<LabelRole, StyleLabel>) -> Result<Style, CodeError> {
+    let type_ = digit(&mut n, TYPES);
+    let space = scale(&mut n)?;
+    let radius = scale(&mut n)?;
+    let motion = scale(&mut n)?;
+    let curve = digit(&mut n, CURVES);
+    let surface = pick(Surface::ALL, &mut n)?;
+    let fills = pick(Fills::ALL, &mut n)?;
+    let buttons = pick(Buttons::ALL, &mut n)?;
+    let marks = pick(Marks::ALL, &mut n)?;
+    let sections = pick(Sections::ALL, &mut n)?;
+    let figures = pick(Figures::ALL, &mut n)?;
+    let curve = usize::try_from(curve + CURVES * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
+    let page = pick(Backdrop::ALL, &mut n)?;
+    let type_ = usize::try_from(type_ + TYPES * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
+    Ok(Style {
+        format: Format::try_from(2).map_err(|_| CodeError::Newer)?,
+        type_: TypeDesign::ALL.get(type_).copied().ok_or(CodeError::Newer)?,
+        space,
+        radius,
+        motion,
+        easing: Easing::ALL.get(curve).copied().ok_or(CodeError::Newer)?,
+        surface,
+        fills,
+        buttons,
+        marks,
+        sections,
+        figures,
+        page,
+        current: pick(Current::ALL, &mut n)?,
+        frames: pick(Frames::ALL, &mut n)?,
+        corners: pick(Corners::ALL, &mut n)?,
+        sizes: pick(Sizes::ALL, &mut n)?,
+        labels,
+    })
 }

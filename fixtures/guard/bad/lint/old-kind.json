@@ -1,0 +1,118 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Notes",
+  "blocks": [
+    {
+      "type": "sidebar",
+      "id": "side",
+      "label": "main",
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Notes",
+              "href": "#notes",
+              "current": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "id": "notes",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Shipped on Monday."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "plot",
+      "id": "pull",
+      "title": "Pull",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            20,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "type": "boxplot",
+      "id": "grip",
+      "title": "Grip",
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "name": "Left",
+          "min": 20,
+          "q1": 24,
+          "median": 26,
+          "q3": 28,
+          "max": 31
+        }
+      ]
+    },
+    {
+      "type": "heat",
+      "id": "load",
+      "title": "Load",
+      "columns": [
+        "Mon"
+      ],
+      "grid": [
+        {
+          "name": "wk 1",
+          "cells": [
+            {
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chips",
+      "id": "effort",
+      "name": "effort",
+      "action": "filter",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "id": "usage",
+      "title": "Usage",
+      "bars": [
+        {
+          "label": "CPU",
+          "value": 62,
+          "tone": "warn",
+          "sub": "4 of 8 cores"
+        }
+      ]
+    }
+  ]
+}

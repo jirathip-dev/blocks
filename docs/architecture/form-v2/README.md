@@ -14,7 +14,7 @@ Decided (q2301): (1) one cap raise; (2) hours takes a break off, as the client a
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: one client app route per field, the file handler, a Rust server, the route's test |
-| `adr.md` | the question, what exists, the options, the decision in ten parts, consequences, the three open questions, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what exists, the options, the decision in ten parts, consequences, the three open questions, hot files, the `arch.toml` lines |
 | `shapes.md` | the folders, the field union, the three views of a value, locale, the file handler, the field view, the drawn tree |
 | `boundaries.md` | which module may call which, the contract every renderer's field meets, how a value leaves, three statecharts |
 
@@ -34,7 +34,7 @@ Decided (q2301): (1) one cap raise; (2) hours takes a break off, as the client a
 ## The slices, in order
 
 Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 16,464 of 19,000 today, 2,492 left after the
-open PRs (`drover cap blocks`), and those were sized for the guard and React slices. The ten slices need about
+open PRs (the cap report), and those were sized for the guard and React slices. The ten slices need about
 3,200 more: open question 1. A slice with a design stage is queued `--design`, and its mockups are drawn on the
 default look at 390 and 1440, light and dark.
 

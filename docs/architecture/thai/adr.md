@@ -145,7 +145,7 @@ icu_segmenter.workspace = true
 - `icu_segmenter`: ICU4X's line segmenter with its dictionaries, for Thai word breaks in `blocks-desktop` only
 ```
 
-`.drover/arch.toml`: the new layer, `"desktop-words"` added to `may_use` of `desktop-look` (which has none today),
+`arch.toml`: the new layer, `"desktop-words"` added to `may_use` of `desktop-look` (which has none today),
 `desktop-cx`, `desktop-draw` and `desktop-stage` (and of `desktop-bidi`, if #304 has landed), and the bans:
 
 ```toml
@@ -176,7 +176,7 @@ reason = "a link is words::link, which breaks Thai between words"
 If #304 has landed, its `ui.label(` ban is already there: `words.rs` joins its `except`, and only the
 `icu_segmenter` and `hyperlink_to(` bans are new.
 
-`.drover/rules.md`: in the layers line, `desktop-words <- desktop-look <- desktop-cx <- desktop-draw` (after
+The rules file (`rules.md`): in the layers line, `desktop-words <- desktop-look <- desktop-cx <- desktop-draw` (after
 `desktop-bidi <-` if #304 has landed). If #304's line "don't hand text to egui in blocks-desktop except through bidi"
 is there, its enforcer list gains "the `hyperlink_to(` ban"; else one new line (the file is at 28 of 30):
 

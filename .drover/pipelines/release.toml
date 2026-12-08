@@ -1,7 +1,7 @@
 # Was release.yml. Each merge into main runs what the release used to wait for (compat, desktop, the egui demo) and
 # the scan perf budget at that sha; scripts/release.sh names the tag it would make or fails on a version mismatch.
-# Then the owner's run card: the approved step tags v<SCHEMA_VERSION>.<n> in the forge (the mirror push carries it)
-# and publishes it to npm and crates.io (docs/consume.md).
+# Then the owner's run card: the approved step tags v<SCHEMA_VERSION>.<n> in the forge and publishes nothing; the mirror
+# push carries the tag to GitLab, whose release job publishes it to npm and crates.io (docs/consume.md).
 on = ["merge"]
 branch = ["main"]
 
@@ -30,8 +30,6 @@ name = "scan-perf"
 run = "npm --prefix web ci --no-audit --no-fund && cd web && BLOCKS_SCAN_BUDGET_MS=400 GATEKEEPER_HOST=ci node --no-warnings --test --test-name-pattern='shutter to corrected image' test/scan.test.ts"
 
 [[step]]
-name = "publish"
+name = "tag"
 approve = true
-secrets = ["NPM_TOKEN", "CARGO_REGISTRY_TOKEN"]
-timeout = "30m"
-run = "sh scripts/release.sh --publish"
+run = "sh scripts/release.sh --tag"

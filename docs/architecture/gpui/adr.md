@@ -1,4 +1,4 @@
-# ADR: GPUI or egui for cooee's desktop app (#299)
+# ADR: GPUI or egui for the chat app's desktop app (#299)
 
 ## Summary
 
@@ -6,12 +6,12 @@ Decision: egui stays. GPUI's text is the OS's own and its frames are as steady, 
 it, it has no text field and no selectable text, `deny.toml` refuses its tree, its right-to-left is wrong on Windows,
 and its harness needs a GPU driver or a real window on every runner. Not worth rewriting the renderer for.
 Slices: one: land this folder and make the spike's workflow manual. No renderer change.
-Open questions: keep the prototype or delete it; a follow-up issue for `blocks-desktop`'s look; whether cooee
+Open questions: keep the prototype or delete it; a follow-up issue for `blocks-desktop`'s look; whether the chat app
 needs right-to-left text on the desktop.
 
 ## Question
 
-Cooee's desktop app owns its whole window on Linux and Windows and draws its screens through blocks. The desktop
+The chat app's desktop app owns its whole window on Linux and Windows and draws its screens through blocks. The desktop
 ADR chose egui over iced and Slint but never measured GPUI, Zed's toolkit. Does GPUI look or run enough better than
 egui, for an app that owns its window, to be the toolkit instead; and if so, what becomes of `blocks-desktop`?
 
@@ -72,7 +72,7 @@ that decided it:
 
 ## Decision
 
-1. **egui 0.37 stays the desktop toolkit.** Cooee's desktop app is an eframe app around `blocks-desktop`, as
+1. **egui 0.37 stays the desktop toolkit.** The chat app's desktop app is an eframe app around `blocks-desktop`, as
    `docs/architecture/desktop/usage.md` reads. It can start now.
 2. **`blocks-desktop` and `blocks-desk` do not change for this issue.** #296 and #297 go on unchanged.
 3. **The look is closed in `blocks-desktop`, not by a toolkit:** a type scale and spacing from the style tokens,
@@ -81,7 +81,7 @@ that decided it:
    numbers again: `bash docs/architecture/gpui/proto/measure.sh <step>`. Nothing may import it.
 5. **`.github/workflows/gpui-spike.yml` becomes manual** (`workflow_dispatch` only) in the slice that lands this.
 6. **Look again when both hold:** GPUI has a crates.io release that carries its platform crates and AccessKit; and
-   cooee needs something egui cannot give by then (right-to-left text is the likely one).
+   the chat app needs something egui cannot give by then (right-to-left text is the likely one).
 
 ## Consequences
 
@@ -103,11 +103,11 @@ that decided it:
    repo), or delete `proto/` and the workflow once the ADR is approved and keep only the numbers and pictures.
 2. **A follow-up issue: `blocks-desktop`'s look.** The pictures make the case better than the numbers: slice 1's
    spacing and type sizes are what makes the egui side look unfinished. Recommended: file it, after #296.
-3. **Right-to-left on the desktop.** If cooee needs Arabic or Hebrew there soon, say so. egui gets it wrong
+3. **Right-to-left on the desktop.** If the chat app needs Arabic or Hebrew there soon, say so. egui gets it wrong
    everywhere and GPUI gets it right on Linux and macOS only, so neither is an answer for Windows today; it would
    become an issue of its own rather than a reason to switch.
 
 ## Hot files
 
 This ADR converts no hot file and adds no central list, generated file or shared doc. It adds one CI file of its
-own area (`gpui-spike.yml`) and one docs folder. The `.drover/arch.toml` lines the impl lane adds: **none**.
+own area (`gpui-spike.yml`) and one docs folder. The `arch.toml` lines the impl lane adds: **none**.

@@ -46,3 +46,45 @@ test("a tap on a tile sends the choice's action naming the picked option, and th
   deepStrictEqual(pressed(e), ["false", "true", "false"]);
   strictEqual(pressed(render({ ...b, selected: "default" }, ctx())).join(), "true,false,false");
 });
+
+test("a launcher's tile with a tap url is a link out, a tile with a tap action runs that tap, and a tile with neither sends the choice's action", async () => {
+  const posts = [];
+  const taps = [];
+  const b = { ...fixture("choice-apps"), options: [...fixture("choice-apps").options, { value: "report", label: "Report", src: "/media/r.png", tap: { action: "new-report", values: { kind: "week" } } }] };
+  const e = render(b, ctx({ act: async (a) => (posts.push(a), true), tap: (t) => taps.push(t) }));
+  ok(e.classList.contains("tiles"));
+  const tiles = all(e).filter((x) => x.classList.contains("pick"));
+  deepStrictEqual(tiles.map((x) => [x.tagName, x.textContent]), [["A", "Mail"], ["A", "Files"], ["A", "Calendar"], ["BUTTON", "People"], ["BUTTON", "Report"]]);
+  deepStrictEqual([tiles[0].href, tiles[0].target], ["https://mail.example.com", "_blank"]);
+  deepStrictEqual(tiles.map((x) => x.getAttribute("aria-pressed")), [null, null, null, null, null]);
+  strictEqual(tiles[4].dataset.action, "new-report");
+  tiles[4].onclick();
+  tiles[3].onclick();
+  await new Promise((r) => setImmediate(r));
+  deepStrictEqual(taps, [{ action: "new-report", values: { kind: "week" } }]);
+  deepStrictEqual(posts, [{ action: "open-app", block: "apps", values: { choice: "people" }, confirm: undefined }]);
+});
+
+test("a choice with a name is a row of chips that sends its pick under the name: one as a string, with multi the toggled set, an empty one as an empty list", async () => {
+  const posts = [];
+  const act = async (a) => (posts.push(a), true);
+  const chips = (e) => all(e).filter((x) => x.tagName === "BUTTON");
+  const one = render(fixture("choice-chips"), ctx({ act }));
+  ok(one.classList.contains("chips"));
+  deepStrictEqual(chips(one).map((x) => x.getAttribute("aria-pressed")), ["true", "false"]);
+  chips(one)[1].onclick();
+  const many = render(fixture("choice-multi"), ctx({ act }));
+  deepStrictEqual(chips(many).map((x) => x.getAttribute("aria-pressed")), ["true", "true", "false"]);
+  chips(many)[2].onclick();
+  const lone = render({ ...fixture("choice-multi"), selected: ["lint"] }, ctx({ act }));
+  chips(lone)[0].onclick();
+  const old = render(fixture("chips"), ctx({ act }));
+  deepStrictEqual(chips(old).map((x) => x.getAttribute("aria-pressed")), ["false", "false"]);
+  chips(old)[1].onclick();
+  await new Promise((r) => setImmediate(r));
+  deepStrictEqual(posts, [
+    { action: "filter", block: "chips", values: { effort: "high" } },
+    { action: "filter", block: "multi", values: { runs: ["lint", "test", "bench"] } },
+    { action: "filter", block: "multi", values: { runs: [] } },
+  ]);
+});

@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{linkable, Block, Boxplot, Fallback, Fields, Plot, Screen, Steps, Table, Tap, Terminal};
+use crate::kind::{linkable, Block, Fallback, Fields, Screen, Tap};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -96,21 +96,8 @@ fn kind(o: &Fields) -> &str {
 }
 
 fn plain(o: &Fields) -> Fallback {
-    let table = (kind(o) == "table").then(|| serde_json::from_value::<Table>(Value::Object(o.clone())).ok());
-    if let Some(t) = table.flatten() {
-        return t.fallback();
-    }
-    let plot = (kind(o) == "plot").then(|| serde_json::from_value::<Plot>(Value::Object(o.clone())).ok());
-    if let Some(p) = plot.flatten() {
-        return p.fallback();
-    }
-    let boxplot = (kind(o) == "boxplot").then(|| serde_json::from_value::<Boxplot>(Value::Object(o.clone())).ok());
-    if let Some(b) = boxplot.flatten() {
-        return b.fallback();
-    }
-    let terminal = (kind(o) == "terminal").then(|| serde_json::from_value::<Terminal>(Value::Object(o.clone())).ok());
-    if let Some(t) = terminal.flatten() {
-        return t.fallback();
+    if let Some(own) = Block::fallback_of(kind(o), o) {
+        return own;
     }
     let text = |k: &str| o.get(k).and_then(Value::as_str).filter(|s| !s.is_empty());
     let named = [
@@ -187,21 +174,6 @@ fn sent_once(top: &Value) -> Option<Value> {
         drop(o.remove(w));
     }
     Some(v)
-}
-
-fn unplaced(s: &Steps) -> Option<&'static str> {
-    let steps = s.steps.as_deref().unwrap_or_default();
-    let at = s.current.as_ref().map(|c| steps.iter().any(|x| &x.id == c));
-    if steps.is_empty() {
-        return None;
-    }
-    match (s.bars.is_some(), at, s.done == Some(true)) {
-        (true, ..) => Some("a steps block with both steps and bars"),
-        (false, Some(false), _) => Some("a stepper whose current names no step"),
-        (false, Some(true), true) => Some("a stepper both done and at a current step"),
-        (false, None, false) => Some("a stepper with neither a current step nor done"),
-        (false, Some(true), false) | (false, None, true) => None,
-    }
 }
 
 struct Walk<'a> {
@@ -324,25 +296,15 @@ impl Walk<'_> {
                     field: f.clone(),
                 });
                 self.out.extend(faults.collect::<Vec<_>>());
-                let why = match &b {
-                    Block::Steps(s) => unplaced(s).map(Into::into),
-                    Block::Chart(c) => c.unfit(),
-                    Block::Plot(p) => p.unfit(),
-                    Block::Boxplot(b) => b.unfit(),
-                    Block::Terminal(t) => t.unfit(),
-                    Block::Section(s) if s.fold.is_some() && s.header.as_deref().is_none_or(str::is_empty) => {
-                        Some("fold is set on a section with no header to tap".into())
-                    }
-                    _ => None,
-                };
-                self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));
+                self.out
+                    .extend(b.unfit().map(|why| Fault::Shape { kind: k.into(), why }));
             }
         }
         let chip = o.get("name").and_then(Value::as_str);
         let fields = o.get("fields").and_then(Value::as_array).into_iter().flatten();
         let names = fields.filter_map(|f| f.get("name").and_then(Value::as_str));
         match k {
-            "chips" => self.keys.extend(chip.map(Into::into)),
+            "chips" | "choice" => self.keys.extend(chip.map(Into::into)),
             "form" | "config" => self.keys.extend(names.map(Into::into)),
             "list" | "table" => self.rows.extend(o.get("id").and_then(Value::as_str).map(Into::into)),
             _ => {}

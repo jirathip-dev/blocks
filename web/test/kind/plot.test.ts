@@ -49,7 +49,7 @@ before(async () => {
 after(() => browser.close());
 
 test("the static writer and render write the same marks for each plot fixture", async () => {
-  for (const k of ["plot", "plot-target"]) {
+  for (const k of ["plot", "plot-target", "chart-plot"]) {
     const [written, now] = await page.evaluate(
       ([html, b]) => {
         const sig = (e) =>
@@ -78,7 +78,7 @@ test("the patcher draws the stream once per pass into the same elements, and end
       const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} }, held: new Map() };
       let model = start;
       const draw = (b) => B.render(b, ctx);
-      const p = B.patcher({ root, draw, grow: B.grow, sync: { plot: B.plotSync }, model: () => model });
+      const p = B.patcher({ root, draw, grow: B.grow, sync: { plot: B.plotSync, chart: B.plotSync }, model: () => model });
       root.replaceChildren(draw(start));
       const step = (f) => ((model = B.apply(model, f.ops)), p.queue(f.ops), p.flush());
       step(frames[0]);

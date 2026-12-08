@@ -4,7 +4,7 @@ import { apply } from "../core/apply.ts";
 import { type Blk, blks, isBlk } from "../core/tree.ts";
 import { linkable } from "../render/act.ts";
 import { obj, type Post, posted, type Store } from "../render/ctx.ts";
-import { stream } from "../stream.ts";
+import { type Drawn, stream } from "../stream.ts";
 import { plain, type Theme } from "../theme.ts";
 import { type AppBlocks, host } from "./host.ts";
 import { looks, type Worn, wearer } from "./look.ts";
@@ -28,6 +28,11 @@ function fits(model: Block, root: HTMLElement): boolean {
   return false;
 }
 
+const held = (data: HTMLElement, screen: Block): Drawn | undefined => {
+  const { epoch, rev } = data.dataset;
+  return epoch !== undefined && /^\d+$/.test(rev ?? "") ? { epoch, rev: Number(rev), screen } : undefined;
+};
+
 type Wearer = ReturnType<typeof wearer>;
 
 function shared(given: string, schemes: Record<string, Worn>, store: Store, w: Wearer & { show: (name: string | null, keep?: Store) => void }, notes: ReturnType<typeof toasts>) {
@@ -42,6 +47,15 @@ function shared(given: string, schemes: Record<string, Worn>, store: Store, w: W
   } catch (e) {
     notes.say({ title: `${e instanceof Error ? e.message : "not a look code"}: your look is unchanged`, tone: "bad" });
   }
+}
+
+function worn(sheet: unknown, store: Store, wear: (name: string | null, keep?: Store) => void): boolean {
+  if (typeof sheet !== "string" || sheet === "look:shared") return false;
+  if (sheet === "look:back") wear(store.get("b:look"));
+  else if (sheet.startsWith("wear:")) wear(sheet.slice(5));
+  else if (sheet.startsWith("look:")) wear(sheet.slice(5), store);
+  else return false;
+  return true;
 }
 
 /// Takes over a page `site` wrote without redrawing it: its forms post in place and the stream patches it; false: it stays static.
@@ -96,8 +110,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     else if (x["sheet"] === "look:code" || x["sheet"] === "look:link") {
       const link = `${location.origin}${location.pathname}?look=${encodeURIComponent(w.code())}`;
       void navigator.clipboard?.writeText(x["sheet"] === "look:code" ? w.code() : link).then(() => notes.say({ title: "copied" }));
-    } else if (typeof x["sheet"] === "string" && x["sheet"].startsWith("look:") && x["sheet"] !== "look:shared") wear(x["sheet"].slice(5), store);
-    else if (typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
+    } else if (!worn(x["sheet"], store, wear) && typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
   };
   const page = host({ theme, store, apps: o.blocks }, { screen: () => screen, act, tap });
   const p = page.patch(root, () => model);
@@ -116,12 +129,12 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     void act({ action: _action, block: _block || undefined, values });
   });
   if (data.dataset["stream"])
-    stream({ url: data.dataset["stream"] }).open(location.pathname, (s, ops) => {
+    stream({ url: data.dataset["stream"], state: (s) => (root.dataset["stream"] = s) }).open(location.pathname, (s, ops) => {
       const same = JSON.stringify(s) === JSON.stringify(model);
       model = s;
-      if (ops) return p.queue(ops);
+      if (ops) return void (p.queue(ops), p.flush());
       if (same) return;
       root.replaceChildren(...[page.draw(s)].filter((e): e is HTMLElement => e !== null));
-    });
+    }, held(data, model));
   return true;
 }

@@ -33,7 +33,7 @@
       },
       {
         "fault": "unknown",
-        "kind": "gauge"
+        "kind": "dial"
       },
       {
         "fault": "bare",
@@ -87,7 +87,7 @@
         },
         {
           "id": "g",
-          "type": "gauge"
+          "type": "dial"
         },
         {
           "id": "h",
@@ -286,7 +286,7 @@
         "url": " JaVa\tscript:x"
       },
       {
-        "at": "/blocks/4/links/0",
+        "at": "/blocks/4/groups/0/links/0",
         "fault": "link",
         "url": "data:text/html,hi"
       }
@@ -327,18 +327,24 @@
           "type": "row"
         },
         {
-          "id": "n",
-          "links": [
+          "groups": [
             {
-              "href": "data:text/html,hi",
-              "label": "x"
-            },
-            {
-              "href": "https://x.y",
-              "label": "y"
+              "links": [
+                {
+                  "href": "data:text/html,hi",
+                  "label": "x"
+                },
+                {
+                  "href": "https://x.y",
+                  "label": "y"
+                }
+              ]
             }
           ],
-          "type": "nav"
+          "id": "n",
+          "label": "n",
+          "type": "nav",
+          "variant": "bar"
         }
       ],
       "id": "s",
@@ -362,7 +368,7 @@
       },
       {
         "fault": "unknown",
-        "kind": "gauge"
+        "kind": "dial"
       },
       {
         "fault": "bare",
@@ -386,7 +392,7 @@
           "type": "herd"
         },
         {
-          "type": "gauge"
+          "type": "dial"
         },
         {
           "id": "i",
@@ -1226,6 +1232,517 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/chart-box.json",
+    "screen": {
+      "axis": "Peak force",
+      "boxes": [
+        {
+          "max": 41.2,
+          "median": 33.1,
+          "min": 25.8,
+          "name": "Left",
+          "outliers": [
+            18.0,
+            47.5
+          ],
+          "q1": 30.4,
+          "q3": 36.0
+        },
+        {
+          "max": 43.0,
+          "median": 35.6,
+          "min": 28.2,
+          "name": "Right",
+          "outliers": [
+            21.4
+          ],
+          "q1": 32.9,
+          "q3": 38.1
+        }
+      ],
+      "chart": "box",
+      "id": "box",
+      "selected": "Left",
+      "tap": {
+        "action": "force.hand"
+      },
+      "title": "Peak force per hand",
+      "type": "chart",
+      "unit": "kg"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/chart-heat.json",
+    "screen": {
+      "chart": "heat",
+      "columns": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "grid": [
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 120
+            },
+            {
+              "value": 53
+            },
+            {
+              "value": 106
+            },
+            {
+              "value": 39
+            },
+            {
+              "value": 92
+            },
+            {
+              "value": 145
+            }
+          ],
+          "name": "Week 1"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 37
+            },
+            {
+              "value": 90
+            },
+            {
+              "value": 143
+            },
+            {
+              "value": 76
+            },
+            {
+              "value": 129
+            },
+            {
+              "value": 62
+            }
+          ],
+          "name": "Week 2"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 74
+            },
+            {
+              "value": 127
+            },
+            {
+              "value": 60
+            },
+            {
+              "value": 113
+            },
+            {
+              "value": 46
+            },
+            {
+              "value": 99
+            }
+          ],
+          "name": "Week 3"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 111
+            },
+            {
+              "value": 44
+            },
+            {
+              "value": 97
+            },
+            {
+              "value": 30
+            },
+            {
+              "value": 83
+            },
+            {
+              "value": 136
+            }
+          ],
+          "name": "Week 4"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 148
+            },
+            {
+              "value": 81
+            },
+            {
+              "value": 134
+            },
+            {
+              "value": 67
+            },
+            {
+              "value": 120
+            },
+            {
+              "value": 53
+            }
+          ],
+          "name": "Week 5"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 65
+            },
+            {
+              "value": 118
+            },
+            {
+              "value": 51
+            },
+            {
+              "value": 104
+            },
+            {
+              "value": 37
+            },
+            {
+              "value": 90
+            }
+          ],
+          "name": "Week 6"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 102
+            },
+            {},
+            {
+              "value": 88
+            },
+            {
+              "value": 141
+            },
+            {
+              "value": 74
+            },
+            {
+              "value": 127
+            }
+          ],
+          "name": "Week 7"
+        },
+        {
+          "cells": [
+            {
+              "label": "Rest"
+            },
+            {
+              "value": 139
+            },
+            {
+              "value": 72
+            },
+            {
+              "value": 125
+            },
+            {
+              "value": 58
+            },
+            {
+              "value": 111
+            },
+            {
+              "value": 44
+            }
+          ],
+          "name": "Week 8"
+        }
+      ],
+      "id": "heat",
+      "scale": {
+        "unit": "TSS"
+      },
+      "selected": {
+        "column": "Sat",
+        "row": "Week 8"
+      },
+      "tap": {
+        "action": "training.day"
+      },
+      "title": "Training load by day",
+      "tone": "warn",
+      "type": "chart"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/chart-plot.json",
+    "screen": {
+      "chart": "plot",
+      "id": "plot",
+      "series": [
+        {
+          "name": "Force",
+          "x": [
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3,
+            3.1,
+            3.2,
+            3.3,
+            3.4,
+            3.5,
+            3.6,
+            3.7,
+            3.8,
+            3.9,
+            4,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5,
+            5.1,
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6,
+            6.1,
+            6.2,
+            6.3,
+            6.4,
+            6.5,
+            6.6,
+            6.7,
+            6.8,
+            6.9,
+            7,
+            7.1,
+            7.2,
+            7.3,
+            7.4,
+            7.5,
+            7.6,
+            7.7,
+            7.8,
+            7.9,
+            8,
+            8.1,
+            8.2,
+            8.3,
+            8.4,
+            8.5,
+            8.6,
+            8.7,
+            8.8,
+            8.9,
+            9,
+            9.1,
+            9.2,
+            9.3,
+            9.4,
+            9.5,
+            9.6,
+            9.7,
+            9.8,
+            9.9,
+            10
+          ],
+          "y": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            33.2,
+            34.4,
+            35.9,
+            37.6,
+            39.3,
+            40.6,
+            41.6,
+            41.8,
+            41.4,
+            40.3,
+            38.7,
+            36.9,
+            35,
+            33.4,
+            31.9,
+            30.9,
+            30.1,
+            29.5,
+            29.1,
+            28.9,
+            28.7,
+            28.6,
+            28.5,
+            28.4,
+            28.3,
+            28.2,
+            28.1,
+            28,
+            27.9,
+            27.8,
+            27.8,
+            27.7,
+            27.6,
+            27.5,
+            27.4,
+            27.3,
+            27.2,
+            27.1,
+            27,
+            26.9,
+            26.9,
+            26.8,
+            26.7,
+            26.6,
+            26.5,
+            26.4,
+            26.3,
+            26.2,
+            26.1,
+            26,
+            26,
+            25.9,
+            25.8,
+            25.7,
+            25.6,
+            25.5,
+            25.4,
+            25.3,
+            25.2,
+            25.1,
+            25.1,
+            25,
+            24.9,
+            24.8,
+            24.7,
+            24.6,
+            24.5,
+            24.4,
+            24.3,
+            24.2,
+            24.2,
+            24.1,
+            24,
+            23.9,
+            23.8,
+            23.7,
+            23.6,
+            23.5,
+            23.4,
+            23.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "title": "Max hang, 20 mm",
+      "type": "chart",
+      "x": {
+        "label": "Time",
+        "scale": "time"
+      },
+      "y": {
+        "label": "Force",
+        "unit": "kg"
+      }
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/chart-targets.json",
     "screen": {
       "chart": "combo",
@@ -1348,6 +1865,70 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-apps.json",
+    "screen": {
+      "action": "open-app",
+      "id": "apps",
+      "options": [
+        {
+          "label": "Mail",
+          "src": "/media/icon-mail.png",
+          "tap": {
+            "url": "https://mail.example.com"
+          },
+          "value": "mail"
+        },
+        {
+          "label": "Files",
+          "src": "/media/icon-files.png",
+          "tap": {
+            "url": "https://files.example.com"
+          },
+          "value": "files"
+        },
+        {
+          "label": "Calendar",
+          "src": "/media/icon-calendar.png",
+          "tap": {
+            "url": "https://calendar.example.com"
+          },
+          "value": "calendar"
+        },
+        {
+          "label": "People",
+          "src": "/media/icon-people.png",
+          "value": "people"
+        }
+      ],
+      "question": "Apps",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/choice-chips.json",
+    "screen": {
+      "action": "filter",
+      "id": "chips",
+      "name": "effort",
+      "options": [
+        {
+          "label": "low",
+          "value": "low"
+        },
+        {
+          "label": "high",
+          "value": "high"
+        }
+      ],
+      "selected": "low",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice-icon.json",
     "screen": {
       "action": "set-icon",
@@ -1371,6 +1952,36 @@
       ],
       "question": "App icon",
       "selected": "dark",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/choice-multi.json",
+    "screen": {
+      "action": "filter",
+      "id": "multi",
+      "multi": true,
+      "name": "runs",
+      "options": [
+        {
+          "label": "lint",
+          "value": "lint"
+        },
+        {
+          "label": "test",
+          "value": "test"
+        },
+        {
+          "label": "bench",
+          "value": "bench"
+        }
+      ],
+      "selected": [
+        "lint",
+        "test"
+      ],
       "type": "choice"
     }
   },
@@ -1609,6 +2220,92 @@
       ],
       "id": "signup",
       "type": "form"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/gauge-battery.json",
+    "screen": {
+      "id": "battery",
+      "title": "Battery",
+      "type": "gauge",
+      "value": 40
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/gauge-none.json",
+    "screen": {
+      "empty": "Allow Apple Health to see your readiness",
+      "id": "none",
+      "marks": [
+        {
+          "at": 0,
+          "label": "REST"
+        },
+        {
+          "at": 40,
+          "label": "TRAIN"
+        },
+        {
+          "at": 75,
+          "label": "SEND"
+        }
+      ],
+      "sides": [
+        {
+          "label": "HRV",
+          "text": "58 ms",
+          "value": 64
+        },
+        {
+          "label": "Sleep",
+          "text": "Not worn"
+        }
+      ],
+      "title": "Readiness",
+      "type": "gauge"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/gauge.json",
+    "screen": {
+      "id": "ready",
+      "marks": [
+        {
+          "at": 0,
+          "label": "REST"
+        },
+        {
+          "at": 40,
+          "label": "TRAIN"
+        },
+        {
+          "at": 75,
+          "label": "SEND"
+        }
+      ],
+      "sides": [
+        {
+          "label": "HRV",
+          "sub": "+6",
+          "text": "64 ms",
+          "value": 72
+        },
+        {
+          "label": "Sleep",
+          "sub": "92%",
+          "text": "7h 40",
+          "value": 86
+        }
+      ],
+      "title": "Send-o-meter",
+      "type": "gauge",
+      "value": 82
     }
   },
   {
@@ -2511,7 +3208,7 @@
               ]
             }
           ],
-          "type": "prose"
+          "type": "text"
         },
         {
           "body": "use std::fmt;",
@@ -2525,7 +3222,7 @@
           "id": "chat-b",
           "parts": [],
           "streaming": true,
-          "type": "prose"
+          "type": "text"
         }
       ],
       "files": [
@@ -2615,19 +3312,102 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/blocks/nav.json",
+    "name": "fixtures/blocks/nav-bar.json",
     "screen": {
       "brand": {
         "href": "/",
         "label": "Blocks"
       },
-      "id": "nav",
-      "links": [
+      "groups": [
         {
-          "href": "/docs",
-          "label": "Docs"
+          "links": [
+            {
+              "current": true,
+              "href": "/docs",
+              "label": "Docs"
+            },
+            {
+              "href": "/guides",
+              "label": "Guides"
+            }
+          ]
         }
       ],
+      "id": "bar",
+      "label": "site",
+      "type": "nav",
+      "variant": "bar"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/nav.json",
+    "screen": {
+      "brand": {
+        "href": "#home",
+        "icon": "◈",
+        "label": "Workspace"
+      },
+      "empty": "No pages yet",
+      "footer": [
+        {
+          "href": "#settings",
+          "icon": "⚙",
+          "label": "Settings"
+        }
+      ],
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+              "label": "Home"
+            },
+            {
+              "badge": {
+                "count": 12
+              },
+              "current": true,
+              "href": "#inbox",
+              "icon": "✉",
+              "label": "Inbox"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "children": [
+                {
+                  "href": "#spring",
+                  "label": "Spring launch"
+                },
+                {
+                  "href": "#archive",
+                  "label": "Archive"
+                }
+              ],
+              "icon": "◆",
+              "label": "Projects",
+              "open": true
+            },
+            {
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              },
+              "href": "#alerts",
+              "icon": "⚑",
+              "label": "Alerts"
+            }
+          ],
+          "title": "Work"
+        }
+      ],
+      "id": "nav",
+      "label": "main",
       "type": "nav"
     }
   },
@@ -4430,6 +5210,7 @@
         }
       ],
       "id": "bar",
+      "narrow": true,
       "title": "Run 14",
       "type": "screen"
     }
@@ -6418,6 +7199,34 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/text-parts.json",
+    "screen": {
+      "id": "parts",
+      "parts": [
+        {
+          "level": 2,
+          "part": "heading",
+          "spans": [
+            {
+              "text": "Release notes"
+            }
+          ]
+        },
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Text takes a tree of parts."
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/text.json",
     "screen": {
       "id": "note",
@@ -6640,6 +7449,39 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/tool-tool-edit.json",
+    "screen": {
+      "blocks": [
+        {
+          "added": 1,
+          "file": "src/run.rs",
+          "hunks": [
+            {
+              "at": "@@ -1 +1 @@",
+              "lines": [
+                "-fn main() {}",
+                "+fn main() { warm(); }"
+              ],
+              "new": 1,
+              "old": 1
+            }
+          ],
+          "id": "tool-edit-diff",
+          "removed": 1,
+          "type": "diff"
+        }
+      ],
+      "body": "The file has been updated.",
+      "id": "tool-edit",
+      "name": "Edit",
+      "state": "done",
+      "summary": "src/run.rs",
+      "type": "tool"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/tool.json",
     "screen": {
       "id": "tool",
@@ -6674,7 +7516,7 @@
       {
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/36"
+          "/blocks/40"
         ],
         "fault": "twice",
         "id": "say"
@@ -6683,15 +7525,23 @@
         "action": "say",
         "at": [
           "/blocks/4/blocks/2",
-          "/blocks/36"
+          "/blocks/40"
         ],
         "block": "say",
         "fault": "act-twice"
       },
       {
         "at": [
+          "/blocks/5",
+          "/blocks/47"
+        ],
+        "fault": "twice",
+        "id": "bar"
+      },
+      {
+        "at": [
           "/blocks/2",
-          "/blocks/57"
+          "/blocks/48"
         ],
         "fault": "twice",
         "id": "side"
@@ -6699,6 +7549,10 @@
       {
         "fault": "state",
         "key": "archivable"
+      },
+      {
+        "fault": "state",
+        "key": "effort"
       },
       {
         "fault": "state",
@@ -7361,6 +8215,7 @@
             "title": "Run 14"
           },
           "id": "bar",
+          "narrow": true,
           "title": "Run 14",
           "type": "screen"
         },
@@ -7641,6 +8496,94 @@
           "type": "choice"
         },
         {
+          "action": "open-app",
+          "fallback": {
+            "title": "Apps"
+          },
+          "id": "apps",
+          "options": [
+            {
+              "label": "Mail",
+              "src": "/media/icon-mail.png",
+              "tap": {
+                "url": "https://mail.example.com"
+              },
+              "value": "mail"
+            },
+            {
+              "label": "Files",
+              "src": "/media/icon-files.png",
+              "tap": {
+                "url": "https://files.example.com"
+              },
+              "value": "files"
+            },
+            {
+              "label": "Calendar",
+              "src": "/media/icon-calendar.png",
+              "tap": {
+                "url": "https://calendar.example.com"
+              },
+              "value": "calendar"
+            },
+            {
+              "label": "People",
+              "src": "/media/icon-people.png",
+              "value": "people"
+            }
+          ],
+          "question": "Apps",
+          "type": "choice"
+        },
+        {
+          "action": "filter",
+          "fallback": {
+            "title": "effort"
+          },
+          "id": "chips",
+          "name": "effort",
+          "options": [
+            {
+              "label": "low",
+              "value": "low"
+            },
+            {
+              "label": "high",
+              "value": "high"
+            }
+          ],
+          "selected": "low",
+          "type": "choice"
+        },
+        {
+          "action": "filter",
+          "fallback": {
+            "title": "runs"
+          },
+          "id": "multi",
+          "multi": true,
+          "name": "runs",
+          "options": [
+            {
+              "label": "lint",
+              "value": "lint"
+            },
+            {
+              "label": "test",
+              "value": "test"
+            },
+            {
+              "label": "bench",
+              "value": "bench"
+            }
+          ],
+          "selected": [
+            "lint",
+            "test"
+          ],
+          "type": "choice"
+        },
+        {
           "action": "sign-up",
           "fallback": {
             "title": "form"
@@ -7764,6 +8707,29 @@
         {
           "id": "note",
           "markdown": "**Hello**",
+          "type": "text"
+        },
+        {
+          "id": "parts",
+          "parts": [
+            {
+              "level": 2,
+              "part": "heading",
+              "spans": [
+                {
+                  "text": "Release notes"
+                }
+              ]
+            },
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Text takes a tree of parts."
+                }
+              ]
+            }
+          ],
           "type": "text"
         },
         {
@@ -8377,20 +9343,171 @@
         },
         {
           "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "fallback": {
+            "title": "main"
+          },
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "nav",
+          "label": "main",
+          "type": "nav"
+        },
+        {
+          "brand": {
             "href": "/",
             "label": "Blocks"
           },
           "fallback": {
-            "title": "nav"
+            "title": "site"
           },
-          "id": "nav",
-          "links": [
+          "groups": [
             {
-              "href": "/docs",
-              "label": "Docs"
+              "links": [
+                {
+                  "current": true,
+                  "href": "/docs",
+                  "label": "Docs"
+                },
+                {
+                  "href": "/guides",
+                  "label": "Guides"
+                }
+              ]
             }
           ],
-          "type": "nav"
+          "id": "bar",
+          "label": "site",
+          "type": "nav",
+          "variant": "bar"
+        },
+        {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "fallback": {
+            "title": "main"
+          },
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "side",
+          "label": "main",
+          "type": "sidebar"
         },
         {
           "events": [
@@ -9064,6 +10181,519 @@
           ]
         },
         {
+          "chart": "plot",
+          "fallback": {
+            "subtitle": "Force 0 kg",
+            "title": "Max hang, 20 mm"
+          },
+          "id": "plot",
+          "series": [
+            {
+              "name": "Force",
+              "x": [
+                0,
+                0.1,
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.9,
+                1,
+                1.1,
+                1.2,
+                1.3,
+                1.4,
+                1.5,
+                1.6,
+                1.7,
+                1.8,
+                1.9,
+                2,
+                2.1,
+                2.2,
+                2.3,
+                2.4,
+                2.5,
+                2.6,
+                2.7,
+                2.8,
+                2.9,
+                3,
+                3.1,
+                3.2,
+                3.3,
+                3.4,
+                3.5,
+                3.6,
+                3.7,
+                3.8,
+                3.9,
+                4,
+                4.1,
+                4.2,
+                4.3,
+                4.4,
+                4.5,
+                4.6,
+                4.7,
+                4.8,
+                4.9,
+                5,
+                5.1,
+                5.2,
+                5.3,
+                5.4,
+                5.5,
+                5.6,
+                5.7,
+                5.8,
+                5.9,
+                6,
+                6.1,
+                6.2,
+                6.3,
+                6.4,
+                6.5,
+                6.6,
+                6.7,
+                6.8,
+                6.9,
+                7,
+                7.1,
+                7.2,
+                7.3,
+                7.4,
+                7.5,
+                7.6,
+                7.7,
+                7.8,
+                7.9,
+                8,
+                8.1,
+                8.2,
+                8.3,
+                8.4,
+                8.5,
+                8.6,
+                8.7,
+                8.8,
+                8.9,
+                9,
+                9.1,
+                9.2,
+                9.3,
+                9.4,
+                9.5,
+                9.6,
+                9.7,
+                9.8,
+                9.9,
+                10
+              ],
+              "y": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                33.2,
+                34.4,
+                35.9,
+                37.6,
+                39.3,
+                40.6,
+                41.6,
+                41.8,
+                41.4,
+                40.3,
+                38.7,
+                36.9,
+                35,
+                33.4,
+                31.9,
+                30.9,
+                30.1,
+                29.5,
+                29.1,
+                28.9,
+                28.7,
+                28.6,
+                28.5,
+                28.4,
+                28.3,
+                28.2,
+                28.1,
+                28,
+                27.9,
+                27.8,
+                27.8,
+                27.7,
+                27.6,
+                27.5,
+                27.4,
+                27.3,
+                27.2,
+                27.1,
+                27,
+                26.9,
+                26.9,
+                26.8,
+                26.7,
+                26.6,
+                26.5,
+                26.4,
+                26.3,
+                26.2,
+                26.1,
+                26,
+                26,
+                25.9,
+                25.8,
+                25.7,
+                25.6,
+                25.5,
+                25.4,
+                25.3,
+                25.2,
+                25.1,
+                25.1,
+                25,
+                24.9,
+                24.8,
+                24.7,
+                24.6,
+                24.5,
+                24.4,
+                24.3,
+                24.2,
+                24.2,
+                24.1,
+                24,
+                23.9,
+                23.8,
+                23.7,
+                23.6,
+                23.5,
+                23.4,
+                23.3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "title": "Max hang, 20 mm",
+          "type": "chart",
+          "x": {
+            "label": "Time",
+            "scale": "time"
+          },
+          "y": {
+            "label": "Force",
+            "unit": "kg"
+          }
+        },
+        {
+          "axis": "Peak force",
+          "boxes": [
+            {
+              "max": 41.2,
+              "median": 33.1,
+              "min": 25.8,
+              "name": "Left",
+              "outliers": [
+                18.0,
+                47.5
+              ],
+              "q1": 30.4,
+              "q3": 36.0
+            },
+            {
+              "max": 43.0,
+              "median": 35.6,
+              "min": 28.2,
+              "name": "Right",
+              "outliers": [
+                21.4
+              ],
+              "q1": 32.9,
+              "q3": 38.1
+            }
+          ],
+          "chart": "box",
+          "fallback": {
+            "subtitle": "Left median 33.1 kg, Right median 35.6 kg",
+            "tap": {
+              "action": "force.hand"
+            },
+            "title": "Peak force per hand"
+          },
+          "id": "box",
+          "selected": "Left",
+          "tap": {
+            "action": "force.hand"
+          },
+          "title": "Peak force per hand",
+          "type": "chart",
+          "unit": "kg"
+        },
+        {
+          "chart": "heat",
+          "columns": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "fallback": {
+            "tap": {
+              "action": "training.day"
+            },
+            "title": "Training load by day"
+          },
+          "grid": [
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 120
+                },
+                {
+                  "value": 53
+                },
+                {
+                  "value": 106
+                },
+                {
+                  "value": 39
+                },
+                {
+                  "value": 92
+                },
+                {
+                  "value": 145
+                }
+              ],
+              "name": "Week 1"
+            },
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 37
+                },
+                {
+                  "value": 90
+                },
+                {
+                  "value": 143
+                },
+                {
+                  "value": 76
+                },
+                {
+                  "value": 129
+                },
+                {
+                  "value": 62
+                }
+              ],
+              "name": "Week 2"
+            },
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 74
+                },
+                {
+                  "value": 127
+                },
+                {
+                  "value": 60
+                },
+                {
+                  "value": 113
+                },
+                {
+                  "value": 46
+                },
+                {
+                  "value": 99
+                }
+              ],
+              "name": "Week 3"
+            },
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 111
+                },
+                {
+                  "value": 44
+                },
+                {
+                  "value": 97
+                },
+                {
+                  "value": 30
+                },
+                {
+                  "value": 83
+                },
+                {
+                  "value": 136
+                }
+              ],
+              "name": "Week 4"
+            },
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 148
+                },
+                {
+                  "value": 81
+                },
+                {
+                  "value": 134
+                },
+                {
+                  "value": 67
+                },
+                {
+                  "value": 120
+                },
+                {
+                  "value": 53
+                }
+              ],
+              "name": "Week 5"
+            },
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 65
+                },
+                {
+                  "value": 118
+                },
+                {
+                  "value": 51
+                },
+                {
+                  "value": 104
+                },
+                {
+                  "value": 37
+                },
+                {
+                  "value": 90
+                }
+              ],
+              "name": "Week 6"
+            },
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 102
+                },
+                {},
+                {
+                  "value": 88
+                },
+                {
+                  "value": 141
+                },
+                {
+                  "value": 74
+                },
+                {
+                  "value": 127
+                }
+              ],
+              "name": "Week 7"
+            },
+            {
+              "cells": [
+                {
+                  "label": "Rest"
+                },
+                {
+                  "value": 139
+                },
+                {
+                  "value": 72
+                },
+                {
+                  "value": 125
+                },
+                {
+                  "value": 58
+                },
+                {
+                  "value": 111
+                },
+                {
+                  "value": 44
+                }
+              ],
+              "name": "Week 8"
+            }
+          ],
+          "id": "heat",
+          "scale": {
+            "unit": "TSS"
+          },
+          "selected": {
+            "column": "Sat",
+            "row": "Week 8"
+          },
+          "tap": {
+            "action": "training.day"
+          },
+          "title": "Training load by day",
+          "tone": "warn",
+          "type": "chart"
+        },
+        {
           "fallback": {
             "title": "Archived 3 orders"
           },
@@ -9349,9 +10979,6 @@
           "avatar": "media/sample.svg",
           "blocks": [
             {
-              "fallback": {
-                "title": "prose"
-              },
               "id": "chat-a",
               "parts": [
                 {
@@ -9363,7 +10990,7 @@
                   ]
                 }
               ],
-              "type": "prose"
+              "type": "text"
             },
             {
               "body": "use std::fmt;",
@@ -9377,13 +11004,10 @@
               "type": "tool"
             },
             {
-              "fallback": {
-                "title": "prose"
-              },
               "id": "chat-b",
               "parts": [],
               "streaming": true,
-              "type": "prose"
+              "type": "text"
             }
           ],
           "fallback": {
@@ -9421,74 +11045,38 @@
           "type": "tool"
         },
         {
-          "brand": {
-            "href": "#home",
-            "icon": "◈",
-            "label": "Workspace"
-          },
-          "empty": "No pages yet",
-          "fallback": {
-            "title": "main"
-          },
-          "footer": [
+          "blocks": [
             {
-              "href": "#settings",
-              "icon": "⚙",
-              "label": "Settings"
-            }
-          ],
-          "groups": [
-            {
-              "links": [
+              "added": 1,
+              "fallback": {
+                "title": "src/run.rs"
+              },
+              "file": "src/run.rs",
+              "hunks": [
                 {
-                  "href": "#home",
-                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
-                  "label": "Home"
-                },
-                {
-                  "badge": {
-                    "count": 12
-                  },
-                  "current": true,
-                  "href": "#inbox",
-                  "icon": "✉",
-                  "label": "Inbox"
-                }
-              ]
-            },
-            {
-              "links": [
-                {
-                  "children": [
-                    {
-                      "href": "#spring",
-                      "label": "Spring launch"
-                    },
-                    {
-                      "href": "#archive",
-                      "label": "Archive"
-                    }
+                  "at": "@@ -1 +1 @@",
+                  "lines": [
+                    "-fn main() {}",
+                    "+fn main() { warm(); }"
                   ],
-                  "icon": "◆",
-                  "label": "Projects",
-                  "open": true
-                },
-                {
-                  "badge": {
-                    "count": 3,
-                    "tone": "bad"
-                  },
-                  "href": "#alerts",
-                  "icon": "⚑",
-                  "label": "Alerts"
+                  "new": 1,
+                  "old": 1
                 }
               ],
-              "title": "Work"
+              "id": "tool-edit-diff",
+              "removed": 1,
+              "type": "diff"
             }
           ],
-          "id": "side",
-          "label": "main",
-          "type": "sidebar"
+          "body": "The file has been updated.",
+          "fallback": {
+            "title": "Edit"
+          },
+          "id": "tool-edit",
+          "name": "Edit",
+          "state": "done",
+          "summary": "src/run.rs",
+          "type": "tool"
         },
         {
           "axis": "Peak force",
@@ -11572,6 +13160,89 @@
           "value": "4 running"
         },
         {
+          "fallback": {
+            "subtitle": "82, SEND · HRV 64 ms, +6 · Sleep 7h 40, 92%",
+            "title": "Send-o-meter"
+          },
+          "id": "ready",
+          "marks": [
+            {
+              "at": 0,
+              "label": "REST"
+            },
+            {
+              "at": 40,
+              "label": "TRAIN"
+            },
+            {
+              "at": 75,
+              "label": "SEND"
+            }
+          ],
+          "sides": [
+            {
+              "label": "HRV",
+              "sub": "+6",
+              "text": "64 ms",
+              "value": 72
+            },
+            {
+              "label": "Sleep",
+              "sub": "92%",
+              "text": "7h 40",
+              "value": 86
+            }
+          ],
+          "title": "Send-o-meter",
+          "type": "gauge",
+          "value": 82
+        },
+        {
+          "fallback": {
+            "subtitle": "40",
+            "title": "Battery"
+          },
+          "id": "battery",
+          "title": "Battery",
+          "type": "gauge",
+          "value": 40
+        },
+        {
+          "empty": "Allow Apple Health to see your readiness",
+          "fallback": {
+            "subtitle": "Allow Apple Health to see your readiness · HRV 58 ms · Sleep Not worn",
+            "title": "Readiness"
+          },
+          "id": "none",
+          "marks": [
+            {
+              "at": 0,
+              "label": "REST"
+            },
+            {
+              "at": 40,
+              "label": "TRAIN"
+            },
+            {
+              "at": 75,
+              "label": "SEND"
+            }
+          ],
+          "sides": [
+            {
+              "label": "HRV",
+              "text": "58 ms",
+              "value": 64
+            },
+            {
+              "label": "Sleep",
+              "text": "Not worn"
+            }
+          ],
+          "title": "Readiness",
+          "type": "gauge"
+        },
+        {
           "cols": 60,
           "cursor": {
             "col": 11,
@@ -12384,7 +14055,7 @@
         "kind": "chats"
       }
     ],
-    "name": "fixtures/screens/cooee/api-home.json#0",
+    "name": "fixtures/screens/sample-chat/api-home.json#0",
     "screen": {
       "blocks": [
         {
@@ -12407,12 +14078,12 @@
           "character": "Terse.",
           "effort": "high",
           "fleets": [
-            "cooee"
+            "parrot"
           ],
           "folder": "/w",
           "id": "coder",
           "instructions": "Test first.",
-          "machine": "air",
+          "machine": "nova",
           "model": "gpt-5.5",
           "name": "Coder",
           "pinned": true,
@@ -12459,16 +14130,16 @@
           "unread": false,
           "unseen": 0,
           "workflow": {
-            "group": "cooee",
+            "group": "parrot",
             "item": "#1",
             "role": "impl",
             "round": "1",
-            "source": "drover",
+            "source": "relay",
             "url": "https://example.com"
           }
         }
       ],
-      "title": "cooee",
+      "title": "parrot",
       "type": "screen"
     }
   },
@@ -12484,7 +14155,7 @@
         "kind": "chats"
       }
     ],
-    "name": "fixtures/screens/cooee/app-home.json#0",
+    "name": "fixtures/screens/sample-chat/app-home.json#0",
     "screen": {
       "blocks": [
         {
@@ -12499,7 +14170,7 @@
       "id": "home",
       "personas": [],
       "threads": [],
-      "title": "cooee",
+      "title": "parrot",
       "type": "screen"
     }
   },
@@ -12519,7 +14190,7 @@
         "kind": "group"
       }
     ],
-    "name": "fixtures/screens/cooee/app-menu.json#0",
+    "name": "fixtures/screens/sample-chat/app-menu.json#0",
     "screen": {
       "blocks": [
         {
@@ -12615,7 +14286,7 @@
         "kind": "step"
       }
     ],
-    "name": "fixtures/screens/cooee/app-pairing.json#0",
+    "name": "fixtures/screens/sample-chat/app-pairing.json#0",
     "screen": {
       "blocks": [
         {
@@ -12630,7 +14301,7 @@
             {
               "font": "rounded",
               "size": 40,
-              "text": "cooee",
+              "text": "parrot",
               "type": "text",
               "weight": "bold"
             },
@@ -12650,7 +14321,7 @@
             {
               "center": true,
               "size": 13,
-              "text": "No server yet? Get cooee for Mac, or run `cooee setup` on a Mac or Linux box: both show a QR code.",
+              "text": "No server yet? Get parrot for Mac, or run `parrot setup` on a Mac or Linux box: both show a QR code.",
               "tone": "mute",
               "top": 6,
               "type": "text"
@@ -12706,7 +14377,7 @@
         {
           "blocks": [
             {
-              "subtitle": "cooee servers on this Wi-Fi",
+              "subtitle": "parrot servers on this Wi-Fi",
               "title": "Nearby",
               "type": "header"
             },
@@ -12724,7 +14395,7 @@
         {
           "blocks": [
             {
-              "subtitle": "The address `cooee setup` printed",
+              "subtitle": "The address `parrot setup` printed",
               "title": "Enter address",
               "type": "header"
             },
@@ -12886,7 +14557,7 @@
         "kind": "edit"
       }
     ],
-    "name": "fixtures/screens/cooee/app-persona.json#0",
+    "name": "fixtures/screens/sample-chat/app-persona.json#0",
     "screen": {
       "blocks": [
         {
@@ -12941,7 +14612,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-add.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-add.json#0",
     "screen": {
       "blocks": [
         {
@@ -12953,25 +14624,25 @@
                   "label": "GitHub",
                   "name": "repo",
                   "options": [
-                    "jirathip-dev/kestrel-site",
-                    "jirathip-dev/ledger"
+                    "example-org/wren-site",
+                    "example-org/ledger"
                   ],
                   "type": "picker",
-                  "value": "jirathip-dev/kestrel-site"
+                  "value": "example-org/wren-site"
                 },
                 {
                   "label": "Fleet",
                   "name": "name",
                   "type": "text",
-                  "value": "kestrel-site"
+                  "value": "wren-site"
                 },
                 {
-                  "doc": "on mini · cloned there if missing",
+                  "doc": "on atlas · cloned there if missing",
                   "label": "Folder",
                   "name": "local",
                   "options": [],
                   "type": "picker",
-                  "value": "~/Projects/kestrel-site"
+                  "value": "~/src/wren-site"
                 },
                 {
                   "doc": "never main",
@@ -13042,7 +14713,7 @@
           "type": "section"
         },
         {
-          "markdown": "Review shows the `[fleet.kestrel-site]` table this adds to fleet.toml, before anything is written.",
+          "markdown": "Review shows the `[fleet.wren-site]` table this adds to fleet.toml, before anything is written.",
           "style": "footnote",
           "type": "text"
         }
@@ -13060,7 +14731,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-fleet.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-fleet.json#0",
     "screen": {
       "back": "Fleets",
       "blocks": [
@@ -13071,14 +14742,14 @@
                 "action": "pause",
                 "label": "Pause",
                 "values": {
-                  "fleet": "cooee"
+                  "fleet": "parrot"
                 }
               },
               "figure": {
                 "coat": "wht",
                 "state": "working"
               },
-              "subtitle": "jirathip-dev/cooee → staging",
+              "subtitle": "example-org/parrot → staging",
               "title": "Driving · 3 lanes",
               "type": "row"
             }
@@ -13092,7 +14763,7 @@
                 {
                   "subtitle": "Claude Code · opus 5.5 · A → B → C",
                   "tap": {
-                    "sheet": "/screens/fleets/cooee/role/impl"
+                    "sheet": "/screens/fleets/parrot/role/impl"
                   },
                   "title": "impl",
                   "type": "row"
@@ -13104,7 +14775,7 @@
                     "tone": "accent"
                   },
                   "tap": {
-                    "sheet": "/screens/fleets/cooee/role/rev"
+                    "sheet": "/screens/fleets/parrot/role/rev"
                   },
                   "title": "rev",
                   "type": "row"
@@ -13177,7 +14848,7 @@
             {
               "rows": [
                 {
-                  "subtitle": "apple/Cooee.xcodeproj/** · 1 at a time",
+                  "subtitle": "apple/Parrot.xcodeproj/** · 1 at a time",
                   "tap": {},
                   "title": "apple",
                   "type": "row"
@@ -13221,7 +14892,7 @@
             {
               "rows": [
                 {
-                  "subtitle": ".herdsman/verify.md · in the repo",
+                  "subtitle": ".foreman/verify.md · in the repo",
                   "tap": {},
                   "title": "Verify recipe",
                   "type": "row"
@@ -13261,7 +14932,7 @@
           "rows": [
             {
               "id": "text",
-              "subtitle": "[fleet.cooee] in fleet.toml",
+              "subtitle": "[fleet.parrot] in fleet.toml",
               "tap": {},
               "title": "Edit as text",
               "type": "row"
@@ -13272,17 +14943,17 @@
         {
           "action": "remove-fleet",
           "confirm": {
-            "message": "Removes [fleet.cooee] and its 5 roles from fleet.toml (a backup is kept). Stays: jirathip-dev/cooee on GitHub, ~/Projects/cooee, its 3 live worktrees and its event history. Live lanes finish first.",
+            "message": "Removes [fleet.parrot] and its 5 roles from fleet.toml (a backup is kept). Stays: example-org/parrot on GitHub, ~/src/parrot, its 3 live worktrees and its event history. Live lanes finish first.",
             "ok": "Remove its config",
-            "title": "Remove cooee from herdsman?"
+            "title": "Remove parrot from foreman?"
           },
-          "id": "rm-cooee",
-          "label": "Remove cooee from herdsman…",
+          "id": "rm-parrot",
+          "label": "Remove parrot from foreman…",
           "style": "destructive",
           "type": "button"
         }
       ],
-      "id": "fleet-cooee",
+      "id": "fleet-parrot",
       "pending": {
         "count": "2 changes",
         "discard": {
@@ -13293,14 +14964,14 @@
         },
         "text": "unsaved"
       },
-      "title": "cooee",
+      "title": "parrot",
       "type": "screen"
     }
   },
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-fleets.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-fleets.json#0",
     "screen": {
       "back": "Queue",
       "blocks": [
@@ -13382,19 +15053,19 @@
                     "action": "pause",
                     "label": "Pause",
                     "values": {
-                      "fleet": "cooee"
+                      "fleet": "parrot"
                     }
                   },
                   "figure": {
                     "coat": "wht",
                     "state": "working"
                   },
-                  "id": "f-cooee",
-                  "subtitle": "3 lanes · cooee",
+                  "id": "f-parrot",
+                  "subtitle": "3 lanes · parrot",
                   "tap": {
-                    "sheet": "/screens/fleets/cooee"
+                    "sheet": "/screens/fleets/parrot"
                   },
-                  "title": "cooee",
+                  "title": "parrot",
                   "type": "row"
                 },
                 {
@@ -13402,19 +15073,19 @@
                     "action": "pause",
                     "label": "Pause",
                     "values": {
-                      "fleet": "herdsman"
+                      "fleet": "foreman"
                     }
                   },
                   "figure": {
                     "coat": "bay",
                     "state": "working"
                   },
-                  "id": "f-herdsman",
-                  "subtitle": "2 lanes · herdsman",
+                  "id": "f-foreman",
+                  "subtitle": "2 lanes · foreman",
                   "tap": {
-                    "sheet": "/screens/fleets/herdsman"
+                    "sheet": "/screens/fleets/foreman"
                   },
-                  "title": "herdsman",
+                  "title": "foreman",
                   "type": "row"
                 },
                 {
@@ -13422,19 +15093,19 @@
                     "action": "pause",
                     "label": "Pause",
                     "values": {
-                      "fleet": "berth"
+                      "fleet": "heron"
                     }
                   },
                   "figure": {
                     "coat": "gry",
                     "state": "working"
                   },
-                  "id": "f-berth",
-                  "subtitle": "no lanes · shed",
+                  "id": "f-heron",
+                  "subtitle": "no lanes · hive",
                   "tap": {
-                    "sheet": "/screens/fleets/berth"
+                    "sheet": "/screens/fleets/heron"
                   },
-                  "title": "berth",
+                  "title": "heron",
                   "type": "row"
                 },
                 {
@@ -13443,22 +15114,22 @@
                     "label": "Resume",
                     "tone": "ok",
                     "values": {
-                      "fleet": "drover"
+                      "fleet": "relay"
                     }
                   },
                   "figure": {
                     "coat": "blk",
                     "state": "idle"
                   },
-                  "id": "f-drover",
+                  "id": "f-relay",
                   "subtitle": {
                     "text": "paused · 2 queued",
                     "tone": "warn"
                   },
                   "tap": {
-                    "sheet": "/screens/fleets/cooee-drover"
+                    "sheet": "/screens/fleets/parrot-relay"
                   },
-                  "title": "cooee-drover",
+                  "title": "parrot-relay",
                   "type": "row"
                 },
                 {
@@ -13467,22 +15138,22 @@
                     "label": "Resume",
                     "tone": "ok",
                     "values": {
-                      "fleet": "sendmeter"
+                      "fleet": "tidepool"
                     }
                   },
                   "figure": {
                     "coat": "bay",
                     "state": "idle"
                   },
-                  "id": "f-sendmeter",
+                  "id": "f-tidepool",
                   "subtitle": {
                     "text": "paused · queue empty",
                     "tone": "warn"
                   },
                   "tap": {
-                    "sheet": "/screens/fleets/sendmeter"
+                    "sheet": "/screens/fleets/tidepool"
                   },
-                  "title": "sendmeter",
+                  "title": "tidepool",
                   "type": "row"
                 }
               ],
@@ -13503,7 +15174,7 @@
               "type": "list"
             }
           ],
-          "footer": "Pause stops new lanes; live ones finish. Drive runs every 5 min on mini.",
+          "footer": "Pause stops new lanes; live ones finish. Drive runs every 5 min on atlas.",
           "header": "fleets · 6",
           "type": "section"
         },
@@ -13528,7 +15199,7 @@
                     "icon": "{}"
                   },
                   "id": "text",
-                  "subtitle": "~/.config/herdsman/fleet.toml",
+                  "subtitle": "~/.config/foreman/fleet.toml",
                   "tap": {
                     "sheet": "/screens/fleets/text"
                   },
@@ -13551,7 +15222,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-global.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-global.json#0",
     "screen": {
       "back": "Fleets",
       "blocks": [
@@ -13622,7 +15293,7 @@
                   },
                   "subtitle": "main · 2 roots · 9 lanes",
                   "tap": {},
-                  "title": "mini",
+                  "title": "atlas",
                   "type": "row",
                   "value": "on"
                 },
@@ -13631,9 +15302,9 @@
                     "coat": "gry",
                     "state": "idle"
                   },
-                  "subtitle": "small · shed-acp",
+                  "subtitle": "small · hive-acp",
                   "tap": {},
-                  "title": "air",
+                  "title": "nova",
                   "type": "row",
                   "value": "off"
                 },
@@ -13644,7 +15315,7 @@
                   },
                   "subtitle": "cloud · $40/month · 6 h/day",
                   "tap": {},
-                  "title": "boat1",
+                  "title": "vps1",
                   "type": "row",
                   "value": "off"
                 }
@@ -13803,7 +15474,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-review.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-review.json#0",
     "screen": {
       "blocks": [
         {
@@ -13813,10 +15484,10 @@
                 "icon": "✓"
               },
               "subtitle": {
-                "text": "valid · herdsman checked them",
+                "text": "valid · foreman checked them",
                 "tone": "ok"
               },
-              "title": "2 changes to cooee",
+              "title": "2 changes to parrot",
               "type": "row"
             }
           ],
@@ -13846,10 +15517,10 @@
         {
           "blocks": [
             {
-              "file": "~/.config/herdsman/fleet.toml",
+              "file": "~/.config/foreman/fleet.toml",
               "hunks": [
                 {
-                  "at": "@@ 158 @@ [fleet.cooee]",
+                  "at": "@@ 158 @@ [fleet.parrot]",
                   "lines": [
                     "  integration = \"staging\"",
                     "  ui_paths = [\"web/**\"]   # t21 owner q619",
@@ -13857,7 +15528,7 @@
                   ]
                 },
                 {
-                  "at": "@@ 172 @@ [fleet.cooee.role.rev]",
+                  "at": "@@ 172 @@ [fleet.parrot.role.rev]",
                   "lines": [
                     "  accounts = [\"A\", \"B\", \"C\"]   # q1080: \"A then B then C\"",
                     "  profile = \"fleet-rev\"",
@@ -13892,9 +15563,9 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-role.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-role.json#0",
     "screen": {
-      "back": "cooee",
+      "back": "parrot",
       "blocks": [
         {
           "blocks": [
@@ -13913,7 +15584,7 @@
                   "value": "Claude Code"
                 },
                 {
-                  "doc": "herdsman's models",
+                  "doc": "foreman's models",
                   "label": "Model",
                   "name": "model",
                   "open": true,
@@ -14050,7 +15721,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-stale.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-stale.json#0",
     "screen": {
       "blocks": [
         {
@@ -14082,17 +15753,17 @@
         {
           "blocks": [
             {
-              "file": "~/.config/herdsman/fleet.toml",
+              "file": "~/.config/foreman/fleet.toml",
               "hunks": [
                 {
-                  "at": "@@ 158 @@ [fleet.cooee]",
+                  "at": "@@ 158 @@ [fleet.parrot]",
                   "lines": [
                     "  ui_paths = [\"web/**\"]   # t21 owner q619",
                     "+ lessons = \"off\""
                   ]
                 },
                 {
-                  "at": "@@ 175 @@ [fleet.cooee.role.rev]",
+                  "at": "@@ 175 @@ [fleet.parrot.role.rev]",
                   "lines": [
                     "  model = \"claude-sonnet-5-5\"",
                     "+ effort = \"high\""
@@ -14126,12 +15797,12 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/fleets-config-text.json#0",
+    "name": "fixtures/screens/sample-chat/fleets-config-text.json#0",
     "screen": {
-      "back": "cooee",
+      "back": "parrot",
       "blocks": [
         {
-          "subtitle": "herdsman checks each keystroke; nothing is written yet",
+          "subtitle": "foreman checks each keystroke; nothing is written yet",
           "title": "2 errors · fix them to review",
           "tone": "bad",
           "type": "card"
@@ -14151,7 +15822,7 @@
           "first": 160,
           "id": "toml",
           "name": "toml",
-          "text": "[fleet.cooee]\nrepo = \"jirathip-dev/cooee\"\nlocal = \"~/Projects/cooee\"\nintegration = \"main\"\nui_paths = [\"web/**\"]   # t21 owner q619\n[fleet.cooee.runtime]\nkind = \"shed-acp\"\n[fleet.cooee.role.impl]\naccounts = [\"A\", \"B\", \"C\"]   # q1080\nharness = \"claude\"\nhost = \"main\"\nprofile = \"fleet-impl\"\nmodel = \"claude-opus-5-5\"\n[fleet.cooee.role.rev]\naccounts = [\"A\", \"C\", \"B\"]\nharness = \"claude\"\nmodel = \"claude-sonnet-5-5\"\neffort = \"max\"",
+          "text": "[fleet.parrot]\nrepo = \"example-org/parrot\"\nlocal = \"~/src/parrot\"\nintegration = \"main\"\nui_paths = [\"web/**\"]   # t21 owner q619\n[fleet.parrot.runtime]\nkind = \"hive-acp\"\n[fleet.parrot.role.impl]\naccounts = [\"A\", \"B\", \"C\"]   # q1080\nharness = \"claude\"\nhost = \"main\"\nprofile = \"fleet-impl\"\nmodel = \"claude-opus-5-5\"\n[fleet.parrot.role.rev]\naccounts = [\"A\", \"C\", \"B\"]\nharness = \"claude\"\nmodel = \"claude-sonnet-5-5\"\neffort = \"max\"",
           "type": "editor"
         }
       ],
@@ -14168,7 +15839,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/queue-scene-queue-stream.json#0",
+    "name": "fixtures/screens/sample-chat/queue-scene-queue-stream.json#0",
     "screen": {
       "badge": {
         "text": "impl",
@@ -14179,7 +15850,7 @@
         "tool": "edit"
       },
       "id": "q-456",
-      "title": "#456 Rename herdsman to drover",
+      "title": "#456 Rename the export job",
       "type": "row",
       "value": "now"
     }
@@ -14187,7 +15858,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/queue-scene-queue.json#0",
+    "name": "fixtures/screens/sample-chat/queue-scene-queue.json#0",
     "screen": {
       "actions": [
         {
@@ -14210,7 +15881,7 @@
       "blocks": [
         {
           "id": "lanes",
-          "label": "herdsman's lanes",
+          "label": "foreman's lanes",
           "lanes": [
             {
               "id": "l-730",
@@ -14218,7 +15889,7 @@
               "stage": "design",
               "state": "needs",
               "tap": {
-                "thread": "herdsman-design-730"
+                "thread": "foreman-design-730"
               },
               "title": "#730"
             },
@@ -14228,7 +15899,7 @@
               "stage": "review 2",
               "state": "fail",
               "tap": {
-                "thread": "herdsman-rev-655"
+                "thread": "foreman-rev-655"
               },
               "title": "#655"
             },
@@ -14238,7 +15909,7 @@
               "stage": "fix 1",
               "state": "working",
               "tap": {
-                "thread": "herdsman-impl-641"
+                "thread": "foreman-impl-641"
               },
               "title": "#641",
               "tool": "edit"
@@ -14249,7 +15920,7 @@
               "stage": "impl",
               "state": "working",
               "tap": {
-                "thread": "herdsman-impl-722"
+                "thread": "foreman-impl-722"
               },
               "title": "#722",
               "tool": "run"
@@ -14260,7 +15931,7 @@
               "stage": "fix 4",
               "state": "working",
               "tap": {
-                "thread": "herdsman-impl-609"
+                "thread": "foreman-impl-609"
               },
               "title": "#609",
               "tool": "read"
@@ -14271,7 +15942,7 @@
               "stage": "ready",
               "state": "done",
               "tap": {
-                "thread": "herdsman-rev-708"
+                "thread": "foreman-rev-708"
               },
               "title": "#708"
             },
@@ -14281,7 +15952,7 @@
               "stage": "review 1",
               "state": "idle",
               "tap": {
-                "thread": "herdsman-rev-702"
+                "thread": "foreman-rev-702"
               },
               "title": "#702"
             }
@@ -14298,22 +15969,22 @@
               "value": "all"
             },
             {
-              "label": "cooee",
-              "value": "cooee"
+              "label": "parrot",
+              "value": "parrot"
             },
             {
-              "label": "herdsman",
-              "value": "herdsman"
+              "label": "foreman",
+              "value": "foreman"
             },
             {
-              "label": "cooee-drover",
-              "value": "cooee-drover"
+              "label": "parrot-relay",
+              "value": "parrot-relay"
             }
           ],
           "selected": [
-            "herdsman"
+            "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "id": "stats",
@@ -14426,15 +16097,15 @@
                           "id": "r-730-design",
                           "lane": {
                             "harness": "Claude Code",
-                            "host": "mini",
+                            "host": "atlas",
                             "model": "opus 5.5",
-                            "name": "herdsman-design-730"
+                            "name": "foreman-design-730"
                           },
                           "links": [
                             {
                               "label": "lane chat",
                               "tap": {
-                                "thread": "herdsman-design-730"
+                                "thread": "foreman-design-730"
                               }
                             }
                           ],
@@ -14444,8 +16115,8 @@
                           "summary": "approve the mockups"
                         }
                       ],
-                      "subtitle": "design ▸ herdsman-design-730 · needs you",
-                      "title": "#730 architect role: an ADR before design and impl",
+                      "subtitle": "design ▸ foreman-design-730 · needs you",
+                      "title": "#730 search: a design note before the index rewrite",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:37:00Z"
@@ -14516,7 +16187,7 @@
                             {
                               "label": "PR #690",
                               "tap": {
-                                "url": "https://github.com/jirathip-dev/herdsman/pull/690"
+                                "url": "https://github.com/example-org/foreman/pull/690"
                               }
                             }
                           ],
@@ -14527,7 +16198,7 @@
                         }
                       ],
                       "subtitle": "impl ✓ · review 1 ✗ · fix 1 ✓ · review 2 ✗ · round limit",
-                      "title": "#655 drive: a stale pane after a host reboot",
+                      "title": "#655 sync: a stale cart after a server restart",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:29:00Z"
@@ -14563,7 +16234,7 @@
                           "state": "done",
                           "summary": "✓ 3 commits",
                           "tap": {
-                            "url": "https://github.com/jirathip-dev/herdsman/pull/704/commits"
+                            "url": "https://github.com/example-org/foreman/pull/704/commits"
                           }
                         },
                         {
@@ -14580,26 +16251,26 @@
                           "id": "r-641-fix1",
                           "lane": {
                             "harness": "Claude Code",
-                            "host": "mini",
+                            "host": "atlas",
                             "lines": [
                               "read crates/core/src/hosts/bootstrap.rs",
                               "edit hosts/bootstrap.rs: one profile per label",
-                              "$ cargo test -p herdsman-core hosts::label"
+                              "$ cargo test -p foreman-core hosts::label"
                             ],
                             "model": "opus 5.5",
-                            "name": "herdsman-impl-641"
+                            "name": "foreman-impl-641"
                           },
                           "links": [
                             {
                               "label": "lane chat",
                               "tap": {
-                                "thread": "herdsman-impl-641"
+                                "thread": "foreman-impl-641"
                               }
                             },
                             {
                               "label": "PR #704",
                               "tap": {
-                                "url": "https://github.com/jirathip-dev/herdsman/pull/704"
+                                "url": "https://github.com/example-org/foreman/pull/704"
                               }
                             }
                           ],
@@ -14609,8 +16280,8 @@
                           "summary": "editing hosts/bootstrap.rs"
                         }
                       ],
-                      "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ herdsman-impl-641 · mini",
-                      "title": "#641 hosts bootstrap: an ambiguous machine label",
+                      "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ foreman-impl-641 · atlas",
+                      "title": "#641 invoices: an ambiguous currency label",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:35:00Z"
@@ -14631,36 +16302,36 @@
                           "id": "r-722-impl",
                           "lane": {
                             "harness": "Codex",
-                            "host": "mini",
+                            "host": "atlas",
                             "lines": [
                               "edit crates/core/src/spawn.rs",
-                              "$ cargo test -p herdsman-core spawn"
+                              "$ cargo test -p foreman-core spawn"
                             ],
                             "model": "gpt-5.6-luna",
-                            "name": "herdsman-impl-722"
+                            "name": "foreman-impl-722"
                           },
                           "links": [
                             {
                               "label": "lane chat",
                               "tap": {
-                                "thread": "herdsman-impl-722"
+                                "thread": "foreman-impl-722"
                               }
                             },
                             {
                               "label": "PR #726",
                               "tap": {
-                                "url": "https://github.com/jirathip-dev/herdsman/pull/726"
+                                "url": "https://github.com/example-org/foreman/pull/726"
                               }
                             }
                           ],
                           "name": "impl",
                           "since": "2026-11-09T09:32:00Z",
                           "state": "working",
-                          "summary": "$ cargo test -p herdsman-core spawn"
+                          "summary": "$ cargo test -p foreman-core spawn"
                         }
                       ],
-                      "subtitle": "impl ▸ herdsman-impl-722 · mini",
-                      "title": "#722 spawn (shed): fix rounds fail git worktree add",
+                      "subtitle": "impl ▸ foreman-impl-722 · atlas",
+                      "title": "#722 upload (s3): retries fail on large files",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:32:00Z"
@@ -14677,8 +16348,8 @@
                       },
                       "id": "q-609",
                       "rounds": [],
-                      "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ herdsman-impl-609 · air",
-                      "title": "#609 api/v1 + CLI: every lane says where it runs",
+                      "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ foreman-impl-609 · nova",
+                      "title": "#609 api/v1 + CLI: every order says where it ships",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T08:50:00Z"
@@ -14695,7 +16366,7 @@
                       "id": "q-708",
                       "rounds": [],
                       "subtitle": "impl ✓ · review 1 ✗ · fix 1 ✓ · review 2 ✓ · CI ✓",
-                      "title": "#708 doctor: bound every Keychain/codesign call",
+                      "title": "#708 health: bound every payment gateway call",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T08:41:00Z"
@@ -14712,7 +16383,7 @@
                       "id": "q-702",
                       "rounds": [],
                       "subtitle": "impl ✓ · review 1 ▸ waits for CI",
-                      "title": "#702 board: the queue's age column sorts as text",
+                      "title": "#702 table: the price column sorts as text",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:20:00Z"
@@ -14739,7 +16410,7 @@
                         "state": "idle"
                       },
                       "id": "q-456",
-                      "title": "#456 Rename herdsman to drover",
+                      "title": "#456 Rename the export job",
                       "type": "row"
                     },
                     {
@@ -14751,7 +16422,7 @@
                         "state": "idle"
                       },
                       "id": "q-553",
-                      "title": "#553 Parity list: every board and chat feature",
+                      "title": "#553 Parity list: every web and mobile feature",
                       "type": "row"
                     }
                   ],
@@ -14778,9 +16449,9 @@
               "type": "button"
             }
           ],
-          "id": "fleet-herdsman",
-          "subtitle": "read 2m ago · 7 lanes on mini",
-          "title": "herdsman",
+          "id": "fleet-foreman",
+          "subtitle": "read 2m ago · 7 lanes on atlas",
+          "title": "foreman",
           "tone": "accent",
           "type": "card"
         }
@@ -14794,7 +16465,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screen-tests-insert.json#0",
+    "name": "fixtures/screens/sample-chat/screen-tests-insert.json#0",
     "screen": {
       "blocks": [
         {
@@ -14822,7 +16493,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screen-tests-insert.json#1",
+    "name": "fixtures/screens/sample-chat/screen-tests-insert.json#1",
     "screen": {
       "id": "c",
       "title": "c",
@@ -14832,7 +16503,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screen-tests-insert.json#2",
+    "name": "fixtures/screens/sample-chat/screen-tests-insert.json#2",
     "screen": {
       "id": "d",
       "title": "d",
@@ -14842,7 +16513,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screen-tests-insert.json#3",
+    "name": "fixtures/screens/sample-chat/screen-tests-insert.json#3",
     "screen": {
       "id": "e",
       "title": "e",
@@ -14852,7 +16523,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#0",
     "screen": {
       "actions": [
         {
@@ -14865,7 +16536,7 @@
       ],
       "blocks": [
         {
-          "markdown": "3 lanes on **mini**.",
+          "markdown": "3 lanes on **atlas**.",
           "type": "text"
         }
       ],
@@ -14878,13 +16549,13 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#1",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#1",
     "screen": {
       "blocks": [
         {
           "rows": [
             {
-              "title": "mini",
+              "title": "atlas",
               "type": "row",
               "value": "online"
             }
@@ -14900,7 +16571,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#2",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#2",
     "screen": {
       "id": "lanes",
       "rows": [
@@ -14914,7 +16585,7 @@
             "tool": "run"
           },
           "id": "l-722",
-          "subtitle": "cargo test -p herdsman-core",
+          "subtitle": "cargo test -p foreman-core",
           "swipe": [
             {
               "action": "stop",
@@ -14925,7 +16596,7 @@
           "tap": {
             "open": "/screens/lane?n=722"
           },
-          "title": "#722 spawn (shed)",
+          "title": "#722 upload (s3)",
           "type": "row",
           "value": {
             "since": "2026-11-09T09:32:00Z"
@@ -14942,9 +16613,9 @@
           },
           "id": "l-708",
           "tap": {
-            "thread": "herdsman-impl-708"
+            "thread": "foreman-impl-708"
           },
-          "title": "#708 doctor: bound every call",
+          "title": "#708 health: bound every call",
           "type": "row"
         }
       ],
@@ -14954,7 +16625,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#3",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#3",
     "screen": {
       "badge": {
         "text": "driving",
@@ -14975,8 +16646,8 @@
         }
       ],
       "id": "fleet",
-      "subtitle": "7 lanes on mini",
-      "title": "herdsman",
+      "subtitle": "7 lanes on atlas",
+      "title": "foreman",
       "tone": "accent",
       "type": "card"
     }
@@ -14984,7 +16655,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#4",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#4",
     "screen": {
       "action": "answer",
       "default": {
@@ -15014,7 +16685,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#5",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#5",
     "screen": {
       "fields": [
         {
@@ -15033,11 +16704,11 @@
           "label": "Host",
           "name": "host",
           "options": [
-            "mini",
-            "air"
+            "atlas",
+            "nova"
           ],
           "type": "picker",
-          "value": "mini"
+          "value": "atlas"
         },
         {
           "label": "GH_TOKEN",
@@ -15057,7 +16728,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#6",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#6",
     "screen": {
       "blocks": [
         {
@@ -15079,7 +16750,7 @@
       ],
       "id": "q960",
       "kind": "ask",
-      "title": "cooee #125 · design",
+      "title": "parrot #125 · design",
       "tone": "warn",
       "type": "card"
     }
@@ -15087,7 +16758,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#7",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#7",
     "screen": {
       "blocks": [
         {
@@ -15110,7 +16781,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#8",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#8",
     "screen": {
       "blocks": [
         {
@@ -15128,7 +16799,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#9",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#9",
     "screen": {
       "blocks": [
         {
@@ -15137,7 +16808,7 @@
               "label": "User agent",
               "name": "user_agent",
               "type": "text",
-              "value": "cooee research"
+              "value": "parrot research"
             },
             {
               "label": "Rate",
@@ -15168,7 +16839,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#10",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#10",
     "screen": {
       "action": "wave",
       "id": "wave",
@@ -15188,19 +16859,19 @@
         "kind": "confirm"
       }
     ],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#11",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#11",
     "screen": {
       "destructive": true,
       "message": "Its queue and lanes stay on disk.",
       "ok": "Remove",
-      "title": "Remove cooee-drover?",
+      "title": "Remove parrot-relay?",
       "type": "confirm"
     }
   },
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#12",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#12",
     "screen": {
       "action": "filter",
       "id": "repo",
@@ -15212,24 +16883,24 @@
           "value": "all"
         },
         {
-          "label": "cooee",
-          "value": "cooee"
+          "label": "parrot",
+          "value": "parrot"
         },
         {
-          "label": "herdsman",
-          "value": "herdsman"
+          "label": "foreman",
+          "value": "foreman"
         }
       ],
       "selected": [
-        "herdsman"
+        "foreman"
       ],
-      "type": "chips"
+      "type": "choice"
     }
   },
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#13",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#13",
     "screen": {
       "id": "s",
       "items": [
@@ -15259,9 +16930,9 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#14",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#14",
     "screen": {
-      "markdown": "Run **once** on mini:\n\n```\ngit push origin --delete wip/x\n```\n\nlapses in {rel}",
+      "markdown": "Run **once** on atlas:\n\n```\ngit push origin --delete wip/x\n```\n\nlapses in {rel}",
       "type": "text",
       "until": "2026-11-09T09:52:00Z"
     }
@@ -15269,7 +16940,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#15",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#15",
     "screen": {
       "id": "pngs",
       "items": [
@@ -15292,7 +16963,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#16",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#16",
     "screen": {
       "blocks": [
         {
@@ -15321,7 +16992,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-blocks.json#17",
+    "name": "fixtures/screens/sample-chat/screens-as-data-blocks.json#17",
     "screen": {
       "height": 120,
       "id": "chart",
@@ -15332,13 +17003,13 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-cards.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-cards.json#0",
     "screen": {
       "blocks": [
         {
           "action": "run-card",
-          "command": "git push origin --delete wip/cooee-impl-48-20261108-2115 wip/cooee-impl-48-20261109-0116",
-          "dir": "~/Projects/cooee",
+          "command": "git push origin --delete wip/parrot-impl-48-20261108-2115 wip/parrot-impl-48-20261109-0116",
+          "dir": "~/src/parrot",
           "id": "c41",
           "sha": "3b7e0c55a1d9",
           "touches": "origin: 2 wip/ branches",
@@ -15356,7 +17027,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-cards.json#1",
+    "name": "fixtures/screens/sample-chat/screens-as-data-cards.json#1",
     "screen": {
       "blocks": [
         {
@@ -15413,7 +17084,7 @@
       "id": "design-125",
       "kind": "ask",
       "meta": "3m",
-      "title": "cooee #125 · design",
+      "title": "parrot #125 · design",
       "tone": "warn",
       "type": "card"
     }
@@ -15421,11 +17092,11 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-cards.json#2",
+    "name": "fixtures/screens/sample-chat/screens-as-data-cards.json#2",
     "screen": {
       "blocks": [
         {
-          "markdown": "**The fix round's branch is still checked out in its herdr-era worktree. Move it out?**",
+          "markdown": "**The fix round's branch is still checked out in its legacy worktree. Move it out?**",
           "type": "text"
         },
         {
@@ -15456,7 +17127,7 @@
       "id": "ask-q947",
       "kind": "ask",
       "meta": "routine · 18m",
-      "title": "herdsman #722 · impl",
+      "title": "foreman #722 · impl",
       "tone": "warn",
       "type": "card"
     }
@@ -15464,7 +17135,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-cards.json#3",
+    "name": "fixtures/screens/sample-chat/screens-as-data-cards.json#3",
     "screen": {
       "blocks": [
         {
@@ -15508,7 +17179,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-events.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-events.json#0",
     "screen": {
       "blocks": [
         {
@@ -15541,7 +17212,7 @@
           "selected": [
             "all"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "blocks": [
@@ -15553,9 +17224,9 @@
                     "state": "done"
                   },
                   "id": "e-912",
-                  "subtitle": "doctor: bound every Keychain/codesign call",
+                  "subtitle": "health: bound every payment gateway call",
                   "tap": {
-                    "url": "https://github.com/jirathip-dev/herdsman/pull/723"
+                    "url": "https://github.com/example-org/foreman/pull/723"
                   },
                   "title": "merged #708 into staging",
                   "type": "row",
@@ -15577,11 +17248,11 @@
                     "tool": "edit"
                   },
                   "id": "e-909",
-                  "subtitle": "on mini · Claude Code · opus 5.5",
+                  "subtitle": "on atlas · Claude Code · opus 5.5",
                   "tap": {
-                    "thread": "herdsman-impl-641"
+                    "thread": "foreman-impl-641"
                   },
-                  "title": "spawn herdsman-impl-641 · fix 1",
+                  "title": "spawn foreman-impl-641 · fix 1",
                   "type": "row",
                   "value": "09:35"
                 },
@@ -15630,8 +17301,8 @@
                     "tool": "run"
                   },
                   "id": "e-906",
-                  "subtitle": "on mini · Codex · gpt-5.6-luna",
-                  "title": "spawn herdsman-impl-722 · impl",
+                  "subtitle": "on atlas · Codex · gpt-5.6-luna",
+                  "title": "spawn foreman-impl-722 · impl",
                   "type": "row",
                   "value": "08:12"
                 }
@@ -15666,7 +17337,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-fleets.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-fleets.json#0",
     "screen": {
       "blocks": [
         {
@@ -15675,24 +17346,24 @@
               "fields": [
                 {
                   "label": "Drive",
-                  "name": "herdsman.drive",
+                  "name": "foreman.drive",
                   "type": "toggle",
                   "value": true
                 },
                 {
                   "label": "Host",
-                  "name": "herdsman.host",
+                  "name": "foreman.host",
                   "options": [
-                    "mini",
-                    "air",
+                    "atlas",
+                    "nova",
                     "least busy"
                   ],
                   "type": "picker",
-                  "value": "mini"
+                  "value": "atlas"
                 },
                 {
                   "label": "Impl",
-                  "name": "herdsman.impl",
+                  "name": "foreman.impl",
                   "options": [
                     "Claude Code · opus 5.5 · high",
                     "Claude Code · sonnet 5.5",
@@ -15703,7 +17374,7 @@
                 },
                 {
                   "label": "Review",
-                  "name": "herdsman.rev",
+                  "name": "foreman.rev",
                   "options": [
                     "Claude Code · opus 5.5 · high",
                     "Codex · gpt-5.6-luna"
@@ -15713,7 +17384,7 @@
                 },
                 {
                   "label": "Rounds",
-                  "name": "herdsman.rounds",
+                  "name": "foreman.rounds",
                   "options": [
                     "2",
                     "3",
@@ -15724,12 +17395,12 @@
                   "value": "3"
                 }
               ],
-              "id": "f-herdsman",
+              "id": "f-foreman",
               "type": "form"
             }
           ],
-          "footer": "Drive runs every 5 minutes on mini. Pause stops new lanes; live ones finish.",
-          "header": "herdsman",
+          "footer": "Drive runs every 5 minutes on atlas. Pause stops new lanes; live ones finish.",
+          "header": "foreman",
           "type": "section"
         },
         {
@@ -15738,40 +17409,40 @@
               "fields": [
                 {
                   "label": "Drive",
-                  "name": "cooee-drover.drive",
+                  "name": "parrot-relay.drive",
                   "type": "toggle",
                   "value": false
                 },
                 {
                   "label": "Host",
-                  "name": "cooee-drover.host",
+                  "name": "parrot-relay.host",
                   "options": [
-                    "mini",
-                    "air"
+                    "atlas",
+                    "nova"
                   ],
                   "type": "picker",
-                  "value": "mini"
+                  "value": "atlas"
                 },
                 {
                   "label": "Branch",
-                  "name": "cooee-drover.integration",
+                  "name": "parrot-relay.integration",
                   "placeholder": "integration branch",
                   "type": "text",
                   "value": "staging"
                 },
                 {
                   "label": "GH_TOKEN",
-                  "name": "cooee-drover.GH_TOKEN",
+                  "name": "parrot-relay.GH_TOKEN",
                   "placeholder": "paste to replace",
                   "set": true,
                   "type": "secret"
                 }
               ],
-              "id": "f-drover",
+              "id": "f-relay",
               "type": "form"
             }
           ],
-          "header": "cooee-drover",
+          "header": "parrot-relay",
           "type": "section"
         },
         {
@@ -15793,14 +17464,14 @@
           "confirm": {
             "message": "Its queue and lanes stay on disk; drive stops for it.",
             "ok": "Remove",
-            "title": "Remove cooee-drover?"
+            "title": "Remove parrot-relay?"
           },
-          "id": "rm-drover",
-          "label": "Remove cooee-drover…",
+          "id": "rm-relay",
+          "label": "Remove parrot-relay…",
           "style": "destructive",
           "type": "button",
           "values": {
-            "fleet": "cooee-drover"
+            "fleet": "parrot-relay"
           }
         }
       ],
@@ -15817,11 +17488,11 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-hello.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-hello.json#0",
     "screen": {
       "blocks": [
         {
-          "markdown": "Hi from **hello.py**. This screen is JSON; cooee draws it.",
+          "markdown": "Hi from **hello.py**. This screen is JSON; parrot draws it.",
           "type": "text"
         },
         {
@@ -15846,7 +17517,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-own-cards.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-own-cards.json#0",
     "screen": {
       "blocks": [
         {
@@ -15855,7 +17526,7 @@
               "label": "User agent",
               "name": "user_agent",
               "type": "text",
-              "value": "cooee research"
+              "value": "parrot research"
             },
             {
               "label": "Rate",
@@ -15886,7 +17557,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-own-cards.json#1",
+    "name": "fixtures/screens/sample-chat/screens-as-data-own-cards.json#1",
     "screen": {
       "blocks": [
         {
@@ -15904,7 +17575,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-own-cards.json#2",
+    "name": "fixtures/screens/sample-chat/screens-as-data-own-cards.json#2",
     "screen": {
       "blocks": [
         {
@@ -15927,7 +17598,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-queue-stream.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-queue-stream.json#0",
     "screen": {
       "badge": {
         "text": "impl",
@@ -15938,7 +17609,7 @@
         "tool": "edit"
       },
       "id": "q-456",
-      "title": "#456 Rename herdsman to drover",
+      "title": "#456 Rename the export job",
       "type": "row",
       "value": "now"
     }
@@ -15946,7 +17617,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/screens-as-data-queue.json#0",
+    "name": "fixtures/screens/sample-chat/screens-as-data-queue.json#0",
     "screen": {
       "actions": [
         {
@@ -15983,22 +17654,22 @@
               "value": "all"
             },
             {
-              "label": "cooee",
-              "value": "cooee"
+              "label": "parrot",
+              "value": "parrot"
             },
             {
-              "label": "herdsman",
-              "value": "herdsman"
+              "label": "foreman",
+              "value": "foreman"
             },
             {
-              "label": "cooee-drover",
-              "value": "cooee-drover"
+              "label": "parrot-relay",
+              "value": "parrot-relay"
             }
           ],
           "selected": [
-            "herdsman"
+            "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "id": "stats",
@@ -16058,7 +17729,7 @@
                         "tool": "run"
                       },
                       "id": "q-722",
-                      "subtitle": "impl ▸ herdsman-impl-722 · mini",
+                      "subtitle": "impl ▸ foreman-impl-722 · atlas",
                       "swipe": [
                         {
                           "action": "stop",
@@ -16073,7 +17744,7 @@
                       "tap": {
                         "open": "/screens/issue?n=722"
                       },
-                      "title": "#722 spawn (shed): fix rounds fail git worktree add",
+                      "title": "#722 upload (s3): retries fail on large files",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:32:00Z"
@@ -16089,11 +17760,11 @@
                         "tool": "edit"
                       },
                       "id": "q-641",
-                      "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ herdsman-impl-641 · mini",
+                      "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ foreman-impl-641 · atlas",
                       "tap": {
-                        "thread": "herdsman-impl-641"
+                        "thread": "foreman-impl-641"
                       },
-                      "title": "#641 hosts bootstrap: an ambiguous machine label",
+                      "title": "#641 invoices: an ambiguous currency label",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:35:00Z"
@@ -16109,11 +17780,11 @@
                         "tool": "read"
                       },
                       "id": "q-609",
-                      "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ herdsman-impl-609 · air",
+                      "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ foreman-impl-609 · nova",
                       "tap": {
                         "open": "/screens/issue?n=609"
                       },
-                      "title": "#609 api/v1 + CLI: every lane says where it runs",
+                      "title": "#609 api/v1 + CLI: every order says where it ships",
                       "type": "row",
                       "value": "51m"
                     },
@@ -16130,7 +17801,7 @@
                       "tap": {
                         "open": "/screens/issue?n=708"
                       },
-                      "title": "#708 doctor: bound every Keychain/codesign call",
+                      "title": "#708 health: bound every payment gateway call",
                       "type": "row",
                       "value": "1h"
                     },
@@ -16179,7 +17850,7 @@
                           "tone": "bad"
                         }
                       ],
-                      "title": "#456 Rename herdsman to drover",
+                      "title": "#456 Rename the export job",
                       "type": "row"
                     },
                     {
@@ -16196,7 +17867,7 @@
                         "text": "held until #456",
                         "tone": "bad"
                       },
-                      "title": "#686 sim: replay a real week of state.db",
+                      "title": "#686 sim: replay a sample week of orders",
                       "type": "row"
                     },
                     {
@@ -16208,7 +17879,7 @@
                         "state": "idle"
                       },
                       "id": "q-553",
-                      "title": "#553 Parity list: every board and chat feature",
+                      "title": "#553 Parity list: every web and mobile feature",
                       "type": "row"
                     },
                     {
@@ -16220,7 +17891,7 @@
                         "state": "idle"
                       },
                       "id": "q-725",
-                      "title": "#725 lifeboat: small fallback page in herdsman",
+                      "title": "#725 offline: small fallback page in the shop",
                       "type": "row"
                     }
                   ],
@@ -16262,9 +17933,9 @@
               "type": "button"
             }
           ],
-          "id": "fleet-herdsman",
-          "subtitle": "read 2m ago · 7 lanes on mini",
-          "title": "herdsman",
+          "id": "fleet-foreman",
+          "subtitle": "read 2m ago · 7 lanes on atlas",
+          "title": "foreman",
           "tone": "accent",
           "type": "card"
         }
@@ -16278,7 +17949,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/workflow-diagram-fix.json#0",
+    "name": "fixtures/screens/sample-chat/workflow-diagram-fix.json#0",
     "screen": {
       "back": "Map",
       "blocks": [
@@ -16296,11 +17967,11 @@
                     "tool": "edit"
                   },
                   "id": "q-641",
-                  "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ herdsman-impl-641 · mini",
+                  "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ foreman-impl-641 · atlas",
                   "tap": {
-                    "thread": "herdsman-impl-641"
+                    "thread": "foreman-impl-641"
                   },
-                  "title": "#641 hosts bootstrap: an ambiguous machine label",
+                  "title": "#641 invoices: an ambiguous currency label",
                   "type": "row",
                   "value": {
                     "since": "2026-11-09T09:35:00Z"
@@ -16316,11 +17987,11 @@
                     "tool": "read"
                   },
                   "id": "q-609",
-                  "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ herdsman-impl-609 · air",
+                  "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ foreman-impl-609 · nova",
                   "tap": {
                     "open": "/screens/issue?n=609"
                   },
-                  "title": "#609 api/v1 + CLI: every lane says where it runs",
+                  "title": "#609 api/v1 + CLI: every order says where it ships",
                   "type": "row",
                   "value": "51m"
                 }
@@ -16328,7 +17999,7 @@
               "type": "list"
             }
           ],
-          "header": "herdsman · in a fix round",
+          "header": "foreman · in a fix round",
           "type": "section"
         }
       ],
@@ -16340,7 +18011,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/cooee/workflow-diagram-map.json#0",
+    "name": "fixtures/screens/sample-chat/workflow-diagram-map.json#0",
     "screen": {
       "back": "Queue",
       "blocks": [
@@ -16358,26 +18029,26 @@
               "value": "acme"
             },
             {
-              "label": "cooee",
-              "value": "cooee"
+              "label": "parrot",
+              "value": "parrot"
             },
             {
-              "label": "herdsman",
-              "value": "herdsman"
+              "label": "foreman",
+              "value": "foreman"
             },
             {
-              "label": "berth",
-              "value": "berth"
+              "label": "heron",
+              "value": "heron"
             },
             {
-              "label": "sendmeter",
-              "value": "sendmeter"
+              "label": "tidepool",
+              "value": "tidepool"
             }
           ],
           "selected": [
-            "herdsman"
+            "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "counts": {
@@ -16494,13 +18165,13 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/cards.json#0",
+    "name": "fixtures/screens/sample-dashboard/cards.json#0",
     "screen": {
       "blocks": [
         {
           "action": "run-card",
-          "command": "git push origin --delete wip/cooee-impl-48-20261108-2115 wip/cooee-impl-48-20261109-0116",
-          "dir": "~/Projects/cooee",
+          "command": "git push origin --delete wip/parrot-impl-48-20261108-2115 wip/parrot-impl-48-20261109-0116",
+          "dir": "~/src/parrot",
           "id": "c41",
           "sha": "3b7e0c55a1d9",
           "touches": "origin: 2 wip/ branches",
@@ -16518,7 +18189,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/cards.json#1",
+    "name": "fixtures/screens/sample-dashboard/cards.json#1",
     "screen": {
       "blocks": [
         {
@@ -16584,7 +18255,7 @@
       "id": "design-125",
       "kind": "ask",
       "meta": "design · 3m",
-      "title": "cooee #125 · design",
+      "title": "parrot #125 · design",
       "tone": "warn",
       "type": "card"
     }
@@ -16592,11 +18263,11 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/cards.json#2",
+    "name": "fixtures/screens/sample-dashboard/cards.json#2",
     "screen": {
       "blocks": [
         {
-          "markdown": "**The fix round's branch is still checked out in its herdr-era worktree. Move it out?**",
+          "markdown": "**The fix round's branch is still checked out in its legacy worktree. Move it out?**",
           "type": "text"
         },
         {
@@ -16647,7 +18318,7 @@
       "id": "ask-q947",
       "kind": "ask",
       "meta": "routine · 18m",
-      "title": "herdsman #722 · impl",
+      "title": "foreman #722 · impl",
       "tone": "warn",
       "type": "card"
     }
@@ -16655,7 +18326,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/cards.json#3",
+    "name": "fixtures/screens/sample-dashboard/cards.json#3",
     "screen": {
       "blocks": [
         {
@@ -16712,15 +18383,15 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/cards.json#4",
+    "name": "fixtures/screens/sample-dashboard/cards.json#4",
     "screen": {
       "blocks": [
         {
           "blocks": [
             {
               "action": "run-card",
-              "command": "git push origin --delete wip/cooee-impl-47-20261108-2010",
-              "dir": "~/Projects/cooee",
+              "command": "git push origin --delete wip/parrot-impl-47-20261108-2010",
+              "dir": "~/src/parrot",
               "id": "c40",
               "sha": "9a1f0c55e2b4",
               "touches": "origin: 1 wip/ branch",
@@ -16761,7 +18432,7 @@
           "id": "ask-q944",
           "kind": "ask",
           "meta": "owner · 40m",
-          "title": "herdsman #719",
+          "title": "foreman #719",
           "tone": "warn",
           "type": "card"
         }
@@ -16778,7 +18449,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/events.json#0",
+    "name": "fixtures/screens/sample-dashboard/events.json#0",
     "screen": {
       "blocks": [
         {
@@ -16811,7 +18482,7 @@
           "selected": [
             "all"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "blocks": [
@@ -16823,9 +18494,9 @@
                     "state": "done"
                   },
                   "id": "e-912",
-                  "subtitle": "doctor: bound every Keychain/codesign call",
+                  "subtitle": "health: bound every payment gateway call",
                   "tap": {
-                    "url": "https://github.com/jirathip-dev/herdsman/pull/723"
+                    "url": "https://github.com/example-org/foreman/pull/723"
                   },
                   "title": "merged #708 into staging",
                   "type": "row",
@@ -16847,11 +18518,11 @@
                     "tool": "edit"
                   },
                   "id": "e-909",
-                  "subtitle": "on mini · Claude Code · opus 5.5",
+                  "subtitle": "on atlas · Claude Code · opus 5.5",
                   "tap": {
-                    "thread": "herdsman-impl-641"
+                    "thread": "foreman-impl-641"
                   },
-                  "title": "spawn herdsman-impl-641 · fix 1",
+                  "title": "spawn foreman-impl-641 · fix 1",
                   "type": "row",
                   "value": "09:35"
                 },
@@ -16900,8 +18571,8 @@
                     "tool": "run"
                   },
                   "id": "e-906",
-                  "subtitle": "on mini · Codex · gpt-5.6-luna",
-                  "title": "spawn herdsman-impl-722 · impl",
+                  "subtitle": "on atlas · Codex · gpt-5.6-luna",
+                  "title": "spawn foreman-impl-722 · impl",
                   "type": "row",
                   "value": "08:12"
                 }
@@ -16936,7 +18607,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/fleets.json#0",
+    "name": "fixtures/screens/sample-dashboard/fleets.json#0",
     "screen": {
       "blocks": [
         {
@@ -16945,24 +18616,24 @@
               "fields": [
                 {
                   "label": "Drive",
-                  "name": "herdsman.drive",
+                  "name": "foreman.drive",
                   "type": "toggle",
                   "value": true
                 },
                 {
                   "label": "Host",
-                  "name": "herdsman.host",
+                  "name": "foreman.host",
                   "options": [
-                    "mini",
-                    "air",
+                    "atlas",
+                    "nova",
                     "least busy"
                   ],
                   "type": "picker",
-                  "value": "mini"
+                  "value": "atlas"
                 },
                 {
                   "label": "Impl",
-                  "name": "herdsman.impl",
+                  "name": "foreman.impl",
                   "options": [
                     "Claude Code · opus 5.5 · high",
                     "Claude Code · sonnet 5.5",
@@ -16973,7 +18644,7 @@
                 },
                 {
                   "label": "Review",
-                  "name": "herdsman.rev",
+                  "name": "foreman.rev",
                   "options": [
                     "Claude Code · opus 5.5 · high",
                     "Codex · gpt-5.6-luna"
@@ -16983,7 +18654,7 @@
                 },
                 {
                   "label": "Rounds",
-                  "name": "herdsman.rounds",
+                  "name": "foreman.rounds",
                   "options": [
                     "2",
                     "3",
@@ -16994,12 +18665,12 @@
                   "value": "3"
                 }
               ],
-              "id": "f-herdsman",
+              "id": "f-foreman",
               "type": "form"
             }
           ],
-          "footer": "Drive runs every 5 minutes on mini. Pause stops new lanes; live ones finish.",
-          "header": "herdsman",
+          "footer": "Drive runs every 5 minutes on atlas. Pause stops new lanes; live ones finish.",
+          "header": "foreman",
           "type": "section"
         },
         {
@@ -17008,40 +18679,40 @@
               "fields": [
                 {
                   "label": "Drive",
-                  "name": "drover.drive",
+                  "name": "relay.drive",
                   "type": "toggle",
                   "value": false
                 },
                 {
                   "label": "Host",
-                  "name": "drover.host",
+                  "name": "relay.host",
                   "options": [
-                    "mini",
-                    "air"
+                    "atlas",
+                    "nova"
                   ],
                   "type": "picker",
-                  "value": "mini"
+                  "value": "atlas"
                 },
                 {
                   "label": "Branch",
-                  "name": "drover.integration",
+                  "name": "relay.integration",
                   "placeholder": "integration branch",
                   "type": "text",
                   "value": "staging"
                 },
                 {
                   "label": "GH_TOKEN",
-                  "name": "drover.GH_TOKEN",
+                  "name": "relay.GH_TOKEN",
                   "placeholder": "paste to replace",
                   "set": true,
                   "type": "secret"
                 }
               ],
-              "id": "f-drover",
+              "id": "f-relay",
               "type": "form"
             }
           ],
-          "header": "drover",
+          "header": "relay",
           "type": "section"
         },
         {
@@ -17063,14 +18734,14 @@
           "confirm": {
             "message": "Its queue and lanes stay on disk; drive stops for it.",
             "ok": "Remove",
-            "title": "Remove drover?"
+            "title": "Remove relay?"
           },
-          "id": "rm-drover",
-          "label": "Remove drover…",
+          "id": "rm-relay",
+          "label": "Remove relay…",
           "style": "destructive",
           "type": "button",
           "values": {
-            "fleet": "drover"
+            "fleet": "relay"
           }
         }
       ],
@@ -17087,7 +18758,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/herd.json#0",
+    "name": "fixtures/screens/sample-dashboard/herd.json#0",
     "screen": {
       "blocks": [
         {
@@ -17540,7 +19211,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/issue-rounds.json#0",
+    "name": "fixtures/screens/sample-dashboard/issue-rounds.json#0",
     "screen": {
       "blocks": [
         {
@@ -17565,7 +19236,7 @@
               "selected": [
                 "gates"
               ],
-              "type": "chips"
+              "type": "choice"
             },
             {
               "id": "status-list",
@@ -17581,7 +19252,7 @@
                 {
                   "id": "at",
                   "subtitle": "gone",
-                  "title": "lane sendmeter-rev-12-r2",
+                  "title": "lane tidepool-rev-12-r2",
                   "type": "row"
                 },
                 {
@@ -17620,7 +19291,7 @@
                   "id": "issue",
                   "style": "link",
                   "tap": {
-                    "url": "https://github.com/jirathip-dev/sendmeter/issues/12"
+                    "url": "https://github.com/example-org/tidepool/issues/12"
                   },
                   "title": "issue #12",
                   "type": "row"
@@ -17630,7 +19301,7 @@
                   "style": "link",
                   "subtitle": "count rounds once",
                   "tap": {
-                    "url": "https://github.com/jirathip-dev/sendmeter/pull/281"
+                    "url": "https://github.com/example-org/tidepool/pull/281"
                   },
                   "title": "PR #281",
                   "type": "row"
@@ -17639,7 +19310,7 @@
                   "id": "checks",
                   "style": "link",
                   "tap": {
-                    "url": "https://github.com/jirathip-dev/sendmeter/pull/281/checks"
+                    "url": "https://github.com/example-org/tidepool/pull/281/checks"
                   },
                   "title": "checks",
                   "type": "row"
@@ -17658,38 +19329,38 @@
               "id": "lanes-list",
               "rows": [
                 {
-                  "id": "l-sendmeter-rev-12-r2",
+                  "id": "l-tidepool-rev-12-r2",
                   "subtitle": {
                     "text": "PASS",
                     "tone": "ok"
                   },
                   "tap": {
-                    "sheet": "/screens/lanes/sendmeter-rev-12-r2"
+                    "sheet": "/screens/lanes/tidepool-rev-12-r2"
                   },
-                  "title": "sendmeter-rev-12-r2",
+                  "title": "tidepool-rev-12-r2",
                   "type": "row",
                   "value": "45m"
                 },
                 {
-                  "id": "l-sendmeter-impl-12",
+                  "id": "l-tidepool-impl-12",
                   "subtitle": "working",
                   "tap": {
-                    "sheet": "/screens/lanes/sendmeter-impl-12"
+                    "sheet": "/screens/lanes/tidepool-impl-12"
                   },
-                  "title": "sendmeter-impl-12",
+                  "title": "tidepool-impl-12",
                   "type": "row",
                   "value": "50m"
                 },
                 {
-                  "id": "l-sendmeter-rev-12-r1",
+                  "id": "l-tidepool-rev-12-r1",
                   "subtitle": {
                     "text": "FAIL",
                     "tone": "bad"
                   },
                   "tap": {
-                    "sheet": "/screens/lanes/sendmeter-rev-12-r1"
+                    "sheet": "/screens/lanes/tidepool-rev-12-r1"
                   },
-                  "title": "sendmeter-rev-12-r1",
+                  "title": "tidepool-rev-12-r1",
                   "type": "row",
                   "value": "66m"
                 }
@@ -17713,7 +19384,7 @@
                     "tone": "ok"
                   },
                   "tap": {
-                    "sheet": "/screens/verdict?repo=sendmeter&issue=12&seq=17"
+                    "sheet": "/screens/verdict?repo=tidepool&issue=12&seq=17"
                   },
                   "title": "review 2",
                   "type": "row"
@@ -17730,7 +19401,7 @@
                     "tone": "bad"
                   },
                   "tap": {
-                    "sheet": "/screens/verdict?repo=sendmeter&issue=12&seq=7"
+                    "sheet": "/screens/verdict?repo=tidepool&issue=12&seq=7"
                   },
                   "title": "review 1",
                   "type": "row"
@@ -17750,7 +19421,7 @@
         }
       ],
       "cancel": "Done",
-      "id": "issue-sendmeter-12",
+      "id": "issue-tidepool-12",
       "title": "#12",
       "type": "sheet"
     }
@@ -17758,7 +19429,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/issue.json#0",
+    "name": "fixtures/screens/sample-dashboard/issue.json#0",
     "screen": {
       "blocks": [
         {
@@ -17783,7 +19454,7 @@
               "selected": [
                 "impl · fix"
               ],
-              "type": "chips"
+              "type": "choice"
             },
             {
               "id": "status-list",
@@ -17799,7 +19470,7 @@
                 {
                   "id": "at",
                   "subtitle": "local",
-                  "title": "lane sendmeter-impl-12",
+                  "title": "lane tidepool-impl-12",
                   "type": "row"
                 }
               ],
@@ -17845,7 +19516,7 @@
                   "id": "issue",
                   "style": "link",
                   "tap": {
-                    "url": "https://github.com/jirathip-dev/sendmeter/issues/12"
+                    "url": "https://github.com/example-org/tidepool/issues/12"
                   },
                   "title": "issue #12",
                   "type": "row"
@@ -17854,9 +19525,9 @@
                   "id": "lane",
                   "style": "link",
                   "tap": {
-                    "sheet": "/screens/lanes/sendmeter-impl-12"
+                    "sheet": "/screens/lanes/tidepool-impl-12"
                   },
-                  "title": "lane sendmeter-impl-12",
+                  "title": "lane tidepool-impl-12",
                   "type": "row"
                 },
                 {
@@ -17865,7 +19536,7 @@
                   "tap": {
                     "thread": "t9"
                   },
-                  "title": "asked in sendmeter #12",
+                  "title": "asked in tidepool #12",
                   "type": "row"
                 }
               ],
@@ -17882,22 +19553,22 @@
               "id": "lanes-list",
               "rows": [
                 {
-                  "id": "l-sendmeter-impl-12",
+                  "id": "l-tidepool-impl-12",
                   "subtitle": "working",
                   "tap": {
-                    "sheet": "/screens/lanes/sendmeter-impl-12"
+                    "sheet": "/screens/lanes/tidepool-impl-12"
                   },
-                  "title": "sendmeter-impl-12",
+                  "title": "tidepool-impl-12",
                   "type": "row",
                   "value": "50m"
                 },
                 {
-                  "id": "l-sendmeter-rev-12-r1",
+                  "id": "l-tidepool-rev-12-r1",
                   "subtitle": "gone",
                   "tap": {
-                    "sheet": "/screens/lanes/sendmeter-rev-12-r1"
+                    "sheet": "/screens/lanes/tidepool-rev-12-r1"
                   },
-                  "title": "sendmeter-rev-12-r1",
+                  "title": "tidepool-rev-12-r1",
                   "type": "row",
                   "value": "66m"
                 }
@@ -17943,7 +19614,7 @@
           "label": "Top",
           "type": "button",
           "values": {
-            "fleet": "sendmeter",
+            "fleet": "tidepool",
             "issue": 17
           }
         },
@@ -17958,13 +19629,13 @@
           "style": "destructive",
           "type": "button",
           "values": {
-            "fleet": "sendmeter",
+            "fleet": "tidepool",
             "issue": 17
           }
         }
       ],
       "cancel": "Done",
-      "id": "issue-sendmeter-12",
+      "id": "issue-tidepool-12",
       "title": "#12",
       "type": "sheet"
     }
@@ -17972,7 +19643,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/lane-sheet.json#0",
+    "name": "fixtures/screens/sample-dashboard/lane-sheet.json#0",
     "screen": {
       "blocks": [
         {
@@ -17984,7 +19655,7 @@
                   "id": "f-issue",
                   "title": "issue",
                   "type": "row",
-                  "value": "sendmeter #12"
+                  "value": "tidepool #12"
                 },
                 {
                   "id": "f-role",
@@ -18016,42 +19687,42 @@
           "action": "stop",
           "confirm": {
             "ok": "Stop",
-            "title": "Stop sendmeter-impl-12?"
+            "title": "Stop tidepool-impl-12?"
           },
           "id": "act-stop",
           "label": "Stop",
           "style": "destructive",
           "type": "button",
           "values": {
-            "agent": "sendmeter-impl-12"
+            "agent": "tidepool-impl-12"
           }
         },
         {
           "action": "kill",
           "confirm": {
             "ok": "Kill",
-            "title": "Kill sendmeter-impl-12?"
+            "title": "Kill tidepool-impl-12?"
           },
           "id": "act-kill",
           "label": "Kill",
           "style": "destructive",
           "type": "button",
           "values": {
-            "agent": "sendmeter-impl-12"
+            "agent": "tidepool-impl-12"
           }
         },
         {
           "action": "clean",
           "confirm": {
             "ok": "Clean",
-            "title": "Clean sendmeter-impl-12?"
+            "title": "Clean tidepool-impl-12?"
           },
           "id": "act-clean",
           "label": "Clean",
           "style": "destructive",
           "type": "button",
           "values": {
-            "agent": "sendmeter-impl-12"
+            "agent": "tidepool-impl-12"
           }
         },
         {
@@ -18071,7 +19742,7 @@
           "blocks": [
             {
               "id": "t-0",
-              "markdown": "```\nscreen of sendmeter-impl-12\n```",
+              "markdown": "```\nscreen of tidepool-impl-12\n```",
               "type": "text"
             }
           ],
@@ -18085,18 +19756,18 @@
         "action": "send",
         "label": "Send",
         "values": {
-          "agent": "sendmeter-impl-12"
+          "agent": "tidepool-impl-12"
         }
       },
-      "id": "lane-sendmeter-impl-12",
-      "title": "sendmeter-impl-12",
+      "id": "lane-tidepool-impl-12",
+      "title": "tidepool-impl-12",
       "type": "sheet"
     }
   },
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/lanes.json#0",
+    "name": "fixtures/screens/sample-dashboard/lanes.json#0",
     "screen": {
       "blocks": [
         {
@@ -18109,12 +19780,12 @@
                     "coat": "bay",
                     "state": "working"
                   },
-                  "id": "l-sendmeter-impl-12",
+                  "id": "l-tidepool-impl-12",
                   "subtitle": "fix · local",
                   "tap": {
-                    "sheet": "/screens/lanes/sendmeter-impl-12"
+                    "sheet": "/screens/lanes/tidepool-impl-12"
                   },
-                  "title": "sendmeter #12",
+                  "title": "tidepool #12",
                   "type": "row",
                   "value": "50m"
                 }
@@ -18136,7 +19807,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/own-cards.json#0",
+    "name": "fixtures/screens/sample-dashboard/own-cards.json#0",
     "screen": {
       "blocks": [
         {
@@ -18145,7 +19816,7 @@
               "label": "User agent",
               "name": "user_agent",
               "type": "text",
-              "value": "cooee research"
+              "value": "parrot research"
             },
             {
               "label": "Rate",
@@ -18176,7 +19847,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/own-cards.json#1",
+    "name": "fixtures/screens/sample-dashboard/own-cards.json#1",
     "screen": {
       "blocks": [
         {
@@ -18194,7 +19865,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/own-cards.json#2",
+    "name": "fixtures/screens/sample-dashboard/own-cards.json#2",
     "screen": {
       "blocks": [
         {
@@ -18217,7 +19888,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/queue-stream.json#0",
+    "name": "fixtures/screens/sample-dashboard/queue-stream.json#0",
     "screen": {
       "badge": {
         "text": "impl",
@@ -18228,7 +19899,7 @@
         "tool": "edit"
       },
       "id": "q-456",
-      "title": "#456 Rename herdsman to drover",
+      "title": "#456 Rename the export job",
       "type": "row",
       "value": "now"
     }
@@ -18236,7 +19907,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/queue.json#0",
+    "name": "fixtures/screens/sample-dashboard/queue.json#0",
     "screen": {
       "actions": [
         {
@@ -18274,22 +19945,22 @@
               "value": "all"
             },
             {
-              "label": "cooee 3 ●",
-              "value": "cooee"
+              "label": "parrot 3 ●",
+              "value": "parrot"
             },
             {
-              "label": "herdsman 19",
-              "value": "herdsman"
+              "label": "foreman 19",
+              "value": "foreman"
             },
             {
-              "label": "drover 4",
-              "value": "drover"
+              "label": "relay 4",
+              "value": "relay"
             }
           ],
           "selected": [
-            "herdsman"
+            "foreman"
           ],
-          "type": "chips"
+          "type": "choice"
         },
         {
           "id": "stats",
@@ -18377,7 +20048,7 @@
                         "tool": "run"
                       },
                       "id": "q-722",
-                      "subtitle": "impl ▸ herdsman-impl-722 · mini",
+                      "subtitle": "impl ▸ foreman-impl-722 · atlas",
                       "swipe": [
                         {
                           "action": "stop",
@@ -18390,9 +20061,9 @@
                         }
                       ],
                       "tap": {
-                        "sheet": "/screens/issue?repo=herdsman&issue=722"
+                        "sheet": "/screens/issue?repo=foreman&issue=722"
                       },
-                      "title": "#722 spawn (shed): fix rounds fail git worktree add",
+                      "title": "#722 upload (s3): retries fail on large files",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:32:00Z"
@@ -18408,11 +20079,11 @@
                         "tool": "edit"
                       },
                       "id": "q-641",
-                      "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ herdsman-impl-641 · mini",
+                      "subtitle": "impl ✓ · review 1 ✗ · fix 1 ▸ foreman-impl-641 · atlas",
                       "tap": {
-                        "sheet": "/screens/issue?repo=herdsman&issue=641"
+                        "sheet": "/screens/issue?repo=foreman&issue=641"
                       },
-                      "title": "#641 hosts bootstrap: an ambiguous machine label",
+                      "title": "#641 invoices: an ambiguous currency label",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:35:00Z"
@@ -18428,11 +20099,11 @@
                         "tool": "read"
                       },
                       "id": "q-609",
-                      "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ herdsman-impl-609 · air",
+                      "subtitle": "impl ✓ · review 1–3 ✗ · fix 4 ▸ foreman-impl-609 · nova",
                       "tap": {
-                        "sheet": "/screens/issue?repo=herdsman&issue=609"
+                        "sheet": "/screens/issue?repo=foreman&issue=609"
                       },
-                      "title": "#609 api/v1 + CLI: every lane says where it runs",
+                      "title": "#609 api/v1 + CLI: every order says where it ships",
                       "type": "row",
                       "value": "51m"
                     },
@@ -18447,9 +20118,9 @@
                       "id": "q-708",
                       "subtitle": "impl ✓ · review 1 ✗ · fix 1 ✓ · review 2 ✓ · CI ✓",
                       "tap": {
-                        "sheet": "/screens/issue?repo=herdsman&issue=708"
+                        "sheet": "/screens/issue?repo=foreman&issue=708"
                       },
-                      "title": "#708 doctor: bound every Keychain/codesign call",
+                      "title": "#708 health: bound every payment gateway call",
                       "type": "row",
                       "value": "1h"
                     },
@@ -18464,9 +20135,9 @@
                       "id": "q-690",
                       "subtitle": "asks: Split the PR? · split / keep (recommended)",
                       "tap": {
-                        "sheet": "/screens/issue?repo=herdsman&issue=690"
+                        "sheet": "/screens/issue?repo=foreman&issue=690"
                       },
-                      "title": "#690 doctor: say which host lacks the shed",
+                      "title": "#690 health: say which store lacks stock",
                       "type": "row",
                       "value": {
                         "since": "2026-11-09T09:41:00Z"
@@ -18518,9 +20189,9 @@
                         }
                       ],
                       "tap": {
-                        "sheet": "/screens/issue?repo=herdsman&issue=456"
+                        "sheet": "/screens/issue?repo=foreman&issue=456"
                       },
-                      "title": "#456 Rename herdsman to drover",
+                      "title": "#456 Rename the export job",
                       "type": "row"
                     },
                     {
@@ -18537,7 +20208,7 @@
                         "text": "held until #456",
                         "tone": "bad"
                       },
-                      "title": "#686 sim: replay a real week of state.db",
+                      "title": "#686 sim: replay a sample week of orders",
                       "type": "row"
                     },
                     {
@@ -18549,7 +20220,7 @@
                         "state": "idle"
                       },
                       "id": "q-553",
-                      "title": "#553 Parity list: every board and chat feature",
+                      "title": "#553 Parity list: every web and mobile feature",
                       "type": "row"
                     },
                     {
@@ -18561,7 +20232,7 @@
                         "state": "idle"
                       },
                       "id": "q-725",
-                      "title": "#725 lifeboat: small fallback page in herdsman",
+                      "title": "#725 offline: small fallback page in the shop",
                       "type": "row"
                     }
                   ],
@@ -18603,9 +20274,9 @@
               "type": "button"
             }
           ],
-          "id": "fleet-herdsman",
-          "subtitle": "read 2m ago · 7 lanes on mini",
-          "title": "herdsman",
+          "id": "fleet-foreman",
+          "subtitle": "read 2m ago · 7 lanes on atlas",
+          "title": "foreman",
           "tone": "accent",
           "type": "card"
         }
@@ -18619,7 +20290,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/thread-cards.json#0",
+    "name": "fixtures/screens/sample-dashboard/thread-cards.json#0",
     "screen": {
       "actions": [
         {
@@ -18638,7 +20309,7 @@
           "id": "who",
           "sticky": true,
           "subtitle": {
-            "text": "waiting: config c1 · no orchestrator yet · sendmeter · claude · opus",
+            "text": "waiting: config c1 · no orchestrator yet · tidepool · claude · opus",
             "tone": "warn"
           },
           "title": "Ops · t4",
@@ -18648,7 +20319,7 @@
           "blocks": [
             {
               "id": "m-16-d",
-              "markdown": "```diff\n  [fleet.sendmeter.role.impl]\n- model = \"opus\"\n+ model = \"sonnet\"\n```",
+              "markdown": "```diff\n  [fleet.tidepool.role.impl]\n- model = \"opus\"\n+ model = \"sonnet\"\n```",
               "type": "text"
             }
           ],
@@ -18794,7 +20465,7 @@
               ],
               "type": "choice",
               "values": {
-                "fleet": "sendmeter",
+                "fleet": "tidepool",
                 "thread": "t4"
               }
             }
@@ -18895,7 +20566,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/thread-new.json#0",
+    "name": "fixtures/screens/sample-dashboard/thread-new.json#0",
     "screen": {
       "blocks": [
         {
@@ -18904,7 +20575,7 @@
           },
           "id": "who",
           "subtitle": "no orchestrator yet",
-          "title": "sendmeter · claude · opus",
+          "title": "tidepool · claude · opus",
           "type": "row"
         },
         {
@@ -18930,12 +20601,12 @@
           "placeholder": "message the orchestrator",
           "type": "composer",
           "values": {
-            "repo": "sendmeter"
+            "repo": "tidepool"
           }
         }
       ],
       "focus": true,
-      "id": "thread-new-sendmeter",
+      "id": "thread-new-tidepool",
       "title": "New thread",
       "type": "screen"
     }
@@ -18943,7 +20614,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/thread.json#0",
+    "name": "fixtures/screens/sample-dashboard/thread.json#0",
     "screen": {
       "actions": [
         {
@@ -18962,7 +20633,7 @@
           "id": "who",
           "sticky": true,
           "subtitle": {
-            "text": "! choose · sendmeter · claude · opus · awake",
+            "text": "! choose · tidepool · claude · opus · awake",
             "tone": "warn"
           },
           "title": "Rate limits for /v1/search · t2",
@@ -18986,12 +20657,12 @@
           "blocks": [
             {
               "id": "m-6-t",
-              "markdown": "```\ndrover brief sendmeter 19\n```",
+              "markdown": "```\nrelay brief tidepool 19\n```",
               "type": "text"
             }
           ],
           "fold": {
-            "line": "$ drover brief sendmeter 19"
+            "line": "$ relay brief tidepool 19"
           },
           "id": "m-6",
           "kind": "tool",
@@ -19187,7 +20858,7 @@
   {
     "app": [],
     "faults": [],
-    "name": "fixtures/screens/drover/threads.json#0",
+    "name": "fixtures/screens/sample-dashboard/threads.json#0",
     "screen": {
       "badge": 1,
       "blocks": [
@@ -19244,7 +20915,7 @@
         {
           "blocks": [
             {
-              "id": "l-sendmeter",
+              "id": "l-tidepool",
               "rows": [
                 {
                   "badge": {
@@ -19279,16 +20950,16 @@
               "type": "list"
             },
             {
-              "id": "new-sendmeter",
+              "id": "new-tidepool",
               "label": "+ thread",
               "tap": {
-                "open": "/screens/threads/new/sendmeter"
+                "open": "/screens/threads/new/tidepool"
               },
               "type": "button"
             }
           ],
-          "header": "sendmeter · 1 thread",
-          "id": "r-sendmeter",
+          "header": "tidepool · 1 thread",
+          "id": "r-tidepool",
           "type": "section"
         },
         {
@@ -19302,7 +20973,7 @@
                   },
                   "id": "t1",
                   "subtitle": {
-                    "text": "sendmeter · you: split it",
+                    "text": "tidepool · you: split it",
                     "tone": ""
                   },
                   "swipe": [

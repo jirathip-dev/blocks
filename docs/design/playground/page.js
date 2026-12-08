@@ -94,7 +94,7 @@ export function playground({ sample = "steps", tab = "json", text, shared = fals
   };
   share.onclick = async () => {
     const hash = await pack(json.area.value);
-    const url = `https://jirathip-dev.github.io/blocks/playground.html#s=${hash}`;
+    const url = `https://blocks-ui.pages.dev/playground.html#s=${hash}`;
     link.hidden = false;
     const field = h("input", "pg-url");
     field.value = url;

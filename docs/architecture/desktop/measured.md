@@ -137,5 +137,5 @@ Checked alone: `png = "0.18"` in an empty crate resolves `miniz_oxide` 0.8.9 and
 The scratch folders are not kept. To repeat: one crate per toolkit that depends on `crates/blocks` by path and does
 the six steps above; `first_paint_ms` from holding the parsed `Block` to holding the pixels, in a fresh process;
 the median of 20 repaints and of 20 `Merge`-and-repaint rounds in process; `/usr/bin/time -l` for the memory;
-`cargo tree -d --target <t>` and `cargo metadata` for the tree. Under a lane, a cargo target folder must be under
-`$DROVER_SCRATCH_TARGET`: the hook refuses one under `/tmp`.
+`cargo tree -d --target <t>` and `cargo metadata` for the tree. Under the build orchestrator, a cargo target
+folder must be under its scratch target folder: its hook refuses one under `/tmp`.

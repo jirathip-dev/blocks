@@ -1,0 +1,23 @@
+{
+  "type": "text",
+  "id": "parts",
+  "parts": [
+    {
+      "part": "heading",
+      "level": 2,
+      "spans": [
+        {
+          "text": "Release notes"
+        }
+      ]
+    },
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "Text takes a tree of parts."
+        }
+      ]
+    }
+  ]
+}

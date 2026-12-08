@@ -3,6 +3,13 @@ use std::path::{Path, PathBuf};
 use blocks::Built;
 use serde_json::{json, Value};
 
+#[path = "check/choice.rs"]
+mod choice;
+#[path = "check/gauge.rs"]
+mod gauge;
+#[path = "check/nav.rs"]
+mod nav;
+
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
@@ -50,7 +57,7 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                 {"type": "row", "id": "a", "title": "two"},
                 {"type": "row", "id": "b", "title": 3},
                 {"type": "text", "id": "", "markdown": "x", "show": {"get": "nope"}},
-                {"type": "gauge", "id": "g"},
+                {"type": "dial", "id": "g"},
                 {"type": "herd", "id": "h"},
                 {"type": "island", "name": "x-map", "fallback": {"title": ""}},
                 {"type": "form", "id": "f", "fields": [{"type": "text", "name": "email"}]}
@@ -80,7 +87,7 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                 {"type": "row", "id": "b", "title": "b", "tap": {"open": " JaVa\tscript:x"}},
                 {"type": "row", "id": "c", "title": "c", "tap": {"url": "mailto:a@b.c"}},
                 {"type": "row", "id": "d", "title": "d", "tap": {"open": "/next?x=a:b"}},
-                {"type": "nav", "id": "n", "links": [{"label": "x", "href": "data:text/html,hi"}, {"label": "y", "href": "https://x.y"}]}
+                {"type": "nav", "id": "n", "label": "n", "variant": "bar", "groups": [{"links": [{"label": "x", "href": "data:text/html,hi"}, {"label": "y", "href": "https://x.y"}]}]}
             ]}),
             vec![],
         ),
@@ -88,7 +95,7 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
             "app-kinds",
             json!({"type": "screen", "id": "s", "blocks": [
                 {"type": "herd", "id": "h", "fallback": {"title": "Herd"}},
-                {"type": "gauge"},
+                {"type": "dial"},
                 {"type": "island", "id": "i", "name": "map"},
                 {"type": "island", "id": "j", "name": "map", "fallback": {"title": "Map"}}
             ]}),
@@ -173,7 +180,7 @@ fn cases() -> String {
     for (name, v) in files("fixtures/blocks").into_iter().chain(files("fixtures/built")) {
         all.push((name, v, vec![]));
     }
-    for app in ["cooee", "drover"] {
+    for app in ["sample-chat", "sample-dashboard"] {
         for (name, v) in files(&format!("fixtures/screens/{app}")) {
             let mut found = vec![];
             blocks_in(&v, &mut found);

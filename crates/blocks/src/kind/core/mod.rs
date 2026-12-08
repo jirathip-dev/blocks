@@ -14,7 +14,7 @@ kinds! {
     secret { Secret(Secret) = "secret" }
     run { Run(Run) = "run" }
     button { Button(Button) = "button" }
-    chips { Chips(Chips) = "chips" }
+    chips { #[doc = "The choice kind's chips under their older name: write `choice` with its `name`."] Chips(Choice) = "chips" }
     stat { Stat(Stat) = "stat" }
     text { Text(Text) = "text" }
     images { Images(Images) = "images" }
@@ -25,10 +25,10 @@ kinds! {
     diagram { Diagram(Diagram) = "diagram" }
     composer { Composer(Composer) = "composer" }
     lines { Lines(Lines) = "lines" }
-    prose { Prose(Prose) = "prose" }
+    prose { #[doc = "The text kind's parts under their older name: write `text` with the same `parts`."] Prose(Text) = "prose" }
     hero { Hero(Hero) = "hero" }
     media { Media(Media) = "media" }
-    nav { Nav(Nav) = "nav" }
+    nav { Nav(Nav) = "nav", #[doc = "The nav kind's side nav under its older name: write `nav`."] Sidebar(Nav) = "sidebar" }
     island { Island(Island) = "island" }
     table { Table(Table) = "table" }
     steps { Steps(Steps) = "steps" }
@@ -39,10 +39,22 @@ kinds! {
     import { Import(Import) = "import" }
     message { Message(Message) = "message" }
     tool { Tool(Tool) = "tool" }
-    sidebar { Sidebar(Sidebar) = "sidebar" }
-    boxplot { Boxplot(Boxplot) = "boxplot" }
-    heat { Heat(Heat) = "heat" }
-    plot { Plot(Plot) = "plot" }
+    boxplot { #[doc = "The chart kind's box plot under its older name: write `chart` with the word `box`."] Boxplot(Boxplot) = "boxplot" }
+    heat { #[doc = "The chart kind's heat map under its older name: write `chart` with the word `heat`."] Heat(Heat) = "heat" }
+    plot { #[doc = "The chart kind's plot under its older name: write `chart` with the word `plot`."] Plot(Plot) = "plot" }
     glance { Glance(Glance) = "glance" }
+    gauge { Gauge(Gauge) = "gauge" }
     terminal { Terminal(Terminal) = "terminal" }
 }
+
+olds! {
+    boxplot { Boxplot = "boxplot" => "`chart` with `chart: \"box\"`", 4 }
+    chips { Chips = "chips" => "`choice` with its `name`", 4 }
+    heat { Heat = "heat" => "`chart` with `chart: \"heat\"`", 4 }
+    nav { Sidebar = "sidebar" => "`nav`", 4 }
+    plot { Plot = "plot" => "`chart` with `chart: \"plot\"`", 4 }
+    prose { Prose = "prose" => "`text` with the same `parts`", 4 }
+    steps { Steps = "steps" . "bars" => "a `section` of rows, each with its `bar`", 4 }
+}
+
+fit! { Screen, Modal, List, Row, Card, Form, Secret, Run, Button, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Message, Tool, Heat, Glance }

@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-use blocks::theme::{check_pack, default, Scheme, Theme};
+use blocks::theme::{check_pack, default, gate, Fills, Scheme, Theme};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -84,4 +84,66 @@ fn check_pack_refuses_a_broken_pack_with_each_reason() {
     assert!(check_pack(&broken, &given())
         .iter()
         .any(|m| m.starts_with("theme.json: EOF")));
+}
+
+fn examples() -> PathBuf {
+    root().join("examples")
+}
+
+fn entries(dir: &Path) -> Vec<(String, PathBuf)> {
+    let mut all: Vec<(String, PathBuf)> = std::fs::read_dir(dir)
+        .unwrap()
+        .map(|e| {
+            let e = e.unwrap();
+            (e.file_name().into_string().unwrap(), e.path())
+        })
+        .collect();
+    all.sort();
+    all
+}
+
+fn schemes() -> Vec<(String, Scheme)> {
+    entries(&examples().join("schemes"))
+        .into_iter()
+        .map(|(name, path)| {
+            let stem = name
+                .strip_suffix(".json")
+                .unwrap_or_else(|| panic!("{name} is not a .json scheme"));
+            let text = std::fs::read_to_string(&path).unwrap();
+            let s = serde_json::from_str(&text).unwrap_or_else(|e| panic!("{name}: {e}"));
+            (stem.to_owned(), s)
+        })
+        .collect()
+}
+
+#[test]
+fn every_example_scheme_parses_and_passes_the_gate() {
+    let all = schemes();
+    assert_eq!(all.len(), 26);
+    let misses: Vec<String> = all
+        .iter()
+        .flat_map(|(name, s)| {
+            gate(s, Fills::Tint)
+                .into_iter()
+                .map(move |m| format!("{name}: {}: {:.2} < {}", m.what, m.got, m.min))
+        })
+        .collect();
+    assert!(misses.is_empty(), "gate misses:\n{}", misses.join("\n"));
+}
+
+#[test]
+fn every_example_pack_passes_check_pack_on_the_example_schemes() {
+    let given = schemes();
+    let given: Vec<(&str, Scheme)> = given.iter().map(|(n, s)| (n.as_str(), s.clone())).collect();
+    let packs = entries(&examples().join("packs"));
+    let names: Vec<&str> = packs.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(names, ["bush", "farm", "garden", "kitchen"]);
+    for (name, dir) in &packs {
+        let files: Vec<(String, Vec<u8>)> = entries(dir)
+            .into_iter()
+            .map(|(n, p)| (n, std::fs::read(p).unwrap()))
+            .collect();
+        let files: Vec<(&str, &[u8])> = files.iter().map(|(n, b)| (n.as_str(), b.as_slice())).collect();
+        assert_eq!(check_pack(&files, &given), Vec::<String>::new(), "{name}");
+    }
 }

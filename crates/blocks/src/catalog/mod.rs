@@ -75,12 +75,13 @@ impl Default for Max {
 }
 
 fn has(kind: &str, field: &str) -> bool {
-    let sample = samples().into_iter().find(|(k, _)| *k == kind);
-    let Some(Value::Object(mut o)) = sample.and_then(|(_, b)| serde_json::to_value(b).ok()) else {
-        return false;
-    };
-    o.insert(field.into(), Value::Null);
-    Block::read(kind, Value::Object(o)).map_or(true, |b| b.more().is_none_or(|m| !m.contains_key(field)))
+    samples().into_iter().filter(|(k, _)| *k == kind).any(|(_, b)| {
+        let Ok(Value::Object(mut o)) = serde_json::to_value(b) else {
+            return false;
+        };
+        o.insert(field.into(), Value::Null);
+        Block::read(kind, Value::Object(o)).map_or(true, |b| b.more().is_none_or(|m| !m.contains_key(field)))
+    })
 }
 
 fn entry(kind: &str, allow: &Allow) -> Result<(), String> {

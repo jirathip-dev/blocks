@@ -5,6 +5,8 @@ Cargo.toml.orig
 LICENSE
 README.md
 src/*.rs
+src/dist/Inter-OFL.txt
+src/dist/InterVariable.woff2
 src/dist/blocks.css
 src/dist/blocks.js
 src/dist/import.js

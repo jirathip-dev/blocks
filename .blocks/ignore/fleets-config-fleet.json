@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "lint/dead-control",
+    "at": "screen#fleet-parrot/list~1/row#text",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "lint/dead-control",
+    "at": "screen#fleet-parrot/section~0/list~0/row~2",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "lint/dead-control",
+    "at": "screen#fleet-parrot/section~0/list~0/row~3",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "lint/dead-control",
+    "at": "screen#fleet-parrot/section~2/list~0/row~0",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "lint/dead-control",
+    "at": "screen#fleet-parrot/section~2/list~0/row~1",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "lint/dead-control",
+    "at": "screen#fleet-parrot/section~4/list~0/row~0",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "lint/dead-control",
+    "at": "screen#fleet-parrot/section~4/list~0/row~1",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "screen#fleet-parrot/button#rm-parrot",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  }
+]

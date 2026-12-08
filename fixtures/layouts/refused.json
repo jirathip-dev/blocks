@@ -1,4 +1,5 @@
 {
+  "bad-key": "root.slots.menu[0]: a key is a letter or digit after an optional mod+, not \"ctrl+k\"",
   "bad-screen": "root.slots.main[0]: a screen needs a source and a path under /screens/, not \"/home\"",
   "cycle": "root.slots.main[0].slots.main[0].slots.main[0].slots.main[0].slots.main[0].slots.main[0]: over 6 deep",
   "duplicate-id": "root.slots.main[1]: id \"x\" is taken",
@@ -6,6 +7,7 @@
   "newer-format": "format: this reader takes 1",
   "not-json": "not JSON",
   "root-not-nav": "root: not a nav",
+  "two-keys": "root.slots.menu[1]: a second node with a key \"mod+j\"",
   "unknown-config": "root.slots.main[0]: unknown config \"colour\"",
   "unknown-place": "root.slots.side[0]: unknown place \"colum\"",
   "unknown-slot": "root.slots.main[0]: unknown slot \"header\"",

@@ -10,7 +10,7 @@ extension Run {
             opened.formSymmetricDifference([on.id])
             return redraw()
         }
-        if block?.type == "prose", let at = block?.list("parts").firstIndex(where: Self.folded) {
+        if block?.type == "prose" || block?.type == "text", let at = block?.list("parts").firstIndex(where: Self.folded) {
             opened.formSymmetricDifference(["fold:\(on.id):\(at)"])
             return redraw()
         }

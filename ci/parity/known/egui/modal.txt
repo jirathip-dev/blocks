@@ -1,0 +1,7 @@
+cancel #492
+destructive #492
+done #492
+locale #492
+message #492
+ok #492
+variant #492

@@ -1,6 +1,6 @@
 import { hosts, walked } from "../gen/hooks.ts";
 import type { Block, Op } from "../gen/types.ts";
-import { grow as points } from "./kind/plot.ts";
+import { isPlotted, grow as points } from "./kind/plot.ts";
 import { isTerminal, paint } from "./kind/terminal.ts";
 import { grow } from "./kind/prose.ts";
 
@@ -49,11 +49,11 @@ function grows(root: Rec, op: Extract<Op, { op: "append" | "points" | "paint" }>
   if (!t) return false;
   if (op.op === "paint") return isTerminal(t) && paint(t, op);
   if (op.op === "append") {
-    const parts = t["type"] === "prose" && Array.isArray(t["parts"]) ? grow(t["parts"], op) : undefined;
+    const parts = (t["type"] === "text" || t["type"] === "prose") && Array.isArray(t["parts"]) ? grow(t["parts"], op) : undefined;
     if (parts) t["parts"] = parts;
     return parts !== undefined;
   }
-  const series = t["type"] === "plot" && Array.isArray(t["series"]) ? points(t["series"], op) : undefined;
+  const series = isPlotted(t) && Array.isArray(t["series"]) ? points(t["series"], op) : undefined;
   if (series) t["series"] = series;
   return series !== undefined;
 }

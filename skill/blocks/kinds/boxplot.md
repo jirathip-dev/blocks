@@ -1,6 +1,6 @@
 # `boxplot`
 
-A box plot: one upright box per category on a value axis with its label and unit; a tap picks a box.
+The chart kind's box plot under its older name: write `chart` with the word `box`.
 
 The Rust type `Boxplot`; in TS, `boxplot(fields: Boxplot)` from `web/src/gen/builders.ts`.
 

@@ -1,13 +1,20 @@
-# ADR: blocks — one typed schema and three renderers that drover, cooee and websites build on (#2)
+# ADR: blocks — one typed schema and three renderers that two server apps and websites build on (#2)
 
 ## Summary
 
 Decision: one Rust crate is the source for blocks, ops, the stream, layout and theme; the schema, TS and Swift types
 are generated. Three renderers draw them: live HTML, SwiftUI, and static HTML for websites, which the live one takes
 over. Every block carries a fallback; apps add kinds, styles, local behaviours and islands; all of it runs headless.
-Slices: 16 in blocks (blocks#4, #5, #6 kept; 13 to file), then 7 drover and 7 cooee issues; desktop and wasm later.
+Slices: 16 in blocks (blocks#4, #5, #6 kept; 13 to file), then 7 issues in the queue app (a server app with a
+phone page) and 7 in the chat app (a server with a native SwiftUI client); desktop and wasm later.
 Open questions: the plan fills about 9,900 of the 10,000 lines, so what waits if it runs over; Playwright and esbuild
-as dev tools; where cooee embeds the HTML renderer; drover's art onto swag's shared packs.
+as dev tools; where the chat app embeds the HTML renderer; the queue app's art onto the theme repo's shared packs.
+
+## Note, 2026-12-07
+
+The chat app's web client is gone, so the parts about the chat app embedding the HTML renderer (open question 3,
+the bundle the chat app embeds, slice C6) no longer apply; C6 is dropped in `migration.md`. The HTML renderer's
+consumers are the queue app's phone page, the blocks site and the bench. The text below stays as the record.
 
 ## Status
 
@@ -18,22 +25,23 @@ Behind the rest: q2047, q2048, q2049, q2051, q2053, q2056. Read `usage.md` first
 
 ## Question
 
-drover and cooee draw the same JSON blocks from two code bases that have drifted. What is the shape of the one repo
-both depend on, so that a block, an op, a layout rule or a scheme is defined once, every renderer is held to it by
-the compiler and by headless tests, an app can add blocks, styles and behaviour of its own, a website can be built
-from the same blocks, and an older app keeps working against a newer server?
+Two apps, the queue app (a server with a phone web page) and the chat app (a server with a native SwiftUI client),
+draw the same JSON blocks from two code bases that have drifted. What is the shape of the one repo both depend on,
+so that a block, an op, a layout rule or a scheme is defined once, every renderer is held to it by the compiler and
+by headless tests, an app can add blocks, styles and behaviour of its own, a website can be built from the same
+blocks, and an older app keeps working against a newer server?
 
 ## What has drifted
 
-| What | drover | cooee |
+| What | queue app | chat app |
 |---|---|---|
-| block kinds drawn | 15 on the page, plus its own `scene`; nothing for `diagram`, which its server sends, nor for `config`, `secret`, `web`, `diff`, `editor` | the schema's 21; nothing for `composer`, which drover sends |
+| block kinds drawn | 15 on the page, plus its own `scene`; nothing for `diagram`, which its server sends, nor for `config`, `secret`, `web`, `diff`, `editor` | the schema's 21; nothing for `composer`, which the queue app sends |
 | `scene` | `{ weather, repos }` (the Herd) | `{ label, lanes }`, in the schema: one name, two shapes |
 | ops read | `merge`, `replace`, `remove`, `insert` with `before`, `screen`, `badge` | the same, plus `dot` and `insert` with `after` |
 | a kind it does not know | draws its children | draws nothing |
 | schemes | 10 files | 12 files; the 10 shared have the same tokens (`paper` too), 8 of their labels differ |
-| the scheme gate | TS, in the page | Rust, in the server; a third copy in swag |
-| theme packs | swag `legacy-board/` at `68c01f0` | swag `packs/` at `26b0b2c`: another `theme.json` contract |
+| the scheme gate | TS, in the page | Rust, in the server; a third copy in the theme repo |
+| theme packs | the theme repo's `legacy-board/` at `68c01f0` | its `packs/` at `26b0b2c`: another `theme.json` contract |
 | layout | a places list inlined in the page | `layout.json`, its rules written twice (Swift and Rust) |
 | the schema | none; blocks are `json!` in the builders | hand-written, 40 definitions |
 | headless | `webview.mjs` on Playwright's WebKit: PNG and numbers | `ImageRenderer` frames: PNG only |
@@ -52,8 +60,8 @@ kinds (chosen).** A change to a block is one PR here that cannot merge until eve
 **C. Three repos: types, web, Swift.** Rejected: a new kind would be three PRs and an app would hold three pins that
 can disagree.
 
-**D. HTML from the server instead of JSON blocks.** Rejected in screen-hub's ADR already: cooee draws natively. The
-static renderer of part 11 is not this: it writes the first paint of a page from the same blocks.
+**D. HTML from the server instead of JSON blocks.** Rejected in the earlier screen prototype's ADR already: the chat
+app draws natively. The static renderer of part 11 is not this: it writes the first paint of a page from the same blocks.
 
 **E. Adopt DivKit, Adaptive Cards, LiveView or Hyperview.** Not evaluated: q2065, build blocks as decided.
 
@@ -62,15 +70,15 @@ static renderer of part 11 is not this: it writes the first paint of a page from
 Option A, in sixteen parts. `shapes.md` has the data, `renderers.md` what every renderer must do.
 
 1. **One crate, layered.** `blocks` holds the modules `expr`, `kind`, `built`, `wire`, `diff`, `patch`, `shelf`,
-   `mirror` (drover #1318's shapes), `behave`, `tree`, `site`, `layout`, `theme`, `web` and `codegen`. Their order is
-   `.drover/arch.toml` layers, not separate crates: one dependency line and one version in an app. An app links serde
-   and serde_json through it and nothing else.
+   `mirror` (the shapes of the queue app's stream issue), `behave`, `tree`, `site`, `layout`, `theme`, `web` and
+   `codegen`. Their order is `arch.toml` layers, not separate crates: one dependency line and one version in an app.
+   An app links serde and serde_json through it and nothing else.
 
-2. **One superset schema.** The 21 kinds of cooee's schema, drover's `composer`, the four content kinds (`prose`,
-   `hero`, `media`, `nav`) and `island`: 27. Every field either app sends, every op either app reads (`dot`, `insert`
-   with `after`, #1318's `move`). The wire stays as both apps send it: an object with a `type`. Two corrections:
-   `scene` is the schema's lane scene and drover's Herd block becomes its own kind `herd`; `header-strip`,
-   `chat-cards` and `menu-row` are places in the layout, not blocks.
+2. **One superset schema.** The 21 kinds of the chat app's schema, the queue app's `composer`, the four content kinds
+   (`prose`, `hero`, `media`, `nav`) and `island`: 27. Every field either app sends, every op either app reads
+   (`dot`, `insert` with `after`, the stream issue's `move`). The wire stays as both apps send it: an object with a
+   `type`. Two corrections: `scene` is the schema's lane scene and the queue app's Herd block becomes its own kind
+   `herd`; `header-strip`, `chat-cards` and `menu-row` are places in the layout, not blocks.
 
 3. **An app's own kinds are registered by name.** Any `type` that is not a core kind is an app kind. The app names
    its kinds in its server's fault check, its page's `mount` and its Swift `appBlocks`. A core kind's name there is
@@ -94,25 +102,27 @@ Option A, in sixteen parts. `shapes.md` has the data, `renderers.md` what every 
    CI's arch-check fails a PR where any is stale. Every renderer switches over the generated `Kind` exhaustively, so
    a core kind without a view does not build: it is written as a view or as `gap(<issue>)`, which draws the fallback.
 
-6. **Layout: cooee's `layout.json`, with the app's part as a contract.** The types, the rules (`check`), the merge
-   of a plugin's places and the per-size resolve move here. This repo knows one component, `nav`; an app declares
-   the rest and its locked screens in a `Contract`, and draws them. drover's places list becomes its `layout.json`.
+6. **Layout: the chat app's `layout.json`, with the app's part as a contract.** The types, the rules (`check`), the
+   merge of a plugin's places and the per-size resolve move here. This repo knows one component, `nav`; an app
+   declares the rest and its locked screens in a `Contract`, and draws them. The queue app's places list becomes its
+   `layout.json`.
 
-7. **Theme: rules here, looks in swag.** `Scheme` (19 colours) and `Style` (type, spacing, radius, motion,
+7. **Theme: rules here, looks in the theme repo.** `Scheme` (19 colours) and `Style` (type, spacing, radius, motion,
    surface) are the tokens an app sets. The contrast gate is Rust only: a server serves only what passed. blocks
    holds the rules (the token shapes, the gate, the pack format and `check_pack`, `css`) and one neutral default
-   pair of its own (q2118, q2119); every named scheme and every pack lives in swag's crate, and an app pins both
-   (q2115). `check_pack` takes the schemes a pack may name. A renderer reads art through a `Theme` port, so
-   drover's page can keep its `legacy-board/` art until the owner moves it.
+   pair of its own (q2118, q2119); every named scheme and every pack lives in the theme repo's crate, and an app
+   pins both (q2115). `check_pack` takes the schemes a pack may name. A renderer reads art through a `Theme` port,
+   so the queue app's page can keep its `legacy-board/` art until the owner moves it.
 
-8. **The live renderers move as they are, then get typed.** HTML: drover's `blocks.ts` becomes `render/<kind>.ts`,
-   the generic parts of `main.ts` become `shell.ts`, `ops.ts` goes (#1318's patcher replaces it). SwiftUI: cooee's
-   `JSONValue` and `LiveScreen` become `Blocks`; its generic `Block*.swift`, `SlotView`, `Look` and `Palette` become
-   `BlocksUI`. A move changes no drawing code; the app's goldens and frames prove it. Typed reads come last.
+8. **The live renderers move as they are, then get typed.** HTML: the queue app's `blocks.ts` becomes
+   `render/<kind>.ts`, the generic parts of `main.ts` become `shell.ts`, `ops.ts` goes (the stream issue's patcher
+   replaces it). SwiftUI: the chat app's `JSONValue` and `LiveScreen` become `Blocks`; its generic `Block*.swift`,
+   `SlotView`, `Look` and `Palette` become `BlocksUI`. A move changes no drawing code; the app's goldens and frames
+   prove it. Typed reads come last.
 
 9. **Consumption: one commit per app, in every manifest.** Cargo `rev`, npm `#sha`, SwiftPM `revision`, and a test
-   in the app that they agree. drover bundles the TS source with its own esbuild. cooee has no Node, so this repo
-   commits the built bundle and the crate exposes it as two strings.
+   in the app that they agree. The queue app bundles the TS source with its own esbuild. The chat app has no Node, so
+   this repo commits the built bundle and the crate exposes it as two strings.
 
 10. **Wire format (q2063).** The typed Rust values are the source and JSON is the default. A media type names the
     format and the version, `application/vnd.blocks+json;v=1`, and the crate's `Format` reads and writes through it,
@@ -124,8 +134,8 @@ Option A, in sixteen parts. `shapes.md` has the data, `renderers.md` what every 
     that works with no JS: a tap is an `<a href>`, an action is a `<form method="post">`, the theme is CSS variables
     in the head, and the head carries the title, description and link-preview tags. Four content kinds: `prose` (a
     typed tree, not a markdown string), `hero`, `media`, `nav`. The static markup is the live renderer's markup,
-    held equal per kind by a generated fixture, so `mount` adopts the page without redrawing it: no flash. drover's
-    `no Rust HTML` rule (#269) is about drover's page shell and does not apply here.
+    held equal per kind by a generated fixture, so `mount` adopts the page without redrawing it: no flash. The queue
+    app's `no Rust HTML` rule is about its own page shell and does not apply here.
 
 12. **Styling: tokens, then hooks (q2061).** An app sets tokens, and may add its own CSS and SwiftUI modifiers per
     kind. Web: every block root has `class="b b-<kind>"`, `data-block`, `data-id`, `data-variant` and `data-tone`,
@@ -161,20 +171,20 @@ Option A, in sixteen parts. `shapes.md` has the data, `renderers.md` what every 
 | `web/lint.mjs` and its fixtures | unchanged; `eval` and `new Function` stay banned, which is why behaviours are data |
 | comment policy `strict` | unchanged; the moved Swift loses its doc blocks beyond one line |
 | deps gate, `cargo deny` | no new crate. Dev tools only: esbuild and Playwright (open question 2) |
-| perf budgets (`tests/perf.rs`) | the numbers stay: diff and apply a 200-row screen in 150 µs each, a 500 KB screen serialized in 3 ms and parsed in 5 ms, now with fallbacks written. New: `site::page` of the 500 KB screen, `behave::view` of a 200-row screen, `layout::check`, `gate`; in WebKit, first paint of the 200-row screen under 300 ms warm (drover #337's number) |
+| perf budgets (`tests/perf.rs`) | the numbers stay: diff and apply a 200-row screen in 150 µs each, a 500 KB screen serialized in 3 ms and parsed in 5 ms, now with fallbacks written. New: `site::page` of the 500 KB screen, `behave::view` of a 200-row screen, `layout::check`, `gate`; in WebKit, first paint of the 200-row screen under 300 ms warm (the queue app's number) |
 | soak | `Shelf`: memory flat over 200,000 frames and 400 reconnects |
 | sim (`just sim`, nightly) | `apply(a, ops(a, b)) == b` on random screens; `Shelf` with `Mirror` under dropped, doubled and reordered frames; random expressions never panic |
 | arch-check | the layers in `boundaries.md`, the bans and the generated list below |
 | line cap (blocks#7) | 10,000 non-test, non-generated lines; `migration.md` budgets each slice |
 | Swift | `swift test` on macOS from the root manifest; Swift 6 mode, warnings as errors |
 
-## Fit with drover #1318
+## Fit with the queue app's stream issue
 
 Its B1 and B2 are this plan's first two issues, with their shapes as written there: `Built`, `Fault`, `Op` with
 `move`, `Frame`, `Hello`, `Sync`, `Shelf`, `Mirror`, `wire::old`, `stream.ts`, `patch.ts`. This ADR adds to them and
 changes four lines: `Built::check` takes the app's kinds; `Op` gains `after` on `insert` and `Unknown`; the three
 places leave `Block`; the client names its version when it opens the stream. Its folder `ts/` is `web/` here.
-drover's slices 1 to 7 of #1318 need nothing else from this plan and stay first in drover's order.
+The queue app's slices 1 to 7 of that issue need nothing else from this plan and stay first in its order.
 
 ## Smaller choices
 
@@ -190,26 +200,27 @@ drover's slices 1 to 7 of #1318 need nothing else from this plan and stay first 
 - **Scripted input is by block id.** In WebKit a step is a real event on the element; in SwiftUI it calls the
   handler the block registered. The steps and the tree are the same shape in both.
 - **A commit, not a tag, in every manifest.** Tags mark releases; the compat job reads them, no manifest does.
-- **The gate only in Rust; the schemes and packs in swag, not copied here (q2115); two layout readers (Rust and
+- **The gate only in Rust; the schemes and packs in the theme repo, not copied here (q2115); two layout readers (Rust and
   Swift).**
 
 ## Consequences
 
 - A new core kind is one PR with five new files and no edited list (`usage.md`); two such PRs do not conflict.
 - A wire change is a PR here, then a pin PR in each app. That is the price of one definition.
-- drover's page takes the renderer and the shell from the package: about 1,200 lines of `web/src` go.
-- cooee loses about 3,600 lines of Swift and about 900 of Rust; its hand-written schema becomes the generated one.
+- The queue app's page takes the renderer and the shell from the package: about 1,200 lines of `web/src` go.
+- The chat app loses about 3,600 lines of Swift and about 900 of Rust; its hand-written schema becomes the generated one.
 - This repo reaches about 3,800 lines of Rust, 2,100 of TS and 4,000 of Swift: 9,900 of the cap's 10,000. The
   estimate is good to one part in ten, so the cap will bind (open question 1).
 - A block's title travels twice where it has a fallback. Screens grow by a few percent; rows do not.
 - A breaking change costs a down-converter (`wire::prev`) that lives for one version.
 - The static and the live HTML can never differ silently, at the price of writing each kind's markup twice.
 - An island is as trusted as the app that ships it: blocks gives it props and takes named events, nothing more.
-- `BlocksUI` needs iOS 26, macOS 26 and Swift tools 6.2, as cooee's package does; blocks#1's manifest says 5.9.
-- cooee's trust rule moves with the card view: the poster comes from the caller, never from JSON.
-- The 8 scheme labels that differ are settled in blocks#6's ask; recommended: cooee's shorter text. No colour changes.
-- Not decided here, on purpose: any new app block, what a screen shows, cooee's own stream routes, which website is
-  built first (the static renderer is gated on a fixture site until one exists).
+- `BlocksUI` needs iOS 26, macOS 26 and Swift tools 6.2, as the chat app's package does; blocks#1's manifest says 5.9.
+- The chat app's trust rule moves with the card view: the poster comes from the caller, never from JSON.
+- The 8 scheme labels that differ are settled in blocks#6's ask; recommended: the chat app's shorter text.
+  No colour changes.
+- Not decided here, on purpose: any new app block, what a screen shows, the chat app's own stream routes, which website
+  is built first (the static renderer is gated on a fixture site until one exists).
 
 ## Open questions
 
@@ -218,14 +229,14 @@ drover's slices 1 to 7 of #1318 need nothing else from this plan and stay first 
    about 250 lines, do not fit. Recommended: build in the listed order and let those six keep drawing their
    fallback on the web, where no page shows them today. No raise is asked now; if the estimate runs over, a lane
    trims first and asks only when its own PR would cross the cap. The other choice is a raise to 10,500 at B14.
-2. **Dev tools.** esbuild builds the bundle cooee embeds; Playwright's WebKit runs the HTML harness. Recommended:
-   both as dev dependencies at drover's pinned versions (0.28.2, 1.63.0). Nothing an app links.
-3. **Where does cooee embed the HTML renderer (q2047)?** The bundle is built either way (B6). Recommended: file C6
+2. **Dev tools.** esbuild builds the bundle the chat app embeds; Playwright's WebKit runs the HTML harness.
+   Recommended: both as dev dependencies at the queue app's pinned versions (0.28.2, 1.63.0). Nothing an app links.
+3. **Where does the chat app embed the HTML renderer (q2047)?** The bundle is built either way (B6). Recommended: file C6
    when the owner names the surface; nothing else waits for it.
-4. **drover's art.** drover's page draws swag's `legacy-board/` packs; the shared `Theme` reads `packs/`.
-   Recommended: drover keeps its art through the port now; moving is its last issue (D6), with a design stage.
+4. **The queue app's art.** Its page draws the theme repo's `legacy-board/` packs; the shared `Theme` reads `packs/`.
+   Recommended: the queue app keeps its art through the port now; moving is its last issue (D6), with a design stage.
 
-## `.drover/arch.toml` lines
+## `arch.toml` lines
 
 The central lists are folders from the first slice, so no list is ever hand-merged. Each slice adds its lines in
 the PR that creates the files.
@@ -249,9 +260,9 @@ dir = "fixtures/behave"
 glob = "*.json"
 
 [[ban]]
-pattern = "cooee"
+pattern = "<the chat app's name>"
 paths = ["Cargo.toml", "crates/*/Cargo.toml", "crates/*/src/**", "web/src/**", "web/shot/**", "swift/Sources/**"]
-reason = "cooee depends on blocks, never the other way: no cooee import, type or name here"
+reason = "the chat app depends on blocks, never the other way: no import, type or name of it here"
 comments = true
 ignore_case = true
 
@@ -328,6 +339,6 @@ Docs and CI are one file per area: `docs/{schema,layout,theme,html,swift,site,be
 B2 moves the `web` job out of `ci.yml` into `.github/workflows/web.yml`, beside `swift.yml` and `sim.yml`, and B13
 adds `compat.yml`.
 
-In drover and cooee the old lists are deleted by the issues in `migration.md`, not frozen: drover's `R` map in
-`web/src/blocks.ts` (D2) and cooee's `BlockNode` switch in `Blocks.swift` (C4). D4 and C1 add the `json!` ban to
+In the two apps the old lists are deleted by the issues in `migration.md`, not frozen: the queue app's `R` map in
+`web/src/blocks.ts` (D2) and the chat app's `BlockNode` switch in `Blocks.swift` (C4). D4 and C1 add the `json!` ban to
 their builders' paths.

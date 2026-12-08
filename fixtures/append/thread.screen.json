@@ -11,10 +11,10 @@
           "type": "message",
           "id": "t5",
           "role": "system",
-          "name": "drover",
+          "name": "relay",
           "blocks": [
             {
-              "type": "prose",
+              "type": "text",
               "id": "t5-a",
               "parts": [
                 {
@@ -37,7 +37,7 @@
           "avatar": "/media/sample.svg",
           "blocks": [
             {
-              "type": "prose",
+              "type": "text",
               "id": "t6-a",
               "parts": [
                 {
@@ -81,7 +81,7 @@
           "name": "Scout",
           "blocks": [
             {
-              "type": "prose",
+              "type": "text",
               "id": "t7-a",
               "parts": [
                 {
@@ -103,7 +103,7 @@
               "body": "use std::fmt;\n\nuse serde::Serialize;"
             },
             {
-              "type": "prose",
+              "type": "text",
               "id": "t7-c",
               "parts": [
                 {

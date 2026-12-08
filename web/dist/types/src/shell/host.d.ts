@@ -10,6 +10,7 @@ export type Own = {
     store: Store;
     apps?: AppBlocks | undefined;
     file?: OnFile | undefined;
+    menu?: Ctx["menu"];
 };
 export type Screen = {
     screen: () => string;

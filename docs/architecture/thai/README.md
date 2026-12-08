@@ -48,7 +48,7 @@ ones, and a word longer than its line.
 
 - blocks `staging` at `3fe5208`: `crates/blocks-desktop/src/` (`draw/text.rs`, `prose.rs`, `row.rs`, `card.rs`,
   `message.rs`, `tool.rs`, `composer.rs`, `fallback.rs`, `look.rs`, `lib.rs`), `crates/blocks-desk/` (`lib.rs`,
-  `raster.rs`, the tests and the Thai sample), `.drover/arch.toml`, `deny.toml`, `docs/deps.md`,
+  `raster.rs`, the tests and the Thai sample), `arch.toml`, `deny.toml`, `docs/deps.md`,
   `scripts/deps-gate.sh`, `.github/workflows/desktop.yml`, `docs/architecture/gpui/` (the spike's Thai probe).
 - `docs/architecture/rtl/` on `issue-304` (`39d2519`), the right-to-left ADR this builds on. It is in review, not
   approved, so `design.md` gives both orders.

@@ -1,0 +1,15 @@
+{
+  "type": "choice",
+  "id": "ask",
+  "action": "answer",
+  "question": "למזג את זה?",
+  "options": [
+    {
+      "value": "yes",
+      "label": "כן"
+    }
+  ],
+  "other": {
+    "placeholder": "אחר…"
+  }
+}

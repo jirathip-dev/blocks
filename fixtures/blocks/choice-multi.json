@@ -1,0 +1,25 @@
+{
+  "type": "choice",
+  "id": "multi",
+  "name": "runs",
+  "multi": true,
+  "action": "filter",
+  "selected": [
+    "lint",
+    "test"
+  ],
+  "options": [
+    {
+      "value": "lint",
+      "label": "lint"
+    },
+    {
+      "value": "test",
+      "label": "test"
+    },
+    {
+      "value": "bench",
+      "label": "bench"
+    }
+  ]
+}

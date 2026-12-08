@@ -1,7 +1,7 @@
 use serde_json::{Map, Value};
 
 use super::fallback;
-use crate::site::write::{get, W};
+use crate::site::write::{fields, get, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let Some(title) = get(b, "title").filter(|t| !t.is_empty()) else {
@@ -26,5 +26,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.text(glyph);
     w.close("i");
     w.el("span", "tsx", title);
+    if let Some(u) = b.get("undo") {
+        let label = get(u, "label").filter(|l| !l.is_empty()).unwrap_or("undo");
+        w.submit(label, "", b.get("id"), get(u, "action").unwrap_or(""), &fields(&[u.get("values")]), &[]);
+    }
     w.close("div");
 }

@@ -188,7 +188,7 @@ pub struct KeyState {
     pub gone: Option<u16>,
 }
 
-/// A frame of the old per-screen stream, `{"seq", "ops"}`, as cooee reads it today.
+/// A frame of the old per-screen stream, `{"seq", "ops"}`, as older clients read it today.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct OldFrame {
@@ -211,7 +211,7 @@ pub fn old(ops: Vec<Op>, new: &Block) -> Vec<Op> {
             },
             Op::Move { .. } => {}
             Op::Append { id, .. } => match new.get(&id) {
-                Some(Block::Prose(p)) => match serde_json::to_value(&p.parts) {
+                Some(Block::Text(p) | Block::Prose(p)) if p.parts.is_some() => match serde_json::to_value(&p.parts) {
                     Ok(parts) => out.push(Op::Merge {
                         id,
                         fields: Fields::from_iter([("parts".into(), parts)]),
@@ -221,8 +221,8 @@ pub fn old(ops: Vec<Op>, new: &Block) -> Vec<Op> {
                 _ => return vec![Op::Screen { screen: new.clone() }],
             },
             Op::Points { id, .. } if !plots.insert(id.clone()) => {}
-            Op::Points { id, .. } => match new.get(&id) {
-                Some(Block::Plot(p)) => match serde_json::to_value(&p.series) {
+            Op::Points { id, .. } => match new.get(&id).and_then(Block::plot) {
+                Some(p) => match serde_json::to_value(&p.series) {
                     Ok(series) => out.push(Op::Merge {
                         id,
                         fields: Fields::from_iter([("series".into(), series)]),
@@ -386,7 +386,7 @@ impl MediaType {
         )
     }
 
-    /// `value` in this format and version: one version behind, an answer's toast is its plain text.
+    /// `value` in this format and version: one version behind, each block under its name at that version.
     pub fn write<T: Serialize>(&self, value: &T) -> Result<Vec<u8>, Broken> {
         if self.v >= SCHEMA_VERSION {
             return match self.format {
@@ -394,10 +394,7 @@ impl MediaType {
             };
         }
         let mut v = serde_json::to_value(value)?;
-        if let Some(t) = v.get_mut("toast").filter(|t| t.is_object()) {
-            let text = t.get("title").and_then(Value::as_str).filter(|s| !s.is_empty());
-            *t = Value::from(text.unwrap_or("Done"));
-        }
+        before(&mut v);
         match self.format {
             Format::Json => Ok(serde_json::to_vec(&v)?),
         }
@@ -408,6 +405,17 @@ impl MediaType {
         match self.format {
             Format::Json => Ok(serde_json::from_slice(bytes)?),
         }
+    }
+}
+
+fn before(v: &mut Value) {
+    match v {
+        Value::Object(o) => {
+            Block::before(o);
+            o.values_mut().for_each(before);
+        }
+        Value::Array(l) => l.iter_mut().for_each(before),
+        _ => {}
     }
 }
 

@@ -14,7 +14,7 @@ Open questions: one: the part carries no "on" flag, since a part wears a finish 
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: an app's registration, three styles, a kind, a finish file, a test, the docs page |
-| `adr.md` | the question, where it stands, the options, the decision in seven parts, consequences, the open question, the `.drover/arch.toml` lines |
+| `adr.md` | the question, where it stands, the options, the decision in seven parts, consequences, the open question, the `arch.toml` lines |
 | `shapes.md` | `FinishStyle`, `FinishPart`, what each finish fills in, the files |
 | `boundaries.md` | which module may call which and what enforces it; two statecharts (a part's drawing, one press) |
 
@@ -27,7 +27,7 @@ Open questions: one: the part carries no "on" flag, since a part wears a finish 
 | every finish, the label roles included | all 15: `surface`, `tint`, `button`, `mark` and the eleven labels; a label's style gets its text, size and weight, so a look can set its own face |
 | Blocks knows no shader | the style is the app's view code; Blocks hands it the part's content and what it knows of the part |
 | with no style, every snapshot is unchanged | the plain path is today's code, and the buttons keep the plain button style; the existing snapshot gates run with no style |
-| the shape Sendmeter sketched | kept, with three changes: `isOn` is left out (the open question), `tint` is added (a button's or a card's own colour), and a label's `text`, `size` and `weight` are added |
+| the shape the native app sketched | kept, with three changes: `isOn` is left out (the open question), `tint` is added (a button's or a card's own colour), and a label's `text`, `size` and `weight` are added |
 
 ## The slices, in order, one PR
 

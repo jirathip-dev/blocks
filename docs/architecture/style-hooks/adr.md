@@ -103,7 +103,7 @@ D. Eight parts.
    | an `as-` class is a real finish | `just gen` fails on an unknown one in the site's HTML; `web/lint.mjs` on one in `web/src/css` |
    | every renderer tags the same parts of a kind | the site's HTML gives `fixtures/look/worn.json` (generated); the live HTML and React by the same-markup tests; SwiftUI by `blocks-snap`'s report against that file |
    | a style value changes the parts it names, on each renderer | the measured look check's new fact, `look: <axis> <value> changes no <finish>`, with a forced defect, as its other facts have |
-   | no kind reads a style value | `.drover/arch.toml` bans: `look.style` outside `Finish/`; `gen/schemes` in the web views |
+   | no kind reads a style value | `arch.toml` bans: `look.style` outside `Finish/`; `gen/schemes` in the web views |
    | an app's CSS names only real hooks | guard `css/private-selector`: `.as-` joins `.b-`, same rule id, its fixture gains a line |
 
    Where a renderer differs, the difference is one line in `ci/tokens/finishes.txt`, a baseline that only shrinks,
@@ -152,9 +152,9 @@ Both answered yes by the owner (2026-11-24).
 - `web/src/css/look/tiles.css`: its list becomes `web/src/css/look/surface.css`, inside the collected `web/src/css`.
 - No new shared list: `worn.json` is generated, and the gap baseline is deleted from, never added to.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
-S1, with the axis folder. `.drover/arch-baseline.txt`'s `arch.toml` line rises by what each slice adds.
+S1, with the axis folder. `arch-baseline.txt`'s `arch.toml` line rises by what each slice adds.
 
 ```toml
 generated = ["crates/blocks/src/theme/axis/mod.rs"]   # appended to the list

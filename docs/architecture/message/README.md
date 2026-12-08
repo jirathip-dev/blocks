@@ -14,7 +14,7 @@ Open questions: (1) one cap raise for them (292 lines left)? (2) the op and the 
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: a thread screen, a reply that streams, a client, a TS app, the test |
-| `adr.md` | the question, what exists, the options with their measured cost, the decision in ten parts, consequences, the guard rules, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what exists, the options with their measured cost, the decision in ten parts, consequences, the guard rules, hot files, the `arch.toml` lines |
 | `shapes.md` | the two kinds, the attachment, the op and its three rules, what `diff` writes, the JSON, hooks and roles, fixtures |
 | `boundaries.md` | which module may call which, what every renderer does, three statecharts |
 | `measured.md` | the wire, the crate and WebKit, measured on a long reply; what was not measured |
@@ -31,7 +31,7 @@ Open questions: (1) one cap raise for them (292 lines left)? (2) the op and the 
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 41,208 of 41,500 today (`drover cap blocks`).
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 41,208 of 41,500 today (the build orchestrator's cap count).
 
 | | Slice | Builds | Needs the design | Counted | After |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ At 1440 and 390, light and dark, on the default look:
 
 ## Open questions
 
-1. **The cap.** 292 lines are left and the five slices need about 1,320. One raise sized by `drover cap blocks`
+1. **The cap.** 292 lines are left and the five slices need about 1,320. One raise sized by the cap count
    when M1 starts, with margin (recommended), or say which slice waits.
 2. **Two issues ahead of this one.** M1 and M2 have no look, so they can be built and reviewed while the design
    is drawn, and #296 then holds M3 to M5 with its AC as written (recommended). Or all five in #296's one PR.
@@ -77,7 +77,7 @@ At 1440 and 390, light and dark, on the default look:
   `patch.rs`, `diff.rs`, `shelf.rs`, `mirror.rs`, `built.rs`, `tree.rs`, the guard's rules, `site/md.rs` and
   `site/kind/prose.rs`; `web/src/patch.ts`, `stream.ts`, `render/` (`block.ts`, `prose.ts`, `text.ts`,
   `composer.ts`, `images.ts`), `web/react/src/view.ts` and `block.ts`; `Apply.swift`, `BlocksView.swift`, the Swift
-  prose view; `blocks-desktop`'s `stage.rs` and `draw.rs`; `docs/schema/`, `.drover/arch.toml`, `scripts/compat.sh`.
+  prose view; `blocks-desktop`'s `stage.rs` and `draw.rs`; `docs/schema/`, `arch.toml`, `scripts/compat.sh`.
 - `docs/architecture/blocks/renderers.md` (the renderer contract) and the hotspots ADR.
 
 The wire, the crate and the HTML drawing were measured (`measured.md`). The line counts are estimates from the

@@ -2,7 +2,7 @@
   "kind": "plot",
   "id": "target",
   "variant": null,
-  "drawn": "fallback",
+  "drawn": "native",
   "role": "figure",
   "name": "Set 3",
   "children": []

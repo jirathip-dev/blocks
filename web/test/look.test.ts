@@ -77,7 +77,7 @@ async function open({ own = "", motion = "no-preference" } = {}) {
     page.evaluate(async ([l, s]) => {
       window.answers.push({ keys: [{ k: `/screens/${s.id}`, rev: 1, screen: s }] });
       window.shell ??= window.B.mount({ root: document.getElementById("root"), layout: l, url: (src, p) => `${src}${p}`, store: { get: () => null, put: () => {} } });
-      window.emit("hello", { v: 1, sid: "s1", epoch: `e${Math.random()}`, keys: 16 });
+      window.emit("hello", { v: 2, sid: "s1", epoch: `e${Math.random()}`, keys: 16 });
       return window.settled();
     }, [layout, screen]);
   return { page, load, close: () => ctx.close() };

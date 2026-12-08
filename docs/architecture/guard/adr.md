@@ -6,15 +6,16 @@ Decision: all rules and verdicts live in the Rust crate. One new command lints a
 files, has the existing harnesses draw them at 390 and only measure, and fails only on new findings in changed files,
 against a per-screen baseline that can only shrink. Every finding carries its fix.
 Slices: nine in blocks (codegen folder, lint, command and ratchet, render at 390, skill, SwiftUI, explore, kind
-folders, new-kind scaffold), then drover's hook and one adopting issue each in drover, cooee and the client app.
-Open questions: the line cap (about +2,400 lines); cooee's render per UI PR or nightly; kind folders now or later.
+folders, new-kind scaffold), then the build orchestrator's hook and one adopting issue each in the queue app, the
+chat app and the client app.
+Open questions: the line cap (about +2,400 lines); the chat app's render per UI PR or nightly; kind folders now or later.
 
 ## The question
 
 Agents keep hand-drawing UI and screens overflow on the phone. blocks checks only its own fixtures:
 `blocks-shot --check` (inside the width, over no sibling) and `Built::check` (unknown kinds, fields, shapes). How
-does blocks give drover, cooee and the client app one guard for their own screens that is cheap in CI, runs before a lane
-ends its turn, and does not fail an app for the debt it already has?
+does blocks give the queue app, the chat app and the client app one guard for their own screens that is cheap
+in CI, runs before a lane ends its turn, and does not fail an app for the debt it already has?
 
 ## What exists, and what it lacks
 
@@ -26,8 +27,8 @@ ends its turn, and does not fail an app for the debt it already has?
 | `fixtures/screens/`: 42 goldens of two apps, kept here | the same in each app, per screen and seed |
 | one harness launch per fixture in `web/test/shot.test.ts` (27 WebKit launches) | one launch for many screens |
 
-Three apps of three shapes: drover (Rust and TS), cooee (Rust and Swift, no Node), the client app (TS, with a Rust
-toolchain). Rust is the one runtime all three have.
+Three apps of three shapes: the queue app (Rust and TS), the chat app (Rust and Swift, no Node), the client app
+(TS, with a Rust toolchain). Rust is the one runtime all three have.
 
 ## The options
 
@@ -35,7 +36,7 @@ toolchain). Rust is the one runtime all three have.
 |---|---|---|---|
 | Where rules and verdicts live | (a) in each harness, TS and Swift; (b) in the crate, the harnesses only measure | b | one rule table, one fix text, one ratchet; a harness cannot emit a finding without a fix because it has no finding type. The repo already works this way: Rust is the source |
 | What is linted | (a) the builders' source; (b) screens as JSON fixtures the builders write from seeded data | b | a screen is data; one reader for Rust and TS apps; a fixture is a file, so "changed files" is `git diff` |
-| The command | (a) grow `blocks-shot` (Node): cooee has no Node; (b) a release binary per commit: apps pin commits, not tags, so a new release line to run and trust; (c) a Rust crate with `pub fn main`, run by a three-line bin in the app at the same pin | c | no install step, the app's own cache, one pin, the pin test already covers it |
+| The command | (a) grow `blocks-shot` (Node): the chat app has no Node; (b) a release binary per commit: apps pin commits, not tags, so a new release line to run and trust; (c) a Rust crate with `pub fn main`, run by a three-line bin in the app at the same pin | c | no install step, the app's own cache, one pin, the pin test already covers it |
 | The baseline | (a) one count per rule: any new finding hides behind a fixed one; (b) one file of entries: every PR edits it; (c) one file of entries per fixture | c | a PR edits only the baseline of the screen it touches; a merge conflict there means the fixture conflicts too |
 | Explore | (a) a random monkey in the browser: needs a server, WebKit decides, hard to replay; (b) the crate walks its own model of the screen and the harness replays the steps | b | seeded and replayable by construction; the shrinker and the lint run with no browser; SwiftUI replays the same file |
 | An existing kit | adopt pbakaus/impeccable; build our own | own | owner decision; taken as ideas: rule ids, severities, ignore with a reason, unused ignores, SARIF, a check before the turn ends |
@@ -191,7 +192,8 @@ In this repo: one static step in `ci` (about 1 s) and a nightly `guard.yml`; no 
 - `docs/deps.md` gains one line, `blocks`: the CLI's path dependency on this repo's own crate, which the deps gate
   reads like any other. No external dependency is added: flags are parsed by hand and the config is JSON.
 - The schema gains `Seen`, `Plan`, `Finding` and `Outcome`. They are additive, so `SCHEMA_VERSION` stays.
-- `--check`'s messages on stderr change wording once (they become `Seen`s); `.drover/verify.md` reads only its exit code.
+- `--check`'s messages on stderr change wording once (they become `Seen`s); the verify recipe
+  (`verify.md`) reads only its exit code.
 - Rust builder source in the skill's examples waits for G8, when each kind's sample sits in the kind's own file.
   Until then a kind's page shows its constructor line and its JSON.
 
@@ -199,13 +201,13 @@ In this repo: one static step in `ci` (about 1 s) and a nightly `guard.yml`; no 
 
 1. **The cap.** The kit is about +2,360 counted lines (`slices.md`). Decided: one raise to 19,000, filed by the
    orchestrator before G2.
-2. **cooee's SwiftUI render.** Decided: static on PRs and the SwiftUI render nightly first; it moves onto UI-path PRs
+2. **The chat app's SwiftUI render.** Decided: static on PRs and the SwiftUI render nightly first; it moves onto UI-path PRs
    once its real time is measured.
 3. **G8, the kind folders.** Decided: queued with this kit, last (after G7), then G9.
 4. **`render/no-name`.** Added to rule list v1 once #91 lands (q2269): its row is in the table above, built in the
    first slice after #91 merges that has the probes (G4, or a follow-up if G4 merged first).
 
-## `.drover/rules.md` lines, by slice
+## `rules.md` lines, by slice
 
 - G2: `don't add a guard rule without its fix text and a fixture that fails it (enforced by: CI test, the rule table test in crates/blocks/tests/guard.rs)`
 - G3: the "start a process, read a clock or write a file outside codegen" line becomes "outside codegen and `crates/blocks-cli`".
@@ -214,7 +216,7 @@ In this repo: one static step in `ci` (about 1 s) and a nightly `guard.yml`; no 
   `blocks check --shot`. It lands in G5, the first slice where all three exist.
 - G5: `don't hand-edit skill/: rerun `just gen`; prose goes in docs/guard.md (enforced by: CI arch-check, `generated`)`
 
-## `.drover/arch.toml` lines, by slice
+## `arch.toml` lines, by slice
 
 G1, the codegen folder (edits to two existing entries):
 

@@ -170,17 +170,19 @@ test("a form sends only once its checks pass, says what fails once edited, and c
   await p.close();
 });
 
-test("chips send the next selection under their name: one, or with multi the toggled set", async () => {
+test("a named choice sends its pick under its name: one as a string, with multi the toggled set, an empty one as an empty list; old chips the same", async () => {
   const opts = [{ label: "A", value: "a" }, { label: "B", value: "b" }];
-  const p = await page(screen({ type: "chips", id: "one", name: "s", action: "pick", selected: ["a"], options: opts }, { type: "chips", id: "many", name: "m", action: "pick", multi: true, selected: ["b"], options: opts }));
+  const p = await page(screen({ type: "choice", id: "one", name: "s", action: "pick", selected: "a", options: opts }, { type: "choice", id: "many", name: "m", action: "pick", multi: true, selected: ["b"], options: opts }, { type: "chips", id: "old", name: "o", action: "pick", selected: ["a"], options: opts }));
   await p.click('[data-id="one"] button:has-text("B")');
   await p.click('[data-id="many"] button:has-text("A")');
   await p.click('[data-id="many"] button:has-text("B")');
+  await p.click('[data-id="old"] button:has-text("B")');
   strictEqual(await p.locator('[data-id="many"] button:has-text("B")').getAttribute("aria-pressed"), "true");
   deepStrictEqual((await read(p)).sent, [
-    { screen: "s", action: "pick", block: "one", values: { s: ["b"] } },
+    { screen: "s", action: "pick", block: "one", values: { s: "b" } },
     { screen: "s", action: "pick", block: "many", values: { m: ["b", "a"] } },
-    { screen: "s", action: "pick", block: "many", values: { m: ["all"] } },
+    { screen: "s", action: "pick", block: "many", values: { m: [] } },
+    { screen: "s", action: "pick", block: "old", values: { o: "b" } },
   ]);
   await p.close();
 });

@@ -1,21 +1,26 @@
 import Blocks
 import SwiftUI
 
-private struct Entry {
+internal struct Entry {
     let label: String
     let href: String?
     let icon: String?
     let image: String?
     let current: Bool
-    let badge: SideBadge?
+    let badge: NavBadge?
+    var parent = false
+    var inner = false
 
-    init(_ l: SideLink) {
+    init(_ l: NavLink) {
         (label, href, icon, image, current, badge) = (l.label, l.href, l.icon, l.image, l.current == true, l.badge)
     }
 
-    init(_ i: SideItem) {
+    init(_ i: NavItem) {
         (label, href, icon, image, current, badge) = (i.label, i.href, i.icon, i.image, i.current == true, i.badge)
+        (parent, inner) = (i.children != nil, i.children?.contains { $0.current == true } == true)
     }
+
+    var key: String { "\(label)\u{0}\(href ?? "")" }
 
     var said: String {
         guard let badge else { return label }
@@ -28,50 +33,94 @@ internal struct SidebarBlock: View {
     @Environment(\.folds) private var folds
     @Environment(\.open) private var open
     @Environment(\.openURL) private var openURL
-    internal let block: Sidebar
+    @AppStorage private var stored: String?
+    internal let block: Nav
+
+    internal init(block: Nav) {
+        self.block = block
+        _stored = AppStorage("sidebar:\(block.id ?? "side")")
+    }
 
     private var key: String { "sidebar:\(block.id ?? "side")" }
+    private var pinned: Bool { stored.map { $0 == "1" } ?? (block.pinned == true) }
 
     internal var body: some View {
         ViewThatFits(in: .horizontal) {
-            column(labels: false).frame(width: Scale.rail).background(look.palette.card)
+            column(labels: pinned, pin: true).frame(width: pinned ? Scale.side : Scale.rail).background(look.palette.card)
                 .frame(minWidth: Scale.wide, maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 0) {
-                bar
-                if folds.open.contains(key) { column(labels: true).background(look.palette.card) }
+                if folds.open.contains(key) {
+                    let barred = Set(cut.tabs.filter { !$0.parent }.map(\.key))
+                    column(labels: true, brand: false, skip: barred).background(look.palette.card)
+                }
+                tabBar
             }
         }
     }
 
-    private var title: String {
-        let pages = block.groups.flatMap(\.links).flatMap { [Entry($0)] + ($0.children ?? []).map(Entry.init) }
-        let here = (pages + (block.footer ?? []).map(Entry.init)).first(where: \.current)
-        return here?.label ?? block.brand?.label ?? block.label
+    private var cut: (tabs: [Entry], rest: [Entry]) { Self.cut(block) }
+
+    internal static func cut(_ block: Nav) -> (tabs: [Entry], rest: [Entry]) {
+        let all = block.groups.flatMap(\.links).map(Entry.init) + (block.footer ?? []).map(Entry.init)
+        let n = all.count <= 5 ? all.count : 4
+        return (Array(all.prefix(n)), Array(all.dropFirst(n)))
     }
 
-    private var bar: some View {
-        HStack(spacing: Token.s2) {
-            Button { folds.flip(key) } label: { Text("≡").ui(Token.s4, .regular, look) }
-                .buttonStyle(.plain).frame(minWidth: 44, minHeight: 44).accessibilityLabel("menu")
-            Text(title).ui(Token.fs, .regular, look).lineLimit(1)
-            Spacer(minLength: 0)
+    private var tabBar: some View {
+        let (tabs, rest) = cut
+        let open = folds.open.contains(key)
+        return HStack(spacing: 0) {
+            ForEach(Array(tabs.enumerated()), id: \.offset) { _, e in
+                if e.parent { opener(e.label, filled: e.inner || open) { icon(e) } } else { tab(e) }
+            }
+            if !rest.isEmpty {
+                opener("More", filled: open || rest.contains { $0.current || $0.inner }) {
+                    Text("•••").ui(Token.s4, .regular, look).frame(width: Scale.icon, height: Scale.icon).accessibilityHidden(true)
+                }
+            }
         }
-        .padding(.horizontal, Token.s2).background(look.palette.card)
+        .padding(Scale.pad).background(look.palette.card, in: look.tabShape)
+        .overlay { if look.framed { look.tabShape.stroke(look.palette.edge, lineWidth: 1) } }
+        .shadow(color: look.palette.foreground.opacity(0.12), radius: Scale.gap)
+        .padding(Token.s2)
     }
 
-    private func column(labels: Bool) -> some View {
+    private func tab(_ e: Entry) -> some View {
+        row(e, labels: false).frame(maxWidth: .infinity, minHeight: 44).background(e.current ? look.palette.background : .clear, in: look.tabShape)
+    }
+
+    private func opener(_ name: String, filled: Bool, @ViewBuilder glyph: () -> some View) -> some View {
+        Button { folds.flip(key) } label: {
+            glyph().frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
+        }
+        .buttonStyle(.plain).foregroundStyle(filled ? look.palette.foreground : look.palette.lead)
+        .background(filled ? look.palette.background : .clear, in: look.tabShape)
+        .help(name).accessibilityLabel(name).accessibilityAddTraits(filled ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func column(labels: Bool, pin: Bool = false, brand shows: Bool = true, skip: Set<String> = []) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let brand = block.brand { row(Entry(brand), labels: labels).bold() }
+            (labels ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))) {
+                if shows, let brand = block.brand { row(Entry(brand), labels: labels).bold() }
+                if pin {
+                    Button { stored = pinned ? "0" : "1" } label: {
+                        Text(pinned ? "unpin" : "pin").ui(Token.meta, .regular, look).foregroundStyle(look.palette.lead)
+                    }
+                    .buttonStyle(.plain).frame(minWidth: 44, minHeight: 44).padding(.horizontal, Token.s2)
+                    .accessibilityLabel(pinned ? "unpin sidebar" : "pin sidebar")
+                    .accessibilityAddTraits(pinned ? .isSelected : [])
+                }
+            }
             if block.groups.allSatisfy(\.links.isEmpty) {
                 Text(block.empty ?? "No pages yet").ui(Token.fs, .regular, look).foregroundStyle(look.palette.mute)
                     .padding(Token.s2)
             }
             ForEach(Array(block.groups.enumerated()), id: \.offset) { _, group in
-                if labels, let t = group.title, !t.isEmpty {
+                if labels, let t = group.title, !t.isEmpty, group.links.contains(where: { !skip.contains(Entry($0).key) }) {
                     Text(t).ui(Token.meta, .regular, look).foregroundStyle(look.palette.mute).padding(.horizontal, Token.s2)
                 }
                 ForEach(Array(group.links.enumerated()), id: \.offset) { _, item in
-                    row(Entry(item), labels: labels)
+                    if !skip.contains(Entry(item).key) { row(Entry(item), labels: labels) }
                     if labels, let kids = item.children, item.open == true || kids.contains(where: { $0.current == true }) {
                         ForEach(Array(kids.enumerated()), id: \.offset) { _, kid in
                             row(Entry(kid), labels: true, icon: false).padding(.leading, Scale.icon)
@@ -79,7 +128,9 @@ internal struct SidebarBlock: View {
                     }
                 }
             }
-            ForEach(Array((block.footer ?? []).enumerated()), id: \.offset) { _, link in row(Entry(link), labels: labels) }
+            ForEach(Array((block.footer ?? []).enumerated()), id: \.offset) { _, link in
+                if !skip.contains(Entry(link).key) { row(Entry(link), labels: labels) }
+            }
         }
         .padding(.vertical, Token.s2)
     }

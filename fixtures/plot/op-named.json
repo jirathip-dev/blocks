@@ -1,0 +1,34 @@
+{
+  "why": "points on a chart of a named word does not fit: only the word plot takes points",
+  "plot": {
+    "type": "chart",
+    "chart": "line",
+    "id": "p",
+    "title": "Pull",
+    "x": [
+      "a",
+      "b"
+    ],
+    "series": [
+      {
+        "name": "Force",
+        "values": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "op": {
+    "op": "points",
+    "id": "p",
+    "series": "Force",
+    "x": [
+      4
+    ],
+    "y": [
+      5
+    ]
+  },
+  "want": null
+}

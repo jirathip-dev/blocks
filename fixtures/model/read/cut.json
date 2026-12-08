@@ -14,7 +14,7 @@
     "sends": [
       [
         "type",
-        "prose"
+        "text"
       ],
       [
         "action",

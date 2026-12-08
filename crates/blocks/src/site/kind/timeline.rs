@@ -61,7 +61,15 @@ fn axis(w: &mut W<'_>, f: i64, t: i64, off: &BTreeSet<i64>) {
         let k = (d..=t).take_while(|x| civil(*x).1 == m).count();
         w.open("span", "", &[("style", &format!("--k:{k}"))]);
         let month = usize::try_from(m - 1).ok().and_then(|i| MONTHS.get(i)).unwrap_or(&"");
-        w.el("b", "", &format!("{month} {y}"));
+        let short = month.get(..3).unwrap_or(month);
+        w.open("b", "", &[]);
+        let hidden: &[(&str, &str)] = &[("aria-hidden", "true")];
+        for (form, attrs) in [(short.to_owned(), hidden), (format!("{short} {y}"), hidden), (format!("{month} {y}"), &[])] {
+            w.open("s", "", attrs);
+            w.el("i", "", &form);
+            w.close("s");
+        }
+        w.close("b");
         w.close("span");
         d += i64::try_from(k).unwrap_or(1).max(1);
     }

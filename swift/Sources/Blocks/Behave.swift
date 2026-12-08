@@ -174,7 +174,7 @@ public struct Behaviour: Equatable, Sendable {
     /// What `state` makes of `screen`: a `show` or `enabled` that does not hold, a check that fails.
     public init(_ screen: JSONValue, state: BlockState) { walk(screen, state) }
 
-    /// The screen's start state (its `state`, each field's `value`, each chips' first `selected`) under `edits`.
+    /// The screen's start state (its `state`, each field's `value`, each named choice's first `selected`) under `edits`.
     public static func state(_ screen: JSONValue, edits: BlockState = [:]) -> BlockState {
         var s = screen["state"]?.fields.mapValues { Lit($0) } ?? [:]
         seed(screen, &s)
@@ -204,7 +204,10 @@ public struct Behaviour: Equatable, Sendable {
 
     private static func seed(_ b: JSONValue, _ s: inout BlockState) {
         for f in b.list("fields") { if let name = f.string("name") { s[name] = lit(f, f["value"] ?? f["files"] ?? f["file"].flatMap { if case .object = $0 { .array([$0]) } else { nil } } ?? (f.type == "slider" ? f["min"] : nil)) } }
-        if b.type == "chips", let name = b.string("name") { s[name] = Lit(b["selected"]?.items.first) }
+        if b.type == "chips" || b.type == "choice", let name = b.string("name") {
+            let sel = b["selected"]
+            s[name] = Lit(sel?.string != nil ? sel : sel?.items.first)
+        }
         for c in kids(b) { seed(c, &s) }
     }
 

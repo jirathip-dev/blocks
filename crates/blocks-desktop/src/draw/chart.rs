@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
 use blocks::gesture::Rules;
-use blocks::{Chart, ChartKind, Fields, PointGrab, PointMove, PointReach, Series, Tap, Tone};
+use blocks::{Chart, ChartKind, Named, Fields, PointGrab, PointMove, PointReach, Series, Tap, Tone};
 use egui::accesskit::Role;
 use egui::emath::Numeric;
 use egui::{
@@ -39,7 +39,7 @@ fn f(n: usize) -> f32 {
     f32::from(u16::try_from(n).unwrap_or(u16::MAX))
 }
 
-fn thai(b: &Chart) -> bool {
+fn thai(b: &Named) -> bool {
     b.lang.as_deref() == Some("th")
 }
 
@@ -47,19 +47,20 @@ fn at(s: &Series, i: usize) -> Option<f64> {
     s.values.get(i).and_then(Number::as_f64)
 }
 
-fn value(b: &Chart, v: Option<f64>) -> String {
-    Chart::written(v, b.format.as_ref(), b.currency.as_deref())
+fn value(b: &Named, v: Option<f64>) -> String {
+    Named::written(v, b.format.as_ref(), b.currency.as_deref())
 }
 
-fn label(b: &Chart, x: &str, long: bool) -> String {
-    Chart::month(x, long, thai(b), b.era.as_ref())
+fn label(b: &Named, x: &str, long: bool) -> String {
+    Named::month(x, long, thai(b), b.era.as_ref())
 }
 
 fn pct(share: f64) -> String {
     format!("{:.0}%", share.round())
 }
 
-fn draw(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn draw(c: &Chart, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let Chart::Named(b) = c else { return };
     let look = cx.look;
     look.surface(ui, None).show(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -101,7 +102,7 @@ fn key(ui: &mut Ui, color: Color32, line: bool, dash: bool) {
     }
 }
 
-fn grabbed(b: &Chart, ui: &Ui, base: Id, h: f32) -> Option<Held> {
+fn grabbed(b: &Named, ui: &Ui, base: Id, h: f32) -> Option<Held> {
     let dy = ui.input(|i| i.pointer.total_drag_delta())?.y;
     let (lo, hi) = b.axis();
     let held = b.series.iter().enumerate().find_map(|(si, s)| {
@@ -123,7 +124,7 @@ fn grabbed(b: &Chart, ui: &Ui, base: Id, h: f32) -> Option<Held> {
     Some(held)
 }
 
-fn moved<'a>(b: &'a Chart, held: Option<&Held>) -> Cow<'a, Chart> {
+fn moved<'a>(b: &'a Named, held: Option<&Held>) -> Cow<'a, Named> {
     let Some(h) = held else { return Cow::Borrowed(b) };
     let mut c = b.clone();
     if let Some(v) = c.series.get_mut(h.series).and_then(|s| s.values.get_mut(h.at)) {
@@ -132,7 +133,7 @@ fn moved<'a>(b: &'a Chart, held: Option<&Held>) -> Cow<'a, Chart> {
     Cow::Owned(c)
 }
 
-fn legend(b: &Chart, ui: &mut Ui, look: &Look, at_x: Option<usize>, held: Option<&Held>) {
+fn legend(b: &Named, ui: &mut Ui, look: &Look, at_x: Option<usize>, held: Option<&Held>) {
     ui.horizontal_wrapped(|ui| {
         if let Some(x) = at_x.and_then(|i| b.x.get(i)) {
             bidi::label(ui, RichText::new(label(b, x, true)).small().strong().color(look.fg(ui)));
@@ -181,7 +182,7 @@ impl Area {
     }
 }
 
-fn plot(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn plot(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let n = b.x.len();
     let empty = n == 0 || b.series.iter().all(|s| s.values.is_empty());
@@ -227,7 +228,7 @@ fn plot(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>) {
     data(b, ui, look);
 }
 
-fn paint(c: &Chart, ui: &Ui, look: &Look, a: &Area, picked: Option<usize>) {
+fn paint(c: &Named, ui: &Ui, look: &Look, a: &Area, picked: Option<usize>) {
     if let Some(i) = picked {
         ui.painter().rect_filled(a.col(i), 0.0, look.line(ui));
     }
@@ -248,7 +249,7 @@ fn paint(c: &Chart, ui: &Ui, look: &Look, a: &Area, picked: Option<usize>) {
     }
 }
 
-fn ticks(b: &Chart, ui: &mut Ui, look: &Look, a: &Area, empty: bool) {
+fn ticks(b: &Named, ui: &mut Ui, look: &Look, a: &Area, empty: bool) {
     for t in [0.0, 0.5, 1.0] {
         let text = if empty {
             String::new()
@@ -263,7 +264,7 @@ fn ticks(b: &Chart, ui: &mut Ui, look: &Look, a: &Area, empty: bool) {
     }
 }
 
-fn data(b: &Chart, ui: &mut Ui, look: &Look) {
+fn data(b: &Named, ui: &mut Ui, look: &Look) {
     let names: Vec<String> = std::iter::once(String::new())
         .chain(b.series.iter().map(|s| s.name.clone()))
         .collect();
@@ -280,7 +281,7 @@ fn data(b: &Chart, ui: &mut Ui, look: &Look) {
     table(b, ui, look, &names, &rows);
 }
 
-fn bars(c: &Chart, ui: &Ui, look: &Look, a: &Area) {
+fn bars(c: &Named, ui: &Ui, look: &Look, a: &Area) {
     let n = c.x.len();
     let u = a.cw / 10.0;
     let gap = if n > 16 { 1.5 } else { 2.5 };
@@ -312,7 +313,7 @@ fn bars(c: &Chart, ui: &Ui, look: &Look, a: &Area) {
     }
 }
 
-fn lines(c: &Chart, ui: &Ui, look: &Look, a: &Area) {
+fn lines(c: &Named, ui: &Ui, look: &Look, a: &Area) {
     for (si, s) in c.series.iter().enumerate().filter(|(_, s)| c.is_line(s)) {
         let pts: Vec<Pos2> = (0..c.x.len())
             .filter_map(|i| Some(pos2(a.mid(i), a.y(at(s, i)?))))
@@ -326,7 +327,7 @@ fn lines(c: &Chart, ui: &Ui, look: &Look, a: &Area) {
     }
 }
 
-fn xlabels(b: &Chart, ui: &mut Ui, look: &Look, picked: Option<usize>, a: &Area) {
+fn xlabels(b: &Named, ui: &mut Ui, look: &Look, picked: Option<usize>, a: &Area) {
     let n = b.x.len();
     let every = if a.p.width() + TICKS > WIDE {
         n.div_ceil(12)
@@ -346,7 +347,7 @@ fn xlabels(b: &Chart, ui: &mut Ui, look: &Look, picked: Option<usize>, a: &Area)
     }
 }
 
-fn columns(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>, picked: Option<usize>, a: &Area) {
+fn columns(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, picked: Option<usize>, a: &Area) {
     let look = cx.look;
     let sense = if b.tap.is_some() && cx.on {
         Sense::click()
@@ -385,7 +386,7 @@ struct Point<'a> {
     name: &'a str,
 }
 
-fn points(b: &Chart, c: &Chart, ui: &mut Ui, cx: &mut Cx<'_>, held: Option<&Held>, (action, name): (&str, &str), a: &Area) {
+fn points(b: &Named, c: &Named, ui: &mut Ui, cx: &mut Cx<'_>, held: Option<&Held>, (action, name): (&str, &str), a: &Area) {
     for (si, s) in c.series.iter().enumerate() {
         for (i, v) in s.values.iter().enumerate() {
             let (Some(x), Some(v)) = (b.x.get(i), v.as_f64()) else { continue };
@@ -410,7 +411,7 @@ fn points(b: &Chart, c: &Chart, ui: &mut Ui, cx: &mut Cx<'_>, held: Option<&Held
     }
 }
 
-fn point(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>, pt: &Point<'_>, a: &Area) {
+fn point(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, pt: &Point<'_>, a: &Area) {
     let (si, i, v, held, action) = (pt.series, pt.at, pt.y, pt.held, pt.action);
     let look = cx.look;
     let base = ui.scope_id().with("points");
@@ -452,7 +453,7 @@ fn point(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>, pt: &Point<'_>, a: &Area) {
     }
 }
 
-fn table(b: &Chart, ui: &mut Ui, look: &Look, head: &[String], rows: &[Vec<String>]) {
+fn table(b: &Named, ui: &mut Ui, look: &Look, head: &[String], rows: &[Vec<String>]) {
     let said = if thai(b) { "ตาราง" } else { "Table" };
     let title = bidi::text(ui, RichText::new(said).small().color(look.mute(ui)));
     CollapsingHeader::new(title).id_salt("table").show(ui, |ui| {
@@ -485,7 +486,7 @@ impl Ring {
     }
 }
 
-fn donut(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn donut(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>) {
     let parts = b.slices();
     let narrow = ui.available_width() < NARROW;
     let d = Ring {
@@ -512,7 +513,7 @@ fn donut(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>) {
     table(b, ui, cx.look, &head, &cells);
 }
 
-fn ring(b: &Chart, ui: &mut Ui, look: &Look, d: &Ring) {
+fn ring(b: &Named, ui: &mut Ui, look: &Look, d: &Ring) {
     let (r, _) = ui.allocate_exact_size(vec2(d.side, d.side), Sense::hover());
     let (c, radius) = (r.center(), d.side * 0.4);
     let mut off = 0.0;
@@ -546,7 +547,7 @@ fn ring(b: &Chart, ui: &mut Ui, look: &Look, d: &Ring) {
     bidi::label(&mut mid, RichText::new(small).small().color(look.mute(ui)));
 }
 
-fn slices(b: &Chart, ui: &mut Ui, cx: &mut Cx<'_>, d: &Ring) {
+fn slices(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, d: &Ring) {
     let look = cx.look;
     for (i, (name, v, tone)) in d.parts.iter().enumerate() {
         let p = pct(d.share(*v));

@@ -11,6 +11,7 @@ kinds! {
     "diff" => diff,
     "editor" => editor,
     "form" => form,
+    "gauge" => gauge,
     "heat" => heat,
     "hero" => hero,
     "images" => images,

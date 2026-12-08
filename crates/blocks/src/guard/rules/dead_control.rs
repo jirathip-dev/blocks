@@ -56,10 +56,17 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
             let label = text(a, "label").unwrap_or_default();
             out.extend(dead(a, cx.handlers).map(|d| RULE.saw(&b.at, format!("`{label}`: {d}"))));
         }
-        let nav = (b.kind == "nav").then_some(b.o);
+        let nav = ["nav", "sidebar"].contains(&b.kind).then_some(b.o);
+        let items: Vec<&Fields> = nav
+            .into_iter()
+            .flat_map(|o| list(o, "groups"))
+            .flat_map(|g| list(g, "links"))
+            .collect();
         let links = nav
             .into_iter()
-            .flat_map(|o| list(o, "links").chain(o.get("brand").and_then(Value::as_object)));
+            .flat_map(|o| list(o, "footer").chain(o.get("brand").and_then(Value::as_object)))
+            .chain(items.iter().flat_map(|i| list(i, "children")))
+            .chain(items.iter().copied().filter(|i| !i.contains_key("children")));
         for l in links.filter(|l| !filled(l.get("href"))) {
             let label = text(l, "label").unwrap_or_default();
             out.push(RULE.saw(&b.at, format!("link `{label}`: a blank href")));

@@ -1,0 +1,21 @@
+{
+  "type": "prose",
+  "id": "chat-a",
+  "parts": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "קורא את "
+        },
+        {
+          "text": "שני",
+          "bold": true
+        },
+        {
+          "text": " הקבצים."
+        }
+      ]
+    }
+  ]
+}

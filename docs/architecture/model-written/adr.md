@@ -43,7 +43,7 @@ hold to draw it safely, what may be fixed for the model without asking, and what
 |---|---|---|---|
 | Who decides what is allowed | the client, as in A2UI | the host | the host |
 | Why | a client says what it can draw | one check for everything | the model's text reaches the server first: the server is the trust line |
-| What it costs | a new stream message, in three languages; a version question | a breaking change for drover, cooee and the TS twin; the rules again in the web bundle | one Rust module; nothing for clients |
+| What it costs | a new stream message, in three languages; a version question | a breaking change for both server apps and the TS twin; the rules again in the web bundle | one Rust module; nothing for clients |
 | What a client that lacks a kind does | sends a smaller catalog | | draws the fallback, as `versioning.md` says today |
 
 ### 2. What may be fixed for the model
@@ -124,7 +124,7 @@ cannot say "this action only in this kind" without one schema per catalog, and t
 
 ## Consequences
 
-- cooee builds "a persona replies with Blocks" from four calls: `Catalog::read`, `model::prompt`, `model::read`,
+- The chat app builds "a persona replies with Blocks" from four calls: `Catalog::read`, `model::prompt`, `model::read`,
   `model::own`. `boundaries.md` lists what stays its job: the model call, the retry, the catalog's contents, and
   checking the values of an action a model-written form sent.
 - A model cannot reach an action the host did not list for that kind, a link or a file outside the lists, a
@@ -142,7 +142,8 @@ cannot say "this action only in this kind" without one schema per catalog, and t
 - `guard::VERSION` becomes 4. The new rules see nothing without a catalog, so no app's baseline moves.
 - Not done: a JSON Schema per catalog for constrained output; catalogs in `blocks check`'s fixture runs; a reader
   in TS or Swift; an A2UI importer.
-- The cap: about 1,300 counted lines against 20,593 free after the open PRs (`drover cap blocks`). No raise.
+- The cap: about 1,300 counted lines against 20,593 free after the open PRs (the build orchestrator's cap count). No
+  raise.
 - No new dependency: the closing of cut JSON is about 150 lines over `serde_json`, held by `fixtures/model/read/`.
 
 ## The slices
@@ -168,7 +169,7 @@ Each is useful alone: after S1 a host can hold any screen to a catalog; after S2
 - **Docs.** One new page, `docs/model.md`, in the collected `docs/` folder. `docs/schema.md` is frozen and is not
   touched: a catalog is not the wire. `docs/guard.md` gets the eight rules in S1.
 
-## The `.drover/arch.toml` lines
+## The `arch.toml` lines
 
 S1 adds the `catalog` layer and widens `guard` and `cli`; S2 adds the `model` layer; S3 adds the `generated` line.
 

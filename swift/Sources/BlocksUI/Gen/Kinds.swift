@@ -27,7 +27,7 @@ extension Block {
         case .secret(let b): Source(action: b.action, values: b.values)
         case .run(let b): Source(action: b.action)
         case .button(let b): Source(action: b.action, tap: b.tap, values: b.values)
-        case .chips(let b): Source(action: b.action)
+        case .chips(let b): Source(action: b.action, values: b.values)
         case .editor(let b): Source(action: b.action)
         case .composer(let b): Source(action: b.action, values: b.values)
         case .lines(let b): Source(action: b.action)
@@ -48,11 +48,11 @@ extension Block {
         case .section(let b): [b.header]
         case .row(let b): [b.title]
         case .card(let b): [b.title]
-        case .choice(let b): [b.question]
+        case .choice(let b): [b.question, b.name]
         case .secret(let b): [b.label, b.placeholder, b.name]
         case .run(let b): [b.command]
         case .button(let b): [b.label]
-        case .chips(let b): [b.name]
+        case .chips(let b): [b.question, b.name]
         case .stat(let b): [b.label]
         case .diff(let b): [b.file]
         case .editor(let b): [b.name]
@@ -62,6 +62,8 @@ extension Block {
         case .lines(let b): [b.label, b.name]
         case .hero(let b): [b.title]
         case .media(let b): [b.alt]
+        case .nav(let b): [b.label]
+        case .sidebar(let b): [b.label]
         case .island(let b): [b.name]
         case .table(let b): [b.title]
         case .steps(let b): [b.title]
@@ -72,11 +74,11 @@ extension Block {
         case .import(let b): [b.title]
         case .message(let b): [b.name]
         case .tool(let b): [b.name]
-        case .sidebar(let b): [b.label]
         case .boxplot(let b): [b.title]
         case .heat(let b): [b.title]
         case .plot(let b): [b.title]
         case .glance(let b): [b.title]
+        case .gauge(let b): [b.title]
         case .terminal(let b): [b.title]
         default: []
         }
@@ -102,6 +104,7 @@ internal struct KindView: View {
         case .diagram(let block): DiagramBlock(block: block)
         case .diff(let block): DiffBlock(block: block)
         case .form(let block): FormBlock(block: block)
+        case .gauge(let block): GaugeBlock(block: block)
         case .glance(let block): GlanceBlock(block: block)
         case .heat(let block): HeatBlock(block: block)
         case .hero(let block): HeroBlock(block: block)

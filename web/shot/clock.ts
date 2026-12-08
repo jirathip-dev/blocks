@@ -5,7 +5,7 @@ export const NOW = "2026-01-01T09:00:00Z";
 export async function fix(page, clock, steps) {
   const at = Date.parse(clock.now), elapsed = clock.elapsed ?? 0;
   if (!elapsed && !steps.some((s) => s.clock)) return page.clock.setFixedTime(at).then(() => async () => {});
-  await page.clock.install({ time: at });
+  await page.clock.install({ time: at - 60_000 });
   await page.clock.pauseAt(at);
   return () => page.clock.runFor(elapsed);
 }

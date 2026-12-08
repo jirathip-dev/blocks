@@ -14,7 +14,7 @@ now? (2) SwiftUI draws only pictures with a full web address: file a way for an 
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: the app builds the picker, takes the tap, moves the selection; a TS app; the test |
-| `adr.md` | the question, what exists, the four options, the decision in nine parts, consequences, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what exists, the four options, the decision in nine parts, consequences, hot files, the `arch.toml` lines |
 | `shapes.md` | the two fields, the JSON, what a tap sends, the markup the three HTML writers share, roles and names, the fixture |
 | `boundaries.md` | which module gains what, what every renderer does, the rules and their checks, the statechart |
 
@@ -61,7 +61,7 @@ At 1440 and 390, light and dark, on the default look:
    the decoder first.
 2. **A bundled picture in SwiftUI.** `Picture` draws a `src` that is a full `http` or `https` address, or inline
    `data:image/`; a relative `src` draws nothing, and `Built::check` faults an inline one as a bad link. So an offline
-   app like Sendmeter has no clean `src` for a picture in its bundle. This is older than #471 and the same for
+   app like the native app has no clean `src` for a picture in its bundle. This is older than #471 and the same for
    `images` and `media`. File it as its own issue: an app hands SwiftUI a resolver from `src` to a picture
    (recommended), or widen #471 to hold it.
 
@@ -73,7 +73,7 @@ by SwiftUI and the static page.
 blocks `staging` at `3103d24`: `kind/` (macros, parts, `choice`, `images`, `chips`), `built.rs`, `tree.rs`,
 `behave.rs`, `wire.rs`, the guard's rules; `choice`, `images` and `chips` in `site/kind/`, `web/src/render/kind/`,
 `web/react/src/kinds/`, `BlocksUI/Kind/` and `blocks-desktop/src/draw/`; `Part/Picture.swift`; `site/write.rs`;
-the stress table and its test; `web/shot/shot.ts`; `docs/schema/`, `docs/desktop.md`, `.drover/arch.toml`,
-`drover hotspots blocks`; Sendmeter's `docs/architecture/rust-core/blocks.md`, gap B6.
+the stress table and its test; `web/shot/shot.ts`; `docs/schema/`, `docs/desktop.md`, `arch.toml`,
+the build orchestrator's hotspots report; the native app's `docs/architecture/rust-core/blocks.md`, gap B6.
 Nothing was measured: the change draws no more than a row of buttons does. The line counts are estimates from the
 size of `chips` and `choice` in each renderer.

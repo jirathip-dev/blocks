@@ -15,7 +15,7 @@ gaps found, each S5 issue naming every baseline line as close or keep for the ow
 | File | What |
 |---|---|
 | `usage.md` | how the callers read: a look's file, a kind on the web and in SwiftUI, a new style value, an app's CSS, the checks |
-| `adr.md` | the question, what was measured, the four options, the decision in eight parts, consequences, open questions, hot files, the `.drover/arch.toml` lines |
+| `adr.md` | the question, what was measured, the four options, the decision in eight parts, consequences, open questions, hot files, the `arch.toml` lines |
 | `shapes.md` | the folders, `Finish`, `Rule`, `Axis`, what is generated, the worn file, the gap baseline, the harness report |
 | `boundaries.md` | which module may call which and what enforces it; two statecharts (a part and its finish, a style value on one renderer) |
 
@@ -42,8 +42,8 @@ gaps found, each S5 issue naming every baseline line as close or keep for the ow
 
 ## The slices, in order
 
-Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 26,191 of 44,000 at `a9b4866` (`drover cap
-blocks`). S2 and S3 change no pixel; their PR bodies carry the run that proves it (`adr.md` part 6).
+Counted lines are non-test, non-generated lines under the old repo-wide line cap (removed in #414): 26,191 of 44,000 at `a9b4866` (the build
+orchestrator's cap count). S2 and S3 change no pixel; their PR bodies carry the run that proves it (`adr.md` part 6).
 
 | | Slice | Builds | Counted lines | After |
 |---|---|---|---|---|

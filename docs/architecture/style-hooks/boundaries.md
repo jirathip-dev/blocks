@@ -14,7 +14,7 @@ Blocks.Style ─▶ BlocksUI/Finish/<Finish>.swift ◀── called by ── Bl
 
 | Module | May use | May not | Enforced by |
 |---|---|---|---|
-| `theme/finish.rs`, `theme/axis/**` | nothing outside `theme` | a kind, the site, a class name of a kind | the `theme` layer in `.drover/arch.toml` (it stands alone); `Rule` has no selector field |
+| `theme/finish.rs`, `theme/axis/**` | nothing outside `theme` | a kind, the site, a class name of a kind | the `theme` layer in `arch.toml` (it stands alone); `Rule` has no selector field |
 | `theme/css.rs` | `AXES`, `Finish::selector` | its own list of axes | `theme_finish.rs`: every rule in `fixtures/css` selects a token root or a finish |
 | `site/kind/**` | `theme` (as today), to write a finish's class | deciding what a look does | the `site` layer; `just gen` fails on an `as-` class that is no finish |
 | `codegen/**` | `theme`, `site` | | the `codegen` layer; `generated` holds `axis/mod.rs` and `worn.json` |

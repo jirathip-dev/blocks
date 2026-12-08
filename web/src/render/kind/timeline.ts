@@ -8,7 +8,7 @@ const MONTH = ["January", "February", "March", "April", "May", "June", "July", "
 const STEPS = [48, 32, 24, 16, 8, 4];
 const WD = "SMTWTFS";
 
-type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; px: number | null; live: boolean; lane: () => number };
+type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; lane: () => number };
 
 const vars = (e: HTMLElement, v: Record<string, number>) => {
   e.style.cssText += Object.entries(v)
@@ -17,6 +17,12 @@ const vars = (e: HTMLElement, v: Record<string, number>) => {
   return e;
 };
 const clip = (a: number, b: number, x: Axis) => ({ o: Math.max(a, x.f) - x.f, d: Math.min(b, x.t) - Math.max(a, x.f) + 1 });
+const label = (month: number, year: number) => {
+  const full = MONTH[month] ?? "";
+  const forms = [full.slice(0, 3), `${full.slice(0, 3)} ${year}`, `${full} ${year}`].map((t) => h("s", "", h("i", "", t)));
+  for (const s of forms.slice(0, 2)) s.setAttribute("aria-hidden", "true");
+  return h("b", "", ...forms);
+};
 const isSpan = (v: unknown): v is DaySpan => typeof v === "object" && v !== null && "start" in v && "end" in v;
 
 function axis(x: Axis, off: Set<number>): HTMLElement {
@@ -26,8 +32,7 @@ function axis(x: Axis, off: Set<number>): HTMLElement {
     const { month, year } = parts(d);
     let k = 0;
     while (d + k <= x.t && parts(d + k).month === month) k++;
-    const name = x.z === 3 && x.px !== null && k * x.px < 90 ? (MONTH[month] ?? "").slice(0, 3) : (MONTH[month] ?? "");
-    mo.append(vars(h("span", "", h("b", "", `${name} ${year}`)), { k }));
+    mo.append(vars(h("span", "", label(month, year)), { k }));
     d += k;
   }
   for (let d = x.f; d <= x.t; d++) {
@@ -189,7 +194,7 @@ export function timeline(b: Timeline, c: Ctx): HTMLElement {
     const grid = el("div", "tmg");
     wrap.append(grid);
     root.append(wrap);
-    const ax: Axis = { f, t, n: t - f + 1, z, px, live, lane: () => grid.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
+    const ax: Axis = { f, t, n: t - f + 1, z, live, lane: () => grid.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
     const off = new Set((b.off ?? []).flatMap((d) => day(d) ?? []));
     grid.append(axis(ax, off));
     for (const r of b.tracks) grid.append(track(b, r, ax, off, c));

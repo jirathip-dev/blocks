@@ -30,15 +30,21 @@
           }
         },
         {
-          "type": "steps",
+          "type": "section",
           "id": "drag-bar",
-          "title": "Drag",
-          "bars": [
+          "header": "Drag",
+          "blocks": [
             {
-              "label": "Distance",
-              "value": 34,
-              "tone": "info",
-              "sub": "dismiss at 40 % of height"
+              "type": "row",
+              "title": "Distance",
+              "subtitle": "dismiss at 40 % of height",
+              "value": "34%",
+              "bar": {
+                "label": "Distance",
+                "value": 34,
+                "tone": "info",
+                "sub": "dismiss at 40 % of height"
+              }
             }
           ]
         }

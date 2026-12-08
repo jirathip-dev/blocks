@@ -7,6 +7,8 @@ use crate::catalog::{Catalog, NEVER};
 use crate::kind::{Block, Fields};
 use crate::model::{Mend, Wrong};
 
+pub(super) const OLD_KIND: &str = "lint/old-kind";
+
 const HOT: [&str; 16] = [
     "action",
     "values",
@@ -117,7 +119,7 @@ impl Mender<'_> {
 
     fn names(&self, kind: &str, o: &mut Fields) {
         let named: Vec<&mut Value> = match kind {
-            "chips" => o.get_mut("name").into_iter().collect(),
+            "chips" | "choice" => o.get_mut("name").into_iter().collect(),
             "form" | "config" => o
                 .get_mut("fields")
                 .and_then(Value::as_array_mut)

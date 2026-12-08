@@ -1,0 +1,23 @@
+{
+  "type": "list",
+  "id": "list",
+  "rows": [
+    {
+      "type": "row",
+      "id": "he",
+      "title": "הזמנה 1250 נשלחה",
+      "subtitle": "אב גד",
+      "value": "₪1,250",
+      "badge": {
+        "text": "חדש"
+      }
+    },
+    {
+      "type": "row",
+      "id": "ar",
+      "title": "اب جد",
+      "subtitle": "السعر ۱۲۳ ريال",
+      "value": "لا إله"
+    }
+  ]
+}

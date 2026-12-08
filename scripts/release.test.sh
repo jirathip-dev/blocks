@@ -29,12 +29,9 @@ commit 3.0.0 '' 'docs: a typo (#1)'
 run || fail "the first check failed"
 grep -qx "release: $(git rev-parse HEAD) would be tagged v3.0" "$t/out.log" || fail "the check named no tag"
 test -z "$(git tag -l)" || fail "the check tagged"
-run --publish || fail "the first release failed"
+run --tag || fail "the first release failed"
 test "$(git tag -l)" = v3.0 || fail "first tag: $(git tag -l)"
-want='npm publish --access public
-cargo publish -p blocks --locked
-cargo publish -p blocks-cli --locked'
-test "$(cat "$t/calls")" = "$want" || fail "first publish: $(cat "$t/calls" 2>/dev/null)"
+test ! -e "$t/calls" || fail "the tag step published: $(cat "$t/calls")"
 want="blocks v3.0 @ $(git rev-parse HEAD)
 
 Skill evals: 9 of 9 pass (100%).
@@ -45,12 +42,11 @@ Nothing to do: no change here alters what an app sees.
 Since the start:
 - docs: a typo (#1)"
 test "$(git tag -l --format='%(contents)' v3.0)" = "$want" || fail "first notes: $(git tag -l --format='%(contents)' v3.0)"
-run --publish || fail "a second run at a tagged commit failed"
+run --tag || fail "a second run at a tagged commit failed"
 test "$(git tag -l)" = v3.0 || fail "tagged twice: $(git tag -l)"
 grep -q 'is tagged v3.0 already' "$t/out.log" || fail "no already-tagged line"
-test -s "$t/calls" || fail "a rerun did not publish the tag again"
 commit 3.0.0 '' "$(printf 'schema: a new field (#7)\n\nScreens may carry a badge.\nFor apps: nothing to do, the field is optional.')"
-if run --publish; then fail "a version mismatch released"; fi
+if run --tag; then fail "a version mismatch released"; fi
 test "$(git tag -l)" = v3.0 || fail "a version mismatch tagged: $(git tag -l)"
 grep -qx 'publish: v3.1 needs version 3.1.0; Cargo.toml has 3.0.0, package.json has 3.0.0' "$t/err.log" || fail "no mismatch line"
 test ! -e "$t/calls" || fail "a mismatch published: $(cat "$t/calls")"
@@ -58,7 +54,7 @@ commit 3.1.0 3.0.0 'chore: bump Cargo.toml only (#8)'
 if run; then fail "disagreeing manifests passed the check"; fi
 commit 3.1.0 '' 'chore: release 3.1 (#9)'
 printf 'ok a\nFAIL b: no `table`\n8 cases, 2 failed\n' > "$t/evals"
-run --publish || fail "the second release failed"
+run --tag || fail "the second release failed"
 want="blocks v3.1 @ $(git rev-parse HEAD)
 
 Skill evals: 6 of 8 pass (75%).
@@ -73,7 +69,7 @@ Since v3.0:
 test "$(git tag -l --format='%(contents)' v3.1)" = "$want" || fail "second notes: $(git tag -l --format='%(contents)' v3.1)"
 printf 'evals.json: no such file\n' > "$t/evals"
 commit 3.2.0 '' 'chore: release 3.2 (#10)'
-if run --publish; then fail "a release with no eval result passed"; fi
+if run --tag; then fail "a release with no eval result passed"; fi
 test -z "$(git tag -l v3.2)" || fail "a release with no eval result tagged"
 grep -qx 'release: the skill evals gave no result' "$t/err.log" || fail "no eval-result line"
 echo "release tests pass"

@@ -1,15 +1,16 @@
 use std::collections::BTreeMap;
 
 use blocks::theme::{
-    Buttons, CodeError, Easing, Figures, Fills, LabelCase, LabelRole, LookCode, Marks, Scale, SchemeName, Sections,
-    Style, StyleLabel, Surface, TypeDesign,
+    Backdrop, Buttons, CodeError, Corners, Current, Easing, Figures, Fills, Frames, LabelCase, LabelRole, LookCode,
+    Marks, Scale, SchemeName, Sections, Sizes, Style, StyleLabel, Surface, TypeDesign,
 };
 
-const FOUR: [(&str, &str); 4] = [
+const FIVE: [(&str, &str); 5] = [
     ("default", "101yx6"),
     ("paper", "11hioq~BQAA.paper"),
     ("console", "10lspy~BAMvLyAAEAFbAV0.console"),
     ("playful", "108bd0.playful"),
+    ("clean", "1dcscw0~DAAADwAAEgAAHgAA.clean"),
 ];
 const ALL_ROLES: &str =
     "11u0yw~AAFbAAQD4oC5A-KAuggBWwPigLoJA-KAuQANAVsD4oC6EQPigLkD4oC6EgFbABYD4oC5A-KAuhoBWwPigLobA-KAuQAfAVsD4oC6.swag-1";
@@ -26,9 +27,9 @@ fn round(style: &Style) {
 }
 
 #[test]
-fn the_four_site_looks_have_the_pinned_codes_and_decode_to_their_style() {
+fn the_five_site_looks_have_the_pinned_codes_and_decode_to_their_style() {
     let file: serde_json::Value = serde_json::from_str(include_str!("../../../site/looks.json")).unwrap();
-    for (name, want) in FOUR {
+    for (name, want) in FIVE {
         let style: Style = serde_json::from_value(file[name]["style"].clone()).unwrap();
         let scheme = (name != "default").then(|| SchemeName::new(name).unwrap());
         let look = LookCode::new(style.clone(), scheme).unwrap();
@@ -42,57 +43,29 @@ fn the_four_site_looks_have_the_pinned_codes_and_decode_to_their_style() {
     }
 }
 
+fn each<T: Copy>(all: &[T], set: fn(&mut Style, T)) {
+    for v in all {
+        let mut style = plain();
+        set(&mut style, *v);
+        round(&style);
+    }
+}
+
 #[test]
 fn each_enum_axis_round_trips_every_value() {
-    let base = plain();
-    for v in TypeDesign::ALL {
-        round(&Style {
-            type_: *v,
-            ..base.clone()
-        });
-    }
-    for v in Easing::ALL {
-        round(&Style {
-            easing: *v,
-            ..base.clone()
-        });
-    }
-    for v in Surface::ALL {
-        round(&Style {
-            surface: *v,
-            ..base.clone()
-        });
-    }
-    for v in Fills::ALL {
-        round(&Style {
-            fills: *v,
-            ..base.clone()
-        });
-    }
-    for v in Buttons::ALL {
-        round(&Style {
-            buttons: *v,
-            ..base.clone()
-        });
-    }
-    for v in Marks::ALL {
-        round(&Style {
-            marks: *v,
-            ..base.clone()
-        });
-    }
-    for v in Sections::ALL {
-        round(&Style {
-            sections: *v,
-            ..base.clone()
-        });
-    }
-    for v in Figures::ALL {
-        round(&Style {
-            figures: *v,
-            ..base.clone()
-        });
-    }
+    each(TypeDesign::ALL, |s, v| s.type_ = v);
+    each(Easing::ALL, |s, v| s.easing = v);
+    each(Surface::ALL, |s, v| s.surface = v);
+    each(Fills::ALL, |s, v| s.fills = v);
+    each(Buttons::ALL, |s, v| s.buttons = v);
+    each(Marks::ALL, |s, v| s.marks = v);
+    each(Sections::ALL, |s, v| s.sections = v);
+    each(Figures::ALL, |s, v| s.figures = v);
+    each(Backdrop::ALL, |s, v| s.page = v);
+    each(Current::ALL, |s, v| s.current = v);
+    each(Frames::ALL, |s, v| s.frames = v);
+    each(Corners::ALL, |s, v| s.corners = v);
+    each(Sizes::ALL, |s, v| s.sizes = v);
 }
 
 #[test]
@@ -175,7 +148,7 @@ fn a_bad_code_is_refused_with_why() {
     assert_eq!(err("101yx6~"), CodeError::NotACode);
     assert_eq!(err("901yx6"), CodeError::Version('9'));
     assert_eq!(err("2zzzzz"), CodeError::Version('2'));
-    assert_eq!(err("1zzzzz"), CodeError::Newer);
+    assert_eq!(err("1zzzzzz"), CodeError::Newer);
     assert_eq!(err("101yx6.default"), CodeError::Scheme);
     assert_eq!(err("101yx6.Paper"), CodeError::Scheme);
     assert_eq!(err("101yx6.-x"), CodeError::Scheme);
@@ -199,4 +172,15 @@ fn spring_takes_a_new_top_digit_so_every_older_code_reads_the_same_and_a_spring_
     assert_eq!(LookCode::new(style(Easing::Calm), None).unwrap().to_string(), "102aal");
     assert_eq!("13ufx6".parse::<LookCode>().unwrap().style(), &style(Easing::Spring));
     assert_eq!("13ural".parse::<LookCode>().unwrap_err(), CodeError::Newer);
+}
+
+#[test]
+fn a_plain_page_takes_a_new_top_digit_so_every_older_code_reads_with_the_dot_grid() {
+    let style = Style {
+        page: Backdrop::Plain,
+        ..plain()
+    };
+    assert_eq!(LookCode::new(style.clone(), None).unwrap().to_string(), "17mwx6");
+    assert_eq!("17mwx6".parse::<LookCode>().unwrap().style(), &style);
+    assert_eq!(plain().page, Backdrop::Dots);
 }

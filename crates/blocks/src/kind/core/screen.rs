@@ -9,7 +9,7 @@ use crate::kind::{
 listed! { 0: Screen(Screen) = "screen" }
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; the Swift views and the desktop draw the title and actions and leave Back to the host app.
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app.
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -19,6 +19,7 @@ kind! {
         actions: Option<Vec<Act>>,
         blocks: Option<Vec<Block>>,
         back: Option<String>,
+        narrow: Option<bool>,
         done: Option<Submit>,
         refresh: Option<bool>,
         pending: Option<Pending>,
@@ -139,6 +140,7 @@ fn bar() -> Block {
         .id("bar")
         .title("Run 14")
         .back("Runs")
+        .narrow(true)
         .actions(vec![act("Call", "call"), act("Report", "report")])
         .blocks(blocks);
     Block::Screen(Box::new(screen))

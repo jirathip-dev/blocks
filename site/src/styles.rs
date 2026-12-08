@@ -1,6 +1,6 @@
 use blocks::site::Look;
 use blocks::theme::{LookCode, SchemeName};
-use blocks::{Block, ButtonStyle, Card, ChipOption, Chips, List, Prose, Section, Tap, Tone};
+use blocks::{Block, ButtonStyle, Card, Choice, ChoiceOption, List, Section, Tap, Text, Tone};
 use serde_json::Value;
 
 use crate::pages::panel;
@@ -82,20 +82,22 @@ fn codes(looks: &[Named]) -> Block {
             text("look-code", &format!("`{worn}`")),
             copy("copy-code", "copy code", "code", ButtonStyle::Primary),
             copy("copy-link", "copy link", "link", ButtonStyle::Plain),
-            section("code-four", "The four", vec![b!(List(List::new(four).id("four")))]),
+            section("code-four", "The five", vec![b!(List(List::new(four).id("four")))]),
         ],
     )
 }
 
 fn chips(id: &str) -> Block {
-    let chip = |v: &str| ChipOption {
+    let chip = |v: &str| ChoiceOption {
         value: v.into(),
         label: v.into(),
+        ..ChoiceOption::default()
     };
-    b!(Chips(
-        Chips::new(id, vec![chip("open"), chip("closed")])
+    b!(Choice(
+        Choice::new(vec![chip("open"), chip("closed")])
+            .name(id)
             .id(id)
-            .selected(vec!["open".to_string()])
+            .selected("open")
     ))
 }
 
@@ -119,8 +121,8 @@ fn sample(axis: &str, looks: &[Named]) -> Vec<Block> {
             "",
             looks.iter().map(|(n, label, _)| panel(n, label)).collect(),
         )],
-        "type" => vec![b!(Prose(
-            Prose::new(vec![
+        "type" => vec![b!(Text(
+            Text::new().parts(vec![
                 heading("Build log, Tuesday"),
                 para(vec![span("Three builds ran; one waits on you. 1,284 ms.")])
             ])
@@ -152,6 +154,15 @@ fn sample(axis: &str, looks: &[Named]) -> Vec<Block> {
             .id(id("rows"))
         ))],
         "sections" => vec![section(&id("today"), "Today", vec![rows(&id("rows"))])],
+        "page" | "current" | "frames" | "corners" | "sizes" => vec![
+            b!(Card(
+                Card::new()
+                    .id(id("card"))
+                    .title("Deploy to staging")
+                    .subtitle("waiting on review")
+            )),
+            rows(&id("rows")),
+        ],
         _ => vec![
             section(&id("recent"), "Recent", vec![button(&id("retry"), "retry", ButtonStyle::Plain)]),
             chips(&id("chips")),
@@ -159,7 +170,7 @@ fn sample(axis: &str, looks: &[Named]) -> Vec<Block> {
     }
 }
 
-const AXES: [(&str, &str, &str); 10] = [
+const AXES: [(&str, &str, &str); 15] = [
     ("colour", "Colour", "The 19 colour tokens, once for light and once for dark; the device picks which. Each pair passes `theme::gate`."),
     ("type", "Type", "The font design every label is set in."),
     ("space", "Space", "A multiplier of the paddings and gaps."),
@@ -169,6 +180,11 @@ const AXES: [(&str, &str, &str); 10] = [
     ("fills", "Fills", "How a tinted part is filled: the primary action, the picked chip."),
     ("marks", "Marks", "Whether a state mark is a symbol or its word."),
     ("sections", "Sections", "How a section's header shows: a title, or quiet."),
+    ("page", "Page", "The page behind the blocks: the dot grid, or flat."),
+    ("current", "Current", "How the selected sidebar row, tab and chip show: an accent bar or fill, or a soft grey fill."),
+    ("frames", "Frames", "How surfaces stand apart: a 1 px line round each, or a fill with no line and rows split by one faint divider."),
+    ("corners", "Corners", "One radius on every part, or nested: cards at the radius, rows and buttons at two thirds of it, chips and tabs as pills."),
+    ("sizes", "Sizes", "The renderer's own text and control sizes, or readable: dense on a wide screen, larger text and 44 px targets on a phone."),
     ("labels", "Labels", "A case and up to 4 marks before or after a role's label."),
 ];
 
@@ -186,18 +202,18 @@ fn axis(looks: &[Named], (key, title, what): (&str, &str, &str)) -> Block {
     b!(Section(Section::new(blocks).id(format!("axis-{key}")).header(title)))
 }
 
-/// The Styles page: each axis of a look, a sample of it in the look worn, and its value in all four.
+/// The Styles page: each axis of a look, a sample of it in the look worn, and its value in all five.
 pub fn styles(looks: &[Named]) -> Page {
     let paper = looks.iter().find(|(n, _, _)| *n == "paper").map(|(_, _, l)| l);
     let json = serde_json::to_string_pretty(&paper).unwrap_or_default();
-    let own = Prose::new(vec![
+    let own = Text::new().parts(vec![
         heading("Bring your own"),
         para(vec![
             span("A look is a scheme pair and a "),
             code("Style"),
-            span(", defined by the app; these four are this site's own. "),
+            span(", defined by the app; these five are this site's own. "),
             code("theme::gate"),
-            span(" checks each scheme's contrast and colour distance, and this site's build runs it on all eight. Paper, as the page is handed it:"),
+            span(" checks each scheme's contrast and colour distance, and this site's build runs it on all ten. Paper, as the page is handed it:"),
         ]),
         listing("json", &json),
     ])
@@ -205,18 +221,18 @@ pub fn styles(looks: &[Named]) -> Page {
     let body = [
         vec![text(
             "intro",
-            "A look is a light and a dark scheme plus a `Style`. Pick one in the nav: every page changes in place and keeps it. The device picks light or dark. Each sample below wears the look you picked; its list gives the value in all four. [The look code](look-code.html) carries a whole look in one line.",
+            "A look is a light and a dark scheme plus a `Style`. Pick one in the nav: every page changes in place and keeps it. The device picks light or dark. Each sample below wears the look you picked; its list gives the value in all five. [The look code](look-code.html) carries a whole look in one line.",
         )],
         vec![codes(looks)],
         AXES.iter().map(|a| axis(looks, *a)).collect(),
-        vec![b!(Prose(own))],
+        vec![b!(Text(own))],
     ]
     .concat();
     page(
         "styles",
         "styles.html",
         "Styles",
-        "Four looks, each a scheme pair and a style: every axis, a sample of it, and its value in each look.",
+        "Five looks, each a scheme pair and a style: every axis, a sample of it, and its value in each look.",
         body,
     )
 }
@@ -225,7 +241,7 @@ const PARTS: [(&str, &str, &str); 4] = [
     ("version", "one character; this reader takes 1", "1"),
     (
         "style",
-        "5 characters, 0-9 a-z: the ten axes packed as one number",
+        "5 characters, 6 once a later axis is set, 0-9 a-z: the axes packed as one number",
         "0lspy",
     ),
     (
@@ -236,8 +252,8 @@ const PARTS: [(&str, &str, &str); 4] = [
     ("scheme", ". then a name; left out for blocks' own pair", ".console"),
 ];
 
-const ORDER: [(&str, &str); 12] = [
-    ("type", "default 0 · mono 1 · serif 2"),
+const ORDER: [(&str, &str); 18] = [
+    ("type", "default 0 · mono 1 · serif 2; inter 0 with its own digit"),
     ("space", "0, 0.25, 0.5 … 4 (17 steps)"),
     ("radius", "0, 0.25, 0.5 … 4 (17 steps)"),
     ("motion", "0, 0.25, 0.5 … 4 (17 steps)"),
@@ -249,9 +265,15 @@ const ORDER: [(&str, &str); 12] = [
     ("sections", "title 0 · quiet 1"),
     ("figures", "default 0 · tabular 1"),
     ("spring", "no 0 · yes 1: easing spring, its easing digit 0"),
+    ("inter", "no 0 · yes 1: type inter, its type digit 0"),
+    ("page", "dots 0 · flat 1"),
+    ("current", "bar 0 · fill 1"),
+    ("frames", "line 0 · fill 1"),
+    ("corners", "one 0 · nested 1"),
+    ("sizes", "fit 0 · readable 1"),
 ];
 
-/// The look code page: its parts, the axes in order, the labels and scheme rules, the four's codes and app usage.
+/// The look code page: its parts, the axes in order, the labels and scheme rules, the five's codes and app usage.
 pub fn format(looks: &[Named]) -> Page {
     let parts: Vec<Block> = PARTS
         .iter()
@@ -266,7 +288,7 @@ pub fn format(looks: &[Named]) -> Page {
         .iter()
         .map(|(n, label, l)| b!(Row(row(&format!("ex-{n}"), label, "", &code_of(n, l)))))
         .collect();
-    let usage = Prose::new(vec![
+    let usage = Text::new().parts(vec![
         listing("rust", "let look: LookCode = \"108bd0.paper\".parse()?;\nlook.style();   // a Style, every axis set\nlook.scheme();  // Some(\"paper\"): the app resolves it; None is theme::default()\nlook.to_string() == \"108bd0.paper\""),
         listing("ts", "mount({ root, layout, schemes, look: \"108bd0.paper\" });  // the app's own look\nlookCode.decode(\"108bd0.paper\");   // { style, scheme: \"paper\" }; throws on a bad code\nlookCode.encode(style, \"paper\");    // \"108bd0.paper\""),
     ])
@@ -280,8 +302,8 @@ pub fn format(looks: &[Named]) -> Page {
         ]),
         section("f-labels", "Labels", vec![text("f-labels-what", "For each decorated role, in the order kind, header, group, section, title, button, chip, back, said, picked: one byte of role × 3 + case (as-is, lower, upper), then the prefix and the suffix, each a length byte and its UTF-8, all as URL-safe base64.")]),
         section("f-scheme", "Scheme", vec![text("f-scheme-what", "The part after the dot only names a pair: a swag pack, or the app's own. blocks keeps no list of names and carries no colours. An app with no pair by that name wears the style on blocks' own pair and says so.")]),
-        section("f-examples", "The four", vec![b!(List(List::new(four).id("f-ex")))]),
-        section("f-use", "In an app", vec![b!(Prose(usage))]),
+        section("f-examples", "The five", vec![b!(List(List::new(four).id("f-ex")))]),
+        section("f-use", "In an app", vec![b!(Text(usage))]),
         text("f-wrong", "A code this reader cannot read (not a code, another version, made by a newer blocks, a bad labels part or scheme name) keeps the look you had and says why."),
     ];
     page(

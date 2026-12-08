@@ -6,6 +6,8 @@ export type Took = "patched" | "replaced" | "old" | "gap";
 export type Outdated = "app" | "server";
 export type State = "off" | "connecting" | "syncing" | "live" | "waiting" | "parked";
 type Held = { rev?: number; screen?: Block };
+/// The sync point a page was drawn at: the stream's epoch, the key's rev and its screen.
+export type Drawn = { epoch: string; rev: number; screen: Block };
 
 function take(h: Held, rev: number, screen: Block): Took {
   h.rev = rev;
@@ -41,8 +43,11 @@ export class Mirror {
     return this.outdated;
   }
 
-  open(k: string): void {
-    if (!this.keys.has(k)) this.keys.set(k, {});
+  open(k: string, d?: Drawn): void {
+    if (d) {
+      this.epoch = d.epoch;
+      this.keys.set(k, { rev: d.rev, screen: d.screen });
+    } else if (!this.keys.has(k)) this.keys.set(k, {});
   }
 
   close(k: string): void {
@@ -152,9 +157,9 @@ export function stream(o: { url: string; state?: (s: State) => void }) {
     src.onerror = () => say("waiting");
   };
   return {
-    open(k: string, f: On): void {
+    open(k: string, f: On, drawn?: Drawn): void {
       on.set(k, f);
-      m.open(k);
+      m.open(k, drawn);
       if (!es) connect();
       else void sync(m.have().filter((h) => h.k === k));
     },

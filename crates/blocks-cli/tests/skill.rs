@@ -52,7 +52,7 @@ fn skill_to_on_this_repo_is_the_generated_skill_plus_its_examples() {
     let mut got = tree(&to);
     let lanes = got.remove("examples/lanes.md").expect("the repo's example `lanes`");
     assert!(lanes.starts_with("# Example: `lanes`\n"), "{lanes}");
-    let screen = std::fs::read_to_string(root().join("fixtures/screens/drover/lanes.json")).unwrap();
+    let screen = std::fs::read_to_string(root().join("fixtures/screens/sample-dashboard/lanes.json")).unwrap();
     let want: serde_json::Value = serde_json::from_str(&screen).unwrap();
     assert!(lanes.contains(&serde_json::to_string_pretty(&want).unwrap()));
     let generated = tree(&root().join("skill/blocks"));

@@ -1,6 +1,6 @@
 # `heat`
 
-A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.
+The chart kind's heat map under its older name: write `chart` with the word `heat`.
 
 The Rust type `Heat`; in TS, `heat(fields: Heat)` from `web/src/gen/builders.ts`.
 

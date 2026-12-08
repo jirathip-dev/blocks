@@ -2,7 +2,7 @@ use serde_json::{Map, Value};
 
 use super::fallback;
 use crate::site::write::{fields, sends, W};
-use crate::{Chart, ChartKind, Series, Tone};
+use crate::{ChartKind, Named, Series, Tone};
 
 const H: f64 = 180.0;
 const ORDER: [&str; 5] = ["--l", "--c", "--a", "--p", "--g"];
@@ -34,7 +34,7 @@ fn at(s: &Series, i: usize) -> Option<f64> {
     s.values.get(i).and_then(serde_json::Number::as_f64)
 }
 
-fn svg(c: &Chart, (lo, hi): (f64, f64)) -> String {
+fn svg(c: &Named, (lo, hi): (f64, f64)) -> String {
     let n = c.x.len();
     let w = num(f(n) * 10.0);
     let y = |v: f64| H - (v - lo) / (hi - lo) * H;
@@ -101,12 +101,12 @@ fn svg(c: &Chart, (lo, hi): (f64, f64)) -> String {
     out + "</svg>"
 }
 
-fn value(v: Option<f64>, c: &Chart) -> String {
-    Chart::written(v, c.format.as_ref(), c.currency.as_deref())
+fn value(v: Option<f64>, c: &Named) -> String {
+    Named::written(v, c.format.as_ref(), c.currency.as_deref())
 }
 
-fn label(c: &Chart, x: &str, long: bool) -> String {
-    Chart::month(x, long, c.lang.as_deref() == Some("th"), c.era.as_ref())
+fn label(c: &Named, x: &str, long: bool) -> String {
+    Named::month(x, long, c.lang.as_deref() == Some("th"), c.era.as_ref())
 }
 
 fn pct(share: f64) -> String {
@@ -129,7 +129,7 @@ fn tap(w: &mut W<'_>, b: &Value, x: &str, cls: &str, attrs: &[(&str, &str)]) {
     w.open("button", cls, &all);
 }
 
-fn legend(w: &mut W<'_>, c: &Chart, at_x: Option<usize>) {
+fn legend(w: &mut W<'_>, c: &Named, at_x: Option<usize>) {
     w.open("div", "chl", &[]);
     if let Some(x) = at_x.and_then(|i| c.x.get(i)) {
         w.el("span", "chx", &label(c, x, true));
@@ -152,7 +152,7 @@ fn legend(w: &mut W<'_>, c: &Chart, at_x: Option<usize>) {
     w.close("div");
 }
 
-fn table(w: &mut W<'_>, c: &Chart, head: &[String], rows: &[Vec<String>]) {
+fn table(w: &mut W<'_>, c: &Named, head: &[String], rows: &[Vec<String>]) {
     w.open("details", "", &[]);
     w.el(
         "summary",
@@ -177,7 +177,7 @@ fn table(w: &mut W<'_>, c: &Chart, head: &[String], rows: &[Vec<String>]) {
     w.close("details");
 }
 
-fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
+fn plot(w: &mut W<'_>, c: &Named, b: &Value) {
     let n = c.x.len();
     let empty = c.series.iter().all(|s| s.values.is_empty()) || n == 0;
     let picked = c
@@ -239,7 +239,7 @@ fn plot(w: &mut W<'_>, c: &Chart, b: &Value) {
     table(w, c, &head, &rows);
 }
 
-fn ticks(w: &mut W<'_>, c: &Chart, empty: bool, (lo, hi): (f64, f64)) {
+fn ticks(w: &mut W<'_>, c: &Named, empty: bool, (lo, hi): (f64, f64)) {
     w.open("div", "chy", &[]);
     for t in [0.0, 0.5, 1.0] {
         let top = format!("top:{}%", num(100.0 - t * 100.0));
@@ -255,7 +255,7 @@ fn ticks(w: &mut W<'_>, c: &Chart, empty: bool, (lo, hi): (f64, f64)) {
     w.close("div");
 }
 
-fn xlabels(w: &mut W<'_>, c: &Chart, picked: Option<usize>) {
+fn xlabels(w: &mut W<'_>, c: &Named, picked: Option<usize>) {
     let n = c.x.len();
     w.open("div", "chx2", &[]);
     let (wide, phone) = (n.div_ceil(12).max(1), n.div_ceil(6).max(1));
@@ -275,7 +275,7 @@ fn xlabels(w: &mut W<'_>, c: &Chart, picked: Option<usize>) {
 }
 
 
-fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
+fn donut(w: &mut W<'_>, c: &Named, b: &Value) {
     let parts = c.slices();
     let total: f64 = parts.iter().map(|p| p.1).sum();
     let share = |v: f64| if total > 0.0 { v / total * 100.0 } else { 0.0 };
@@ -335,7 +335,13 @@ fn donut(w: &mut W<'_>, c: &Chart, b: &Value) {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let Ok(c) = serde_json::from_value::<Chart>(b.clone()) else {
+    match b.get("chart").and_then(Value::as_str) {
+        Some("plot") => return super::plot::draw(w, b),
+        Some("box") => return super::boxplot::draw(w, b),
+        Some("heat") => return super::heat::draw(w, b),
+        _ => {}
+    }
+    let Ok(c) = serde_json::from_value::<Named>(b.clone()) else {
         return fallback(w, b);
     };
     w.open_block("div", "card chart as-surface", b, &[]);

@@ -2,12 +2,12 @@
   "screens": {"/screens/sim":{"blocks":[{"id":"n15","markdown":"xquwhdcj","type":"text"},{"id":"n14","markdown":"wxnqyvyg","type":"text"},{"id":"n12","markdown":"jvxbmloc","type":"text"},{"id":"n6","markdown":"jutsmgsz","type":"text"},{"id":"n13","markdown":"bwhbjlxs","type":"text"},{"id":"n11","markdown":"cwqarafu","type":"text"}],"id":"s","title":"sim 2","type":"screen"}},
   "steps": [
     {"open":"/screens/sim"},
-    {"hello":{"epoch":"e0","keys":16,"sid":"sid","v":1},"outdated":null},
+    {"hello":{"epoch":"e0","keys":16,"sid":"sid","v":2},"outdated":null},
     {"have":[{"k":"/screens/sim"}]},
     {"sent":[{"k":"/screens/sim"}],"synced":{"keys":[{"k":"/screens/sim","rev":1,"screen":{"blocks":[{"id":"r0","markdown":"kkymhd","type":"text"},{"id":"r1","markdown":"dsrzng","type":"text"},{"id":"r2","markdown":"hmnbpl","type":"text"},{"id":"r3","markdown":"ksfepn","type":"text"},{"id":"r4","markdown":"jpnuaj","type":"text"},{"id":"r5","markdown":"utnqie","type":"text"},{"action":"act-1","id":"r6","label":"ypqhnf","type":"button"},{"id":"r7","markdown":"pcciii","type":"text"},{"id":"r8","markdown":"lcbgjz","type":"text"}],"id":"s","title":"sim","type":"screen"}}]},"took":["replaced"]},
     {"frame":{"from":1,"k":"/screens/sim","ops":[{"block":{"id":"n1","markdown":"zvevttmr","type":"text"},"into":"s","op":"insert"},{"before":"r4","id":"r6","into":"s","op":"move"},{"before":"r2","id":"r7","into":"s","op":"move"},{"before":"r7","id":"r3","into":"s","op":"move"},{"fields":{"markdown":"aeragiuu"},"id":"r5","op":"merge"},{"before":"r3","id":"r5","into":"s","op":"move"},{"block":{"action":"act-2","id":"r1","label":"uvjoakvb","type":"button"},"id":"r1","op":"replace"}],"rev":2},"took":"patched"},
     {"frame":{"k":"/screens/sim","rev":3,"screen":{"blocks":[{"id":"r0","markdown":"kkymhd","type":"text"},{"id":"r5","markdown":"rvwethxa","type":"text"},{"id":"r3","markdown":"ksfepn","type":"text"},{"id":"r7","markdown":"pcciii","type":"text"},{"id":"r6","markdown":"lvmhluih","type":"text"},{"id":"r4","markdown":"mpvrgioi","type":"text"},{"id":"r8","markdown":"lcbgjz","type":"text"},{"id":"n1","markdown":"zvevttmr","type":"text"}],"id":"s","title":"sim 1","type":"screen"}},"took":"replaced"},
-    {"hello":{"epoch":"e0","keys":16,"sid":"sid","v":1},"outdated":null},
+    {"hello":{"epoch":"e0","keys":16,"sid":"sid","v":2},"outdated":null},
     {"have":[{"k":"/screens/sim","rev":3}]},
     {"sent":[{"k":"/screens/sim","rev":3}],"synced":{"keys":[{"k":"/screens/sim","rev":4,"screen":{"blocks":[{"id":"r0","markdown":"kkymhd","type":"text"},{"id":"r5","markdown":"rvwethxa","type":"text"},{"id":"r3","markdown":"ksfepn","type":"text"},{"id":"n2","markdown":"fxdccxaw","type":"text"},{"id":"r7","markdown":"pcciii","type":"text"},{"id":"r6","markdown":"lvmhluih","type":"text"},{"id":"r4","markdown":"mochbvij","type":"text"},{"id":"r8","markdown":"fipjjewr","type":"text"},{"id":"n1","markdown":"zvevttmr","type":"text"}],"id":"s","title":"sim 0","type":"screen"}}]},"took":["replaced"]},
     {"frame":{"from":4,"k":"/screens/sim","ops":[{"id":"r4","op":"remove"},{"fields":{"markdown":"fnpubybl"},"id":"r8","op":"merge"},{"fields":{"markdown":"dqbuaxoy"},"id":"n2","op":"merge"},{"before":"r0","block":{"id":"n3","markdown":"frpkoahj","type":"text"},"into":"s","op":"insert"}],"rev":5},"took":"patched"},
@@ -15,7 +15,7 @@
     {"frame":{"from":6,"k":"/screens/sim","ops":[{"fields":{"markdown":"eshdcbgn"},"id":"r5","op":"merge"},{"before":"r5","block":{"id":"n4","markdown":"yiqlobux","type":"text"},"into":"s","op":"insert"}],"rev":7},"took":"patched"},
     {"frame":{"k":"/screens/sim","rev":8,"screen":{"blocks":[{"id":"n3","markdown":"yljxxoxm","type":"text"},{"id":"r0","markdown":"kkymhd","type":"text"},{"id":"n4","markdown":"yiqlobux","type":"text"},{"id":"r5","markdown":"eshdcbgn","type":"text"},{"id":"r7","markdown":"pcciii","type":"text"},{"id":"n5","markdown":"rzniwikl","type":"text"},{"id":"r6","markdown":"lvmhluih","type":"text"},{"id":"n1","markdown":"zvevttmr","type":"text"}],"id":"s","title":"sim 1","type":"screen"}},"took":"replaced"},
     {"frame":{"from":8,"k":"/screens/sim","ops":[{"fields":{"markdown":"cgvonmxw"},"id":"r5","op":"merge"}],"rev":9},"took":"patched"},
-    {"hello":{"epoch":"e0","keys":16,"sid":"sid","v":1},"outdated":null},
+    {"hello":{"epoch":"e0","keys":16,"sid":"sid","v":2},"outdated":null},
     {"have":[{"k":"/screens/sim","rev":9}]},
     {"sent":[{"k":"/screens/sim","rev":9}],"synced":{"keys":[{"k":"/screens/sim","rev":12,"screen":{"blocks":[{"id":"n8","markdown":"shbkyiev","type":"text"},{"action":"act-3","id":"n6","label":"fqmnwebu","type":"button"},{"action":"act-1","id":"n3","label":"bvlqfitu","type":"button"},{"id":"r7","markdown":"pcciii","type":"text"},{"id":"n1","markdown":"zvevttmr","type":"text"},{"id":"n4","markdown":"yiqlobux","type":"text"}],"id":"s","title":"sim 2","type":"screen"}}]},"took":["replaced"]},
     {"frame":{"from":12,"k":"/screens/sim","ops":[{"id":"r7","op":"remove"}],"rev":13},"took":"patched"},
@@ -50,6 +50,6 @@
     {"frame":{"from":29,"k":"/screens/sim","ops":[{"block":{"id":"n11","markdown":"cwqarafu","type":"text"},"id":"n11","op":"replace"},{"fields":{"markdown":"jutsmgsz"},"id":"n6","op":"merge"},{"before":"n13","block":{"id":"n14","markdown":"cgqkcial","type":"text"},"into":"s","op":"insert"}],"rev":30},"took":"patched"},
     {"frame":{"from":30,"k":"/screens/sim","ops":[{"before":"n13","id":"n6","into":"s","op":"move"},{"before":"n6","id":"n12","into":"s","op":"move"},{"fields":{"markdown":"wxnqyvyg"},"id":"n14","op":"merge"},{"before":"n14","block":{"id":"n15","markdown":"xquwhdcj","type":"text"},"into":"s","op":"insert"}],"rev":31},"took":"patched"}
   ],
-  "v": 1,
+  "v": 2,
   "why": "generated by `just gen` from seed 1 of SEEDS in crates/blocks/tests/sim.rs"
 }

@@ -7,7 +7,7 @@
   "name": "Scout",
   "children": [
     {
-      "kind": "prose",
+      "kind": "text",
       "id": "chat-a",
       "variant": null,
       "drawn": "native",
@@ -25,7 +25,7 @@
       "children": []
     },
     {
-      "kind": "prose",
+      "kind": "text",
       "id": "chat-b",
       "variant": null,
       "drawn": "native",

@@ -2,9 +2,9 @@ use std::path::{Path, PathBuf};
 
 use blocks::gesture::{step, Effect, Event, Nudge, Phase, Rules};
 use blocks::{
-    Action, BarGrab, BarPart, Block, Built, Cell, CellEdit, Chart, DaySpan, Days, Fault, GridChange, GridGrab,
-    GridReach, List, MarkChange, MarkGrab, MarkReach, Media, PointGrab, PointMove, PointReach, SortDir, Table,
-    TableSort, Timeline,
+    Action, BarGrab, BarPart, Block, Built, Cell, CellEdit, DaySpan, Days, Fault, GridChange, GridGrab, GridReach,
+    List, MarkChange, MarkGrab, MarkReach, Media, Named, PointGrab, PointMove, PointReach, SortDir, Table, TableSort,
+    Timeline,
 };
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -360,7 +360,7 @@ struct PointCase {
 #[test]
 fn chart_rules_give_each_fixture_case_its_point_its_words_and_its_steps() {
     let f = read("chart.json");
-    let c: Chart = serde_json::from_value(f["block"].clone()).unwrap();
+    let c: Named = serde_json::from_value(f["block"].clone()).unwrap();
     let cases: Vec<PointCase> = serde_json::from_value(f["cases"].clone()).unwrap();
     assert!(cases.len() >= 20);
     for k in &cases {
@@ -394,7 +394,7 @@ fn a_chart_with_no_move_takes_no_gesture_and_a_stacked_or_donut_one_with_move_is
         series: "Target".into(),
         at: "2026-05".into(),
     };
-    let mut still: Chart = serde_json::from_value(block.clone()).unwrap();
+    let mut still: Named = serde_json::from_value(block.clone()).unwrap();
     still.moves = None;
     assert_eq!(
         (still.word(&grab), still.start(&grab), still.steps(&grab)),
@@ -413,7 +413,7 @@ fn a_chart_with_no_move_takes_no_gesture_and_a_stacked_or_donut_one_with_move_is
             }],
             "{kind}"
         );
-        let c: Chart = serde_json::from_value(b).unwrap();
+        let c: Named = serde_json::from_value(b).unwrap();
         assert_eq!(c.start(&grab), None, "{kind}");
     }
 }

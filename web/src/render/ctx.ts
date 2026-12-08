@@ -20,6 +20,7 @@ export type Ctx = {
   held?: Map<string, Held>;
   view?: Map<string, Record<string, unknown>>;
   file?: OnFile | undefined;
+  menu?: { label: string; go: () => void }[] | undefined;
 };
 
 /// The body a post sends from `screen`: the wire's action.

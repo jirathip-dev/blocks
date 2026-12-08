@@ -124,7 +124,7 @@ for how long, and what does the user see before a picture arrives and when it ne
 
 ## Hot files
 
-None. `drover hotspots blocks` lists `crates/blocks/src/codegen/theme.rs` and `docs/consume.md`; this issue touches
+None. The hotspots report lists `crates/blocks/src/codegen/theme.rs` and `docs/consume.md`; this issue touches
 neither. Each view is already its own file under `draw/`; `stage.rs` and `arch.toml` are `shared` with size caps and
 gain a few lines each. There is nothing to convert, so no `frozen`, `collect` or `generated` line is added.
 
@@ -150,7 +150,7 @@ Then the lock, once: `cargo update -p flate2 --precise 1.1.9`.
 image = "the PNG, JPEG and WebP decoders, for pictures in blocks-desktop only; no other format and no rayon"
 ```
 
-`.drover/arch.toml`: one new layer, and `"desktop-picture"` added to the `may_use` of `desktop-cx`, `desktop-draw` and
+`arch.toml`: one new layer, and `"desktop-picture"` added to the `may_use` of `desktop-cx`, `desktop-draw` and
 `desktop-stage`:
 
 ```toml
@@ -179,8 +179,8 @@ except = ["crates/blocks-desktop/src/picture/store.rs"]
 reason = "a texture is made and counted by the picture store, which bounds them"
 ```
 
-`.drover/rules.md`, the layers line, in place, so the file keeps its line count: `desktop-look <- desktop-cx` becomes
-`desktop-look <- desktop-picture <- desktop-cx`.
+The rules file (`rules.md`), the layers line, in place, so the file keeps its line count:
+`desktop-look <- desktop-cx` becomes `desktop-look <- desktop-picture <- desktop-cx`.
 
 `docs/desktop.md`: the line that lists `images` and `media` as waiting for a decoder goes; a short section says what
 `usage.md`'s first part says. `docs/deps.md` needs no line: the list lives in `.gatekeeper/deps.toml`.

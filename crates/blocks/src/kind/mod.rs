@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 mod macros;
 mod core;
 mod field;
+mod fit;
 mod locale;
 mod parts;
 mod read;
@@ -12,6 +13,7 @@ mod sample;
 pub(crate) use core::words as timeline_words;
 pub use core::*;
 pub use field::*;
+pub(crate) use fit::{Fit, Held};
 pub use locale::{Era, Lang, Locale};
 pub use parts::*;
 pub(crate) use read::linkable;
@@ -27,6 +29,15 @@ wire! {
         #[serde(flatten)]
         more: Fields,
     }
+}
+
+/// A name or a field that still reads and draws, and what to write instead.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Old {
+    pub was: &'static str,
+    pub field: Option<&'static str>,
+    pub write: &'static str,
+    pub gone: u8,
 }
 
 fn app_kind<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {

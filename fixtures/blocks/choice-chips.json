@@ -1,0 +1,17 @@
+{
+  "type": "choice",
+  "id": "chips",
+  "name": "effort",
+  "action": "filter",
+  "selected": "low",
+  "options": [
+    {
+      "value": "low",
+      "label": "low"
+    },
+    {
+      "value": "high",
+      "label": "high"
+    }
+  ]
+}

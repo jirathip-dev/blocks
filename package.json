@@ -1,6 +1,6 @@
 {
   "name": "@jirathip-dev/blocks",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "description": "The framework-neutral blocks core (generated types, builders, check, the evaluator, tree tests, choose and the scheme CSS writer), its React adapter, and the HTML renderer and shell a page mounts",
   "keywords": [
     "ui",
@@ -32,7 +32,7 @@
     },
     "./blocks.css": "./web/dist/blocks.scoped.css"
   },
-  "files": ["web/dist/core.js", "web/dist/react.js", "web/dist/blocks.js", "web/dist/import.js", "web/dist/scan.js", "web/dist/blocks.css", "web/dist/blocks.scoped.css", "web/dist/types"],
+  "files": ["web/dist/core.js", "web/dist/react.js", "web/dist/blocks.js", "web/dist/import.js", "web/dist/scan.js", "web/dist/blocks.css", "web/dist/blocks.scoped.css", "web/dist/InterVariable.woff2", "web/dist/Inter-OFL.txt", "web/dist/types"],
   "peerDependencies": {
     "react": ">=19"
   },

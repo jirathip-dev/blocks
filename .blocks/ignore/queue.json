@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "lint/nesting",
+    "at": "screen#queue/card#fleet-foreman/section#inprogress",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "lint/nesting",
+    "at": "screen#queue/card#fleet-foreman/section#queued",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/contrast",
+    "at": "screen#queue/card#fleet-foreman/section#inprogress/list~0/row#q-690",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "screen#queue/card#fleet-foreman/button#drive",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "screen#queue/card#fleet-foreman/button#pause",
+    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
+  },
+  {
+    "rule": "render/tap-target",
+    "at": "screen#queue/choice#repo",
+    "reason": "the same finding the baseline held before #728 renamed this sample's chips to choice"
+  }
+]

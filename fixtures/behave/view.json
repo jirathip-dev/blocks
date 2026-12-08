@@ -11,7 +11,7 @@
     "state": { "more": false, "places": 3 },
     "actions": [{ "label": "Save", "action": "save", "enabled": { "get": "more" } }, { "label": "Help", "action": "help", "enabled": { "fold": [] } }],
     "blocks": [
-      { "type": "chips", "id": "plan", "name": "plan", "selected": ["free"], "options": [{ "value": "free", "label": "Free" }, { "value": "team", "label": "Team" }] },
+      { "type": "choice", "id": "plan", "name": "plan", "selected": ["free"], "options": [{ "value": "free", "label": "Free" }, { "value": "team", "label": "Team" }] },
       {
         "type": "form",
         "id": "join",

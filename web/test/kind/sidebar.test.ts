@@ -28,7 +28,7 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-async function open(width, adapter) {
+async function open(width, adapter, screen = SCREEN, kept = null) {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
   await page.route("**/*", (r) => {
@@ -41,13 +41,24 @@ async function open(width, adapter) {
   await page.goto(BASE);
   await page.waitForFunction(() => window.B);
   await page.clock.pauseAt(new Date("2026-01-01T01:00:00Z"));
-  await page.evaluate(boot, [SCREEN, adapter]);
+  if (kept !== null) await page.evaluate((v) => localStorage.setItem("sidebar-pin:side", v), kept);
+  await page.evaluate(boot, [screen, adapter]);
   return page;
 }
 
 const state = (page) => page.$eval(".sd", (e) => e.dataset.side);
 const left = (page, sel) => page.$eval(sel, (e) => Math.round(e.getBoundingClientRect().left));
 const width = (page) => page.$eval(".sdp", (e) => Math.round(e.getBoundingClientRect().width));
+const bar = (page) => page.$$eval(".sdtb .sdk", (es) => es.map((e) => e.getAttribute("title")));
+const filled = (page) => page.$$eval(".sdtb .sdk", (es) => es.filter((e) => getComputedStyle(e).backgroundColor !== "rgba(0, 0, 0, 0)").map((e) => e.getAttribute("title")));
+const sheet = (page) => page.$$eval("dialog[open] .mdb :is(.sh, .rt)", (es) => es.map((e) => e.textContent.replace(/^\S+ {2}/, "")));
+const title = (page) => page.$eval("dialog[open] .mdt", (e) => e.textContent);
+const shut = (page) => page.$$eval("dialog[open]", (ds) => ds.length === 0);
+const many = (n, current = -1) => {
+  const links = Array.from({ length: n - 1 }, (_, i) => ({ label: `P${i}`, href: `#p${i}`, icon: "•", ...(i === current ? { current: true } : {}) }));
+  const side = { type: "sidebar", id: "side", label: "main", groups: [{ links: links.slice(0, 3) }, { title: "Second", links: links.slice(3) }], footer: [{ label: "Help", href: "#help", icon: "?" }] };
+  return { ...SCREEN, blocks: [side, SCREEN.blocks[1]] };
+};
 
 for (const adapter of ["html", "react"]) {
   test(`${adapter}: at 1440 the rail opens over the page on hover after a beat and shuts after leaving; the page never moves`, async () => {
@@ -89,7 +100,41 @@ for (const adapter of ["html", "react"]) {
     deepStrictEqual([await state(page), await left(page, ".list")], ["pinned", 232], "pinned from the first paint after a reload");
     await page.locator(".sdpin").click();
     deepStrictEqual([await state(page), await left(page, ".list")], ["rail", 72]);
-    strictEqual(await page.evaluate(() => localStorage.getItem("sidebar-pin:side")), null);
+    strictEqual(await page.evaluate(() => localStorage.getItem("sidebar-pin:side")), "0");
+    await page.close();
+  });
+
+  test(`${adapter}: a screen's pinned sidebar starts pinned at 1440 with labels in view until the user's own pin, and keeps its tab bar at 390`, async () => {
+    const asks = { ...SCREEN, blocks: [{ ...side, pinned: true }, SCREEN.blocks[1]] };
+    let page = await open(1440, adapter, asks);
+    deepStrictEqual([await state(page), await width(page), await left(page, ".list")], ["pinned", 224, 232]);
+    ok(await page.isVisible(".sdp .sdgt"), "group titles show");
+    ok((await page.$eval(".sdp [aria-current=page] .sdl", (e) => e.getBoundingClientRect().width)) > 20, "labels show");
+    await page.locator(".sdpin").click();
+    deepStrictEqual([await state(page), await left(page, ".list"), await page.evaluate(() => localStorage.getItem("sidebar-pin:side"))], ["rail", 72, "0"]);
+    await page.close();
+    page = await open(1440, adapter, asks, "0");
+    deepStrictEqual([await state(page), await width(page), await left(page, ".list")], ["rail", 64, 72], "a stored unpin beats the screen");
+    await page.close();
+    page = await open(1440, adapter, SCREEN, "1");
+    deepStrictEqual([await state(page), await left(page, ".list")], ["pinned", 232], "a stored pin beats its absence");
+    await page.close();
+    const phone = async (screen) => {
+      const p = await open(390, adapter, screen);
+      const seen = [await left(p, ".list"), await p.isVisible(".sdtb"), await p.isVisible(".sdp"), await p.isVisible(".sdpin")];
+      await p.close();
+      return seen;
+    };
+    const plain = await phone(SCREEN);
+    deepStrictEqual(plain.slice(1), [true, false, false]);
+    deepStrictEqual(await phone(asks), plain, "the phone keeps its tab bar, the sheet shut");
+  });
+
+  test(`${adapter}: each rail link, group, brand and footer link carries its label as its tooltip`, async () => {
+    const page = await open(1440, adapter);
+    const titles = await page.$$eval(".sdp :is(a, button).sdk", (es) => es.map((e) => e.getAttribute("title")));
+    deepStrictEqual(titles, ["Workspace", "Home", "Inbox", "Projects", "Spring launch", "Archive", "Alerts", "Settings"]);
+    strictEqual(await page.locator(".sdl[title]").count(), 0);
     await page.close();
   });
 
@@ -112,72 +157,98 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 
-  test(`${adapter}: at 390 the menu button opens the drawer; a tap outside, a link or Escape closes it and focus goes back`, async () => {
-    const page = await open(390, adapter);
-    const menu = page.getByRole("button", { name: "menu", exact: true });
-    ok(await page.locator(".sdp").isHidden(), "the closed drawer is out of reach");
-    await menu.click();
-    deepStrictEqual([await state(page), await menu.getAttribute("aria-expanded"), await left(page, ".sdp")], ["drawer", "true", 0]);
-    strictEqual(await page.evaluate(() => document.activeElement.textContent), "◈Workspace", "focus moves into the drawer");
-    await page.mouse.click(370, 400);
-    deepStrictEqual([await state(page), await menu.getAttribute("aria-expanded")], ["rail", "false"]);
-    strictEqual(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "menu");
-    await menu.click();
-    await page.getByRole("link", { name: "Home" }).click();
-    strictEqual(await state(page), "rail", "a link closes it");
-    await menu.click();
+  test(`${adapter}: at 390 More opens the real sheet kind with the links past the fourth by group; a tap outside, a row or Escape closes it and focus goes back`, async () => {
+    const page = await open(390, adapter, many(9, 6));
+    const more = page.getByRole("button", { name: "More", exact: true });
+    deepStrictEqual(await bar(page), ["P0", "P1", "P2", "P3", "More"]);
+    ok((await page.locator(".sdp").isHidden()) && (await shut(page)), "no drawer and no sheet until More is tapped");
+    await more.click();
+    deepStrictEqual([await more.getAttribute("aria-expanded"), await more.getAttribute("aria-haspopup")], ["true", "dialog"]);
+    const d = page.getByRole("dialog", { name: "More" });
+    ok((await d.locator(".mdk").isVisible()) && (await d.evaluate((e) => e.classList.contains("md"))), "the sheet kind's own frame and drag handle");
+    deepStrictEqual([await title(page), await sheet(page)], ["More", ["Second", "P4", "P5", "P6", "P7", "Help"]], "the leftovers in order under their group, then the footer");
+    deepStrictEqual(await page.$$eval("dialog[open] .row[aria-current=page] .rt", (es) => es.map((e) => e.textContent)), ["•  P6"], "the current page behind More is marked in the sheet");
+    const r = await d.evaluate((e) => [Math.round(e.getBoundingClientRect().bottom), Math.round(e.getBoundingClientRect().width)]);
+    deepStrictEqual(r, [800, 390], "the sheet rises from the foot, full width");
+    await page.mouse.click(200, 40);
+    deepStrictEqual([await shut(page), await more.getAttribute("aria-expanded")], [true, "false"]);
+    strictEqual(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "More");
+    await more.click();
+    await page.locator("dialog[open] .row", { hasText: "P5" }).click();
+    deepStrictEqual([await shut(page), await page.evaluate(() => location.hash)], [true, "#p5"], "a row goes to its link and closes the sheet");
+    await more.click();
     await page.keyboard.press("Escape");
-    strictEqual(await state(page), "rail");
-    await menu.click();
-    await page.keyboard.press("Shift+Tab");
-    ok(await page.evaluate(() => document.querySelector(".sdp").contains(document.activeElement)), "focus stays inside the open drawer");
+    ok(await shut(page));
     await page.close();
   });
 
-  test(`${adapter}: an image icon and a glyph icon both draw at the icon size in the rail at 1440 and in the drawer at 390, named by the label`, async () => {
-    const icons = async (page) => {
-      const box = (name) => page.getByRole("link", { name, exact: true }).locator(".sdi").evaluate((e) => {
+  test(`${adapter}: at 390 a parent tab opens the sheet titled with its label holding only its children, closed or open on the rail, and More never repeats a tab`, async () => {
+    const extra = [{ label: "Reports", href: "#reports", icon: "R" }, { label: "Team", href: "#team", icon: "T" }];
+    for (const fold of [true, false]) {
+      const groups = side.groups.map((g, i) => (i === 1 ? { ...g, links: [...g.links.map((l) => (l.children ? { ...l, open: fold } : l)), ...extra] } : g));
+      const page = await open(390, adapter, { ...SCREEN, blocks: [{ ...side, groups }, SCREEN.blocks[1]] });
+      deepStrictEqual(await bar(page), ["Home", "Inbox", "Projects", "Alerts", "More"]);
+      await page.getByRole("button", { name: "More", exact: true }).click();
+      deepStrictEqual([await title(page), await sheet(page)], ["More", ["Work", "Reports", "Team", "Settings"]], "the leftovers only, no tab repeated");
+      await page.keyboard.press("Escape");
+      const projects = page.locator(".sdtb").getByRole("button", { name: "Projects" });
+      await projects.click();
+      strictEqual(await projects.getAttribute("aria-expanded"), "true");
+      deepStrictEqual([await title(page), await sheet(page)], ["Projects", ["Spring launch", "Archive"]], `its own children under its label (open: ${fold})`);
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "More", exact: true }).click();
+      deepStrictEqual([await title(page), await sheet(page)], ["More", ["Work", "Reports", "Team", "Settings"]], "More is whole again after a parent's sheet");
+      await page.close();
+    }
+  });
+
+  test(`${adapter}: at 390 the bar holds every link up to 5, else 4 and More; the current tab is filled, and More is filled when the current page is behind it`, async () => {
+    for (const [n, want] of [
+      [4, ["P0", "P1", "P2", "Help"]],
+      [5, ["P0", "P1", "P2", "P3", "Help"]],
+      [6, ["P0", "P1", "P2", "P3", "More"]],
+      [9, ["P0", "P1", "P2", "P3", "More"]],
+    ]) {
+      const page = await open(390, adapter, many(n));
+      deepStrictEqual(await bar(page), want, `${n} links`);
+      const box = await page.$eval(".sdtb", (e) => e.getBoundingClientRect().toJSON());
+      ok(box.bottom <= 800 - 12 && box.left >= 12 && box.right <= 390 - 12, `${n}: it floats over the page's foot`);
+      const tabs = await page.$$eval(".sdtb .sdk", (es) => es.map((e) => [Math.round(e.getBoundingClientRect().width) >= 44, Math.round(e.getBoundingClientRect().height) >= 44]));
+      ok(tabs.every(([w, h]) => w && h), `${n}: every tab is at least 44 px each way`);
+      await page.close();
+    }
+    let page = await open(390, adapter, many(6, 1));
+    deepStrictEqual(await filled(page), ["P1"], "the current tab is filled");
+    await page.close();
+    page = await open(390, adapter, many(9, 6));
+    deepStrictEqual(await filled(page), ["More"], "a current page behind More fills More");
+    await page.close();
+  });
+
+  test(`${adapter}: at 390 the page has one title and no menu bar; at 1440 the rail draws no tab bar`, async () => {
+    let page = await open(390, adapter);
+    deepStrictEqual([await page.locator(".b-screen__title:visible").count(), await page.getByRole("button", { name: "menu", exact: true }).count(), await page.getByText("≡").count()], [1, 0, 0]);
+    ok((await page.$eval(".sdtb", (e) => e.getBoundingClientRect().top)) > (await page.$eval(".list", (e) => e.getBoundingClientRect().bottom)), "the bar sits under the page, not over its title");
+    ok((await page.$eval(".b-screen__title", (e) => parseFloat(getComputedStyle(e).fontSize))) >= 28, "the phone title is large");
+    await page.close();
+    page = await open(1440, adapter);
+    strictEqual(await page.isVisible(".sdtb"), false);
+    await page.close();
+  });
+
+  test(`${adapter}: an image icon and a glyph icon both draw at the icon size in the rail at 1440 and in the tab bar at 390, named by the label`, async () => {
+    const icons = async (page, within = ".sdp") => {
+      const box = (name) => page.locator(within).getByRole("link", { name, exact: true }).locator(".sdi").evaluate((e, w) => {
         const r = e.getBoundingClientRect();
-        return [e.tagName, e.getAttribute("aria-hidden"), e.tagName === "IMG" ? e.complete && e.naturalWidth > 0 : e.textContent, Math.round(r.width), r.height > 0 && r.right <= e.closest(".sdp").getBoundingClientRect().right];
-      });
+        return [e.tagName, e.getAttribute("aria-hidden"), e.tagName === "IMG" ? e.complete && e.naturalWidth > 0 : e.textContent, Math.round(r.width), r.height > 0 && r.right <= e.closest(w).getBoundingClientRect().right];
+      }, within);
       return [await box("Home"), await box("Alerts 3 need attention")];
     };
     const rail = await open(1440, adapter);
     deepStrictEqual(await icons(rail), [["IMG", "true", true, 24, true], ["I", "true", "⚑", 24, true]]);
     await rail.close();
     const phone = await open(390, adapter);
-    await phone.getByRole("button", { name: "menu", exact: true }).click();
-    strictEqual(await state(phone), "drawer");
-    deepStrictEqual(await icons(phone), [["IMG", "true", true, 24, true], ["I", "true", "⚑", 24, true]]);
+    deepStrictEqual(await icons(phone, ".sdtb"), [["IMG", "true", true, 24, true], ["I", "true", "⚑", 24, true]]);
     await phone.close();
-  });
-
-  test(`${adapter}: at 390 a swipe from the left edge follows the finger and opens past a third or on a flick; a swipe left shuts it`, async () => {
-    const page = await open(390, adapter);
-    const drag = async (sel, xs, ms) => {
-      const at = ([type, x]) => {
-        const e = new PointerEvent(type, { pointerId: 7, pointerType: "touch", clientX: x, clientY: 400, bubbles: true });
-        (type === "pointerdown" ? document.querySelector(window.grip) : window).dispatchEvent(e);
-        return document.querySelector(".sd").style.getPropertyValue("--pull");
-      };
-      await page.evaluate((s) => (window.grip = s), sel);
-      await page.evaluate(at, ["pointerdown", xs[0]]);
-      const pulls = [];
-      for (const x of xs.slice(1)) {
-        await page.clock.runFor(ms);
-        pulls.push(await page.evaluate(at, ["pointermove", x]));
-      }
-      await page.evaluate(at, ["pointerup", xs[xs.length - 1]]);
-      return pulls;
-    };
-    deepStrictEqual(await drag(".sdedge", [4, 30, 60], 100), ["0.09", "0.19"], "the drawer follows the finger");
-    strictEqual(await state(page), "rail", "a slow, short pull springs back");
-    await drag(".sdedge", [4, 60, 120, 200], 100);
-    strictEqual(await state(page), "drawer", "a pull past a third opens it");
-    await drag(".sdp .sdg", [250, 200, 60], 100);
-    strictEqual(await state(page), "rail", "a swipe left past a third shuts it");
-    await drag(".sdedge", [4, 60], 16);
-    strictEqual(await state(page), "drawer", "a fast flick opens it short of a third");
-    await page.close();
   });
 }

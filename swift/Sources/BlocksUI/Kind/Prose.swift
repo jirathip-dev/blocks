@@ -5,7 +5,7 @@ internal struct ProseBlock: View {
     @Environment(\.look) private var look
     @Environment(\.accessibilityReduceMotion) private var reduce
     @Environment(\.folds) private var folds
-    internal let block: Prose
+    internal let block: Blocks.Text
 
     internal var body: some View {
         let streaming = block.streaming == true
@@ -22,10 +22,11 @@ internal struct ProseBlock: View {
     }
 
     private func parts(_ caret: Color?) -> some View {
-        let last = block.parts.indices.last
-        let inline = block.parts.last.map(\.holdsText) ?? false
+        let all = block.parts ?? []
+        let last = all.indices.last
+        let inline = all.last.map(\.holdsText) ?? false
         return VStack(alignment: .leading, spacing: 12) {
-            ForEach(Array(block.parts.enumerated()), id: \.offset) { index, part in
+            ForEach(Array(all.enumerated()), id: \.offset) { index, part in
                 self.part(part, at: index, caret: index == last ? caret : nil)
             }
             if let caret, !inline { Text(Scale.caret).ui(Scale.title, .regular, look).foregroundStyle(caret) }
