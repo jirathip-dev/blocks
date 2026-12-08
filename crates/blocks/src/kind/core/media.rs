@@ -2,7 +2,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Block, Gesture, Tone};
+use crate::expr::Expr;
+use crate::kind::{Block, Confirm, Gesture, Tone};
 
 listed! { 25: Media(Media) = "media" }
 
@@ -24,7 +25,18 @@ kind! {
         #[serde(rename = "move")]
         moves: Option<Gesture>,
         stretch: Option<Gesture>,
-        remove: Option<Gesture>,
+        remove: Option<Removal>,
+    }
+}
+
+wire! {
+    /// A mark's removal: a gesture whose `confirm` is asked first for the mark kinds `kinds` names, every kind when none.
+    pub struct Removal {
+        action: String,
+        name: String,
+        enabled: Option<Expr>,
+        confirm: Option<Confirm>,
+        kinds: Option<Vec<MarkKind>>,
     }
 }
 
@@ -304,8 +316,17 @@ impl Media {
         self.marks.as_deref()?.iter().find(|m| m.id == id)
     }
 
-    fn live(&self, id: &str, g: Option<&Gesture>) -> Option<&Mark> {
+    fn live<G>(&self, id: &str, g: Option<&G>) -> Option<&Mark> {
         g.and(self.mark(id)).filter(|m| m.fixed != Some(true))
+    }
+
+    /// The question asked before the mark `id` is removed: the removal's confirm, when it names the mark's kind or no kinds.
+    #[must_use]
+    pub fn asks(&self, id: &str) -> Option<&Confirm> {
+        let r = self.remove.as_ref()?;
+        let m = self.live(id, Some(r))?;
+        let named = r.kinds.as_ref().is_none_or(|k| k.contains(&m.kind));
+        r.confirm.as_ref().filter(|_| named)
     }
 
     /// A mark's spoken name: its group, its kind and number (a pin's text, a text mark's words), and its ninth.

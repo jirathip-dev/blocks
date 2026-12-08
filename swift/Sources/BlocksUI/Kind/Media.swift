@@ -10,7 +10,7 @@
         internal let block: Media
 
         private var takes: Bool {
-            block.id != nil && block.video != true && (block.draw ?? block.move ?? block.stretch ?? block.remove) != nil
+            block.id != nil && block.video != true && ((block.draw ?? block.move ?? block.stretch) != nil || block.remove != nil)
         }
 
         private var named: String {

@@ -1,4 +1,4 @@
-import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../core/kind/media.ts";
+import { asks, type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../core/kind/media.ts";
 import type { Gesture, Mark, MarkKind, Media } from "../../gen/types.ts";
 import { gestured, held, zoomed } from "../../gesture.ts";
 import type { Ctx } from "../ctx.ts";
@@ -284,7 +284,7 @@ function bar(b: Media, c: Ctx, o: Bar): HTMLElement {
   const id = o.sel && rules.word(b, { remove: o.sel.id }) ? o.sel.id : null;
   d.disabled = id === null;
   if (id === null) return box;
-  const run = gestured(d, c, { block: b, gesture: b.remove, rules, grab: { remove: id }, item: id, reach: o.reach, show: () => {} });
+  const run = gestured(d, c, { block: b, gesture: b.remove, rules, grab: { remove: id }, item: id, reach: o.reach, show: () => {}, confirm: asks(b, id) });
   d.addEventListener("click", () => run({ dir: "right" }));
   return box;
 }

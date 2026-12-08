@@ -1,4 +1,4 @@
-import type { Gesture, Mark, MarkKind, MarkTool, Media } from "../../gen/types.ts";
+import type { Confirm, Gesture, Mark, MarkKind, MarkTool, Media, Removal } from "../../gen/types.ts";
 import type { Nudge, Rules, Word } from "../gesture.ts";
 
 /// A place on the picture, `[x, y]` from 0 to 1 of it.
@@ -70,7 +70,7 @@ const toward = ([dx, dy]: Spot): Nudge["dir"] => (Math.abs(dx) >= Math.abs(dy) ?
 const BACK = { left: "right", right: "left", up: "down", down: "up" } as const;
 const idOf = (g: MarkGrab): string | null => ("body" in g ? g.body : "start" in g ? g.start : "end" in g ? g.end : "remove" in g ? g.remove : null);
 const of = (b: Media, id: string): Mark | undefined => b.marks?.find((m) => m.id === id);
-const live = (b: Media, id: string, g?: Gesture | null) => (g ? of(b, id) : undefined);
+const live = (b: Media, id: string, g?: Gesture | Removal | null) => (g ? of(b, id) : undefined);
 
 const said = (k: MarkKind): string => WORDS[k] ?? k;
 /// The mark kind a tool draws, as the crate's `MarkTool::kind`.
@@ -96,6 +96,12 @@ export const named = (b: Media, id: string): string | null => {
   if (m.kind === "text") return `${group}Text “${text}”, ${place}`;
   if (m.kind === "pin" && text) return `${group}Pin ${text}, ${place}`;
   return `${group}${said(m.kind)} ${n}, ${place}`;
+};
+
+/// The question asked before the mark `id` is removed, as the crate's `Media::asks`: the removal's confirm, when it names the mark's kind or no kinds.
+export const asks = (b: Media, id: string): Confirm | null => {
+  const m = live(b, id, b.remove);
+  return m && !m.fixed && (b.remove?.kinds?.includes(m.kind) ?? true) ? (b.remove?.confirm ?? null) : null;
 };
 
 /// A picture's mark rules, as the crate's `impl Rules for Media`: a grab is a mark's body, an end, its removal or a pen.

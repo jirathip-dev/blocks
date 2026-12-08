@@ -735,7 +735,7 @@ export type Media = {
     marks?: Mark[] | null;
     move?: Gesture | null;
     poster?: string | null;
-    remove?: Gesture | null;
+    remove?: Removal | null;
     show?: Expr | null;
     src: string;
     stretch?: Gesture | null;
@@ -1054,6 +1054,13 @@ export type PointMove = {
 export type Queued = {
     q: number;
     text: string;
+};
+export type Removal = {
+    action: string;
+    confirm?: Confirm | null;
+    enabled?: Expr | null;
+    kinds?: MarkKind[] | null;
+    name: string;
 };
 export type Report = {
     dropped: string[];

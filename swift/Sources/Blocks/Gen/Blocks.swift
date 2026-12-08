@@ -1898,7 +1898,7 @@ public struct Media: Codable, Equatable, Sendable {
     public var marks: [Mark]?
     public var move: Gesture?
     public var poster: String?
-    public var remove: Gesture?
+    public var remove: Removal?
     public var show: Expr?
     public var src: String
     public var stretch: Gesture?
@@ -1906,7 +1906,7 @@ public struct Media: Codable, Equatable, Sendable {
     public var video: Bool?
     public var width: UInt32
 
-    public init(alt: String, caption: String? = nil, draw: Gesture? = nil, height: UInt32, hint: Bool? = nil, id: String? = nil, marks: [Mark]? = nil, move: Gesture? = nil, poster: String? = nil, remove: Gesture? = nil, show: Expr? = nil, src: String, stretch: Gesture? = nil, tools: [MarkTool]? = nil, video: Bool? = nil, width: UInt32) {
+    public init(alt: String, caption: String? = nil, draw: Gesture? = nil, height: UInt32, hint: Bool? = nil, id: String? = nil, marks: [Mark]? = nil, move: Gesture? = nil, poster: String? = nil, remove: Removal? = nil, show: Expr? = nil, src: String, stretch: Gesture? = nil, tools: [MarkTool]? = nil, video: Bool? = nil, width: UInt32) {
         self.alt = alt
         self.caption = caption
         self.draw = draw
@@ -2801,6 +2801,22 @@ public struct Queued: Codable, Equatable, Sendable {
     public init(q: UInt64, text: String) {
         self.q = q
         self.text = text
+    }
+}
+
+public struct Removal: Codable, Equatable, Sendable {
+    public var action: String
+    public var confirm: Confirm?
+    public var enabled: Expr?
+    public var kinds: [MarkKind]?
+    public var name: String
+
+    public init(action: String, confirm: Confirm? = nil, enabled: Expr? = nil, kinds: [MarkKind]? = nil, name: String) {
+        self.action = action
+        self.confirm = confirm
+        self.enabled = enabled
+        self.kinds = kinds
+        self.name = name
     }
 }
 

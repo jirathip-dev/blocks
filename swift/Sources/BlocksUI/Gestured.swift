@@ -25,6 +25,11 @@ private func live<C>(_ p: Phase<C>?) -> Bool {
     }
 }
 
+private struct Asked<R: Rules> {
+    let change: R.Change
+    let driven: Driven<R>
+}
+
 /// One item's gesture: a held drag, its keys and its named actions feed one machine; `show` draws a candidate.
 internal struct Gestured<R: Rules>: ViewModifier where R.Change: Sendable {
     @Environment(\.act) private var act
@@ -38,7 +43,9 @@ internal struct Gestured<R: Rules>: ViewModifier where R.Change: Sendable {
     internal let value: (R.Change) -> JSONValue
     internal let show: (R.Change?) -> Void
     internal var tapped: Nudge?
+    internal var confirm: Confirm?
     @State private var driven: Driven<R>?
+    @State private var asking: Asked<R>?
 
     internal func body(content: Content) -> some View {
         if let base = Driven(rules, grab) {
@@ -62,6 +69,15 @@ internal struct Gestured<R: Rules>: ViewModifier where R.Change: Sendable {
                     ForEach(rules.steps(grab), id: \.0) { step in
                         Button(step.0) { named(base, step.1) }
                     }
+                }
+                .confirmationDialog(
+                    confirm?.title ?? "", isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }),
+                    titleVisibility: .visible, presenting: asking
+                ) { a in
+                    Button(confirm?.ok ?? "OK", role: confirm?.destructive == true ? .destructive : nil) { post(a.change, a.driven) }
+                    Button("Cancel", role: .cancel) { show(nil) }
+                } message: { _ in
+                    if let message = confirm?.message { Text(message) }
                 }
         } else {
             content
@@ -116,6 +132,15 @@ internal struct Gestured<R: Rules>: ViewModifier where R.Change: Sendable {
     }
 
     private func sent(_ c: R.Change, _ d: Driven<R>) {
+        guard confirm == nil else {
+            show(c)
+            asking = Asked(change: c, driven: d)
+            return
+        }
+        post(c, d)
+    }
+
+    private func post(_ c: R.Change, _ d: Driven<R>) {
         driven = d
         show(c)
         announce("Sending")

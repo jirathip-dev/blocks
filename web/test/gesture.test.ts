@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { view } from "../src/core/eval.ts";
 import { step } from "../src/core/gesture.ts";
 import { list } from "../src/core/kind/list.ts";
-import { media, named } from "../src/core/kind/media.ts";
+import { asks, media, named } from "../src/core/kind/media.ts";
 import { timeline } from "../src/core/kind/timeline.ts";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../../fixtures/gesture/${f}`, import.meta.url), "utf8"));
@@ -36,7 +36,7 @@ test("list rules give fixtures/gesture/list.json the crate's orders, words and s
 });
 
 test("media rules give fixtures/gesture/media.json the crate's changes, words, steps and names", () => {
-  const { block, cases, steps, names } = read("media.json");
+  const { block, cases, steps, names, asks: asked } = read("media.json");
   ok(cases.length >= 20);
   for (const c of cases) {
     const got = c.reach !== undefined ? media.candidate(block, c.grab, c.reach) : c.nudges.reduce((from, n) => from && media.nudge(block, c.grab, from, n), media.start(block, c.grab));
@@ -45,6 +45,7 @@ test("media rules give fixtures/gesture/media.json the crate's changes, words, s
   }
   for (const s of steps) deepStrictEqual(media.steps(block, s.grab).map(([n]) => n), s.want, JSON.stringify(s.grab));
   for (const [id, want] of Object.entries(names)) deepStrictEqual(named(block, id), want, id);
+  for (const [id, want] of Object.entries(asked)) deepStrictEqual(asks(block, id)?.title ?? null, want, id);
 });
 
 test("timeline rules give fixtures/gesture/timeline.json the crate's spans, words and steps", () => {
@@ -226,7 +227,7 @@ test("a pin is drawn by a drag, a tap, the keys and a named action, in WebKit", 
   }
 });
 
-test("a picked mark is deleted by [delete], the Delete key and a named action; the text tool sends its words where tapped", async () => {
+test("a picked mark is deleted by [delete], the Delete key and a named action, a note's asking first; the text tool sends its words where tapped", async () => {
   const { webkit } = await import("playwright");
   const browser = await webkit.launch();
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -239,10 +240,12 @@ test("a picked mark is deleted by [delete], the Delete key and a named action; t
     page.evaluate(async (b) => {
       const B = await import("/blocks.js");
       window.sent = [];
-      const ctx = { screen: "s", act: async (a) => (window.sent.push(a.values), true), tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} }, held: new Map(), view: new Map() };
+      window.asked = [];
+      const ctx = { screen: "s", act: async (a) => (window.asked.push(a.confirm?.title ?? null), window.sent.push(a.values), true), tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} }, held: new Map(), view: new Map() };
       document.querySelector("main").replaceChildren(B.render(b, ctx));
     }, b);
   const sentNow = () => page.evaluate(() => window.sent);
+  const askedNow = () => page.evaluate(() => window.asked);
   try {
     await boot(photo);
     await page.click('[data-key="m4"]');
@@ -252,6 +255,7 @@ test("a picked mark is deleted by [delete], the Delete key and a named action; t
     await page.click('[data-key="m1"]');
     await page.locator('[data-key="rm"]').locator("xpath=..").locator("button.b-sr", { hasText: "Delete" }).dispatchEvent("click");
     deepStrictEqual(await sentNow(), [{ remove: { id: "m4" } }, { remove: { id: "m2" } }, { remove: { id: "m1" } }]);
+    deepStrictEqual(await askedNow(), [null, "Delete this note?", null]);
     ok(await page.isDisabled('[data-key="rm"]').then(() => true));
     await boot(photo);
     await page.click('[data-key="tool:text"]');

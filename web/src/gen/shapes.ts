@@ -4532,7 +4532,7 @@ export const defs: Record<string, Shape> = {
       "remove": {
         "anyOf": [
           {
-            "$ref": "#/$defs/Gesture"
+            "$ref": "#/$defs/Removal"
           },
           {
             "type": "null"
@@ -5973,6 +5973,50 @@ export const defs: Record<string, Shape> = {
     "required": [
       "q",
       "text"
+    ],
+    "type": "object"
+  },
+  "Removal": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "confirm": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "kinds": {
+        "items": {
+          "$ref": "#/$defs/MarkKind"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "name"
     ],
     "type": "object"
   },

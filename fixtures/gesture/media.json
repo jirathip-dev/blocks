@@ -10,7 +10,7 @@
     "draw": { "action": "marks", "name": "draw" },
     "move": { "action": "marks", "name": "move" },
     "stretch": { "action": "marks", "name": "move" },
-    "remove": { "action": "marks", "name": "remove" },
+    "remove": { "action": "marks", "name": "remove", "confirm": { "title": "Delete this note?", "ok": "Delete", "destructive": true }, "kinds": ["text"] },
     "marks": [
       { "id": "m1", "kind": "arrow", "at": [0.2, 0.7], "to": [0.3, 0.5] },
       { "id": "m2", "kind": "text", "at": [0.05, 0.75], "text": "flange corrosion" },
@@ -59,6 +59,7 @@
     { "grab": { "draw": { "tool": "text" } }, "want": [] },
     { "grab": { "body": "f1" }, "want": [] }
   ],
+  "asks": { "m1": null, "m2": "Delete this note?", "m4": null, "f1": null, "m9": null },
   "names": {
     "m1": "Arrow 1, lower left",
     "m2": "Text “flange corrosion”, lower left",

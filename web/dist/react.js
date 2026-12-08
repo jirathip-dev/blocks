@@ -117,7 +117,7 @@ function gestured(el2, c, o) {
     const h3 = { start: start2, c: cand, back };
     c.held?.set(k, h3);
     say("sending");
-    const ok = await c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: cand } }, el2).catch(() => false);
+    const ok = await c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: cand }, ...o.confirm ? { confirm: o.confirm } : {} }, el2).catch(() => false);
     c.held?.delete(k);
     h3.back(ok);
     say(ok ? o.rules.says(o.block, o.grab, cand) : "not changed");

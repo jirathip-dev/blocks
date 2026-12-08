@@ -191,7 +191,7 @@ extension Media: Rules {
         switch word(grab) {
         case .move?: move
         case .stretch?: stretch
-        case .remove?: remove
+        case .remove?: remove.map { Gesture(action: $0.action, enabled: $0.enabled, name: $0.name) }
         case .draw?: draw
         default: nil
         }
@@ -199,7 +199,13 @@ extension Media: Rules {
 
     private func mark(_ id: String) -> Mark? { marks?.first { $0.id == id } }
 
-    private func live(_ id: String, _ g: Gesture?) -> Mark? { g == nil ? nil : mark(id).flatMap { $0.fixed == true ? nil : $0 } }
+    private func live<G>(_ id: String, _ g: G?) -> Mark? { g == nil ? nil : mark(id).flatMap { $0.fixed == true ? nil : $0 } }
+
+    /// The question asked before the mark `id` is removed, as the crate's `Media::asks`: the removal's confirm, when it names the mark's kind or no kinds.
+    public func asks(_ id: String) -> Confirm? {
+        guard let r = remove, let m = live(id, r), r.kinds?.contains(m.kind) ?? true else { return nil }
+        return r.confirm
+    }
 
     /// A mark's spoken name, as the crate's `Media::named`: its group, its kind and number, and its ninth.
     public func named(_ id: String) -> String? {

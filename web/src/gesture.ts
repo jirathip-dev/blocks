@@ -1,5 +1,5 @@
 import { type Event, type Nudge, type Phase, type Rules, same, step } from "./core/gesture.ts";
-import type { Gesture } from "./gen/types.ts";
+import type { Confirm, Gesture } from "./gen/types.ts";
 
 /// An item whose action is out: the data it was grabbed from, its candidate, and how its view draws it back.
 export type Held = { start: unknown; c: unknown; back: (ok: boolean) => void };
@@ -13,10 +13,11 @@ export type Grabbed<B, G, R, C> = {
   reach: (dx: number, dy: number, x: number, y: number) => R;
   show: (c: C | null) => void;
   picked?: boolean;
+  confirm?: Confirm | null;
 };
 type Block = { id?: string | null };
 /// What the driver needs from its view: a way to send the one action, and where an item whose action is out is kept.
-export type Driven = { act: (a: { action: string; block?: string | null | undefined; values: Record<string, unknown> }, el?: HTMLElement) => Promise<boolean>; held?: Map<string, Held> };
+export type Driven = { act: (a: { action: string; block?: string | null | undefined; values: Record<string, unknown>; confirm?: Confirm }, el?: HTMLElement) => Promise<boolean>; held?: Map<string, Held> };
 
 const ARROWS: Record<string, Nudge["dir"]> = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
 const key = (b: Block, item: string) => `${b.id ?? ""}\n${item}`;
@@ -70,7 +71,7 @@ export function gestured<B extends Block, G, R, C>(el: HTMLElement, c: Driven, o
     const h: Held = { start, c: cand, back };
     c.held?.set(k, h);
     say("sending");
-    const ok = await c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: cand } }, el).catch(() => false);
+    const ok = await c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: cand }, ...(o.confirm ? { confirm: o.confirm } : {}) }, el).catch(() => false);
     c.held?.delete(k);
     h.back(ok);
     say(ok ? o.rules.says(o.block, o.grab, cand) : "not changed");

@@ -184,7 +184,7 @@ internal struct Marked: View {
             if let id = sel, block.remove != nil {
                 Text("delete").ui(Mk.body, .regular, look).foregroundStyle(look.palette.red).frame(minHeight: 44)
                     .accessibilityAddTraits(.isButton)
-                    .modifier(gestured(.remove(id), block.remove, "Delete", id, .zero, tap: Nudge(.right)))
+                    .modifier(gestured(.remove(id), block.gesture(.remove(id)), "Delete", id, .zero, tap: Nudge(.right), confirm: block.asks(id)))
             }
         }
         .padding(.horizontal, Mk.s2).background(look.palette.card)
@@ -213,13 +213,14 @@ internal struct Marked: View {
     }
 
     private func gestured(
-        _ grab: MarkGrab, _ g: Blocks.Gesture?, _ label: String, _ item: String, _ frame: CGRect, tap: Nudge? = nil
+        _ grab: MarkGrab, _ g: Blocks.Gesture?, _ label: String, _ item: String, _ frame: CGRect, tap: Nudge? = nil,
+        confirm: Confirm? = nil
     ) -> Maybe<Gestured<Media>> {
         Maybe(
             m: g.map {
                 Gestured(
                     rules: block, grab: grab, gesture: $0, label: label, reach: reach(frame), value: \.value,
-                    show: { held[item] = $0 }, tapped: tap)
+                    show: { held[item] = $0 }, tapped: tap, confirm: confirm)
             })
     }
 

@@ -166,6 +166,7 @@ final class GestureTests: XCTestCase {
             XCTAssertEqual(media.steps(g).map(\.0), s["want"]?.items.compactMap(\.string), "\(g)")
         }
         for (id, want) in f["names"]?.fields ?? [:] { XCTAssertEqual(media.named(id), want.string, id) }
+        for (id, want) in f["asks"]?.fields ?? [:] { XCTAssertEqual(media.asks(id)?.title, want.string, id) }
     }
 
     func testKeysAndANamedActionSendTheSameOrderAsAPointer() throws {

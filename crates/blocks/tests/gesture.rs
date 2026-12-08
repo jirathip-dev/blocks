@@ -287,6 +287,9 @@ fn media_rules_give_each_fixture_case_its_change_its_words_its_steps_and_its_nam
     for (id, want) in f["names"].as_object().unwrap() {
         assert_eq!(json!(media.named(id)), *want, "{id}");
     }
+    for (id, want) in f["asks"].as_object().unwrap() {
+        assert_eq!(json!(media.asks(id).map(|c| &c.title)), *want, "{id}");
+    }
     let screen = json!({"type": "screen", "id": "s", "title": "S", "blocks": [f["block"]]});
     assert_eq!(Built::new(screen).check(&[]), vec![]);
 }
