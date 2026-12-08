@@ -2,7 +2,7 @@ import type { Round, Row, Tap } from "../../gen/types.ts";
 import { acts, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, h, href } from "../dom.ts";
+import { btn, el, h, href, labelled } from "../dom.ts";
 import { menu } from "../menu.ts";
 import { badge as tagged } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
@@ -57,7 +57,7 @@ function trail(b: Row, c: Ctx): HTMLElement[] {
   const a = b.button;
   const out = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
   if (a) {
-    const x = btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action));
+    const x = labelled(btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action)));
     x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, block: b.id, values: a.values ?? {}, confirm: a.confirm }, x));
     out.unshift(offable(x, a));
   }

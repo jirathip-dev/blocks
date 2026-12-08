@@ -25,6 +25,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         w.el("span", "tw b-screen__title as-screen-label", &shown(b.get("title")));
         for a in acts {
+            w.label = "as-button-label";
             match a.get("menu").and_then(Value::as_array) {
                 Some(acts) => {
                     let label = shown(a.get("label"));

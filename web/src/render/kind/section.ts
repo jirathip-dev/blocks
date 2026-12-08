@@ -13,13 +13,13 @@ export function section(b: Section, c: Ctx): HTMLElement {
   const k = GROUP[w] ?? w;
   const open = b.fold?.open ?? null;
   if (b.header) {
-    const head = el("h3", `sh as-header-label ${SH[k] ?? ""}`);
+    const head = el("h3", `sh ${open === null ? "as-header-label " : ""}${SH[k] ?? ""}`);
     const said = c.theme.word(k, b.header);
     if (open === null) head.append(said);
     else {
       const flip = acts(Object.assign(el("button", "sf"), { type: "button" }), "fold");
       flip.setAttribute("aria-expanded", String(open));
-      flip.append(h("span", "", said));
+      flip.append(h("span", "as-header-label", said));
       flip.onclick = () => c.act({ action: "fold", block: b.id, values: { open: !open } }, flip);
       head.append(flip);
     }

@@ -17,16 +17,16 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             "working" => "g",
             _ => "",
         };
-        let cls = format!("sh as-header-label {sh}");
         match fold {
             Some(open) => {
-                w.open("h3", &cls, &[]);
+                w.open("h3", &format!("sh {sh}"), &[]);
                 let v = Map::from_iter([("open".into(), Value::Bool(!open))]);
                 let at = [("aria-expanded", if open { "true" } else { "false" })];
+                w.label = "as-header-label";
                 w.submit(head, "sf", b.get("id"), "fold", &v, &at);
                 w.close("h3");
             }
-            None => w.el("h3", &cls, head),
+            None => w.el("h3", &format!("sh as-header-label {sh}"), head),
         }
     }
     if fold == Some(false) {

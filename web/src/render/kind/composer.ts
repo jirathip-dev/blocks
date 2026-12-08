@@ -4,7 +4,7 @@ import { type FileRow, send as upload } from "../../core/field/files.ts";
 import { now } from "../../core/clock.ts";
 import { nonce } from "../../core/nonce.ts";
 import { type Ctx, obj } from "../ctx.ts";
-import { btn, el, h } from "../dom.ts";
+import { btn, el, h, labelled } from "../dom.ts";
 
 type Draft = { files: FileRow[]; picks: Blk; nonce?: string | undefined; q?: number; st?: string | undefined; steer?: boolean; stopping?: boolean };
 const drafts = new Map<string, Draft>();
@@ -28,7 +28,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   const post = async (action: string, values: Blk, x?: HTMLElement) => c.act({ action, block: b.id, values: { ...b.values, ...values } }, x);
   const row = el("div", "cr");
   const add = Object.assign(btn("+"), { disabled: !c.file });
-  const go = btn("", "primary", undefined, b.action);
+  const go = labelled(btn("", "primary", undefined, b.action));
   const st = btn("steer");
   const send = async (steer = false) => {
     const done = d.files.filter((r) => r.state === "done");

@@ -33,6 +33,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         shown(b.get("label"))
     };
     let said = if label.is_empty() { "send" } else { &label };
+    w.label = "as-button-label";
     w.btn(
         &label,
         "primary",

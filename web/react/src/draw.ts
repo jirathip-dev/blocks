@@ -24,9 +24,9 @@ export const btn = (label: unknown, cls: string, url: string | undefined, action
 };
 
 /// An act's button, marked with the action its `enabled` turns off and off while it does.
-export const act = (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined) => {
+export const act = (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined, part = "") => {
   const k = actionOf(a);
-  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k));
+  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k), part);
 };
 
 const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;

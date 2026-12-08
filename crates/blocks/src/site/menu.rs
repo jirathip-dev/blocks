@@ -8,6 +8,7 @@ pub(crate) struct On<'a> {
 }
 
 pub(crate) fn menu(w: &mut W<'_>, name: &str, label: &str, acts: &[Value], cls: &str, on: &On<'_>) {
+    let part = std::mem::take(&mut w.label);
     if acts.is_empty() {
         return;
     }
@@ -33,7 +34,7 @@ pub(crate) fn menu(w: &mut W<'_>, name: &str, label: &str, acts: &[Value], cls: 
     ];
     button.extend(on.said.map(|s| ("aria-label", s)));
     w.open("button", format!("{cls} mnb").trim(), &button);
-    w.el("span", "", label);
+    w.el("span", part, label);
     w.close("button");
     let pop = [
         ("id", id.as_str()),

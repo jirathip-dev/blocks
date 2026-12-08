@@ -5,7 +5,7 @@ import { Cx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
 import { h } from "./h.ts";
 
-type On = { block?: string | null | undefined; said?: string };
+type On = { block?: string | null | undefined; said?: string; part?: string };
 type P = { name: string; label: string; acts: Act[]; cls: string; on: On };
 
 function Menu({ name, label, acts, cls, on }: P) {
@@ -24,10 +24,10 @@ function Menu({ name, label, acts, cls, on }: P) {
   return createElement(
     Fragment,
     null,
-    h("button", `${cls} mnb`.trim(), { type: "button", ref: button, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", "", null, label)),
+    h("button", `${cls} mnb`.trim(), { type: "button", ref: button, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", on.part ?? "", null, label)),
     h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label }, ...acts.flatMap(entry)),
   );
 }
 
-/// The menu `name`: its button showing `label` (named `said`) with the classes `cls`, then its popover of `acts`, each sending its own tap or action on `block`; nothing for no acts.
+/// The menu `name`: its button showing `label` (named `said`, the label wearing `part`) with the classes `cls`, then its popover of `acts`, each sending its own tap or action on `block`; nothing for no acts.
 export const menu = (name: string, label: string, acts: Act[], cls: string, on: On = {}) => (acts.length ? createElement(Menu, { key: name, name, label, acts, cls, on }) : null);

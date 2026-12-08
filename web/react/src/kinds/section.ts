@@ -14,8 +14,8 @@ export function section({ b, hooks }: V<Section>) {
   const k = GROUP[w] ?? w;
   const open = b.fold?.open ?? null;
   const flip = () => void cx.act({ action: "fold", block: b.id, values: { open: !open } });
-  const said = open === null ? b.header : btn(b.header, "sf", undefined, "fold", { "aria-expanded": String(open), onClick: flip });
-  const head = b.header ? h("h3", `sh as-header-label ${SH[k] ?? ""}`, null, said) : null;
+  const said = open === null ? b.header : btn(b.header, "sf", undefined, "fold", { "aria-expanded": String(open), onClick: flip }, false, "as-header-label");
+  const head = b.header ? h("h3", `sh ${open === null ? "as-header-label " : ""}${SH[k] ?? ""}`, null, said) : null;
   if (open === false) return h("section", "sec", hooks, head);
   return h("section", "sec", hooks, head, ...kids(b.blocks), b.footer ? h("p", "m foot", null, b.footer) : null);
 }

@@ -535,9 +535,9 @@ var btn = (label5, cls, url2, action, attrs, off = false, part3 = "") => {
   const span2 = h("span", part3, null, String(label5 ?? ""));
   return url2 ? h("a", `btn ${cls}`, { ...own3, ...out(url2) }, span2) : h("button", cls, { type: "button", ...own3, disabled: off || void 0 }, span2);
 };
-var act = (a, cls, cx, url2, go2) => {
+var act = (a, cls, cx, url2, go2, part3 = "") => {
   const k = actionOf(a);
-  return btn(a.label, cls, url2, sends2(a.tap, a.action), { "data-act": k || void 0, onClick: go2 }, k !== void 0 && cx.v.acts.has(k));
+  return btn(a.label, cls, url2, sends2(a.tap, a.action), { "data-act": k || void 0, onClick: go2 }, k !== void 0 && cx.v.acts.has(k), part3);
 };
 var rec = (v) => typeof v === "object" && v !== null;
 function ticked2(v, cx) {
@@ -1557,7 +1557,7 @@ function composer({ b, hooks: hooks4 }) {
     ta.current?.focus();
   };
   const said6 = q != null ? "save" : b.working ? "queue" : b.label ?? "";
-  const go2 = btn(said6, "primary", void 0, b.action, { "aria-label": said6 || "send", "aria-busy": st === "sending" || void 0, ...held3 });
+  const go2 = btn(said6, "primary", void 0, b.action, { "aria-label": said6 || "send", "aria-busy": st === "sending" || void 0, ...held3 }, false, "as-button-label");
   const typed3 = (e) => {
     setText(e.target.value);
     nonce.current = void 0;
@@ -4016,7 +4016,7 @@ function Menu({ name, label: label5, acts: acts2, cls, on }) {
   return createElement19(
     Fragment4,
     null,
-    h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", "", null, label5)),
+    h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", on.part ?? "", null, label5)),
     h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label5 }, ...acts2.flatMap(entry))
   );
 }
@@ -4096,7 +4096,7 @@ function trail(b, cx) {
   if (!a && !more) return null;
   const url2 = a ? urlOf(a.tap) : void 0;
   const go2 = (x) => () => x.tap ? cx.tap(x.tap) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm });
-  return h("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go2(a)) : null, more);
+  return h("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go2(a), "as-button-label") : null, more);
 }
 function row2({ b, hooks: hooks4 }) {
   const cx = useContext23(Cx);
@@ -4164,8 +4164,8 @@ var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer
 function screen({ b, hooks: hooks4 }) {
   const cx = useContext26(Cx);
   const go2 = (m) => () => m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm });
-  const button3 = (a, cls2) => act(a, cls2, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a));
-  const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : button3(a, "b-screen__actions"));
+  const button3 = (a, cls2, part3 = "") => act(a, cls2, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a), part3);
+  const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { part: "as-button-label" }) : button3(a, "b-screen__actions", "as-button-label"));
   const back = b.back ? button3({ label: `\u2039 ${b.back}`, action: "back" }, "b-back") : null;
   const head4 = b.title || back || acts2.length ? h("p", "tabh", null, back, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts2) : null;
   const attrs = { ...hooks4, "data-id": String(b.id) };
@@ -4227,8 +4227,8 @@ function section({ b, hooks: hooks4 }) {
   const k = GROUP[w] ?? w;
   const open2 = b.fold?.open ?? null;
   const flip2 = () => void cx.act({ action: "fold", block: b.id, values: { open: !open2 } });
-  const said6 = open2 === null ? b.header : btn(b.header, "sf", void 0, "fold", { "aria-expanded": String(open2), onClick: flip2 });
-  const head4 = b.header ? h("h3", `sh as-header-label ${SH[k] ?? ""}`, null, said6) : null;
+  const said6 = open2 === null ? b.header : btn(b.header, "sf", void 0, "fold", { "aria-expanded": String(open2), onClick: flip2 }, false, "as-header-label");
+  const head4 = b.header ? h("h3", `sh ${open2 === null ? "as-header-label " : ""}${SH[k] ?? ""}`, null, said6) : null;
   if (open2 === false) return h("section", "sec", hooks4, head4);
   return h("section", "sec", hooks4, head4, ...kids2(b.blocks), b.footer ? h("p", "m foot", null, b.footer) : null);
 }
@@ -4501,7 +4501,7 @@ function flip(v, p) {
   ticked(cellAt(v, p), v.c, { block: b, gesture: b.edit, rules: grid3, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(r.cells[p.col] !== true));
 }
 var every = (v, d2, cls = "") => tick2(v, d2.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d2.items.map((r) => r.id) : []), d2.sel > 0 && !d2.all, cls);
-var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) });
+var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) }, false, "as-button-label");
 function exporter(v, d2, f) {
   const label5 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
   const values4 = () => ({ format: f, columns: d2.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, rows: [...v.st.sel] });
