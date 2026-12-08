@@ -278,7 +278,8 @@ var lit = (_field, held2) => Array.isArray(held2) ? held2.length || null : plain
 function start(screen2) {
   const s = {};
   const seed = (b) => {
-    for (const f of named(b)) s[String(f["name"])] = lit(f, f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null));
+    const held2 = (f) => f["type"] === "tick" ? f["on"] === true ? f["value"] ?? "" : false : f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null);
+    for (const f of named(b)) s[String(f["name"])] = lit(f, held2(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : b["selected"] ?? null);
     kids(b).forEach(seed);
   };
@@ -3446,6 +3447,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "slider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/TickField",
+        "properties": {
+          "type": {
+            "const": "tick",
             "type": "string"
           }
         },
@@ -9184,6 +9198,115 @@ var defs = {
       }
     ]
   },
+  "TickField": {
+    "additionalProperties": true,
+    "properties": {
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "keyboard": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Keyboard"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "on": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldValue"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "Tile": {
     "properties": {
       "label": {
@@ -10456,6 +10579,9 @@ var reads = (x, n) => {
 };
 var along = (x, n) => x.max > x.min ? Math.min(1, Math.max(0, (n - x.min) / (x.max - x.min))) : 0;
 
+// src/core/field/tick.ts
+var tickHeld = (x, v) => !!x.error && v !== false && String(v ?? "") === String(x.value ?? "");
+
 // src/core/field/files.ts
 var OWN = {
   image: (_, m) => m.startsWith("image/"),
@@ -10632,6 +10758,7 @@ export {
   termColours,
   terminal,
   text2 as text,
+  tickHeld,
   tiles,
   timeline,
   toast,

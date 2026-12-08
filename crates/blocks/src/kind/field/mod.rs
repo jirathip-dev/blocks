@@ -9,6 +9,7 @@ mod search;
 mod secret;
 mod slider;
 mod text;
+mod tick;
 mod toggle;
 mod upload;
 
@@ -19,6 +20,7 @@ pub use search::SearchField;
 pub use secret::SecretField;
 pub use slider::{Num, SliderField};
 pub use text::TextField;
+pub use tick::TickField;
 pub use toggle::{ToggleField, ToggleLook};
 pub use upload::{Accept, FileRef, UploadField, UploadStyle};
 
@@ -36,6 +38,7 @@ fields! {
     Upload(UploadField) = "upload",
     Scan(ScanField) = "scan",
     Slider(SliderField) = "slider",
+    Tick(TickField) = "tick",
 }
 
 field! {

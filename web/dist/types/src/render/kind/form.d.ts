@@ -8,6 +8,7 @@ export type Drawn = {
         up: number;
         failed: number;
     }) | undefined;
+    held?: (() => boolean) | undefined;
 };
 export declare function form(b: Form, c: Ctx): HTMLElement;
 export declare function footer(b: Form, c: Ctx, go: HTMLElement, cls?: string): HTMLElement;

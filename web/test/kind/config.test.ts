@@ -31,6 +31,11 @@ test("each fixtures/fields form draws every field with its type's view, its word
     const r = rows(render(form, ctx({ locale: screen.locale })));
     deepStrictEqual(r.length, form.fields.length, f);
     for (const [i, x] of form.fields.entries()) {
+      if (x.type === "tick") {
+        const [tick, typed] = r[i].querySelectorAll("input");
+        deepStrictEqual([tick.type, tick.name || "", typed.name, typed.type, typed.disabled, part(r[i], "ta").children.at(-1).className.split(" ")[0]], ["checkbox", "", x.name, "text", x.on !== true, "fn"], `${f} ${x.name}`);
+        continue;
+      }
       if (x.type === "scan") {
         deepStrictEqual([part(r[i], "fu").dataset.field, ctl(r[i])], [x.name, null], `${f} ${x.name}: the scanner holds the file input`);
         continue;

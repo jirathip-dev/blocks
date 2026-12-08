@@ -542,6 +542,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "TermRow", input: "", line: "{runs: TermRun[]}", names: &["TermRun"] },
     Part { name: "TermRun", input: "", line: "{text: string, bg?: TermColour, bold?: bool, cells?: number, fg?: TermColour, inverse?: bool, italic?: bool, link?: string, underline?: bool}", names: &["TermColour"] },
     Part { name: "TextField", input: "text", line: "{type: \"text\", name: string, doc?: string, error?: string, keyboard?: \"default\"|\"url\"|\"number\", label?: string, placeholder?: string, value?: FieldValue, was?: string}", names: &["FieldValue"] },
+    Part { name: "TickField", input: "tick", line: "{type: \"tick\", name: string, doc?: string, error?: string, keyboard?: \"default\"|\"url\"|\"number\", label?: string, on?: bool, placeholder?: string, sub?: string, value?: FieldValue, was?: string}", names: &["FieldValue"] },
     Part { name: "Tile", input: "", line: "{label: string, value: Shown, spark?: number[], tone?: Tone, unit?: string}", names: &["Shown", "Tone"] },
     Part { name: "Time", input: "", line: "{label?: string, since?: string, until?: string}", names: &[] },
     Part { name: "TimeBar", input: "", line: "{end: string, id: string, start: string, fixed?: bool, label?: string, progress?: number, tap?: Tap, tone?: Tone}", names: &["Tap", "Tone"] },

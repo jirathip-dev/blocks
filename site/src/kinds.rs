@@ -3,10 +3,11 @@ use std::collections::BTreeMap;
 use blocks::site::fragment;
 use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, Composer, ComposerChip,
-    Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Label,
-    Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part, PickerField,
-    Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown, SliderField, Span,
-    Stage, Stat, Steps, Submit, Tap, Text, TextField, Tile, ToggleField, Tone, Toned, UploadField, Web,
+    Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Keyboard,
+    Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part,
+    PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
+    SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, ToggleField, Tone, Toned,
+    UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -848,8 +849,15 @@ fn paperwork() -> Block {
     let note = ScanField::new("note").label("Delivery note").max(20u32);
     let pin = SecretField::new("pin").label("Order PIN").placeholder("4 digits");
     let order = SearchField::new("order").label("Order").placeholder("Search orders");
+    let hours = TickField::new("hours")
+        .label("Ada Lovelace")
+        .subtitle("Rigger")
+        .on(true)
+        .keyboard(Keyboard::Number)
+        .value(FieldValue::Text("8".into()))
+        .was("was 7.5 h");
     b!(Form(
-        Form::new(vec![order.into(), photos.into(), note.into(), pin.into()])
+        Form::new(vec![order.into(), hours.into(), photos.into(), note.into(), pin.into()])
             .id("claim")
             .submit(Submit {
                 label: "send claim".into(),

@@ -9,6 +9,7 @@ mod search;
 mod secret;
 mod slider;
 mod text;
+mod tick;
 mod toggle;
 mod upload;
 
@@ -41,12 +42,16 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)]) {
     let (tg, view) = VIEWS.iter().find(|v| v.0 == kind).map_or(("", plain), |v| (v.1, v.2));
     let error = get(x, "error").filter(|e| !e.is_empty());
     let (note_cls, note) = note(w, x);
+    let hidden = w.view.hidden.contains(&name);
+    if kind == "tick" {
+        tick::row(w, x, tie, (note_cls, &note), hidden);
+        return;
+    }
     let row = format!(
         "fd{tg}{}{}",
         if error.is_some() { " err" } else { "" },
         if on(x, "open") { " open" } else { "" },
     );
-    let hidden = w.view.hidden.contains(&name);
     let tag = if crate::kind::segments(x).is_some() {
         "div"
     } else {

@@ -15,6 +15,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `style` (`files`, `photo`), `many`, `mb`, `files` | `group` |
 | `scan` | `ScanField` | `max` (pages, default 20), `file` (the PDF it holds) | `group` |
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
+| `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
 
 Every type also has `name` (required), `label`, `doc`, `was`, `error`, `open`, `show`, `enabled` and `checks`.
 Any other `type` is kept whole and drawn as a one-line text input; the drawn tree records it as `plain`.
@@ -84,6 +85,20 @@ text. Nothing is sent while the thumb moves; a live form (`config`, or a SwiftUI
 `{ name: number }` once, when it is let go. It keeps a draft as text does. The harness step `{ "slide": { "field":
 "size", "to": 120 } }` moves it and lets go in `blocks-shot` and `blocks-snap`; `fixtures/slide/text-size.json` is
 hub's text-size slider.
+
+## Tick
+
+A tick row is one line of a checking list: a box, the `label` over its `sub`, and an amount input at the end, with the
+field's note (`doc`, `was` or `error`, in that note's tone) wrapping under the input; it stays one line at 390 wide.
+The amount is off while the row is unticked. The row sends its amount as text while ticked, `false` while not, and
+its local state starts as what it sends. A `doc` or `was` note never holds the submit; an `error` holds it while the
+row is ticked and its amount is still the one the error is about (`TickField::holds`, `tickHeld` in TS). The static
+page draws the box with no name and the amount off for an unticked row.
+
+```rust
+TickField::new("ada").label("Ada Lovelace").subtitle("Rigger").on(true)
+    .value(FieldValue::Text("7.5".into())).keyboard(Keyboard::Number).error("Unsure: read as 7.5")
+```
 
 ## Search
 

@@ -14,13 +14,16 @@ export type FieldCx = {
     }): void;
     send?: ((value: unknown) => unknown) | undefined;
     found?: Seek | undefined;
+    note?: ReactNode;
 };
 export type FieldView<F = Field> = {
     row?: string;
     group?(field: F): boolean;
     waits?: boolean;
+    whole?: boolean;
     draw(field: F, c: FieldCx, attrs: Record<string, unknown>): ReactNode;
     sent?(field: F, value: Lit): unknown;
+    held?(field: F, value: Lit): boolean;
 };
 export declare const word: (c: {
     locale: Locale;

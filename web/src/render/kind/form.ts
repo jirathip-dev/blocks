@@ -9,7 +9,7 @@ import { type Ctx, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 
 /// A drawn field: its `.fd` row, its name, the value it sends and the files it waits on.
-export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined };
+export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
 
 export function form(b: Form, c: Ctx): HTMLElement {
   const f = el("div", `form${b.submit ? " say" : " as-surface"}`);
@@ -27,8 +27,8 @@ export function form(b: Form, c: Ctx): HTMLElement {
   const wait = el("span", "say-busy");
   const hold = () => {
     const up = all.reduce((n, d) => n + (d.busy?.().up ?? 0), 0), bad = all.some((d) => (d.busy?.().failed ?? 0) > 0);
-    f.toggleAttribute("data-busy", up > 0 || bad);
-    if (go instanceof HTMLButtonElement) go.disabled = up > 0 || bad;
+    f.toggleAttribute("data-busy", up > 0 || bad || all.some((d) => d.held?.()));
+    go.toggleAttribute("disabled", f.hasAttribute("data-busy"));
     wait.className = `say-busy${bad ? " bad" : ""}`;
     wait.textContent = bad ? word(fc0, "stuck") : up ? fill(word(fc0, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   };
@@ -44,6 +44,10 @@ export function form(b: Form, c: Ctx): HTMLElement {
   };
   go.onclick = send;
   if (all.some((d) => d.busy)) f.addEventListener("field", hold);
+  if (all.some((d) => d.held)) {
+    for (const e of ["input", "change"]) f.addEventListener(e, hold);
+    hold();
+  }
   f.querySelector("input")?.addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
@@ -69,6 +73,10 @@ export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unkno
   const fc = { locale: c.locale ?? {}, store: c.store, key, set, screen: c.screen, block, file: c.file };
   const v: FieldView = views[x.type] ?? text;
   const [cls, say] = note(v.group?.(x) ? { ...x, error: null } : x, word(fc, "was"));
+  if (v.whole) {
+    const out = v.draw(x, { ...fc, note: h("span", cls, say) });
+    return { row: out.el, name: x.name, sent: out.sent, held: out.held };
+  }
   const l = h(v.group?.(x) ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
   const out = v.draw(x, fc);
   if (out.el instanceof HTMLInputElement || out.el instanceof HTMLSelectElement) out.el.name = x.name;

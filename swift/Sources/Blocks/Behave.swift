@@ -203,12 +203,17 @@ public struct Behaviour: Equatable, Sendable {
     }
 
     private static func seed(_ b: JSONValue, _ s: inout BlockState) {
-        for f in b.list("fields") { if let name = f.string("name") { s[name] = lit(f, f["value"] ?? f["files"] ?? f["file"].flatMap { if case .object = $0 { .array([$0]) } else { nil } } ?? (f.type == "slider" ? f["min"] : nil)) } }
+        for f in b.list("fields") { if let name = f.string("name") { s[name] = lit(f, held(f)) } }
         if b.type == "chips" || b.type == "choice", let name = b.string("name") {
             let sel = b["selected"]
             s[name] = Lit(sel?.string != nil ? sel : sel?.items.first)
         }
         for c in kids(b) { seed(c, &s) }
+    }
+
+    private static func held(_ f: JSONValue) -> JSONValue? {
+        if f.type == "tick" { return f["on"]?.bool == true ? f["value"] ?? .string("") : .bool(false) }
+        return f["value"] ?? f["files"] ?? f["file"].flatMap { if case .object = $0 { .array([$0]) } else { nil } } ?? (f.type == "slider" ? f["min"] : nil)
     }
 
     private static func holds(_ v: JSONValue?, _ state: BlockState) -> Bool? {

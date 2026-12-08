@@ -3,10 +3,12 @@ import type { Form } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { btn, type V } from "../draw.ts";
 import { h } from "../h.ts";
-import { field, footer, type Held, values } from "./form.ts";
+import { field, footer, type Held, holding, values } from "./form.ts";
 
 const typed = (i: HTMLInputElement | HTMLSelectElement): string | number | boolean => {
   if (i instanceof HTMLSelectElement) return i.value;
+  const tick = i.closest(".tk")?.querySelector(":scope > input[type=checkbox]");
+  if (tick instanceof HTMLInputElement) return tick.checked && i.value;
   if (i.type === "checkbox") return i.checked;
   return i.type === "range" ? Number(i.value) : i.value;
 };
@@ -42,7 +44,7 @@ export function config({ b, hooks }: V<Form>) {
       commit.current(t.name, v);
     };
     const control = (e: Event) => {
-      const t = e.target;
+      const t = e.target instanceof HTMLInputElement && !e.target.name ? e.target.closest(".tk")?.querySelector("input[name]") : e.target;
       return t instanceof HTMLSelectElement || (t instanceof HTMLInputElement && t.type !== "file") ? t : null;
     };
     const heard = (e: Event) => {
@@ -67,6 +69,6 @@ export function config({ b, hooks }: V<Form>) {
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held, notes[x.name]));
   const s = b.submit;
   const go = () => s && void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...values(b.fields, sent.current, cx) } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined)));
-  const bar = s ? footer(b, cx, btn(s.label, "", undefined, s.action, { onClick: go }, !!s.off), "bar") : null;
+  const bar = s ? footer(b, cx, btn(s.label, "", undefined, s.action, { onClick: go }, !!s.off || holding(b.fields, cx)), "bar") : null;
   return h("div", "form cfg as-surface", { ...hooks, ref: root, "data-id": b.id ?? "" }, ...rows, bar);
 }

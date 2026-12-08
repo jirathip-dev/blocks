@@ -93,15 +93,21 @@ pub(crate) fn at_start(v: &Value) -> View {
 
 fn seed(b: &Value, s: &mut State) {
     let Some(o) = b.as_object() else { return };
+    let (off, blank) = (Value::Bool(false), Value::String(String::new()));
     for (name, f) in fields(o) {
         let one = f
             .get("file")
             .filter(|x| x.is_object())
             .map(|x| Value::Array(vec![x.clone()]));
-        let low = f
-            .get("min")
-            .filter(|_| f.get("type").and_then(Value::as_str) == Some("slider"));
-        let held = f.get("value").or_else(|| f.get("files")).or(one.as_ref()).or(low);
+        let kind = f.get("type").and_then(Value::as_str);
+        let low = f.get("min").filter(|_| kind == Some("slider"));
+        let ticked = f.get("on") == Some(&Value::Bool(true));
+        let tick = (kind == Some("tick")).then(|| if ticked { f.get("value").unwrap_or(&blank) } else { &off });
+        let held = tick
+            .or_else(|| f.get("value"))
+            .or_else(|| f.get("files"))
+            .or(one.as_ref())
+            .or(low);
         s.insert(name.into(), lit(f, held.unwrap_or(&Value::Null)));
     }
     if let (Some("chips" | "choice"), Some(Value::String(name))) =

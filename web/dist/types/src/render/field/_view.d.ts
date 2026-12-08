@@ -9,6 +9,7 @@ export type FieldCtx = {
     block?: string | undefined;
     file?: OnFile | undefined;
     set?: ((value: unknown) => unknown) | undefined;
+    note?: HTMLElement | undefined;
 };
 export type FieldOut = {
     el: HTMLElement;
@@ -17,10 +18,12 @@ export type FieldOut = {
         up: number;
         failed: number;
     };
+    held?(): boolean;
 };
 export type FieldView<F = Field> = {
     row?: string;
     group?(field: F): boolean;
+    whole?: boolean;
     draw(field: F, c: FieldCtx): FieldOut;
 };
 export declare const word: (c: FieldCtx, key: string) => string;

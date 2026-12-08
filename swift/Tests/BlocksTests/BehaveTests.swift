@@ -71,7 +71,7 @@ final class BehaveTests: XCTestCase {
         XCTAssertEqual(v.acts.sorted(), want.acts)
         XCTAssertEqual(v.values, want.values)
         let start = Behaviour.state(screen)
-        XCTAssertEqual([start["more"], start["plan"], start["email"]], [.bool(false), .string("free"), .null])
+        XCTAssertEqual([start["more"], start["plan"], start["email"], start["ada"], start["bo"]], [.bool(false), .string("free"), .null, .string("8"), .bool(false)])
         XCTAssertEqual(Behaviour(screen, state: start).says["email"], "Enter an email")
     }
 

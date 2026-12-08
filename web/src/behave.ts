@@ -30,7 +30,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
       const l = i.closest<HTMLElement>(".fd");
       if (!l) return;
       l.hidden = v.hidden.has(i.name);
-      i.disabled = v.disabled.has(i.name);
+      i.disabled = v.disabled.has(i.name) || i.hasAttribute("data-off");
       const say = touched.has(i.name) ? (v.says[i.name] ?? "") : "";
       const m = l.querySelector(":scope > .fe") ?? (say ? l.appendChild(Object.assign(document.createElement("span"), { className: "fe" })) : null);
       if (m) m.textContent = say;
