@@ -1,6 +1,6 @@
 {
   "name": "@jirathip-dev/blocks",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "The framework-neutral blocks core (generated types, builders, check, the evaluator, tree tests, choose and the scheme CSS writer), its React adapter, and the HTML renderer and shell a page mounts",
   "keywords": [
     "ui",
@@ -12,7 +12,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jirathip-dev/blocks.git"
+    "url": "git+https://gitlab.com/guyjrt/blocks.git"
   },
   "homepage": "https://github.com/jirathip-dev/blocks/blob/main/docs/consume.md",
   "type": "module",
