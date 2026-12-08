@@ -6,7 +6,7 @@
     "alt": "Riser pipe with valve V-12",
     "width": 1600,
     "height": 1200,
-    "tools": ["arrow", "box", "text", "pin"],
+    "tools": ["arrow", "box", { "kind": "text", "label": "Note", "icon": "✎" }, "pin"],
     "draw": { "action": "marks", "name": "draw" },
     "move": { "action": "marks", "name": "move" },
     "stretch": { "action": "marks", "name": "move" },

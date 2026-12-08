@@ -263,6 +263,8 @@ struct MarkCase {
 fn media_rules_give_each_fixture_case_its_change_its_words_its_steps_and_its_names() {
     let f = read("media.json");
     let media: Media = serde_json::from_value(f["block"].clone()).unwrap();
+    let labels: Vec<&str> = media.tools.iter().flatten().map(blocks::MarkTool::label).collect();
+    assert_eq!(labels, ["Arrow", "Box", "Note", "Pin"]);
     let cases: Vec<MarkCase> = serde_json::from_value(f["cases"].clone()).unwrap();
     assert!(cases.len() >= 20);
     for c in &cases {

@@ -720,6 +720,7 @@ export type Mark = {
     tone?: Tone | null;
 };
 export type MarkKind = "arrow" | "box" | "ellipse" | "text" | "pin" | "highlight" | "line";
+export type MarkTool = MarkKind | NamedTool;
 export type Match = {
     pattern: Pattern;
     value: Expr;
@@ -737,7 +738,7 @@ export type Media = {
     show?: Expr | null;
     src: string;
     stretch?: Gesture | null;
-    tools?: MarkKind[] | null;
+    tools?: MarkTool[] | null;
     video?: boolean | null;
     width: number;
 };
@@ -781,6 +782,11 @@ export type Named = {
     tap?: Tap | null;
     title: string;
     x: string[];
+};
+export type NamedTool = {
+    icon?: string | null;
+    kind: MarkKind;
+    label?: string | null;
 };
 export type Nav = {
     brand?: NavLink | null;

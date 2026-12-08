@@ -12,6 +12,7 @@ export type Grabbed<B, G, R, C> = {
   item: string;
   reach: (dx: number, dy: number, x: number, y: number) => R;
   show: (c: C | null) => void;
+  picked?: boolean;
 };
 type Block = { id?: string | null };
 /// What the driver needs from its view: a way to send the one action, and where an item whose action is out is kept.
@@ -58,7 +59,7 @@ export function gestured<B extends Block, G, R, C>(el: HTMLElement, c: Driven, o
   let y0 = 0;
   const mark = () => {
     el.dataset["phase"] = p.at;
-    el.setAttribute("aria-pressed", String(p.at === "pressed" || p.at === "dragging" || p.at === "previewing"));
+    el.setAttribute("aria-pressed", String(o.picked === true || p.at === "pressed" || p.at === "dragging" || p.at === "previewing"));
   };
   const back = (ok: boolean) => {
     go({ on: "answer", ok });

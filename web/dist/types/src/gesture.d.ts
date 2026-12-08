@@ -13,6 +13,7 @@ export type Grabbed<B, G, R, C> = {
     item: string;
     reach: (dx: number, dy: number, x: number, y: number) => R;
     show: (c: C | null) => void;
+    picked?: boolean;
 };
 type Block = {
     id?: string | null;

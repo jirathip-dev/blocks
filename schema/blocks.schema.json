@@ -4847,6 +4847,17 @@
         }
       ]
     },
+    "MarkTool": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MarkKind"
+        },
+        {
+          "$ref": "#/$defs/NamedTool"
+        }
+      ],
+      "description": "A drawing tool: a mark kind alone, or with the word and icon the app shows for it."
+    },
     "Match": {
       "description": "A value and the pattern it is tested against.",
       "properties": {
@@ -4957,7 +4968,7 @@
         },
         "tools": {
           "items": {
-            "$ref": "#/$defs/MarkKind"
+            "$ref": "#/$defs/MarkTool"
           },
           "type": [
             "array",
@@ -5271,6 +5282,30 @@
         "chart",
         "x",
         "series"
+      ],
+      "type": "object"
+    },
+    "NamedTool": {
+      "description": "A tool in the app's words: its mark kind, the word on its button and an icon beside it.",
+      "properties": {
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/$defs/MarkKind"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
       ],
       "type": "object"
     },

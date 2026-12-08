@@ -1,6 +1,6 @@
 import { createElement, Fragment, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { Mark, MarkKind, Media } from "../../../src/core/index.ts";
-import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, said, type Spot } from "../../../src/core/kind/media.ts";
+import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../../src/core/kind/media.ts";
 import type { Nudge } from "../../../src/core/gesture.ts";
 import { type Driven, gestured, type Held, held, zoomed } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
@@ -127,7 +127,8 @@ export function media({ b, hooks }: V<Media>): ReactNode {
 function marked(o: View, c: Driven, z: Ref<HTMLDivElement>): ReactNode[] {
   const { b, v, shown } = o;
   const marks = b.marks ?? [];
-  const tool = (b.tools ?? []).find((t) => t === str(v["tool"])) ?? (b.tools?.length === 1 ? b.tools[0] : undefined);
+  const kinds = (b.tools ?? []).map(toolKind);
+  const tool = kinds.find((t) => t === str(v["tool"])) ?? (kinds.length === 1 ? kinds[0] : undefined);
   const groups = [...new Set(marks.filter((m) => !m.fixed && m.group != null).map((m) => m.group ?? ""))];
   const into = groups.find((g) => g === str(v["into"])) ?? groups[groups.length - 1];
   const sel = marks.find((m) => m.id === str(v["sel"]) && !m.fixed);
@@ -138,7 +139,7 @@ function marked(o: View, c: Driven, z: Ref<HTMLDivElement>): ReactNode[] {
     art.push(p.art);
     top.push(p.top);
   };
-  const out = held(c, { block: b, rules, grab: { draw: pen(tool ?? b.tools?.[0] ?? "pin") }, item: "draw" });
+  const out = held(c, { block: b, rules, grab: { draw: pen(tool ?? kinds[0] ?? "pin") }, item: "draw" });
   for (const m of marks) {
     const g: MarkGrab | undefined = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => rules.word(b, x));
     const h0 = g ? held(c, { block: b, rules, grab: g, item: m.id }) : undefined;
@@ -223,7 +224,9 @@ type Bar = { tool?: MarkKind | undefined; groups: string[]; into?: string | unde
 function bar(o: View, t: Bar): ReactNode {
   const { b, k, v } = o;
   const draw = b.draw;
-  const tools = (b.tools ?? []).map((kind) => {
+  const tools = (b.tools ?? []).map((one) => {
+    const kind = toolKind(one);
+    const icon = typeof one === "string" ? null : one.icon;
     const r = ref();
     const pick = (e: { currentTarget: HTMLElement }) => {
       if (!idle(e.currentTarget)) return;
@@ -235,11 +238,11 @@ function bar(o: View, t: Bar): ReactNode {
       const grab = { draw: { ...t.pen(kind), at: [0.5, 0.5] satisfies Spot } };
       o.wires.push((c) => {
         const el = r.current;
-        if (el) beside(el, () => gestured(el, c, { block: b, gesture: draw, rules, grab, item: "draw", reach: o.reach, show }));
+        if (el) beside(el, () => gestured(el, c, { block: b, gesture: draw, rules, grab, item: "draw", reach: o.reach, show, picked: t.tool === kind }));
       });
     }
-    const own = { ref: r, type: "button", "aria-label": `${said(kind)} tool`, "aria-current": t.tool === kind ? "true" : undefined, "data-key": `tool:${kind}`, onClick: pick };
-    return h("button", t.tool === kind ? "on" : "", own, h("span", "", null, kind));
+    const own = { ref: r, type: "button", "aria-label": `${toolLabel(one)} tool`, "aria-pressed": String(t.tool === kind), "data-key": `tool:${kind}`, onClick: pick };
+    return h("button", "", own, icon ? h("span", "mkti", { "aria-hidden": "true" }, icon) : null, h("span", "", null, toolLabel(one)));
   });
   const into = (e: { currentTarget: HTMLSelectElement }) => {
     v["into"] = e.currentTarget.value;

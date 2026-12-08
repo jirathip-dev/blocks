@@ -20,7 +20,7 @@ The Rust type `Media`; in TS, `media(fields: Media)` from `web/src/gen/builders.
 | `show` | `Expr` | optional |
 | `src` | `string` | required |
 | `stretch` | `Gesture` | optional |
-| `tools` | `MarkKind[]` | optional |
+| `tools` | `MarkTool[]` | optional |
 | `video` | `boolean` | optional |
 | `width` | `number` | required |
 

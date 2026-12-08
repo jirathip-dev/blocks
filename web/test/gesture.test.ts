@@ -268,6 +268,35 @@ test("a picked mark is deleted by [delete], the Delete key and a named action; t
   }
 });
 
+test("a named tool draws its icon and word, is pressed when picked and is a thumb tall on a phone, in WebKit", async () => {
+  const { webkit } = await import("playwright");
+  const browser = await webkit.launch();
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const dist = (f) => readFileSync(new URL(`../dist/${f}`, import.meta.url), "utf8");
+  await page.route("**/*", (r) =>
+    r.request().url().endsWith(".js") ? r.fulfill({ body: dist("blocks.js"), contentType: "text/javascript" }) : r.fulfill({ body: `<!doctype html><style>${dist("blocks.css")}</style><body><main></main>`, contentType: "text/html" }),
+  );
+  await page.goto("http://blocks.test/");
+  await page.evaluate(async (b) => {
+    const B = await import("/blocks.js");
+    const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} }, held: new Map(), view: new Map() };
+    document.querySelector("main").replaceChildren(B.render(b, ctx));
+  }, photo);
+  try {
+    const note = page.locator('[data-key="tool:text"]');
+    strictEqual(await note.getAttribute("aria-label"), "Note tool");
+    strictEqual(await note.textContent(), "✎Note");
+    strictEqual(await note.getAttribute("aria-pressed"), "false");
+    strictEqual(await page.getAttribute('[data-key="tool:arrow"]', "aria-label"), "Arrow tool");
+    ok((await note.boundingBox()).height >= 44);
+    await note.click();
+    strictEqual(await page.getAttribute('[data-key="tool:text"]', "aria-pressed"), "true");
+    strictEqual(await page.getAttribute('[data-key="tool:arrow"]', "aria-pressed"), "false");
+  } finally {
+    await browser.close();
+  }
+});
+
 const plan = read("timeline.json").block;
 const plans = { type: "screen", id: "s", title: "Plan", blocks: [plan] };
 const sends = (span) => [{ screen: "s", action: "schedule", block: "plan", values: { bar: span } }];

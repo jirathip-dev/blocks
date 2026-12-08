@@ -4441,6 +4441,16 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "MarkTool": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/MarkKind"
+      },
+      {
+        "$ref": "#/$defs/NamedTool"
+      }
+    ]
+  },
   "Match": {
     "properties": {
       "pattern": {
@@ -4548,7 +4558,7 @@ export const defs: Record<string, Shape> = {
       },
       "tools": {
         "items": {
-          "$ref": "#/$defs/MarkKind"
+          "$ref": "#/$defs/MarkTool"
         },
         "type": [
           "array",
@@ -4857,6 +4867,29 @@ export const defs: Record<string, Shape> = {
       "chart",
       "x",
       "series"
+    ],
+    "type": "object"
+  },
+  "NamedTool": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "kind": {
+        "$ref": "#/$defs/MarkKind"
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind"
     ],
     "type": "object"
   },

@@ -155,6 +155,28 @@ private func back(_ d: Nudge.Dir) -> Nudge.Dir {
 /// The word a mark's kind is spoken as.
 public func said(_ k: MarkKind) -> String { words[k] ?? k.rawValue }
 
+extension MarkTool {
+    /// The mark kind it draws, as the crate's `MarkTool::kind`.
+    public var kind: MarkKind {
+        switch self {
+        case .markKind(let k): k
+        case .namedTool(let t): t.kind
+        }
+    }
+
+    /// The word its button shows, as the crate's `MarkTool::label`: its label, else its kind's word.
+    public var label: String {
+        if case .namedTool(let t) = self, let l = t.label { return l }
+        return said(kind)
+    }
+
+    /// The icon drawn beside its word, if the app gave one.
+    public var icon: String? {
+        if case .namedTool(let t) = self { return t.icon }
+        return nil
+    }
+}
+
 /// The ninth of the picture a place is in: "upper left", "centre", "middle right".
 public func ninth(_ p: [Double]) -> String {
     let (x, y) = spot(p) ?? (0.5, 0.5)
@@ -197,7 +219,7 @@ extension Media: Rules {
         case .body(let id): live(id, move).map { _ in .move }
         case .start(let id), .end(let id): live(id, stretch).flatMap { $0.to == nil ? nil : .stretch }
         case .remove(let id): live(id, remove).map { _ in .remove }
-        case .draw(let p): draw != nil && tools?.contains(p.tool) == true && words[p.tool] != nil ? .draw : nil
+        case .draw(let p): draw != nil && tools?.contains { $0.kind == p.tool } == true && words[p.tool] != nil ? .draw : nil
         }
     }
 

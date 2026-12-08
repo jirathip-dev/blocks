@@ -264,7 +264,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "poster", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "remove", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
         Slot { name: "stretch", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
-        Slot { name: "tools", ty: "MarkKind[]", need: false, names: &["MarkKind"], sends: false },
+        Slot { name: "tools", ty: "MarkTool[]", need: false, names: &["MarkTool"], sends: false },
         Slot { name: "video", ty: "bool", need: false, names: &[], sends: false },
     ] },
     Card { kind: "nav", about: "Navigation", fields: &[
@@ -500,7 +500,9 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Locale", input: "", line: "{era?: \"ce\"|\"be\", lang?: \"en\"|\"th\", today?: string}", names: &[] },
     Part { name: "Mark", input: "", line: "{at: number[], id: string, kind: MarkKind, fixed?: bool, group?: string, path?: number[][], text?: string, to?: number[], tone?: Tone}", names: &["MarkKind", "Tone"] },
     Part { name: "MarkKind", input: "", line: "\"arrow\"|\"box\"|\"ellipse\"|\"text\"|\"pin\"|\"highlight\"|\"line\"", names: &[] },
+    Part { name: "MarkTool", input: "", line: "MarkKind | NamedTool", names: &["MarkKind", "NamedTool"] },
     Part { name: "More", input: "", line: "string | Page", names: &["Page"] },
+    Part { name: "NamedTool", input: "", line: "{kind: MarkKind, icon?: string, label?: string}", names: &["MarkKind"] },
     Part { name: "NavBadge", input: "", line: "{count: number, tone?: Tone}", names: &["Tone"] },
     Part { name: "NavGroup", input: "", line: "{links: NavItem[], title?: string}", names: &["NavItem"] },
     Part { name: "NavItem", input: "", line: "{label: string, badge?: NavBadge, children?: NavLink[], current?: bool, href?: string, icon?: string, image?: string}", names: &["NavBadge", "NavLink"] },

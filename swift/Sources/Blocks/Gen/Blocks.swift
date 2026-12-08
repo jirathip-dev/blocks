@@ -1862,6 +1862,22 @@ public struct MarkKind: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let all: [Self] = [.arrow, .box, .ellipse, .text, .pin, .highlight, .line]
 }
 
+public enum MarkTool: Codable, Equatable, Sendable {
+    case markKind(MarkKind)
+    case namedTool(NamedTool)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? MarkKind(from: decoder) { self = .markKind(v) } else if let v = try? NamedTool(from: decoder) { self = .namedTool(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no MarkTool")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .markKind(let v): try v.encode(to: encoder)
+        case .namedTool(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
 public struct Match: Codable, Equatable, Sendable {
     public var pattern: Pattern
     public var value: Expr
@@ -1885,11 +1901,11 @@ public struct Media: Codable, Equatable, Sendable {
     public var show: Expr?
     public var src: String
     public var stretch: Gesture?
-    public var tools: [MarkKind]?
+    public var tools: [MarkTool]?
     public var video: Bool?
     public var width: UInt32
 
-    public init(alt: String, caption: String? = nil, draw: Gesture? = nil, height: UInt32, id: String? = nil, marks: [Mark]? = nil, move: Gesture? = nil, poster: String? = nil, remove: Gesture? = nil, show: Expr? = nil, src: String, stretch: Gesture? = nil, tools: [MarkKind]? = nil, video: Bool? = nil, width: UInt32) {
+    public init(alt: String, caption: String? = nil, draw: Gesture? = nil, height: UInt32, id: String? = nil, marks: [Mark]? = nil, move: Gesture? = nil, poster: String? = nil, remove: Gesture? = nil, show: Expr? = nil, src: String, stretch: Gesture? = nil, tools: [MarkTool]? = nil, video: Bool? = nil, width: UInt32) {
         self.alt = alt
         self.caption = caption
         self.draw = draw
@@ -2014,6 +2030,18 @@ public struct Named: Codable, Equatable, Sendable {
         self.tap = tap
         self.title = title
         self.x = x
+    }
+}
+
+public struct NamedTool: Codable, Equatable, Sendable {
+    public var icon: String?
+    public var kind: MarkKind
+    public var label: String?
+
+    public init(icon: String? = nil, kind: MarkKind, label: String? = nil) {
+        self.icon = icon
+        self.kind = kind
+        self.label = label
     }
 }
 

@@ -1,4 +1,4 @@
-import type { MarkKind, Media } from "../../gen/types.ts";
+import type { MarkKind, MarkTool, Media } from "../../gen/types.ts";
 import type { Rules } from "../gesture.ts";
 export type Spot = [number, number];
 export type MarkChange = {
@@ -30,7 +30,8 @@ export type MarkReach = {
     from: Spot;
     to: Spot;
 };
-export declare const said: (k: MarkKind) => string;
+export declare const toolKind: (t: MarkTool) => MarkKind;
+export declare const toolLabel: (t: MarkTool) => string;
 export declare const ninth: ([x, y]: Spot) => string;
 export declare const named: (b: Media, id: string) => string | null;
 export declare const media: Rules<Media, MarkGrab, MarkReach, MarkChange>;

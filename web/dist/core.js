@@ -5386,6 +5386,16 @@ var defs = {
       }
     ]
   },
+  "MarkTool": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/MarkKind"
+      },
+      {
+        "$ref": "#/$defs/NamedTool"
+      }
+    ]
+  },
   "Match": {
     "properties": {
       "pattern": {
@@ -5493,7 +5503,7 @@ var defs = {
       },
       "tools": {
         "items": {
-          "$ref": "#/$defs/MarkKind"
+          "$ref": "#/$defs/MarkTool"
         },
         "type": [
           "array",
@@ -5802,6 +5812,29 @@ var defs = {
       "chart",
       "x",
       "series"
+    ],
+    "type": "object"
+  },
+  "NamedTool": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "kind": {
+        "$ref": "#/$defs/MarkKind"
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind"
     ],
     "type": "object"
   },

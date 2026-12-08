@@ -40,6 +40,8 @@ polygon.mki{fill:var(--mk)}
 .mkg:focus-visible::before{outline:var(--mk-focus) solid var(--l);outline-offset:var(--mk-focus)}
 .mkbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s4);min-height:var(--hit);padding:0 var(--s2);background:var(--card);border:1px solid var(--edge);border-bottom:0}
 .mktl{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2)}
+.mktl button{height:auto;min-height:var(--hit);gap:var(--s1)}
+.mktl button[aria-pressed=true]{background:var(--l);color:var(--bg)}
 .mkr{display:flex;align-items:center;gap:var(--s2);margin-left:auto}
 .mkzm{display:inline-block;min-width:var(--mk-zoom);font-variant-numeric:tabular-nums}
 .mkgp{display:flex;align-items:center;gap:var(--s1)}

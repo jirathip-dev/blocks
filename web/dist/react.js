@@ -106,7 +106,7 @@ function gestured(el2, c, o) {
   let y0 = 0;
   const mark2 = () => {
     el2.dataset["phase"] = p.at;
-    el2.setAttribute("aria-pressed", String(p.at === "pressed" || p.at === "dragging" || p.at === "previewing"));
+    el2.setAttribute("aria-pressed", String(o.picked === true || p.at === "pressed" || p.at === "dragging" || p.at === "previewing"));
   };
   const back = (ok) => {
     go2({ on: "answer", ok });
@@ -2392,6 +2392,8 @@ var idOf = (g) => "body" in g ? g.body : "start" in g ? g.start : "end" in g ? g
 var of = (b, id) => b.marks?.find((m) => m.id === id);
 var live = (b, id, g) => g ? of(b, id) : void 0;
 var said2 = (k) => WORDS[k] ?? k;
+var toolKind = (t) => typeof t === "string" ? t : t.kind;
+var toolLabel = (t) => (typeof t === "string" ? null : t.label) ?? said2(toolKind(t));
 var ninth = ([x, y]) => {
   const row6 = y < 1 / 3 ? "upper" : y < 2 / 3 ? "middle" : "lower";
   const col = x < 1 / 3 ? "left" : x < 2 / 3 ? "centre" : "right";
@@ -2412,7 +2414,7 @@ var media = {
   word: (b, g) => {
     const id = idOf(g);
     const m = id === null ? null : live(b, id, "body" in g ? b.move : "remove" in g ? b.remove : b.stretch);
-    if ("draw" in g) return b.draw != null && b.tools?.includes(g.draw.tool) && g.draw.tool in WORDS ? "draw" : null;
+    if ("draw" in g) return b.draw != null && b.tools?.some((t) => toolKind(t) === g.draw.tool) && g.draw.tool in WORDS ? "draw" : null;
     if (!m || m.fixed === true) return null;
     if ("body" in g) return "move";
     if ("remove" in g) return "remove";
@@ -2561,7 +2563,8 @@ function media2({ b, hooks: hooks4 }) {
 function marked(o, c, z) {
   const { b, v, shown: shown7 } = o;
   const marks2 = b.marks ?? [];
-  const tool2 = (b.tools ?? []).find((t) => t === str(v["tool"])) ?? (b.tools?.length === 1 ? b.tools[0] : void 0);
+  const kinds2 = (b.tools ?? []).map(toolKind);
+  const tool2 = kinds2.find((t) => t === str(v["tool"])) ?? (kinds2.length === 1 ? kinds2[0] : void 0);
   const groups = [...new Set(marks2.filter((m) => !m.fixed && m.group != null).map((m) => m.group ?? ""))];
   const into = groups.find((g) => g === str(v["into"])) ?? groups[groups.length - 1];
   const sel = marks2.find((m) => m.id === str(v["sel"]) && !m.fixed);
@@ -2572,7 +2575,7 @@ function marked(o, c, z) {
     art.push(p.art);
     top2.push(p.top);
   };
-  const out2 = held(c, { block: b, rules: media, grab: { draw: pen2(tool2 ?? b.tools?.[0] ?? "pin") }, item: "draw" });
+  const out2 = held(c, { block: b, rules: media, grab: { draw: pen2(tool2 ?? kinds2[0] ?? "pin") }, item: "draw" });
   for (const m of marks2) {
     const g = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => media.word(b, x));
     const h0 = g ? held(c, { block: b, rules: media, grab: g, item: m.id }) : void 0;
@@ -2650,7 +2653,9 @@ function stops(o, s) {
 function bar(o, t) {
   const { b, k, v } = o;
   const draw3 = b.draw;
-  const tools = (b.tools ?? []).map((kind) => {
+  const tools = (b.tools ?? []).map((one) => {
+    const kind = toolKind(one);
+    const icon2 = typeof one === "string" ? null : one.icon;
     const r = ref();
     const pick2 = (e) => {
       if (!idle(e.currentTarget)) return;
@@ -2662,11 +2667,11 @@ function bar(o, t) {
       const grab = { draw: { ...t.pen(kind), at: [0.5, 0.5] } };
       o.wires.push((c) => {
         const el2 = r.current;
-        if (el2) beside2(el2, () => gestured(el2, c, { block: b, gesture: draw3, rules: media, grab, item: "draw", reach: o.reach, show }));
+        if (el2) beside2(el2, () => gestured(el2, c, { block: b, gesture: draw3, rules: media, grab, item: "draw", reach: o.reach, show, picked: t.tool === kind }));
       });
     }
-    const own3 = { ref: r, type: "button", "aria-label": `${said2(kind)} tool`, "aria-current": t.tool === kind ? "true" : void 0, "data-key": `tool:${kind}`, onClick: pick2 };
-    return h("button", t.tool === kind ? "on" : "", own3, h("span", "", null, kind));
+    const own3 = { ref: r, type: "button", "aria-label": `${toolLabel(one)} tool`, "aria-pressed": String(t.tool === kind), "data-key": `tool:${kind}`, onClick: pick2 };
+    return h("button", "", own3, icon2 ? h("span", "mkti", { "aria-hidden": "true" }, icon2) : null, h("span", "", null, toolLabel(one)));
   });
   const into = (e) => {
     v["into"] = e.currentTarget.value;
