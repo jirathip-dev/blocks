@@ -1190,10 +1190,15 @@
         "text": {
           "label": "lapses in {rel}",
           "until": "2026-11-09T09:53:00Z"
-        }
+        },
+        "tone": "warn"
       },
       "blocks": [
         {
+          "badge": {
+            "text": "blocked",
+            "tone": "bad"
+          },
           "id": "card-row",
           "subtitle": {
             "text": {
@@ -5031,6 +5036,10 @@
     "faults": [],
     "name": "fixtures/blocks/row.json",
     "screen": {
+      "badge": {
+        "text": "passed",
+        "tone": "ok"
+      },
       "id": "build",
       "subtitle": "green",
       "title": "Build",
@@ -8476,6 +8485,10 @@
           "type": "list"
         },
         {
+          "badge": {
+            "text": "passed",
+            "tone": "ok"
+          },
           "id": "build",
           "subtitle": "green",
           "title": "Build",
@@ -8487,10 +8500,15 @@
             "text": {
               "label": "lapses in {rel}",
               "until": "2026-11-09T09:53:00Z"
-            }
+            },
+            "tone": "warn"
           },
           "blocks": [
             {
+              "badge": {
+                "text": "blocked",
+                "tone": "bad"
+              },
               "id": "card-row",
               "subtitle": {
                 "text": {

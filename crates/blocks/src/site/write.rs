@@ -353,6 +353,11 @@ pub(crate) fn toned(v: Option<&Value>) -> (String, String) {
 
 pub(crate) fn ticked(w: &mut W<'_>, tag: &str, cls: &str, v: Option<&Value>) {
     w.open(tag, cls, &[]);
+    tick_text(w, v);
+    w.close(tag);
+}
+
+fn tick_text(w: &mut W<'_>, v: Option<&Value>) {
     match v {
         Some(t) if t.get("since").is_some() || t.get("until").is_some() => {
             let label = shown(t.get("label")).replace("{}", "").replace("{rel}", "");
@@ -369,13 +374,29 @@ pub(crate) fn ticked(w: &mut W<'_>, tag: &str, cls: &str, v: Option<&Value>) {
         }
         v => w.text(&shown(v)),
     }
-    w.close(tag);
 }
 
 pub(crate) fn badge(w: &mut W<'_>, cls: &str, v: Option<&Value>) {
     if let Some(b) = v.filter(|v| !v.is_null()) {
         let text = if b.is_object() { b.get("text") } else { Some(b) };
+        let tone = toned(Some(b)).1;
         w.raw(" ");
-        ticked(w, "span", &format!("tag {cls} {}", toned(Some(b)).1), text);
+        w.open("span", &format!("tag {cls} {tone}"), &[]);
+        if let Some(g) = tone_glyph(&tone) {
+            w.open("i", "tgg", &[("aria-hidden", "true")]);
+            w.text(g);
+            w.close("i");
+        }
+        tick_text(w, text);
+        w.close("span");
+    }
+}
+
+pub(crate) fn tone_glyph(tone: &str) -> Option<&'static str> {
+    match tone {
+        "ok" => Some("✓"),
+        "warn" => Some("!"),
+        "bad" => Some("×"),
+        _ => None,
     }
 }

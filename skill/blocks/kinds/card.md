@@ -42,7 +42,8 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
     "text": {
       "until": "2026-11-09T09:53:00Z",
       "label": "lapses in {rel}"
-    }
+    },
+    "tone": "warn"
   },
   "blocks": [
     {
@@ -54,6 +55,10 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
           "until": "2026-11-09T09:53:00Z",
           "label": "decides in {rel}"
         }
+      },
+      "badge": {
+        "text": "blocked",
+        "tone": "bad"
       },
       "value": {
         "since": "2026-11-09T09:35:00Z",

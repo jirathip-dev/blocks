@@ -522,7 +522,7 @@ import { Component, createElement as createElement23, memo, useContext as useCon
 import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
-import { actionOf, figured, linkable as linkable2, value } from "./core.js";
+import { actionOf, figured, linkable as linkable2, toneGlyph, value } from "./core.js";
 var urlOf = (t) => t?.url != null && linkable2(t.url) ? t.url : void 0;
 var sends2 = (t, action) => {
   const a = t ? t.url != null || t.open != null || t.sheet != null ? null : t.action : action;
@@ -543,6 +543,10 @@ var rec = (v) => typeof v === "object" && v !== null;
 function ticked2(v, cx) {
   if (rec(v) && typeof v["get"] === "string") return h("span", "", { "data-get": v["get"] }, cx.v.values[v["get"]] ?? "");
   return rec(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value(v)) : value(v);
+}
+function badge(cls, l, cx) {
+  const g = toneGlyph.get(l.tone ?? "");
+  return h("span", `tag ${cls} ${l.tone ?? ""}`, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked2(l.text, cx));
 }
 var figure = (f, cls) => {
   const s = String(f.state);
@@ -699,9 +703,9 @@ function card({ b, hooks: hooks4 }) {
   const mainBtn = main && shut ? btn(main.label, "main", void 0, main.action, { onClick: send4 }) : null;
   const line5 = fold2 ? h("div", "fold", { tabIndex: 0, role: "button", "aria-expanded": String(!shut), onClick: flip2 }, h("span", "fl", null, fold2.line), mainBtn) : null;
   if (shut) return h("div", cls, attrs, line5);
-  const badge3 = b.badge ? [" ", h("span", `tag b-card__badge ${b.badge.tone ?? ""}`, null, ticked2(b.badge.text, cx))] : [];
+  const badge4 = b.badge ? [" ", badge("b-card__badge", b.badge, cx)] : [];
   const meta = b.meta ? [" ", h("span", "m", null, ticked2(b.meta, cx))] : [];
-  const head4 = b.title || b.badge ? h("div", "ch", null, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge3, ...meta) : null;
+  const head4 = b.title || b.badge ? h("div", "ch", null, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta) : null;
   const buttons = b.buttons ?? [];
   const bar6 = buttons.length ? h("div", "bar b-card__actions", null, ...kids2(buttons)) : null;
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
@@ -3618,7 +3622,7 @@ var kept = {
     else shelf()?.setItem(k, v);
   }
 };
-var badge = (b) => {
+var badge2 = (b) => {
   if (!b) return null;
   const [shown7, said6] = sideCount(b);
   return h("span", b.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown7), h("span", "b-sr", null, said6));
@@ -3634,14 +3638,14 @@ var link = (l, child, cls = "sdk") => h(
   { href: linkable6(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0, title: l.label },
   child ? null : icon(l),
   h("span", "sdl", null, l.label),
-  badge(l.badge)
+  badge2(l.badge)
 );
 function parent(l, id) {
   const kids3 = l.children ?? [];
   const inner = kids3.some((k) => k.current);
   const open2 = l.open === true || inner;
   return [
-    h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open2), title: l.label }, icon(l), h("span", "sdl", null, l.label), badge(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "\u25B8")),
+    h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open2), title: l.label }, icon(l), h("span", "sdl", null, l.label), badge2(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "\u25B8")),
     h("ul", "sdsub", { key: "u", id, hidden: !open2 || void 0 }, ...kids3.map((k) => h("li", "", null, link(k, true))))
   ];
 }
@@ -3668,7 +3672,7 @@ function sidebar({ b, hooks: hooks4 }) {
   const tab = (l) => {
     if (!("children" in l && l.children)) return link(l, false);
     parents.current.set(l.label, l);
-    return opener(l.children.some((k) => k.current) ? "sdk sdm in" : "sdk sdm", l.label, icon(l), h("span", "sdl", null, l.label), badge(l.badge));
+    return opener(l.children.some((k) => k.current) ? "sdk sdm in" : "sdk sdm", l.label, icon(l), h("span", "sdl", null, l.label), badge2(l.badge));
   };
   const groups = b.groups.flatMap(
     (g, gi) => g.links.length ? [
@@ -3700,7 +3704,7 @@ function sidebar({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/nav.ts
-var badge2 = (l) => {
+var badge3 = (l) => {
   if (!l.badge) return null;
   const [shown7, said6] = sideCount2(l.badge);
   return h("span", l.badge.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown7), h("span", "b-sr", null, said6));
@@ -3711,7 +3715,7 @@ var link2 = (l, cls = "") => h(
   { href: linkable7(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0 },
   l.icon ? h("i", "", { "aria-hidden": "true" }, l.icon) : null,
   l.label,
-  badge2(l)
+  badge3(l)
 );
 function nav({ b, hooks: hooks4 }) {
   if (b.variant !== "bar") return createElement17(sidebar, { b, hooks: hooks4 });
@@ -4105,8 +4109,8 @@ function row2({ b, hooks: hooks4 }) {
   const last = rounds[rounds.length - 1];
   const open2 = last !== void 0 && last.state === "needs" !== flip2;
   const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
-  const badge3 = b.badge ? [" ", h("span", `tag b-row__badge ${b.badge.tone ?? ""}`, null, ticked2(b.badge.text, cx))] : [];
-  const main = h("span", "rm", null, h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge3, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked2(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const badge4 = b.badge ? [" ", badge("b-row__badge", b.badge, cx)] : [];
+  const main = h("span", "rm", null, h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked2(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts2 = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, trail(b, cx)];
   const id = { "data-id": b.id ?? "" };
   if (last) {
@@ -5369,15 +5373,10 @@ function zooms(ax, px2, set, wrap, grid4) {
 
 // react/src/kinds/toast.ts
 import { createElement as createElement21, useContext as useContext34, useState as useState20 } from "react";
-var GLYPH = /* @__PURE__ */ new Map([
-  ["ok", "\u2713"],
-  ["warn", "!"],
-  ["bad", "\xD7"],
-  ["working", ""]
-]);
+import { toneGlyph as toneGlyph2 } from "./core.js";
 function line4(t, cls, attrs, undo = null) {
-  const tone2 = t.tone && GLYPH.has(t.tone) ? t.tone : "";
-  const dots3 = tone2 === "working" ? [h("b", "", null, "\u2022"), h("b", "", null, "\u2022"), h("b", "", null, "\u2022")] : [GLYPH.get(tone2) ?? ""];
+  const tone2 = t.tone === "working" || toneGlyph2.has(t.tone ?? "") ? t.tone ?? "" : "";
+  const dots3 = tone2 === "working" ? [h("b", "", null, "\u2022"), h("b", "", null, "\u2022"), h("b", "", null, "\u2022")] : [toneGlyph2.get(tone2) ?? ""];
   return h("div", ["tst", cls, tone2].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots3), h("span", "tsx", null, t.title), undo);
 }
 function toast({ b, hooks: hooks4 }) {

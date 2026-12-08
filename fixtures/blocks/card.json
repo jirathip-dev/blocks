@@ -12,7 +12,8 @@
     "text": {
       "until": "2026-11-09T09:53:00Z",
       "label": "lapses in {rel}"
-    }
+    },
+    "tone": "warn"
   },
   "blocks": [
     {
@@ -24,6 +25,10 @@
           "until": "2026-11-09T09:53:00Z",
           "label": "decides in {rel}"
         }
+      },
+      "badge": {
+        "text": "blocked",
+        "tone": "bad"
       },
       "value": {
         "since": "2026-11-09T09:35:00Z",

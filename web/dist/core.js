@@ -392,6 +392,11 @@ function expect(got, want, at2 = "tree", out = []) {
 }
 
 // src/core/text.ts
+var toneGlyph = /* @__PURE__ */ new Map([
+  ["ok", "\u2713"],
+  ["warn", "!"],
+  ["bad", "\xD7"]
+]);
 var GLYPH = { working: "\u25CF", needs: "!", fail: "\u2717", done: "\u2713", merged: "\u2713", idle: "\u25CB" };
 var WORD = { working: "working", needs: "needs you", fail: "failed", done: "done", merged: "merged", idle: "idle" };
 var TONE = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
@@ -10766,6 +10771,7 @@ export {
   tiles,
   timeline,
   toast,
+  toneGlyph,
   tool,
   tree,
   typing,

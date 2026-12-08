@@ -1,7 +1,7 @@
 use serde_json::{Map, Value};
 
 use super::fallback;
-use crate::site::write::{fields, get, W};
+use crate::site::write::{fields, get, tone_glyph, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let Some(title) = get(b, "title").filter(|t| !t.is_empty()) else {
@@ -15,12 +15,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         return fallback(w, &b);
     };
-    let (tone, glyph) = match get(b, "tone") {
-        Some("ok") => ("ok", "✓"),
-        Some("warn") => ("warn", "!"),
-        Some("bad") => ("bad", "×"),
-        _ => ("", ""),
-    };
+    let tone = get(b, "tone").unwrap_or_default();
+    let glyph = tone_glyph(tone).unwrap_or_default();
+    let tone = if glyph.is_empty() { "" } else { tone };
     w.open_block("div", format!("tst inl {tone}").trim_end(), b, &[]);
     w.open("i", "tsg", &[("aria-hidden", "true")]);
     w.text(glyph);

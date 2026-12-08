@@ -42,6 +42,7 @@ code{color:var(--l)}
 .tag.working,.tag.ok{color:var(--g)}.tag.needs,.tag.warn{color:var(--a)}.tag.fail,.tag.bad{color:var(--r)}.tag.done{color:var(--l)}
 .thw{font-weight:700}
 .pw{color:var(--mute);font-size:var(--fs-meta);font-weight:400;white-space:nowrap}
+.tag>.tgg{font-style:normal;font-weight:700;margin-inline-end:var(--s1)}
 .bxp .chg{grid-template-rows:auto auto auto}
 .bxp .bxa{grid-column:1/-1;font-size:var(--fs-meta);color:var(--mute);margin-bottom:var(--s2)}
 .bxp .chy{min-width:calc(var(--s4) * 2);width:auto}

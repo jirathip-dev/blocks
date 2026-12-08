@@ -1,4 +1,4 @@
-use crate::kind::{Accessory, Act, Bar, Block, Figure, Label, Round, RowStyle, Shown, Tap, Toned};
+use crate::kind::{Accessory, Act, Bar, Block, Figure, Label, Round, RowStyle, Shown, Tap, Tone, Toned};
 
 listed! { 4: Row(Row) = "row" }
 
@@ -36,5 +36,9 @@ pub(super) fn build() -> Row {
 }
 
 pub(super) fn sample() -> Vec<Block> {
-    vec![Block::Row(Box::new(build()))]
+    let passed = Label {
+        text: Shown::Text("passed".into()),
+        tone: Some(Tone::Ok),
+    };
+    vec![Block::Row(Box::new(build().badge(passed)))]
 }

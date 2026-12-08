@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type Act, type Figure, type Tap } from "../../src/core/index.ts";
+import { type Act, type Figure, type Label, type Tap } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs } from "./h.ts";
 export type V<T> = {
@@ -28,6 +28,7 @@ export declare const act: (a: Act, cls: string, cx: Ctx, url: string | undefined
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
 export declare function ticked(v: unknown, cx: Ctx): ReactNode;
+export declare function badge(cls: string, l: Label, cx: Ctx): ReactNode;
 export declare const figure: (f: Figure, cls: string) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;

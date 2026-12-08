@@ -1,3 +1,4 @@
+export declare const toneGlyph: Map<string, string>;
 export declare const figured: (s: string) => {
     glyph: string;
     word: string;

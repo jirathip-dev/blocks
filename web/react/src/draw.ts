@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type Act, actionOf, type Figure, figured, linkable, type Tap, value } from "../../src/core/index.ts";
+import { type Act, actionOf, type Figure, figured, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h } from "./h.ts";
 
@@ -35,6 +35,12 @@ const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" 
 export function ticked(v: unknown, cx: Ctx): ReactNode {
   if (rec(v) && typeof v["get"] === "string") return h("span", "", { "data-get": v["get"] }, cx.v.values[v["get"]] ?? "");
   return rec(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value(v)) : value(v);
+}
+
+/// A row's or card's badge: its tone's glyph, hidden from a screen reader, then its text.
+export function badge(cls: string, l: Label, cx: Ctx): ReactNode {
+  const g = toneGlyph.get(l.tone ?? "");
+  return h("span", `tag ${cls} ${l.tone ?? ""}`, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(l.text, cx));
 }
 
 /// A figure as the plain theme draws it: the state's glyph, named by its word.

@@ -37,7 +37,11 @@ fn card() -> Card {
             text: left("decides in {rel}").into(),
             tone: None,
         }))
-        .value(ago("{} ago"));
+        .value(ago("{} ago"))
+        .badge(Label {
+            text: Shown::Text("blocked".into()),
+            tone: Some(Tone::Bad),
+        });
     Card::new()
         .id("card")
         .kind(CardKind::Ask)
@@ -46,7 +50,7 @@ fn card() -> Card {
         .meta(ago("as of {} ago"))
         .badge(Label {
             text: left("lapses in {rel}").into(),
-            tone: None,
+            tone: Some(Tone::Warn),
         })
         .blocks(vec![
             Block::Row(Box::new(timed)),
