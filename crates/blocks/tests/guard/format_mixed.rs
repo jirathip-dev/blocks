@@ -42,3 +42,20 @@ fn format_mixed_names_both_blocks_for_money_and_for_dates() {
     assert_eq!(mixed(&dates("Paid on 03/01/2026.")).len(), 1);
     assert_eq!(mixed(&dates("Paid on 3 Jan 2026.")), []);
 }
+
+#[test]
+fn format_mixed_reads_a_zero_padded_code_as_a_code_not_a_number() {
+    let screen = Built::new(serde_json::json!({
+        "type": "screen", "id": "s", "title": "Invoice",
+        "blocks": [
+            {"type": "text", "id": "head", "markdown": "Hollin Resort Co., Ltd. · Branch 00001 · pays in 30 days"},
+            {"type": "text", "id": "total", "markdown": "Total 24,000.00"}
+        ]
+    }));
+    let fired: Vec<String> = guard::lint(&screen, &[])
+        .into_iter()
+        .filter(|s| s.rule == "lint/format-mixed")
+        .map(|s| s.detail)
+        .collect();
+    assert_eq!(fired, Vec::<String>::new());
+}

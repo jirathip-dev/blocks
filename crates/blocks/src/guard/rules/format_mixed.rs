@@ -97,6 +97,11 @@ fn slashed(t: &str) -> bool {
     digits && matches!(lens.as_slice(), [1 | 2, 1 | 2, 2 | 4])
 }
 
+fn padded(t: &str) -> bool {
+    let int = t.split(['.', ',']).next().unwrap_or_default();
+    int.len() > 1 && int.starts_with('0')
+}
+
 fn month(t: &str) -> bool {
     MONTHS.iter().chain(THAI.iter()).any(|m| trim(m) == t)
 }
@@ -168,7 +173,7 @@ fn styles(s: &str) -> Vec<(Style, String)> {
             })
         } else if let Some(u) = unit("5kg", tail).filter(|_| !head.is_empty() && number(head).is_some()) {
             Some((u, (*t).to_string()))
-        } else if let Some(d) = number(t) {
+        } else if let Some(d) = number(t).filter(|_| !padded(t)) {
             if near(i).into_iter().flatten().any(bound) {
                 None
             } else if let Some((u, n)) = tokens.get(i + 1).and_then(|n| Some((unit("5 kg", n)?, n))) {
