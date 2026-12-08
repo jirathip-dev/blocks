@@ -1,0 +1,16 @@
+{
+  "type": "config",
+  "id": "settings",
+  "action": "save",
+  "fields": [
+    {
+      "type": "picker",
+      "name": "lang",
+      "label": "שפה",
+      "options": [
+        "עברית",
+        "العربية"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+use crate::repo::{read, root};
+use blocks::guard::{self, Severity};
+use blocks::Built;
+
+#[test]
+fn a_finding_carries_its_rules_fix_and_names_the_block_by_its_ids() {
+    let path = root().join("fixtures/guard/bad/lint/label-long.json");
+    let seen = guard::lint(&read(&path), &[]);
+    let found: Vec<_> = seen
+        .into_iter()
+        .map(|s| guard::finding(s, "fixtures/guard/bad/lint/label-long.json").unwrap())
+        .collect();
+    assert_eq!(found.len(), 1);
+    let f = &found[0];
+    assert_eq!(f.at, "screen#s/button#go");
+    assert_eq!(f.severity, Severity::Error);
+    assert_eq!(f.file, "fixtures/guard/bad/lint/label-long.json");
+    assert_eq!(
+        f.message,
+        "a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20: 38 characters"
+    );
+    assert_eq!(f.fix, guard::rule("lint/label-long").unwrap().fix);
+    let json = serde_json::to_value(f).unwrap();
+    assert_eq!(json["severity"], "error");
+    assert_eq!(json["fix"], f.fix.as_str());
+}
+
+#[test]
+fn a_block_with_no_id_is_named_by_its_place_among_its_kind() {
+    let path = root().join("fixtures/guard/bad/lint/depth.json");
+    let at: Vec<String> = guard::lint(&read(&path), &[]).into_iter().map(|s| s.at).collect();
+    let deep = "screen#s/list~0/list~0/list~0/list~0/list~0/list~0/text~0";
+    assert_eq!(at, [deep]);
+    let level = root().join("fixtures/guard/bad/lint/level-blocks.json");
+    let mut built = read(&level).value().clone();
+    built["blocks"][12]["id"] = "last".into();
+    let walk = guard::lint(&Built::new(built), &[]);
+    assert_eq!(walk.len(), 1);
+    assert_eq!(walk[0].at, "screen#s");
+}
+
+#[test]
+fn a_seen_of_no_rule_makes_no_finding() {
+    let seen: guard::Seen = serde_json::from_str(r#"{"rule": "render/nope", "at": "", "detail": ""}"#).unwrap();
+    assert_eq!(guard::finding(seen, "x.json"), None);
+    let probe: guard::Seen = serde_json::from_str(
+        r#"{"rule": "css/fixed-width", "at": "", "detail": "480 px", "file": "app.css", "line": 7}"#,
+    )
+    .unwrap();
+    let f = guard::finding(probe, "fixtures/screens/queue.json").unwrap();
+    assert_eq!((f.file.as_str(), f.line), ("app.css", Some(7)));
+    assert_eq!(f.fix, "Use `max-width`, or a width in `%`.");
+}

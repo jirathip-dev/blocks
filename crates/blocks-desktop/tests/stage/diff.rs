@@ -1,0 +1,64 @@
+use crate::support::{click, frame, json, labels, pass};
+use blocks::tree::Drawn as Way;
+use blocks_desktop::Stage;
+use egui::accesskit::TreeUpdate;
+
+#[test]
+fn a_diff_draws_its_file_summary_hunk_heads_and_each_line_with_its_mark() {
+    let mut v = json("blocks/diff.json");
+    v["summary"] = "+1 −1".into();
+    v["hunks"][0]["lines"] = serde_json::json!(["-a", "+b", " c", ""]);
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(v).unwrap()));
+    let said = labels(&pass(&mut stage));
+    assert_eq!(stage.drawn().unwrap().tree.drawn, Way::Native);
+    let said: std::collections::BTreeSet<&str> = said.iter().map(String::as_str).collect();
+    let want = ["src/lib.rs", "+1 −1", "@@ -1 +1 @@", "-", "a", "+", "b", " ", "c", ""];
+    assert_eq!(said, want.into_iter().collect(), "{said:?}");
+}
+
+#[test]
+fn a_diff_with_no_hunks_draws_only_its_file() {
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(json("stress/diff-empty.json")).unwrap()));
+    let said = labels(&pass(&mut stage));
+    assert_eq!(stage.drawn().unwrap().tree.drawn, Way::Native);
+    assert!(!said.is_empty() && said.iter().all(|l| l == "src/lib.rs"), "{said:?}");
+}
+
+#[test]
+fn a_diff_draws_its_status_counts_and_numbers_opens_a_folded_run_on_a_click_and_its_header_folds_it() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut lines = vec!["-x".to_string(), "+y".to_string()];
+    lines.extend((0..12).map(|i| format!(" k{i}")));
+    let v = serde_json::json!({"type": "diff", "id": "d", "file": "b.rs", "from": "a.rs", "status": "renamed", "added": 1, "removed": 1,
+        "folded": false, "hunks": [{"at": "@@ -7,13 +9,13 @@", "old": 7, "new": 9, "lines": lines}]});
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(v).unwrap()));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let said = labels(&update);
+    for want in ["renamed", "+1", "−1", "7", "9", "k2"] {
+        assert!(said.iter().any(|l| l.trim() == want), "{want}: {said:?}");
+    }
+    assert!(!said.iter().any(|l| l == "k3"), "{said:?}");
+    let node = |u: &TreeUpdate, name: &str| {
+        u.nodes
+            .iter()
+            .find(|(_, n)| n.value() == Some(name) || n.label() == Some(name))
+            .and_then(|(_, n)| n.bounds())
+            .unwrap_or_else(|| panic!("{name}"))
+    };
+    click(&ctx, &mut stage, node(&update, "6 unchanged lines"));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let said = labels(&update);
+    assert!(
+        said.iter().any(|l| l == "k3") && !said.iter().any(|l| l == "6 unchanged lines"),
+        "{said:?}"
+    );
+    click(&ctx, &mut stage, node(&update, "▾ a.rs → b.rs"));
+    let update = frame(&ctx, &mut stage, vec![]).0;
+    node(&update, "▸ a.rs → b.rs");
+    let said = labels(&update);
+    assert!(!said.iter().any(|l| l == "k0"), "{said:?}");
+}

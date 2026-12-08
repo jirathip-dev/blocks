@@ -1,0 +1,35 @@
+{
+  "type": "table",
+  "id": "bills",
+  "title": "חשבונות",
+  "filter": false,
+  "columns": [
+    {
+      "id": "who",
+      "label": "לקוח",
+      "kind": "text"
+    },
+    {
+      "id": "sum",
+      "label": "סכום",
+      "kind": "number",
+      "total": "sum"
+    }
+  ],
+  "rows": [
+    {
+      "id": "a",
+      "cells": {
+        "who": "מרפאה",
+        "sum": 1250
+      }
+    },
+    {
+      "id": "b",
+      "cells": {
+        "who": "عيادة",
+        "sum": 300
+      }
+    }
+  ]
+}

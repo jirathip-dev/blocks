@@ -1,0 +1,38 @@
+{
+  "type": "lines",
+  "id": "entry",
+  "name": "lines",
+  "label": "שורות יומן",
+  "columns": [
+    {
+      "type": "text",
+      "name": "memo",
+      "label": "תיאור"
+    },
+    {
+      "type": "text",
+      "name": "debit",
+      "label": "חובה",
+      "keyboard": "number"
+    }
+  ],
+  "items": [
+    {
+      "id": "a",
+      "values": {
+        "memo": "שכירות",
+        "debit": "2400"
+      }
+    },
+    {
+      "id": "b",
+      "values": {
+        "memo": "إيجار",
+        "debit": "300"
+      }
+    }
+  ],
+  "sum": [
+    "debit"
+  ]
+}

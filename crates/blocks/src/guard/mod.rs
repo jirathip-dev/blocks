@@ -8,7 +8,7 @@ mod shape;
 
 pub use judge::{judge, tighten};
 pub use pin::{Commit, Pin, Repo, Sum, Theme};
-pub use rules::RULES;
+pub use rules::{RULES, VERSION};
 pub use sarif::{sarif, Sarif};
 pub use shape::{
     Baseline, Config, Finding, Hatch, Held, Ignore, Ignored, Known, Opened, Outcome, Plan, PlanClock, PlanTheme,
@@ -17,9 +17,6 @@ pub use shape::{
 
 use crate::built::Built;
 use crate::catalog::Catalog;
-
-/// The guard version: it moves with any new rule or tighter limit.
-pub const VERSION: u16 = 14;
 
 /// The table row of rule `id`.
 pub fn rule(id: &str) -> Option<&'static Rule> {

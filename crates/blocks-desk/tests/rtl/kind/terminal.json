@@ -1,0 +1,32 @@
+{
+  "type": "terminal",
+  "id": "shell",
+  "title": "מסוף",
+  "cols": 40,
+  "rows": [
+    {
+      "runs": [
+        {
+          "text": "$ ",
+          "fg": 4
+        },
+        {
+          "text": "echo שלום"
+        }
+      ]
+    },
+    {
+      "runs": [
+        {
+          "text": "שלום",
+          "fg": 2
+        }
+      ]
+    }
+  ],
+  "cursor": {
+    "row": 1,
+    "col": 4
+  },
+  "input": "type"
+}

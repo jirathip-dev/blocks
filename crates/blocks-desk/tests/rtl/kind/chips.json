@@ -1,0 +1,15 @@
+{
+  "type": "chips",
+  "id": "effort",
+  "name": "effort",
+  "options": [
+    {
+      "value": "low",
+      "label": "נמוך"
+    },
+    {
+      "value": "high",
+      "label": "גבוה"
+    }
+  ]
+}

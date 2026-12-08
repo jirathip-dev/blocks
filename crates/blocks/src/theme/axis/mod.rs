@@ -1,17 +1,30 @@
 use super::Axis;
 
-pub(super) mod buttons;
-pub(super) mod corners;
-pub(super) mod current;
-pub(super) mod figures;
-pub(super) mod fills;
-pub(super) mod frames;
-pub(super) mod marks;
-pub(super) mod page;
-pub(super) mod sections;
-pub(super) mod sizes;
-pub(super) mod surface;
-pub(super) mod type_;
+mod buttons;
+mod corners;
+mod current;
+mod figures;
+mod fills;
+mod frames;
+mod marks;
+mod page;
+mod sections;
+mod sizes;
+mod surface;
+mod type_;
+
+pub use buttons::Buttons;
+pub use corners::Corners;
+pub use current::Current;
+pub use figures::Figures;
+pub use fills::Fills;
+pub use frames::Frames;
+pub use marks::Marks;
+pub use page::Backdrop;
+pub use sections::Sections;
+pub use sizes::Sizes;
+pub use surface::Surface;
+pub use type_::TypeDesign;
 
 /// Every axis, in the order `Style` lists them.
 pub const AXES: [Axis; 12] = [

@@ -1,0 +1,12 @@
+{
+  "type": "screen",
+  "id": "rtl",
+  "title": "הזמנות",
+  "actions": [
+    {
+      "label": "רענון",
+      "action": "refresh"
+    }
+  ],
+  "blocks": []
+}

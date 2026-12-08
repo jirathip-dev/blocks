@@ -28,11 +28,21 @@ pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
         .filter(|(_, c)| *c)
         .map(|(m, _)| format!("    {m}::check,\n"))
         .collect();
+    let since: String = rules.iter().map(|(m, _)| format!("    {m}::RULE.since,\n")).collect();
     let text = format!(
         "{mods}\nuse crate::guard::cx::Cx;\nuse crate::guard::{{Rule, Seen}};\n\n\
          /// Every rule of the table, one file each in this folder.\n\
          pub static RULES: &[&Rule] = &[\n{all}];\n\n\
-         pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[\n{checks}];\n"
+         pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[\n{checks}];\n\n\
+         /// The guard version: the newest `since` of the table.\n\
+         pub const VERSION: u16 = newest(&[\n{since}]);\n\n\
+         const fn newest(since: &[u16]) -> u16 {{\n    \
+         match since {{\n        \
+         [] => 0,\n        \
+         [first, rest @ ..] => {{\n            \
+         let rest = newest(rest);\n            \
+         if *first > rest {{\n                *first\n            }} else {{\n                rest\n            }}\n        \
+         }}\n    }}\n}}\n"
     );
     Ok(vec![(format!("{DIR}/mod.rs"), text)])
 }

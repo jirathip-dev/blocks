@@ -4,6 +4,8 @@ frozen = [
     "swift/Sources/BlocksUI/BlockRows.swift", "swift/Sources/BlocksUI/BlockFields.swift", "swift/Sources/BlocksUI/Components.swift",
     "web/src/blocks.css", "web/src/render/index.ts", "web/test/render.test.ts", "crates/blocks/tests/theme.rs",
     ".drover/arch-baseline.txt",
+    "ci/parity/known.txt",
+    "docs/guard.md", "docs/consume.md",
 ]
 generated = [
     "schema/blocks.schema.json", "schema/sample.json",
@@ -27,7 +29,7 @@ generated = [
 ]
 generate = "sh scripts/arch-gen.sh"
 shared = [
-    "crates/blocks/src/lib.rs", "crates/*/tests/support/**",
+    "crates/blocks/src/lib.rs", "crates/*/tests/support/**", "crates/*/tests/*/support/**",
     "crates/blocks/src/codegen/mod.rs", "crates/blocks/src/codegen/swift.rs", "crates/blocks/tests/sim.rs",
     "web/src/patch.ts", "web/test/patch.test.ts",
     "web/test/dom.ts", "web/shot/shot.ts",
@@ -62,6 +64,13 @@ shared = [
     "swift/Sources/BlocksUI/BlockActs.swift",
     "crates/blocks/src/theme/scheme.rs", "web/src/core/look.ts",
     "crates/blocks/src/theme/style.rs", "crates/blocks/src/built.rs",
+    ".gatekeeper/config.toml",
+    "web/test/hooks.test.ts", "web/test/site.test.ts",
+    "swift/Sources/BlocksUI/Kind/Card.swift", "swift/Sources/BlocksUI/Kind/Row.swift",
+    "crates/blocks-desktop/src/draw/card.rs",
+    "crates/blocks/src/theme/mod.rs", "crates/blocks/tests/theme_css/main.rs",
+    "crates/blocks/tests/guard/main.rs", "crates/blocks/src/guard/mod.rs",
+    "crates/blocks-desktop/tests/stage/main.rs", "crates/blocks-desk/tests/rtl/screen.json",
 ]
 
 [[collect]]
@@ -794,3 +803,94 @@ pattern = "load_texture"
 paths = ["crates/blocks-desktop/src/**"]
 except = ["crates/blocks-desktop/src/picture/store.rs"]
 reason = "a texture is made and counted by the picture store, which bounds them"
+
+[[size]]
+paths = [".gatekeeper/config.toml"]
+max_file_lines = 35
+
+[[size]]
+paths = ["crates/blocks-desktop/src/draw/card.rs"]
+max_file_lines = 50
+
+[[size]]
+paths = ["web/test/hooks.test.ts"]
+max_file_lines = 125
+
+[[size]]
+paths = ["swift/Sources/BlocksUI/Kind/Card.swift"]
+max_file_lines = 150
+
+[[size]]
+paths = ["swift/Sources/BlocksUI/Kind/Row.swift"]
+max_file_lines = 190
+
+[[size]]
+paths = ["web/test/site.test.ts"]
+max_file_lines = 245
+
+[[size]]
+paths = ["crates/blocks/src/theme/mod.rs"]
+max_file_lines = 40
+
+[[size]]
+paths = ["crates/blocks/tests/theme_css/main.rs"]
+max_file_lines = 160
+
+[[collect]]
+dir = "crates/blocks/tests/guard"
+glob = "*.rs"
+
+[[collect]]
+dir = "crates/blocks/tests/theme_css"
+glob = "axis_*.rs"
+
+[[collect]]
+dir = "ci/parity/known"
+glob = "*/*.txt"
+
+[[size]]
+paths = ["crates/blocks/src/guard/mod.rs"]
+max_file_lines = 100
+
+[[size]]
+paths = ["crates/blocks/tests/guard/main.rs"]
+max_file_lines = 225
+
+[[collect]]
+dir = "docs/guard"
+glob = "*.md"
+
+[[collect]]
+dir = "docs/consume"
+glob = "*.md"
+
+[[ban]]
+pattern = "| `lint/"
+paths = ["docs/guard.md", "docs/guard/**"]
+reason = "a rule's row is generated into skill/blocks/rules.md: a guard doc names the rule by id and links it"
+
+[[ban]]
+pattern = "| `catalog/"
+paths = ["docs/guard.md", "docs/guard/**"]
+reason = "a rule's row is generated into skill/blocks/rules.md: a guard doc names the rule by id and links it"
+
+[[ban]]
+pattern = "| `guard/"
+paths = ["docs/guard.md", "docs/guard/**"]
+reason = "a rule's row is generated into skill/blocks/rules.md: a guard doc names the rule by id and links it"
+
+[[collect]]
+dir = "crates/blocks-desktop/tests/stage"
+glob = "*.rs"
+
+[[collect]]
+dir = "crates/blocks-desk/tests/rtl/kind"
+glob = "*.json"
+
+[[size]]
+paths = ["crates/blocks-desk/tests/rtl/screen.json"]
+max_file_lines = 30
+
+[[size]]
+paths = ["crates/blocks-desktop/tests/stage/main.rs"]
+max_file_lines = 240

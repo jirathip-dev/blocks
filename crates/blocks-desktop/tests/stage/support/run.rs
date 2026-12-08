@@ -1,0 +1,100 @@
+use std::path::Path;
+
+use blocks_desktop::{Event, Kit, Stage};
+use egui::accesskit::{Node, Rect, TreeUpdate};
+use serde_json::Value;
+
+pub(crate) struct Run {
+    ctx: egui::Context,
+    pub(crate) stage: Stage,
+    tree: Option<TreeUpdate>,
+}
+
+pub(crate) fn fixture(name: &str) -> Value {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../fixtures/blocks")
+        .join(name);
+    serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+}
+
+pub(crate) fn run(v: Value) -> Run {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(v).unwrap()));
+    let mut r = Run { ctx, stage, tree: None };
+    r.pass(vec![]);
+    r.pass(vec![]);
+    r
+}
+
+pub(crate) fn key(key: egui::Key, modifiers: egui::Modifiers) -> egui::Event {
+    egui::Event::Key {
+        key,
+        physical_key: None,
+        pressed: true,
+        repeat: false,
+        modifiers,
+    }
+}
+
+impl Run {
+    pub(crate) fn pass(&mut self, events: Vec<egui::Event>) -> Vec<Event> {
+        let input = egui::RawInput {
+            events,
+            ..Default::default()
+        };
+        let mut sent = vec![];
+        let stage = &mut self.stage;
+        let mut out = self.ctx.run_ui(input, |ui| sent = stage.show(ui, &Kit::default(), 0.0));
+        out.textures_delta.clear();
+        self.tree = out.platform_output.accesskit_update;
+        sent
+    }
+
+    pub(crate) fn node(&self, name: &str) -> &Node {
+        let said = |n: &&Node| n.value() == Some(name) || n.label() == Some(name);
+        let found = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n).find(said);
+        found.unwrap_or_else(|| panic!("no node {name}"))
+    }
+
+    pub(crate) fn click(&mut self, at: Rect) -> Vec<Event> {
+        let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+        let pos = egui::pos2(mid(at.x0, at.x1), mid(at.y0, at.y1));
+        let press = |pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        let mut sent = self.pass(vec![egui::Event::PointerMoved(pos), press(true)]);
+        sent.extend(self.pass(vec![press(false)]));
+        sent.extend(self.pass(vec![egui::Event::PointerGone]));
+        sent
+    }
+
+    pub(crate) fn press(&mut self, name: &str) -> Vec<Event> {
+        let at = self
+            .node(name)
+            .bounds()
+            .unwrap_or_else(|| panic!("{name} has no bounds"));
+        self.click(at)
+    }
+
+    pub(crate) fn hit(&mut self, key: &str) -> Vec<Event> {
+        let [x, y, w, h] = self.stage.drawn().unwrap().hits[key].tap.unwrap();
+        self.click(Rect::new(x, y, x + w, y + h))
+    }
+}
+
+pub(crate) fn sent(events: &[Event]) -> Vec<(String, String, Value)> {
+    let one = |e: &Event| match e {
+        Event::Act(a) => (
+            a.block.clone().unwrap_or_default(),
+            a.action.clone(),
+            Value::Object(a.values.clone()),
+        ),
+        other => panic!("{other:?}"),
+    };
+    events.iter().map(one).collect()
+}

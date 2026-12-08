@@ -172,3 +172,85 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     title_long::check,
     untitled::check,
 ];
+
+/// The guard version: the newest `since` of the table.
+pub const VERSION: u16 = newest(&[
+    action_no_id::RULE.since,
+    actions_many::RULE.since,
+    baseline_grew::RULE.since,
+    baseline_stale::RULE.since,
+    buttons_many::RULE.since,
+    catalog_action::RULE.since,
+    catalog_field::RULE.since,
+    catalog_input::RULE.since,
+    catalog_kind::RULE.since,
+    catalog_link::RULE.since,
+    catalog_media::RULE.since,
+    catalog_open::RULE.since,
+    catalog_size::RULE.since,
+    clipped_text::RULE.since,
+    console::RULE.since,
+    contrast::RULE.since,
+    dead_control::RULE.since,
+    depth::RULE.since,
+    destructive_unconfirmed::RULE.since,
+    dropped::RULE.since,
+    empty_state::RULE.since,
+    error_screen::RULE.since,
+    fault::RULE.since,
+    fixed_width::RULE.since,
+    format_mixed::RULE.since,
+    frame_budget::RULE.since,
+    glance_heavy::RULE.since,
+    handlers_unlisted::RULE.since,
+    hatch_grew::RULE.since,
+    island_unsized::RULE.since,
+    label_empty::RULE.since,
+    label_long::RULE.since,
+    label_twice::RULE.since,
+    level_blocks::RULE.since,
+    menu_nested::RULE.since,
+    motion::RULE.since,
+    nav_depth::RULE.since,
+    nesting::RULE.since,
+    no_name::RULE.since,
+    no_size::RULE.since,
+    old_kind::RULE.since,
+    overflow::RULE.since,
+    overlap::RULE.since,
+    overlay_stack::RULE.since,
+    placeholder::RULE.since,
+    primary_twice::RULE.since,
+    private_selector::RULE.since,
+    raw_colour::RULE.since,
+    seed_missing::RULE.since,
+    sent_differs::RULE.since,
+    stream_no_id::RULE.since,
+    summary_long::RULE.since,
+    tap_empty::RULE.since,
+    tap_target::RULE.since,
+    text_wall::RULE.since,
+    theme_stale::RULE.since,
+    theme_unpinned::RULE.since,
+    title_long::RULE.since,
+    tree::RULE.since,
+    truncated::RULE.since,
+    unanswered::RULE.since,
+    unstable::RULE.since,
+    untitled::RULE.since,
+    unused_ignore::RULE.since,
+]);
+
+const fn newest(since: &[u16]) -> u16 {
+    match since {
+        [] => 0,
+        [first, rest @ ..] => {
+            let rest = newest(rest);
+            if *first > rest {
+                *first
+            } else {
+                rest
+            }
+        }
+    }
+}

@@ -179,49 +179,50 @@ fn unread(schema: &Value, top: &Path) -> BTreeSet<Gap> {
     gaps
 }
 
-fn known(text: &str) -> BTreeMap<Gap, u32> {
+fn file(r: &str, k: &str) -> String {
+    format!("ci/parity/known/{r}/{k}.txt")
+}
+
+fn known(dir: &Path) -> BTreeMap<Gap, u32> {
     let mut out = BTreeMap::new();
-    for (n, line) in text.lines().enumerate().filter(|(_, l)| !l.trim().is_empty()) {
-        let w: Vec<&str> = line.split_whitespace().collect();
-        let [r, k, f, issue] = w.as_slice() else {
-            panic!(
-                "ci/parity/known.txt:{}: want `<renderer> <kind> <field> #<issue>`: {line}",
-                n + 1
-            );
-        };
-        let issue: u32 = issue
-            .strip_prefix('#')
-            .and_then(|i| i.parse().ok())
-            .unwrap_or_else(|| panic!("ci/parity/known.txt:{}: no #<issue>: {line}", n + 1));
-        let gap = ((*r).to_owned(), (*k).to_owned(), (*f).to_owned());
+    for r in std::fs::read_dir(dir).unwrap() {
+        let r = r.unwrap().file_name().to_string_lossy().into_owned();
         assert!(
-            out.insert(gap, issue).is_none(),
-            "ci/parity/known.txt:{}: twice: {line}",
-            n + 1
+            RENDERERS.iter().any(|x| x.name == r),
+            "ci/parity/known/{r}: no such renderer"
         );
+        for k in std::fs::read_dir(dir.join(&r)).unwrap() {
+            let path = k.unwrap().path();
+            let k = path.file_stem().unwrap().to_string_lossy().into_owned();
+            let name = file(&r, &k);
+            let text = std::fs::read_to_string(&path).unwrap();
+            assert!(!text.trim().is_empty(), "{name}: empty; delete the file");
+            for (n, line) in text.lines().enumerate() {
+                let [f, issue] = line.split_whitespace().collect::<Vec<_>>()[..] else {
+                    panic!("{name}:{}: want `<field> #<issue>`: {line}", n + 1);
+                };
+                let issue: u32 = issue
+                    .strip_prefix('#')
+                    .and_then(|i| i.parse().ok())
+                    .unwrap_or_else(|| panic!("{name}:{}: no #<issue>: {line}", n + 1));
+                let gap = (r.clone(), k.clone(), f.to_owned());
+                assert!(out.insert(gap, issue).is_none(), "{name}:{}: twice: {line}", n + 1);
+            }
+        }
     }
     out
 }
 
 fn judge(gaps: &BTreeSet<Gap>, known: &BTreeMap<Gap, u32>) -> Result<(), String> {
     let mut why = String::new();
-    for r in RENDERERS {
-        let new: Vec<String> = gaps
-            .iter()
-            .filter(|g| g.0 == r.name && !known.contains_key(*g))
-            .map(|(_, k, f)| format!("{k}.{f}"))
-            .collect();
-        if !new.is_empty() {
-            why += &format!(
-                "{} never reads: {}; draw each, or add `{} <kind> <field> #<issue>` to ci/parity/known.txt\n",
-                r.name,
-                new.join(", "),
-                r.name
-            );
-        }
+    for (r, k, f) in gaps.iter().filter(|g| !known.contains_key(*g)) {
+        why += &format!(
+            "{r} never reads {k}.{f}: draw it, or add `{f} #<issue>` to {}\n",
+            file(r, k)
+        );
     }
     for ((r, k, f), issue) in known.iter().filter(|(g, _)| !gaps.contains(*g)) {
-        why += &format!("stale: `{r} {k} {f} #{issue}` is read now; drop its line from ci/parity/known.txt\n");
+        why += &format!("stale: `{f} #{issue}` is read now; drop its line from {}\n", file(r, k));
     }
     if why.is_empty() {
         Ok(())
@@ -231,7 +232,7 @@ fn judge(gaps: &BTreeSet<Gap>, known: &BTreeMap<Gap, u32>) -> Result<(), String>
 }
 
 fn known_list() -> BTreeMap<Gap, u32> {
-    known(&std::fs::read_to_string(root().join("ci/parity/known.txt")).unwrap())
+    known(&root().join("ci/parity/known"))
 }
 
 #[test]
@@ -247,7 +248,12 @@ fn a_new_field_no_renderer_reads_fails() {
     s["$defs"]["Stat"]["properties"]["sparkle"] = serde_json::json!({ "type": "string" });
     let why = judge(&unread(&s, &root()), &known_list()).unwrap_err();
     for r in ["html", "react", "swift", "egui"] {
-        assert!(why.contains(&format!("{r} never reads: stat.sparkle;")), "{why}");
+        assert!(
+            why.contains(&format!(
+                "{r} never reads stat.sparkle: draw it, or add `sparkle #<issue>` to ci/parity/known/{r}/stat.txt\n"
+            )),
+            "{why}"
+        );
     }
 }
 
@@ -258,6 +264,6 @@ fn a_known_line_whose_field_is_read_now_fails_as_stale() {
     let why = judge(&unread(&schema(), &root()), &list).unwrap_err();
     assert_eq!(
         why,
-        "stale: `egui stat label #1` is read now; drop its line from ci/parity/known.txt\n"
+        "stale: `label #1` is read now; drop its line from ci/parity/known/egui/stat.txt\n"
     );
 }

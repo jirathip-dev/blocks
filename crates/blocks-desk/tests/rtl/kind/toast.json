@@ -1,0 +1,10 @@
+{
+  "type": "toast",
+  "id": "archived",
+  "tone": "ok",
+  "title": "הועברו 3 הזמנות לארכיון",
+  "undo": {
+    "label": "ביטול",
+    "action": "unarchive"
+  }
+}

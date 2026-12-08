@@ -6,9 +6,11 @@ Start with the repo's [README](../README.md). The files here, then the folders.
 
 - [schema.md](schema.md): the wire schema, its generated outputs and the versioning rule; `schema/` holds its parts
   (blocks, behaviours, gestures, the stream, generated files, versioning).
-- [consume.md](consume.md): how an app installs, pins and upgrades blocks; the Swift package; releases.
+- [consume.md](consume.md): how an app installs, pins and upgrades blocks; an index over [consume/](consume/):
+  install, npm, Swift, releases, registry setup and compatibility.
 - [client-built.md](client-built.md): building screens in the app's own Rust, with no server.
-- [guard.md](guard.md): `blocks check`, the guard rules and their fixes.
+- [guard.md](guard.md): `blocks check`; an index over [guard/](guard/): setup, commands, the ratchet, CI, catalogs, the
+  harness, a raw-UI ban and renderer parity. The rules and their fixes are in `skill/blocks/rules.md`.
 - [theme.md](theme.md): the colour tokens, the gate and the built-in default.
 - [extending.md](extending.md): what an app does when blocks lacks a look.
 - [fields.md](fields.md): form fields and their types.

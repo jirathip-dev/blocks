@@ -1,0 +1,9 @@
+{
+  "type": "media",
+  "id": "chart",
+  "src": "/media/chart.png",
+  "alt": "תרשים עמודות",
+  "width": 320,
+  "height": 180,
+  "caption": "השבוע"
+}

@@ -1,0 +1,2 @@
+currency #492
+window #492

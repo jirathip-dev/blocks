@@ -1,0 +1,25 @@
+{
+  "type": "nav",
+  "id": "top",
+  "label": "בלוקים",
+  "variant": "bar",
+  "brand": {
+    "label": "בלוקים",
+    "href": "#"
+  },
+  "groups": [
+    {
+      "links": [
+        {
+          "label": "הזמנות",
+          "href": "#orders",
+          "current": true
+        },
+        {
+          "label": "لوحة",
+          "href": "#board"
+        }
+      ]
+    }
+  ]
+}

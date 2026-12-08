@@ -22,15 +22,23 @@ pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
         let at = style
             .find(&format!("    pub {stem}: "))
             .ok_or_else(|| std::io::Error::other(format!("{DIR}/{stem}.rs names no field of Style")))?;
-        axes.push((at, stem));
+        let text = std::fs::read_to_string(&path)?;
+        let name = text
+            .split_once("pick!(")
+            .and_then(|(_, rest)| rest.lines().map(str::trim).find_map(|l| l.strip_prefix("pub ")))
+            .and_then(|l| l.split_whitespace().next())
+            .ok_or_else(|| std::io::Error::other(format!("{DIR}/{stem}.rs has no pick! type")))?
+            .to_string();
+        axes.push((at, stem, name));
     }
     axes.sort();
-    let mut mods: Vec<&str> = axes.iter().map(|(_, m)| m.as_str()).collect();
-    let list: String = mods.iter().map(|m| format!("    {m}::AXIS,\n")).collect();
+    let list: String = axes.iter().map(|(_, m, _)| format!("    {m}::AXIS,\n")).collect();
+    let mut mods: Vec<(&str, &str)> = axes.iter().map(|(_, m, t)| (m.as_str(), t.as_str())).collect();
     mods.sort_unstable();
-    let mods: String = mods.iter().map(|m| format!("pub(super) mod {m};\n")).collect();
+    let uses: String = mods.iter().map(|(m, t)| format!("pub use {m}::{t};\n")).collect();
+    let mods: String = mods.iter().map(|(m, _)| format!("mod {m};\n")).collect();
     let text = format!(
-        "use super::Axis;\n\n{mods}\n/// Every axis, in the order `Style` lists them.\npub const AXES: [Axis; {}] = [\n{list}];\n",
+        "use super::Axis;\n\n{mods}\n{uses}\n/// Every axis, in the order `Style` lists them.\npub const AXES: [Axis; {}] = [\n{list}];\n",
         axes.len()
     );
     Ok(vec![(format!("{DIR}/mod.rs"), text)])
