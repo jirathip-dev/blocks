@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-tick",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-tick",
+  "children": [
+    {
+      "kind": "form",
+      "id": "tick",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "tick",
+      "fields": [
+        {
+          "name": "ada-empty",
+          "type": "tick",
+          "drawn": "native",
+          "role": "group",
+          "label": "Ada Lovelace"
+        },
+        {
+          "name": "ada",
+          "type": "tick",
+          "drawn": "native",
+          "role": "group",
+          "label": "Ada Lovelace"
+        },
+        {
+          "name": "ada-error",
+          "type": "tick",
+          "drawn": "native",
+          "role": "group",
+          "label": "Ada Lovelace"
+        },
+        {
+          "name": "ada-was",
+          "type": "tick",
+          "drawn": "native",
+          "role": "group",
+          "label": "Ada Lovelace"
+        },
+        {
+          "name": "ada-doc",
+          "type": "tick",
+          "drawn": "native",
+          "role": "group",
+          "label": "Ada Lovelace"
+        },
+        {
+          "name": "ada-label",
+          "type": "tick",
+          "drawn": "native",
+          "role": "group",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

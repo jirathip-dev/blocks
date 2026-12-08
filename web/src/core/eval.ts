@@ -154,7 +154,8 @@ export const lit = (_field: unknown, held: unknown): Lit => (Array.isArray(held)
 export function start(screen: unknown): State {
   const s: State = {};
   const seed = (b: Rec) => {
-    for (const f of named(b)) s[String(f["name"])] = lit(f, f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null));
+    const held = (f: Rec) => (f["type"] === "tick" ? (f["on"] === true ? (f["value"] ?? "") : false) : (f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null)));
+    for (const f of named(b)) s[String(f["name"])] = lit(f, held(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : (b["selected"] ?? null));
     kids(b).forEach(seed);
   };

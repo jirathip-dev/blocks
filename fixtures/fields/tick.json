@@ -1,0 +1,78 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Ada Lovelace",
+          "name": "ada-empty",
+          "type": "tick"
+        },
+        {
+          "keyboard": "number",
+          "label": "Ada Lovelace",
+          "name": "ada",
+          "on": true,
+          "sub": "Rigger · 07:00–15:30",
+          "type": "tick",
+          "value": "8"
+        },
+        {
+          "error": "Check this one",
+          "keyboard": "number",
+          "label": "Ada Lovelace",
+          "name": "ada-error",
+          "on": true,
+          "sub": "Rigger · 07:00–15:30",
+          "type": "tick",
+          "value": "8"
+        },
+        {
+          "keyboard": "number",
+          "label": "Ada Lovelace",
+          "name": "ada-was",
+          "on": true,
+          "sub": "Rigger · 07:00–15:30",
+          "type": "tick",
+          "value": "8",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "keyboard": "number",
+          "label": "Ada Lovelace",
+          "name": "ada-doc",
+          "on": true,
+          "sub": "Rigger · 07:00–15:30",
+          "type": "tick",
+          "value": "8"
+        },
+        {
+          "keyboard": "number",
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "name": "ada-label",
+          "on": true,
+          "sub": "Rigger · 07:00–15:30",
+          "type": "tick",
+          "value": "8"
+        }
+      ],
+      "id": "tick",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-tick",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

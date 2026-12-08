@@ -14,22 +14,30 @@ type Wait = { up: number; failed: number };
 /// Where a form's fields put what they send and the files they wait on.
 export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait): void; block?: string | undefined; send?: ((name: string, v: unknown) => unknown) | undefined; solo?: boolean };
 
+function controlCx(x: Field, key: string, cx: Ctx, held: Held) {
+  const hold = (sent: unknown, w: Wait) => {
+    held.sent[x.name] = sent;
+    held.wait(x.name, w);
+    cx.put(x.name, lit(x, sent));
+  };
+  return { locale: cx.locale, key, value: cx.state[x.name] ?? null, put: (to: Lit) => cx.put(x.name, to), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
+}
+
 /// A field as a `.fd` label: its name and note (`shown` over it), then the control its type's view draws.
 export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]) {
   const v = viewOf(x);
   const [cls, say] = shown ?? note(v.group?.(x) ? { ...x, error: null } : x, word(cx, "was"));
   const said = Object.prototype.hasOwnProperty.call(cx.edits, x.name) ? cx.v.says[x.name] : undefined;
   const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || undefined, "aria-invalid": x.error ? "true" : undefined };
-  const hold = (sent: unknown, w: Wait) => {
-    held.sent[x.name] = sent;
-    held.wait(x.name, w);
-    cx.put(x.name, lit(x, sent));
-  };
-  const c = { locale: cx.locale, key, value: cx.state[x.name] ?? null, put: (to: Lit) => cx.put(x.name, to), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
-  const control = v.draw(x, c, attrs);
+  const c = controlCx(x, key, cx, held);
+  const control = v.draw(x, { ...c, note: h("span", cls, null, say) }, attrs);
   const l = `fd${v.row ?? ""}${held.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`;
-  return h(v.group?.(x) ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say)), control, said ? h("span", "fe", null, said) : null);
+  const head = v.whole ? null : h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say));
+  return h(v.group?.(x) || v.whole ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
 }
+
+/// Whether a field's view holds the submit at its value in local state.
+export const holding = (fields: Field[], cx: Ctx): boolean => fields.some((x) => viewOf(x).held?.(x, cx.state[x.name] ?? null) === true);
 
 /// The values the fields send, as an action's `values` (a toggle is a bool, an upload its ids, an empty secret is left out).
 export function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx): Record<string, unknown> {
@@ -54,6 +62,7 @@ export function form({ b, hooks }: V<Form>) {
   if (!s) return h("div", "form as-surface", { ...hooks, "data-id": b.id ?? "" }, ...rows);
   const send = () => {
     const v = values(b.fields, sent.current, cx);
+    if (holding(b.fields, cx)) return;
     if (Object.values(v).every((x) => !String(x || "").trim())) return;
     void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined)));
   };
@@ -64,11 +73,12 @@ export function form({ b, hooks }: V<Form>) {
   };
   const busy = cx.busy.has(b.id ?? s.action);
   const all = Object.values(waits), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
-  const off = (b.id != null && cx.v.disabled.has(b.id)) || up > 0 || bad;
+  const stop = up > 0 || bad || holding(b.fields, cx);
+  const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
   const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
   const line = bad ? word(cx, "stuck") : up ? fill(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
+  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
 }
 
 /// The submit button, or a `.foot` of the form's `beside` act then the submit, side by side at equal width.

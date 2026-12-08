@@ -5,7 +5,8 @@ import { search } from "../render/field/search.ts";
 import { secret } from "../render/field/secret.ts";
 import { slider } from "../render/field/slider.ts";
 import { text } from "../render/field/text.ts";
+import { tick } from "../render/field/tick.ts";
 import { toggle } from "../render/field/toggle.ts";
 import { upload } from "../render/field/upload.ts";
 
-export const views: Record<string, FieldView | undefined> = { picker, scan, search, secret, slider, text, toggle, upload };
+export const views: Record<string, FieldView | undefined> = { picker, scan, search, secret, slider, text, tick, toggle, upload };

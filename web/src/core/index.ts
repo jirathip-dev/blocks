@@ -19,5 +19,6 @@ export { actions, check, linkable } from "./check.ts";
 export { hits, said, type Seek, seeks, typing } from "./field/match.ts";
 export { choices, segments } from "./field/picker.ts";
 export { along, reads } from "./field/slider.ts";
+export { tickHeld } from "./field/tick.ts";
 export { accepts, fill, held, hint, ids, pick, picked, refused, scanHeld, scanHint, scanLine, scanned, scanner, send, sized, status, waits, type FileRow, type FileState, type OnFile, type Picked, type ScanRow } from "./field/files.ts";
 export type { Fault } from "../gen/shapes.ts";

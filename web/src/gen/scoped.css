@@ -364,6 +364,17 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .fd.sl.err .fs{box-shadow:inset var(--mark) 0 0 var(--r);padding-left:var(--s3)}
 .fs>.fe{padding:0;box-shadow:none;border:0}
 @media (max-width:600px){.fd.sl{flex-direction:column;align-items:stretch}}
+.fd.tk,.cfg .fd.tk{display:flex;align-items:start;gap:var(--s2);padding:var(--s2) 0}
+.fd.tk>input[type=checkbox]{flex:none;margin:var(--s2) 0 0}
+.tk .fl{display:flex;flex-direction:column;flex:1;gap:var(--s1);min-width:0;padding-top:var(--s1);overflow-wrap:anywhere}
+.tk .fu{font-size:var(--fs-meta);color:var(--mute)}
+.tk .ta{display:flex;flex:none;flex-direction:column;gap:var(--s1);width:calc(var(--hit) * 2)}
+.fd.tk .ta input{flex:none;box-sizing:border-box;width:100%;text-align:end}
+.fd.tk .ta input:disabled{color:var(--mute)}
+.tk .fn{display:block;font-size:var(--fs-meta);color:var(--mute);text-align:end}
+.tk .fn:empty{display:none}
+.tk .fn.was{color:var(--l)}
+.tk .fn.err{color:var(--r)}
 .fd.up{align-items:start;padding:var(--s2) 0}
 .fd.up>.fu{flex:2}
 .fu{display:flex;flex-direction:column;gap:var(--s2);min-width:0;container-type:inline-size}

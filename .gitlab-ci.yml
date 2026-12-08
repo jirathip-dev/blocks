@@ -7,6 +7,8 @@ release:
       aud: npm:registry.npmjs.org
     CRATES_IO_ID_TOKEN:
       aud: crates.io
+    SIGSTORE_ID_TOKEN:
+      aud: sigstore
   script:
     - sh scripts/publish.sh --check "$CI_COMMIT_TAG"
     - npm install -g npm@11.6.2

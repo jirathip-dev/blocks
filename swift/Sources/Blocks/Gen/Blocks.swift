@@ -937,9 +937,10 @@ public enum Field: Codable, Equatable, Sendable {
     case upload(UploadField)
     case scan(ScanField)
     case slider(SliderField)
+    case tick(TickField)
     case otherField(JSONValue)
 
-    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider"]
+    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -953,6 +954,7 @@ public enum Field: Codable, Equatable, Sendable {
         case "upload": self = try (try? UploadField(from: decoder)).map(Self.upload) ?? .otherField(JSONValue(from: decoder))
         case "scan": self = try (try? ScanField(from: decoder)).map(Self.scan) ?? .otherField(JSONValue(from: decoder))
         case "slider": self = try (try? SliderField(from: decoder)).map(Self.slider) ?? .otherField(JSONValue(from: decoder))
+        case "tick": self = try (try? TickField(from: decoder)).map(Self.tick) ?? .otherField(JSONValue(from: decoder))
         default: self = .otherField(try JSONValue(from: decoder))
         }
     }
@@ -967,6 +969,7 @@ public enum Field: Codable, Equatable, Sendable {
         case .upload(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("upload", forKey: .tag)
         case .scan(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("scan", forKey: .tag)
         case .slider(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("slider", forKey: .tag)
+        case .tick(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tick", forKey: .tag)
         case .otherField(let v): try v.encode(to: encoder)
         }
     }
@@ -3968,6 +3971,40 @@ public struct TextStyle: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let body = Self(rawValue: "body")
     public static let footnote = Self(rawValue: "footnote")
     public static let all: [Self] = [.body, .footnote]
+}
+
+public struct TickField: Codable, Equatable, Sendable {
+    public var checks: [Check]?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var keyboard: Keyboard?
+    public var label: String?
+    public var name: String
+    public var on: Bool?
+    public var open: Bool?
+    public var placeholder: String?
+    public var show: Expr?
+    public var sub: String?
+    public var value: FieldValue?
+    public var was: String?
+
+    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, name: String, on: Bool? = nil, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, sub: String? = nil, value: FieldValue? = nil, was: String? = nil) {
+        self.checks = checks
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.keyboard = keyboard
+        self.label = label
+        self.name = name
+        self.on = on
+        self.open = open
+        self.placeholder = placeholder
+        self.show = show
+        self.sub = sub
+        self.value = value
+        self.was = was
+    }
 }
 
 public struct Tile: Codable, Equatable, Sendable {

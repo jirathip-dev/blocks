@@ -1,37 +1,15 @@
 import { deepStrictEqual, strictEqual } from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { buildSync } from "esbuild";
 import { webkit } from "playwright";
-import { reactJs } from "../../shot/shot.ts";
+import { drawn } from "./pair.ts";
 
-const css = readFileSync(new URL("../../dist/blocks.css", import.meta.url), "utf8");
-const web = fileURLToPath(new URL("../../", import.meta.url));
-const html = buildSync({ stdin: { contents: 'export { render } from "./src/render/block.ts"; export { plain } from "./src/theme.ts";', resolveDir: web, loader: "ts" }, bundle: true, format: "iife", globalName: "H", write: false }).outputFiles[0].text;
 const mode = { type: "picker", name: "mode", label: "Delivery", as: "segmented", options: ["Pickup", "Delivery", "Courier"], value: "Delivery" };
 const order = { type: "form", id: "f", submit: { action: "go", label: "Go" }, fields: [mode] };
 let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-async function page(r, block) {
-  const p = await browser.newPage();
-  await p.setContent("<base href=https://x.test/><div id=root></div>");
-  await p.addScriptTag({ content: r === "html" ? html : reactJs() });
-  await p.addStyleTag({ content: css });
-  await p.evaluate(
-    ([r, b]) => {
-      window.sent = [];
-      const root = document.getElementById("root");
-      const screen = { type: "screen", id: "s", title: "S", blocks: [b] };
-      if (r === "react") window.R.boot(root, screen, { sent: (a) => (window.sent.push(a), true), dropped: () => {} });
-      else root.replaceChildren(window.H.render(screen, { screen: "s", act: async (a) => (window.sent.push(a), true), tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() }));
-    },
-    [r, block] as const,
-  );
-  return p;
-}
+const page = (r, block) => drawn(browser, r, block);
 
 const sent = (p) => p.evaluate(() => window.sent.map((a) => a.values));
 const picked = (p) => p.locator('[role=radiogroup] input[type=radio]:checked').getAttribute("value");

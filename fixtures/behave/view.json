@@ -27,7 +27,9 @@
           },
           { "type": "text", "name": "name", "checks": [{ "ok": { "not": { "lt": [20, { "len": { "get": "name" } }] } }, "say": "20 letters at most" }, { "ok": null, "say": "a null check is not written" }] },
           { "type": "text", "name": "seats", "show": { "eq": [{ "get": "plan" }, "team"] }, "checks": [{ "ok": false, "say": "never shown" }] },
-          { "type": "toggle", "name": "news", "enabled": { "get": "more" } }
+          { "type": "toggle", "name": "news", "enabled": { "get": "more" } },
+          { "type": "tick", "name": "ada", "on": true, "value": "8" },
+          { "type": "tick", "name": "bo", "value": "6" }
         ]
       },
       { "type": "button", "id": "more", "label": "What is included?", "enabled": { "not": { "get": "more" } }, "tap": { "set": [{ "key": "more", "to": true }] } },

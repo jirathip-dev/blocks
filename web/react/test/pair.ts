@@ -20,3 +20,22 @@ export async function paired(browser) {
   await p.addStyleTag({ content: look(defaultPair.light) });
   return p;
 }
+
+/// A page that draws `block` on a screen with renderer `r` (`html` or `react`), its sent actions in `window.sent`.
+export async function drawn(browser, r, block, viewport = { width: 1280, height: 720 }) {
+  const p = await browser.newPage({ viewport });
+  await p.setContent("<base href=https://x.test/><div id=root></div>");
+  await p.addScriptTag({ content: r === "html" ? html : reactJs() });
+  await p.addStyleTag({ content: css });
+  await p.evaluate(
+    ([r, b]) => {
+      window.sent = [];
+      const root = document.getElementById("root");
+      const screen = { type: "screen", id: "s", title: "S", blocks: [b] };
+      if (r === "react") window.R.boot(root, screen, { sent: (a) => (window.sent.push(a), true), dropped: () => {} });
+      else root.replaceChildren(window.H.render(screen, { screen: "s", act: async (a) => (window.sent.push(a), true), tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() }));
+    },
+    [r, block] as const,
+  );
+  return p;
+}

@@ -16,6 +16,7 @@ export type Held = {
 export declare function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
+export declare const holding: (fields: Field[], cx: Ctx) => boolean;
 export declare function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx): Record<string, unknown>;
 export declare function form({ b, hooks }: V<Form>): import("react").ReactElement<{
     className: string | undefined;

@@ -119,6 +119,8 @@ fn start_takes_the_screen_state_each_field_value_and_the_first_chip() {
     assert_eq!(s.get("more"), Some(&Lit::Bool(false)));
     assert_eq!(s.get("plan"), Some(&Lit::Str("free".into())));
     assert_eq!(s.get("email"), Some(&Lit::Null));
+    assert_eq!(s.get("ada"), Some(&Lit::Str("8".into())));
+    assert_eq!(s.get("bo"), Some(&Lit::Bool(false)));
     let v = view(&screen(), &s);
     assert_eq!(v.says.get("email").map(String::as_str), Some("Enter an email"));
 }
@@ -143,4 +145,23 @@ fn site_writes_hidden_disabled_required_type_maxlength_and_bound_values_from_the
         !html.contains(r#"data-id="later" hidden="""#),
         "an unknown operation hid a block"
     );
+}
+
+#[test]
+fn a_tick_row_holds_the_submit_only_with_an_error_while_ticked_and_its_amount_unchanged() {
+    let row = |more: Value| -> blocks::TickField {
+        let mut v = serde_json::json!({ "name": "bo", "on": true, "value": "7.5" });
+        v.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        serde_json::from_value(v).unwrap()
+    };
+    let error = row(serde_json::json!({ "error": "Unsure: read as 7.5" }));
+    assert!(error.holds(&Value::from("7.5")));
+    assert!(!error.holds(&Value::from("7")));
+    assert!(!error.holds(&Value::Bool(false)));
+    for note in [
+        serde_json::json!({ "was": "8 h" }),
+        serde_json::json!({ "doc": "from the sheet" }),
+    ] {
+        assert!(!row(note).holds(&Value::from("7.5")));
+    }
 }

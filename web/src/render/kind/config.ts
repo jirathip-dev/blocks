@@ -31,7 +31,9 @@ export function config(b: Form, c: Ctx): HTMLElement {
   const s = b.submit;
   if (!s) return f;
   const go = btn(s.label, "", undefined, s.action);
-  if (s.off) go.setAttribute("disabled", "");
+  const hold = () => go.toggleAttribute("disabled", !!s.off || all.some((d) => d.held?.()));
+  for (const e of ["input", "change"]) f.addEventListener(e, hold);
+  hold();
   go.onclick = () => void c.act({ action: s.action, block: b.id, values: { ...s.values, ...values(all) } }, go).then((ok) => ok && sent(f, c.store));
   f.append(footer(b, c, go, "bar"));
   return f;

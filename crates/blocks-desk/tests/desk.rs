@@ -361,7 +361,7 @@ fn a_failing_check_holds_the_submit_until_a_typed_value_passes_it() {
         {"shot": {"name": "s"}}
     ]);
     let want = json!({"screen": "signup", "block": "join", "action": "join",
-        "values": {"email": "ada@example.com", "name": "", "news": false}});
+        "values": {"ada": "8", "bo": false, "email": "ada@example.com", "name": "", "news": false}});
     let dropped = ["tap join", "tap join", "type seats"].map(String::from).to_vec();
     assert_eq!(sent(screen, script), (vec![want], dropped));
 }

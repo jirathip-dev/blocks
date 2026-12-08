@@ -18,6 +18,13 @@ internal struct FieldsBlock: View {
         block.fields.flatMap { uploads.wrappedValue[$0.kind.name] ?? [] }.waits
     }
 
+    private var held: Bool {
+        block.fields.contains { f in
+            guard case .tick(let t) = f else { return false }
+            return t.holds(own[t.name] ?? t.start)
+        }
+    }
+
     private var live: Binding<[String: JSONValue]>? {
         guard let action = block.action else { return nil }
         return Binding {
@@ -58,7 +65,7 @@ internal struct FieldsBlock: View {
                     ActButton(source: source, values: block.fieldValues.merging(own) { $1 }.merging(sent) { $1 }) {
                         CardButton(title: submit.label, primary: true, tint: context.tint)
                     }
-                    .disabled(block.id.map(behaved.view.disabled.contains) == true || waits != nil)
+                    .disabled(block.id.map(behaved.view.disabled.contains) == true || waits != nil || held)
                 }
             }
         }

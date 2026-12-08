@@ -1,4 +1,4 @@
-use blocks::{Field, Fields, Form, Num, SecretField, SliderField};
+use blocks::{Field, Fields, Form, Num, SecretField, SliderField, TickField};
 use egui::style::StyleModifier;
 use egui::{vec2, Button, Checkbox, ComboBox, Response, RichText, Slider, Ui};
 use serde_json::Value;
@@ -19,6 +19,7 @@ macro_rules! each {
             Field::Upload($x) => $e,
             Field::Scan($x) => $e,
             Field::Slider($x) => $e,
+            Field::Tick($x) => $e,
             Field::Other($x) => $e,
         }
     };
@@ -92,6 +93,7 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value)
         }
         Field::Secret(s) => return secret(s, ui, cx, on),
         Field::Slider(s) => slider(s, held, ui, cx, on),
+        Field::Tick(t) => tick(t, held, ui, cx, on),
         Field::Text(_) | Field::Search(_) | Field::Upload(_) | Field::Scan(_) | Field::Other(_) => {
             let mut v = text;
             let hint = match f {
@@ -120,6 +122,31 @@ fn slider(s: &SliderField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> 
     (r, serde_json::from_str(&SliderField::number(v)).unwrap_or_default())
 }
 
+fn tick(t: &TickField, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
+    let mut ticked = *held != Value::Bool(false);
+    let start = || t.value.as_ref().and_then(|v| serde_json::to_value(v).ok()).unwrap_or_default();
+    let shown = if ticked { held.clone() } else { start() };
+    let mut text = shown.as_str().map_or_else(|| if shown.is_null() { String::new() } else { shown.to_string() }, String::from);
+    let look = cx.look;
+    let r = ui.horizontal(|ui| {
+        let r = ui.add_enabled(on, Checkbox::without_text(&mut ticked));
+        let wide = ui.spacing().interact_size.x * 2.0;
+        let title = ui.vertical(|ui| {
+            ui.set_width((ui.available_width() - wide).max(0.0));
+            bidi::label(ui, RichText::new(t.label.as_deref().unwrap_or(&t.name)).color(look.fg(ui)));
+            if let Some(sub) = &t.subtitle {
+                bidi::para(ui, RichText::new(sub).color(look.mute(ui)));
+            }
+        });
+        let hint = bidi::text(ui, t.placeholder.as_deref().unwrap_or_default());
+        let e = bidi::edit(ui, &mut text, on && ticked, |e| e.hint_text(hint).desired_width(wide));
+        cx.rec.field(&t.name, e.rect, on && ticked);
+        title.response.union(r).union(e)
+    });
+    let v = if ticked { Value::from(text) } else { Value::Bool(false) };
+    (r.inner, v)
+}
+
 fn secret(s: &SecretField, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
     let word = |k: &str| SecretField::WORDS.iter().find(|w| w.0 == k).map_or("", |w| w.1);
     let hint = if s.set == Some(true) { word("set") } else { s.placeholder.as_deref().unwrap_or(word("unset")) };
@@ -141,7 +168,9 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         if cx.hidden(name) {
             continue;
         }
-        bidi::label(ui, RichText::new(f.label()).color(look.fg(ui)));
+        if !matches!(f, Field::Tick(_)) {
+            bidi::label(ui, RichText::new(f.label()).color(look.fg(ui)));
+        }
         let (r, v) = input(f, ui, cx, open && !cx.off(name));
         if let Some(n) = note(f, ui, cx) {
             bidi::para(ui, n);
@@ -152,10 +181,11 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         }
         let commit = match f {
             Field::Slider(_) => r.drag_stopped() || (r.changed() && !r.dragged()),
+            Field::Tick(_) => r.lost_focus() || (r.changed() && !r.has_focus()),
             _ if typed => r.lost_focus(),
             _ => r.changed(),
         };
-        if let Some(a) = live.filter(|_| commit && !blank(&v)) {
+        if let Some(a) = live.filter(|_| commit && (matches!(f, Field::Tick(_)) || !blank(&v))) {
             forget(ui, name);
             act::send(cx, a, Fields::from_iter([(name.to_owned(), v.clone())]));
         }
@@ -164,7 +194,11 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         }
     }
     let Some(s) = &b.submit else { return };
-    let on = cx.on && s.off != Some(true);
+    let held = b.fields.iter().any(|f| match f {
+        Field::Tick(t) => t.holds(cx.held(&t.name).unwrap_or(&Value::Null)),
+        _ => false,
+    });
+    let on = cx.on && s.off != Some(true) && !held;
     let (me, label) = (cx.me, Button::new(bidi::text(ui, &s.label)));
     if act::press_as(ui, cx, me, on, Some(&s.action), label) && !values.values().all(blank) {
         b.fields.iter().for_each(|f| forget(ui, f.name()));

@@ -4,7 +4,7 @@ import { el } from "../dom.ts";
 import type { FieldCtx, FieldOut } from "./_view.ts";
 
 /// A one-line input; a secret and any type this renderer has no view for draw one too.
-export function input(x: TextField, c: FieldCtx, password: boolean, placeholder: string): FieldOut {
+export function input(x: TextField, c: FieldCtx, password: boolean, placeholder: string): FieldOut & { el: HTMLInputElement } {
   const kb = x.keyboard ?? "default";
   const t = Object.assign(el("input"), {
     type: password ? "password" : kb === "url" ? "url" : "text",
