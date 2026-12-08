@@ -312,8 +312,8 @@ private struct Wake: Equatable {
     let beat: Int
 }
 
-private struct Hit: ViewModifier {
-    func body(content: Content) -> some View {
+internal struct Hit: ViewModifier {
+    internal func body(content: Content) -> some View {
         content.buttonStyle(.plain).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
     }
 }

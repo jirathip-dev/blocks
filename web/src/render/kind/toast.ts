@@ -1,7 +1,7 @@
 import type { Toast } from "../../gen/types.ts";
 import { fallback } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { h } from "../dom.ts";
+import { btn, h } from "../dom.ts";
 
 const GLYPH = new Map([
   ["ok", "✓"],
@@ -18,6 +18,24 @@ export function line(t: Toast, cls: string): HTMLElement {
   return h("div", ["tst", cls, tone].filter(Boolean).join(" "), glyph, h("span", "tsx", t.title));
 }
 
+/// Sends an undo from its button `b`, showing `label…` while it goes; `sent` runs once it went.
+export function undoing(b: HTMLElement, send: (b: HTMLElement) => Promise<boolean>, sent: () => void) {
+  const label = b.textContent ?? "";
+  b.onclick = async () => {
+    if (b.hasAttribute("aria-busy")) return;
+    b.replaceChildren(h("span", "", `${label}…`));
+    if (await send(b)) return sent();
+    b.replaceChildren(h("span", "", label));
+  };
+}
+
 export function toast(b: Toast, c: Ctx): HTMLElement {
-  return b.title ? line(b, "inl") : fallback({ ...b, fallback: b.fallback ?? { title: "Done" } }, c);
+  if (!b.title) return fallback({ ...b, fallback: b.fallback ?? { title: "Done" } }, c);
+  const e = line(b, "inl");
+  const u = b.undo;
+  if (!u) return e;
+  const x = btn(u.label || "undo", "", undefined, u.action);
+  undoing(x, (x) => c.act({ action: u.action, block: b.id, values: u.values ?? {}, confirm: u.confirm }, x), () => e.remove());
+  e.append(x);
+  return e;
 }

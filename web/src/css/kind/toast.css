@@ -16,7 +16,7 @@
 .tsk>b{display:block;height:100%;background:var(--l);transform:scaleX(var(--left,1));transform-origin:left;transition:transform 1s linear}
 .tst:is(:hover,:focus-within) .tsk>b{background:var(--mute)}
 .tsts>.tst{animation:b-settle calc(var(--enter) * var(--motion,1)) var(--ease) backwards}
-.tst.inl{grid-template-columns:auto minmax(0,1fr);margin:var(--seam) 0;border-color:var(--edge)}
+.tst.inl{grid-template-columns:auto minmax(0,1fr);grid-auto-flow:column;margin:var(--seam) 0;border-color:var(--edge)}
 .tsts>.tst{--ts-move:calc(var(--enter) * var(--motion,1));touch-action:none;transition:transform var(--ts-move) var(--ease),opacity var(--ts-move) var(--ease)}
 .tsts>.tst.drag{transition:none}
 .tsts>.tst.tsm{animation:ts-morph calc(var(--enter) * var(--motion,1)) var(--ease)}

@@ -1,6 +1,6 @@
 import type { Toast } from "./gen/types.ts";
 import { btn, el, h } from "./render/dom.ts";
-import { line } from "./render/kind/toast.ts";
+import { line, undoing } from "./render/kind/toast.ts";
 
 /// Sends a toast's undo from its button; false: it was not sent (a confirm said no) or failed.
 export type Undo = (b: HTMLElement) => Promise<boolean>;
@@ -19,16 +19,6 @@ const FLING = 0.5;
 const SWIPE = 0.4;
 const LIFT = 8;
 const life = (i: Item) => (i.pending || i.t.tone === "bad" ? 0 : i.t.undo ? 8000 : i.t.tone === "warn" ? 6000 : 4000);
-
-function undoing(b: HTMLElement, send: Undo, sent: () => void) {
-  const label = b.textContent ?? "";
-  b.onclick = async () => {
-    if (b.hasAttribute("aria-busy")) return;
-    b.replaceChildren(h("span", "", `${label}…`));
-    if (await send(b)) return sent();
-    b.replaceChildren(h("span", "", label));
-  };
-}
 
 function clock(s: Shown, ms: number, end: () => void): Timer {
   const fill = el("b");

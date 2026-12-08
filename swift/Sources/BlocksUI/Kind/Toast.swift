@@ -3,12 +3,17 @@ import SwiftUI
 
 internal struct ToastBlock<Parts: View>: View {
     @Environment(\.look) private var look
+    @State private var gone = false
+    @State private var pending: Source?
+    private let fire = Fire()
     internal let block: Toast
     internal var floating = false
     @ViewBuilder internal var parts: Parts
 
     internal var body: some View {
-        if block.title.isEmpty {
+        if gone {
+            EmptyView()
+        } else if block.title.isEmpty {
             if let fallback = block.fallback {
                 FallbackRow(fallback: fallback)
             } else {
@@ -27,6 +32,18 @@ internal struct ToastBlock<Parts: View>: View {
                 }
                 .padding(.vertical, 8).accessibilityElement(children: .ignore).accessibilityLabel(block.title)
                 parts
+                if !floating, let u = block.undo {
+                    let label = u.label.map { $0.isEmpty ? "undo" : $0 } ?? "undo"
+                    let source = Source(action: u.action, values: u.values, confirm: Confirmation(u.confirm, label: label))
+                    Button {
+                        if source.confirm == nil { undo(source) } else { pending = source }
+                    } label: {
+                        Text(label).ui(Scale.cell, .regular, look).lineLimit(1).truncationMode(.tail)
+                            .foregroundStyle(look.palette.link)
+                    }
+                    .modifier(Hit())
+                    .modifier(Confirming(pending: $pending) { undo($0) })
+                }
             }
             .padding(.leading, 12).padding(.trailing, 8).frame(minHeight: 44)
             .background(look.palette.card)
@@ -34,6 +51,11 @@ internal struct ToastBlock<Parts: View>: View {
             .overlay(Rectangle().strokeBorder(floating ? look.palette.lead : look.palette.edge, lineWidth: 1))
             .accessibilityElement(children: .contain)
         }
+    }
+
+    private func undo(_ source: Source) {
+        fire(source)
+        gone = true
     }
 
     private var mark: (Color, String) {

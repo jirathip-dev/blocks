@@ -127,7 +127,9 @@
     "terminal": [],
     "text": [],
     "timeline": [],
-    "toast": [],
+    "toast": [
+      "button"
+    ],
     "tool": [],
     "web": []
   },

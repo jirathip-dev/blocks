@@ -505,7 +505,7 @@ function useCx(p, screen2) {
 }
 
 // react/src/block.ts
-import { Component, createElement as createElement22, memo, useContext as useContext35 } from "react";
+import { Component, createElement as createElement22, memo, useContext as useContext36 } from "react";
 import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
@@ -5315,27 +5315,41 @@ function zooms(ax, px2, set, wrap, grid4) {
 }
 
 // react/src/kinds/toast.ts
-import { createElement as createElement20 } from "react";
+import { createElement as createElement20, useContext as useContext34, useState as useState20 } from "react";
 var GLYPH = /* @__PURE__ */ new Map([
   ["ok", "\u2713"],
   ["warn", "!"],
   ["bad", "\xD7"],
   ["working", ""]
 ]);
-function line4(t, cls, attrs) {
+function line4(t, cls, attrs, undo = null) {
   const tone2 = t.tone && GLYPH.has(t.tone) ? t.tone : "";
   const dots3 = tone2 === "working" ? [h("b", "", null, "\u2022"), h("b", "", null, "\u2022"), h("b", "", null, "\u2022")] : [GLYPH.get(tone2) ?? ""];
-  return h("div", ["tst", cls, tone2].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots3), h("span", "tsx", null, t.title));
+  return h("div", ["tst", cls, tone2].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots3), h("span", "tsx", null, t.title), undo);
 }
 function toast({ b, hooks: hooks4 }) {
-  return b.title ? line4(b, "inl", hooks4) : createElement20(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
+  const cx = useContext34(Cx);
+  const [busy, setBusy] = useState20(false);
+  const [gone2, setGone] = useState20(false);
+  if (gone2) return null;
+  if (!b.title) return createElement20(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
+  const u = b.undo;
+  if (!u) return line4(b, "inl", hooks4);
+  const label5 = u.label || "undo";
+  const go2 = async () => {
+    if (busy) return;
+    setBusy(true);
+    if (await cx.act({ action: u.action, block: b.id, values: u.values ?? {}, confirm: u.confirm })) setGone(true);
+    else setBusy(false);
+  };
+  return line4(b, "inl", hooks4, btn(busy ? `${label5}\u2026` : label5, "", void 0, u.action, { onClick: go2 }));
 }
 
 // react/src/kinds/tool.ts
-import { useState as useState20 } from "react";
+import { useState as useState21 } from "react";
 import { glyph } from "./core.js";
 function tool({ b, hooks: hooks4 }) {
-  const [open2, setOpen] = useState20(false);
+  const [open2, setOpen] = useState21(false);
   const attrs = { ...hooks4, ...b.state === "running" ? { "aria-busy": "true" } : null };
   const parts2 = [h("i", "tog", { key: "g", "aria-hidden": "true" }, glyph(b.state)), h("span", "ton b-tool__name", { key: "n" }, b.name), h("span", "tos b-tool__summary", { key: "s" }, b.summary ?? "")];
   if (b.body == null && b.blocks == null) return h("div", "tol", attrs, h("div", "toh", null, ...parts2));
@@ -5366,7 +5380,7 @@ function web({ b, hooks: hooks4 }) {
 var views3 = { boxplot, button, card, chart: chart2, chips, choice, composer, config, diagram, diff, editor, form, gauge, heat, hero, images, import: import_, lines, list: list2, media: media2, message, modal: modal2, nav, pages, plot: plot2, prose, row: row2, run, scene, screen, secret: secret2, section, sheet: modal2, sidebar, stat, steps: steps2, table: table4, terminal, text: text4, timeline: timeline2, toast, tool, web };
 
 // react/src/island.ts
-import { createElement as createElement21, Suspense, useContext as useContext34, useLayoutEffect as useLayoutEffect13, useState as useState21 } from "react";
+import { createElement as createElement21, Suspense, useContext as useContext35, useLayoutEffect as useLayoutEffect13, useState as useState22 } from "react";
 function Mark({ on }) {
   useLayoutEffect13(() => {
     on(true);
@@ -5375,8 +5389,8 @@ function Mark({ on }) {
   return null;
 }
 function Isle({ b, attrs }) {
-  const cx = useContext34(Cx);
-  const [live3, setLive] = useState21(false);
+  const cx = useContext35(Cx);
+  const [live3, setLive] = useState22(false);
   const C = Object.prototype.hasOwnProperty.call(cx.islands, b.name) ? cx.islands[b.name] : void 0;
   const fallback = row5(b.fallback, cx);
   const id = b.id ?? "";
@@ -5420,7 +5434,7 @@ var kids2 = (bs) => {
   return all.map((b, i) => createElement22(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said5(all[i - 1], b) }));
 };
 function Fallen({ b }) {
-  const cx = useContext35(Cx);
+  const cx = useContext36(Cx);
   const f = b["fallback"] ?? { title: String(b["type"]) };
   return h("div", "", hooksOf(b, cx, true), isFallback(f) ? row5(f, cx) : null, ...kids2(b["blocks"]));
 }
@@ -5447,7 +5461,7 @@ var own2 = (t, b, attrs) => {
   return V ? createElement22(V, { b, hooks: attrs }) : void 0;
 };
 function Draw({ b, cont }) {
-  const cx = useContext35(Cx);
+  const cx = useContext36(Cx);
   if (isIsland(b)) return createElement22(Isle, { b, attrs: hooksOf(b, cx, false) });
   if (core(b)) return own2(b.type, b, hooksOf(b, cx, false, cont)) ?? createElement22(Fallen, { b });
   const K = cx.kinds[String(b["type"])];
@@ -5455,7 +5469,7 @@ function Draw({ b, cont }) {
   return K ? h("div", "", hooksOf(b, cx, false), createElement22(K, { block: { ...b, type: String(b["type"]) }, act: act2 })) : createElement22(Fallen, { b });
 }
 var Block = memo(function Block2({ b, cont = false }) {
-  const cx = useContext35(Cx);
+  const cx = useContext36(Cx);
   return createElement22(Boundary, { b, report: cx.report, fallback: createElement22(Fallen, { b }) }, createElement22(Draw, { b, cont }));
 });
 

@@ -172,3 +172,17 @@ test("lines: typing totals and balances the entry and asks for a check, a line a
   deepStrictEqual(last.values.lines.map((r) => r.values.credit), ["", "", "2,718.40"]);
   await p.close();
 });
+
+test("toast: a tap on undo sends the undo's action and values, then the toast closes, in HTML and React alike", async () => {
+  const p = await both([fixture("toast")]);
+  const seen = {};
+  for (const root of ["#html", "#react"]) {
+    const name = await p.locator(`${root} .tst button`).textContent();
+    await p.click(`${root} .tst button`);
+    await p.waitForFunction((root) => !document.querySelector(`${root} .tst`), root);
+    seen[root] = name;
+  }
+  deepStrictEqual(seen, { "#html": "undo", "#react": "undo" });
+  deepStrictEqual(await sentSame(p, 1), [{ action: "unarchive", block: "archived", values: fixture("toast").undo.values }]);
+  await p.close();
+});

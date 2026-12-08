@@ -1,7 +1,8 @@
-import { createElement } from "react";
+import { createElement, type ReactNode, useContext, useState } from "react";
 import type { Toast } from "../../../src/core/index.ts";
+import { Cx } from "../act.ts";
 import { Fallen } from "../block.ts";
-import type { V } from "../draw.ts";
+import { btn, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
 const GLYPH = new Map([
@@ -11,12 +12,26 @@ const GLYPH = new Map([
   ["working", ""],
 ]);
 
-function line(t: Toast, cls: string, attrs: Attrs | null) {
+function line(t: Toast, cls: string, attrs: Attrs | null, undo: ReactNode = null) {
   const tone = t.tone && GLYPH.has(t.tone) ? t.tone : "";
   const dots = tone === "working" ? [h("b", "", null, "•"), h("b", "", null, "•"), h("b", "", null, "•")] : [GLYPH.get(tone) ?? ""];
-  return h("div", ["tst", cls, tone].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots), h("span", "tsx", null, t.title));
+  return h("div", ["tst", cls, tone].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots), h("span", "tsx", null, t.title), undo);
 }
 
 export function toast({ b, hooks }: V<Toast>) {
-  return b.title ? line(b, "inl", hooks) : createElement(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
+  const cx = useContext(Cx);
+  const [busy, setBusy] = useState(false);
+  const [gone, setGone] = useState(false);
+  if (gone) return null;
+  if (!b.title) return createElement(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
+  const u = b.undo;
+  if (!u) return line(b, "inl", hooks);
+  const label = u.label || "undo";
+  const go = async () => {
+    if (busy) return;
+    setBusy(true);
+    if (await cx.act({ action: u.action, block: b.id, values: u.values ?? {}, confirm: u.confirm })) setGone(true);
+    else setBusy(false);
+  };
+  return line(b, "inl", hooks, btn(busy ? `${label}…` : label, "", undefined, u.action, { onClick: go }));
 }
