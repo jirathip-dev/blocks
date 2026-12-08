@@ -5437,6 +5437,12 @@ var defs = {
         "minimum": 0,
         "type": "integer"
       },
+      "hint": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",

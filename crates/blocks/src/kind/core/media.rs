@@ -20,6 +20,7 @@ kind! {
         marks: Option<Vec<Mark>>,
         tools: Option<Vec<MarkTool>>,
         draw: Option<Gesture>,
+        hint: Option<bool>,
         #[serde(rename = "move")]
         moves: Option<Gesture>,
         stretch: Option<Gesture>,

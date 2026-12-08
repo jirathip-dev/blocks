@@ -730,6 +730,7 @@ export type Media = {
     caption?: string | null;
     draw?: Gesture | null;
     height: number;
+    hint?: boolean | null;
     id?: string | null;
     marks?: Mark[] | null;
     move?: Gesture | null;

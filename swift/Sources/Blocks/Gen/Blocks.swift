@@ -1893,6 +1893,7 @@ public struct Media: Codable, Equatable, Sendable {
     public var caption: String?
     public var draw: Gesture?
     public var height: UInt32
+    public var hint: Bool?
     public var id: String?
     public var marks: [Mark]?
     public var move: Gesture?
@@ -1905,11 +1906,12 @@ public struct Media: Codable, Equatable, Sendable {
     public var video: Bool?
     public var width: UInt32
 
-    public init(alt: String, caption: String? = nil, draw: Gesture? = nil, height: UInt32, id: String? = nil, marks: [Mark]? = nil, move: Gesture? = nil, poster: String? = nil, remove: Gesture? = nil, show: Expr? = nil, src: String, stretch: Gesture? = nil, tools: [MarkTool]? = nil, video: Bool? = nil, width: UInt32) {
+    public init(alt: String, caption: String? = nil, draw: Gesture? = nil, height: UInt32, hint: Bool? = nil, id: String? = nil, marks: [Mark]? = nil, move: Gesture? = nil, poster: String? = nil, remove: Gesture? = nil, show: Expr? = nil, src: String, stretch: Gesture? = nil, tools: [MarkTool]? = nil, video: Bool? = nil, width: UInt32) {
         self.alt = alt
         self.caption = caption
         self.draw = draw
         self.height = height
+        self.hint = hint
         self.id = id
         self.marks = marks
         self.move = move

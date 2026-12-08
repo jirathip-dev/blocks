@@ -164,7 +164,7 @@ function marked(b: Media, c: Ctx, v: Record<string, unknown>, again: Again): HTM
   if (b.draw && tool === "text" && Array.isArray(v["typing"])) typing(b, c, { top, at: v["typing"], pen: pen("text"), v, redraw });
   if (tool === "pin" && b.tools?.length === 1) tools?.querySelector(".mkr")?.append(...zoom(w, z, v));
   parts.push(w);
-  if (!marks.length && b.draw) parts.push(h("p", "mkhint", HINT));
+  if (!marks.length && b.draw && b.hint !== false) parts.push(h("p", "mkhint", HINT));
   if (b.caption) parts.push(h("figcaption", "", b.caption));
   return parts;
 }

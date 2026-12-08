@@ -2595,7 +2595,7 @@ function marked(o, c, z) {
   const under = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2) }) : null;
   if (b.draw && tool2 === "text" && Array.isArray(v["typing"])) top2.push(typing2(o, { at: v["typing"], pen: pen2("text") }));
   const parts2 = [tools, frame2(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top2, { w, z, cls: zooms2 ? " zoom" : "", under })];
-  if (!marks2.length && b.draw) parts2.push(h("p", "mkhint", null, HINT));
+  if (!marks2.length && b.draw && b.hint !== false) parts2.push(h("p", "mkhint", null, HINT));
   if (b.caption) parts2.push(h("figcaption", "", null, b.caption));
   return parts2;
 }

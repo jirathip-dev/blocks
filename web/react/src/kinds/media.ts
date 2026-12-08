@@ -159,7 +159,7 @@ function marked(o: View, c: Driven, z: Ref<HTMLDivElement>): ReactNode[] {
   const under = b.draw && tool ? surface(o, { tool, pen: pen(tool) }) : null;
   if (b.draw && tool === "text" && Array.isArray(v["typing"])) top.push(typing(o, { at: v["typing"], pen: pen("text") }));
   const parts: ReactNode[] = [tools, frame(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top, { w, z, cls: zooms ? " zoom" : "", under })];
-  if (!marks.length && b.draw) parts.push(h("p", "mkhint", null, HINT));
+  if (!marks.length && b.draw && b.hint !== false) parts.push(h("p", "mkhint", null, HINT));
   if (b.caption) parts.push(h("figcaption", "", null, b.caption));
   return parts;
 }

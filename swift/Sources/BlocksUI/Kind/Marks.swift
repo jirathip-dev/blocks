@@ -165,7 +165,7 @@ internal struct Marked: View {
                 .overlay { MarkLayer(marks: marks, held: held) }
                 .overlay { GeometryReader { g in stops(g.size, g.frame(in: .global)) } }
                 .clipped()
-            if marks.isEmpty && block.draw != nil {
+            if marks.isEmpty && block.draw != nil && block.hint != false {
                 Text("pick a tool, then drag on the photo").ui(Mk.meta, .regular, look).foregroundStyle(look.palette.mute).padding(.top, Mk.s1)
             }
         }
