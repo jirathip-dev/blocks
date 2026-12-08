@@ -2257,6 +2257,9 @@ var defs = {
       },
       {
         "$ref": "#/$defs/Label"
+      },
+      {
+        "type": "boolean"
       }
     ]
   },
@@ -2667,7 +2670,8 @@ var defs = {
           "date",
           "tone",
           "bar",
-          "spark"
+          "spark",
+          "check"
         ],
         "type": "string"
       },

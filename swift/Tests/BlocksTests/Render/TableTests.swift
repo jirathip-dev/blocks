@@ -28,6 +28,21 @@ extension RenderTests {
         XCTAssertGreaterThan(phone, wide, "each row's spark sits on a line under its value")
     }
 
+    func testACheckColumnDecodesItsTicksAndKeepsEachRowAsShortAsATextRow() throws {
+        let block = try fixture("table-requirements")
+        guard case .table(let t) = block else { return XCTFail("table-requirements is a table") }
+        XCTAssertEqual(t.rows[1].cells["welder"], .bool(false))
+        XCTAssertEqual(t.rows[1].cells["rigger"], .bool(true))
+        XCTAssertEqual(t.columns[1].parse("true"), .bool(true))
+        var plain = t
+        plain.columns = t.columns.filter { $0.kind != .check }
+        let tall = { (b: Blocks.Table) in
+            NSHostingView(rootView: BlocksView(.table(b), source: .core).environment(\.look, Look(still: true)).frame(width: 1440)).fittingSize.height
+        }
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core)), 0)
+        XCTAssertEqual(tall(t), tall(plain), "a tick box is no taller than a line of text")
+    }
+
     func testAnEditableGridDrawsGroupsHandlesAndFieldsWideAndASheetRowOnAPhone() throws {
         let grid = BlocksView(try fixture("table-grid"), source: .core).environment(\.look, Look(still: true))
         let wide = NSHostingView(rootView: grid.frame(width: 1440)).fittingSize.height

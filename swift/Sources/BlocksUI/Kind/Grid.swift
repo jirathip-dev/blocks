@@ -104,7 +104,14 @@ internal struct GridCell: View {
 
     internal var body: some View {
         let k = GridState.key(row.id, col.id)
-        if block.edit != nil, block.editable(col), row.fixed != true {
+        if block.edit != nil, block.editable(col), row.fixed != true, col.kind == .check {
+            Ticked(
+                table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
+                on: row.cells[col.id] == .bool(true), out: GridState.typed($grid, k) {}
+            )
+            .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
+            .opacity(grid.out[k] != nil ? 0.5 : 1)
+        } else if block.edit != nil, block.editable(col), row.fixed != true {
             Typed(
                 table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
                 out: GridState.typed($grid, k) { cursor.wrappedValue = next.map { GridState.key($0, col.id) } },

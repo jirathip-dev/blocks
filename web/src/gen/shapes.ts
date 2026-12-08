@@ -1320,6 +1320,9 @@ export const defs: Record<string, Shape> = {
       },
       {
         "$ref": "#/$defs/Label"
+      },
+      {
+        "type": "boolean"
       }
     ]
   },
@@ -1730,7 +1733,8 @@ export const defs: Record<string, Shape> = {
           "date",
           "tone",
           "bar",
-          "spark"
+          "spark",
+          "check"
         ],
         "type": "string"
       },

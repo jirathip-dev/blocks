@@ -19,7 +19,7 @@ const CRATE: [(&str, &str); 17] = [
     core!("lines"),
     core!("message"),
     core!("modal"),
-    core!("table"),
+    core!("table/sample"),
     core!("toast"),
     core!("timeline"),
     core!("tool"),

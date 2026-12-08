@@ -249,6 +249,9 @@ internal struct TableCell: View {
                 Text(text).ui(11, .regular, look).padding(.horizontal, 4)
                     .foregroundStyle(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute)
                     .overlay(Rectangle().stroke(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute, lineWidth: 1))
+            } else if col.kind == .check, case .bool(let on) = cell {
+                Image(systemName: on ? "checkmark.square.fill" : "square").foregroundStyle(look.palette.mute)
+                    .accessibilityLabel(col.label).accessibilityValue(text)
             } else if col.kind == .spark, case .list(let ns) = cell, !ns.isEmpty {
                 SparkLine(points: Column.spark(ns))
                     .stroke(look.palette.tone(col.tone?.rawValue) ?? look.palette.link, style: StrokeStyle(lineWidth: Scale.mark, lineJoin: .round))

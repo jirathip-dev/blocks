@@ -187,3 +187,28 @@ fn a_spark_cell_draws_its_numbers_as_a_named_line_from_first_to_last_and_low_to_
     assert!(html.contains(r#"<polyline points="0.0,12.0 20.0,12.0 40.0,12.0 60.0,12.0 80.0,12.0 100.0,12.0"/>"#));
     assert!(html.contains(r#"<td class="start k-spark p-meta nil" data-l="Last 6 months"></td>"#));
 }
+
+#[test]
+fn a_check_cell_is_a_bool_on_the_wire_drawn_as_a_named_tick_box_the_static_page_cannot_change() {
+    let (_, b) = samples()
+        .into_iter()
+        .find(|(_, b)| matches!(b, Block::Table(t) if t.id.as_deref() == Some("requirements")))
+        .unwrap();
+    let Block::Table(t) = b else { unreachable!() };
+    let json = serde_json::to_value(&*t).unwrap();
+    assert_eq!(json["rows"][1]["cells"]["welder"], serde_json::json!(false));
+    assert_eq!(json["columns"][1]["kind"], "check");
+    let back: Table = serde_json::from_value(json).unwrap();
+    assert_eq!(back.rows[1].cells["welder"], Cell::Bool(false));
+    let welder = &t.columns[2];
+    assert_eq!(welder.parse(" true "), Some(Cell::Bool(true)));
+    assert_eq!(welder.parse("yes"), None);
+    assert!(t.editable(welder));
+    let html = page(*t, "en");
+    assert!(
+        html.contains(r#"<td class="start k-check p-meta" data-l="Welder ×2"><input class="tbck" type="checkbox" aria-label="Welder ×2, Medical check" disabled=""></td>"#),
+        "{html}"
+    );
+    assert!(html.contains(r#"aria-label="Rigger ×1, Medical check" disabled="" checked=""></td>"#));
+    assert!(html.contains(r#"<td class="start k-check p-meta nil" data-l="Site lead ×1"></td>"#));
+}

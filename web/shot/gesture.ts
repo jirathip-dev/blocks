@@ -31,12 +31,23 @@ export async function gesture(page, s) {
 async function typed(page, g) {
   const td = page.locator(`[data-block][data-id="${g.id}"] tr[data-id="${g.grab.row}"] > td[data-c="${g.grab.column}"]`).first();
   await page.evaluate(() => (window.h.hold = true));
+  const box = td.locator("input[type=checkbox]");
+  if (await box.count()) return ticked(page, g, td, box);
   if (g.via === "pointer") await td.click();
   else (await td.focus(), await page.keyboard.press("Enter"));
   const input = td.locator("input");
   await input.fill(String(g.reach[0] ?? ""));
   if (g.via === "action") await input.evaluate((e) => e.blur());
   else await page.keyboard.press(g.via === "keys" ? "Tab" : "Enter");
+  await page.evaluate(() => (window.h.hold = false));
+}
+
+async function ticked(page, g, td, box) {
+  const want = String(g.reach[0] ?? "");
+  if ((want === "true" || want === "false") && String(await box.isChecked()) !== want) {
+    if (g.via === "pointer") await td.click();
+    else (await td.focus(), await page.keyboard.press(g.via === "keys" ? "Space" : "Enter"));
+  }
   await page.evaluate(() => (window.h.hold = false));
 }
 

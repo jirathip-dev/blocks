@@ -3,7 +3,7 @@ import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
 import { atEnd as end, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../core/kind/table.ts";
-import { edited, gestured, held } from "../../gesture.ts";
+import { edited, gestured, held, ticked } from "../../gesture.ts";
 import { paged } from "../more.ts";
 
 type Pos = { row: string; col: string };
@@ -51,6 +51,23 @@ const sent = (v: View, row: string, col: string) => {
 };
 const waits = (v: View, r: TableRow) => v.b.columns.some((x) => sent(v, r.id, x.id) !== undefined);
 const sort = (v: View) => v.b.columns.find((x) => x.id === v.st.sort?.by);
+
+function box(v: View, r: TableRow, x: Column, on: boolean, live: boolean) {
+  const i = Object.assign(el("input", "tbck"), { type: "checkbox", checked: on, disabled: !live, tabIndex: -1 });
+  i.setAttribute("aria-label", `${x.label}, ${named(v.b, r)}`);
+  i.onclick = (e) => e.preventDefault();
+  return i;
+}
+
+function flip(v: View, p: Pos) {
+  const { b, c, st } = v;
+  const r = b.rows.find((r) => r.id === p.row);
+  if (!b.edit || !r || sent(v, p.row, p.col) !== undefined) return;
+  const show = (at: string) => (at === "refused" && (st.no = pk(p)), refresh(v));
+  st.no = "";
+  ticked(cellAt(v, p), c, { block: b, gesture: b.edit, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(r.cells[p.col] !== true));
+  refresh(v);
+}
 
 function tick(v: View, on: boolean, label: string, set: (on: boolean) => void, mixed = false) {
   const i = Object.assign(el("input"), { type: "checkbox", checked: on, indeterminate: mixed });
@@ -200,9 +217,9 @@ function item(v: View, d: Shown, r: TableRow): HTMLElement {
     const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
     const fill = el("i");
     fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%`;
-    const kids = c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [spark(x, c, t)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, fill), t] : [t];
     const typed = k === "ed" && !r.fixed;
-    const td = cell("td", x, d.role[i] ?? "meta", typed ? [h("span", "tbf", ...kids)] : kids, c === undefined);
+    const kids = x.kind === "check" && (typeof c === "boolean" || typed) ? [box(v, r, x, c === true, typed)] : c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [spark(x, c, t)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, fill), t] : [t];
+    const td = cell("td", x, d.role[i] ?? "meta", typed && x.kind !== "check" ? [h("span", "tbf", ...kids)] : kids, c === undefined && !typed);
     if (x.width && c !== undefined) td.title = t;
     if (d.ed) {
       td.dataset["c"] = x.id;
@@ -335,6 +352,7 @@ function open(v: View, p: Pos, o: Open = {}) {
   const into = o.into ?? cellAt(v, p);
   const off = !into || into.getAttribute("aria-disabled") === "true" || into.querySelector(".tbi") || sent(v, p.row, p.col) !== undefined;
   if (!b.edit || !x || !r || !into || off || !rules.word(b, { row: p.row, column: p.col })) return;
+  if (x.kind === "check") return o.typed === undefined ? flip(v, p) : undefined;
   const was = r.cells[x.id];
   const input = Object.assign(el("input", "tbi"), { value: o.typed ?? (typeof was === "number" ? String(was) : typeof was === "string" ? was : "") });
   input.setAttribute("aria-label", `${x.label}, ${named(b, r)}`);
@@ -379,7 +397,7 @@ function keys(v: View, tb: HTMLElement) {
     const m = moves[e.key];
     const d = shows(v), ids = d.items.map((i) => i.id), cols = d.cols.map((i) => i.id);
     if (m) cursor(v, { row: ids[Math.max(0, Math.min(ids.length - 1, ids.indexOf(row) + m[0]))] ?? row, col: cols[Math.max(0, Math.min(cols.length - 1, cols.indexOf(p.col) + m[1]))] ?? p.col });
-    else if (e.key === "Enter") open(v, p);
+    else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check"))) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, { typed: e.key });
     else return;
     e.preventDefault();
@@ -407,9 +425,11 @@ function sheet(v: View, d: Shown): HTMLElement[] {
     const k = role(b, x), u = unit(x);
     const f = h("label", `fd shf ${end(x) ? "end" : "start"}`, h("span", "fk", x.label, ...(u ? [h("span", "tbu", u)] : [])));
     const typed = k === "ed" && !r.fixed;
-    const box = h("span", "shv", ...(typed ? [] : [shown(x, at(r, x.id))]));
-    f.append(box);
-    if (typed) open(v, { row: r.id, col: x.id }, { into: box, field: true });
+    const tickable = typed && x.kind === "check";
+    const into = h("span", "shv", ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : typed ? [] : [shown(x, at(r, x.id))]));
+    f.append(into);
+    if (tickable) into.onclick = () => flip(v, { row: r.id, col: x.id });
+    else if (typed) open(v, { row: r.id, col: x.id }, { into, field: true });
     if (sent(v, r.id, x.id) !== undefined) f.classList.add("sent");
     if (k === "app" && waits(v, r)) f.classList.add("wait");
     card.append(f);

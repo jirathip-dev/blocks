@@ -23,6 +23,7 @@ const THAI = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก
 /// A cell as drawn text, as the crate's `Column::shown`; `thai` writes a Buddhist-Era date's month in Thai.
 export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (v === undefined) return "";
+  if (typeof v === "boolean") return v ? "yes" : "no";
   if (Array.isArray(v)) return v.map((n) => number(c, n)).join(", ");
   if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
   if (typeof v === "number") return number(c, v);
@@ -40,11 +41,12 @@ export function parse(c: Column, text: string): Cell | null {
     return /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$/.test(t) ? Number(t) : null;
   }
   if (c.kind === "date") return /^\d{4}-\d{2}-\d{2}$/.test(text.trim()) ? text.trim() : null;
+  if (c.kind === "check") return text.trim() === "true" ? true : text.trim() === "false" ? false : null;
   return c.kind === "text" ? text : null;
 }
 
-/// Whether a column's cells are typed into: `edit`, not worked out by `calc`, and a kind a text can give.
-export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date"].includes(c.kind);
+/// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
+export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check"].includes(c.kind);
 /// A row's name: its first column's cell as drawn, else its id.
 export const named = (b: Table, r: TableRow) => {
   const c = b.columns[0];

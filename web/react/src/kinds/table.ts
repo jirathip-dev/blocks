@@ -2,7 +2,7 @@ import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, 
 import type { Cell, Column, Tap, Table, TableRow, TableSort } from "../../../src/core/index.ts";
 import { atEnd, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../../src/core/kind/table.ts";
 import { at, total, unit } from "../../../src/core/table.ts";
-import { type Driven, edited, gestured, type Held, held } from "../../../src/gesture.ts";
+import { type Driven, edited, gestured, type Held, held, ticked } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
 import { btn, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
@@ -61,6 +61,18 @@ function tick(v: View, on: boolean, label: string, set: (on: boolean) => void, m
   };
   const change = (e: ChangeEvent<HTMLInputElement>) => (set(e.target.checked), v.draw());
   return h("input", cls, { type: "checkbox", checked: on, disabled: off || undefined, "aria-label": label, ref, onClick: (e: MouseEvent) => e.stopPropagation(), onChange: change });
+}
+
+const box = (v: View, r: TableRow, x: Column, on: boolean, live: boolean) =>
+  h("input", "tbck", { type: "checkbox", checked: on, readOnly: true, disabled: !live || undefined, tabIndex: -1, "aria-label": `${x.label}, ${named(v.b, r)}`, onClick: (e: MouseEvent) => e.preventDefault() });
+
+function flip(v: View, p: Pos) {
+  const { b, st } = v;
+  const r = b.rows.find((r) => r.id === p.row);
+  if (!b.edit || !r || sent(v, p.row, p.col) !== undefined) return;
+  const show = (at: string) => (at === "refused" && (st.no = pk(p)), v.draw());
+  st.no = "";
+  ticked(cellAt(v, p), v.c, { block: b, gesture: b.edit, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(r.cells[p.col] !== true));
 }
 
 const every = (v: View, d: Shown, cls = "") => tick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all, cls);
@@ -219,8 +231,8 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
       p = { row: r.id, col: x.id };
     const fill = h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%` } });
     const line = (n: number[]) => h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(n) }));
-    const kids = c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [line(c)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, null, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, null, fill), t] : [t];
     const typed = k === "ed" && !r.fixed;
+    const kids = x.kind === "check" && (typeof c === "boolean" || typed) ? [box(v, r, x, c === true, typed)] : c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [line(c)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, null, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, null, fill), t] : [t];
     const out = sent(v, r.id, x.id) !== undefined;
     const ing = st.open !== null && pk(st.open) === pk(p);
     const more = [out ? "sent" : "", k === "app" && wait ? "wait" : "", st.no === pk(p) ? "no" : "", ing ? "ing" : "", ing && st.bad.has(`c\n${pk(p)}`) ? "bad" : ""].filter(Boolean).join(" ");
@@ -235,7 +247,7 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
       "aria-description": k === "fx" ? "worked out" : undefined,
       "aria-busy": out ? "true" : undefined,
     };
-    return cell("td", x, d.role[i] ?? "meta", [...(typed ? [h("span", "tbf", null, ...kids)] : kids), ...(ing ? input(v, r, x, false) : [])], c === undefined, attrs);
+    return cell("td", x, d.role[i] ?? "meta", [...(typed && x.kind !== "check" ? [h("span", "tbf", null, ...kids)] : kids), ...(ing ? input(v, r, x, false) : [])], c === undefined && !typed, attrs);
   });
   const edit = d.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named(b, r)}`, ...go(v, () => (st.sheet = r.id)) }, "›")) : null;
   const pick = d.pick ? h("td", "tbc", null, tick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => (on ? st.sel.add(r.id) : st.sel.delete(r.id)))) : null;
@@ -299,6 +311,7 @@ function open(v: View, p: Pos, typed: string | null = null) {
   const td = cellAt(v, p);
   const now = v.st.open !== null && pk(v.st.open) === pk(p);
   if (!v.b.edit || !td || now || td.getAttribute("aria-disabled") === "true" || sent(v, p.row, p.col) !== undefined || !rules.word(v.b, { row: p.row, column: p.col })) return;
+  if (v.b.columns.some((x) => x.id === p.col && x.kind === "check")) return typed === null ? flip(v, p) : undefined;
   v.st.open = { ...p, typed };
 }
 
@@ -314,7 +327,7 @@ function keys(v: View): Attrs {
       ids = d.items.map((i) => i.id),
       cols = d.cols.map((i) => i.id);
     if (m) (v.st.cur = { row: fit(ids, row, m[0]), col: fit(cols, p.col, m[1]) }), (v.st.focus = true);
-    else if (e.key === "Enter") open(v, p);
+    else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check"))) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, e.key);
     else return;
     e.preventDefault();
@@ -345,11 +358,13 @@ function sheet(v: View, d: Shown): ReactNode {
       u = unit(x);
     const typed = k === "ed" && !r.fixed;
     const out = sent(v, r.id, x.id) !== undefined;
-    const ing = typed && !out && rules.word(b, { row: r.id, column: x.id }) !== null;
+    const tickable = typed && x.kind === "check";
+    const ing = typed && !tickable && !out && rules.word(b, { row: r.id, column: x.id }) !== null;
     const bad = ing && st.bad.has(`f\n${pk({ row: r.id, col: x.id })}`);
-    const box = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), null, ...(typed ? (ing ? input(v, r, x, true) : []) : [shown(x, at(r, x.id))]));
+    const flips = tickable ? { onClick: () => flip(v, { row: r.id, col: x.id }) } : null;
+    const into = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), flips, ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : typed ? (ing ? input(v, r, x, true) : []) : [shown(x, at(r, x.id))]));
     const cls = [out ? "sent" : "", k === "app" && waits(v, r) ? "wait" : ""].filter(Boolean).join(" ");
-    return h("label", `fd shf ${atEnd(x) ? "end" : "start"}`, { className: cls || undefined }, h("span", "fk", null, x.label, u ? h("span", "tbu", null, u) : null), box);
+    return h("label", `fd shf ${atEnd(x) ? "end" : "start"}`, { className: cls || undefined }, h("span", "fk", null, x.label, u ? h("span", "tbu", null, u) : null), into);
   });
   return h("div", "tbsh", { key: `sheet${st.gen}` }, h("div", "b-sheet__card", { role: "dialog", "aria-label": `Edit ${named(b, r)}` }, top, ...fields));
 }

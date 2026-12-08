@@ -37,7 +37,8 @@ fn spark(ps: &[Number]) -> String {
     vs.iter().zip(0u32..).map(place).collect::<Vec<_>>().join(" ")
 }
 
-fn cell(w: &mut W<'_>, t: &Table, c: &Column, role: &PhonePart, v: Option<&Cell>) {
+fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart) {
+    let v = r.cells.get(&c.id);
     let text = v.map(|v| c.shown(v, w.thai)).unwrap_or_default();
     let style = width(c);
     let mut attrs = vec![("data-l", c.label.as_str())];
@@ -67,6 +68,12 @@ fn cell(w: &mut W<'_>, t: &Table, c: &Column, role: &PhonePart, v: Option<&Cell>
                 esc(&text),
                 spark(ps)
             ));
+        }
+        Some(Cell::Bool(on)) if c.kind == ColumnKind::Check => {
+            let name = format!("{}, {}", c.label, t.name(r));
+            let mut attrs = vec![("type", "checkbox"), ("aria-label", name.as_str()), ("disabled", "")];
+            attrs.extend(on.then_some(("checked", "")));
+            w.open("input", "tbck", &attrs);
         }
         _ => w.text(&text),
     }
@@ -156,7 +163,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         w.open("tr", if r.tap.is_some() { "tap" } else { "" }, &[("data-id", &r.id)]);
         for (c, role) in cols.iter().zip(&roles) {
-            cell(w, &t, c, role, r.cells.get(&c.id));
+            cell(w, &t, r, c, role);
         }
         w.close("tr");
     }
