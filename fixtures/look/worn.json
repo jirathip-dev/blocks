@@ -18,7 +18,8 @@
     ],
     "chips": [
       "button",
-      "chip-label"
+      "chip-label",
+      "tint"
     ],
     "choice": [
       "button",

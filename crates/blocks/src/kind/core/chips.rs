@@ -30,6 +30,6 @@ pub(super) fn sample() -> Vec<Block> {
         ..ChoiceOption::default()
     };
     vec![Block::Chips(Box::new(
-        Choice::new(vec![chip("low"), chip("high")]).name("effort").id("effort"),
+        Choice::new(vec![chip("low"), chip("high")]).name("effort").id("effort").selected(vec!["high".to_owned()]),
     ))]
 }

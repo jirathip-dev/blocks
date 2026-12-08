@@ -1859,6 +1859,9 @@
           "value": "high"
         }
       ],
+      "selected": [
+        "high"
+      ],
       "type": "chips"
     }
   },
@@ -8768,6 +8771,9 @@
               "label": "high",
               "value": "high"
             }
+          ],
+          "selected": [
+            "high"
           ],
           "type": "chips"
         },
