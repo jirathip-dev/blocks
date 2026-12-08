@@ -6,6 +6,24 @@ import SwiftUI
 import XCTest
 
 extension RenderTests {
+    func testASplitScreenDrawsItsSidebarAsAPlainScreenDoesInTheRailAt1440AndTheTabBarAt390() throws {
+        let split = try fixture("screen-rail")
+        guard case .screen(var plain) = split else { return XCTFail("not a screen") }
+        plain.blocks = plain.blocks?.map { b in
+            guard case .section(var s) = b else { return b }
+            s.side = nil
+            return .section(s)
+        }
+        let blue = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in a > 200 && r < 60 && (90...130).contains(g) && b > 210 }
+        let drawn = { (b: Block, width: CGFloat, columns: ClosedRange<Double>) in
+            try self.pixels(BlocksView(b, source: .core), width: width, columns: columns, blue)
+        }
+        let rail = 0...(64.0 / 1440)
+        XCTAssertGreaterThanOrEqual(try drawn(split, 1440, rail), 24 * 24, "the image icon in the rail")
+        XCTAssertEqual(try drawn(split, 1440, rail), try drawn(.screen(plain), 1440, rail), "the rail at 1440")
+        XCTAssertEqual(try drawn(split, 390, 0...1), try drawn(.screen(plain), 390, 0...1), "the tab bar at 390")
+    }
+
     func testASidebarDrawsAnImageIconAndAGlyphIconInTheRailAt1440AndInTheTabBarAt390() throws {
         let side = try fixture("sidebar")
         guard case .sidebar(let sample) = side else { return XCTFail("not a sidebar") }

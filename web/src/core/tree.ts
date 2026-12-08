@@ -15,12 +15,15 @@ const str = (b: Blk, k: string) => (typeof b[k] === "string" && b[k] !== "" ? St
 
 const aside = (x: Blk) => x["type"] === "section" && x["side"] === true;
 
-/// A screen's main and side blocks when its side sections split it in two columns, each in source order, as the crate's `tree::columns`.
-export function columns(b: Blk): [Blk[], Blk[]] | null {
+/// A screen's sidebars, kept out of both columns, then its main and side blocks when its side sections split it in two, each in source order, as the crate's `tree::columns`.
+export function columns(b: Blk): [Blk[], Blk[], Blk[]] | null {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
   const side = all.filter(aside);
-  return side.length && side.length < all.length ? [all.filter((x) => !aside(x)), side] : null;
+  const rest = all.filter((x) => !aside(x));
+  const rail = (x: Blk) => x["type"] === "sidebar";
+  const main = rest.filter((x) => !rail(x));
+  return side.length && main.length ? [rest.filter(rail), main, side] : null;
 }
 
 function under(b: Blk, drawn: TreeDrawn): unknown[] {

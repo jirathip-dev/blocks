@@ -340,14 +340,22 @@ fn field(f: &Value, types: &[&str], hide: &BTreeSet<String>) -> FieldNode {
     }
 }
 
-pub(crate) fn columns(v: &Value) -> Option<(Vec<&Value>, Vec<&Value>)> {
+pub(crate) struct Columns<'a> {
+    pub(crate) rails: Vec<&'a Value>,
+    pub(crate) main: Vec<&'a Value>,
+    pub(crate) side: Vec<&'a Value>,
+}
+
+pub(crate) fn columns(v: &Value) -> Option<Columns<'_>> {
     if text_of(v, "type") != Some("screen") || v.get("focus") == Some(&Value::Bool(true)) {
         return None;
     }
     let all = v.get("blocks")?.as_array()?;
     let aside = |b: &&Value| text_of(b, "type") == Some("section") && b.get("side") == Some(&Value::Bool(true));
-    let (side, main): (Vec<&Value>, Vec<&Value>) = all.iter().partition(aside);
-    (!side.is_empty() && !main.is_empty()).then_some((main, side))
+    let (side, rest): (Vec<&Value>, Vec<&Value>) = all.iter().partition(aside);
+    let (rails, main): (Vec<&Value>, Vec<&Value>) =
+        rest.into_iter().partition(|b| text_of(b, "type") == Some("sidebar"));
+    (!side.is_empty() && !main.is_empty()).then_some(Columns { rails, main, side })
 }
 
 fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<String>) -> Node {
@@ -370,7 +378,7 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
     let under: Vec<&Value> = match (drawn, v.as_object()) {
         (Drawn::Native, Some(_)) if shut(v) => vec![],
         (Drawn::Native, Some(o)) => {
-            columns(v).map_or_else(|| children(o).collect(), |(m, s)| m.into_iter().chain(s).collect())
+            columns(v).map_or_else(|| children(o).collect(), |c| [c.rails, c.main, c.side].concat())
         }
         (Drawn::Fallback, _) => v
             .get("blocks")

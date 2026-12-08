@@ -5479,6 +5479,122 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-rail.json",
+    "screen": {
+      "blocks": [
+        {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "rail-nav",
+          "label": "main",
+          "type": "sidebar"
+        },
+        {
+          "blocks": [
+            {
+              "id": "rail-rows",
+              "rows": [
+                {
+                  "id": "rail-1",
+                  "title": "Sourdough loaf × 24",
+                  "type": "row"
+                },
+                {
+                  "id": "rail-2",
+                  "title": "Rye bread × 12",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "header": "Lines",
+          "id": "rail-lines",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "rail-stops",
+              "label": "stops left",
+              "type": "stat",
+              "value": 6
+            }
+          ],
+          "header": "Trip summary",
+          "id": "rail-trip",
+          "side": true,
+          "type": "section"
+        }
+      ],
+      "id": "rail",
+      "title": "Run 15 · Dock St",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-side.json",
     "screen": {
       "blocks": [
@@ -7596,15 +7712,15 @@
       {
         "at": [
           "/blocks/0/blocks/0",
-          "/blocks/4/blocks/1"
+          "/blocks/5/blocks/1"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/4/blocks/2",
-          "/blocks/40"
+          "/blocks/5/blocks/2",
+          "/blocks/41"
         ],
         "fault": "twice",
         "id": "say"
@@ -7612,16 +7728,16 @@
       {
         "action": "say",
         "at": [
-          "/blocks/4/blocks/2",
-          "/blocks/40"
+          "/blocks/5/blocks/2",
+          "/blocks/41"
         ],
         "block": "say",
         "fault": "act-twice"
       },
       {
         "at": [
-          "/blocks/5",
-          "/blocks/47"
+          "/blocks/6",
+          "/blocks/48"
         ],
         "fault": "twice",
         "id": "bar"
@@ -7629,7 +7745,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/48"
+          "/blocks/49"
         ],
         "fault": "twice",
         "id": "side"
@@ -7893,6 +8009,135 @@
           },
           "id": "side",
           "title": "Run 14 · Harbour Rd",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "brand": {
+                "href": "#home",
+                "icon": "◈",
+                "label": "Workspace"
+              },
+              "empty": "No pages yet",
+              "fallback": {
+                "title": "main"
+              },
+              "footer": [
+                {
+                  "href": "#settings",
+                  "icon": "⚙",
+                  "label": "Settings"
+                }
+              ],
+              "groups": [
+                {
+                  "links": [
+                    {
+                      "href": "#home",
+                      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                      "label": "Home"
+                    },
+                    {
+                      "badge": {
+                        "count": 12
+                      },
+                      "current": true,
+                      "href": "#inbox",
+                      "icon": "✉",
+                      "label": "Inbox"
+                    }
+                  ]
+                },
+                {
+                  "links": [
+                    {
+                      "children": [
+                        {
+                          "href": "#spring",
+                          "label": "Spring launch"
+                        },
+                        {
+                          "href": "#archive",
+                          "label": "Archive"
+                        }
+                      ],
+                      "icon": "◆",
+                      "label": "Projects",
+                      "open": true
+                    },
+                    {
+                      "badge": {
+                        "count": 3,
+                        "tone": "bad"
+                      },
+                      "href": "#alerts",
+                      "icon": "⚑",
+                      "label": "Alerts"
+                    }
+                  ],
+                  "title": "Work"
+                }
+              ],
+              "id": "rail-nav",
+              "label": "main",
+              "type": "sidebar"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "rail-rows",
+                  "rows": [
+                    {
+                      "id": "rail-1",
+                      "title": "Sourdough loaf × 24",
+                      "type": "row"
+                    },
+                    {
+                      "id": "rail-2",
+                      "title": "Rye bread × 12",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "fallback": {
+                "title": "Lines"
+              },
+              "header": "Lines",
+              "id": "rail-lines",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "stops left"
+                  },
+                  "id": "rail-stops",
+                  "label": "stops left",
+                  "type": "stat",
+                  "value": 6
+                }
+              ],
+              "fallback": {
+                "title": "Trip summary"
+              },
+              "header": "Trip summary",
+              "id": "rail-trip",
+              "side": true,
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "Run 15 · Dock St"
+          },
+          "id": "rail",
+          "title": "Run 15 · Dock St",
           "type": "screen"
         },
         {

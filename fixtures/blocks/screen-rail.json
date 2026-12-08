@@ -1,0 +1,111 @@
+{
+  "type": "screen",
+  "id": "rail",
+  "title": "Run 15 · Dock St",
+  "blocks": [
+    {
+      "type": "sidebar",
+      "id": "rail-nav",
+      "label": "main",
+      "brand": {
+        "label": "Workspace",
+        "href": "#home",
+        "icon": "◈"
+      },
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Home",
+              "href": "#home",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
+            },
+            {
+              "label": "Inbox",
+              "href": "#inbox",
+              "icon": "✉",
+              "current": true,
+              "badge": {
+                "count": 12
+              }
+            }
+          ]
+        },
+        {
+          "title": "Work",
+          "links": [
+            {
+              "label": "Projects",
+              "icon": "◆",
+              "open": true,
+              "children": [
+                {
+                  "label": "Spring launch",
+                  "href": "#spring"
+                },
+                {
+                  "label": "Archive",
+                  "href": "#archive"
+                }
+              ]
+            },
+            {
+              "label": "Alerts",
+              "href": "#alerts",
+              "icon": "⚑",
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              }
+            }
+          ]
+        }
+      ],
+      "footer": [
+        {
+          "label": "Settings",
+          "href": "#settings",
+          "icon": "⚙"
+        }
+      ],
+      "empty": "No pages yet"
+    },
+    {
+      "type": "section",
+      "id": "rail-lines",
+      "header": "Lines",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "rail-rows",
+          "rows": [
+            {
+              "type": "row",
+              "id": "rail-1",
+              "title": "Sourdough loaf × 24"
+            },
+            {
+              "type": "row",
+              "id": "rail-2",
+              "title": "Rye bread × 12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "rail-trip",
+      "header": "Trip summary",
+      "blocks": [
+        {
+          "type": "stat",
+          "id": "rail-stops",
+          "label": "stops left",
+          "value": 6
+        }
+      ],
+      "side": true
+    }
+  ]
+}

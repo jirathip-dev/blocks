@@ -342,7 +342,10 @@ function columns(b) {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
   const side = all.filter(aside);
-  return side.length && side.length < all.length ? [all.filter((x) => !aside(x)), side] : null;
+  const rest = all.filter((x) => !aside(x));
+  const rail = (x) => x["type"] === "sidebar";
+  const main = rest.filter((x) => !rail(x));
+  return side.length && main.length ? [rest.filter(rail), main, side] : null;
 }
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];

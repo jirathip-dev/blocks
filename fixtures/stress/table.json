@@ -35,6 +35,7 @@
   "run": { "long": ["command", "dir"], "why": "one command: nothing to empty or repeat" },
   "scene": { "long": ["label", "title"], "empty": "lanes", "many": "lanes" },
   "screen": { "long": ["title", "markdown"], "empty": "blocks", "many": "blocks" },
+  "screen-rail": { "long": ["title", "markdown"], "empty": "blocks", "why": "a screen holds one sidebar: repeated, every copy sits in the one rail and tab bar" },
   "secret": { "long": ["label"], "why": "one secret field: no rows to empty or repeat" },
   "section": { "long": ["header", "markdown"], "empty": "blocks", "many": "blocks" },
   "sheet": { "long": ["title", "markdown"], "empty": "blocks", "many": "blocks" },

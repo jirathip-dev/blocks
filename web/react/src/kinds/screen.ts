@@ -25,12 +25,13 @@ export function screen({ b, hooks }: V<Screen>) {
       `${cls} split`,
       attrs,
       head,
+      ...kids(split[0]),
       h(
         "div",
         "scr-cols",
         null,
-        h("div", "scr-main", { "data-kids": "" }, ...kids(split[0])),
-        h("aside", "scr-side", { "aria-label": split[1].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids(split[1])),
+        h("div", "scr-main", { "data-kids": "" }, ...kids(split[1])),
+        h("aside", "scr-side", { "aria-label": split[2].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids(split[2])),
       ),
     );
   if (!b.focus) return h("div", cls, attrs, head, ...kids(bs));

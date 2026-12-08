@@ -4178,12 +4178,13 @@ function screen({ b, hooks: hooks4 }) {
       `${cls} split`,
       attrs,
       head4,
+      ...kids2(split[0]),
       h(
         "div",
         "scr-cols",
         null,
-        h("div", "scr-main", { "data-kids": "" }, ...kids2(split[0])),
-        h("aside", "scr-side", { "aria-label": split[1].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids2(split[1]))
+        h("div", "scr-main", { "data-kids": "" }, ...kids2(split[1])),
+        h("aside", "scr-side", { "aria-label": split[2].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids2(split[2]))
       )
     );
   if (!b.focus) return h("div", cls, attrs, head4, ...kids2(bs));

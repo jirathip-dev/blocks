@@ -24,7 +24,7 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   const bar = b.title || b.back || b.actions?.length ? [head] : [];
   const split = columns(b);
   if (split) {
-    const [mains, side] = split;
+    const [rails, mains, side] = split;
     const main = el("div", "scr-main");
     main.dataset["kids"] = "";
     main.append(...kids(mains, c));
@@ -34,7 +34,7 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
     const cols = el("div", "scr-cols");
     cols.append(main, col);
     s.classList.add("split");
-    s.append(...bar, cols);
+    s.append(...bar, ...kids(rails, c), cols);
     return s;
   }
   s.append(...bar, ...kids(b.blocks, c));

@@ -1,0 +1,76 @@
+{
+  "kind": "screen",
+  "id": "rail",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Run 15 · Dock St",
+  "children": [
+    {
+      "kind": "sidebar",
+      "id": "rail-nav",
+      "variant": null,
+      "drawn": "native",
+      "role": "navigation",
+      "name": "main",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "rail-lines",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Lines",
+      "children": [
+        {
+          "kind": "list",
+          "id": "rail-rows",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "rail-rows",
+          "children": [
+            {
+              "kind": "row",
+              "id": "rail-1",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Sourdough loaf × 24",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "rail-2",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Rye bread × 12",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "rail-trip",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Trip summary",
+      "children": [
+        {
+          "kind": "stat",
+          "id": "rail-stops",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "stops left",
+          "children": []
+        }
+      ]
+    }
+  ]
+}
