@@ -20,6 +20,9 @@ pub mod wire;
 #[cfg(feature = "schema")]
 pub mod codegen;
 
+#[cfg(feature = "testing")]
+pub mod testing;
+
 pub use built::{Built, Fault};
 pub use diff::diff;
 pub use kind::*;

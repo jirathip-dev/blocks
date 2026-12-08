@@ -13,6 +13,7 @@ const BAD: &str = "fixtures/guard/bad";
 const FIXED: &str = "fixtures/guard/fixed";
 const EVALS: &str = "fixtures/skill/evals";
 const BIN: &str = "crates/blocks-cli/src/gen/skill.rs";
+const TEST: &str = "crates/blocks/tests/guard/testing.rs";
 
 const HEAD: &str = "---\nname: blocks\ndescription: Build a blocks screen as data: the kinds and their fields, the guard's rules, and \
 example screens that pass them. Use it when writing or changing a screen.\n---\n\n# blocks\n\n\
@@ -29,6 +30,7 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     let mut out = kinds(s)?;
     out.push(("rules.md".into(), rules(root)?));
     out.extend(examples(root)?);
+    out.push(("testing.md".into(), testing(root)?));
     for name in ["evals.json", "README.md"] {
         let text = std::fs::read_to_string(root.join(EVALS).join(name))?;
         out.push((format!("evals/{name}"), text));
@@ -72,7 +74,7 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
         }
         out.push((format!("kinds/{kind}.md"), page));
     }
-    index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n");
+    index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n");
     out.insert(0, ("SKILL.md".into(), index));
     Ok(out)
 }
@@ -126,6 +128,18 @@ fn rules(root: &Path) -> std::io::Result<String> {
         none.join(", ")
     ));
     Ok(out)
+}
+
+fn testing(root: &Path) -> std::io::Result<String> {
+    let test = std::fs::read_to_string(root.join(TEST))?;
+    Ok(format!(
+        "# Testing a screen in Rust\n\n\
+         List `blocks` under `[dev-dependencies]` with `features = [\"testing\"]`; the feature is off in \
+         normal and wasm builds and adds no dependency. `tree(&screen)` reads a screen as web's `tree.ts` does: `has(id)` \
+         then `kind`, `value`, `role` and `named`, and `gate(app_kinds)` fails listing every guard finding. \
+         `answer(&answer)` holds an app's answer to `ops` and `toast`. Each failure names the block's id and what it found.\n\n\
+         ```rust\n{test}```\n"
+    ))
 }
 
 fn half(root: &Path, dir: &str, id: &str) -> std::io::Result<String> {
