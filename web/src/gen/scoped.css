@@ -721,8 +721,9 @@ dialog.md.alert{width:min(var(--md-alert),calc(100% - 2 * var(--s4)));transform:
 dialog.md.dlg,dialog.md.tool{left:0;right:0;top:auto;bottom:0;width:auto;height:auto;min-width:0;min-height:0;max-height:calc(100% - 2 * var(--hit));transform:translateY(var(--sy,0px));border-width:1px 0 0;border-radius:var(--radius) var(--radius) 0 0}
 dialog.md.full{top:0;max-height:none;border-top:0}
 .md.dlg .mdh,.md.tool .mdh{cursor:default}
-.mdk{display:flex;justify-content:center;align-items:center;height:calc(var(--hit) / 2);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mdk{display:flex;justify-content:center;align-items:center;height:var(--hit);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mdk::before{content:"";width:var(--md-grip);height:var(--md-bar);border-radius:var(--ring);background:var(--edge)}
+.mdh .mdx{min-width:var(--hit);height:var(--hit)}
 .mdg,.mdz,.mde,.mdh .mdn,.mdp{display:none}
 dialog.md.alert{width:min(var(--md-alert-phone),calc(100% - 2 * var(--s4)))}
 }
