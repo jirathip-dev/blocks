@@ -52,6 +52,9 @@ run v3.2 3.2.0 3.2.0 || fail "a public project's v3.2 failed"
 test "$(head -1 "$t/calls")" = "npm publish --access public --provenance" || fail "a public project published: $(cat "$t/calls" 2>/dev/null)"
 vis=
 run v2.10 2.10.0 2.10.0 || fail "v2.10 is 2.10.0"
+run "--check v3.0.1" 3.0.1 3.0.1 || fail "v3.0.1 is 3.0.1"
+if run "--check v3.0.1" 3.0.0 3.0.0; then fail "a 3.0.0 passed v3.0.1"; fi
+grep -qx 'publish: v3.0.1 needs version 3.0.1; Cargo.toml has 3.0.0, package.json has 3.0.0' "$t/err.log" || fail "patch mismatch line"
 printf '3.2.0\n' > "$t/npm-has"
 printf '{"name":"blocks","vers":"3.1.0"}\n{"name":"blocks","vers":"3.2.0"}\n' > "$t/crate-blocks"
 printf '{"name":"blocks-cli","vers":"3.1.0"}\n' > "$t/crate-blocks-cli"

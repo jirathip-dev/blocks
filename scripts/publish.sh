@@ -6,14 +6,15 @@ tag=${1:-}
 cargo_v=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)
 npm_v=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)
 if [ -z "$tag" ]; then
-  [ -n "$check" ] || { echo "usage: publish.sh [--check] [v<S>.<n>]" >&2; exit 2; }
+  [ -n "$check" ] || { echo "usage: publish.sh [--check] [v<S>.<n>[.<p>]]" >&2; exit 2; }
   [ -n "$cargo_v" ] && [ "$cargo_v" = "$npm_v" ] || { echo "publish: Cargo.toml has ${cargo_v:-no version}, package.json has ${npm_v:-no version}: one version everywhere" >&2; exit 1; }
   echo "publish: Cargo.toml and package.json carry $cargo_v"
   exit 0
 fi
 case $tag in
+v[0-9]*.[0-9]*.[0-9]*) want=${tag#v} ;;
 v[0-9]*.[0-9]*) want=${tag#v}.0 ;;
-*) echo "publish: $tag is no v<S>.<n> tag" >&2; exit 2 ;;
+*) echo "publish: $tag is no v<S>.<n>[.<p>] tag" >&2; exit 2 ;;
 esac
 if [ "$cargo_v" != "$want" ] || [ "$npm_v" != "$want" ]; then
   echo "publish: $tag needs version $want; Cargo.toml has ${cargo_v:-no version}, package.json has ${npm_v:-no version}" >&2
