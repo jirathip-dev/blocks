@@ -31,6 +31,7 @@ public struct CellEdit: Equatable, Sendable {
             case .string(let s): .string(s)
             case .label(let l): Column.plain(l.text).map(JSONValue.string) ?? .null
             case .list(let ns): .array(ns.map(JSONValue.number))
+            case .bool(let b): .bool(b)
             }
         return .object(["row": .string(row), "column": .string(column), "value": v])
     }
@@ -98,6 +99,7 @@ extension Column {
         case .string(let s) where kind == .date: date(s, thai: thai)
         case .string(let s): s
         case .list(let ns): ns.map(number).joined(separator: ", ")
+        case .bool(let b): b ? "yes" : "no"
         }
     }
 
@@ -115,7 +117,7 @@ extension Column {
         return "\(p[2]) \(names[p[1] - 1]) \(p[0] + (be ? 543 : 0))"
     }
 
-    /// The cell a typed text gives, as the crate's `Column::parse`; nil when the column can't take it.
+    /// The cell a typed text or a tick gives, as the crate's `Column::parse`; nil when the column can't take it.
     public func parse(_ text: String) -> Cell? {
         switch kind {
         case .number, .money:
@@ -126,6 +128,9 @@ extension Column {
             let t = text.trimmingCharacters(in: .whitespaces)
             return t.wholeMatch(of: /[0-9]{4}-[0-9]{2}-[0-9]{2}/) != nil ? .string(t) : nil
         case .text: return .string(text)
+        case .check:
+            let t = text.trimmingCharacters(in: .whitespaces)
+            return t == "true" ? .bool(true) : t == "false" ? .bool(false) : nil
         default: return nil
         }
     }
@@ -136,9 +141,9 @@ extension Table {
     private func head(_ id: String) -> Bool { row(id)?.group == true }
     private func column(_ id: String) -> Column? { columns.first { $0.id == id } }
 
-    /// Whether a column's cells are typed into: `edit`, not worked out by `calc`, and a kind a text can give.
+    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
     public func editable(_ c: Column) -> Bool {
-        c.edit == true && calc?[c.id] == nil && [.text, .number, .money, .date].contains(c.kind)
+        c.edit == true && calc?[c.id] == nil && [.text, .number, .money, .date, .check].contains(c.kind)
     }
 
     /// A row's name: its first column's cell as drawn, else its id.
@@ -160,6 +165,7 @@ extension Table {
                 case .string(let s): .string(s)
                 case .label(let l): Column.plain(l.text).map(Lit.string) ?? .null
                 case .list: .null
+                case .bool(let b): .bool(b)
                 }
             }
             switch e.eval(state) {

@@ -1,0 +1,35 @@
+{
+  "columns": [
+    {
+      "id": "doc",
+      "kind": "text",
+      "label": "Document"
+    },
+    {
+      "edit": true,
+      "id": "rigger",
+      "kind": "check",
+      "label": "Rigger ×1"
+    },
+    {
+      "edit": true,
+      "id": "welder",
+      "kind": "check",
+      "label": "Welder ×2"
+    },
+    {
+      "edit": true,
+      "id": "lead",
+      "kind": "check",
+      "label": "Site lead ×1"
+    }
+  ],
+  "edit": {
+    "action": "set-need",
+    "name": "cell"
+  },
+  "id": "requirements",
+  "rows": [],
+  "title": "Requirements",
+  "type": "table"
+}

@@ -463,7 +463,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "ChoiceDefault", input: "", line: "{until: string, value: string, label?: string}", names: &[] },
     Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, confirm?: Confirm, src?: string, tap?: Tap, values?: {}}", names: &["Confirm", "Tap"] },
     Part { name: "Column", input: "", line: "{id: string, kind: ColumnKind, label: string, align?: \"start\"|\"end\", currency?: string, digits?: number, edit?: bool, era?: \"ce\"|\"be\", hide?: bool, max?: number, phone?: PhonePart, sort?: bool, tone?: Tone, total?: \"sum\"|\"avg\"|\"count\", unit?: string, width?: number}", names: &["ColumnKind", "PhonePart", "Tone"] },
-    Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"", names: &[] },
+    Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"|\"check\"", names: &[] },
     Part { name: "ComposerChip", input: "", line: "{all: string[], name: string, cur?: string}", names: &[] },
     Part { name: "Confirm", input: "", line: "{title: string, destructive?: bool, message?: string, ok?: string}", names: &[] },
     Part { name: "DiffStatus", input: "", line: "\"modified\"|\"added\"|\"deleted\"|\"renamed\"|\"binary\"", names: &[] },

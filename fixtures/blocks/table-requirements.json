@@ -1,0 +1,71 @@
+{
+  "type": "table",
+  "id": "requirements",
+  "title": "Requirements",
+  "columns": [
+    {
+      "id": "doc",
+      "label": "Document",
+      "kind": "text"
+    },
+    {
+      "id": "rigger",
+      "label": "Rigger ×1",
+      "kind": "check",
+      "edit": true
+    },
+    {
+      "id": "welder",
+      "label": "Welder ×2",
+      "kind": "check",
+      "edit": true
+    },
+    {
+      "id": "lead",
+      "label": "Site lead ×1",
+      "kind": "check",
+      "edit": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "id",
+      "cells": {
+        "doc": "National ID",
+        "lead": true,
+        "rigger": true,
+        "welder": true
+      }
+    },
+    {
+      "id": "med",
+      "cells": {
+        "doc": "Medical check",
+        "lead": true,
+        "rigger": true,
+        "welder": false
+      }
+    },
+    {
+      "id": "height",
+      "cells": {
+        "doc": "Work at height card",
+        "rigger": true,
+        "welder": false
+      }
+    },
+    {
+      "id": "weld",
+      "cells": {
+        "doc": "Welding licence",
+        "lead": false,
+        "rigger": false,
+        "welder": true
+      }
+    }
+  ],
+  "edit": {
+    "action": "set-need",
+    "name": "cell"
+  }
+}

@@ -177,13 +177,11 @@ export function zoomed(el: HTMLElement, keep: Record<string, unknown>, o: { min:
 /// What a view hands the driver for one typed cell: the input holds the text, `show` draws each phase, `left` the key it was left by.
 export type Typed<B, G, C> = Omit<Grabbed<B, G, string, C>, "reach" | "show"> & { show: (p: Phase<C>["at"], c: C | null) => void; left: (key: string) => void };
 
-/// Runs one cell's edit on its input, as `gestured` does a drag: typing previews, Enter, Tab or leaving sends once, Escape puts it back.
-export function edited<B extends Block, G, C>(input: HTMLInputElement, c: Driven, o: Typed<B, G, C>): void {
+function sends<B extends Block, G, C>(el: HTMLElement | undefined, c: Driven, o: Omit<Typed<B, G, C>, "left">) {
   const start = o.rules.word(o.block, o.grab) ? o.rules.start(o.block, o.grab) : null;
-  if (start === null) return;
+  if (start === null) return null;
   const k = key(o.block, o.item);
   let p: Phase<C> = { at: "idle" };
-  let gone = false;
   const go = (e: Event<C>) => {
     const [next, fx] = step(p, e, start);
     p = next;
@@ -193,19 +191,37 @@ export function edited<B extends Block, G, C>(input: HTMLInputElement, c: Driven
     const h: Held = { start, c: fx.send, back };
     c.held?.set(k, h);
     say("sending");
-    void c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: fx.send } }, input).catch(() => false).then((ok) => {
+    void c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: fx.send } }, el).catch(() => false).then((ok) => {
       c.held?.delete(k);
       h.back(ok);
       say(ok ? o.rules.says(o.block, o.grab, fx.send) : "not changed");
     });
   };
+  return { go, idle: () => p.at === "idle" };
+}
+
+/// Sets one cell at once to what `reach` gives, as a typed cell's Enter does: a tick box's click or Space.
+export function ticked<B extends Block, G, C>(el: HTMLElement | undefined, c: Driven, o: Omit<Typed<B, G, C>, "left">, reach: string): void {
+  const m = sends(el, c, o);
+  if (!m) return;
+  m.go({ on: "press" });
+  m.go({ on: "move", c: o.rules.candidate(o.block, o.grab, reach) });
+  m.go({ on: "release" });
+}
+
+/// Runs one cell's edit on its input, as `gestured` does a drag: typing previews, Enter, Tab or leaving sends once, Escape puts it back.
+export function edited<B extends Block, G, C>(input: HTMLInputElement, c: Driven, o: Typed<B, G, C>): void {
+  const m = sends(input, c, o);
+  if (!m) return;
+  const { go } = m;
+  let gone = false;
   const leave = (e: Event<C>, how: string) => {
     if (gone) return;
     gone = true;
     go(e);
     o.left(how);
   };
-  input.addEventListener("focus", () => p.at === "idle" && (go({ on: "press" }), go({ on: "move", c: o.rules.candidate(o.block, o.grab, input.value) })));
+  input.addEventListener("focus", () => m.idle() && (go({ on: "press" }), go({ on: "move", c: o.rules.candidate(o.block, o.grab, input.value) })));
   input.addEventListener("input", () => go({ on: "move", c: o.rules.candidate(o.block, o.grab, input.value) }));
   input.addEventListener("blur", () => leave({ on: "release" }, "blur"));
   input.addEventListener("keydown", (e) => {

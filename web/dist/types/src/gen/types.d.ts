@@ -202,7 +202,7 @@ export type Card = {
     tone?: Tone | null;
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
-export type Cell = string | number | number[] | Label;
+export type Cell = string | number | number[] | Label | boolean;
 export type CellAlign = "auto" | "start" | "center" | "end";
 export type Chart = ({
     chart: "plot";
@@ -263,7 +263,7 @@ export type Column = {
     unit?: string | null;
     width?: number | null;
 };
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check";
 export type Composer = {
     action: string;
     acts?: Record<string, string> | null;

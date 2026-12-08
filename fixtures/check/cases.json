@@ -6164,6 +6164,82 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/table-requirements.json",
+    "screen": {
+      "columns": [
+        {
+          "id": "doc",
+          "kind": "text",
+          "label": "Document"
+        },
+        {
+          "edit": true,
+          "id": "rigger",
+          "kind": "check",
+          "label": "Rigger ×1"
+        },
+        {
+          "edit": true,
+          "id": "welder",
+          "kind": "check",
+          "label": "Welder ×2"
+        },
+        {
+          "edit": true,
+          "id": "lead",
+          "kind": "check",
+          "label": "Site lead ×1"
+        }
+      ],
+      "edit": {
+        "action": "set-need",
+        "name": "cell"
+      },
+      "id": "requirements",
+      "rows": [
+        {
+          "cells": {
+            "doc": "National ID",
+            "lead": true,
+            "rigger": true,
+            "welder": true
+          },
+          "id": "id"
+        },
+        {
+          "cells": {
+            "doc": "Medical check",
+            "lead": true,
+            "rigger": true,
+            "welder": false
+          },
+          "id": "med"
+        },
+        {
+          "cells": {
+            "doc": "Work at height card",
+            "rigger": true,
+            "welder": false
+          },
+          "id": "height"
+        },
+        {
+          "cells": {
+            "doc": "Welding licence",
+            "lead": false,
+            "rigger": false,
+            "welder": true
+          },
+          "id": "weld"
+        }
+      ],
+      "title": "Requirements",
+      "type": "table"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/table-trend.json",
     "screen": {
       "columns": [
@@ -10050,6 +10126,81 @@
             }
           ],
           "title": "Balances",
+          "type": "table"
+        },
+        {
+          "columns": [
+            {
+              "id": "doc",
+              "kind": "text",
+              "label": "Document"
+            },
+            {
+              "edit": true,
+              "id": "rigger",
+              "kind": "check",
+              "label": "Rigger ×1"
+            },
+            {
+              "edit": true,
+              "id": "welder",
+              "kind": "check",
+              "label": "Welder ×2"
+            },
+            {
+              "edit": true,
+              "id": "lead",
+              "kind": "check",
+              "label": "Site lead ×1"
+            }
+          ],
+          "edit": {
+            "action": "set-need",
+            "name": "cell"
+          },
+          "fallback": {
+            "subtitle": "4 rows",
+            "title": "Requirements"
+          },
+          "id": "requirements",
+          "rows": [
+            {
+              "cells": {
+                "doc": "National ID",
+                "lead": true,
+                "rigger": true,
+                "welder": true
+              },
+              "id": "id"
+            },
+            {
+              "cells": {
+                "doc": "Medical check",
+                "lead": true,
+                "rigger": true,
+                "welder": false
+              },
+              "id": "med"
+            },
+            {
+              "cells": {
+                "doc": "Work at height card",
+                "rigger": true,
+                "welder": false
+              },
+              "id": "height"
+            },
+            {
+              "cells": {
+                "doc": "Welding licence",
+                "lead": false,
+                "rigger": false,
+                "welder": true
+              },
+              "id": "weld"
+            }
+          ],
+          "title": "Requirements",
           "type": "table"
         },
         {

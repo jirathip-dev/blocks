@@ -371,3 +371,55 @@ test("on a phone a spark sits under the row's value with no label, or is hidden"
   strictEqual(await page.$eval("tr[data-id=cash] .k-spark", (t) => getComputedStyle(t).display), "none");
   await page.close();
 });
+
+const needs = JSON.parse(read("../../../fixtures/blocks/table-requirements.json"));
+
+test("a check cell is a named tick box: a click sends its cell edit, shown ticked while out; a refused one goes back with a red edge", async () => {
+  const { page } = await open({ block: needs });
+  const box = (row, col) => at(page, row, col).locator("input[type=checkbox]");
+  strictEqual(await box("med", "welder").getAttribute("aria-label"), "Welder ×2, Medical check");
+  deepStrictEqual([await box("med", "welder").isChecked(), await box("med", "rigger").isChecked()], [false, true]);
+  strictEqual(await box("height", "lead").isChecked(), false);
+  await page.evaluate(() => (window.hold = true));
+  await at(page, "med", "welder").click();
+  deepStrictEqual(await page.evaluate(() => window.sent), [{ action: "set-need", block: "requirements", values: { cell: { row: "med", column: "welder", value: true } } }]);
+  strictEqual(await at(page, "med", "welder").getAttribute("aria-busy"), "true");
+  strictEqual(await box("med", "welder").isChecked(), true);
+  await page.evaluate(() => window.done(false));
+  await page.waitForFunction(() => document.querySelector('tr[data-id="med"] > td[data-c="welder"]').classList.contains("no"));
+  strictEqual(await box("med", "welder").isChecked(), false);
+  await page.close();
+});
+
+test("Space on a check cell sends the opposite tick; a blank one sends a tick; typing a letter sends nothing", async () => {
+  const { page } = await open({ block: needs });
+  await at(page, "id", "rigger").focus();
+  await page.keyboard.press("x");
+  await page.keyboard.press("Space");
+  await at(page, "height", "lead").focus();
+  await page.keyboard.press("Enter");
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [
+    { row: "id", column: "rigger", value: false },
+    { row: "height", column: "lead", value: true },
+  ]);
+  await page.close();
+});
+
+test("check cells keep the row as short as a text row", async () => {
+  const { page } = await open({ block: needs });
+  const tall = () => page.$eval('tr[data-id="med"]', (r) => r.getBoundingClientRect().height);
+  const ticks = await tall();
+  const plain = { ...needs, columns: needs.columns.filter((c) => c.kind !== "check") };
+  await page.evaluate(boot, { type: "screen", id: "s", blocks: [plain] });
+  strictEqual(ticks, await tall());
+  await page.close();
+});
+
+test("on a phone a check cell's sheet field is a tick box that sends its own cell edit", async () => {
+  const { page } = await open({ block: needs, width: 390 });
+  await page.locator('tr[data-id="weld"] .tbo button').click();
+  const sheet = page.locator(".tbsh [role=dialog]");
+  await sheet.getByLabel("Welder ×2, Welding licence").click();
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [{ row: "weld", column: "welder", value: false }]);
+  await page.close();
+});

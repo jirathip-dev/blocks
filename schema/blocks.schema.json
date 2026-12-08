@@ -1358,9 +1358,12 @@
         },
         {
           "$ref": "#/$defs/Label"
+        },
+        {
+          "type": "boolean"
         }
       ],
-      "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, or a toned label; a missing cell is blank."
+      "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick; a missing cell is blank."
     },
     "CellAlign": {
       "anyOf": [
@@ -1794,7 +1797,8 @@
             "date",
             "tone",
             "bar",
-            "spark"
+            "spark",
+            "check"
           ],
           "type": "string"
         },

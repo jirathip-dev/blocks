@@ -37,6 +37,7 @@ export type Typed<B, G, C> = Omit<Grabbed<B, G, string, C>, "reach" | "show"> & 
     show: (p: Phase<C>["at"], c: C | null) => void;
     left: (key: string) => void;
 };
+export declare function ticked<B extends Block, G, C>(el: HTMLElement | undefined, c: Driven, o: Omit<Typed<B, G, C>, "left">, reach: string): void;
 export declare function edited<B extends Block, G, C>(input: HTMLInputElement, c: Driven, o: Typed<B, G, C>): void;
 export type Steered<B, G, R, C> = {
     rules: Rules<B, G, R, C>;

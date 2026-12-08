@@ -1,0 +1,71 @@
+{
+  "columns": [
+    {
+      "id": "doc",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "edit": true,
+      "id": "rigger",
+      "kind": "check",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "edit": true,
+      "id": "welder",
+      "kind": "check",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "edit": true,
+      "id": "lead",
+      "kind": "check",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "edit": {
+    "action": "set-need",
+    "name": "cell"
+  },
+  "id": "requirements",
+  "rows": [
+    {
+      "cells": {
+        "doc": "National ID",
+        "lead": true,
+        "rigger": true,
+        "welder": true
+      },
+      "id": "id"
+    },
+    {
+      "cells": {
+        "doc": "Medical check",
+        "lead": true,
+        "rigger": true,
+        "welder": false
+      },
+      "id": "med"
+    },
+    {
+      "cells": {
+        "doc": "Work at height card",
+        "rigger": true,
+        "welder": false
+      },
+      "id": "height"
+    },
+    {
+      "cells": {
+        "doc": "Welding licence",
+        "lead": false,
+        "rigger": false,
+        "welder": true
+      },
+      "id": "weld"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

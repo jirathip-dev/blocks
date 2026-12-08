@@ -67,3 +67,14 @@ fn load_more_sends_the_cursor() {
     let want = ("ot".into(), "ot-more".into(), json!({"cursor": "c:2397"}));
     assert_eq!(sent(&events), [want]);
 }
+
+#[test]
+fn a_check_cells_tick_box_sends_the_opposite_tick_as_a_cell_edit() {
+    let mut r = run(fixture("table-requirements.json"));
+    let events = r.press("Welder ×2, Medical check");
+    let cell = json!({"cell": {"row": "med", "column": "welder", "value": true}});
+    assert_eq!(sent(&events), [("requirements".into(), "set-need".into(), cell)]);
+    let events = r.press("Rigger ×1, Medical check");
+    let cell = json!({"cell": {"row": "med", "column": "rigger", "value": false}});
+    assert_eq!(sent(&events), [("requirements".into(), "set-need".into(), cell)]);
+}

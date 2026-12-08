@@ -335,7 +335,9 @@ fn item(b: &Table, d: &Shown<'_>, r: &TableRow, st: &mut St, ui: &mut Ui, cx: &m
     }
     for c in &d.cols {
         let grab = GridGrab::Cell { row: r.id.clone(), column: c.id.clone() };
-        if b.edit.is_some() && b.word(&grab).is_some() {
+        if b.edit.is_some() && b.word(&grab).is_some() && c.kind == ColumnKind::Check {
+            ticked(b, r, c, &grab, ui, cx);
+        } else if b.edit.is_some() && b.word(&grab).is_some() {
             typed(b, r, c, &grab, st, ui, cx);
         } else {
             tapped(ui, cx, tap, |ui, cx| aligned(ui, c, |ui| cell(b, c, r.cells.get(&c.id), ui, cx)));
@@ -365,6 +367,11 @@ fn cell(b: &Table, c: &Column, v: Option<&Cell>, ui: &mut Ui, cx: &Cx<'_>) {
     match v {
         Cell::Label(l) => {
             bidi::label(ui, RichText::new(text).color(look.tone(ui, l.tone.as_ref())));
+        }
+        Cell::Bool(on) if c.kind == ColumnKind::Check => {
+            let (mut on, now) = (*on, *on);
+            let r = ui.add_enabled(false, Checkbox::without_text(&mut on));
+            r.widget_info(|| WidgetInfo::selected(egui::Role::CheckBox, false, now, &c.label));
         }
         Cell::Points(ps) if c.kind == ColumnKind::Spark && !ps.is_empty() => {
             let points: Vec<f64> = ps.iter().filter_map(serde_json::Number::as_f64).collect();
@@ -398,6 +405,17 @@ fn spark(points: &[f64], ui: &mut Ui, color: egui::Color32) {
         })
         .collect();
     painter.add(Shape::line(line, Stroke::new(1.5, color)));
+}
+
+fn ticked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let mut on = r.cells.get(&c.id) == Some(&Cell::Bool(true));
+    let name = format!("{}, {}", c.label, b.name(r));
+    let flipped = aligned(ui, c, |ui| tick(ui, cx, &mut on, false, &name));
+    let Some(edit) = b.edit.as_ref().filter(|_| flipped) else { return };
+    if let Some(change) = b.candidate(grab, &GridReach::Text(on.to_string())) {
+        let v = serde_json::to_value(&change).unwrap_or_default();
+        act::send(cx, &edit.action, Fields::from_iter([(edit.name.clone(), v)]));
+    }
 }
 
 fn typed(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {

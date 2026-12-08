@@ -42,7 +42,7 @@ export type Card = { badge?: Label | null; blocks?: Block[] | null; buttons?: Bl
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
-export type Cell = string | number | number[] | Label;
+export type Cell = string | number | number[] | Label | boolean;
 
 export type CellAlign = "auto" | "start" | "center" | "end";
 
@@ -64,7 +64,7 @@ export type ChoiceOption = { confirm?: Confirm | null; label: string; src?: stri
 
 export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; phone?: PhonePart | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check";
 
 export type Composer = { action: string; acts?: Record<string, string> | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 

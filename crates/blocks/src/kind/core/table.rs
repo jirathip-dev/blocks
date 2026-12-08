@@ -6,9 +6,12 @@ use serde_json::Number;
 
 use crate::expr::{eval, Expr, Lit};
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Block, Era, Fallback, Fit, Gesture, Label, Page, Shown, Tap, Tone};
+use crate::kind::{Era, Fallback, Fit, Gesture, Label, Page, Shown, Tap, Tone};
 
 listed! { 28: Table(Table) = "table" }
+
+mod sample;
+pub(super) use sample::sample;
 
 words!(ColumnKind {
     Text,
@@ -17,7 +20,8 @@ words!(ColumnKind {
     Date,
     Tone,
     Bar,
-    Spark
+    Spark,
+    Check
 });
 words!(Align { Start, End });
 words!(Total { Sum, Avg, Count });
@@ -31,7 +35,7 @@ words!(PhonePart {
 words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
 
-/// A table cell: text (an ISO date's too), a number, a spark column's numbers, or a toned label; a missing cell is blank.
+/// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(untagged)]
@@ -40,6 +44,7 @@ pub enum Cell {
     Number(Number),
     Points(Vec<Number>),
     Label(Label),
+    Bool(bool),
 }
 
 wire! {
@@ -232,6 +237,7 @@ impl Column {
                 let each = ps.iter().map(|n| self.number(n.as_f64().unwrap_or_default()));
                 each.collect::<Vec<_>>().join(", ")
             }
+            Cell::Bool(b) => (if *b { "yes" } else { "no" }).into(),
         }
     }
 
@@ -264,7 +270,7 @@ impl Column {
         }
     }
 
-    /// The cell a typed text gives: a number (commas allowed), an ISO date or text; none when the column can't take it.
+    /// The cell a typed text gives: a number (commas allowed), an ISO date, text or a check's `true`/`false`; none when the column can't take it.
     pub fn parse(&self, text: &str) -> Option<Cell> {
         match self.kind {
             ColumnKind::Number | ColumnKind::Money => {
@@ -277,6 +283,11 @@ impl Column {
             }
             ColumnKind::Date => iso(text.trim()).then(|| Cell::Text(text.trim().into())),
             ColumnKind::Text => Some(Cell::Text(text.into())),
+            ColumnKind::Check => match text.trim() {
+                "true" => Some(Cell::Bool(true)),
+                "false" => Some(Cell::Bool(false)),
+                _ => None,
+            },
             _ => None,
         }
     }
@@ -431,6 +442,7 @@ fn lit(c: &Cell) -> Lit {
             _ => Lit::Null,
         },
         Cell::Points(_) => Lit::Null,
+        Cell::Bool(b) => Lit::Bool(*b),
     }
 }
 
@@ -479,12 +491,12 @@ impl Table {
         self.columns.iter().find(|c| c.id == id)
     }
 
-    /// Whether a column's cells are typed into: `edit`, not worked out by `calc`, and a kind a text can give.
+    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
     pub fn editable(&self, c: &Column) -> bool {
         let worked = self.calc.as_ref().is_some_and(|m| m.contains_key(&c.id));
         let typed = matches!(
             c.kind,
-            ColumnKind::Text | ColumnKind::Number | ColumnKind::Money | ColumnKind::Date
+            ColumnKind::Text | ColumnKind::Number | ColumnKind::Money | ColumnKind::Date | ColumnKind::Check
         );
         c.edit == Some(true) && !worked && typed
     }
@@ -685,315 +697,6 @@ impl Rules for Table {
     }
 }
 
-fn invoice(id: &str, client: &str, status: Cell, due: Option<&str>, late: Option<u32>, amount: u32) -> TableRow {
-    let mut cells = std::collections::BTreeMap::from([
-        ("inv".to_string(), Cell::Text(id.into())),
-        ("client".into(), Cell::Text(client.into())),
-        ("status".into(), status),
-        ("amount".into(), Cell::Number(amount.into())),
-    ]);
-    cells.extend(due.map(|d| ("due".into(), Cell::Text(d.into()))));
-    cells.extend(late.map(|l| ("late".into(), Cell::Number(l.into()))));
-    TableRow {
-        id: id.into(),
-        cells,
-        tap: Some(Tap {
-            open: Some(format!("/invoice/{id}")),
-            ..Tap::default()
-        }),
-        ..TableRow::default()
-    }
-}
-
-fn col(id: &str, label: &str, kind: ColumnKind) -> Column {
-    Column {
-        id: id.into(),
-        label: label.into(),
-        kind,
-        ..Column::default()
-    }
-}
-
-fn columns() -> Vec<Column> {
-    vec![
-        Column {
-            phone: Some(PhonePart::Meta),
-            ..col("inv", "Invoice", ColumnKind::Text)
-        },
-        Column {
-            width: Some(18),
-            phone: Some(PhonePart::Title),
-            ..col("client", "Client", ColumnKind::Text)
-        },
-        col("status", "Status", ColumnKind::Tone),
-        Column {
-            era: Some(Era::Be),
-            ..col("due", "Due", ColumnKind::Date)
-        },
-        Column {
-            unit: Some("days".into()),
-            tone: Some(Tone::Warn),
-            max: Some(60.into()),
-            digits: Some(0),
-            ..col("late", "Overdue", ColumnKind::Bar)
-        },
-        Column {
-            currency: Some("THB".into()),
-            total: Some(Total::Sum),
-            ..col("amount", "Amount", ColumnKind::Money)
-        },
-    ]
-}
-
-fn markup() -> Vec<Column> {
-    let col = |id: &str, label: &str, kind: ColumnKind, edit: bool| Column {
-        id: id.into(),
-        label: label.into(),
-        kind,
-        edit: edit.then_some(true),
-        ..Column::default()
-    };
-    let money = |id: &str, label: &str, edit: bool| Column {
-        currency: Some("THB".into()),
-        total: (!edit).then_some(Total::Sum),
-        ..col(id, label, ColumnKind::Money, edit)
-    };
-    vec![
-        Column {
-            width: Some(22),
-            ..col("name", "Item", ColumnKind::Text, true)
-        },
-        Column {
-            digits: Some(0),
-            ..col("qty", "Qty", ColumnKind::Number, true)
-        },
-        Column {
-            phone: Some(PhonePart::Meta),
-            ..money("price", "Unit cost", true)
-        },
-        col("mult", "Mult", ColumnKind::Number, true),
-        money("cost", "Cost", false),
-        Column {
-            unit: Some("%".into()),
-            digits: Some(1),
-            ..col("margin", "Margin", ColumnKind::Number, true)
-        },
-        money("sell", "Price", false),
-        money("final", "Final", false),
-    ]
-}
-
-fn item(id: &str, name: &str, n: [f64; 5]) -> TableRow {
-    let [qty, price, mult, margin, fin] =
-        n.map(|v| Cell::Number(serde_json::from_str(&v.to_string()).unwrap_or(0.into())));
-    let cells = [
-        ("qty", qty),
-        ("price", price),
-        ("mult", mult),
-        ("margin", margin),
-        ("final", fin),
-    ];
-    let mut cells: std::collections::BTreeMap<String, Cell> = cells.map(|(k, v)| (k.to_string(), v)).into();
-    cells.insert("name".into(), Cell::Text(name.into()));
-    TableRow {
-        id: id.into(),
-        cells,
-        ..TableRow::default()
-    }
-}
-
-fn grid() -> Block {
-    let group = |id: &str, name: &str| TableRow {
-        id: id.into(),
-        cells: [("name".to_string(), Cell::Text(name.into()))].into(),
-        group: Some(true),
-        ..TableRow::default()
-    };
-    let get = |k: &str| Expr::Get(k.into());
-    let cost = Expr::Mul(Box::new([Expr::Mul(Box::new([get("qty"), get("price")])), get("mult")]));
-    let share = Expr::Div(Box::new([get("margin"), Expr::Lit(Lit::Num(100.into()))]));
-    let keep = Expr::Sub(Box::new([Expr::Lit(Lit::Num(1.into())), share]));
-    let sell = Expr::Div(Box::new([get("cost"), keep]));
-    let rows = vec![
-        group("g-pipe", "Pipework"),
-        item("p1", "Steel pipe 2in, sch 40", [40.0, 410.0, 1.05, 18.0, 21_000.0]),
-        item("p2", "Elbow 2in 90°", [24.0, 95.0, 1.05, 22.0, 3_100.0]),
-        group("g-valve", "Valves"),
-        item("v1", "Gate valve 3in", [4.0, 4_200.0, 1.1, 15.0, 21_800.0]),
-        item("v2", "Ball valve 2in", [6.0, 1_650.0, 1.1, 15.0, 12_800.0]),
-        group("g-lab", "Labour"),
-        item("l1", "Fitter, day", [6.0, 2_400.0, 1.0, 25.0, 19_200.0]),
-        TableRow {
-            fixed: Some(true),
-            ..item("l2", "Transport, by weight", [1.0, 5_600.0, 1.0, 0.0, 5_600.0])
-        },
-    ];
-    let gesture = |action: &str, name: &str| Gesture {
-        action: action.into(),
-        name: name.into(),
-        enabled: None,
-    };
-    let table = Table::new(markup(), rows)
-        .id("grid")
-        .title("Mark-up · K-12 tower")
-        .calc(
-            [("cost".to_string(), cost), ("sell".to_string(), sell)]
-                .into_iter()
-                .collect::<std::collections::BTreeMap<_, _>>(),
-        )
-        .edit(gesture("set-cell", "cell"))
-        .reorder(gesture("order", "rows"));
-    Block::Table(Box::new(table))
-}
-
-fn paged() -> Block {
-    let hours = Column {
-        total: Some(Total::Sum),
-        ..col("hours", "Hours", ColumnKind::Number)
-    };
-    let columns = vec![
-        col("req", "Request", ColumnKind::Text),
-        col("who", "Employee", ColumnKind::Text),
-        col("status", "Status", ColumnKind::Tone),
-        hours,
-    ];
-    let row = |id: &str, who: &str, status: &str, tone: Tone, hours: u32| TableRow {
-        id: id.into(),
-        cells: BTreeMap::from([
-            ("req".to_string(), Cell::Text(id.into())),
-            ("who".into(), Cell::Text(who.into())),
-            (
-                "status".into(),
-                Cell::Label(Label {
-                    text: status.into(),
-                    tone: Some(tone),
-                }),
-            ),
-            ("hours".into(), Cell::Number(hours.into())),
-        ]),
-        ..TableRow::default()
-    };
-    let rows = vec![
-        row("OT-2400", "Somchai P.", "pending", Tone::Warn, 2),
-        row("OT-2399", "Nattaya K.", "pending", Tone::Warn, 3),
-        row("OT-2398", "Arthit W.", "approved", Tone::Ok, 4),
-        row("OT-2397", "Wanida T.", "rejected", Tone::Bad, 2),
-    ];
-    let more = Page {
-        action: "ot-more".into(),
-        cursor: "c:2397".into(),
-    };
-    let table = Table::new(columns, rows).id("ot").title("OT requests").next(more);
-    Block::Table(Box::new(table))
-}
-
-fn table() -> Block {
-    let label = |text: &str, tone: Tone| {
-        Cell::Label(Label {
-            text: text.into(),
-            tone: Some(tone),
-        })
-    };
-    let rows = vec![
-        invoice(
-            "INV-0133",
-            "Orchard Lane Clinic",
-            label("overdue", Tone::Warn),
-            Some("2026-10-18"),
-            Some(32),
-            48_750,
-        ),
-        invoice(
-            "INV-0136",
-            "Bluepeak Logistics",
-            label("disputed", Tone::Bad),
-            Some("2026-11-05"),
-            Some(14),
-            31_500,
-        ),
-        invoice(
-            "INV-0138",
-            "Saffron & Salt",
-            label("sent", Tone::Done),
-            Some("2026-11-19"),
-            None,
-            18_000,
-        ),
-        invoice(
-            "INV-0139",
-            "Tidewater Bakery",
-            label("paid", Tone::Ok),
-            Some("2026-11-26"),
-            None,
-            15_000,
-        ),
-        invoice(
-            "INV-0143",
-            "Moss Hill School",
-            label("draft", Tone::Mute),
-            None,
-            None,
-            13_500,
-        ),
-    ];
-    let bulk = |action: &str, label: &str, bad: Option<bool>| BulkAction {
-        action: action.into(),
-        label: label.into(),
-        bad,
-    };
-    let select = TableSelect {
-        actions: vec![bulk("remind", "send reminder", None), bulk("void", "void", Some(true))],
-    };
-    let table = Table::new(columns(), rows)
-        .id("invoices")
-        .title("Invoices")
-        .sort(TableSort {
-            by: "due".into(),
-            dir: SortDir::Asc,
-        })
-        .empty("No invoices yet.")
-        .select(select)
-        .export(vec![ExportFormat::Csv, ExportFormat::Xlsx]);
-    Block::Table(Box::new(table))
-}
-
-fn trend() -> Block {
-    let columns = vec![
-        col("account", "Account", ColumnKind::Text),
-        Column {
-            currency: Some("THB".into()),
-            ..col("balance", "Balance", ColumnKind::Money)
-        },
-        Column {
-            tone: Some(Tone::Ok),
-            ..col("trend", "Last 6 months", ColumnKind::Spark)
-        },
-    ];
-    let row = |id: &str, name: &str, balance: u32, trend: &[u32]| {
-        let mut cells = BTreeMap::from([
-            ("account".to_string(), Cell::Text(name.into())),
-            ("balance".into(), Cell::Number(balance.into())),
-        ]);
-        let points = Cell::Points(trend.iter().map(|&v| v.into()).collect());
-        cells.extend((!trend.is_empty()).then(|| ("trend".to_string(), points)));
-        TableRow {
-            id: id.into(),
-            cells,
-            ..TableRow::default()
-        }
-    };
-    let rows = vec![
-        row("cash", "Cash at bank", 412_300, &[280, 310, 295, 350, 390, 412]),
-        row("ar", "Receivables", 126_750, &[160, 150, 171, 140, 131, 127]),
-        row("stock", "Inventory", 88_000, &[88, 88, 88, 88, 88, 88]),
-        row("loan", "Owner loan", 50_000, &[]),
-    ];
-    Block::Table(Box::new(Table::new(columns, rows).id("trend").title("Balances")))
-}
-
-pub(super) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged(), trend()]
-}
 
 impl Fit for Table {
     const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);

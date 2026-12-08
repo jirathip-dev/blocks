@@ -216,19 +216,53 @@ internal struct Typed: View {
     }
 
     private func release() {
-        guard var d = driven, let edit = table.edit else { return }
+        guard var d = driven else { return }
         driven = nil
         out.preview(nil)
-        guard case .send(let c)? = d.on(.release), case .cell(let e) = c else { return text = was }
-        out.sent(e, nil)
-        announce("Sending")
-        let a = BlockAction(action: edit.action, values: [edit.name: c.json])
-        Task { @MainActor in
-            var ok = true
-            if let acted { ok = await acted(a) } else { act(a) }
-            out.sent(e, ok)
-            if !ok { text = was }
-            announce(ok ? table.says(grab, c) : "Not changed")
+        guard case .send(let c)? = d.on(.release) else { return text = was }
+        if !sendCell(table, grab, c, out, act: act, acted: acted, back: { text = was }) { text = was }
+    }
+}
+
+@MainActor @discardableResult
+private func sendCell(
+    _ table: Blocks.Table, _ grab: GridGrab, _ c: GridChange, _ out: TypedOut, act: @escaping @MainActor (BlockAction) -> Void,
+    acted: (@MainActor (BlockAction) async -> Bool)?,
+    back: @escaping () -> Void
+) -> Bool {
+    guard let edit = table.edit, case .cell(let e) = c else { return false }
+    out.sent(e, nil)
+    announce("Sending")
+    let a = BlockAction(action: edit.action, values: [edit.name: c.json])
+    Task { @MainActor in
+        var ok = true
+        if let acted { ok = await acted(a) } else { act(a) }
+        out.sent(e, ok)
+        if !ok { back() }
+        announce(ok ? table.says(grab, c) : "Not changed")
+    }
+    return true
+}
+
+/// One check cell's tick box: a tap sends the opposite tick at once, as `Typed` sends on Return.
+internal struct Ticked: View {
+    @Environment(\.act) private var act
+    @Environment(\.acted) private var acted
+    internal let table: Blocks.Table
+    internal let row: String
+    internal let column: Column
+    internal let label: String
+    internal let on: Bool
+    internal let out: TypedOut
+
+    internal var body: some View {
+        TableTick(on: on, label: label) {
+            let grab = GridGrab.cell(row: row, column: column.id)
+            guard var d = Driven(table, grab) else { return }
+            d.on(.press)
+            d.reach(.text(on ? "false" : "true"))
+            guard case .send(let c)? = d.on(.release) else { return }
+            sendCell(table, grab, c, out, act: act, acted: acted, back: {})
         }
     }
 }
