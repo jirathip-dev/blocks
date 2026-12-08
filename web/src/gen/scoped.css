@@ -1206,6 +1206,7 @@ img.sdi{height:var(--icon);object-fit:contain}
 .txk{position:absolute;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;resize:none}
 .txo{margin-top:var(--s1);font-size:var(--fs-meta);color:var(--mute)}
 .txt{margin:var(--s1) 0}
+.txt:is(.ok,.done){color:var(--g)}.txt:is(.warn,.needs){color:var(--a)}.txt:is(.bad,.fail){color:var(--r)}.txt.info{color:var(--link)}.txt.working{color:var(--c)}.txt.accent{color:var(--l)}.txt:is(.mute,.idle){color:var(--mute)}
 .cb{position:relative}
 .cb>.cpy{position:absolute;top:0;right:0}
 .cb>pre{padding-right:calc(6ch + var(--s4))}

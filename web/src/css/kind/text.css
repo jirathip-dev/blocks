@@ -1,4 +1,5 @@
 .txt{margin:var(--s1) 0}
+.txt:is(.ok,.done){color:var(--g)}.txt:is(.warn,.needs){color:var(--a)}.txt:is(.bad,.fail){color:var(--r)}.txt.info{color:var(--link)}.txt.working{color:var(--c)}.txt.accent{color:var(--l)}.txt:is(.mute,.idle){color:var(--mute)}
 .cb{position:relative}
 .cb>.cpy{position:absolute;top:0;right:0}
 .cb>pre{padding-right:calc(6ch + var(--s4))}
