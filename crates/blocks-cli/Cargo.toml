@@ -13,7 +13,7 @@ readme = "README.md"
 include = ["src/**", "templates/**", "README.md", "LICENSE"]
 
 [dependencies]
-blocks = { path = "../blocks", version = "=3.0.1" }
+blocks = { path = "../blocks", version = "=3.1.0" }
 serde.workspace = true
 serde_json.workspace = true
 

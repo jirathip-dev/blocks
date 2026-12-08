@@ -1,6 +1,6 @@
 {
   "name": "@jirathip-dev/blocks",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "The framework-neutral blocks core (generated types, builders, check, the evaluator, tree tests, choose and the scheme CSS writer), its React adapter, and the HTML renderer and shell a page mounts",
   "keywords": [
     "ui",
