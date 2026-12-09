@@ -8322,6 +8322,21 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "lines": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "max": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       },

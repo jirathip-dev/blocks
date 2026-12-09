@@ -7,7 +7,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 
 | `type` | Rust | Holds | Role in the drawn tree |
 |---|---|---|---|
-| `text` | `TextField` | `value`, `placeholder`, `keyboard` | `textbox` |
+| `text` | `TextField` | `value`, `placeholder`, `keyboard`, `lines`, `max` | `textbox` |
 | `toggle` | `ToggleField` | `value` | `switch` |
 | `picker` | `PickerField` | `value`, `options`, `as` (`dropdown`, `segmented`) | `combobox`; `radiogroup` when segmented |
 | `secret` | `SecretField` | `placeholder`, `set` | `textbox` |
@@ -19,6 +19,15 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 
 Every type also has `name` (required), `label`, `doc`, `was`, `error`, `open`, `show`, `enabled` and `checks`.
 Any other `type` is kept whole and drawn as a one-line text input; the drawn tree records it as `plain`.
+
+A `text` field with `lines: N` is a box of several lines (fixture: `fixtures/fields/text-lines.json`): it opens `N`
+lines tall, grows with its text to twice that, then scrolls. Return adds a line and never submits the form; the value
+keeps its line breaks, as does a read-only box (`enabled` false). With `max` it takes no more than that many
+characters and counts them under the box (`12/500`). `placeholder`, `checks` and `enabled` work as on the one-line field.
+
+```rust
+TextField::new("summary").label("Summary").lines(4_u8).max(500_u32)
+```
 
 ```rust
 Form::new(vec![

@@ -1,0 +1,80 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Notes",
+          "lines": 3,
+          "max": 500,
+          "name": "notes-empty",
+          "type": "text"
+        },
+        {
+          "label": "Notes",
+          "lines": 3,
+          "max": 500,
+          "name": "notes",
+          "placeholder": "What happened today",
+          "type": "text",
+          "value": "Checked the pumps.\nValve 3 leaks."
+        },
+        {
+          "error": "Check this one",
+          "label": "Notes",
+          "lines": 3,
+          "max": 500,
+          "name": "notes-error",
+          "placeholder": "What happened today",
+          "type": "text",
+          "value": "Checked the pumps.\nValve 3 leaks."
+        },
+        {
+          "label": "Notes",
+          "lines": 3,
+          "max": 500,
+          "name": "notes-was",
+          "placeholder": "What happened today",
+          "type": "text",
+          "value": "Checked the pumps.\nValve 3 leaks.",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "label": "Notes",
+          "lines": 3,
+          "max": 500,
+          "name": "notes-doc",
+          "placeholder": "What happened today",
+          "type": "text",
+          "value": "Checked the pumps.\nValve 3 leaks."
+        },
+        {
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "lines": 3,
+          "max": 500,
+          "name": "notes-label",
+          "placeholder": "What happened today",
+          "type": "text",
+          "value": "Checked the pumps.\nValve 3 leaks."
+        }
+      ],
+      "id": "text-lines",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-text-lines",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

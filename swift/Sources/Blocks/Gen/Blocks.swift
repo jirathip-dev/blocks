@@ -4006,6 +4006,8 @@ public struct TextField: Codable, Equatable, Sendable {
     public var error: String?
     public var keyboard: Keyboard?
     public var label: String?
+    public var lines: UInt8?
+    public var max: UInt32?
     public var name: String
     public var open: Bool?
     public var placeholder: String?
@@ -4013,13 +4015,15 @@ public struct TextField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
         self.checks = checks
         self.doc = doc
         self.enabled = enabled
         self.error = error
         self.keyboard = keyboard
         self.label = label
+        self.lines = lines
+        self.max = max
         self.name = name
         self.open = open
         self.placeholder = placeholder

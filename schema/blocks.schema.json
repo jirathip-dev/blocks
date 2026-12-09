@@ -9934,7 +9934,7 @@
     },
     "TextField": {
       "additionalProperties": true,
-      "description": "A one-line text input.",
+      "description": "A text input: one line, or with `lines` a box of several where Return adds a line.",
       "properties": {
         "checks": {
           "items": {
@@ -9980,6 +9980,23 @@
         "label": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "lines": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
             "null"
           ]
         },

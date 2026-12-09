@@ -1542,6 +1542,8 @@ export type TextField = {
     error?: string | null;
     keyboard?: Keyboard | null;
     label?: string | null;
+    lines?: number | null;
+    max?: number | null;
     name: string;
     open?: boolean | null;
     placeholder?: string | null;

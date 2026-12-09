@@ -1,7 +1,7 @@
 import { ev, find, list, lit, own, read, rec, sound, start, type State, view } from "./core/eval.ts";
 
-const typed = (i: HTMLInputElement | HTMLSelectElement): string | number | boolean => {
-  if (i instanceof HTMLSelectElement) return i.value;
+const typed = (i: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string | number | boolean => {
+  if (!(i instanceof HTMLInputElement)) return i.value;
   if (i.type === "checkbox") return i.checked;
   return i.type === "range" ? Number(i.value) : i.value;
 };
@@ -26,7 +26,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     root.querySelectorAll<HTMLButtonElement>("button[data-act]").forEach((b) => (b.disabled = v.acts.has(b.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("td[data-act]").forEach((t) => t.toggleAttribute("aria-disabled", v.acts.has(t.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("[data-get]").forEach((e) => (e.textContent = v.values[e.dataset["get"] ?? ""] ?? ""));
-    root.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".fd input[name], .fd select[name]").forEach((i) => {
+    root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(".fd input[name], .fd select[name], .fd textarea[name]").forEach((i) => {
       const l = i.closest<HTMLElement>(".fd");
       if (!l) return;
       l.hidden = v.hidden.has(i.name);
@@ -38,7 +38,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
   };
   root.addEventListener("input", (e) => {
     const i = e.target;
-    if (!(i instanceof HTMLInputElement || i instanceof HTMLSelectElement) || !i.name) return;
+    if (!(i instanceof HTMLInputElement || i instanceof HTMLSelectElement || i instanceof HTMLTextAreaElement) || !i.name) return;
     edits[i.name] = typed(i);
     touched.add(i.name);
     sync();

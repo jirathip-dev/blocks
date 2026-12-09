@@ -23,6 +23,10 @@ input[type=checkbox]{width:var(--s4);height:var(--s4);accent-color:var(--l)}
 .fd>input[type=checkbox]:not([role]){order:-1}
 .fl{display:contents}
 .fn{display:none}
+.fd:has(>.ml){flex-wrap:wrap;padding-block:var(--s1)}
+.ml{flex:1 1 100%;display:flex;flex-direction:column;gap:var(--s1);min-width:0}
+.ml textarea{box-sizing:border-box;width:100%;resize:none;overflow-y:auto;font:inherit;font-size:var(--fs-input);line-height:1.4;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s1) var(--s2)}
+.ml .mc{align-self:flex-end;color:var(--mute);font-size:var(--fs-meta);font-variant-numeric:tabular-nums}
 .mnu{flex-direction:column;box-sizing:border-box;min-inline-size:calc(var(--hit) * 4);max-inline-size:min(calc(var(--hit) * 8),calc(100% - 2 * var(--s4)));max-block-size:calc(100% * .6);overflow:auto;margin:auto;padding:var(--s1) 0;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
 .mnu:popover-open{display:flex}
 @supports (position-area:block-end){.mnu{inset:auto;margin:var(--s1) 0;position-area:block-end span-inline-start;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}}

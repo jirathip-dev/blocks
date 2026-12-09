@@ -6,7 +6,7 @@ import { defaultPair } from "../../src/gen/schemes.ts";
 import { css as look } from "../../src/theme.ts";
 
 const web = fileURLToPath(new URL("../../", import.meta.url));
-const html = buildSync({ stdin: { contents: 'export { render } from "./src/render/block.ts"; export { plain } from "./src/theme.ts";', resolveDir: web, loader: "ts" }, bundle: true, format: "iife", globalName: "H", write: false }).outputFiles[0].text;
+const html = buildSync({ stdin: { contents: 'export { render } from "./src/render/block.ts"; export { behave } from "./src/behave.ts"; export { plain } from "./src/theme.ts";', resolveDir: web, loader: "ts" }, bundle: true, format: "iife", globalName: "H", write: false }).outputFiles[0].text;
 const css = readFileSync(new URL("../../dist/blocks.css", import.meta.url), "utf8");
 
 export const fixture = (name) => JSON.parse(readFileSync(new URL(`../../../fixtures/screens/${name}.json`, import.meta.url), "utf8"));

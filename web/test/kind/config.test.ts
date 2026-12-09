@@ -19,12 +19,12 @@ const settings = (more = {}) => ({
   ...more,
 });
 const rows = (e) => e.children.filter((x) => x.classList.contains("fd"));
-const ctl = (r) => r.querySelector("input, select");
+const ctl = (r) => r.querySelector("input, select, textarea");
 const later = () => new Promise((r) => setImmediate(r));
 
 test("each fixtures/fields form draws every field with its type's view, its words in the screen's language", () => {
   const at = new URL("../../../fixtures/fields/", import.meta.url);
-  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null] };
+  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], lines: [undefined, null] };
   for (const f of readdirSync(at).filter((n) => n.endsWith(".json"))) {
     const screen = JSON.parse(readFileSync(new URL(f, at), "utf8"));
     const form = screen.blocks[0];
@@ -41,7 +41,7 @@ test("each fixtures/fields form draws every field with its type's view, its word
         continue;
       }
       const name = x.type === "upload" ? part(r[i], "fu").dataset.field : ctl(r[i]).name;
-      deepStrictEqual([name, ctl(r[i]).type, ctl(r[i]).getAttribute("role")], [x.name, ...want[x.as ?? x.type]], `${f} ${x.name}`);
+      deepStrictEqual([name, ctl(r[i]).type, ctl(r[i]).getAttribute("role")], [x.name, ...want[x.as ?? (x.lines ? "lines" : x.type)]], `${f} ${x.name}`);
     }
   }
   const secret = { type: "form", id: "keys", fields: [{ type: "secret", name: "key" }, { type: "text", name: "who", was: "Ada" }] };

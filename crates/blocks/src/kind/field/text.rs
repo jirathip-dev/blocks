@@ -3,11 +3,13 @@ use crate::expr::Expr;
 use crate::kind::{Check, FieldValue, Keyboard};
 
 field! {
-    /// A one-line text input.
+    /// A text input: one line, or with `lines` a box of several where Return adds a line.
     pub struct TextField {
         value: Option<FieldValue>,
         placeholder: Option<String>,
         keyboard: Option<Keyboard>,
+        lines: Option<u8>,
+        max: Option<u32>,
     }
 }
 
@@ -24,6 +26,16 @@ impl TextField {
             .label("Name")
             .value(FieldValue::Text("Ada Lovelace".into()))
             .placeholder("Your name")
+    }
+
+    #[cfg(feature = "schema")]
+    pub(crate) fn sample_lines() -> Self {
+        TextField::new("notes")
+            .label("Notes")
+            .value(FieldValue::Text("Checked the pumps.\nValve 3 leaks.".into()))
+            .placeholder("What happened today")
+            .lines(3_u8)
+            .max(500_u32)
     }
 }
 
