@@ -11,7 +11,6 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 
 - [`screen`](kinds/screen.md): A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app.
 - [`modal`](kinds/modal.md): A box over a screen: a dialog dragged by its header, a fixed confirm or alert, or a tool window that resizes and folds to a pill.
-- [`sheet`](kinds/sheet.md): The modal kind under its older name, drawn the same way: write `modal` in a new screen.
 - [`section`](kinds/section.md): A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.
 - [`list`](kinds/list.md): A list of rows.
 - [`row`](kinds/row.md): One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
@@ -22,7 +21,6 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`secret`](kinds/secret.md): A secret's input: its value is never sent back.
 - [`run`](kinds/run.md): A command the owner approves to run.
 - [`button`](kinds/button.md): A button.
-- [`chips`](kinds/chips.md): The choice kind's chips under their older name: write `choice` with its `name`.
 - [`stat`](kinds/stat.md): Figures: a list of tiles, or one tile inline.
 - [`text`](kinds/text.md): Text: short markdown, a tree of parts, or a plain styled line.
 - [`images`](kinds/images.md): A strip of images.
@@ -33,11 +31,9 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`diagram`](kinds/diagram.md): A diagram from its source, with counts and its nodes.
 - [`composer`](kinds/composer.md): A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.
 - [`lines`](kinds/lines.md): Repeating rows of fields with add and remove, running totals and a balance check.
-- [`prose`](kinds/prose.md): The text kind's parts under their older name: write `text` with the same `parts`.
 - [`hero`](kinds/hero.md): A page's opening: a title, a line, a picture and its actions.
 - [`media`](kinds/media.md): A picture or a video of a known size.
 - [`nav`](kinds/nav.md): Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
-- [`sidebar`](kinds/sidebar.md): The nav kind's side nav under its older name: write `nav`.
 - [`island`](kinds/island.md): A client component the app hosts: its props in, its named events out.
 - [`table`](kinds/table.md): A data table: typed columns, rows by id, sort, filter, totals, row select and export.
 - [`steps`](kinds/steps.md): A stepper of named steps with its current one; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper).
@@ -48,9 +44,6 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`import`](kinds/import.md): A spreadsheet import the app's server reads: upload a file, check the column match and the row errors, confirm one action.
 - [`message`](kinds/message.md): One message of a conversation: who said it, what was said as blocks, and its attachments.
 - [`tool`](kinds/tool.md): One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.
-- [`boxplot`](kinds/boxplot.md): The chart kind's box plot under its older name: write `chart` with the word `box`.
-- [`heat`](kinds/heat.md): The chart kind's heat map under its older name: write `chart` with the word `heat`.
-- [`plot`](kinds/plot.md): The chart kind's plot under its older name: write `chart` with the word `plot`.
 - [`glance`](kinds/glance.md): What an island and a widget show of one thing: a head every form draws from, and each form's own part.
 - [`gauge`](kinds/gauge.md): One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.
 - [`terminal`](kinds/terminal.md): A live terminal: a grid of styled rows its source keeps, a cursor, and what is typed sent as one action.
@@ -62,3 +55,5 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - `evals/`: prompts and what a screen built for each must hold
 - `testing.md`: a Rust feature test of a screen and an answer
 - `extensions.md`: an app's and its packages' own kinds in one bundle
+- [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write
+- [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`

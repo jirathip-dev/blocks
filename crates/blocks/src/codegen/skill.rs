@@ -15,6 +15,8 @@ const EVALS: &str = "fixtures/skill/evals";
 const BIN: &str = "crates/blocks-cli/src/gen/skill.rs";
 const TEST: &str = "crates/blocks/tests/guard/testing.rs";
 const EXT: &str = "crates/blocks/tests/check/extensions.rs";
+const UPGRADE: [&str; 2] = ["upgrade.md", "upgrading-blocks.md"];
+const RETIRED: [&str; 7] = ["sheet", "chips", "boxplot", "heat", "plot", "prose", "sidebar"];
 
 const HEAD: &str = "---\nname: blocks\ndescription: Build a blocks screen as data: the kinds and their fields, the guard's rules, and \
 example screens that pass them. Use it when writing or changing a screen.\n---\n\n# blocks\n\n\
@@ -33,6 +35,12 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     out.extend(examples(root)?);
     out.push(("testing.md".into(), testing(root)?));
     out.push(("extensions.md".into(), extensions(root)?));
+    for name in UPGRADE {
+        out.push((
+            name.into(),
+            std::fs::read_to_string(root.join("docs/guard").join(name))?,
+        ));
+    }
     for name in ["evals.json", "README.md"] {
         let text = std::fs::read_to_string(root.join(EVALS).join(name))?;
         out.push((format!("evals/{name}"), text));
@@ -56,6 +64,9 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
     let (mut index, mut out) = (String::from(HEAD), vec![]);
     for (kind, case) in cases {
         let Case::Ref(n) = case else { continue };
+        if RETIRED.contains(kind) {
+            continue;
+        }
         let about = about(s, kind);
         index.push_str(&format!("- [`{kind}`](kinds/{kind}.md): {about}\n"));
         let mut page = format!(
@@ -76,7 +87,9 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
         }
         out.push((format!("kinds/{kind}.md"), page));
     }
-    index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n");
+    index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n\
+         - [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write\n\
+         - [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`\n");
     out.insert(0, ("SKILL.md".into(), index));
     Ok(out)
 }

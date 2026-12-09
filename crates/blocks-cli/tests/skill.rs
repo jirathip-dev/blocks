@@ -58,7 +58,46 @@ fn skill_to_on_this_repo_is_the_generated_skill_plus_its_examples() {
     let generated = tree(&root().join("skill/blocks"));
     assert!(generated.contains_key("SKILL.md") && generated.contains_key("rules.md"));
     assert!(generated.contains_key("examples/ok-queue.md") && generated.contains_key("kinds/button.md"));
+    assert!(generated.contains_key("upgrade.md") && generated.contains_key("upgrading-blocks.md"));
     assert_eq!(got, generated, "skill/blocks/ is not what `just gen` writes: rerun it");
+}
+
+#[test]
+fn skill_links_the_upgrade_pages_and_no_retired_kind() {
+    let to = tmp("skill-upgrade");
+    assert_eq!(skill(&root(), &to), (0, String::new()));
+    let index = std::fs::read_to_string(to.join("SKILL.md")).unwrap();
+    assert!(
+        index.contains("](upgrade.md)") && index.contains("](upgrading-blocks.md)"),
+        "{index}"
+    );
+    let upgrade = std::fs::read_to_string(to.join("upgrade.md")).unwrap();
+    assert!(upgrade.contains("## 2.x → 3.0.0 · `SCHEMA_VERSION` 2 → 3"), "{upgrade}");
+    let pages = tree(&to);
+    for (old, new) in [
+        ("prose", "text"),
+        ("sidebar", "nav"),
+        ("sheet", "modal"),
+        ("boxplot", "chart"),
+        ("heat", "chart"),
+        ("plot", "chart"),
+        ("chips", "choice"),
+    ] {
+        assert!(
+            upgrade.contains(&format!("### `{old}` → `{new}`")),
+            "upgrade.md: no {old}"
+        );
+        assert!(
+            !pages.contains_key(&format!("kinds/{old}.md")),
+            "kinds/{old}.md is back"
+        );
+        for (path, page) in &pages {
+            assert!(
+                !page.contains(&format!("kinds/{old}.md")),
+                "{path} links kinds/{old}.md"
+            );
+        }
+    }
 }
 
 #[test]
@@ -101,7 +140,7 @@ fn each_kind_in_the_skill_index_has_its_own_description() {
             panic!("{other} and {kind} share the description {about:?}");
         }
     }
-    assert!(seen.len() > 40, "{index}");
+    assert!(seen.len() > 30, "{index}");
 }
 
 fn skill_in_app(name: &str, files: &[(&str, &str)]) -> String {
