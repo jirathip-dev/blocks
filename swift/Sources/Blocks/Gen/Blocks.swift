@@ -1433,11 +1433,13 @@ public struct Hunk: Codable, Equatable, Sendable {
 
 public struct Image: Codable, Equatable, Sendable {
     public var alt: String?
+    public var badge: Label?
     public var caption: String?
     public var src: String
 
-    public init(alt: String? = nil, caption: String? = nil, src: String) {
+    public init(alt: String? = nil, badge: Label? = nil, caption: String? = nil, src: String) {
         self.alt = alt
+        self.badge = badge
         self.caption = caption
         self.src = src
     }

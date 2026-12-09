@@ -3481,6 +3481,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "caption": {
         "type": [
           "string",

@@ -156,7 +156,7 @@ export type Hero = { actions?: Act[] | null; id?: string | null; media?: Media |
 
 export type Hunk = { at: string; lines: string[]; new?: number | null; old?: number | null };
 
-export type Image = { alt?: string | null; caption?: string | null; src: string };
+export type Image = { alt?: string | null; badge?: Label | null; caption?: string | null; src: string };
 
 export type ImageSize = "small" | "large";
 

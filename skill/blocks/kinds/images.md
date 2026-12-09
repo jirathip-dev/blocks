@@ -22,7 +22,12 @@ The Rust type `Images`; in TS, `images(fields: Images)` from `web/src/gen/builde
   "items": [
     {
       "src": "/media/a.png",
-      "alt": "a"
+      "alt": "a",
+      "caption": "before",
+      "badge": {
+        "text": "✎ 4",
+        "tone": "warn"
+      }
     }
   ]
 }

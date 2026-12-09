@@ -12,13 +12,22 @@ internal struct ImagesBlock: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(Array(items.enumerated()), id: \.offset) { index, item in
-                    Button {
-                        open = index
-                    } label: {
-                        Picture(src: item.src, alt: item.alt).frame(width: side, height: side)
-                            .clipShape(.rect(cornerRadius: look.radius(12)))
+                    VStack(alignment: .leading, spacing: Token.s2 / 2) {
+                        Button {
+                            open = index
+                        } label: {
+                            Picture(src: item.src, alt: item.alt).frame(width: side, height: side)
+                                .clipShape(.rect(cornerRadius: look.radius(12)))
+                        }
+                        .buttonStyle(.plain)
+                        .overlay(alignment: .topTrailing) {
+                            if let badge = item.badge { Pill(badge: badge).padding(Token.s2 / 2) }
+                        }
+                        if let caption = item.caption, !caption.isEmpty {
+                            Text(caption).ui(Token.meta, .regular, look).foregroundStyle(look.palette.mute)
+                                .lineLimit(1).truncationMode(.tail).frame(width: side, alignment: .leading)
+                        }
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }

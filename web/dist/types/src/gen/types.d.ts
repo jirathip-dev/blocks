@@ -566,6 +566,7 @@ export type Hunk = {
 };
 export type Image = {
     alt?: string | null;
+    badge?: Label | null;
     caption?: string | null;
     src: string;
 };

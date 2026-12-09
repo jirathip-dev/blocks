@@ -4426,6 +4426,16 @@ var defs = {
           "null"
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "caption": {
         "type": [
           "string",

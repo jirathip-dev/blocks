@@ -349,3 +349,32 @@ fn a_failed_picture_is_tried_again_once_it_leaves_the_screen_and_comes_back() {
     assert_eq!(calls.load(Ordering::SeqCst), 2);
     assert_eq!(seen.made.len(), 1);
 }
+
+#[test]
+fn an_images_item_draws_its_caption_under_its_thumbnail_and_its_badge_on_the_thumbnails_top_corner() {
+    let ctx = context();
+    let mut seen = Seen::default();
+    let item =
+        json!({"src": fixture("red.png"), "alt": "a", "caption": "before", "badge": {"text": "✎ 4", "tone": "warn"}});
+    let mut stage = screen(&json!([{"type": "images", "id": "shots", "items": [item]}]));
+    let out = settle(&ctx, &mut stage, &files(), &mut seen);
+    let nodes = &out.platform_output.accesskit_update.as_ref().unwrap().nodes;
+    let at = |role: Role, text: &str| {
+        nodes
+            .iter()
+            .find(|(_, n)| n.role() == role && (n.label() == Some(text) || n.value() == Some(text)))
+            .and_then(|(_, n)| n.bounds())
+            .unwrap_or_else(|| panic!("{text} not drawn: {:?}", names(&out)))
+    };
+    let (thumb, caption) = (at(Role::Image, "a"), at(Role::Label, "before"));
+    let badge = at(Role::Label, "✎ 4");
+    assert!(caption.y0 >= thumb.y1, "caption {caption:?} not under {thumb:?}");
+    assert!(
+        caption.x0 >= thumb.x0 && caption.x1 <= thumb.x1 + 1.0,
+        "caption {caption:?} wider than {thumb:?}"
+    );
+    assert!(
+        (badge.y0 - thumb.y0).abs() < 1.0 && (badge.x1 - thumb.x1).abs() < 1.0,
+        "badge {badge:?} off {thumb:?}'s top corner"
+    );
+}

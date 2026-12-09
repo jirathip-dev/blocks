@@ -477,11 +477,12 @@ wire! {
 }
 
 wire! {
-    /// One image.
+    /// One image: its caption drawn under it, its badge on its corner.
     pub struct Image {
         src: String,
         alt: Option<String>,
         caption: Option<String>,
+        badge: Option<Label>,
     }
 }
 

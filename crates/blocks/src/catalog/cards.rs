@@ -486,7 +486,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "HeatScale", input: "", line: "{max?: number, min?: number, unit?: string}", names: &[] },
     Part { name: "HeatTone", input: "", line: "\"info\"|\"ok\"|\"warn\"|\"bad\"|\"accent\"|\"mute\"", names: &[] },
     Part { name: "Hunk", input: "", line: "{at: string, lines: string[], new?: number, old?: number}", names: &[] },
-    Part { name: "Image", input: "", line: "{src: string, alt?: string, caption?: string}", names: &[] },
+    Part { name: "Image", input: "", line: "{src: string, alt?: string, badge?: Label, caption?: string}", names: &["Label"] },
     Part { name: "ImportColumn", input: "", line: "{key: string, label: string, required?: bool, type?: ImportType, values?: string[]}", names: &["ImportType"] },
     Part { name: "ImportDone", input: "", line: "{count: number, file?: FileLink, left?: number}", names: &["FileLink"] },
     Part { name: "ImportRow", input: "", line: "{cells: {}, n: number, bad?: {}}", names: &[] },

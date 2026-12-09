@@ -163,6 +163,7 @@ fn sample_svg(alt: &str) -> Image {
         src: "media/sample.svg".into(),
         alt: Some(alt.into()),
         caption: None,
+        badge: None,
     }
 }
 

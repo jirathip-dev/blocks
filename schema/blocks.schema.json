@@ -3792,12 +3792,22 @@
       "type": "object"
     },
     "Image": {
-      "description": "One image.",
+      "description": "One image: its caption drawn under it, its badge on its corner.",
       "properties": {
         "alt": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "caption": {
