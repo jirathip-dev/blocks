@@ -89,8 +89,16 @@ pub struct Action {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub block: Option<String>,
     pub action: String,
-    #[serde(default, skip_serializing_if = "Fields::is_empty")]
+    #[serde(
+        default,
+        skip_serializing_if = "Fields::is_empty",
+        deserialize_with = "null_as_empty"
+    )]
     pub values: Fields,
+}
+
+fn null_as_empty<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Fields, D::Error> {
+    Ok(Option::<Fields>::deserialize(d)?.unwrap_or_default())
 }
 
 /// A server's answer to an action: ops on the screen, a toast, close the sheet or open a screen.
