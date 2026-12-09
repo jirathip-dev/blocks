@@ -1,0 +1,99 @@
+import Blocks
+import SwiftUI
+
+extension DateField: FieldKind {
+    internal var start: JSONValue? { value.map(JSONValue.string) }
+    internal var edit: FieldEdit { .date(self) }
+
+    private static var utc: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC") ?? .current
+        return c
+    }
+
+    /// The ISO day `s` as a date at midnight UTC; nil when it is no real day.
+    internal static func day(_ s: String?) -> Date? {
+        let p = (s ?? "").split(separator: "-").compactMap { Int($0) }
+        guard p.count == 3, let d = utc.date(from: DateComponents(year: p[0], month: p[1], day: p[2])) else { return nil }
+        return iso(d) == s ? d : nil
+    }
+
+    /// The ISO day of a date at midnight UTC: `2026-12-09`.
+    internal static func iso(_ d: Date) -> String {
+        let c = utc.dateComponents([.year, .month, .day], from: d)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    /// The day it starts on, as the crate's `DateField::start`: `value`, else with `today` the screen's today.
+    internal func begins(_ today: String?) -> String? {
+        value ?? (self.today == true ? today : nil)
+    }
+}
+
+/// A calendar day picked with the platform's own date picker, drawn in the device's locale and calendar; it sends an ISO day.
+internal struct DateRow: View {
+    @Environment(\.look) private var look
+    @Environment(\.behaved) private var behaved
+    @Environment(\.edit) private var edit
+    @Environment(\.today) private var today
+    internal let field: DateField
+    @Binding internal var edits: [String: JSONValue]
+
+    private var now: String? {
+        edits[field.name]?.string ?? (behaved.edited.contains(field.name) ? behaved.state[field.name]?.json.string : nil) ?? field.begins(today)
+    }
+
+    private var range: ClosedRange<Date> {
+        let lo = DateField.day(field.min) ?? .distantPast
+        return lo...Swift.max(lo, DateField.day(field.max) ?? .distantFuture)
+    }
+
+    private var note: (text: String, tint: Color)? {
+        let palette = look.palette
+        if behaved.edited.contains(field.name), let say = behaved.view.says[field.name] { return (say, palette.red) }
+        if let error = field.error { return (error, palette.red) }
+        if let was = field.was { return ("\(fieldWords["was"]?.en ?? "was") \(was)", palette.lead) }
+        return field.doc.map { ($0, palette.mute) }
+    }
+
+    internal var body: some View {
+        let palette = look.palette
+        HStack {
+            VStack(alignment: .leading, spacing: Scale.pad) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+                if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
+            }
+            Spacer(minLength: Scale.gap)
+            if let day = DateField.day(now) {
+                picker(Binding { day } set: { set(DateField.iso($0)) })
+            } else {
+                Button(fieldWord("day")) { set(DateField.iso(first)) }
+                    .buttonStyle(.plain).ui(Scale.cell, .regular, look).foregroundStyle(palette.lead)
+                    .accessibilityLabel(field.label ?? field.name)
+            }
+        }
+        .disabled(behaved.view.disabled.contains(field.name))
+        .onAppear { if edits[field.name] == nil, field.value == nil, let day = field.begins(today) { edits[field.name] = .string(day) } }
+    }
+
+    private var first: Date {
+        let near = DateField.day(today) ?? DateField.day(field.min) ?? DateField.day(field.max) ?? Date(timeIntervalSinceReferenceDate: 0)
+        return Swift.min(Swift.max(near, range.lowerBound), range.upperBound)
+    }
+
+    private func picker(_ picked: Binding<Date>) -> some View {
+        let p = DatePicker(field.label ?? field.name, selection: picked, in: range, displayedComponents: .date)
+            .labelsHidden().accessibilityLabel(field.label ?? field.name)
+            .environment(\.timeZone, TimeZone(identifier: "UTC") ?? .current)
+        #if os(watchOS)
+            return p
+        #else
+            return p.datePickerStyle(.compact)
+        #endif
+    }
+
+    private func set(_ day: String) {
+        edits[field.name] = .string(day)
+        edit([field.name: Lit(.string(day))])
+    }
+}

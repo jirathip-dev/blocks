@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-date",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-date",
+  "children": [
+    {
+      "kind": "form",
+      "id": "date",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "date",
+      "fields": [
+        {
+          "name": "visit-empty",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Inspected on"
+        },
+        {
+          "name": "visit",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Inspected on"
+        },
+        {
+          "name": "visit-error",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Inspected on"
+        },
+        {
+          "name": "visit-was",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Inspected on"
+        },
+        {
+          "name": "visit-doc",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Inspected on"
+        },
+        {
+          "name": "visit-label",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

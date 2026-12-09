@@ -71,6 +71,7 @@ public let fieldWords: [String: (en: String, th: String)] = [
     "strip": (en: "pages, in order", th: "หน้าตามลำดับ"),
     "denied": (en: "the camera is blocked for this site", th: "กล้องถูกปิดสำหรับเว็บนี้"),
     "deniedWhy": (en: "allow it in the browser's settings, or pick photos of the pages", th: "เปิดได้ในการตั้งค่าเบราว์เซอร์ หรือเลือกรูปของแต่ละหน้า"),
+    "day": (en: "Pick a day", th: "เลือกวัน"),
     "imTemplate": (en: "download template", th: "ดาวน์โหลดแม่แบบ"),
     "imDrop": (en: "Drop a spreadsheet here", th: "วางไฟล์สเปรดชีตที่นี่"),
     "imOr": (en: "or", th: "หรือ"),

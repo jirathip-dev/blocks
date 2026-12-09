@@ -729,6 +729,38 @@ public struct CursorShape: RawRepresentable, Hashable, Codable, Equatable, Senda
     public static let all: [Self] = [.block, .bar, .underline]
 }
 
+public struct DateField: Codable, Equatable, Sendable {
+    public var checks: [Check]?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var label: String?
+    public var max: String?
+    public var min: String?
+    public var name: String
+    public var open: Bool?
+    public var show: Expr?
+    public var today: Bool?
+    public var value: String?
+    public var was: String?
+
+    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: String? = nil, min: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, today: Bool? = nil, value: String? = nil, was: String? = nil) {
+        self.checks = checks
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.label = label
+        self.max = max
+        self.min = min
+        self.name = name
+        self.open = open
+        self.show = show
+        self.today = today
+        self.value = value
+        self.was = was
+    }
+}
+
 public struct DaySpan: Codable, Equatable, Sendable {
     public var end: String
     public var id: String?
@@ -944,9 +976,10 @@ public enum Field: Codable, Equatable, Sendable {
     case scan(ScanField)
     case slider(SliderField)
     case tick(TickField)
+    case date(DateField)
     case otherField(JSONValue)
 
-    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick"]
+    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -961,6 +994,7 @@ public enum Field: Codable, Equatable, Sendable {
         case "scan": self = try (try? ScanField(from: decoder)).map(Self.scan) ?? .otherField(JSONValue(from: decoder))
         case "slider": self = try (try? SliderField(from: decoder)).map(Self.slider) ?? .otherField(JSONValue(from: decoder))
         case "tick": self = try (try? TickField(from: decoder)).map(Self.tick) ?? .otherField(JSONValue(from: decoder))
+        case "date": self = try (try? DateField(from: decoder)).map(Self.date) ?? .otherField(JSONValue(from: decoder))
         default: self = .otherField(try JSONValue(from: decoder))
         }
     }
@@ -976,6 +1010,7 @@ public enum Field: Codable, Equatable, Sendable {
         case .scan(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("scan", forKey: .tag)
         case .slider(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("slider", forKey: .tag)
         case .tick(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tick", forKey: .tag)
+        case .date(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("date", forKey: .tag)
         case .otherField(let v): try v.encode(to: encoder)
         }
     }

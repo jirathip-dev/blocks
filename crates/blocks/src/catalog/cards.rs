@@ -467,6 +467,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"|\"check\"|\"pick\"", names: &[] },
     Part { name: "ComposerChip", input: "", line: "{all: string[], name: string, cur?: string}", names: &[] },
     Part { name: "Confirm", input: "", line: "{title: string, destructive?: bool, message?: string, ok?: string}", names: &[] },
+    Part { name: "DateField", input: "date", line: "{type: \"date\", name: string, doc?: string, error?: string, label?: string, max?: string, min?: string, today?: bool, value?: string, was?: string}", names: &[] },
     Part { name: "DiffStatus", input: "", line: "\"modified\"|\"added\"|\"deleted\"|\"renamed\"|\"binary\"", names: &[] },
     Part { name: "FieldValue", input: "", line: "string | number | bool", names: &[] },
     Part { name: "Figure", input: "", line: "{act?: string, avatar?: string, coat?: string, grow?: string, icon?: string, issue?: number, load?: string, moment?: string, state?: Tone, tool?: string}", names: &["Tone"] },

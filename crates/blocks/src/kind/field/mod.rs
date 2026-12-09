@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 use super::Check;
 use crate::expr::Expr;
 
+mod date;
 mod picker;
 mod scan;
 mod search;
@@ -13,6 +14,7 @@ mod tick;
 mod toggle;
 mod upload;
 
+pub use date::DateField;
 pub(crate) use picker::segments;
 pub use picker::{PickerField, PickerLook};
 pub use scan::ScanField;
@@ -39,6 +41,7 @@ fields! {
     Scan(ScanField) = "scan",
     Slider(SliderField) = "slider",
     Tick(TickField) = "tick",
+    Date(DateField) = "date",
 }
 
 field! {

@@ -289,6 +289,21 @@ export type Confirm = {
     title: string;
 };
 export type CursorShape = "block" | "bar" | "underline";
+export type DateField = {
+    checks?: Check[] | null;
+    doc?: string | null;
+    enabled?: Expr | null;
+    error?: string | null;
+    label?: string | null;
+    max?: string | null;
+    min?: string | null;
+    name: string;
+    open?: boolean | null;
+    show?: Expr | null;
+    today?: boolean | null;
+    value?: string | null;
+    was?: string | null;
+};
 export type DaySpan = {
     end: string;
     id?: string | null;
@@ -384,7 +399,9 @@ export type Field = ({
     type: "slider";
 } & SliderField) | ({
     type: "tick";
-} & TickField) | (OtherField & {
+} & TickField) | ({
+    type: "date";
+} & DateField) | (OtherField & {
     [key: string]: unknown;
 });
 export type FieldDrawn = "native" | "plain" | "hidden";

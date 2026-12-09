@@ -2,8 +2,8 @@
 
 use blocks::input::Read;
 use blocks::{
-    Action, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit, PickerField, SecretField,
-    SliderField, Sometimes, TextField, TickField, ToggleField, UploadField,
+    Action, DateField, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit, PickerField,
+    SecretField, SliderField, Sometimes, TextField, TickField, ToggleField, UploadField,
 };
 use serde_json::{json, Value};
 
@@ -277,4 +277,21 @@ fn an_apps_own_finding_reads_like_a_misfit() {
         misfits(&no),
         [("email".to_string(), Misfit::Other("That email is taken".into()))]
     );
+}
+
+#[test]
+fn a_date_reads_an_iso_day_and_refuses_one_outside_min_and_max() {
+    let day = DateField::new("x").min("2026-01-01").max("2026-12-31");
+    assert_eq!(
+        one::<String, _>(json!({"x": "2026-12-09"}), &day),
+        Ok("2026-12-09".into())
+    );
+    let range = Err(vec![("x".to_string(), Misfit::Range)]);
+    assert_eq!(one::<String, _>(json!({"x": "2027-01-01"}), &day), range);
+    assert_eq!(one::<String, _>(json!({"x": "2025-12-31"}), &day), range);
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    for bad in [json!("9 Dec 2026"), json!("2026-02-30"), json!(20_261_209)] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &day), shape, "{bad}");
+    }
+    assert_eq!(one::<Option<String>, _>(json!({"x": ""}), &day), Ok(None));
 }

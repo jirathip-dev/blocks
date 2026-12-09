@@ -70,4 +70,5 @@ export const words: Record<string, [en: string, th: string]> = {
   strip: ["pages, in order", "หน้าตามลำดับ"],
   denied: ["the camera is blocked for this site", "กล้องถูกปิดสำหรับเว็บนี้"],
   deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "เปิดได้ในการตั้งค่าเบราว์เซอร์ หรือเลือกรูปของแต่ละหน้า"],
+  day: ["Pick a day", "เลือกวัน"],
 };

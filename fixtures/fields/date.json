@@ -1,0 +1,73 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Inspected on",
+          "name": "visit-empty",
+          "type": "date"
+        },
+        {
+          "label": "Inspected on",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "visit",
+          "type": "date",
+          "value": "2026-12-09"
+        },
+        {
+          "error": "Check this one",
+          "label": "Inspected on",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "visit-error",
+          "type": "date",
+          "value": "2026-12-09"
+        },
+        {
+          "label": "Inspected on",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "visit-was",
+          "type": "date",
+          "value": "2026-12-09",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "label": "Inspected on",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "visit-doc",
+          "type": "date",
+          "value": "2026-12-09"
+        },
+        {
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "visit-label",
+          "type": "date",
+          "value": "2026-12-09"
+        }
+      ],
+      "id": "date",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-date",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

@@ -11,6 +11,7 @@ export type CellEdit = {
 };
 export type GridChange = CellEdit | string[];
 export declare function shown(c: Column, v: Cell | undefined, thai?: boolean): string;
+export declare function dated(v: string, be: boolean, thai: boolean): string;
 export declare function parse(c: Column, text: string): Cell | null;
 export declare const editable: (b: Table, c: Column) => boolean;
 export declare const named: (b: Table, r: TableRow) => string;

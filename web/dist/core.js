@@ -2850,6 +2850,101 @@ var defs = {
       }
     ]
   },
+  "DateField": {
+    "additionalProperties": true,
+    "properties": {
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "max": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "min": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "today": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "Diagram": {
     "additionalProperties": true,
     "properties": {
@@ -3482,6 +3577,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "tick",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/DateField",
+        "properties": {
+          "type": {
+            "const": "date",
             "type": "string"
           }
         },
@@ -10563,6 +10671,11 @@ function gaugeFallback(g) {
 // src/core/kind/table.ts
 var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
+function dated(v, be, thai) {
+  const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
+  const month = d && (be && thai ? THAI : MON)[Number(d[2]) - 1];
+  return d && month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
+}
 function worked(b, r) {
   if (!b.calc || r.group) return r;
   const cells = { ...r.cells };
@@ -10727,6 +10840,10 @@ var along = (x, n) => x.max > x.min ? Math.min(1, Math.max(0, (n - x.min) / (x.m
 // src/core/field/tick.ts
 var tickHeld = (x, v) => !!x.error && v !== false && String(v ?? "") === String(x.value ?? "");
 
+// src/core/field/date.ts
+var dayStart = (x, locale) => x.value ?? (x.today === true ? locale.today ?? "" : "");
+var dayShown = (day, locale) => dated(day, locale.era === "be", locale.lang === "th");
+
 // src/core/field/files.ts
 var OWN = {
   image: (_, m) => m.startsWith("image/"),
@@ -10814,6 +10931,8 @@ export {
   config,
   css,
   curves,
+  dayShown,
+  dayStart,
   defaultPair,
   defaultStyle,
   diagram,

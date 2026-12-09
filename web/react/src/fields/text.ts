@@ -1,5 +1,5 @@
 import { createElement, useLayoutEffect, useRef } from "react";
-import type { TextField } from "../../../src/core/index.ts";
+import type { Field, TextField } from "../../../src/core/index.ts";
 import { h } from "../h.ts";
 import { input } from "./_input.ts";
 import type { FieldCx, FieldView } from "./_view.ts";
@@ -24,4 +24,4 @@ function Box({ x, c, attrs, lines }: { x: TextField; c: FieldCx; attrs: Record<s
   );
 }
 
-export const text: FieldView<TextField> = { draw: (x, c, attrs) => (x.lines == null ? input(x, c, attrs, false, x.placeholder ?? "") : createElement(Box, { x, c, attrs, lines: x.lines })) };
+export const text: FieldView<Extract<Field, { type: "text" }>> = { draw: (x, c, attrs) => (x.lines == null ? input(x, c, attrs, false, x.placeholder ?? "") : createElement(Box, { x, c, attrs, lines: x.lines })) };

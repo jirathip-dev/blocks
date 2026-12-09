@@ -44,7 +44,7 @@ export function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx):
   const v: Record<string, unknown> = {};
   for (const x of fields) {
     const own = viewOf(x).sent;
-    const got = Object.prototype.hasOwnProperty.call(sent, x.name) ? sent[x.name] : own ? own(x, cx.state[x.name] ?? null) : cx.state[x.name];
+    const got = Object.prototype.hasOwnProperty.call(sent, x.name) ? sent[x.name] : own ? own(x, cx.state[x.name] ?? null, cx.locale) : cx.state[x.name];
     if (typeof got === "string" || typeof got === "boolean" || typeof got === "number" || Array.isArray(got)) v[x.name] = got;
   }
   return v;

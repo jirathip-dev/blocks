@@ -41,7 +41,7 @@ public struct BlocksView: View {
         .environment(\.act, act).environment(\.acted, acted).environment(\.open, open ?? openAbove).environment(\.refresh, refresh)
         .environment(\.openBeside, openBeside).environment(\.pending, pending)
         .environment(\.openThread, openThread ?? threadAbove).environment(\.focus, focus).environment(\.picked, picked)
-        .environment(\.card, CardContext(poster: source)).environment(\.screenId, block.id)
+        .environment(\.card, CardContext(poster: source)).environment(\.screenId, block.id).environment(\.today, json["locale"]?.string("today"))
         .environment(\.behaved, Behaved(view: Behaviour(json, state: state), state: state, edited: Set(edited.keys), seek: seeks(json, state: state)))
         .environment(\.edit) { own.merge($0) { $1 } }
         .environment(\.folds, Folds(open: opened.symmetricDifference(flipped)) { flipped.formSymmetricDifference([$0]) })
@@ -129,6 +129,7 @@ private struct OpenBesideKey: EnvironmentKey {
 
 extension EnvironmentValues {
     @Entry internal var focus: String?
+    @Entry internal var today: String?
     @Entry internal var picked: String?
     /// The card context the blocks below are drawn in.
     @Entry public var card = CardContext()

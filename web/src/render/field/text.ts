@@ -1,4 +1,4 @@
-import type { TextField } from "../../gen/types.ts";
+import type { Field, TextField } from "../../gen/types.ts";
 import { draft } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { input } from "./_input.ts";
@@ -28,4 +28,4 @@ function box(x: TextField, c: FieldCtx, lines: number): FieldOut {
   return { el: h("span", "ml", t, ...(n ? [n] : [])), sent: () => t.value };
 }
 
-export const text: FieldView<TextField> = { draw: (x, c) => (x.lines == null ? input(x, c, false, x.placeholder ?? "") : box(x, c, x.lines)) };
+export const text: FieldView<Extract<Field, { type: "text" }>> = { draw: (x, c) => (x.lines == null ? input(x, c, false, x.placeholder ?? "") : box(x, c, x.lines)) };

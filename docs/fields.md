@@ -16,6 +16,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `scan` | `ScanField` | `max` (pages, default 20), `file` (the PDF it holds) | `group` |
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 | `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
+| `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today` | `button` |
 
 Every type also has `name` (required), `label`, `doc`, `was`, `error`, `open`, `show`, `enabled` and `checks`.
 Any other `type` is kept whole and drawn as a one-line text input; the drawn tree records it as `plain`.
@@ -107,6 +108,21 @@ page draws the box with no name and the amount off for an unticked row.
 ```rust
 TickField::new("ada").label("Ada Lovelace").subtitle("Rigger").on(true)
     .value(FieldValue::Text("7.5".into())).keyboard(Keyboard::Number).error("Unsure: read as 7.5")
+```
+
+## Date
+
+A date field picks a calendar day, no time; it holds and sends an ISO day (`2026-12-09`). The web and React renderers
+draw the day in the screen's date style, the one `lint/format-mixed` reads (`9 Dec 2026`; with `era: "be"` the year
+plus 543, and with `lang: "th"` too the month in Thai), over the browser's own `<input type="date">`, so a tap opens
+the phone's wheel or the desktop's calendar; an empty one says "Pick a day". SwiftUI draws a `DatePicker`, in the
+device's locale and calendar. The static page draws the bare `<input type="date">`; the desktop renderer a text input.
+`min` and `max` bound the picker, and a server's input refuses a day outside them as out of range
+(`DateField::fits`). With `today`, a field with no `value` starts on the screen's `locale.today`; a field never asks the
+device for the date. `required` is a `filled` check and read-only is `enabled: false`, as on any field.
+
+```rust
+DateField::new("visit").label("Inspected on").min("2026-01-01").max("2026-12-31").today(true)
 ```
 
 ## Search

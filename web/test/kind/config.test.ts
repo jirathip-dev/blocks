@@ -24,7 +24,7 @@ const later = () => new Promise((r) => setImmediate(r));
 
 test("each fixtures/fields form draws every field with its type's view, its words in the screen's language", () => {
   const at = new URL("../../../fixtures/fields/", import.meta.url);
-  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], lines: [undefined, null] };
+  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], date: ["date", null], lines: [undefined, null] };
   for (const f of readdirSync(at).filter((n) => n.endsWith(".json"))) {
     const screen = JSON.parse(readFileSync(new URL(f, at), "utf8"));
     const form = screen.blocks[0];
@@ -64,6 +64,22 @@ test("a slider's label follows the thumb with nothing sent, keeps a draft, and a
   i.onchange();
   await later();
   deepStrictEqual(sent, [{ action: "text-size", block: "text-size", values: { size: 120 } }]);
+});
+
+test("a date field shows its day in the screen's date style over the native picker, starts on today and sends the ISO day it picks", async () => {
+  const sent = [];
+  const day = (more, locale) => rows(render({ type: "config", id: "visit", action: "visit", fields: [{ type: "date", name: "on", label: "Inspected on", min: "2026-01-01", max: "2026-12-31", ...more }] }, ctx({ locale, act: async (a) => (sent.push(a), true) })))[0];
+  const r = day({ value: "2026-12-09" }, { lang: "en" });
+  const i = ctl(r);
+  deepStrictEqual([r.className, i.type, i.name, i.min, i.max, i.value, part(r, "dtv").textContent], ["fd dt", "date", "on", "2026-01-01", "2026-12-31", "2026-12-09", "9 Dec 2026"]);
+  deepStrictEqual(part(day({ value: "2026-12-09" }, { lang: "th", era: "be" }), "dtv").textContent, "9 ธ.ค. 2569");
+  deepStrictEqual([ctl(day({ today: true }, { today: "2026-03-05" })).value, part(day({ today: true }, { today: "2026-03-05" }), "dtv").textContent], ["2026-03-05", "5 Mar 2026"]);
+  const empty = day({}, { lang: "th" });
+  deepStrictEqual([ctl(empty).value, part(empty, "dtv").className, part(empty, "dtv").textContent], ["", "dtv none", "เลือกวัน"]);
+  i.value = "2026-06-01";
+  i.onchange();
+  await later();
+  deepStrictEqual([part(r, "dtv").textContent, sent], ["1 Jun 2026", [{ action: "visit", block: "visit", values: { on: "2026-06-01" } }]]);
 });
 
 test("a config draws every field as a settings row: name, one note, its control", () => {

@@ -3,8 +3,8 @@ use std::collections::BTreeMap;
 use blocks::site::fragment;
 use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, Composer, ComposerChip,
-    Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Keyboard,
-    Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part,
+    DateField, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize,
+    Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part,
     PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
     SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, ToggleField, Tone, Toned,
     UploadField, Web,
@@ -857,14 +857,25 @@ fn paperwork() -> Block {
         .keyboard(Keyboard::Number)
         .value(FieldValue::Text("8".into()))
         .was("was 7.5 h");
+    let day = DateField::new("day")
+        .label("Delivered on")
+        .max("2026-12-31")
+        .today(true);
     b!(Form(
-        Form::new(vec![order.into(), hours.into(), photos.into(), note.into(), pin.into()])
-            .id("claim")
-            .submit(Submit {
-                label: "send claim".into(),
-                action: "send-claim".into(),
-                ..Submit::default()
-            })
+        Form::new(vec![
+            order.into(),
+            hours.into(),
+            day.into(),
+            photos.into(),
+            note.into(),
+            pin.into()
+        ])
+        .id("claim")
+        .submit(Submit {
+            label: "send claim".into(),
+            action: "send-claim".into(),
+            ..Submit::default()
+        })
     ))
 }
 

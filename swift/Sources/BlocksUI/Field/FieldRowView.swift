@@ -30,6 +30,7 @@ internal struct FieldRow: View {
         case .search(let f): SearchRow(field: f, edits: $edits)
         case .lines(let f): LinesRow(field: f, edits: $edits)
         case .tick(let f): TickRow(field: f, edits: $edits)
+        case .date(let f): DateRow(field: f, edits: $edits)
         default: row
         }
     }

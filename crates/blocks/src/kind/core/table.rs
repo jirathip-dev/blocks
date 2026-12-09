@@ -173,7 +173,7 @@ fn grouped(v: f64, digits: usize, fixed: bool) -> String {
     out
 }
 
-fn date(iso: &str, be: bool, thai: bool) -> String {
+pub(crate) fn date(iso: &str, be: bool, thai: bool) -> String {
     let mut p = iso.splitn(3, '-').map(|x| x.parse::<u32>().ok());
     let (Some(Some(y)), Some(Some(m)), Some(Some(d))) = (p.next(), p.next(), p.next()) else {
         return iso.into();

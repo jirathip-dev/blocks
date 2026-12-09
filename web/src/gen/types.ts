@@ -74,6 +74,8 @@ export type Confirm = { destructive?: boolean | null; message?: string | null; o
 
 export type CursorShape = "block" | "bar" | "underline";
 
+export type DateField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max?: string | null; min?: string | null; name: string; open?: boolean | null; show?: Expr | null; today?: boolean | null; value?: string | null; was?: string | null };
+
 export type DaySpan = { end: string; id?: string | null; row?: string | null; start: string };
 
 export type Diagram = { counts?: Record<string, number> | null; id?: string | null; nodes?: Nodes | null; selected?: string | null; show?: Expr | null; source: string; title?: string | null };
@@ -94,7 +96,7 @@ export type Expr = { get: string } | { not: Expr } | { all: Expr[] } | { any: Ex
 
 export type Fallback = { subtitle?: string | null; tap?: Tap | null; title: string };
 
-export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | (OtherField & { [key: string]: unknown });
+export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | ({ type: "date" } & DateField) | (OtherField & { [key: string]: unknown });
 
 export type FieldDrawn = "native" | "plain" | "hidden";
 

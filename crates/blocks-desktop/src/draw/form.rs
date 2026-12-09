@@ -20,6 +20,7 @@ macro_rules! each {
             Field::Scan($x) => $e,
             Field::Slider($x) => $e,
             Field::Tick($x) => $e,
+            Field::Date($x) => $e,
             Field::Other($x) => $e,
         }
     };
@@ -94,7 +95,7 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value)
         Field::Secret(s) => return secret(s, ui, cx, on),
         Field::Slider(s) => slider(s, held, ui, cx, on),
         Field::Tick(t) => tick(t, held, ui, cx, on),
-        Field::Text(_) | Field::Search(_) | Field::Upload(_) | Field::Scan(_) | Field::Other(_) => {
+        Field::Text(_) | Field::Search(_) | Field::Upload(_) | Field::Scan(_) | Field::Date(_) | Field::Other(_) => {
             let mut v = text;
             let hint = match f {
                 Field::Text(t) => t.placeholder.as_deref(),

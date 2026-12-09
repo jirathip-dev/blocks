@@ -30,11 +30,14 @@ export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
   if (typeof v === "number") return number(c, v);
   if (c.kind === "pick") return option(c, v)?.label ?? v;
+  return c.kind === "date" ? dated(v, c.era === "be", thai) : v;
+}
+
+/// An ISO day in the date style, as the crate's `date`: `9 Dec 2026`; `be` adds 543 to the year and with `thai` writes the month in Thai.
+export function dated(v: string, be: boolean, thai: boolean): string {
   const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
-  if (c.kind !== "date" || !d) return v;
-  const be = c.era === "be";
-  const month = (be && thai ? THAI : MON)[Number(d[2]) - 1];
-  return month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
+  const month = d && (be && thai ? THAI : MON)[Number(d[2]) - 1];
+  return d && month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
 }
 
 /// The cell a typed text gives, as the crate's `Column::parse`; null when the column can't take it.

@@ -1,11 +1,11 @@
 import { ids, type ScanRow, scanHeld, scanHint, scanLine, scanned, scanner, send, waits } from "../../core/field/files.ts";
-import type { ScanField } from "../../gen/types.ts";
+import type { Field } from "../../gen/types.ts";
 import type { Page } from "../../scan/index.ts";
 import { btn, el, h } from "../dom.ts";
 import { type FieldView, word } from "./_view.ts";
 import { item } from "./upload.ts";
 
-export const scan: FieldView<ScanField> = {
+export const scan: FieldView<Extract<Field, { type: "scan" }>> = {
   row: " up",
   group: () => true,
   draw(x, c) {

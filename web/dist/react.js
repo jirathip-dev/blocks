@@ -443,7 +443,7 @@ function Arrange(p) {
 }
 
 // react/src/view.ts
-import { createElement as createElement25, useMemo as useMemo3, useRef as useRef26, useSyncExternalStore } from "react";
+import { createElement as createElement26, useMemo as useMemo3, useRef as useRef26, useSyncExternalStore } from "react";
 import { hooks as hooks3, share } from "./core.js";
 
 // react/src/act.ts
@@ -518,7 +518,7 @@ function useCx(p, screen2) {
 }
 
 // react/src/block.ts
-import { Component, createElement as createElement24, memo, useContext as useContext37 } from "react";
+import { Component, createElement as createElement25, memo, useContext as useContext37 } from "react";
 import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
@@ -1665,7 +1665,8 @@ var words = {
   review: ["review", "\u0E15\u0E23\u0E27\u0E08"],
   strip: ["pages, in order", "\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E32\u0E21\u0E25\u0E33\u0E14\u0E31\u0E1A"],
   denied: ["the camera is blocked for this site", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E27\u0E47\u0E1A\u0E19\u0E35\u0E49"],
-  deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "\u0E40\u0E1B\u0E34\u0E14\u0E44\u0E14\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32"]
+  deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "\u0E40\u0E1B\u0E34\u0E14\u0E44\u0E14\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32"],
+  day: ["Pick a day", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E27\u0E31\u0E19"]
 };
 
 // react/src/fields/_view.ts
@@ -1707,18 +1708,34 @@ function Box({ x, c, attrs, lines: lines2 }) {
 }
 var text = { draw: (x, c, attrs) => x.lines == null ? input(x, c, attrs, false, x.placeholder ?? "") : createElement5(Box, { x, c, attrs, lines: x.lines }) };
 
-// react/src/fields/picker.ts
+// react/src/fields/date.ts
 import { createElement as createElement6 } from "react";
+import { dayShown, dayStart } from "./core.js";
+var date = {
+  row: " dt",
+  draw(x, c, attrs) {
+    const start2 = dayStart(x, c.locale);
+    const day2 = typeof c.value === "string" ? c.value : start2;
+    const face2 = h("span", day2 ? "dtv" : "dtv none", { "aria-hidden": "true" }, day2 ? dayShown(day2, c.locale) : word(c, "day"));
+    const own3 = { type: "date", min: x.min ?? void 0, max: x.max ?? void 0, value: day2, "data-was": start2, "data-draft": c.key + x.name };
+    const i = createElement6("input", { ...attrs, ...own3, onClick: (e) => e.currentTarget.showPicker(), onChange: (e) => c.put(e.target.value) });
+    return h("span", "dtf", { "aria-invalid": attrs["aria-invalid"] }, face2, i);
+  },
+  sent: (x, v, locale) => typeof v === "string" ? v : dayStart(x, locale)
+};
+
+// react/src/fields/picker.ts
+import { createElement as createElement7 } from "react";
 import { choices, segments } from "./core.js";
 var empty2 = (v) => v == null || v === "";
 var picker = {
   group: (x) => segments(x) != null,
   draw(x, c, attrs) {
     const segs = segments(x);
-    if (!segs) return createElement6("select", { ...attrs, value: empty2(c.value) ? choices(x)[0] : String(c.value), onChange: (e) => c.put(e.target.value) }, ...choices(x).map((o) => createElement6("option", { key: o, value: o }, o)));
+    if (!segs) return createElement7("select", { ...attrs, value: empty2(c.value) ? choices(x)[0] : String(c.value), onChange: (e) => c.put(e.target.value) }, ...choices(x).map((o) => createElement7("option", { key: o, value: o }, o)));
     const now2 = empty2(c.value) ? String(x.value ?? "") : String(c.value);
     const { "aria-invalid": bad, ...each } = attrs;
-    const seg = (o) => h("label", "", { key: o }, createElement6("input", { ...each, type: "radio", value: o, checked: o === now2, onChange: () => c.put(o) }), h("span", "", null, o));
+    const seg = (o) => h("label", "", { key: o }, createElement7("input", { ...each, type: "radio", value: o, checked: o === now2, onChange: () => c.put(o) }), h("span", "", null, o));
     return h("span", "sg", { "aria-invalid": bad }, h("span", "sgt", { role: "radiogroup", "aria-label": x.label ?? x.name }, ...segs.map(seg)), x.error ? h("span", "fe", null, x.error) : null);
   },
   sent(x, v) {
@@ -1729,11 +1746,11 @@ var picker = {
 };
 
 // react/src/fields/scan.ts
-import { createElement as createElement8, useRef as useRef8, useState as useState10 } from "react";
+import { createElement as createElement9, useRef as useRef8, useState as useState10 } from "react";
 import { ids as ids2, scanHeld, scanHint, scanLine, scanned, scanner, send as send2, waits as waits2 } from "./core.js";
 
 // react/src/fields/upload.ts
-import { createElement as createElement7, useRef as useRef7, useState as useState9 } from "react";
+import { createElement as createElement8, useRef as useRef7, useState as useState9 } from "react";
 import { accepts, fill, held as held2, hint, ids, pick, picked as picked2, send, status, waits } from "./core.js";
 function item(line5, r, w, drop, again, more = []) {
   const hide = { "aria-hidden": "true" };
@@ -1799,7 +1816,7 @@ var upload2 = {
   row: " up",
   group: () => true,
   waits: true,
-  draw: (x, c, attrs) => createElement7(Upload, { x, c, attrs }),
+  draw: (x, c, attrs) => createElement8(Upload, { x, c, attrs }),
   sent: (x) => ids(held2(x))
 };
 
@@ -1838,12 +1855,12 @@ var scan = {
   row: " up",
   group: () => true,
   waits: true,
-  draw: (x, c, attrs) => createElement8(Scan, { x, c, attrs }),
+  draw: (x, c, attrs) => createElement9(Scan, { x, c, attrs }),
   sent: (x) => ids2(scanHeld(x))
 };
 
 // react/src/fields/search.ts
-import { createElement as createElement9, useRef as useRef9, useState as useState11 } from "react";
+import { createElement as createElement10, useRef as useRef9, useState as useState11 } from "react";
 import { fill as fill2, typing } from "./core.js";
 function Search({ x, c, attrs }) {
   const w = (k) => word(c, k);
@@ -1879,7 +1896,7 @@ function Search({ x, c, attrs }) {
     btn(w("clear"), "sbx", void 0, void 0, { hidden: !q, onClick: wipe })
   );
 }
-var search = { row: " sr", draw: (x, c, attrs) => createElement9(Search, { x, c, attrs }) };
+var search = { row: " sr", draw: (x, c, attrs) => createElement10(Search, { x, c, attrs }) };
 
 // react/src/fields/secret.ts
 var secret = {
@@ -1888,7 +1905,7 @@ var secret = {
 };
 
 // react/src/fields/slider.ts
-import { createElement as createElement10 } from "react";
+import { createElement as createElement11 } from "react";
 import { along, reads } from "./core.js";
 var slider = {
   row: " sl",
@@ -1897,7 +1914,7 @@ var slider = {
     const n = typeof c.value === "number" ? c.value : x.value ?? x.min;
     const [hide, t] = [{ "aria-hidden": "true" }, reads(x, n)];
     const own3 = { type: "range", min: x.min, max: x.max, step: x.step ?? 1, value: n, "aria-label": x.label ?? x.name, "aria-valuetext": t, "data-was": String(x.value ?? x.min), "data-draft": c.key + x.name };
-    const i = createElement10("input", { ...attrs, ...own3, onChange: (e) => c.put(e.target.valueAsNumber) });
+    const i = createElement11("input", { ...attrs, ...own3, onChange: (e) => c.put(e.target.valueAsNumber) });
     const ends2 = h("span", "fse", hide, h("span", "", null, reads(x, x.min)), h("span", "", null, reads(x, x.max)));
     return h("div", "fs", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"], style: { "--v": along(x, n) } }, i, h("output", "fsv", hide, t), h("span", "fst", hide, h("b", "", null)), h("span", "fsb", hide), ends2, x.error ? h("span", "fe", null, x.error) : null);
   },
@@ -1905,7 +1922,7 @@ var slider = {
 };
 
 // react/src/fields/tick.ts
-import { createElement as createElement11, Fragment } from "react";
+import { createElement as createElement12, Fragment } from "react";
 import { tickHeld } from "./core.js";
 var tick = {
   row: " tk",
@@ -1913,24 +1930,24 @@ var tick = {
   draw(x, c, attrs) {
     const label5 = x.label ?? x.name;
     const on = c.value !== false;
-    const box2 = createElement11("input", { type: "checkbox", checked: on, "aria-label": label5, onChange: (e) => c.put(e.target.checked ? x.value ?? "" : false) });
+    const box2 = createElement12("input", { type: "checkbox", checked: on, "aria-label": label5, onChange: (e) => c.put(e.target.checked ? x.value ?? "" : false) });
     const amount = input(x, { ...c, value: on ? c.value : x.value ?? null }, { ...attrs, "aria-label": label5, "data-off": on ? void 0 : "", disabled: attrs["disabled"] ?? (on ? void 0 : true) }, false, x.placeholder ?? "");
     const head4 = h("span", "fl", null, h("span", "fk", null, label5), x.sub ? h("span", "fu", null, x.sub) : null);
-    return createElement11(Fragment, null, box2, head4, h("span", "ta", null, amount, c.note));
+    return createElement12(Fragment, null, box2, head4, h("span", "ta", null, amount, c.note));
   },
   held: tickHeld
 };
 
 // react/src/fields/toggle.ts
-import { createElement as createElement12 } from "react";
+import { createElement as createElement13 } from "react";
 var toggle = {
   row: " tg",
-  draw: (x, c, attrs) => createElement12("input", { ...attrs, type: "checkbox", role: x.as === "check" ? void 0 : "switch", checked: !!c.value, onChange: (e) => c.put(e.target.checked) }),
+  draw: (x, c, attrs) => createElement13("input", { ...attrs, type: "checkbox", role: x.as === "check" ? void 0 : "switch", checked: !!c.value, onChange: (e) => c.put(e.target.checked) }),
   sent: (_x, v) => !!v
 };
 
 // react/src/gen/fields.ts
-var views = { picker, scan, search, secret, slider, text, tick, toggle, upload: upload2 };
+var views = { date, picker, scan, search, secret, slider, text, tick, toggle, upload: upload2 };
 
 // react/src/kinds/form.ts
 var viewOf = (x) => views[x.type] ?? text;
@@ -1959,7 +1976,7 @@ function values3(fields2, sent2, cx) {
   const v = {};
   for (const x of fields2) {
     const own3 = viewOf(x).sent;
-    const got = Object.prototype.hasOwnProperty.call(sent2, x.name) ? sent2[x.name] : own3 ? own3(x, cx.state[x.name] ?? null) : cx.state[x.name];
+    const got = Object.prototype.hasOwnProperty.call(sent2, x.name) ? sent2[x.name] : own3 ? own3(x, cx.state[x.name] ?? null, cx.locale) : cx.state[x.name];
     if (typeof got === "string" || typeof got === "boolean" || typeof got === "number" || Array.isArray(got)) v[x.name] = got;
   }
   return v;
@@ -2071,7 +2088,7 @@ function config({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/diagram.ts
-import { createElement as createElement13, useContext as useContext11, useMemo as useMemo2 } from "react";
+import { createElement as createElement14, useContext as useContext11, useMemo as useMemo2 } from "react";
 
 // src/core/kind/diagram.ts
 var WIDE = { cls: "wide", widths: [156, 176, 140], gap: 40, gutter: 18, height: 54, rowGap: 22 };
@@ -2231,11 +2248,11 @@ function map(p, cx) {
 function diagram({ b, hooks: hooks4 }) {
   const cx = useContext11(Cx);
   const plans = useMemo2(() => diagrams(b), [b]);
-  return plans.length ? h("div", "dg", hooks4, ...plans.map((p) => map(p, cx))) : createElement13(Fallen, { b });
+  return plans.length ? h("div", "dg", hooks4, ...plans.map((p) => map(p, cx))) : createElement14(Fallen, { b });
 }
 
 // react/src/kinds/diff.ts
-import { createElement as createElement14 } from "react";
+import { createElement as createElement15 } from "react";
 import { diffFolds, diffHead, diffMark, diffNumbers } from "./core.js";
 var line2 = (l, at3) => h("div", `dfl ${diffMark(l)}`, null, ...at3 ? at3.map((n) => h("i", "dfn", null, n)) : [], h("i", "dfm", null, l.slice(0, 1) || " "), l.slice(1));
 function hunk(k) {
@@ -2250,7 +2267,7 @@ function hunk(k) {
   return [...out2, ...rows3.slice(i)];
 }
 function diff({ b, hooks: hooks4 }) {
-  if (typeof b.file !== "string" || !Array.isArray(b.hunks)) return createElement14(Fallen, { b });
+  if (typeof b.file !== "string" || !Array.isArray(b.hunks)) return createElement15(Fallen, { b });
   const v = diffHead(b);
   const parts2 = [
     h("span", "dff", null, v.file),
@@ -2352,7 +2369,7 @@ function gauge({ b, hooks: hooks4 }) {
 import { useContext as useContext14 } from "react";
 
 // react/src/kinds/media.ts
-import { createElement as createElement15, Fragment as Fragment2, useContext as useContext13, useLayoutEffect as useLayoutEffect4, useReducer, useRef as useRef13, useState as useState15 } from "react";
+import { createElement as createElement16, Fragment as Fragment2, useContext as useContext13, useLayoutEffect as useLayoutEffect4, useReducer, useRef as useRef13, useState as useState15 } from "react";
 
 // src/core/kind/media.ts
 var SMALL = 0.02;
@@ -2580,7 +2597,7 @@ function media2({ b, hooks: hooks4 }) {
     return { from: at3(x, y), to: at3(x + dx, y + dy) };
   };
   const o = { b, k, v, shown: now2?.k === k ? now2 : null, show, reach, again, wires };
-  return h("figure", "media mkm", { ...hooks4, ref: root }, createElement15(Fragment2, { key: k }, ...marked(o, c, z)));
+  return h("figure", "media mkm", { ...hooks4, ref: root }, createElement16(Fragment2, { key: k }, ...marked(o, c, z)));
 }
 function marked(o, c, z) {
   const { b, v, shown: shown7 } = o;
@@ -3106,7 +3123,7 @@ function lines({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/list.ts
-import { createContext as createContext2, createElement as createElement16, useContext as useContext18, useLayoutEffect as useLayoutEffect7, useRef as useRef16 } from "react";
+import { createContext as createContext2, createElement as createElement17, useContext as useContext18, useLayoutEffect as useLayoutEffect7, useRef as useRef16 } from "react";
 import { fill as fill4, hits, said as said3 } from "./core.js";
 
 // src/core/kind/list.ts
@@ -3191,7 +3208,7 @@ function list2({ b, hooks: hooks4 }) {
   const rows3 = s?.q ? b.rows.filter((r) => hits(said3(r), s.q)) : b.rows;
   const none2 = s?.q && !s.n ? h("div", "lsm sm", null, fill4(word(cx, "nomatch"), { q: s.q }), " ", btn(word(cx, "clear"), "", void 0, void 0, { onClick: () => cx.put(s.name, "") })) : null;
   const empty3 = !b.rows.length && b.empty ? h("p", "empty", null, b.empty) : null;
-  return h("div", "list", { ...hooks4, ref: ref3 }, empty3, createElement16(Tiles.Provider, { value: rows3 }, ...kids2(rows3)), none2);
+  return h("div", "list", { ...hooks4, ref: ref3 }, empty3, createElement17(Tiles.Provider, { value: rows3 }, ...kids2(rows3)), none2);
 }
 
 // react/src/kinds/message.ts
@@ -3536,11 +3553,11 @@ function modal2({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/nav.ts
-import { createElement as createElement18 } from "react";
+import { createElement as createElement19 } from "react";
 import { linkable as linkable7, sideCount as sideCount2 } from "./core.js";
 
 // react/src/kinds/sidebar.ts
-import { createElement as createElement17, useContext as useContext21, useLayoutEffect as useLayoutEffect9, useRef as useRef18, useState as useState16 } from "react";
+import { createElement as createElement18, useContext as useContext21, useLayoutEffect as useLayoutEffect9, useRef as useRef18, useState as useState16 } from "react";
 import { linkable as linkable6, sideCount, sideIcon, sideSheet, sideTabs } from "./core.js";
 
 // src/sidebar.ts
@@ -3729,7 +3746,7 @@ function sidebar({ b, hooks: hooks4 }) {
       h("div", "sdg", null, ...groups.length ? groups : [h("p", "empty", null, b.empty ?? "No pages yet")]),
       foot3
     ),
-    open2 ? createElement17(Cx.Provider, { value: { ...cx, tap: go2 } }, ...kids2([{ type: "sheet", ...open2.sheet }])) : null
+    open2 ? createElement18(Cx.Provider, { value: { ...cx, tap: go2 } }, ...kids2([{ type: "sheet", ...open2.sheet }])) : null
   );
 }
 
@@ -3748,13 +3765,13 @@ var link2 = (l, cls = "") => h(
   badge3(l)
 );
 function nav({ b, hooks: hooks4 }) {
-  if (b.variant !== "bar") return createElement18(sidebar, { b, hooks: hooks4 });
+  if (b.variant !== "bar") return createElement19(sidebar, { b, hooks: hooks4 });
   const links = [...b.groups.flatMap((g) => g.links), ...b.footer ?? []];
   return h("nav", "nav", hooks4, b.brand ? link2(b.brand, "brand") : null, ...links.map((l) => link2(l)));
 }
 
 // react/src/kinds/pages.ts
-import { createElement as createElement19, Fragment as Fragment3, useLayoutEffect as useLayoutEffect10, useRef as useRef19 } from "react";
+import { createElement as createElement20, Fragment as Fragment3, useLayoutEffect as useLayoutEffect10, useRef as useRef19 } from "react";
 import { linkable as linkable9 } from "./core.js";
 
 // src/gen/shapes.ts
@@ -3923,7 +3940,7 @@ function pages({ b, hooks: hooks4 }) {
   const sheet2 = (p, i) => h("figure", "dc", { style: { "--pw": p.width / wide, "--a": `${p.width} / ${p.height}` } }, h("img", "", { loading: "lazy", alt: `Page ${i + 1} of ${n}. ${p.alt}`, width: p.width, height: p.height, src: linkable9(p.src) ? p.src : "" }));
   const body2 = n ? h("div", "dcw", { role: "region", "aria-label": `${title}, ${n} pages`, tabIndex: 0 }, h("div", "dck", null, ...b.pages.map(sheet2))) : h("div", "dce", null, "No pages yet");
   const head4 = h("div", "dch", null, h("b", "dct", null, title), h("span", "dcc", null, n ? null : "no pages"), bar6.length ? h("div", "dcb", null, ...bar6) : null);
-  return h("section", "dcs", { ...hooks4, ref: root }, createElement19(Fragment3, { key: JSON.stringify(b) }, head4, b.note ? h("p", "dcn", null, b.note) : null, body2));
+  return h("section", "dcs", { ...hooks4, ref: root }, createElement20(Fragment3, { key: JSON.stringify(b) }, head4, b.note ? h("p", "dcn", null, b.note) : null, body2));
 }
 
 // react/src/kinds/prose.ts
@@ -3982,7 +3999,7 @@ function prose({ b, hooks: hooks4 }) {
 import { useContext as useContext24, useRef as useRef21, useState as useState17 } from "react";
 
 // react/src/menu.ts
-import { createElement as createElement20, Fragment as Fragment4, useContext as useContext22, useEffect as useEffect5, useRef as useRef20 } from "react";
+import { createElement as createElement21, Fragment as Fragment4, useContext as useContext22, useEffect as useEffect5, useRef as useRef20 } from "react";
 import { actionOf as actionOf3 } from "./core.js";
 
 // src/menu.ts
@@ -4043,14 +4060,14 @@ function Menu({ name, label: label5, acts: acts2, cls, on }) {
     const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends2(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || void 0, onClick: urlOf(a.tap) ? void 0 : go2 }, k !== void 0 && cx.v.acts.has(k));
     return i === rule && i > 0 ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
   };
-  return createElement20(
+  return createElement21(
     Fragment4,
     null,
     h("button", `${cls} mnb`.trim(), { type: "button", ref: button3, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", on.part ?? "", null, label5)),
     h("span", "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label5 }, ...acts2.flatMap(entry))
   );
 }
-var menu = (name, label5, acts2, cls, on = {}) => acts2.length ? createElement20(Menu, { key: name, name, label: label5, acts: acts2, cls, on }) : null;
+var menu = (name, label5, acts2, cls, on = {}) => acts2.length ? createElement21(Menu, { key: name, name, label: label5, acts: acts2, cls, on }) : null;
 var opened = /* @__PURE__ */ new WeakSet();
 function options(name, said6, all, now2, pick2, closed, beside3) {
   const wire3 = (e) => {
@@ -4073,7 +4090,7 @@ function options(name, said6, all, now2, pick2, closed, beside3) {
 }
 
 // react/src/kinds/steps.ts
-import { createElement as createElement21, useContext as useContext23 } from "react";
+import { createElement as createElement22, useContext as useContext23 } from "react";
 var WORD = { done: "done", now: "current", todo: "to do" };
 function stage(s, i, n, at3, cx) {
   const state3 = ["done", "now", "todo"][Math.sign(i - at3) + 1] ?? "todo";
@@ -4115,7 +4132,7 @@ function steps2({ b, hooks: hooks4 }) {
   const n = list4.length;
   const end = b.done ? n : -1;
   const at3 = b.current != null ? list4.findIndex((s) => s.id === b.current) : end;
-  if (n ? at3 < 0 : !bars2.length) return createElement21(Fallen, { b });
+  if (n ? at3 < 0 : !bars2.length) return createElement22(Fallen, { b });
   const title = b.title ? h("div", "sh as-section-label", null, b.title) : null;
   if (!n) return h("div", "pg", hooks4, title, h("div", bars2.length > 1 ? "pgl rows" : "pgl", null, ...bars2.map(bar2)));
   if (b.style === "dots") return h("div", "spd", hooks4, title, dots2(list4, at3));
@@ -4333,11 +4350,12 @@ function shown4(c, v, thai2 = false) {
   if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
   if (typeof v === "number") return number(c, v);
   if (c.kind === "pick") return option(c, v)?.label ?? v;
+  return c.kind === "date" ? dated(v, c.era === "be", thai2) : v;
+}
+function dated(v, be, thai2) {
   const d2 = /^(\d+)-(\d+)-(\d+)$/.exec(v);
-  if (c.kind !== "date" || !d2) return v;
-  const be = c.era === "be";
-  const month = (be && thai2 ? THAI : MON)[Number(d2[2]) - 1];
-  return month ? `${Number(d2[3])} ${month} ${Number(d2[1]) + (be ? 543 : 0)}` : v;
+  const month = d2 && (be && thai2 ? THAI : MON)[Number(d2[2]) - 1];
+  return d2 && month ? `${Number(d2[3])} ${month} ${Number(d2[1]) + (be ? 543 : 0)}` : v;
 }
 function parse(c, text5) {
   if (c.kind === "number" || c.kind === "money") {
@@ -5282,8 +5300,8 @@ function axis3(x, off) {
     d2 += k;
   }
   for (let d2 = x.f; d2 <= x.t; d2++) {
-    const { date, weekday } = parts(d2);
-    const kids3 = x.z === 1 ? [h("b", "", null, String(date)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d2 === x.f) ? [h("b", "", null, String(date))] : [];
+    const { date: date2, weekday } = parts(d2);
+    const kids3 = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d2 === x.f) ? [h("b", "", null, String(date2))] : [];
     dy.push(h("span", off.has(d2) ? "off" : "", null, ...kids3));
   }
   return h("div", "tmhd", null, h("div", "tmc", null), h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
@@ -5454,7 +5472,7 @@ function zooms(ax, px2, set, wrap, grid4) {
 }
 
 // react/src/kinds/toast.ts
-import { createElement as createElement22, useContext as useContext35, useState as useState20 } from "react";
+import { createElement as createElement23, useContext as useContext35, useState as useState20 } from "react";
 import { toneGlyph as toneGlyph2 } from "./core.js";
 function line4(t, cls, attrs, undo = null) {
   const tone2 = t.tone === "working" || toneGlyph2.has(t.tone ?? "") ? t.tone ?? "" : "";
@@ -5466,7 +5484,7 @@ function toast({ b, hooks: hooks4 }) {
   const [busy, setBusy] = useState20(false);
   const [gone2, setGone] = useState20(false);
   if (gone2) return null;
-  if (!b.title) return createElement22(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
+  if (!b.title) return createElement23(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
   const u = b.undo;
   if (!u) return line4(b, "inl", hooks4);
   const label5 = u.label || "undo";
@@ -5514,7 +5532,7 @@ function web({ b, hooks: hooks4 }) {
 var views3 = { boxplot, button, card, chart: chart2, chips, choice, composer, config, diagram, diff, editor, form, gauge, heat, hero, images, import: import_, lines, list: list2, media: media2, message, modal: modal2, nav, pages, plot: plot2, prose, row: row2, run, scene, screen, secret: secret2, section, sheet: modal2, sidebar, stat, steps: steps2, table: table4, terminal, text: text4, timeline: timeline2, toast, tool, web };
 
 // react/src/island.ts
-import { createElement as createElement23, Suspense, useContext as useContext36, useLayoutEffect as useLayoutEffect14, useState as useState22 } from "react";
+import { createElement as createElement24, Suspense, useContext as useContext36, useLayoutEffect as useLayoutEffect14, useState as useState22 } from "react";
 function Mark({ on }) {
   useLayoutEffect14(() => {
     on(true);
@@ -5530,7 +5548,7 @@ function Isle({ b, attrs }) {
   const id = b.id ?? "";
   const emit = (name, values4) => b.events?.includes(name) ? void cx.act({ action: name, block: id, values: values4 ?? {} }) : cx.report({ what: "dropped", block: id, event: name });
   const style = { overflow: "hidden", aspectRatio: b.size?.aspect ?? void 0, width: b.size?.width ?? void 0, height: b.size?.height ?? void 0 };
-  const inner = C && createElement23(Boundary, { b, report: cx.report, fallback }, createElement23(Suspense, { fallback }, createElement23(Mark, { on: setLive }), createElement23(C, { props: b.props ?? {}, emit })));
+  const inner = C && createElement24(Boundary, { b, report: cx.report, fallback }, createElement24(Suspense, { fallback }, createElement24(Mark, { on: setLive }), createElement24(C, { props: b.props ?? {}, emit })));
   return h("div", "", { ...attrs, "data-fallback": C && live3 ? void 0 : "", style }, inner || fallback);
 }
 
@@ -5565,7 +5583,7 @@ function row5(f, cx) {
 var said5 = (a, b) => b["type"] === "message" && a?.["type"] === "message" && a["role"] === b["role"] && a["name"] === b["name"];
 var kids2 = (bs) => {
   const all = Array.isArray(bs) ? bs.filter(isBlk2) : [];
-  return all.map((b, i) => createElement24(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said5(all[i - 1], b) }));
+  return all.map((b, i) => createElement25(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said5(all[i - 1], b) }));
 };
 function Fallen({ b }) {
   const cx = useContext37(Cx);
@@ -5592,19 +5610,19 @@ var Boundary = class extends Component {
 };
 var own2 = (t, b, attrs) => {
   const V = views3[t];
-  return V ? createElement24(V, { b, hooks: attrs }) : void 0;
+  return V ? createElement25(V, { b, hooks: attrs }) : void 0;
 };
 function Draw({ b, cont }) {
   const cx = useContext37(Cx);
-  if (isIsland(b)) return createElement24(Isle, { b, attrs: hooksOf(b, cx, false) });
-  if (core(b)) return own2(b.type, b, hooksOf(b, cx, false, cont)) ?? createElement24(Fallen, { b });
+  if (isIsland(b)) return createElement25(Isle, { b, attrs: hooksOf(b, cx, false) });
+  if (core(b)) return own2(b.type, b, hooksOf(b, cx, false, cont)) ?? createElement25(Fallen, { b });
   const K = cx.kinds[String(b["type"])];
   const act2 = (a) => cx.act({ ...a, block: typeof b["id"] === "string" ? b["id"] : null });
-  return K ? h("div", "", hooksOf(b, cx, false), createElement24(K, { block: { ...b, type: String(b["type"]) }, act: act2 })) : createElement24(Fallen, { b });
+  return K ? h("div", "", hooksOf(b, cx, false), createElement25(K, { block: { ...b, type: String(b["type"]) }, act: act2 })) : createElement25(Fallen, { b });
 }
 var Block = memo(function Block2({ b, cont = false }) {
   const cx = useContext37(Cx);
-  return createElement24(Boundary, { b, report: cx.report, fallback: createElement24(Fallen, { b }) }, createElement24(Draw, { b, cont }));
+  return createElement25(Boundary, { b, report: cx.report, fallback: createElement25(Fallen, { b }) }, createElement25(Draw, { b, cont }));
 });
 
 // react/src/view.ts
@@ -5622,7 +5640,7 @@ function BlocksView(p) {
   const dark = useSyncExternalStore(watch, () => matchMedia(DARK).matches, () => false);
   const s = p.look?.[p.mode === "dark" || p.mode !== "light" && dark ? "dark" : "light"];
   const style = s ? { ...s.tokens, colorScheme: s["color-scheme"] } : void 0;
-  return h("div", "b-view", { style }, createElement25(Cx.Provider, { value: cx }, createElement25(Block, { b: screen2 })), ask);
+  return h("div", "b-view", { style }, createElement26(Cx.Provider, { value: cx }, createElement26(Block, { b: screen2 })), ask);
 }
 export {
   Arrange,

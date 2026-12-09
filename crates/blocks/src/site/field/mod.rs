@@ -2,6 +2,7 @@ use serde_json::Value;
 
 use crate::site::write::{get, on, shown, W};
 
+mod date;
 mod picker;
 mod plain;
 mod scan;
@@ -24,6 +25,7 @@ const VIEWS: &[(&str, &str, View)] = &[
     ("scan", " up", scan::view),
     ("slider", " sl", slider::view),
     ("search", " sr", search::view),
+    ("date", " dt", date::view),
 ];
 
 fn note(w: &W<'_>, x: &Value) -> (&'static str, String) {
@@ -59,11 +61,8 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)]) {
     };
     w.open(tag, &row, if hidden { &[("hidden", "")] } else { &[] });
     w.open("span", "fl", &[]);
-    w.el(
-        "span",
-        "fk",
-        &get(x, "label").map_or_else(|| name.clone(), String::from),
-    );
+    let label = get(x, "label").map_or_else(|| name.clone(), String::from);
+    w.el("span", "fk", &label);
     w.el("span", note_cls, &note);
     w.close("span");
     let mut attrs: Vec<(&str, &str)> = vec![("name", &name)];
