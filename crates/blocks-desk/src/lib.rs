@@ -6,7 +6,7 @@ mod stopwatch;
 
 use blocks::tree::{expect, KeyFrom, Node, On, Pressing, Report, Step, Timings};
 use blocks::{apply, Block, Built, Fields, Op};
-use blocks_desktop::{bidi, kinds, Event, Island, Kit, Out, Stage};
+use blocks_desktop::{bidi, kinds, Event, Extensions, Island, Kit, Out, Stage};
 use egui::emath::Numeric;
 use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};
 use egui::{Button, Context, FontFamily, Key, Modifiers, PointerButton, Pos2, RawInput, Rect, Vec2, ViewportId};
@@ -34,6 +34,12 @@ impl Island for Echo {
         }
     }
 }
+/// The harness's bundle: the echo island under `ECHO`.
+#[must_use]
+pub fn echo() -> Extensions {
+    Extensions::new().island(ECHO, || Box::new(Echo)).unwrap_or_default()
+}
+
 const FRAME_MS: f64 = 1000.0 / 60.0;
 
 /// The block and action ids a shot drew, in order: a `fixtures/ids` file.
@@ -125,7 +131,7 @@ impl Desk {
             screen,
             width: 390,
             height: 844,
-            kit: Kit::default().island(ECHO, || Box::new(Echo)),
+            kit: Kit::default().extensions(echo()),
             fonts: vec![],
         }
     }

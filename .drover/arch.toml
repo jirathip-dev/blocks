@@ -178,6 +178,12 @@ mods = ["crate::kind"]
 may_use = ["expr", "gesture"]
 
 [[layer]]
+name = "extensions"
+paths = ["crates/blocks/src/extensions.rs"]
+mods = ["crate::extensions"]
+may_use = ["kind"]
+
+[[layer]]
 name = "built"
 paths = ["crates/blocks/src/built.rs"]
 mods = ["crate::built"]

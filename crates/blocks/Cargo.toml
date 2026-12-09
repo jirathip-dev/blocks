@@ -13,6 +13,7 @@ readme = "README.md"
 include = ["src/**", "README.md", "LICENSE"]
 
 [features]
+default = []
 schema = ["dep:schemars"]
 input = ["dep:blocks-macros"]
 testing = []

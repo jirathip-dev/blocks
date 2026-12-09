@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-use blocks::{Action, AppBlock, Block, Fields, Island as Hosted, Tone};
+use blocks::{Action, AppBlock, Block, Extensions as Names, Fields, Island as Hosted, Refused, Tone};
 use egui::{Ui, Vec2};
 
 use crate::act::{Did, Event};
@@ -53,11 +53,77 @@ pub(crate) type Make = Rc<dyn Fn() -> Box<dyn Island>>;
 pub(crate) type Wrap = Rc<dyn Fn(&mut Ui, &Styled<'_>, &mut dyn FnMut(&mut Ui))>;
 pub(crate) type Live = BTreeMap<String, Box<dyn Island>>;
 
+/// An app kind refused because a core kind or an earlier view has its name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Clash {
+    pub kind: String,
+}
+
+/// An app's or a package's views for the desktop renderer: its kinds, its islands and its wraps.
 #[derive(Clone, Default)]
-pub(crate) struct Apps {
+pub struct Extensions {
+    names: Names,
     pub(crate) kinds: BTreeMap<String, View>,
     pub(crate) islands: BTreeMap<String, Make>,
     pub(crate) wraps: BTreeMap<String, Wrap>,
+}
+
+impl Extensions {
+    /// A bundle with nothing in it.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// The bundle with `draw` for the app kind `name`; a core kind's name or one it has already is refused.
+    pub fn kind(
+        mut self,
+        name: &str,
+        draw: impl Fn(&mut Ui, &AppBlock, &mut Out<'_>) + 'static,
+    ) -> Result<Self, Refused> {
+        self.names = self.names.kind(name)?;
+        self.kinds.insert(name.into(), Rc::new(draw));
+        Ok(self)
+    }
+
+    /// The bundle with `make` for the island `name`: one instance per block, kept until the block goes.
+    pub fn island<I: Island + 'static>(
+        mut self,
+        name: &str,
+        make: impl Fn() -> Box<I> + 'static,
+    ) -> Result<Self, Refused> {
+        if self.islands.contains_key(name) {
+            return Err(Refused::Twice { name: name.into() });
+        }
+        self.islands
+            .insert(name.into(), Rc::new(move || -> Box<dyn Island> { make() }));
+        Ok(self)
+    }
+
+    /// The bundle with `wrap` around every drawn block of `kind`, core or another's; a later wrap of it wins.
+    #[must_use]
+    pub fn wrap(mut self, kind: &str, wrap: impl Fn(&mut Ui, &Styled<'_>, &mut dyn FnMut(&mut Ui)) + 'static) -> Self {
+        self.wraps.insert(kind.into(), Rc::new(wrap));
+        self
+    }
+
+    /// The bundle with `other`'s views too: a kind or an island both have is refused, `other`'s wraps win.
+    pub fn and(mut self, other: Self) -> Result<Self, Refused> {
+        if let Some(name) = other.islands.keys().find(|n| self.islands.contains_key(*n)) {
+            return Err(Refused::Twice { name: name.clone() });
+        }
+        self.names = self.names.and(other.names)?;
+        self.kinds.extend(other.kinds);
+        self.islands.extend(other.islands);
+        self.wraps.extend(other.wraps);
+        Ok(self)
+    }
+
+    /// The kinds it has views for, as `check`, `lint` and `gate` take them.
+    #[must_use]
+    pub fn names(&self) -> &Names {
+        &self.names
+    }
 }
 
 pub(crate) fn tone(b: &Block) -> Option<Tone> {

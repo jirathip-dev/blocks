@@ -3,6 +3,7 @@ mod built;
 pub mod catalog;
 mod diff;
 pub mod expr;
+mod extensions;
 pub mod gesture;
 pub mod guard;
 #[cfg(feature = "input")]
@@ -29,6 +30,7 @@ pub mod testing;
 pub use blocks_macros::FromValues;
 pub use built::{Built, Fault};
 pub use diff::diff;
+pub use extensions::{Extensions, Refused};
 #[cfg(feature = "input")]
 pub use input::{FromValues, Invalid};
 pub use kind::*;

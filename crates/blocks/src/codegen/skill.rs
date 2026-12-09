@@ -14,6 +14,7 @@ const FIXED: &str = "fixtures/guard/fixed";
 const EVALS: &str = "fixtures/skill/evals";
 const BIN: &str = "crates/blocks-cli/src/gen/skill.rs";
 const TEST: &str = "crates/blocks/tests/guard/testing.rs";
+const EXT: &str = "crates/blocks/tests/check/extensions.rs";
 
 const HEAD: &str = "---\nname: blocks\ndescription: Build a blocks screen as data: the kinds and their fields, the guard's rules, and \
 example screens that pass them. Use it when writing or changing a screen.\n---\n\n# blocks\n\n\
@@ -31,6 +32,7 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     out.push(("rules.md".into(), rules(root)?));
     out.extend(examples(root)?);
     out.push(("testing.md".into(), testing(root)?));
+    out.push(("extensions.md".into(), extensions(root)?));
     for name in ["evals.json", "README.md"] {
         let text = std::fs::read_to_string(root.join(EVALS).join(name))?;
         out.push((format!("evals/{name}"), text));
@@ -74,7 +76,7 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
         }
         out.push((format!("kinds/{kind}.md"), page));
     }
-    index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n");
+    index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n");
     out.insert(0, ("SKILL.md".into(), index));
     Ok(out)
 }
@@ -138,6 +140,21 @@ fn testing(root: &Path) -> std::io::Result<String> {
          normal and wasm builds and adds no dependency. `tree(&screen)` reads a screen as web's `tree.ts` does: `has(id)` \
          then `kind`, `value`, `role` and `named`, and `gate(app_kinds)` fails listing every guard finding. \
          `answer(&answer)` holds an app's answer to `ops` and `toast`. Each failure names the block's id and what it found.\n\n\
+         ```rust\n{test}```\n"
+    ))
+}
+
+fn extensions(root: &Path) -> std::io::Result<String> {
+    let test = std::fs::read_to_string(root.join(EXT))?;
+    Ok(format!(
+        "# Extensions: an app's and its packages' kinds in one bundle\n\n\
+         An app's own kinds, and each package's, go in one `Extensions` value: `kind(name)` adds one, `and(other)` \
+         merges a package's in, and `kinds()` is the list `check`, `guard::lint` and `testing`'s `gate` take. A core \
+         kind's name is refused as `Refused::Core`, a kind two bundles take as `Refused::Twice`. A desktop app builds \
+         `Extensions` from `blocks-desktop` the same way with each kind's view, island and wrap, hands it to \
+         `Kit::extensions` and checks against `kit.names().kinds()`. A package depends on `blocks` with \
+         `default-features = false` and puts each renderer behind its own feature: `docs/consume/packages.md` in the \
+         blocks repo.\n\n\
          ```rust\n{test}```\n"
     ))
 }

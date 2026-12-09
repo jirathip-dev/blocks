@@ -9,7 +9,7 @@ use serde_json::Value;
 use crate::art::Art;
 use crate::draw;
 use crate::drawn::{spot, Rec};
-use crate::island::{tone, Apps, Styled};
+use crate::island::{tone, Extensions, Styled};
 use crate::look::Look;
 use crate::picture::{self, Frame, Have, Pictures};
 
@@ -29,7 +29,7 @@ pub(crate) struct Local {
 pub(crate) struct Ground<'a> {
     pub(crate) look: &'a Look,
     pub(crate) art: &'a dyn Art,
-    pub(crate) apps: &'a Apps,
+    pub(crate) apps: &'a Extensions,
     pub(crate) pictures: Option<&'a Pictures>,
     pub(crate) local: &'a Local,
     pub(crate) now: f64,
@@ -38,7 +38,7 @@ pub(crate) struct Ground<'a> {
 pub(crate) struct Cx<'a> {
     pub(crate) look: &'a Look,
     pub(crate) art: &'a dyn Art,
-    pub(crate) apps: &'a Apps,
+    pub(crate) apps: &'a Extensions,
     pictures: Option<&'a Pictures>,
     pub(crate) now: f64,
     pub(crate) rec: &'a mut Rec,

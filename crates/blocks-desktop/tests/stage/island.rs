@@ -4,7 +4,7 @@ use std::rc::Rc;
 use crate::support::{labels, pass_with};
 use blocks::Block;
 use blocks::Fields;
-use blocks_desktop::{Island, Kit, Out, Stage};
+use blocks_desktop::{Extensions, Island, Kit, Out, Stage};
 
 struct Count;
 
@@ -18,10 +18,13 @@ impl Island for Count {
 fn an_island_is_made_once_per_block_kept_through_passes_and_ops_and_dropped_when_its_block_goes() {
     let made = Rc::new(Cell::new(0));
     let count = Rc::clone(&made);
-    let kit = Kit::default().island("x-count", move || {
-        count.set(count.get() + 1);
-        Box::new(Count)
-    });
+    let ext = Extensions::new()
+        .island("x-count", move || {
+            count.set(count.get() + 1);
+            Box::new(Count)
+        })
+        .unwrap();
+    let kit = Kit::default().extensions(ext);
     let with = |n: u32| -> Block {
         serde_json::from_value(serde_json::json!({"type": "screen", "id": "s", "blocks": [
             {"type": "island", "id": "c", "name": "x-count", "fallback": {"title": "Count"}, "props": {"n": n}}

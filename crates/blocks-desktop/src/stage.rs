@@ -12,23 +12,17 @@ use crate::art::{Art, Plain};
 use crate::cx::{Cx, Ground, Local};
 use crate::draw::kinds;
 use crate::drawn::{Drawn, Rec};
-use crate::island::{Apps, Island, Live, Out, Styled};
+use crate::island::{Clash, Extensions, Island, Live, Out, Styled};
 use crate::look::Look;
 use crate::picture::{self, Pictures};
 
-/// What an app hands every pass: its look, its art, its own kinds, its islands and its wraps.
+/// What an app hands every pass: its look, its art, its pictures and one bundle of its and its packages' views.
 #[derive(Clone)]
 pub struct Kit {
     look: Look,
     art: Rc<dyn Art>,
-    apps: Apps,
+    apps: Extensions,
     pictures: Option<Pictures>,
-}
-
-/// An app kind refused because a core kind has its name.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Clash {
-    pub kind: String,
 }
 
 impl Default for Kit {
@@ -38,12 +32,12 @@ impl Default for Kit {
 }
 
 impl Kit {
-    /// A kit that draws with `look` and no art.
+    /// A kit that draws with `look`, no art and no extensions.
     pub fn new(look: Look) -> Self {
         Self {
             look,
             art: Rc::new(Plain),
-            apps: Apps::default(),
+            apps: Extensions::default(),
             pictures: None,
         }
     }
@@ -66,33 +60,43 @@ impl Kit {
         }
     }
 
-    /// The kit with `draw` for the app's own kind `name`; a core kind's name is refused.
-    pub fn kind(
-        mut self,
-        name: &str,
-        draw: impl Fn(&mut Ui, &AppBlock, &mut Out<'_>) + 'static,
-    ) -> Result<Self, Clash> {
-        if Block::KINDS.contains(&name) {
-            return Err(Clash { kind: name.into() });
-        }
-        self.apps.kinds.insert(name.into(), Rc::new(draw));
-        Ok(self)
+    /// The kit drawing `ext`'s kinds, islands and wraps, in place of the ones it had.
+    #[must_use]
+    pub fn extensions(self, ext: Extensions) -> Self {
+        Self { apps: ext, ..self }
     }
 
-    /// The kit with `make` for the island `name`: one instance per block, kept until the block goes.
+    /// The kinds the kit has views for, as `check`, `lint` and `gate` take them.
     #[must_use]
-    pub fn island<I: Island + 'static>(mut self, name: &str, make: impl Fn() -> Box<I> + 'static) -> Self {
-        self.apps
-            .islands
-            .insert(name.into(), Rc::new(move || -> Box<dyn Island> { make() }));
-        self
+    pub fn names(&self) -> &blocks::Extensions {
+        self.apps.names()
+    }
+
+    /// The kit with `draw` for the app's own kind `name`; a core kind's name or one it has is refused.
+    #[deprecated(note = "use `Kit::extensions` with `Extensions::kind`; goes at 4.0")]
+    pub fn kind(self, name: &str, draw: impl Fn(&mut Ui, &AppBlock, &mut Out<'_>) + 'static) -> Result<Self, Clash> {
+        let apps = self.apps.kind(name, draw).map_err(|_| Clash { kind: name.into() })?;
+        Ok(Self { apps, ..self })
+    }
+
+    /// The kit with `make` for the island `name`; an island it has already keeps its first maker.
+    #[must_use]
+    #[deprecated(note = "use `Kit::extensions` with `Extensions::island`; goes at 4.0")]
+    pub fn island<I: Island + 'static>(self, name: &str, make: impl Fn() -> Box<I> + 'static) -> Self {
+        let apps = self
+            .apps
+            .clone()
+            .island(name, make)
+            .unwrap_or_else(|_| self.apps.clone());
+        Self { apps, ..self }
     }
 
     /// The kit with `wrap` around every drawn block of `kind`, core or the app's.
     #[must_use]
-    pub fn wrap(mut self, kind: &str, wrap: impl Fn(&mut Ui, &Styled<'_>, &mut dyn FnMut(&mut Ui)) + 'static) -> Self {
-        self.apps.wraps.insert(kind.into(), Rc::new(wrap));
-        self
+    #[deprecated(note = "use `Kit::extensions` with `Extensions::wrap`; goes at 4.0")]
+    pub fn wrap(self, kind: &str, wrap: impl Fn(&mut Ui, &Styled<'_>, &mut dyn FnMut(&mut Ui)) + 'static) -> Self {
+        let apps = self.apps.wrap(kind, wrap);
+        Self { apps, ..self }
     }
 }
 
