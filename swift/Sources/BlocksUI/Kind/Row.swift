@@ -63,7 +63,8 @@ internal struct RowBlock: View {
             if let figure = block.figure { Figure(figure: figure) }
             VStack(alignment: .leading, spacing: 2) {
                 if let title = block.title {
-                    Text(title).ui(15, commandRow != nil && commandRow == block.id ? .semibold : .medium, look).lineLimit(1)
+                    let keyed = block.key.map { Text("\(Text($0).foregroundStyle(palette.mute)) \(title)") }
+                    (keyed ?? Text(title)).ui(15, commandRow != nil && commandRow == block.id ? .semibold : .medium, look).lineLimit(1)
                     .foregroundStyle(
                         style == "destructive" ? palette.red : style == "link" ? palette.link : palette.foreground)
                 }

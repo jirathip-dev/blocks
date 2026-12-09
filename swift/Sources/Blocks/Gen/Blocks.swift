@@ -2945,6 +2945,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var handle: Bool?
     public var id: String?
     public var indent: UInt8?
+    public var key: String?
     public var lifted: Bool?
     public var menu: [Act]?
     public var rounds: [Round]?
@@ -2957,7 +2958,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var title: String?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, title: String? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, title: String? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.badge = badge
         self.bar = bar
@@ -2967,6 +2968,7 @@ public struct Row: Codable, Equatable, Sendable {
         self.handle = handle
         self.id = id
         self.indent = indent
+        self.key = key
         self.lifted = lifted
         self.menu = menu
         self.rounds = rounds

@@ -7309,6 +7309,12 @@ var defs = {
           "null"
         ]
       },
+      "key": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "lifted": {
         "type": [
           "boolean",

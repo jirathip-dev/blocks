@@ -1,5 +1,5 @@
 use blocks::{Bar, Row, Toned};
-use egui::{vec2, Rect, RichText, Sense, Ui};
+use egui::{vec2, Rect, RichText, Sense, TextWrapMode, Ui};
 
 use crate::act;
 use crate::bidi;
@@ -28,7 +28,16 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             cx.art.figure(f, ui);
         }
         ui.vertical(|ui| {
-            bidi::label(ui, RichText::new(&b.title).color(look.fg(ui)));
+            let title = RichText::new(&b.title).color(look.fg(ui));
+            if let Some(k) = &b.key {
+                ui.horizontal(|ui| {
+                    ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+                    bidi::label(ui, RichText::new(k).color(look.mute(ui)));
+                    bidi::label(ui, title);
+                });
+            } else {
+                bidi::label(ui, title);
+            }
             if let Some(s) = &b.subtitle {
                 toned(ui, cx, s);
             }

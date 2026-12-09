@@ -39,6 +39,9 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
         figure(w, f);
     }
     w.open("span", "rm", &[]);
+    if let Some(k) = get(b, "key") {
+        w.el("span", "rk b-row__key", k);
+    }
     w.el("span", "rt b-row__title as-title-label", &shown(b.get("title")));
     badge(w, "b-row__badge", b.get("badge"));
     if let Some(sub) = b.get("subtitle").filter(|v| sub && !v.is_null()) {

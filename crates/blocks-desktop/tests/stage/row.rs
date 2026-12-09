@@ -81,3 +81,25 @@ fn tab_focuses_the_first_tappable_row_and_enter_sends_its_tap() {
     let acts: Vec<_> = sent.into_iter().map(|(_, a, _)| a).collect();
     assert_eq!(acts, ["open-thread"]);
 }
+
+#[test]
+fn a_rows_key_draws_before_its_title_on_its_line() {
+    let mut stage = crate::support::staged(serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        {"type": "row", "id": "r", "key": "#686", "title": "Build"}
+    ]}));
+    let update = crate::support::pass(&mut stage);
+    let at = |text: &str| {
+        update
+            .nodes
+            .iter()
+            .find(|(_, n)| n.label() == Some(text) || n.value() == Some(text))
+            .and_then(|(_, n)| n.bounds())
+            .unwrap_or_else(|| panic!("{text} not drawn: {:?}", crate::support::labels(&update)))
+    };
+    let (key, title) = (at("#686"), at("Build"));
+    assert!(key.x1 <= title.x0, "key {key:?} not before title {title:?}");
+    assert!(
+        (key.y0 - title.y0).abs() < 1.0,
+        "key {key:?} off title {title:?}'s line"
+    );
+}

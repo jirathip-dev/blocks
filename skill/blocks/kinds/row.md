@@ -1,6 +1,6 @@
 # `row`
 
-One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
+One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
 
 The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 
@@ -17,6 +17,7 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 | `handle` | `boolean` | optional |
 | `id` | `string` | optional |
 | `indent` | `number` | optional |
+| `key` | `string` | optional |
 | `lifted` | `boolean` | optional |
 | `menu` | `Act[]` | optional |
 | `rounds` | `Round[]` | optional |
@@ -35,6 +36,7 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 {
   "type": "row",
   "id": "build",
+  "key": "#686",
   "title": "Build",
   "subtitle": "green",
   "badge": {

@@ -6364,6 +6364,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "key": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "lifted": {
         "type": [
           "boolean",

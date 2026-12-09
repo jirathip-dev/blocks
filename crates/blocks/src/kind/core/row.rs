@@ -3,9 +3,10 @@ use crate::kind::{Accessory, Act, Bar, Block, Figure, Label, Round, RowStyle, Sh
 listed! { 4: Row(Row) = "row" }
 
 kind! {
-    /// One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
     pub struct Row {
         id: Option<String>,
+        key: Option<String>,
         #[serde(default)]
         title: String,
         subtitle: Option<Toned>,
@@ -40,5 +41,5 @@ pub(super) fn sample() -> Vec<Block> {
         text: Shown::Text("passed".into()),
         tone: Some(Tone::Ok),
     };
-    vec![Block::Row(Box::new(build().badge(passed)))]
+    vec![Block::Row(Box::new(build().key("#686").badge(passed)))]
 }

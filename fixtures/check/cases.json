@@ -5046,6 +5046,7 @@
         "tone": "ok"
       },
       "id": "build",
+      "key": "#686",
       "subtitle": "green",
       "title": "Build",
       "type": "row",
@@ -8864,6 +8865,7 @@
             "tone": "ok"
           },
           "id": "build",
+          "key": "#686",
           "subtitle": "green",
           "title": "Build",
           "type": "row",

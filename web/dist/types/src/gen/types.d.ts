@@ -1121,6 +1121,7 @@ export type Row = {
     handle?: boolean | null;
     id?: string | null;
     indent?: number | null;
+    key?: string | null;
     lifted?: boolean | null;
     menu?: Act[] | null;
     rounds?: Round[] | null;

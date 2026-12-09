@@ -78,7 +78,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const badge = b.badge == null ? null : tone(b.badge);
   const fig = b.figure ? c.theme.figure(b.figure) : null;
   if (fig instanceof Element) fig.classList.add("b-row__figure");
-  const main = h("span", "rm", h("span", "rt b-row__title as-title-label", b.title ?? ""));
+  const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? ""));
   if (badge) main.append(" ", tagged("b-row__badge", badge));
   if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, ticked(sub.text)));
   if (b.bar) {

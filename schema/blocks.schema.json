@@ -7284,7 +7284,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -7360,6 +7360,12 @@
           "minimum": 0,
           "type": [
             "integer",
+            "null"
+          ]
+        },
+        "key": {
+          "type": [
+            "string",
             "null"
           ]
         },

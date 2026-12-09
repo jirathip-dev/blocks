@@ -846,6 +846,7 @@ dialog.md:not([data-live]){position:relative;z-index:auto;inset:auto;transform:n
 .row.sticky{position:sticky;top:0;z-index:1;background:var(--bg)}
 .rm{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2)}
 .rt{min-width:0;max-width:100%}
+.rk{flex:none;color:var(--mute);white-space:nowrap}.rk+.rt{flex:1 1 0}
 .rs{flex-basis:100%;color:var(--mute);font-size:var(--fs-meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rs.bad{color:var(--r)}.rs.warn{color:var(--a)}
 .rv{flex:none;color:var(--mute);white-space:nowrap}

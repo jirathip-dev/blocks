@@ -14,7 +14,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`sheet`](kinds/sheet.md): The modal kind under its older name, drawn the same way: write `modal` in a new screen.
 - [`section`](kinds/section.md): A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.
 - [`list`](kinds/list.md): A list of rows.
-- [`row`](kinds/row.md): One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
+- [`row`](kinds/row.md): One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
 - [`card`](kinds/card.md): A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.
 - [`choice`](kinds/choice.md): Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name.
 - [`form`](kinds/form.md): A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).
