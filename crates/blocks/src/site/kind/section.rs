@@ -4,7 +4,8 @@ use super::kids;
 use crate::site::write::{get, list, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    w.open_block("section", "sec", b, &[]);
+    let anchor: Vec<_> = get(b, "id").map(|i| ("id", i)).into_iter().collect();
+    w.open_block("section", "sec", b, &anchor);
     let fold = b.get("fold").and_then(|f| f.get("open")).and_then(Value::as_bool);
     if let Some(head) = get(b, "header").filter(|h| !h.is_empty()) {
         let k = match head.split(' ').next().unwrap_or_default() {

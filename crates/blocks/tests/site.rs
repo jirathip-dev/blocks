@@ -1,3 +1,5 @@
+#[path = "site/anchor.rs"]
+mod anchor;
 #[path = "site/field.rs"]
 mod field;
 #[path = "site/live.rs"]

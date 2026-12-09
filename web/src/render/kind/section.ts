@@ -9,6 +9,7 @@ const SH: Record<string, string> = { needs: "r", working: "g" };
 
 export function section(b: Section, c: Ctx): HTMLElement {
   const s = el("section", "sec");
+  if (b.id) s.id = b.id;
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;
   const open = b.fold?.open ?? null;

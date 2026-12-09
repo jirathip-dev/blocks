@@ -36,3 +36,7 @@ test("a section without fold draws its header as text with no button, as before"
   ok(head && head.textContent === "Today");
   deepStrictEqual(texts(e), ["today-note"]);
 });
+
+test("a section's id is its HTML id, so a #id link lands on it after a render", () => {
+  strictEqual(render(fixture("section"), ctx()).id, "today");
+});
