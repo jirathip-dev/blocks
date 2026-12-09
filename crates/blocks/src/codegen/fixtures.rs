@@ -65,6 +65,7 @@ fn html(root: &Path) -> std::io::Result<Files> {
             description: "One shape, three renderers",
             canonical: "https://blocks.test/",
             image: Some("/og.png"),
+            icon: None,
             lang: "en",
         };
         let s = site::Site {

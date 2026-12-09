@@ -151,3 +151,13 @@ fn the_new_style_axes_draw_no_control_that_does_nothing() {
         assert!(s.contains("data-block=\"card\""), "{axis}: no sample card");
     }
 }
+
+#[test]
+fn every_page_names_the_tab_icon_the_site_ships() {
+    let out = build("icon");
+    assert!(out.join("media/icon.svg").is_file());
+    for f in ["index.html", "examples.html", "kind-button.html"] {
+        let html = fs::read_to_string(out.join(f)).unwrap();
+        assert!(html.contains("<link rel=\"icon\" href=\"media/icon.svg\">"), "{f}");
+    }
+}

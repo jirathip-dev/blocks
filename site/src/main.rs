@@ -92,11 +92,10 @@ fn write(out: &Path, p: &Page, look: &Look, looks: &[(&str, &Look)]) -> Result<(
     if !faults.is_empty() {
         return Err(format!("{}: {faults:?}", p.file).into());
     }
-    let path = if p.file == "index.html" { "" } else { p.file.as_str() };
-    let title = if p.file == "index.html" {
-        "blocks: typed screens, three renderers".to_string()
+    let (path, title) = if p.file == "index.html" {
+        ("", "blocks: typed screens, three renderers".to_string())
     } else {
-        format!("{} · blocks", p.title)
+        (p.file.as_str(), format!("{} · blocks", p.title))
     };
     let s = Site {
         head: Head {
@@ -104,6 +103,7 @@ fn write(out: &Path, p: &Page, look: &Look, looks: &[(&str, &Look)]) -> Result<(
             description: &p.description,
             canonical: &format!("{BASE}{path}"),
             image: None,
+            icon: Some("media/icon.svg"),
             lang: "en",
         },
         look,

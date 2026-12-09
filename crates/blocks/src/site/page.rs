@@ -6,12 +6,13 @@ use super::write::{esc, W};
 use crate::theme::{css, PerMode, Scheme, Style};
 use crate::Built;
 
-/// What a page's head says: its title, description, canonical URL, preview image and language.
+/// What a page's head says: its title, description, canonical URL, preview image, tab icon and language.
 pub struct Head<'a> {
     pub title: &'a str,
     pub description: &'a str,
     pub canonical: &'a str,
     pub image: Option<&'a str>,
+    pub icon: Option<&'a str>,
     pub lang: &'a str,
 }
 
@@ -73,42 +74,62 @@ pub fn page(screen: &Built, site: &Site<'_>) -> String {
     };
     meta("name", "twitter:card", card);
     out.push_str(&format!("<link rel=\"canonical\" href=\"{}\">", esc(h.canonical)));
+    out.push_str(&icon(h.icon));
     out.push_str(&style(site));
     out.push_str(&format!("</head><body><main>{}</main>{}", w.out, w.forms));
     if let Some(l) = &site.live {
-        let json = serde_json::to_string(screen.value())
-            .unwrap_or_default()
-            .replace('<', "\\u003c");
-        let looks: Map<String, Value> = l
-            .looks
-            .iter()
-            .map(|(n, s)| ((*n).to_string(), serde_json::to_value(s).unwrap_or_default()))
-            .collect();
-        let (drawn, module) = l.drawn.as_ref().map_or_else(
-            || (String::new(), format!("<script type=\"module\" src=\"{}\"></script>", esc(l.js))),
-            |d| {
-                let js = serde_json::to_string(l.js).unwrap_or_default().replace('<', "\\u003c");
-                let load = format!("import(new URL({js}, document.baseURI).href)");
-                let load = if d.critical.is_empty() {
-                    load
-                } else {
-                    let hrefs = serde_json::to_string(site.css).unwrap_or_default().replace('<', "\\u003c");
-                    format!("{{ for (const href of {hrefs}) document.head.append(Object.assign(document.createElement(\"link\"), {{ rel: \"stylesheet\", href }})); {load}; }}")
-                };
-                (
-                    format!(" data-epoch=\"{}\" data-rev=\"{}\"", esc(d.epoch), d.rev),
-                    format!("<script type=\"module\">requestAnimationFrame(() => {load})</script>"),
-                )
-            },
-        );
-        out.push_str(&format!(
-            "<script type=\"application/vnd.blocks+json\" id=\"blocks-screen\" data-stream=\"{}\"{drawn} data-action=\"{}\" data-looks=\"{}\">{json}</script>{module}",
-            esc(l.stream),
-            esc(site.action),
-            esc(&Value::Object(looks).to_string()),
-        ));
+        out.push_str(&live(screen, site, l));
     }
     out + "</body></html>"
+}
+
+fn live(screen: &Built, site: &Site<'_>, l: &Live<'_>) -> String {
+    let json = serde_json::to_string(screen.value())
+        .unwrap_or_default()
+        .replace('<', "\\u003c");
+    let looks: Map<String, Value> = l
+        .looks
+        .iter()
+        .map(|(n, s)| ((*n).to_string(), serde_json::to_value(s).unwrap_or_default()))
+        .collect();
+    let (drawn, module) = l.drawn.as_ref().map_or_else(
+        || (String::new(), format!("<script type=\"module\" src=\"{}\"></script>", esc(l.js))),
+        |d| {
+            let js = serde_json::to_string(l.js).unwrap_or_default().replace('<', "\\u003c");
+            let load = format!("import(new URL({js}, document.baseURI).href)");
+            let load = if d.critical.is_empty() {
+                load
+            } else {
+                let hrefs = serde_json::to_string(site.css).unwrap_or_default().replace('<', "\\u003c");
+                format!("{{ for (const href of {hrefs}) document.head.append(Object.assign(document.createElement(\"link\"), {{ rel: \"stylesheet\", href }})); {load}; }}")
+            };
+            (
+                format!(" data-epoch=\"{}\" data-rev=\"{}\"", esc(d.epoch), d.rev),
+                format!("<script type=\"module\">requestAnimationFrame(() => {load})</script>"),
+            )
+        },
+    );
+    format!(
+        "<script type=\"application/vnd.blocks+json\" id=\"blocks-screen\" data-stream=\"{}\"{drawn} data-action=\"{}\" data-looks=\"{}\">{json}</script>{module}",
+        esc(l.stream),
+        esc(site.action),
+        esc(&Value::Object(looks).to_string()),
+    )
+}
+
+fn icon(icon: Option<&str>) -> String {
+    let Some(i) = icon else {
+        return String::new();
+    };
+    let png = std::path::Path::new(i)
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("png"));
+    let touch = if png {
+        format!("<link rel=\"apple-touch-icon\" href=\"{}\">", esc(i))
+    } else {
+        String::new()
+    };
+    format!("<link rel=\"icon\" href=\"{}\">{touch}", esc(i))
 }
 
 fn style(site: &Site<'_>) -> String {

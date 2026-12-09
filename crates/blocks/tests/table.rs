@@ -25,6 +25,7 @@ fn page(t: Table, lang: &str) -> String {
         description: "d",
         canonical: "https://x.test/",
         image: None,
+        icon: None,
         lang,
     };
     let s = Site {

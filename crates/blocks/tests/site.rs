@@ -36,6 +36,7 @@ fn page(live: Option<Live<'_>>) -> String {
             description: "Plans",
             canonical: "https://example.org/pricing",
             image: Some("/og.png"),
+            icon: Some("logo.png"),
             lang: "en",
         },
         look: &look,
@@ -56,6 +57,7 @@ fn a_page_has_its_head_escaped_text_and_no_script_without_live() {
         "<link rel=\"canonical\" href=\"https://example.org/pricing\">",
         "<meta property=\"og:image\" content=\"/og.png\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+        "<link rel=\"icon\" href=\"logo.png\"><link rel=\"apple-touch-icon\" href=\"logo.png\">",
         "<link rel=\"stylesheet\" href=\"/blocks.css\"><link rel=\"stylesheet\" href=\"/app.css\">",
         "@media (prefers-color-scheme: dark)",
         "&#60;b&#62;Tom &#38; &#34;Jerry&#34;&#60;/b&#62;",
@@ -84,6 +86,7 @@ fn a_page_links_only_the_stylesheets_it_is_given_and_a_sheet_tap_names_its_sheet
             description: "d",
             canonical: "https://example.org/blocks/",
             image: None,
+            icon: None,
             lang: "en",
         },
         look: &look,
@@ -100,6 +103,7 @@ fn a_page_links_only_the_stylesheets_it_is_given_and_a_sheet_tap_names_its_sheet
     assert!(p.contains("<link rel=\"stylesheet\" href=\"blocks.css\">"), "{p}");
     assert!(!p.contains("href=\"/"), "{p}");
     assert!(p.contains("<meta name=\"twitter:card\" content=\"summary\">"));
+    assert!(!p.contains("icon"), "{p}");
     assert!(
         p.contains("data-id=\"look\" type=\"button\" data-sheet=\"look\""),
         "{p}"
