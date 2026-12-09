@@ -7,8 +7,8 @@ pick!(
 
 const READABLE: &[Rule] = &[Rule::sheet(concat!(
                 ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}",
-                ".st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4)}",
-                ".st b{font-size:calc(1.6 * var(--fs));line-height:1.2;color:var(--fg)}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}",
+                ".st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4);color:var(--fg)}",
+                ".st b{font-size:calc(1.6 * var(--fs));line-height:1.2}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}",
                 ".spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}",
                 ":is(.df,.dff,.dfb){font-size:var(--fs-meta)}",
                 "@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}",
