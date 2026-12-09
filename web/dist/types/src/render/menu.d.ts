@@ -1,7 +1,8 @@
-import type { Act } from "../gen/types.ts";
+import type { Act, PickOption } from "../gen/types.ts";
 import type { Ctx } from "./ctx.ts";
 export declare function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on?: {
     block?: string | null | undefined;
     said?: string;
     part?: string;
 }): HTMLElement[];
+export declare function options(name: string, said: string, all: PickOption[], now: unknown, pick: (value: string) => void, c: Ctx, into: HTMLElement, button: HTMLElement): void;

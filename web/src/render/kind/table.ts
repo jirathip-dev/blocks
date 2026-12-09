@@ -4,6 +4,7 @@ import { btn, el, h, labelled } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
 import { atEnd as end, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../core/kind/table.ts";
 import { edited, gestured, held, ticked } from "../../gesture.ts";
+import { options } from "../menu.ts";
 import { paged } from "../more.ts";
 
 type Pos = { row: string; col: string };
@@ -67,6 +68,17 @@ function flip(v: View, p: Pos) {
   st.no = "";
   ticked(cellAt(v, p), c, { block: b, gesture: b.edit, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(r.cells[p.col] !== true));
   refresh(v);
+}
+
+function picker(v: View, p: Pos, into: HTMLElement, button = into) {
+  const { b, c, st } = v;
+  const x = b.columns.find((x) => x.id === p.col);
+  const r = b.rows.find((r) => r.id === p.row);
+  const g = b.edit;
+  if (!g || !x || !r) return;
+  const show = (at: string) => (at === "refused" && (st.no = pk(p)), refresh(v));
+  const pick = (value: string) => ((st.no = ""), ticked(into, c, { block: b, gesture: g, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, value), refresh(v));
+  options(`${b.id ?? ""}-${p.row}-${p.col}`, `${x.label}, ${named(b, r)}`, x.options ?? [], r.cells[p.col], pick, c, into, button);
 }
 
 function tick(v: View, on: boolean, label: string, set: (on: boolean) => void, mixed = false) {
@@ -345,6 +357,14 @@ function cursor(v: View, p: Pos, focus = true) {
 
 type Open = { typed?: string | null; into?: HTMLElement; field?: boolean };
 
+function chosen(v: View, p: Pos, x: Column, into: HTMLElement, typed: string | null | undefined): boolean {
+  if (typed !== undefined) return x.kind === "check";
+  if (x.kind === "check") flip(v, p);
+  else if (x.kind === "pick") picker(v, p, into);
+  else return false;
+  return true;
+}
+
 function open(v: View, p: Pos, o: Open = {}) {
   const { b, c, st } = v;
   const x = b.columns.find((x) => x.id === p.col);
@@ -352,7 +372,7 @@ function open(v: View, p: Pos, o: Open = {}) {
   const into = o.into ?? cellAt(v, p);
   const off = !into || into.getAttribute("aria-disabled") === "true" || into.querySelector(".tbi") || sent(v, p.row, p.col) !== undefined;
   if (!b.edit || !x || !r || !into || off || !rules.word(b, { row: p.row, column: p.col })) return;
-  if (x.kind === "check") return o.typed === undefined ? flip(v, p) : undefined;
+  if (chosen(v, p, x, into, o.typed)) return;
   const was = r.cells[x.id];
   const input = Object.assign(el("input", "tbi"), { value: o.typed ?? (typeof was === "number" ? String(was) : typeof was === "string" ? was : "") });
   input.setAttribute("aria-label", `${x.label}, ${named(b, r)}`);
@@ -363,7 +383,7 @@ function open(v: View, p: Pos, o: Open = {}) {
     into.classList.toggle("bad", on);
     input.setAttribute("aria-invalid", String(on));
     into.querySelector(".tbx")?.remove();
-    if (on) into.append(h("span", "tbx", x.kind === "date" ? "not a date (2026-01-31)" : "not a number"));
+    if (on) into.append(h("span", "tbx", x.kind === "date" ? "not a date (2026-01-31)" : x.kind === "pick" ? "not an option" : "not a number"));
   };
   const left = (how: string) => {
     input.remove();
@@ -405,7 +425,7 @@ function keys(v: View, tb: HTMLElement) {
   tb.addEventListener("click", (e) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi")) return;
+    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu"))) return;
     cursor(v, { row, col: td.dataset["c"] }, false);
     open(v, { row, col: td.dataset["c"] });
   });
@@ -426,9 +446,12 @@ function sheet(v: View, d: Shown): HTMLElement[] {
     const f = h("label", `fd shf ${end(x) ? "end" : "start"}`, h("span", "fk", x.label, ...(u ? [h("span", "tbu", u)] : [])));
     const typed = k === "ed" && !r.fixed;
     const tickable = typed && x.kind === "check";
-    const into = h("span", "shv", ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : typed ? [] : [shown(x, at(r, x.id))]));
+    const pickable = typed && x.kind === "pick";
+    const choose = btn(shown(x, at(r, x.id)));
+    const into = h("span", "shv", ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : pickable ? [choose] : typed ? [] : [shown(x, at(r, x.id))]));
     f.append(into);
     if (tickable) into.onclick = () => flip(v, { row: r.id, col: x.id });
+    else if (pickable) choose.onclick = () => picker(v, { row: r.id, col: x.id }, into, choose);
     else if (typed) open(v, { row: r.id, col: x.id }, { into, field: true });
     if (sent(v, r.id, x.id) !== undefined) f.classList.add("sent");
     if (k === "app" && waits(v, r)) f.classList.add("wait");

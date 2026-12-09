@@ -100,7 +100,7 @@ pub(crate) fn options<'a>(
     on: bool,
     all: &'a [String],
     cur: Option<&str>,
-) -> Option<&'a str> {
+) -> (Response, Option<&'a str>) {
     let r = button(ui, cx, name, b, on && !all.is_empty());
     let picked = popup(ui, cx, &r, |ui, cx| {
         let mut picked = None;
@@ -118,7 +118,7 @@ pub(crate) fn options<'a>(
         }
         picked
     });
-    picked.flatten()
+    (r, picked.flatten())
 }
 
 fn button(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, on: bool) -> Response {

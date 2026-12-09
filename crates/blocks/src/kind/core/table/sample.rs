@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use super::{Cell, Column, ColumnKind, ExportFormat, PhonePart, Table, TableRow, TableSelect, BulkAction, TableSort, SortDir, Total};
+use super::{Cell, Column, ColumnKind, ExportFormat, PhonePart, PickOption, Table, TableRow, TableSelect, BulkAction, TableSort, SortDir, Total};
 use crate::expr::{Expr, Lit};
 use crate::kind::{Block, Era, Gesture, Label, Page, Tap, Tone};
 
@@ -349,6 +349,60 @@ fn needs() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn lines() -> Block {
+    let pick = |id: &str, label: &str, options: &[(&str, &str)]| Column {
+        edit: Some(true),
+        options: Some(
+            options
+                .iter()
+                .map(|(value, label)| PickOption {
+                    value: (*value).into(),
+                    label: (*label).into(),
+                })
+                .collect(),
+        ),
+        ..col(id, label, ColumnKind::Pick)
+    };
+    let columns = vec![
+        col("item", "Item", ColumnKind::Text),
+        Column {
+            edit: Some(true),
+            digits: Some(0),
+            ..col("qty", "Qty", ColumnKind::Number)
+        },
+        pick("unit", "Unit", &[("pc", "piece"), ("m", "metre"), ("day", "day")]),
+        Column {
+            edit: Some(true),
+            ..col("rate", "Rate", ColumnKind::Number)
+        },
+        pick("ccy", "Currency", &[("THB", "Thai baht"), ("USD", "US dollar"), ("EUR", "Euro")]),
+    ];
+    let row = |id: &str, item: &str, qty: u32, unit: &str, rate: u32, ccy: &str| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("item".to_string(), Cell::Text(item.into())),
+            ("qty".into(), Cell::Number(qty.into())),
+            ("unit".into(), Cell::Text(unit.into())),
+            ("rate".into(), Cell::Number(rate.into())),
+            ("ccy".into(), Cell::Text(ccy.into())),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        row("pipe", "Steel pipe 2in", 40, "m", 410, "THB"),
+        row("valve", "Gate valve 3in", 4, "pc", 120, "USD"),
+        row("crane", "Crane hire", 2, "day", 900, "EUR"),
+        row("fitter", "Fitter", 6, "day", 2_400, "THB"),
+    ];
+    let edit = Gesture {
+        action: "set-line".into(),
+        name: "cell".into(),
+        enabled: None,
+    };
+    let table = Table::new(columns, rows).id("lines").title("Costing lines").edit(edit);
+    Block::Table(Box::new(table))
+}
+
 pub(in crate::kind::core) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged(), trend(), needs()]
+    vec![table(), grid(), paged(), trend(), needs(), lines()]
 }

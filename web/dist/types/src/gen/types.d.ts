@@ -256,6 +256,7 @@ export type Column = {
     kind: ColumnKind;
     label: string;
     max?: number | null;
+    options?: PickOption[] | null;
     phone?: PhonePart | null;
     sort?: boolean | null;
     tone?: Tone | null;
@@ -263,7 +264,7 @@ export type Column = {
     unit?: string | null;
     width?: number | null;
 };
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
 export type Composer = {
     action: string;
     acts?: Record<string, string> | null;
@@ -976,6 +977,10 @@ export type Pending = {
     text: string;
 };
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
+export type PickOption = {
+    label: string;
+    value: string;
+};
 export type Picked = string | string[];
 export type PickerField = {
     as?: PickerLook | null;

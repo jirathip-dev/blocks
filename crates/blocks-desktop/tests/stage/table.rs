@@ -78,3 +78,21 @@ fn a_check_cells_tick_box_sends_the_opposite_tick_as_a_cell_edit() {
     let cell = json!({"cell": {"row": "med", "column": "rigger", "value": false}});
     assert_eq!(sent(&events), [("requirements".into(), "set-need".into(), cell)]);
 }
+
+#[test]
+fn a_pick_cell_draws_its_options_label_and_a_picked_option_sends_its_value_as_a_cell_edit() {
+    let mut drawn = fixture("table-lines.json");
+    drawn.as_object_mut().unwrap().remove("edit");
+    let r = run(drawn);
+    for label in ["piece", "metre", "US dollar", "Thai baht", "Euro"] {
+        r.node(label);
+    }
+    let mut r = run(fixture("table-lines.json"));
+    assert_eq!(
+        sent(&r.press("Currency, Gate valve 3in")),
+        Vec::<(String, String, Value)>::new()
+    );
+    let events = r.press(" Euro");
+    let cell = json!({"cell": {"row": "valve", "column": "ccy", "value": "EUR"}});
+    assert_eq!(sent(&events), [("lines".into(), "set-line".into(), cell)]);
+}

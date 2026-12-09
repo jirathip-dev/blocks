@@ -4,6 +4,7 @@ import { atEnd, type CellEdit, cellRole as role, cellText, chunks, grid as rules
 import { at, total, unit } from "../../../src/core/table.ts";
 import { type Driven, edited, gestured, type Held, held, ticked } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
+import { options } from "../menu.ts";
 import { btn, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
@@ -25,6 +26,7 @@ type St = {
   no: string;
   sheet: string;
   open: (Pos & { typed: string | null }) | null;
+  pick: string;
   bad: Set<string>;
   fields: Map<string, number>;
 };
@@ -73,6 +75,22 @@ function flip(v: View, p: Pos) {
   const show = (at: string) => (at === "refused" && (st.no = pk(p)), v.draw());
   st.no = "";
   ticked(cellAt(v, p), v.c, { block: b, gesture: b.edit, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(r.cells[p.col] !== true));
+}
+
+function picker(v: View, r: TableRow, x: Column, field: boolean): ReactNode {
+  const { b, st } = v;
+  const p = { row: r.id, col: x.id };
+  const k = `${field ? "f" : "c"}\n${pk(p)}`;
+  const g = b.edit;
+  if (st.pick !== k || !g) return null;
+  const pick = (value: string) => {
+    const show = (at: string) => (at === "refused" && (st.no = pk(p)), v.draw());
+    st.no = st.pick = "";
+    ticked(cellAt(v, p), v.c, { block: b, gesture: g, rules, grab: { row: r.id, column: x.id }, item: pk(p), show }, value);
+    v.draw();
+  };
+  const closed = () => st.pick === k && ((st.pick = ""), v.draw());
+  return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named(b, r)}`, x.options ?? [], r.cells[x.id], pick, closed, field);
 }
 
 const every = (v: View, d: Shown, cls = "") => tick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all, cls);
@@ -204,7 +222,7 @@ function input(v: View, r: TableRow, x: Column, field: boolean): ReactNode[] {
   };
   const value = typed ?? (typeof was === "number" ? String(was) : typeof was === "string" ? was : "");
   const box = h("input", "tbi", { key: `${ik}\n${st.fields.get(x.id) ?? 0}`, defaultValue: value, "aria-label": `${x.label}, ${named(b, r)}`, "aria-invalid": st.bad.has(ik) ? "true" : undefined, ref: wire });
-  return [box, st.bad.has(ik) ? h("span", "tbx", null, x.kind === "date" ? "not a date (2026-01-31)" : "not a number") : null];
+  return [box, st.bad.has(ik) ? h("span", "tbx", null, x.kind === "date" ? "not a date (2026-01-31)" : x.kind === "pick" ? "not an option" : "not a number") : null];
 }
 
 function group(v: View, d: Shown, i: number): ReactNode {
@@ -247,7 +265,7 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
       "aria-description": k === "fx" ? "worked out" : undefined,
       "aria-busy": out ? "true" : undefined,
     };
-    return cell("td", x, d.role[i] ?? "meta", [...(typed && x.kind !== "check" ? [h("span", "tbf", null, ...kids)] : kids), ...(ing ? input(v, r, x, false) : [])], c === undefined && !typed, attrs);
+    return cell("td", x, d.role[i] ?? "meta", [...(typed && x.kind !== "check" ? [h("span", "tbf", null, ...kids)] : kids), ...(ing ? input(v, r, x, false) : []), picker(v, r, x, false)], c === undefined && !typed, attrs);
   });
   const edit = d.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named(b, r)}`, ...go(v, () => (st.sheet = r.id)) }, "›")) : null;
   const pick = d.pick ? h("td", "tbc", null, tick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => (on ? st.sel.add(r.id) : st.sel.delete(r.id)))) : null;
@@ -312,6 +330,7 @@ function open(v: View, p: Pos, typed: string | null = null) {
   const now = v.st.open !== null && pk(v.st.open) === pk(p);
   if (!v.b.edit || !td || now || td.getAttribute("aria-disabled") === "true" || sent(v, p.row, p.col) !== undefined || !rules.word(v.b, { row: p.row, column: p.col })) return;
   if (v.b.columns.some((x) => x.id === p.col && x.kind === "check")) return typed === null ? flip(v, p) : undefined;
+  if (typed === null && v.b.columns.some((x) => x.id === p.col && x.kind === "pick")) return void (v.st.pick = `c\n${pk(p)}`);
   v.st.open = { ...p, typed };
 }
 
@@ -336,12 +355,20 @@ function keys(v: View): Attrs {
   const onClick = (e: MouseEvent) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi")) return;
+    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu"))) return;
     v.st.cur = { row, col: td.dataset["c"] };
     open(v, v.st.cur);
     v.draw();
   };
   return { onKeyDown, onClick };
+}
+
+function field(v: View, r: TableRow, x: Column, typed: boolean, ing: boolean): ReactNode[] {
+  if (!typed) return [shown(x, at(r, x.id))];
+  if (x.kind === "check") return [box(v, r, x, at(r, x.id) === true, true)];
+  if (x.kind !== "pick") return ing ? input(v, r, x, true) : [];
+  const choose = () => ((v.st.pick = `f\n${pk({ row: r.id, col: x.id })}`), v.draw());
+  return [h("button", "", { key: "pick", type: "button", onClick: choose }, h("span", "", null, shown(x, at(r, x.id)))), picker(v, r, x, true)];
 }
 
 function sheet(v: View, d: Shown): ReactNode {
@@ -359,10 +386,10 @@ function sheet(v: View, d: Shown): ReactNode {
     const typed = k === "ed" && !r.fixed;
     const out = sent(v, r.id, x.id) !== undefined;
     const tickable = typed && x.kind === "check";
-    const ing = typed && !tickable && !out && rules.word(b, { row: r.id, column: x.id }) !== null;
+    const ing = typed && !tickable && x.kind !== "pick" && !out && rules.word(b, { row: r.id, column: x.id }) !== null;
     const bad = ing && st.bad.has(`f\n${pk({ row: r.id, col: x.id })}`);
     const flips = tickable ? { onClick: () => flip(v, { row: r.id, col: x.id }) } : null;
-    const into = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), flips, ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : typed ? (ing ? input(v, r, x, true) : []) : [shown(x, at(r, x.id))]));
+    const into = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), flips, ...field(v, r, x, typed, ing));
     const cls = [out ? "sent" : "", k === "app" && waits(v, r) ? "wait" : ""].filter(Boolean).join(" ");
     return h("label", `fd shf ${atEnd(x) ? "end" : "start"}`, { className: cls || undefined }, h("span", "fk", null, x.label, u ? h("span", "tbu", null, u) : null), into);
   });
@@ -397,6 +424,7 @@ const init = (b: Table): St => ({
   no: "",
   sheet: "",
   open: null,
+  pick: "",
   bad: new Set(),
   fields: new Map(),
 });

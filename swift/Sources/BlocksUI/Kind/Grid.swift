@@ -111,6 +111,13 @@ internal struct GridCell: View {
             )
             .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
             .opacity(grid.out[k] != nil ? 0.5 : 1)
+        } else if block.edit != nil, block.editable(col), row.fixed != true, col.kind == .pick {
+            PickedCell(
+                table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
+                value: row.cells[col.id].flatMap { if case .string(let s) = $0 { s } else { nil } } ?? "", out: GridState.typed($grid, k) {}
+            )
+            .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
+            .opacity(grid.out[k] != nil ? 0.5 : 1)
         } else if block.edit != nil, block.editable(col), row.fixed != true {
             Typed(
                 table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",

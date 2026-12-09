@@ -10,7 +10,7 @@ export const popoverId = (screen: string, name: string) => `m-${screen}-${name}`
 
 /// Brings a drawn menu to life: `aria-expanded`, focus on open, the arrow keys, and closing on a pick before the entry runs; returns what stops it.
 export function wired(button: HTMLElement, popover: HTMLElement): () => void {
-  const items = () => Array.from(popover.querySelectorAll<HTMLElement>("[role=menuitem]")).filter((e) => !e.matches(":disabled"));
+  const items = () => Array.from(popover.querySelectorAll<HTMLElement>("[role=menuitem], [role=menuitemradio]")).filter((e) => !e.matches(":disabled"));
   const toggled = () => {
     const open = popover.matches(":popover-open");
     button.setAttribute("aria-expanded", String(open));
@@ -29,7 +29,7 @@ export function wired(button: HTMLElement, popover: HTMLElement): () => void {
     all[move(all.findIndex((x) => x === document.activeElement), all.length - 1)]?.focus();
   };
   const picks = (e: Event) => {
-    if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem]")) return;
+    if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem], [role=menuitemradio]")) return;
     popover.hidePopover();
     button.focus();
   };

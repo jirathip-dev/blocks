@@ -1,0 +1,111 @@
+{
+  "columns": [
+    {
+      "id": "item",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "id": "qty",
+      "kind": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "edit": true,
+      "id": "unit",
+      "kind": "pick",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "options": [
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "value": "pc"
+        },
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "value": "m"
+        },
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "value": "day"
+        }
+      ]
+    },
+    {
+      "edit": true,
+      "id": "rate",
+      "kind": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "edit": true,
+      "id": "ccy",
+      "kind": "pick",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "options": [
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "value": "THB"
+        },
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "value": "USD"
+        },
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "value": "EUR"
+        }
+      ]
+    }
+  ],
+  "edit": {
+    "action": "set-line",
+    "name": "cell"
+  },
+  "id": "lines",
+  "rows": [
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

@@ -9,6 +9,7 @@ use serde_json::Value;
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::menu;
 
 pub(super) const DRAW: Option<Draw<Table>> = Some(draw);
 
@@ -337,6 +338,8 @@ fn item(b: &Table, d: &Shown<'_>, r: &TableRow, st: &mut St, ui: &mut Ui, cx: &m
         let grab = GridGrab::Cell { row: r.id.clone(), column: c.id.clone() };
         if b.edit.is_some() && b.word(&grab).is_some() && c.kind == ColumnKind::Check {
             ticked(b, r, c, &grab, ui, cx);
+        } else if b.edit.is_some() && b.word(&grab).is_some() && c.kind == ColumnKind::Pick {
+            picked(b, r, c, &grab, ui, cx);
         } else if b.edit.is_some() && b.word(&grab).is_some() {
             typed(b, r, c, &grab, st, ui, cx);
         } else {
@@ -415,6 +418,35 @@ fn ticked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx:
     if let Some(change) = b.candidate(grab, &GridReach::Text(on.to_string())) {
         let v = serde_json::to_value(&change).unwrap_or_default();
         act::send(cx, &edit.action, Fields::from_iter([(edit.name.clone(), v)]));
+    }
+}
+
+fn picked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let now = r.cells.get(&c.id);
+    let shown = now.map(|v| c.shown(v, false)).unwrap_or_default();
+    let cur = match now {
+        Some(Cell::Text(v)) => c.option(v).map(|o| o.label.as_str()),
+        _ => None,
+    };
+    let all: Vec<String> = c.options.iter().flatten().map(|o| o.label.clone()).collect();
+    let name = format!("{}, {}", c.label, b.name(r));
+    let key = format!("{}:{}", r.id, c.id);
+    let on = cx.on;
+    let label = |ui: &Ui| RichText::new(shown.as_str()).color(cx.look.fg(ui));
+    let picked = aligned(ui, c, |ui| {
+        let button = Button::new(bidi::text(ui, label(ui))).frame(false);
+        let (r, picked) = menu::options(ui, cx, &key, button, on, &all, cur);
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.as_str()));
+        picked.map(str::to_owned)
+    });
+    let option = picked.and_then(|l| c.options.iter().flatten().find(|o| o.label == l));
+    let (Some(edit), Some(o)) = (&b.edit, option) else { return };
+    match b.candidate(grab, &GridReach::Text(o.value.clone())) {
+        Some(change) if Some(&change) != b.start(grab).as_ref() => {
+            let v = serde_json::to_value(&change).unwrap_or_default();
+            act::send(cx, &edit.action, Fields::from_iter([(edit.name.clone(), v)]));
+        }
+        _ => {}
     }
 }
 

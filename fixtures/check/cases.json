@@ -6205,6 +6205,122 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/table-lines.json",
+    "screen": {
+      "columns": [
+        {
+          "id": "item",
+          "kind": "text",
+          "label": "Item"
+        },
+        {
+          "digits": 0,
+          "edit": true,
+          "id": "qty",
+          "kind": "number",
+          "label": "Qty"
+        },
+        {
+          "edit": true,
+          "id": "unit",
+          "kind": "pick",
+          "label": "Unit",
+          "options": [
+            {
+              "label": "piece",
+              "value": "pc"
+            },
+            {
+              "label": "metre",
+              "value": "m"
+            },
+            {
+              "label": "day",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "edit": true,
+          "id": "rate",
+          "kind": "number",
+          "label": "Rate"
+        },
+        {
+          "edit": true,
+          "id": "ccy",
+          "kind": "pick",
+          "label": "Currency",
+          "options": [
+            {
+              "label": "Thai baht",
+              "value": "THB"
+            },
+            {
+              "label": "US dollar",
+              "value": "USD"
+            },
+            {
+              "label": "Euro",
+              "value": "EUR"
+            }
+          ]
+        }
+      ],
+      "edit": {
+        "action": "set-line",
+        "name": "cell"
+      },
+      "id": "lines",
+      "rows": [
+        {
+          "cells": {
+            "ccy": "THB",
+            "item": "Steel pipe 2in",
+            "qty": 40,
+            "rate": 410,
+            "unit": "m"
+          },
+          "id": "pipe"
+        },
+        {
+          "cells": {
+            "ccy": "USD",
+            "item": "Gate valve 3in",
+            "qty": 4,
+            "rate": 120,
+            "unit": "pc"
+          },
+          "id": "valve"
+        },
+        {
+          "cells": {
+            "ccy": "EUR",
+            "item": "Crane hire",
+            "qty": 2,
+            "rate": 900,
+            "unit": "day"
+          },
+          "id": "crane"
+        },
+        {
+          "cells": {
+            "ccy": "THB",
+            "item": "Fitter",
+            "qty": 6,
+            "rate": 2400,
+            "unit": "day"
+          },
+          "id": "fitter"
+        }
+      ],
+      "title": "Costing lines",
+      "type": "table"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/table-ot.json",
     "screen": {
       "columns": [
@@ -7749,6 +7865,14 @@
         ],
         "fault": "twice",
         "id": "side"
+      },
+      {
+        "at": [
+          "/blocks/2/blocks/0",
+          "/blocks/56"
+        ],
+        "fault": "twice",
+        "id": "lines"
       },
       {
         "fault": "state",
@@ -10470,6 +10594,121 @@
             }
           ],
           "title": "Requirements",
+          "type": "table"
+        },
+        {
+          "columns": [
+            {
+              "id": "item",
+              "kind": "text",
+              "label": "Item"
+            },
+            {
+              "digits": 0,
+              "edit": true,
+              "id": "qty",
+              "kind": "number",
+              "label": "Qty"
+            },
+            {
+              "edit": true,
+              "id": "unit",
+              "kind": "pick",
+              "label": "Unit",
+              "options": [
+                {
+                  "label": "piece",
+                  "value": "pc"
+                },
+                {
+                  "label": "metre",
+                  "value": "m"
+                },
+                {
+                  "label": "day",
+                  "value": "day"
+                }
+              ]
+            },
+            {
+              "edit": true,
+              "id": "rate",
+              "kind": "number",
+              "label": "Rate"
+            },
+            {
+              "edit": true,
+              "id": "ccy",
+              "kind": "pick",
+              "label": "Currency",
+              "options": [
+                {
+                  "label": "Thai baht",
+                  "value": "THB"
+                },
+                {
+                  "label": "US dollar",
+                  "value": "USD"
+                },
+                {
+                  "label": "Euro",
+                  "value": "EUR"
+                }
+              ]
+            }
+          ],
+          "edit": {
+            "action": "set-line",
+            "name": "cell"
+          },
+          "fallback": {
+            "subtitle": "4 rows",
+            "title": "Costing lines"
+          },
+          "id": "lines",
+          "rows": [
+            {
+              "cells": {
+                "ccy": "THB",
+                "item": "Steel pipe 2in",
+                "qty": 40,
+                "rate": 410,
+                "unit": "m"
+              },
+              "id": "pipe"
+            },
+            {
+              "cells": {
+                "ccy": "USD",
+                "item": "Gate valve 3in",
+                "qty": 4,
+                "rate": 120,
+                "unit": "pc"
+              },
+              "id": "valve"
+            },
+            {
+              "cells": {
+                "ccy": "EUR",
+                "item": "Crane hire",
+                "qty": 2,
+                "rate": 900,
+                "unit": "day"
+              },
+              "id": "crane"
+            },
+            {
+              "cells": {
+                "ccy": "THB",
+                "item": "Fitter",
+                "qty": 6,
+                "rate": 2400,
+                "unit": "day"
+              },
+              "id": "fitter"
+            }
+          ],
+          "title": "Costing lines",
           "type": "table"
         },
         {

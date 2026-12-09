@@ -1723,9 +1723,9 @@ function item(line5, r, w, drop, again, more = []) {
   const m = h("span", "fum", null, h("span", "fun", null, r.name), r.state === "uploading" ? h("span", "pgt", bar6, h("b", "", null)) : null, h("span", "fus", null, line5));
   return h("li", `fui ${r.state}`, { key: r.id ?? `${r.name}~${r.size}`, "aria-label": `${r.name}, ${line5}` }, head4, m, h("span", "fua", null, ...acts2));
 }
-function Upload({ x: field2, c, attrs }) {
-  const photo = field2.style === "photo";
-  const x = photo ? { ...field2, many: false, accept: field2.accept?.length ? field2.accept : ["image"] } : field2;
+function Upload({ x: field3, c, attrs }) {
+  const photo = field3.style === "photo";
+  const x = photo ? { ...field3, many: false, accept: field3.accept?.length ? field3.accept : ["image"] } : field3;
   const w = (k) => word(c, k);
   const [rows3, setRows] = useState9(() => held2(x));
   const live3 = useRef6(rows3);
@@ -2677,8 +2677,8 @@ function bar(o, t) {
     v["into"] = e.currentTarget.value;
     o.again();
   };
-  const options = t.groups.map((g) => h("option", "", { value: g }, g));
-  const groups = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, "into"), h("select", "", { "aria-label": "Into group", value: t.into, onChange: into }, ...options)) : null;
+  const options2 = t.groups.map((g) => h("option", "", { value: g }, g));
+  const groups = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, "into"), h("select", "", { "aria-label": "Into group", value: t.into, onChange: into }, ...options2)) : null;
   const right = h("div", "mkr", null, b.remove ? remove(o, t.sel) : null, ...t.zoom ? zoom(o, t.zoom) : []);
   return h("div", "mkbar", null, h("div", "mktl", { role: "toolbar", "aria-label": "Marks" }, ...tools), groups, right);
 }
@@ -3003,8 +3003,8 @@ function input2(k, r, i, x, bad) {
     onChange: put
   };
   if (x.type !== "picker") return h("input", "", { ...own3, type: "text", autoComplete: "off", placeholder: hint2(x) ?? "", inputMode: num7(k, x) ? "decimal" : "text" });
-  const options = "options" in x && Array.isArray(x.options) ? x.options.map(String) : [];
-  return h("select", "", own3, ...["", ...options].map((o) => h("option", "", { key: o, value: o }, o || (hint2(x) ?? "choose\u2026"))));
+  const options2 = "options" in x && Array.isArray(x.options) ? x.options.map(String) : [];
+  return h("select", "", own3, ...["", ...options2].map((o) => h("option", "", { key: o, value: o }, o || (hint2(x) ?? "choose\u2026"))));
 }
 function line3(k, r, i) {
   const mine = errors(k).filter((e) => e.row === r.id);
@@ -3969,7 +3969,7 @@ var MOVES2 = {
 };
 var popoverId = (screen2, name) => `m-${screen2}-${name}`.replace(/[^\w-]/g, "-");
 function wired(button3, popover) {
-  const items = () => Array.from(popover.querySelectorAll("[role=menuitem]")).filter((e) => !e.matches(":disabled"));
+  const items = () => Array.from(popover.querySelectorAll("[role=menuitem], [role=menuitemradio]")).filter((e) => !e.matches(":disabled"));
   const toggled = () => {
     const open2 = popover.matches(":popover-open");
     button3.setAttribute("aria-expanded", String(open2));
@@ -3988,7 +3988,7 @@ function wired(button3, popover) {
     all[move2(all.findIndex((x) => x === document.activeElement), all.length - 1)]?.focus();
   };
   const picks = (e) => {
-    if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem]")) return;
+    if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem], [role=menuitemradio]")) return;
     popover.hidePopover();
     button3.focus();
   };
@@ -4026,6 +4026,26 @@ function Menu({ name, label: label5, acts: acts2, cls, on }) {
   );
 }
 var menu = (name, label5, acts2, cls, on = {}) => acts2.length ? createElement19(Menu, { key: name, name, label: label5, acts: acts2, cls, on }) : null;
+var opened = /* @__PURE__ */ new WeakSet();
+function options(name, said6, all, now2, pick2, closed, beside3) {
+  const wire3 = (e) => {
+    const button3 = (beside3 ? e?.previousElementSibling : e?.parentElement) ?? null;
+    if (!e || !(button3 instanceof HTMLElement) || opened.has(e)) return;
+    opened.add(e);
+    const stop = wired(button3, e);
+    const focus = () => (e.querySelector("[aria-checked=true]") ?? e.querySelector(".mni"))?.focus();
+    e.addEventListener("toggle", () => {
+      if (e.matches(":popover-open")) return focus();
+      if (e.contains(document.activeElement)) button3.focus();
+      stop();
+      closed();
+    });
+    e.showPopover();
+    focus();
+  };
+  const items = all.map((o) => h("button", "mni", { key: o.value, type: "button", role: "menuitemradio", "data-value": o.value, "aria-checked": String(o.value === now2), onClick: () => pick2(o.value) }, h("span", "", null, o.label)));
+  return h("span", "mnu as-surface", { key: "pick", id: popoverId("t", name), ref: wire3, popover: "auto", role: "menu", "aria-label": said6 }, ...items);
+}
 
 // react/src/kinds/steps.ts
 import { createElement as createElement20, useContext as useContext22 } from "react";
@@ -4205,9 +4225,9 @@ function secret2({ b, hooks: hooks4 }) {
   const cx = useContext27(Cx);
   const [v, setV] = useState18("");
   const [sending, setSending] = useState18(false);
-  const field2 = useRef21(null);
+  const field3 = useRef21(null);
   const send4 = () => {
-    if (!v) return field2.current?.focus();
+    if (!v) return field3.current?.focus();
     setSending(true);
     void cx.act({ action: b.action, block: b.id, values: { ...b.values, [b.name]: v } }).then((ok) => ok && setV("")).finally(() => setSending(false));
   };
@@ -4216,7 +4236,7 @@ function secret2({ b, hooks: hooks4 }) {
     e.preventDefault();
     send4();
   };
-  const own3 = { ref: field2, type: "password", name: b.name, value: v, placeholder: b.set ? "paste to replace" : b.placeholder ?? "", autoComplete: "new-password", spellCheck: false };
+  const own3 = { ref: field3, type: "password", name: b.name, value: v, placeholder: b.set ? "paste to replace" : b.placeholder ?? "", autoComplete: "new-password", spellCheck: false };
   const input4 = h("input", "", { ...own3, onChange: (e) => setV(e.target.value), onKeyDown: enter });
   const k = h("span", "fk", null, b.label ?? b.name, b.set ? h("span", "set", null, "set \u2713") : null);
   const note2 = h("div", "ra", null, h("p", "m sn", null, "sent to the app only, never to the agent"), btn(sending ? "sending\u2026" : "send", "", void 0, b.action, { onClick: send4 }));
@@ -4280,12 +4300,14 @@ var STEPS3 = [
 ];
 var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
+var option = (c, value4) => c.options?.find((o) => o.value === value4);
 function shown4(c, v, thai2 = false) {
   if (v === void 0) return "";
   if (typeof v === "boolean") return v ? "yes" : "no";
   if (Array.isArray(v)) return v.map((n) => number(c, n)).join(", ");
   if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
   if (typeof v === "number") return number(c, v);
+  if (c.kind === "pick") return option(c, v)?.label ?? v;
   const d2 = /^(\d+)-(\d+)-(\d+)$/.exec(v);
   if (c.kind !== "date" || !d2) return v;
   const be = c.era === "be";
@@ -4299,9 +4321,10 @@ function parse(c, text5) {
   }
   if (c.kind === "date") return /^\d{4}-\d{2}-\d{2}$/.test(text5.trim()) ? text5.trim() : null;
   if (c.kind === "check") return text5.trim() === "true" ? true : text5.trim() === "false" ? false : null;
+  if (c.kind === "pick") return option(c, text5.trim())?.value ?? null;
   return c.kind === "text" ? text5 : null;
 }
-var editable = (b, c) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check"].includes(c.kind);
+var editable = (b, c) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check", "pick"].includes(c.kind);
 var named3 = (b, r) => {
   const c = b.columns[0];
   return c && shown4(c, r.cells[c.id]) || r.id;
@@ -4463,6 +4486,7 @@ function roles2(cols) {
   };
   claim("title", (c) => c.kind === "text", (f) => f[0]);
   claim("tag", (c) => c.kind === "tone", (f) => f[0]);
+  claim("tag", (c) => c.kind === "pick", (f) => f[0]);
   claim("value", (c) => c.kind === "number" || c.kind === "money", (f) => f.filter((i) => cols[i]?.total).pop() ?? f.pop());
   return r.map((x) => x ?? "meta");
 }
@@ -4505,6 +4529,22 @@ function flip(v, p) {
   const show = (at3) => (at3 === "refused" && (st.no = pk(p)), v.draw());
   st.no = "";
   ticked(cellAt(v, p), v.c, { block: b, gesture: b.edit, rules: grid3, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(r.cells[p.col] !== true));
+}
+function picker2(v, r, x, field3) {
+  const { b, st } = v;
+  const p = { row: r.id, col: x.id };
+  const k = `${field3 ? "f" : "c"}
+${pk(p)}`;
+  const g = b.edit;
+  if (st.pick !== k || !g) return null;
+  const pick2 = (value4) => {
+    const show = (at3) => (at3 === "refused" && (st.no = pk(p)), v.draw());
+    st.no = st.pick = "";
+    ticked(cellAt(v, p), v.c, { block: b, gesture: g, rules: grid3, grab: { row: r.id, column: x.id }, item: pk(p), show }, value4);
+    v.draw();
+  };
+  const closed = () => st.pick === k && (st.pick = "", v.draw());
+  return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named3(b, r)}`, x.options ?? [], r.cells[x.id], pick2, closed, field3);
 }
 var every = (v, d2, cls = "") => tick2(v, d2.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d2.items.map((r) => r.id) : []), d2.sel > 0 && !d2.all, cls);
 var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) }, false, "as-button-label");
@@ -4592,18 +4632,18 @@ function grip(v, r) {
   };
   return h("td", "tbg", null, h("button", "b-hd", { type: "button", "aria-label": `Move ${named3(v.b, r)}`, "data-act": g.action, ref: wire3 }, "\u2261"));
 }
-function input3(v, r, x, field2) {
+function input3(v, r, x, field3) {
   const { b, st } = v;
   const p = { row: r.id, col: x.id };
-  const ik = `${field2 ? "f" : "c"}
+  const ik = `${field3 ? "f" : "c"}
 ${pk(p)}`;
   const was = r.cells[x.id];
-  const typed3 = field2 ? null : st.open?.typed ?? null;
+  const typed3 = field3 ? null : st.open?.typed ?? null;
   const gesture = b.edit;
   const wire3 = (e) => {
     if (!e || !gesture || v.wired.has(e)) return;
     v.wired.add(e);
-    if (!field2 && e.offsetParent === null) return st.open = null, v.draw();
+    if (!field3 && e.offsetParent === null) return st.open = null, v.draw();
     const show = (now2, ch) => {
       if (now2 === "previewing" && isEdit(ch)) st.typed = { ...p, value: ch.value };
       if (now2 === "refused") st.no = pk(p);
@@ -4614,7 +4654,7 @@ ${pk(p)}`;
     };
     const left = (how) => {
       st.bad.delete(ik);
-      if (field2) return st.fields.set(x.id, (st.fields.get(x.id) ?? 0) + 1), v.draw();
+      if (field3) return st.fields.set(x.id, (st.fields.get(x.id) ?? 0) + 1), v.draw();
       st.open = null;
       const d2 = shows(v), ids3 = d2.items.map((i) => i.id), cols = d2.cols.map((i) => i.id);
       const [dr, dc] = { down: [1, 0], right: [0, 1], left: [0, -1] }[how] ?? [0, 0];
@@ -4622,12 +4662,12 @@ ${pk(p)}`;
       v.draw();
     };
     edited(e, v.c, { block: b, gesture, rules: grid3, grab: { row: p.row, column: p.col }, item: pk(p), show, left });
-    if (!field2) st.no = "", e.focus();
+    if (!field3) st.no = "", e.focus();
   };
   const value4 = typed3 ?? (typeof was === "number" ? String(was) : typeof was === "string" ? was : "");
   const box2 = h("input", "tbi", { key: `${ik}
 ${st.fields.get(x.id) ?? 0}`, defaultValue: value4, "aria-label": `${x.label}, ${named3(b, r)}`, "aria-invalid": st.bad.has(ik) ? "true" : void 0, ref: wire3 });
-  return [box2, st.bad.has(ik) ? h("span", "tbx", null, x.kind === "date" ? "not a date (2026-01-31)" : "not a number") : null];
+  return [box2, st.bad.has(ik) ? h("span", "tbx", null, x.kind === "date" ? "not a date (2026-01-31)" : x.kind === "pick" ? "not an option" : "not a number") : null];
 }
 function group2(v, d2, i) {
   const r = d2.rows[i] ?? { id: "", cells: {} };
@@ -4666,7 +4706,7 @@ ${pk(p)}`) ? "bad" : ""].filter(Boolean).join(" ");
       "aria-description": k === "fx" ? "worked out" : void 0,
       "aria-busy": out2 ? "true" : void 0
     };
-    return cell3("td", x, d2.role[i] ?? "meta", [...typed3 && x.kind !== "check" ? [h("span", "tbf", null, ...kids3)] : kids3, ...ing ? input3(v, r, x, false) : []], c === void 0 && !typed3, attrs);
+    return cell3("td", x, d2.role[i] ?? "meta", [...typed3 && x.kind !== "check" ? [h("span", "tbf", null, ...kids3)] : kids3, ...ing ? input3(v, r, x, false) : [], picker2(v, r, x, false)], c === void 0 && !typed3, attrs);
   });
   const edit2 = d2.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named3(b, r)}`, ...go(v, () => st.sheet = r.id) }, "\u203A")) : null;
   const pick2 = d2.pick ? h("td", "tbc", null, tick2(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
@@ -4726,6 +4766,8 @@ function open(v, p, typed3 = null) {
   const now2 = v.st.open !== null && pk(v.st.open) === pk(p);
   if (!v.b.edit || !td || now2 || td.getAttribute("aria-disabled") === "true" || sent(v, p.row, p.col) !== void 0 || !grid3.word(v.b, { row: p.row, column: p.col })) return;
   if (v.b.columns.some((x) => x.id === p.col && x.kind === "check")) return typed3 === null ? flip(v, p) : void 0;
+  if (typed3 === null && v.b.columns.some((x) => x.id === p.col && x.kind === "pick")) return void (v.st.pick = `c
+${pk(p)}`);
   v.st.open = { ...p, typed: typed3 };
 }
 function keys2(v) {
@@ -4747,12 +4789,20 @@ function keys2(v) {
   const onClick = (e) => {
     const td = e.target instanceof Element ? e.target.closest("td[data-c]") : null;
     const row6 = td?.parentElement?.dataset["id"];
-    if (!td || !row6 || !td.dataset["c"] || td.querySelector(".tbi")) return;
+    if (!td || !row6 || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || e.target instanceof Element && e.target.closest(".mnu")) return;
     v.st.cur = { row: row6, col: td.dataset["c"] };
     open(v, v.st.cur);
     v.draw();
   };
   return { onKeyDown, onClick };
+}
+function field2(v, r, x, typed3, ing) {
+  if (!typed3) return [shown5(x, at(r, x.id))];
+  if (x.kind === "check") return [box(v, r, x, at(r, x.id) === true, true)];
+  if (x.kind !== "pick") return ing ? input3(v, r, x, true) : [];
+  const choose = () => (v.st.pick = `f
+${pk({ row: r.id, col: x.id })}`, v.draw());
+  return [h("button", "", { key: "pick", type: "button", onClick: choose }, h("span", "", null, shown5(x, at(r, x.id)))), picker2(v, r, x, true)];
 }
 function sheet(v, d2) {
   const { b, st } = v;
@@ -4768,11 +4818,11 @@ function sheet(v, d2) {
     const typed3 = k === "ed" && !r.fixed;
     const out2 = sent(v, r.id, x.id) !== void 0;
     const tickable = typed3 && x.kind === "check";
-    const ing = typed3 && !tickable && !out2 && grid3.word(b, { row: r.id, column: x.id }) !== null;
+    const ing = typed3 && !tickable && x.kind !== "pick" && !out2 && grid3.word(b, { row: r.id, column: x.id }) !== null;
     const bad = ing && st.bad.has(`f
 ${pk({ row: r.id, col: x.id })}`);
     const flips = tickable ? { onClick: () => flip(v, { row: r.id, col: x.id }) } : null;
-    const into = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), flips, ...tickable ? [box(v, r, x, at(r, x.id) === true, true)] : typed3 ? ing ? input3(v, r, x, true) : [] : [shown5(x, at(r, x.id))]);
+    const into = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), flips, ...field2(v, r, x, typed3, ing));
     const cls = [out2 ? "sent" : "", k === "app" && waits3(v, r) ? "wait" : ""].filter(Boolean).join(" ");
     return h("label", `fd shf ${atEnd(x) ? "end" : "start"}`, { className: cls || void 0 }, h("span", "fk", null, x.label, u ? h("span", "tbu", null, u) : null), into);
   });
@@ -4805,6 +4855,7 @@ var init = (b) => ({
   no: "",
   sheet: "",
   open: null,
+  pick: "",
   bad: /* @__PURE__ */ new Set(),
   fields: /* @__PURE__ */ new Map()
 });

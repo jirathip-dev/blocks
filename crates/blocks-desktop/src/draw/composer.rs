@@ -168,7 +168,7 @@ fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
             let shown = cur.map_or_else(|| c.name.clone(), |o| format!("{} {o}", c.name));
             let chip = Button::new(bidi::text(ui, shown)).min_size(vec2(each, 0.0));
             let on = cx.act_on(model);
-            let picked = menu::options(ui, cx, &c.name, chip, on, &c.all, cur);
+            let picked = menu::options(ui, cx, &c.name, chip, on, &c.all, cur).1;
             let Some(next) = picked.filter(|p| Some(*p) != cur) else { continue };
             match model {
                 Some(a) => post(b, cx, a, Fields::from_iter([(c.name.clone(), Value::from(next))])),

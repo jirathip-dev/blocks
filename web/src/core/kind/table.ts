@@ -20,6 +20,8 @@ const STEPS: [string, Nudge][] = [
 const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const THAI = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(" ");
 
+const option = (c: Column, value: string) => c.options?.find((o) => o.value === value);
+
 /// A cell as drawn text, as the crate's `Column::shown`; `thai` writes a Buddhist-Era date's month in Thai.
 export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (v === undefined) return "";
@@ -27,6 +29,7 @@ export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (Array.isArray(v)) return v.map((n) => number(c, n)).join(", ");
   if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
   if (typeof v === "number") return number(c, v);
+  if (c.kind === "pick") return option(c, v)?.label ?? v;
   const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
   if (c.kind !== "date" || !d) return v;
   const be = c.era === "be";
@@ -42,11 +45,12 @@ export function parse(c: Column, text: string): Cell | null {
   }
   if (c.kind === "date") return /^\d{4}-\d{2}-\d{2}$/.test(text.trim()) ? text.trim() : null;
   if (c.kind === "check") return text.trim() === "true" ? true : text.trim() === "false" ? false : null;
+  if (c.kind === "pick") return option(c, text.trim())?.value ?? null;
   return c.kind === "text" ? text : null;
 }
 
-/// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
-export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check"].includes(c.kind);
+/// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
+export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check", "pick"].includes(c.kind);
 /// A row's name: its first column's cell as drawn, else its id.
 export const named = (b: Table, r: TableRow) => {
   const c = b.columns[0];
@@ -225,7 +229,7 @@ export const itemsOf = (rows: TableRow[], i: number) => {
   return rows.slice(i + 1, n < 0 ? undefined : i + 1 + n);
 };
 
-/// Each column's part of a phone row: its own `phone`, else the first text the title, the first tone the tag, the totalled number the value.
+/// Each column's part of a phone row: its own `phone`, else the first text the title, the first tone (else pick) the tag, the totalled number the value.
 export function roles(cols: Column[]): string[] {
   const r: (string | undefined)[] = cols.map((c) => c.phone ?? undefined);
   const claim = (part: string, ok: (c: Column) => boolean, pick: (free: number[]) => number | undefined) => {
@@ -234,6 +238,7 @@ export function roles(cols: Column[]): string[] {
   };
   claim("title", (c) => c.kind === "text", (f) => f[0]);
   claim("tag", (c) => c.kind === "tone", (f) => f[0]);
+  claim("tag", (c) => c.kind === "pick", (f) => f[0]);
   claim("value", (c) => c.kind === "number" || c.kind === "money", (f) => f.filter((i) => cols[i]?.total).pop() ?? f.pop());
   return r.map((x) => x ?? "meta");
 }

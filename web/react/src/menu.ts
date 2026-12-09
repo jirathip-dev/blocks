@@ -1,5 +1,5 @@
-import { createElement, Fragment, useContext, useEffect, useRef } from "react";
-import { type Act, actionOf } from "../../src/core/index.ts";
+import { createElement, Fragment, type ReactNode, useContext, useEffect, useRef } from "react";
+import { type Act, actionOf, type PickOption } from "../../src/core/index.ts";
 import { popoverId, wired } from "../../src/menu.ts";
 import { Cx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
@@ -31,3 +31,26 @@ function Menu({ name, label, acts, cls, on }: P) {
 
 /// The menu `name`: its button showing `label` (named `said`, the label wearing `part`) with the classes `cls`, then its popover of `acts`, each sending its own tap or action on `block`; nothing for no acts.
 export const menu = (name: string, label: string, acts: Act[], cls: string, on: On = {}) => (acts.length ? createElement(Menu, { key: name, name, label, acts, cls, on }) : null);
+
+const opened = new WeakSet<Element>();
+
+/// The menu `name` of `all`, opened at once with the focus on the one whose value is `now`, its button the element before it (`beside`) or its parent: a pick runs `pick` with its value; closing runs `closed` and gives the button the focus back.
+export function options(name: string, said: string, all: PickOption[], now: unknown, pick: (value: string) => void, closed: () => void, beside: boolean): ReactNode {
+  const wire = (e: HTMLElement | null) => {
+    const button = (beside ? e?.previousElementSibling : e?.parentElement) ?? null;
+    if (!e || !(button instanceof HTMLElement) || opened.has(e)) return;
+    opened.add(e);
+    const stop = wired(button, e);
+    const focus = () => (e.querySelector<HTMLElement>("[aria-checked=true]") ?? e.querySelector<HTMLElement>(".mni"))?.focus();
+    e.addEventListener("toggle", () => {
+      if (e.matches(":popover-open")) return focus();
+      if (e.contains(document.activeElement)) button.focus();
+      stop();
+      closed();
+    });
+    e.showPopover();
+    focus();
+  };
+  const items = all.map((o) => h("button", "mni", { key: o.value, type: "button", role: "menuitemradio", "data-value": o.value, "aria-checked": String(o.value === now), onClick: () => pick(o.value) }, h("span", "", null, o.label)));
+  return h("span", "mnu as-surface", { key: "pick", id: popoverId("t", name), ref: wire, popover: "auto", role: "menu", "aria-label": said }, ...items);
+}

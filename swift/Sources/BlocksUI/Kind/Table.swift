@@ -32,7 +32,7 @@ extension Column {
 }
 
 extension Blocks.Table {
-    /// Each column's part of a phone row: its `phone`, else a first text title, tone tag, (totalled) number value.
+    /// Each column's part of a phone row: its `phone`, else a first text title, tone (else pick) tag, (totalled) number value.
     internal static func roles(_ cols: [Column]) -> [PhonePart] {
         var r = cols.map(\.phone)
         func claim(_ part: PhonePart, _ ok: (Column) -> Bool, last: Bool = false) {
@@ -43,6 +43,7 @@ extension Blocks.Table {
         }
         claim(.title) { $0.kind == .text }
         claim(.tag) { $0.kind == .tone }
+        claim(.tag) { $0.kind == .pick }
         claim(.value, { [.number, .money].contains($0.kind) }, last: true)
         return r.map { $0 ?? .meta }
     }

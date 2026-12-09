@@ -97,6 +97,7 @@ extension Column {
         case .label(let l): label(l.text)
         case .number(let n): number(n)
         case .string(let s) where kind == .date: date(s, thai: thai)
+        case .string(let s) where kind == .pick: option(s)?.label ?? s
         case .string(let s): s
         case .list(let ns): ns.map(number).joined(separator: ", ")
         case .bool(let b): b ? "yes" : "no"
@@ -117,7 +118,10 @@ extension Column {
         return "\(p[2]) \(names[p[1] - 1]) \(p[0] + (be ? 543 : 0))"
     }
 
-    /// The cell a typed text or a tick gives, as the crate's `Column::parse`; nil when the column can't take it.
+    /// The option of a pick column whose value is `value`, as the crate's `Column::option`.
+    public func option(_ value: String) -> PickOption? { options?.first { $0.value == value } }
+
+    /// The cell a typed text, a tick or a pick gives, as the crate's `Column::parse`; nil when the column can't take it.
     public func parse(_ text: String) -> Cell? {
         switch kind {
         case .number, .money:
@@ -131,6 +135,7 @@ extension Column {
         case .check:
             let t = text.trimmingCharacters(in: .whitespaces)
             return t == "true" ? .bool(true) : t == "false" ? .bool(false) : nil
+        case .pick: return option(text.trimmingCharacters(in: .whitespaces)).map { .string($0.value) }
         default: return nil
         }
     }
@@ -141,9 +146,9 @@ extension Table {
     private func head(_ id: String) -> Bool { row(id)?.group == true }
     private func column(_ id: String) -> Column? { columns.first { $0.id == id } }
 
-    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
+    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
     public func editable(_ c: Column) -> Bool {
-        c.edit == true && calc?[c.id] == nil && [.text, .number, .money, .date, .check].contains(c.kind)
+        c.edit == true && calc?[c.id] == nil && [.text, .number, .money, .date, .check, .pick].contains(c.kind)
     }
 
     /// A row's name: its first column's cell as drawn, else its id.

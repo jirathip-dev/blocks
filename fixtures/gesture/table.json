@@ -9,7 +9,8 @@
       { "id": "price", "label": "Unit cost", "kind": "money", "currency": "THB", "edit": true },
       { "id": "cost", "label": "Cost", "kind": "money", "currency": "THB", "total": "sum", "edit": true },
       { "id": "state", "label": "State", "kind": "tone", "edit": true },
-      { "id": "ok", "label": "Checked", "kind": "check", "edit": true }
+      { "id": "ok", "label": "Checked", "kind": "check", "edit": true },
+      { "id": "unit", "label": "Unit", "kind": "pick", "edit": true, "options": [{ "value": "pc", "label": "piece" }, { "value": "m", "label": "metre" }] }
     ],
     "calc": { "cost": { "mul": [{ "get": "qty" }, { "get": "price" }] } },
     "rows": [
@@ -18,7 +19,7 @@
       { "id": "p2", "cells": { "name": "Elbow", "qty": 2, "price": 5 } },
       { "id": "gb", "group": true, "cells": { "name": "Valves" } },
       { "id": "v1", "cells": { "name": "Gate", "qty": 1, "price": 400 } },
-      { "id": "v2", "cells": { "name": "Ball", "qty": 6, "price": 1650, "state": { "text": "ok", "tone": "ok" }, "ok": true } },
+      { "id": "v2", "cells": { "name": "Ball", "qty": 6, "price": 1650, "state": { "text": "ok", "tone": "ok" }, "ok": true, "unit": "pc" } },
       { "id": "x", "fixed": true, "cells": { "name": "Truck", "qty": 1, "price": 900 } }
     ],
     "edit": { "action": "set-cell", "name": "cell" },
@@ -36,6 +37,10 @@
     { "grab": { "row": "v2", "column": "ok" }, "reach": "false", "want": { "row": "v2", "column": "ok", "value": false }, "says": "Checked, Ball, no" },
     { "grab": { "row": "v1", "column": "ok" }, "reach": "true", "want": { "row": "v1", "column": "ok", "value": true }, "says": "Checked, Gate, yes" },
     { "grab": { "row": "v2", "column": "ok" }, "reach": "yes", "want": null },
+    { "grab": { "row": "v2", "column": "unit" }, "reach": "m", "want": { "row": "v2", "column": "unit", "value": "m" }, "says": "Unit, Ball, metre" },
+    { "grab": { "row": "v1", "column": "unit" }, "reach": " pc ", "want": { "row": "v1", "column": "unit", "value": "pc" }, "says": "Unit, Gate, piece" },
+    { "grab": { "row": "v2", "column": "unit" }, "reach": "metre", "want": null },
+    { "grab": { "row": "v2", "column": "unit" }, "reach": "kg", "want": null },
     { "grab": { "row": "x", "column": "qty" }, "reach": "2", "want": null },
     { "grab": { "row": "gb", "column": "name" }, "reach": "Taps", "want": null },
     { "grab": { "row": "v2", "column": "qty" }, "reach": 1, "want": null },

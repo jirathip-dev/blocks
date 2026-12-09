@@ -281,13 +281,39 @@ internal struct Ticked: View {
     internal let out: TypedOut
 
     internal var body: some View {
-        TableTick(on: on, label: label) {
-            let grab = GridGrab.cell(row: row, column: column.id)
-            guard var d = Driven(table, grab) else { return }
-            d.on(.press)
-            d.reach(.text(on ? "false" : "true"))
-            guard case .send(let c)? = d.on(.release) else { return }
-            sendCell(table, grab, c, out, act: act, acted: acted, back: {})
-        }
+        TableTick(on: on, label: label) { setCell(table, .cell(row: row, column: column.id), on ? "false" : "true", out, act: act, acted: acted) }
     }
+}
+
+/// One pick cell's menu of its column's options: a pick sends its value at once, as `Ticked` sends a tick.
+internal struct PickedCell: View {
+    @Environment(\.act) private var act
+    @Environment(\.acted) private var acted
+    internal let table: Blocks.Table
+    internal let row: String
+    internal let column: Column
+    internal let label: String
+    internal let value: String
+    internal let out: TypedOut
+
+    internal var body: some View {
+        let pick = Binding { value } set: { setCell(table, .cell(row: row, column: column.id), $0, out, act: act, acted: acted) }
+        Picker(label, selection: pick) {
+            if column.option(value) == nil { Text("").tag(value) }
+            ForEach(column.options ?? [], id: \.value) { Text($0.label).tag($0.value) }
+        }
+        .labelsHidden().accessibilityLabel(label)
+    }
+}
+
+@MainActor
+private func setCell(
+    _ table: Blocks.Table, _ grab: GridGrab, _ reach: String, _ out: TypedOut, act: @escaping @MainActor (BlockAction) -> Void,
+    acted: (@MainActor (BlockAction) async -> Bool)?
+) {
+    guard var d = Driven(table, grab) else { return }
+    d.on(.press)
+    d.reach(.text(reach))
+    guard case .send(let c)? = d.on(.release) else { return }
+    sendCell(table, grab, c, out, act: act, acted: acted, back: {})
 }

@@ -423,3 +423,58 @@ test("on a phone a check cell's sheet field is a tick box that sends its own cel
   deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [{ row: "weld", column: "welder", value: false }]);
   await page.close();
 });
+
+const lines = JSON.parse(read("../../../fixtures/blocks/table-lines.json"));
+
+test("a pick cell draws its option's label; Enter opens its options, ArrowDown and Enter send one cell edit with the new value", async () => {
+  const { page } = await open({ block: lines });
+  deepStrictEqual([await at(page, "valve", "unit").innerText(), await at(page, "valve", "ccy").innerText()], ["piece", "US dollar"]);
+  await at(page, "pipe", "unit").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  const menu = page.getByRole("menu", { name: "Unit, Gate valve 3in" });
+  strictEqual(await menu.getByRole("menuitemradio", { checked: true }).innerText(), "piece");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  deepStrictEqual(await page.evaluate(() => window.sent), [{ action: "set-line", block: "lines", values: { cell: { row: "valve", column: "unit", value: "m" } } }]);
+  strictEqual(await menu.count(), 0);
+  await page.close();
+});
+
+test("Esc closes a pick cell's options and sends nothing; a typed value outside the options sends nothing and shows the cell's error", async () => {
+  const { page } = await open({ block: lines });
+  await at(page, "crane", "ccy").click();
+  await page.keyboard.press("Escape");
+  strictEqual(await page.getByRole("menu").count(), 0);
+  await at(page, "crane", "ccy").focus();
+  await page.keyboard.press("G");
+  await at(page, "crane", "ccy").locator("input").fill("GBP");
+  ok((await at(page, "crane", "ccy").getAttribute("class")).includes("bad"));
+  strictEqual(await at(page, "crane", "ccy").locator(".tbx").innerText(), "not an option");
+  await page.keyboard.press("Enter");
+  strictEqual(await at(page, "crane", "ccy").innerText(), "Euro");
+  deepStrictEqual(await page.evaluate(() => window.sent), []);
+  await page.close();
+});
+
+test("a calc reads a pick cell's value and works it out again when a pick changes it", async () => {
+  const code = { id: "code", label: "Code", kind: "text" };
+  const block = { ...lines, columns: [...lines.columns, code], calc: { code: { cat: [{ get: "qty" }, " ", { get: "unit" }] } } };
+  const { page } = await open({ block, flags: { hold: true } });
+  strictEqual(await at(page, "fitter", "code").innerText(), "6 day");
+  await at(page, "fitter", "unit").click();
+  await page.getByRole("menuitemradio", { name: "metre" }).click();
+  strictEqual(await at(page, "fitter", "code").innerText(), "6 m");
+  await page.close();
+});
+
+test("on a phone a pick cell is the row's tag, and its sheet field opens the same options", async () => {
+  const { page } = await open({ block: lines, width: 390 });
+  ok((await at(page, "pipe", "unit").getAttribute("class")).includes("p-tag"));
+  await page.locator('tr[data-id="crane"] .tbo button').click();
+  const sheet = page.locator(".tbsh [role=dialog]");
+  await sheet.locator("button", { hasText: "Euro" }).click();
+  await page.getByRole("menuitemradio", { name: "Thai baht" }).click();
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [{ row: "crane", column: "ccy", value: "THB" }]);
+  await page.close();
+});

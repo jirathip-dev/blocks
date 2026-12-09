@@ -1664,7 +1664,7 @@
       "type": "object"
     },
     "Column": {
-      "description": "A table's column: its id, header, kind, and how it aligns, formats, totals, sizes and shows on a phone.",
+      "description": "A table's column: its id, header, kind, a pick column's `options`, and how it aligns, formats, totals, sizes and shows on a phone.",
       "properties": {
         "align": {
           "anyOf": [
@@ -1725,6 +1725,15 @@
         "max": {
           "type": [
             "number",
+            "null"
+          ]
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/PickOption"
+          },
+          "type": [
+            "array",
             "null"
           ]
         },
@@ -1798,7 +1807,8 @@
             "tone",
             "bar",
             "spark",
-            "check"
+            "check",
+            "pick"
           ],
           "type": "string"
         },
@@ -6448,6 +6458,22 @@
           "type": "string"
         }
       ]
+    },
+    "PickOption": {
+      "description": "One choice of a pick column: the value a cell holds and sends, and the label it draws.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "type": "object"
     },
     "Picked": {
       "anyOf": [

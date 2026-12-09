@@ -1,4 +1,4 @@
-import type { Act } from "../gen/types.ts";
+import type { Act, PickOption } from "../gen/types.ts";
 import { popoverId, wired } from "../menu.ts";
 import { offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
@@ -32,4 +32,31 @@ export function menu(name: string, label: string, acts: Act[], cls: string, c: C
   });
   wired(button, pop);
   return [button, pop];
+}
+
+/// The menu `name` of `all`, opened at once in `into` with the focus on the one whose value is `now`: a pick runs `pick` with its value; Esc or a click outside closes it, and `button` gets the focus back.
+export function options(name: string, said: string, all: PickOption[], now: unknown, pick: (value: string) => void, c: Ctx, into: HTMLElement, button: HTMLElement): void {
+  if (into.querySelector(".mnu")) return;
+  const pop = Object.assign(el("span", "mnu as-surface"), { id: popoverId(c.screen, name), popover: "auto" });
+  pop.setAttribute("role", "menu");
+  pop.setAttribute("aria-label", said);
+  for (const o of all) {
+    const i = btn(o.label, "mni");
+    i.setAttribute("role", "menuitemradio");
+    i.setAttribute("aria-checked", String(o.value === now));
+    i.dataset["value"] = o.value;
+    i.onclick = () => pick(o.value);
+    pop.append(i);
+  }
+  into.append(pop);
+  const stop = wired(button, pop);
+  const focus = () => (pop.querySelector<HTMLElement>("[aria-checked=true]") ?? pop.querySelector<HTMLElement>(".mni"))?.focus();
+  pop.addEventListener("toggle", () => {
+    if (pop.matches(":popover-open")) return focus();
+    if (pop.contains(document.activeElement)) button.focus();
+    stop();
+    pop.remove();
+  });
+  pop.showPopover();
+  focus();
 }

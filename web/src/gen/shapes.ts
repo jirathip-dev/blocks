@@ -1665,6 +1665,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/PickOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "phone": {
         "anyOf": [
           {
@@ -1734,7 +1743,8 @@ export const defs: Record<string, Shape> = {
           "tone",
           "bar",
           "spark",
-          "check"
+          "check",
+          "pick"
         ],
         "type": "string"
       },
@@ -5656,6 +5666,21 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "PickOption": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "label"
+    ],
+    "type": "object"
   },
   "Picked": {
     "anyOf": [

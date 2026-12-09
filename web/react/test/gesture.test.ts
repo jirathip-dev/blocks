@@ -257,3 +257,13 @@ test("a React mark sent stays where it was dropped until refused, then goes back
   ok(!kept.pngs.dropped.equals(kept.pngs.kept), "no longer dimmed once answered");
   ok(kept.pngs.kept.equals(there.pngs.there), "drawn from the data");
 });
+
+test("a React pick cell draws its option's label; Enter, ArrowDown and Enter on it send one cell edit with the new value", async () => {
+  const lines = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/table-lines.json", import.meta.url), "utf8"));
+  const screen = { type: "screen", id: "s", title: "Lines", blocks: [lines] };
+  const pick = { gesture: { id: "lines", grab: { row: "valve", column: "unit" }, via: "keys", reach: ["m"] } };
+  const run = await shot({ screen, css, size, adapter: "react", browser, steps: [{ shot: { name: "drawn" } }, pick] });
+  const text = run.trees.drawn.children[0].text;
+  ok(["piece", "metre", "day", "US dollar", "Thai baht"].every((l) => text.includes(l)), text);
+  deepStrictEqual(run.report.sent, [{ screen: "s", action: "set-line", block: "lines", values: { cell: { row: "valve", column: "unit", value: "m" } } }]);
+});

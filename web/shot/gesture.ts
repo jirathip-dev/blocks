@@ -33,12 +33,25 @@ async function typed(page, g) {
   await page.evaluate(() => (window.h.hold = true));
   const box = td.locator("input[type=checkbox]");
   if (await box.count()) return ticked(page, g, td, box);
+  if ((await td.getAttribute("class"))?.split(" ").includes("k-pick")) return picked(page, g, td);
   if (g.via === "pointer") await td.click();
   else (await td.focus(), await page.keyboard.press("Enter"));
   const input = td.locator("input");
   await input.fill(String(g.reach[0] ?? ""));
   if (g.via === "action") await input.evaluate((e) => e.blur());
   else await page.keyboard.press(g.via === "keys" ? "Tab" : "Enter");
+  await page.evaluate(() => (window.h.hold = false));
+}
+
+async function picked(page, g, td) {
+  if (g.via === "pointer") await td.click();
+  else (await td.focus(), await page.keyboard.press("Enter"));
+  const item = page.locator(`.mnu:popover-open [data-value=${JSON.stringify(String(g.reach[0] ?? "").trim())}]`);
+  if (!(await item.count())) await page.keyboard.press("Escape");
+  else if (g.via === "keys") {
+    for (let i = 0; i < 99 && !(await item.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+  } else await item.click();
   await page.evaluate(() => (window.h.hold = false));
 }
 

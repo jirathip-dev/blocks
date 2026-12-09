@@ -21,7 +21,8 @@ words!(ColumnKind {
     Tone,
     Bar,
     Spark,
-    Check
+    Check,
+    Pick
 });
 words!(Align { Start, End });
 words!(Total { Sum, Avg, Count });
@@ -48,7 +49,15 @@ pub enum Cell {
 }
 
 wire! {
-    /// A table's column: its id, header, kind, and how it aligns, formats, totals, sizes and shows on a phone.
+    /// One choice of a pick column: the value a cell holds and sends, and the label it draws.
+    pub struct PickOption {
+        value: String,
+        label: String,
+    }
+}
+
+wire! {
+    /// A table's column: its id, header, kind, a pick column's `options`, and how it aligns, formats, totals, sizes and shows on a phone.
     pub struct Column {
         id: String,
         label: String,
@@ -66,6 +75,7 @@ wire! {
         width: Option<u16>,
         phone: Option<PhonePart>,
         edit: Option<bool>,
+        options: Option<Vec<PickOption>>,
     }
 }
 
@@ -232,6 +242,7 @@ impl Column {
             },
             Cell::Number(n) => self.number(n.as_f64().unwrap_or_default()),
             Cell::Text(s) if self.kind == ColumnKind::Date => date(s, self.era == Some(Era::Be), thai),
+            Cell::Text(s) if self.kind == ColumnKind::Pick => self.option(s).map_or_else(|| s.clone(), |o| o.label.clone()),
             Cell::Text(s) => s.clone(),
             Cell::Points(ps) => {
                 let each = ps.iter().map(|n| self.number(n.as_f64().unwrap_or_default()));
@@ -270,7 +281,12 @@ impl Column {
         }
     }
 
-    /// The cell a typed text gives: a number (commas allowed), an ISO date, text or a check's `true`/`false`; none when the column can't take it.
+    /// The option of a pick column whose value is `value`.
+    pub fn option(&self, value: &str) -> Option<&PickOption> {
+        self.options.iter().flatten().find(|o| o.value == value)
+    }
+
+    /// The cell a typed text gives: a number (commas allowed), an ISO date, text, a check's `true`/`false` or a pick's option value; none when the column can't take it.
     pub fn parse(&self, text: &str) -> Option<Cell> {
         match self.kind {
             ColumnKind::Number | ColumnKind::Money => {
@@ -288,6 +304,7 @@ impl Column {
                 "false" => Some(Cell::Bool(false)),
                 _ => None,
             },
+            ColumnKind::Pick => self.option(text.trim()).map(|o| Cell::Text(o.value.clone())),
             _ => None,
         }
     }
@@ -337,11 +354,16 @@ impl Table {
             .unwrap_or_else(|| top.fold(1.0, f64::max))
     }
 
-    /// Each column's part of a phone row: its `phone`, else a first text title, tone tag, (totalled) number value.
+    /// Each column's part of a phone row: its `phone`, else a first text title, tone (else pick) tag, (totalled) number value.
     pub fn roles(cols: &[&Column]) -> Vec<PhonePart> {
         let mut r: Vec<Option<PhonePart>> = cols.iter().map(|c| c.phone.clone()).collect();
         let has = |r: &[Option<PhonePart>], p: &PhonePart| r.iter().any(|x| x.as_ref() == Some(p));
-        for (kind, part) in [(ColumnKind::Text, PhonePart::Title), (ColumnKind::Tone, PhonePart::Tag)] {
+        let parts = [
+            (ColumnKind::Text, PhonePart::Title),
+            (ColumnKind::Tone, PhonePart::Tag),
+            (ColumnKind::Pick, PhonePart::Tag),
+        ];
+        for (kind, part) in parts {
             let free = cols.iter().zip(&r).position(|(c, x)| x.is_none() && c.kind == kind);
             if let (false, Some(i)) = (has(&r, &part), free) {
                 r.get_mut(i).into_iter().for_each(|x| *x = Some(part.clone()));
@@ -491,12 +513,17 @@ impl Table {
         self.columns.iter().find(|c| c.id == id)
     }
 
-    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
+    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
     pub fn editable(&self, c: &Column) -> bool {
         let worked = self.calc.as_ref().is_some_and(|m| m.contains_key(&c.id));
         let typed = matches!(
             c.kind,
-            ColumnKind::Text | ColumnKind::Number | ColumnKind::Money | ColumnKind::Date | ColumnKind::Check
+            ColumnKind::Text
+                | ColumnKind::Number
+                | ColumnKind::Money
+                | ColumnKind::Date
+                | ColumnKind::Check
+                | ColumnKind::Pick
         );
         c.edit == Some(true) && !worked && typed
     }

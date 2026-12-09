@@ -624,6 +624,7 @@ public struct Column: Codable, Equatable, Sendable {
     public var kind: ColumnKind
     public var label: String
     public var max: Double?
+    public var options: [PickOption]?
     public var phone: PhonePart?
     public var sort: Bool?
     public var tone: Tone?
@@ -631,7 +632,7 @@ public struct Column: Codable, Equatable, Sendable {
     public var unit: String?
     public var width: Int?
 
-    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, phone: PhonePart? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
+    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
         self.align = align
         self.currency = currency
         self.digits = digits
@@ -642,6 +643,7 @@ public struct Column: Codable, Equatable, Sendable {
         self.kind = kind
         self.label = label
         self.max = max
+        self.options = options
         self.phone = phone
         self.sort = sort
         self.tone = tone
@@ -662,7 +664,8 @@ public struct ColumnKind: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let bar = Self(rawValue: "bar")
     public static let spark = Self(rawValue: "spark")
     public static let check = Self(rawValue: "check")
-    public static let all: [Self] = [.text, .number, .money, .date, .tone, .bar, .spark, .check]
+    public static let pick = Self(rawValue: "pick")
+    public static let all: [Self] = [.text, .number, .money, .date, .tone, .bar, .spark, .check, .pick]
 }
 
 public struct Composer: Codable, Equatable, Sendable {
@@ -2604,6 +2607,16 @@ public struct PhonePart: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let meta = Self(rawValue: "meta")
     public static let hide = Self(rawValue: "hide")
     public static let all: [Self] = [.title, .tag, .value, .meta, .hide]
+}
+
+public struct PickOption: Codable, Equatable, Sendable {
+    public var label: String
+    public var value: String
+
+    public init(label: String, value: String) {
+        self.label = label
+        self.value = value
+    }
 }
 
 public enum Picked: Codable, Equatable, Sendable {

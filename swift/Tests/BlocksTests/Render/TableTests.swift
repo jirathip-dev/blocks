@@ -43,6 +43,27 @@ extension RenderTests {
         XCTAssertEqual(tall(t), tall(plain), "a tick box is no taller than a line of text")
     }
 
+    func testAPickColumnDrawsItsOptionsLabelsTakesOnlyItsValuesAndACalcReadsTheValue() throws {
+        let block = try fixture("table-lines")
+        guard case .table(var t) = block else { return XCTFail("table-lines is a table") }
+        let unit = t.columns[2]
+        XCTAssertEqual(unit.kind, .pick)
+        XCTAssertEqual(t.rows[1].cells["unit"], .string("pc"))
+        XCTAssertEqual(unit.shown(t.rows[1].cells["unit"], thai: false) { _ in "" }, "piece")
+        XCTAssertEqual(t.columns[4].shown(.string("USD"), thai: false) { _ in "" }, "US dollar")
+        XCTAssertEqual(unit.parse(" m "), .string("m"))
+        XCTAssertNil(unit.parse("metre"))
+        XCTAssertNil(unit.parse("kg"))
+        XCTAssertTrue(t.editable(unit))
+        t.columns.append(Column(id: "code", kind: .text, label: "Code"))
+        t.calc = ["code": .cat([.get("qty"), .lit(.string(" ")), .get("unit")])]
+        XCTAssertEqual(t.worked(t.rows[1]).cells["code"], .string("4 pc"))
+        t.rows[1].cells["unit"] = .string("m")
+        XCTAssertEqual(t.worked(t.rows[1]).cells["code"], .string("4 m"))
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 1440), 0)
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core)), 0)
+    }
+
     func testAnEditableGridDrawsGroupsHandlesAndFieldsWideAndASheetRowOnAPhone() throws {
         let grid = BlocksView(try fixture("table-grid"), source: .core).environment(\.look, Look(still: true))
         let wide = NSHostingView(rootView: grid.frame(width: 1440)).fittingSize.height

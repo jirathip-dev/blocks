@@ -62,9 +62,9 @@ export type ChoiceDefault = { label?: string | null; until: string; value: strin
 
 export type ChoiceOption = { confirm?: Confirm | null; label: string; src?: string | null; tap?: Tap | null; value: string; values?: Record<string, unknown> | null };
 
-export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; phone?: PhonePart | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
+export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
 
 export type Composer = { action: string; acts?: Record<string, string> | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 
@@ -275,6 +275,8 @@ export type Peak = { label: string; y: number };
 export type Pending = { count: string; discard: Tap; review: Tap; text: string };
 
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
+
+export type PickOption = { label: string; value: string };
 
 export type Picked = string | string[];
 

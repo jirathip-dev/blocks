@@ -212,3 +212,47 @@ fn a_check_cell_is_a_bool_on_the_wire_drawn_as_a_named_tick_box_the_static_page_
     assert!(html.contains(r#"aria-label="Rigger ×1, Medical check" disabled="" checked=""></td>"#));
     assert!(html.contains(r#"<td class="start k-check p-meta nil" data-l="Site lead ×1"></td>"#));
 }
+
+#[test]
+fn a_pick_cell_holds_its_value_draws_its_label_takes_only_its_values_and_a_calc_reads_the_value() {
+    let (_, b) = samples()
+        .into_iter()
+        .find(|(_, b)| matches!(b, Block::Table(t) if t.id.as_deref() == Some("lines")))
+        .unwrap();
+    let Block::Table(mut t) = b else { unreachable!() };
+    let json = serde_json::to_value(&*t).unwrap();
+    assert_eq!(json["columns"][2]["kind"], "pick");
+    assert_eq!(
+        json["columns"][2]["options"][1],
+        serde_json::json!({"value": "m", "label": "metre"})
+    );
+    assert_eq!(json["rows"][0]["cells"]["unit"], "m");
+    let unit = t.columns[2].clone();
+    assert_eq!(unit.shown(&Cell::Text("m".into()), false), "metre");
+    assert_eq!(unit.parse(" day "), Some(Cell::Text("day".into())));
+    assert_eq!(unit.parse("metre"), None);
+    assert_eq!(unit.parse("kg"), None);
+    assert!(t.editable(&unit));
+    let cols: Vec<&Column> = t.columns.iter().collect();
+    assert_eq!(Table::roles(&cols)[2], blocks::PhonePart::Tag);
+    let mut old = json["columns"][2].clone();
+    old["kind"] = "a-kind-from-later".into();
+    let old: Column = serde_json::from_value(old).unwrap();
+    assert_eq!(old.shown(&Cell::Text("m".into()), false), "m");
+    let html = page((*t).clone(), "en");
+    assert!(
+        html.contains(r#"<td class="start k-pick p-tag" data-l="Unit">metre</td>"#),
+        "{html}"
+    );
+    assert!(html.contains(r#"<td class="start k-pick p-meta" data-l="Currency">US dollar</td>"#));
+    t.columns.push(Column {
+        id: "code".into(),
+        label: "Code".into(),
+        ..Column::default()
+    });
+    let code = serde_json::json!({"cat": [{"get": "qty"}, " ", {"get": "unit"}]});
+    t.calc = Some([("code".to_string(), serde_json::from_value(code).unwrap())].into());
+    assert_eq!(t.worked(&t.rows[3]).cells["code"], Cell::Text("6 day".into()));
+    t.rows[3].cells.insert("unit".into(), Cell::Text("m".into()));
+    assert_eq!(t.worked(&t.rows[3]).cells["code"], Cell::Text("6 m".into()));
+}

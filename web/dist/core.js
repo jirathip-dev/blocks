@@ -2610,6 +2610,15 @@ var defs = {
           "null"
         ]
       },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/PickOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "phone": {
         "anyOf": [
           {
@@ -2679,7 +2688,8 @@ var defs = {
           "tone",
           "bar",
           "spark",
-          "check"
+          "check",
+          "pick"
         ],
         "type": "string"
       },
@@ -6601,6 +6611,21 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "PickOption": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "label"
+    ],
+    "type": "object"
   },
   "Picked": {
     "anyOf": [
