@@ -1,8 +1,10 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 
+use blocks::theme::{icon as named, Icon, IconMark, ICON_GRID, ICON_STROKE};
 use blocks::{Nav, NavBadge, NavLink};
+use egui::epaint::PathShape;
 use egui::load::TexturePoll;
-use egui::{vec2, Image, ImageSource, RichText, Ui};
+use egui::{vec2, Color32, Image, ImageSource, Rect, RichText, Sense, Stroke, StrokeKind, Ui};
 
 use crate::bidi;
 use crate::cx::{Cx, Draw};
@@ -73,10 +75,10 @@ pub(super) fn side(b: &Nav, ui: &mut Ui, cx: &mut Cx<'_>) {
 
 fn row(ui: &mut Ui, cx: &Cx<'_>, l: &Link<'_>, with_icon: bool) {
     ui.horizontal_wrapped(|ui| {
-        if with_icon {
-            icon(ui, l);
-        }
         let ink = if l.current { cx.look.link(ui) } else { cx.look.fg(ui) };
+        if with_icon {
+            icon(ui, l, ink);
+        }
         let text = RichText::new(l.label).color(ink);
         let text = if l.current { text.strong() } else { text };
         match l.href {
@@ -97,7 +99,7 @@ pub(super) fn count(n: u64) -> String {
     }
 }
 
-fn icon(ui: &mut Ui, l: &Link<'_>) {
+fn icon(ui: &mut Ui, l: &Link<'_>, ink: Color32) {
     let side = ui.spacing().icon_width;
     if let Some(src) = l.image.and_then(raster) {
         let image = Image::new(src).fit_to_exact_size(vec2(side, side)).alt_text(l.label);
@@ -106,11 +108,33 @@ fn icon(ui: &mut Ui, l: &Link<'_>) {
             return;
         }
     }
+    if let Some(i) = l.icon.and_then(named) {
+        return line_icon(ui, i, ink);
+    }
     let glyph = l.icon.filter(|i| !i.is_empty()).map_or_else(
         || l.label.chars().take(1).flat_map(char::to_uppercase).collect(),
         str::to_owned,
     );
     bidi::label(ui, glyph);
+}
+
+pub(super) fn line_icon(ui: &mut Ui, i: &Icon, ink: Color32) {
+    let side = ui.spacing().icon_width;
+    let (rect, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
+    let k = side / ICON_GRID;
+    let at = |[x, y]: [f32; 2]| rect.min + vec2(x * k, y * k);
+    let stroke = Stroke::new(ICON_STROKE * k, ink);
+    let p = ui.painter();
+    for m in i.marks {
+        match *m {
+            IconMark::Line(pts) => p.add(PathShape::line(pts.iter().copied().map(at).collect(), stroke)),
+            IconMark::Shape(pts) => p.add(PathShape::closed_line(pts.iter().copied().map(at).collect(), stroke)),
+            IconMark::Rect { x, y, w, h, r } => {
+                p.rect_stroke(Rect::from_min_size(at([x, y]), vec2(w * k, h * k)), r * k, stroke, StrokeKind::Middle)
+            }
+            IconMark::Circle { x, y, r } => p.circle_stroke(at([x, y]), r * k, stroke),
+        };
+    }
 }
 
 fn raster(src: &str) -> Option<ImageSource<'static>> {

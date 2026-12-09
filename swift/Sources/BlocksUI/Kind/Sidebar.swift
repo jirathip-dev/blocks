@@ -22,6 +22,8 @@ internal struct Entry {
 
     var key: String { "\(label)\u{0}\(href ?? "")" }
 
+    var symbol: String? { icon.flatMap { blocksIconSymbols[$0] } }
+
     var said: String {
         guard let badge else { return label }
         return "\(label) \(badge.count) \(badge.tone == .bad ? "need attention" : "new")"
@@ -165,6 +167,8 @@ internal struct SidebarBlock: View {
         Group {
             if let image = e.image, !image.isEmpty {
                 Picture(src: image, alt: nil, fit: true)
+            } else if let symbol = e.symbol {
+                Image(systemName: symbol).font(.system(size: Token.s4, weight: .light))
             } else {
                 Text(e.icon.flatMap { $0.isEmpty ? nil : $0 } ?? e.label.prefix(1).uppercased()).ui(Token.s4, .regular, look)
             }

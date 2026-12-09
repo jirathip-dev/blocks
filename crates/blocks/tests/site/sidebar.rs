@@ -60,3 +60,28 @@ fn the_current_tab_is_marked_and_a_current_page_behind_more_fills_more() {
         "{h}"
     );
 }
+
+#[test]
+fn a_named_icon_writes_inline_line_svg_in_the_rail_bar_and_tab_and_an_unknown_name_its_text() {
+    let b = Built::new(
+        serde_json::json!({"type": "sidebar", "id": "side", "label": "main", "groups": [{"links": [
+            {"label": "Inbox", "href": "#inbox", "icon": "inbox", "current": true},
+            {"label": "Mail", "href": "#mail", "icon": "mailbox"}
+        ]}]}),
+    );
+    let h = site::fragment(&b, "/act");
+    let inbox = "<svg class=\"sdi b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><polyline points=\"2.25,9.5 5.25,9.5 6.25,11.25 9.75,11.25 10.75,9.5 13.75,9.5\"></polyline><polygon points=\"3.5,3.25 12.5,3.25 13.75,9.5 13.75,13.75 2.25,13.75 2.25,9.5\"></polygon></svg>";
+    assert_eq!(h.matches(inbox).count(), 2, "the rail and the tab: {h}");
+    assert_eq!(
+        h.matches("<i class=\"sdi\" aria-hidden=\"true\">mailbox</i>").count(),
+        2,
+        "{h}"
+    );
+    let bar = Built::new(
+        serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "groups": [{"links": [
+            {"label": "Docs", "href": "/docs", "icon": "search"}
+        ]}]}),
+    );
+    let h = site::fragment(&bar, "/act");
+    assert!(h.contains("<a href=\"/docs\"><svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.25\"></circle><polyline points=\"10.25,10.25 13.75,13.75\"></polyline></svg>Docs</a>"), "{h}");
+}

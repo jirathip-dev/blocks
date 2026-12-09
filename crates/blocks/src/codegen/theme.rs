@@ -35,7 +35,9 @@ fn schemes_ts() -> serde_json::Result<String> {
          type Label = {{ prefix?: string; suffix?: string; case?: keyof typeof cases }};\n\n\
          export type Axes = {{ [K in keyof typeof rules]?: keyof (typeof rules)[K] }};\n\n\
          export type Scale = Axes & {{ space?: number; motion?: number; radius?: number; easing?: keyof typeof curves; labels?: Record<string, Label> }};\n\n\
-         export const termColours: readonly string[] = {};\n",
+         export const termColours: readonly string[] = {};\n\n\
+         export type IconMark = {{ line: [number, number][] }} | {{ shape: [number, number][] }} | {{ rect: {{ x: number; y: number; w: number; h: number; r: number }} }} | {{ circle: {{ x: number; y: number; r: number }} }};\n\n\
+         export const icons: Record<string, readonly IconMark[]> = {};\n",
         serde_json::to_string_pretty(theme::default())?,
         serde_json::to_string_pretty(&std::collections::BTreeMap::from(theme::DEFAULT_STYLE))?,
         theme::AXES
@@ -46,6 +48,7 @@ fn schemes_ts() -> serde_json::Result<String> {
         table(theme::LabelCase::ALL.iter().map(|v| (v, v.css())))?,
         table(theme::LabelRole::ALL.iter().filter_map(|r| Some((r, theme::Finish::Label(*r).selector()?))))?,
         term_colours()?,
+        serde_json::to_string(&theme::ICONS.iter().map(|i| (i.name, i.marks)).collect::<std::collections::BTreeMap<_, _>>())?,
     ))
 }
 
@@ -68,17 +71,17 @@ fn scheme_swift(s: &theme::Scheme) -> serde_json::Result<String> {
         theme::Mode::Dark => "dark",
         theme::Mode::Light => "light",
     };
-    let tokens = s
-        .tokens
-        .all()
-        .iter()
-        .map(|(k, v)| Ok(format!("{}: {}", q(k)?, q(v.as_str())?)))
-        .collect::<serde_json::Result<Vec<_>>>()?
-        .join(", ");
+    let tokens = swift_dict(s.tokens.all().map(|(k, v)| (k, v.as_str())))?;
     Ok(format!(
         "Scheme(label: {}, mode: .{mode}, tokens: [{tokens}])",
         q(&s.label)?
     ))
+}
+
+fn swift_dict<'a>(kv: impl IntoIterator<Item = (&'a str, &'a str)>) -> serde_json::Result<String> {
+    let q = |s: &str| serde_json::to_string(s);
+    let pairs = kv.into_iter().map(|(k, v)| Ok(format!("{}: {}", q(k)?, q(v)?)));
+    Ok(pairs.collect::<serde_json::Result<Vec<_>>>()?.join(", "))
 }
 
 fn schemes_swift() -> serde_json::Result<String> {
@@ -91,11 +94,7 @@ fn schemes_swift() -> serde_json::Result<String> {
          self.label = label\n        self.mode = mode\n        self.tokens = tokens\n    }\n}\n\n",
     );
     let pair = theme::default();
-    let style = theme::DEFAULT_STYLE
-        .iter()
-        .map(|(k, v)| Ok(format!("{}: {}", q(k)?, q(v)?)))
-        .collect::<serde_json::Result<Vec<_>>>()?
-        .join(", ");
+    let style = swift_dict(theme::DEFAULT_STYLE)?;
     let curves = theme::Easing::ALL
         .iter()
         .map(|v| Ok(format!("{}: {}", serde_json::to_string(v)?, q(v.curve())?)))
@@ -105,10 +104,12 @@ fn schemes_swift() -> serde_json::Result<String> {
         "public let blocksDefaultLight = {}\n\npublic let blocksDefaultDark = {}\n\n\
          public let blocksDefaultStyle: [String: String] = [{style}]\n\n\
          public let blocksCurves: [String: String] = [{curves}]\n\n\
-         public let blocksTermColours: [String] = {}\n",
+         public let blocksTermColours: [String] = {}\n\n\
+         public let blocksIconSymbols: [String: String] = [{}]\n",
         scheme_swift(&pair.light)?,
         scheme_swift(&pair.dark)?,
-        term_colours()?
+        term_colours()?,
+        swift_dict(theme::ICONS.iter().map(|i| (i.name, i.symbol)))?,
     ));
     Ok(out)
 }

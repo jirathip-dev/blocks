@@ -115,7 +115,7 @@ internal struct Figure: View {
         if let draw = appBlocks?.figure, let json = try? JSONValue(figure) {
             draw(json)
         } else if let icon = figure.icon {
-            Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.link).frame(
+            Image(systemName: blocksIconSymbols[icon] ?? icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.link).frame(
                 width: 28)
         } else if let avatar = figure.avatar {
             Text(avatar.prefix(2).uppercased()).ui(12, .bold, look).frame(width: 28, height: 28)

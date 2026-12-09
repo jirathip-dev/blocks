@@ -27,6 +27,7 @@ mod frame_budget;
 mod glance_heavy;
 mod handlers_unlisted;
 mod hatch_grew;
+mod icon_unknown;
 mod island_unsized;
 mod label_empty;
 mod label_long;
@@ -97,6 +98,7 @@ pub static RULES: &[&Rule] = &[
     &glance_heavy::RULE,
     &handlers_unlisted::RULE,
     &hatch_grew::RULE,
+    &icon_unknown::RULE,
     &island_unsized::RULE,
     &label_empty::RULE,
     &label_long::RULE,
@@ -153,6 +155,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     fault::check,
     format_mixed::check,
     glance_heavy::check,
+    icon_unknown::check,
     island_unsized::check,
     label_empty::check,
     label_long::check,
@@ -204,6 +207,7 @@ pub const VERSION: u16 = newest(&[
     glance_heavy::RULE.since,
     handlers_unlisted::RULE.since,
     hatch_grew::RULE.since,
+    icon_unknown::RULE.since,
     island_unsized::RULE.since,
     label_empty::RULE.since,
     label_long::RULE.since,

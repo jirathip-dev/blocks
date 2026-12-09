@@ -5,6 +5,7 @@ import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
+import { svgIcon } from "../icon.ts";
 
 const shelf = (): Storage | null => {
   try {
@@ -29,6 +30,8 @@ const badge = (b: NavBadge | null | undefined) => {
 
 const icon = (l: NavLink | NavItem) => {
   if (l.image) return h("img", "sdi", { src: l.image, alt: "", "aria-hidden": "true" });
+  const line = svgIcon(l.icon, "sdi");
+  if (line) return line;
   const [g, initials] = sideIcon(l);
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };

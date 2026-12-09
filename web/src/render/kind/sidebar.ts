@@ -5,8 +5,9 @@ import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { behave } from "../../sidebar.ts";
 import { sheet } from "./sheet.ts";
+import { svgIcon } from "../icon.ts";
 
-const hidden = <E extends HTMLElement>(e: E) => (e.setAttribute("aria-hidden", "true"), e);
+const hidden = <E extends Element>(e: E) => (e.setAttribute("aria-hidden", "true"), e);
 
 function badge(b: NavBadge | null | undefined): HTMLElement[] {
   if (!b) return [];
@@ -14,8 +15,10 @@ function badge(b: NavBadge | null | undefined): HTMLElement[] {
   return [h("span", b.tone === "bad" ? "tag bad" : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said))];
 }
 
-const icon = (l: NavLink | NavItem) => {
+const icon = (l: NavLink | NavItem): Element => {
   if (l.image) return hidden(Object.assign(el("img", "sdi"), { src: l.image, alt: "" }));
+  const line = svgIcon(l.icon, "sdi");
+  if (line) return line;
   const [g, initials] = sideIcon(l);
   return hidden(h("i", initials ? "sdi av" : "sdi", g));
 };
@@ -41,7 +44,7 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   panel.id = id;
   const shell = c.menu ?? [];
   const { tabs, more, here } = sideTabs(b, shell.length > 0);
-  const opener = (cls: string, name: string, ...kids: HTMLElement[]) => {
+  const opener = (cls: string, name: string, ...kids: Node[]) => {
     const o = Object.assign(h("button", cls, ...kids), { type: "button" as const, title: name });
     o.setAttribute("aria-label", name);
     o.setAttribute("aria-haspopup", "dialog");

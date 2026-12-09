@@ -3771,6 +3771,14 @@ function modal2({ b, hooks: hooks4 }) {
 import { createElement as createElement20 } from "react";
 import { linkable as linkable7, sideCount as sideCount2 } from "./core.js";
 
+// react/src/icon.ts
+import { lineIcon } from "./core.js";
+function svgIcon(name, cls = "") {
+  const parts2 = lineIcon(name);
+  if (!parts2) return null;
+  return h("svg", cls ? `${cls} b-ic` : "b-ic", { viewBox: "0 0 16 16", "aria-hidden": "true" }, ...parts2.map(([tag, at3], i) => h(tag, "", { key: i, ...at3 })));
+}
+
 // react/src/kinds/sidebar.ts
 import { createElement as createElement19, useContext as useContext21, useLayoutEffect as useLayoutEffect9, useRef as useRef19, useState as useState16 } from "react";
 import { linkable as linkable6, sideCount, sideIcon, sideSheet, sideTabs } from "./core.js";
@@ -3891,6 +3899,8 @@ var badge2 = (b) => {
 };
 var icon = (l) => {
   if (l.image) return h("img", "sdi", { src: l.image, alt: "", "aria-hidden": "true" });
+  const line5 = svgIcon(l.icon, "sdi");
+  if (line5) return line5;
   const [g, initials] = sideIcon(l);
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };
@@ -3975,7 +3985,7 @@ var link2 = (l, cls = "") => h(
   linkable7(l.href ?? "") ? "a" : "span",
   cls,
   { href: linkable7(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0 },
-  l.icon ? h("i", "", { "aria-hidden": "true" }, l.icon) : null,
+  svgIcon(l.icon) ?? (l.icon ? h("i", "", { "aria-hidden": "true" }, l.icon) : null),
   l.label,
   badge3(l)
 );

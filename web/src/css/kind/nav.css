@@ -2,3 +2,4 @@
 .nav>a,.nav>span{display:inline-flex;align-items:center;gap:var(--s1)}
 .nav .brand{margin-right:auto;font-weight:700}
 .nav a[aria-current=page]{color:var(--fg)}
+.nav .b-ic{width:var(--s4);height:var(--s4)}

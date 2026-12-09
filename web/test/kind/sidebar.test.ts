@@ -266,3 +266,35 @@ for (const adapter of ["html", "react"]) {
     await phone.close();
   });
 }
+
+for (const adapter of ["html", "react"]) {
+  test(`${adapter}: a named icon draws as an inline line icon in its link's colour, the current row and tab recolour it, and an unknown name draws as its text`, async () => {
+    const links = [
+      { label: "Inbox", href: "#inbox", icon: "inbox", current: true },
+      { label: "Settings", href: "#settings", icon: "gear" },
+      { label: "Mail", href: "#mail", icon: "mailbox" },
+    ];
+    const screen = { ...SCREEN, blocks: [{ type: "sidebar", id: "side", label: "main", groups: [{ links }] }, SCREEN.blocks[1]] };
+    const icons = (page, within) =>
+      Promise.all(
+        links.map(({ label }) =>
+          page.locator(within).getByRole("link", { name: label, exact: true }).locator(".sdi").evaluate((e) => {
+            const r = e.getBoundingClientRect();
+            const ink = getComputedStyle(e.closest(".sdk")).color;
+            return [e.tagName, e.getAttribute("aria-hidden"), e.tagName === "svg" ? e.querySelectorAll("polyline,polygon,rect,circle").length > 0 : e.textContent, Math.round(r.width), Math.round(r.height), e.tagName === "svg" ? getComputedStyle(e).stroke === ink && getComputedStyle(e).fill === "none" : null, ink];
+          }),
+        ),
+      );
+    for (const [width, within] of [[1440, ".sdp"], [390, ".sdtb"]]) {
+      const page = await open(width, adapter, screen);
+      const [inbox, gear, mail] = await icons(page, within);
+      deepStrictEqual([inbox.slice(0, 6), gear.slice(0, 6), mail.slice(0, 3)], [["svg", "true", true, 24, 24, true], ["svg", "true", true, 24, 24, true], ["I", "true", "mailbox"]], `${width}`);
+      ok(inbox[6] !== gear[6], `${width}: the current link's icon takes its own colour`);
+      await page.addStyleTag({ content: css(defaultPair, { current: "fill" }) });
+      const strokes = await page.locator(within).locator("svg.sdi").evaluateAll((es) => es.map((e) => [getComputedStyle(e).stroke, getComputedStyle(e.closest(".sdk")).color]));
+      deepStrictEqual(strokes.map(([s, ink]) => s === ink), [true, false], `${width}: with the soft fill the selected icon takes the text colour, the rest stay muted`);
+      ok(strokes[0][0] !== strokes[1][0], `${width}: the selected icon stands out`);
+      await page.close();
+    }
+  });
+}

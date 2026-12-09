@@ -6,3 +6,4 @@ a{color:var(--link)}
 p{margin:var(--s1) 0}
 pre{white-space:pre-wrap;font:inherit;font-size:var(--fs-meta);margin:var(--s1) 0;padding:var(--s2);background:var(--card);border-radius:var(--radius)}
 code{color:var(--l)}
+.b-ic{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}

@@ -1,5 +1,6 @@
 import type { Block, Modal, NavBadge, Nav, NavItem, NavLink } from "../../gen/types.ts";
 import { linkable } from "../check.ts";
+import { lineIcon } from "../icon.ts";
 
 /// A phone's tab bar: every top-level and footer link when there are 5 or fewer and nothing else goes behind More, else the first 4 and More, which `here` fills when the current page is behind it.
 export const sideTabs = (b: Nav, extra = false): { tabs: (NavItem | NavLink)[]; more: boolean; here: boolean } => {
@@ -29,7 +30,7 @@ export function sideSheet(b: Nav, only: NavItem | null, extra: string[] = [], wo
     const tap = go === null ? {} : { tap: { action: "side", values: { at: to.push(go) - 1 } }, accessory: "chevron" as const };
     return { type: "row", id: rid, title, ...(badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}), ...tap };
   };
-  const named = (l: NavLink | NavItem) => (l.icon && !sideIcon(l)[1] ? `${l.icon}  ${l.label}` : l.label);
+  const named = (l: NavLink | NavItem) => (l.icon && !sideIcon(l)[1] && !lineIcon(l.icon) ? `${l.icon}  ${l.label}` : l.label);
   const list = (k: string, ls: (NavLink | NavItem)[]): Block[] => (ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row(named(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : []);
   if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: list("only", only.children ?? []) }, to, here };
   const { tabs } = sideTabs(b, extra.length > 0);

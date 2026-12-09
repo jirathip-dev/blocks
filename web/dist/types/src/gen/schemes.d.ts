@@ -97,4 +97,24 @@ export type Scale = Axes & {
     labels?: Record<string, Label>;
 };
 export declare const termColours: readonly string[];
+export type IconMark = {
+    line: [number, number][];
+} | {
+    shape: [number, number][];
+} | {
+    rect: {
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+        r: number;
+    };
+} | {
+    circle: {
+        x: number;
+        y: number;
+        r: number;
+    };
+};
+export declare const icons: Record<string, readonly IconMark[]>;
 export {};

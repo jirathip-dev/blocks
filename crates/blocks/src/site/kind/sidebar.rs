@@ -1,10 +1,15 @@
 use serde_json::Value;
 
 use crate::site::write::{get, link, list, on, shown, W};
+use crate::theme::icon as icon_named;
 
 fn icon(w: &mut W<'_>, l: &Value) {
     if let Some(src) = get(l, "image").filter(|s| !s.is_empty()) {
         w.open("img", "sdi", &[("src", src), ("alt", ""), ("aria-hidden", "true")]);
+        return;
+    }
+    if let Some(i) = get(l, "icon").and_then(icon_named) {
+        w.raw(&i.svg("sdi"));
         return;
     }
     let label = get(l, "label").unwrap_or_default();

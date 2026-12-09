@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { linkable, type Nav, type NavItem, type NavLink, sideCount } from "../../../src/core/index.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
+import { svgIcon } from "../icon.ts";
 import { sidebar } from "./sidebar.ts";
 
 const badge = (l: NavLink | NavItem) => {
@@ -15,7 +16,7 @@ const link = (l: NavLink | NavItem, cls = "") =>
     linkable(l.href ?? "") ? "a" : "span",
     cls,
     { href: linkable(l.href ?? "") ? (l.href ?? undefined) : undefined, "aria-current": l.current ? "page" : undefined },
-    l.icon ? h("i", "", { "aria-hidden": "true" }, l.icon) : null,
+    svgIcon(l.icon) ?? (l.icon ? h("i", "", { "aria-hidden": "true" }, l.icon) : null),
     l.label,
     badge(l),
   );

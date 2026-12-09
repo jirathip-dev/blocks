@@ -57,6 +57,32 @@ extension RenderTests {
         XCTAssertGreaterThanOrEqual(try pixels(rail(side), blue), icon, "the sample's image link in the tab bar")
     }
 
+    func testANamedIconDrawsAsALineIconInTheRowsColourAndAnUnknownNameAsItsText() throws {
+        let links = { (icon: String, current: Bool) in
+            try self.block(
+                ##"{"type": "sidebar", "id": "side", "label": "main", "groups": [{"links": [{"label": "Settings", "href": "#settings", "icon": "\##(icon)", "current": \##(current)}]}]}"##)
+        }
+        let near = { (ns: [Int]) in
+            { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in a > 200 && ns.contains { n in [r, g, b].allSatisfy { abs(Int($0) - n) < 4 } } }
+        }
+        let (text, lead) = (near([0x1c, 0xec]), near([0x3d, 0xd6]))
+        let inRail = 0...(64.0 / 1440)
+        let rail = { (b: Block, match: @escaping (UInt8, UInt8, UInt8, UInt8) -> Bool) in
+            try self.pixels(BlocksView(b, source: .core), width: 1440, columns: inRail, match)
+        }
+        let entry = { (icon: String) in Entry(NavLink(href: "#a", icon: icon, label: "A")).symbol }
+        XCTAssertEqual(entry("gear"), "gearshape", "a built-in name draws its SF Symbol")
+        XCTAssertNil(entry("gears"), "an unknown name keeps its glyph")
+        XCTAssertNil(entry("⚙"), "a glyph stays a glyph")
+        XCTAssertNotEqual(try rail(links("gear", false), lead), try rail(links("gears", false), lead), "an unknown name draws as its text, not the icon")
+        XCTAssertEqual(try rail(links("gear", false), text), 0, "a plain row's icon stays in the lead colour")
+        XCTAssertGreaterThan(try rail(links("gear", true), text), 0, "the selected row's icon in the text colour")
+        let tab = { (b: Block, match: @escaping (UInt8, UInt8, UInt8, UInt8) -> Bool) in try self.pixels(BlocksView(b, source: .core), match) }
+        XCTAssertGreaterThan(try tab(links("gear", false), lead), 0, "the tab's line icon at 390")
+        XCTAssertEqual(try tab(links("gear", false), text), 0, "a plain tab's icon stays in the lead colour")
+        XCTAssertGreaterThan(try tab(links("gear", true), text), 0, "the current tab recolours its icon to the text colour")
+    }
+
     func testAScreensPinnedSidebarDrawsLabelledAt1440UntilTheUsersOwnPinAndStaysTheBarAt390() throws {
         guard case .sidebar(let plain) = try fixture("sidebar") else { return XCTFail("not a sidebar") }
         var asks = plain

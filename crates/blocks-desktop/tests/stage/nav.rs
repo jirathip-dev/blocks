@@ -35,3 +35,86 @@ fn a_tap_on_a_nav_link_opens_its_href_and_the_current_link_says_it_is_the_page()
         assert!(opened, "{label}: {commands:?}");
     }
 }
+
+fn flat(s: egui::Shape, all: &mut Vec<egui::Shape>) {
+    match s {
+        egui::Shape::Vec(v) => v.into_iter().for_each(|s| flat(s, all)),
+        s => all.push(s),
+    }
+}
+
+fn painted(nav: serde_json::Value) -> Vec<egui::Shape> {
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(nav).unwrap()));
+    let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+        stage.show(ui, &blocks_desktop::Kit::default(), 0.0);
+    });
+    out.textures_delta.clear();
+    let mut all = vec![];
+    out.shapes.into_iter().for_each(|c| flat(c.shape, &mut all));
+    all
+}
+
+fn ink(shapes: &[egui::Shape], text: &str) -> egui::Color32 {
+    shapes
+        .iter()
+        .find_map(|s| match s {
+            egui::Shape::Text(t) if t.galley.text() == text => Some(t.galley.job.sections[0].format.color),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no text {text}"))
+}
+
+#[test]
+fn a_named_icon_is_drawn_as_line_strokes_in_its_rows_text_colour_and_an_unknown_name_as_its_text() {
+    let side = serde_json::json!({"type": "nav", "id": "n", "label": "main", "groups": [{"links": [
+        {"label": "Inbox", "href": "#inbox", "icon": "inbox", "current": true},
+        {"label": "Settings", "href": "#settings", "icon": "gear"},
+        {"label": "Mail", "href": "#mail", "icon": "mailbox"}
+    ]}]});
+    let shapes = painted(side);
+    let (current, plain) = (ink(&shapes, "Inbox"), ink(&shapes, "Settings"));
+    assert_ne!(current, plain);
+    let outline = shapes.iter().find_map(|s| match s {
+        egui::Shape::Path(p) if p.closed && p.points.len() == 6 => Some(p.stroke.color.clone()),
+        _ => None,
+    });
+    assert_eq!(outline, Some(egui::epaint::ColorMode::Solid(current)));
+    let rings: Vec<_> = shapes
+        .iter()
+        .filter_map(|s| match s {
+            egui::Shape::Circle(c) => Some(c.stroke.color),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(rings, [plain, plain]);
+    assert!(shapes
+        .iter()
+        .any(|s| matches!(s, egui::Shape::Text(t) if t.galley.text() == "mailbox")));
+    assert!(!shapes
+        .iter()
+        .any(|s| matches!(s, egui::Shape::Text(t) if t.galley.text() == "inbox" || t.galley.text() == "gear")));
+}
+
+#[test]
+fn a_bar_link_draws_its_named_icon_in_the_links_colour() {
+    let bar = serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "groups": [{"links": [
+        {"label": "Docs", "href": "/docs", "icon": "search", "current": true},
+        {"label": "Blog", "href": "/blog", "icon": "folder"}
+    ]}]});
+    let shapes = painted(bar);
+    let rings: Vec<_> = shapes
+        .iter()
+        .filter_map(|s| match s {
+            egui::Shape::Circle(c) => Some(c.stroke.color),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(rings, [ink(&shapes, "Docs")]);
+    let folder = shapes.iter().find_map(|s| match s {
+        egui::Shape::Path(p) if p.closed => Some(p.stroke.color.clone()),
+        _ => None,
+    });
+    assert_eq!(folder, Some(egui::epaint::ColorMode::Solid(ink(&shapes, "Blog"))));
+}
