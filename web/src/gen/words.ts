@@ -80,4 +80,7 @@ export const words: Record<string, [en: string, th: string]> = {
   signChange: ["change", "เซ็นใหม่"],
   sideways: ["turn your phone sideways for more room", "หมุนโทรศัพท์เป็นแนวนอนเพื่อให้มีที่มากขึ้น"],
   signOff: ["signing is off here", "เซ็นชื่อไม่ได้ที่นี่"],
+  signType: ["type your name instead", "พิมพ์ชื่อแทน"],
+  signDraw: ["draw instead", "วาดแทน"],
+  signName: ["your name", "ชื่อของคุณ"],
 };

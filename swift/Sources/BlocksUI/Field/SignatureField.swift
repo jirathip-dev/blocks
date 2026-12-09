@@ -1,5 +1,6 @@
 #if !os(watchOS)
     import Blocks
+    import CoreText
     import ImageIO
     import SwiftUI
     import UniformTypeIdentifiers
@@ -19,6 +20,8 @@
         static let most = (wide: CGFloat(1200), tall: CGFloat(400))
         static let shown = (wide: CGFloat(240), tall: CGFloat(80))
         static let dash: [CGFloat] = [6, 5]
+        static let letter: CGFloat = 64
+        static let face = "SnellRoundhand"
 
         static func path(_ strokes: [[CGPoint]]) -> Path {
             var p = Path()
@@ -37,20 +40,38 @@
             let all = strokes.flatMap(\.self)
             guard let x0 = all.map(\.x).min(), let x1 = all.map(\.x).max(), let y0 = all.map(\.y).min(), let y1 = all.map(\.y).max() else { return false }
             let pad = margin + line, w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2
+            return write(w, h, flip: true, to: url) { cx in
+                cx.translateBy(x: pad - x0, y: pad - y0)
+                cx.setLineWidth(line)
+                cx.setLineCap(.round)
+                cx.setLineJoin(.round)
+                cx.addPath(path(strokes).cgPath)
+                cx.strokePath()
+            }
+        }
+
+        static func lettered(_ name: String, to url: URL) -> Bool {
+            guard !name.isEmpty else { return false }
+            let font = CTFontCreateWithName(face as CFString, letter, nil)
+            let text = CTLineCreateWithAttributedString(NSAttributedString(string: name, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font]))
+            var up: CGFloat = 0, down: CGFloat = 0
+            let wide = CGFloat(CTLineGetTypographicBounds(text, &up, &down, nil))
+            return write(wide + margin * 2, up + down + margin * 2, flip: false, to: url) { cx in
+                cx.textPosition = CGPoint(x: margin, y: margin + down)
+                CTLineDraw(text, cx)
+            }
+        }
+
+        private static func write(_ w: CGFloat, _ h: CGFloat, flip: Bool, to url: URL, draw: (CGContext) -> Void) -> Bool {
             let k = min(2, most.wide / w, most.tall / h)
             guard
                 let cx = CGContext(
                     data: nil, width: Int((w * k).rounded()), height: Int((h * k).rounded()), bitsPerComponent: 8, bytesPerRow: 0,
                     space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
             else { return false }
-            cx.translateBy(x: 0, y: h * k)
-            cx.scaleBy(x: k, y: -k)
-            cx.translateBy(x: pad - x0, y: pad - y0)
-            cx.setLineWidth(line)
-            cx.setLineCap(.round)
-            cx.setLineJoin(.round)
-            cx.addPath(path(strokes).cgPath)
-            cx.strokePath()
+            cx.translateBy(x: 0, y: flip ? h * k : 0)
+            cx.scaleBy(x: k, y: flip ? -k : k)
+            draw(cx)
             guard let image = cx.makeImage(), let out = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil) else { return false }
             CGImageDestinationAddImage(out, image, nil)
             return CGImageDestinationFinalize(out)
@@ -117,6 +138,10 @@
         @State private var kept: [FileRow]?
         @State private var task: Task<Void, Never>?
         @State private var made: URL?
+        @State private var typing = false
+        @State private var typed = ""
+        @State private var alt: String?
+        @FocusState private var naming: Bool
         internal let field: SignatureField
 
         private var rows: [FileRow] { uploads.wrappedValue[field.name] ?? field.held }
@@ -153,12 +178,27 @@
                         button("signChange") { change() }.disabled(off)
                     }
                 } else {
-                    SignPad(strokes: $strokes, off: off) { take(inPlace: true) }
-                        .allowsHitTesting(inPlace)
-                        .overlay { if !inPlace && !off { Color.clear.contentShape(Rectangle()).onTapGesture { full = true } } }
-                        .overlay(RoundedRectangle(cornerRadius: look.radius(10)).strokeBorder(field.error == nil ? Color.clear : palette.red, lineWidth: 1))
+                    if typing {
+                        TextField(fieldWord("signName"), text: $typed)
+                            .font(.custom(Ink.face, size: Ink.letter / 2))
+                            .focused($naming)
+                            .onSubmit { letter() }
+                            .onChange(of: naming) { if !naming { letter() } }
+                            .accessibilityLabel("\(fieldWord("signName")): \(label)")
+                    } else {
+                        SignPad(strokes: $strokes, off: off) { take(inPlace: true) }
+                            .allowsHitTesting(inPlace)
+                            .overlay { if !inPlace && !off { Color.clear.contentShape(Rectangle()).onTapGesture { full = true } } }
+                            .overlay(RoundedRectangle(cornerRadius: look.radius(10)).strokeBorder(field.error == nil ? Color.clear : palette.red, lineWidth: 1))
+                    }
                     HStack(spacing: Scale.gap) {
-                        button("signClear") { clear() }.disabled(off || strokes.isEmpty)
+                        button("signClear") { clear() }.disabled(off || (typing ? typed.isEmpty : strokes.isEmpty))
+                        if field.typed != false && !off {
+                            button(typing ? "signDraw" : "signType") {
+                                typing.toggle()
+                                naming = typing
+                            }
+                        }
                         if kept != nil { button("cancel") { (strokes, editing, kept) = ([], false, nil) } }
                         if let r = rows.first, !settled(r) {
                             Text(status(r)).ui(Scale.count, .regular, look).foregroundStyle(r.state == .failed ? palette.red : palette.mute)
@@ -182,7 +222,7 @@
             let src: URL? = if case .done(let ref) = r.state, let s = ref.src { URL(string: s) } else { nil }
             AsyncImage(url: made ?? src) { $0.renderingMode(.template).resizable().scaledToFit().foregroundStyle(look.palette.foreground) } placeholder: { Text(r.name).ui(Scale.count, .regular, look) }
                 .frame(maxWidth: Ink.shown.wide, maxHeight: Ink.shown.tall, alignment: .leading)
-                .accessibilityLabel(label)
+                .accessibilityLabel(alt ?? label)
         }
 
         private func settled(_ r: FileRow) -> Bool { if case .done = r.state { true } else { false } }
@@ -205,22 +245,31 @@
         }
 
         private func change() {
-            if inPlace { (kept, editing, strokes) = (rows, true, []) } else { full = true }
+            if inPlace || typing { (kept, editing, strokes) = (rows, true, []) } else { full = true }
         }
 
         private func clear() {
             task?.cancel()
-            strokes = []
+            (strokes, typed) = ([], "")
             set(kept ?? [])
         }
 
         private func take(inPlace: Bool) {
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString)-\(name)")
+            let url = scratch
             guard Ink.png(strokes, to: url) else { return }
-            (made, kept, editing) = (url, nil, inPlace)
+            (made, kept, editing, alt) = (url, nil, inPlace, nil)
             if !inPlace { strokes = [] }
             send()
         }
+
+        private func letter() {
+            let name = typed.trimmingCharacters(in: .whitespacesAndNewlines), url = scratch
+            guard editing || rows.isEmpty, Ink.lettered(name, to: url) else { return }
+            (made, kept, editing, alt) = (url, nil, false, name)
+            send()
+        }
+
+        private var scratch: URL { FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString)-\(name)") }
 
         private func send() {
             guard let onFile, let made else { return }

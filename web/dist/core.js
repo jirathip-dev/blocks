@@ -8434,6 +8434,12 @@ var defs = {
           }
         ]
       },
+      "typed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "was": {
         "type": [
           "string",

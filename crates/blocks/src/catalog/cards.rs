@@ -536,7 +536,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "SectionFold", input: "", line: "{}", names: &[] },
     Part { name: "Series", input: "", line: "{name: string, values: number[], as?: \"bar\"|\"line\", dash?: bool, fixed?: bool, step?: number, tone?: Tone}", names: &["Tone"] },
     Part { name: "Shown", input: "", line: "string | number | Time", names: &["Time"] },
-    Part { name: "SignatureField", input: "signature", line: "{type: \"signature\", name: string, doc?: string, error?: string, file?: FileRef, label?: string, was?: string}", names: &["FileRef"] },
+    Part { name: "SignatureField", input: "signature", line: "{type: \"signature\", name: string, doc?: string, error?: string, file?: FileRef, label?: string, typed?: bool, was?: string}", names: &["FileRef"] },
     Part { name: "SliderField", input: "slider", line: "{type: \"slider\", max: number, min: number, name: string, doc?: string, error?: string, label?: string, step?: number, unit?: string, value?: number, was?: string}", names: &[] },
     Part { name: "Stage", input: "", line: "{id: string, label: string, sub?: string, tap?: Tap}", names: &["Tap"] },
     Part { name: "Submit", input: "", line: "{action: string, label: string, off?: bool, values?: {}}", names: &[] },

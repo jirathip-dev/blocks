@@ -3,9 +3,10 @@ use crate::expr::Expr;
 use crate::kind::Check;
 
 field! {
-    /// A signature drawn by finger, pen or mouse on a pad: sent through the file handler as a transparent PNG with black ink, as a list of its one id.
+    /// A signature drawn by finger, pen or mouse on a pad, or the signer's typed name drawn in a script face (`typed: false` turns that off): sent through the file handler as a transparent PNG with black ink, as a list of its one id.
     pub struct SignatureField {
         file: Option<FileRef>,
+        typed: Option<bool>,
     }
 }
 
@@ -28,6 +29,9 @@ impl SignatureField {
             "หมุนโทรศัพท์เป็นแนวนอนเพื่อให้มีที่มากขึ้น",
         ),
         ("signOff", "signing is off here", "เซ็นชื่อไม่ได้ที่นี่"),
+        ("signType", "type your name instead", "พิมพ์ชื่อแทน"),
+        ("signDraw", "draw instead", "วาดแทน"),
+        ("signName", "your name", "ชื่อของคุณ"),
     ];
 
     #[cfg(feature = "schema")]

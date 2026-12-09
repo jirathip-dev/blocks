@@ -3372,9 +3372,10 @@ public struct SignatureField: Codable, Equatable, Sendable {
     public var name: String
     public var open: Bool?
     public var show: Expr?
+    public var typed: Bool?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, was: String? = nil) {
+    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, typed: Bool? = nil, was: String? = nil) {
         self.checks = checks
         self.doc = doc
         self.enabled = enabled
@@ -3384,6 +3385,7 @@ public struct SignatureField: Codable, Equatable, Sendable {
         self.name = name
         self.open = open
         self.show = show
+        self.typed = typed
         self.was = was
     }
 }

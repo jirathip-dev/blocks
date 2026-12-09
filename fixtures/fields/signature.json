@@ -57,6 +57,12 @@
           "label": "A label long enough to wrap onto a second line on a phone held upright",
           "name": "sign-label",
           "type": "signature"
+        },
+        {
+          "label": "Received by",
+          "name": "sign-drawn",
+          "type": "signature",
+          "typed": false
         }
       ],
       "id": "signature",

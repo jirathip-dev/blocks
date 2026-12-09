@@ -1301,6 +1301,7 @@ export type SignatureField = {
     name: string;
     open?: boolean | null;
     show?: Expr | null;
+    typed?: boolean | null;
     was?: string | null;
 };
 export type Sky = "clear" | "windy" | "fog" | "storm";

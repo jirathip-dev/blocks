@@ -65,6 +65,18 @@ function png(strokes: Pt[][]): Promise<Blob | null> {
   return new Promise((done) => c.toBlob(done, "image/png"));
 }
 
+function lettered(name: string, face: string): Promise<Blob | null> {
+  const size = 64, c = document.createElement("canvas"), x = c.getContext("2d");
+  if (!x || !name) return Promise.resolve(null);
+  x.font = `${size}px ${face}`;
+  const bw = x.measureText(name).width + MARGIN * 2, bh = size * 1.5 + MARGIN * 2, k = Math.min(2, MAX[0] / bw, MAX[1] / bh);
+  Object.assign(c, { width: Math.round(bw * k), height: Math.round(bh * k) });
+  x.font = `${size * k}px ${face}`;
+  x.textBaseline = "middle";
+  x.fillText(name, MARGIN * k, c.height / 2);
+  return new Promise((done) => c.toBlob(done, "image/png"));
+}
+
 function pad(w: Word, o: { off: boolean; open?: (() => void) | undefined; inPlace?: (() => boolean) | undefined; drawn?: (() => void) | undefined }): Pad {
   const canvas = hidden(el("canvas"));
   const box = el("div", o.off ? "sigp off" : "sigp", canvas, hidden(el("span", "sigx", "×")), hidden(el("span", "sigh", w(o.off ? "signOff" : "signHere"))));
@@ -94,7 +106,11 @@ function pad(w: Word, o: { off: boolean; open?: (() => void) | undefined; inPlac
   if (o.open && !o.off) {
     box.tabIndex = 0;
     box.onclick = () => opens() && o.open?.();
-    box.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), o.open?.());
+    box.onkeydown = (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      o.open?.();
+    };
   }
   if (!o.off) {
     let cur: Pt[] = [];
@@ -140,17 +156,26 @@ function inked(src: string, label: string): HTMLElement {
   return i;
 }
 
-/// Draws a signature field into `box`: its pad, or its signature small with [change]; read-only, the image only. The PNG goes to the file handler as `<label>.png`.
+/// Draws a signature field into `box`: its pad, or with [type your name instead] a name input drawn in a script face, or its signature small with [change]; read-only, the image only. The PNG goes to the file handler as `<label>.png`.
 export function signing(box: HTMLElement, x: SignatureField, o: Opts): { sent(): string[]; busy(): { up: number; failed: number } } {
   const w = o.w, label = x.label ?? x.name, off = !o.file, locked = x.enabled === false;
   let row: FileRow | undefined = x.file ? { name: x.file.name ?? x.file.id, size: 0, mime: "image/png", state: "done", part: 1, id: x.file.id, src: x.file.src ?? undefined } : undefined;
-  let kept: FileRow | undefined, editing = !row, p: Pad | undefined;
+  let kept: FileRow | undefined, editing = !row, p: Pad | undefined, typing = false, alt: string | undefined;
+  const typed = Object.assign(el("input", "sigy"), { type: "text", autocomplete: "name" });
+  typed.setAttribute("aria-label", `${w("signName")}: ${label}`);
+  typed.onchange = async () => {
+    const name = typed.value.trim();
+    if (!name) return clear();
+    const blob = await lettered(name, getComputedStyle(typed).fontFamily);
+    if (typed.value.trim() === name) take(blob, false, name);
+  };
   const ids = () => (row?.state === "done" && row.id != null ? [row.id] : []);
   const busy = () => ({ up: row?.state === "uploading" ? 1 : 0, failed: row?.state === "failed" ? 1 : 0 });
   const changed = (commit: boolean) => (paint(), o.changed(ids(), busy(), commit));
   const go = (r: FileRow) => o.file && send(r, o.file, o.about, () => row === r && changed(r.state === "done"));
-  const take = (blob: Blob | null | undefined, inPlace: boolean) => {
+  const take = (blob: Blob | null | undefined, inPlace: boolean, name?: string) => {
     if (!blob) return;
+    alt = name;
     if (row !== kept) row?.stop?.abort();
     const r: FileRow = { name: `${slug(label, "signature")}.png`, size: blob.size, mime: "image/png", state: "uploading", part: 0, blob, src: URL.createObjectURL(blob) };
     [row, kept, editing] = [r, undefined, inPlace];
@@ -165,21 +190,28 @@ export function signing(box: HTMLElement, x: SignatureField, o: Opts): { sent():
     if (r.state === "failed") return w("failed");
     return [r.name, r.size ? sized(r.size) : ""].filter(Boolean).join(" · ");
   };
-  const shown = (r: FileRow) => (r.src ? inked(r.src, label) : el("span", "fun", r.name));
+  const shown = (r: FileRow) => (r.src ? inked(r.src, alt ?? label) : el("span", "fun", r.name));
   const named = (k: string, f: () => unknown, dim = off) => btn(w(k), f, "", `${w(k)}: ${label}`, dim);
-  const paint = () => {
+  const clear = () => (p?.clear(), (typed.value = ""), row !== kept && row?.stop?.abort(), (row = kept), changed(true));
+  const paint = (to?: string) => {
+    const held = document.activeElement instanceof HTMLElement && box.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null;
+    draw();
+    const focus = to ?? held;
+    if (focus) ([...box.querySelectorAll<HTMLElement>("[aria-label]")].find((e) => e.getAttribute("aria-label") === focus) ?? box.querySelector("button"))?.focus();
+  };
+  const draw = () => {
     const error = x.error ? [el("span", "fe", x.error)] : [];
     if (locked) return box.replaceChildren(...error, ...(row ? [shown(row)] : []));
     const status = row && (!editing || row.state !== "done") ? [el("span", row.state === "failed" ? "fus bad" : "fus", line(row))] : [];
     const retry = row?.state === "failed" ? [named("retry", () => row && go(row), false)] : [];
     if (row && !editing) {
-      const change = named("signChange", () => (wide() ? (([kept, editing, p] = [row, true, undefined]), paint()) : full()));
+      const change = named("signChange", () => (wide() || typing ? (([kept, editing, p] = [row, true, undefined]), paint()) : full()));
       return box.replaceChildren(...error, shown(row), el("div", "fub", ...status, ...retry, change));
     }
     const at = (p ??= pad(w, { off, open: full, inPlace: wide, drawn: async () => take(await at.png(), true) }));
-    const clear = named("signClear", () => (at.clear(), row !== kept && row?.stop?.abort(), (row = kept), changed(true)));
+    const swap = x.typed === false || off ? [] : [named(typing ? "signDraw" : "signType", () => ((typing = !typing), paint(typing ? `${w("signName")}: ${label}` : `${w("signType")}: ${label}`)))];
     const back = kept ? [named("cancel", () => (([row, kept, editing, p] = [kept, undefined, false, undefined]), paint()), false)] : [];
-    box.replaceChildren(...error, at.el, el("div", "fub", clear, ...back, ...status, ...retry));
+    box.replaceChildren(...error, typing ? typed : at.el, el("div", "fub", named("signClear", clear), ...swap, ...back, ...status, ...retry));
   };
   paint();
   return { sent: ids, busy };

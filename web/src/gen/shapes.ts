@@ -7476,6 +7476,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "typed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "was": {
         "type": [
           "string",

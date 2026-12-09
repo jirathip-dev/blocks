@@ -8483,7 +8483,7 @@
     },
     "SignatureField": {
       "additionalProperties": true,
-      "description": "A signature drawn by finger, pen or mouse on a pad: sent through the file handler as a transparent PNG with black ink, as a list of its one id.",
+      "description": "A signature drawn by finger, pen or mouse on a pad, or the signer's typed name drawn in a script face (`typed: false` turns that off): sent through the file handler as a transparent PNG with black ink, as a list of its one id.",
       "properties": {
         "checks": {
           "items": {
@@ -8549,6 +8549,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "typed": {
+          "type": [
+            "boolean",
+            "null"
           ]
         },
         "was": {

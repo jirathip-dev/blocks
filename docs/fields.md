@@ -17,7 +17,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 | `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
 | `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today` | `button` |
-| `signature` | `SignatureField` | `file` (the PNG it holds) | `group` |
+| `signature` | `SignatureField` | `file` (the PNG it holds), `typed` (default on; `false` drops "type your name instead") | `group` |
 
 Every type also has `name` (required), `label`, `doc`, `was`, `error`, `open`, `show`, `enabled` and `checks`.
 Any other `type` is kept whole and drawn as a one-line text input; the drawn tree records it as `plain`.
@@ -142,8 +142,15 @@ with [change], which opens an empty pad and keeps the old value until a new one 
 share the pad (`web/src/sign/`); SwiftUI draws it with `Canvas` and a drag, in a `fullScreenCover` when the width is
 compact. The static page writes the browser's own image input, and the desktop renderer a text input.
 
+Beside the pad, [type your name instead] swaps it for a one-line name input in a script face (the look's CSS for the
+web, Snell Roundhand in SwiftUI), and [draw instead] swaps back. Leaving the input (Tab, Enter or a tap away) draws
+the name into the same kind of PNG, black on transparent within 1200 × 400, sends it through the file handler the same
+way and shows it small with the name as its alt text, so `required` passes on a typed name. It is on by default;
+`typed: false` turns it off where the law needs a drawn mark. The fixture's `sign-drawn` field shows it off.
+
 ```rust
 SignatureField::new("sign").label("Received by")
+SignatureField::new("sign").label("Received by").typed(false)
 ```
 
 ## Search

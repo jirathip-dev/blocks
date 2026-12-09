@@ -72,7 +72,7 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
         o.retain(|k, _| ["type", "name", "label", "options", "as"].contains(&k.as_str()) || need.contains(&k.as_str()));
         o.insert("name".into(), format!("{name}-empty").into());
     }
-    let mut fields = vec![empty, filled.clone()];
+    let mut fields = vec![empty.clone(), filled.clone()];
     for (key, text) in STATES {
         let mut f = filled.clone();
         if let Some(o) = f.as_object_mut() {
@@ -80,6 +80,14 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
             o.insert("name".into(), format!("{name}-{key}").into());
         }
         fields.push(f);
+    }
+    if kind == "signature" {
+        let mut drawn = empty.clone();
+        if let Some(o) = drawn.as_object_mut() {
+            o.insert("name".into(), format!("{name}-drawn").into());
+            o.insert("typed".into(), false.into());
+        }
+        fields.push(drawn);
     }
     let fields: Vec<Field> = serde_json::from_value(Value::Array(fields))?;
     let send = Submit {

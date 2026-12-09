@@ -1675,7 +1675,10 @@ var words = {
   signDone: ["done", "\u0E40\u0E2A\u0E23\u0E47\u0E08"],
   signChange: ["change", "\u0E40\u0E0B\u0E47\u0E19\u0E43\u0E2B\u0E21\u0E48"],
   sideways: ["turn your phone sideways for more room", "\u0E2B\u0E21\u0E38\u0E19\u0E42\u0E17\u0E23\u0E28\u0E31\u0E1E\u0E17\u0E4C\u0E40\u0E1B\u0E47\u0E19\u0E41\u0E19\u0E27\u0E19\u0E2D\u0E19\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E43\u0E2B\u0E49\u0E21\u0E35\u0E17\u0E35\u0E48\u0E21\u0E32\u0E01\u0E02\u0E36\u0E49\u0E19"],
-  signOff: ["signing is off here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"]
+  signOff: ["signing is off here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+  signType: ["type your name instead", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E0A\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19"],
+  signDraw: ["draw instead", "\u0E27\u0E32\u0E14\u0E41\u0E17\u0E19"],
+  signName: ["your name", "\u0E0A\u0E37\u0E48\u0E2D\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13"]
 };
 
 // react/src/fields/_view.ts
@@ -1985,6 +1988,17 @@ function png(strokes) {
   if (x) ink(x, strokes, k, x0, y0);
   return new Promise((done) => c.toBlob(done, "image/png"));
 }
+function lettered(name, face2) {
+  const size = 64, c = document.createElement("canvas"), x = c.getContext("2d");
+  if (!x || !name) return Promise.resolve(null);
+  x.font = `${size}px ${face2}`;
+  const bw = x.measureText(name).width + MARGIN * 2, bh = size * 1.5 + MARGIN * 2, k = Math.min(2, MAX[0] / bw, MAX[1] / bh);
+  Object.assign(c, { width: Math.round(bw * k), height: Math.round(bh * k) });
+  x.font = `${size * k}px ${face2}`;
+  x.textBaseline = "middle";
+  x.fillText(name, MARGIN * k, c.height / 2);
+  return new Promise((done) => c.toBlob(done, "image/png"));
+}
 function pad(w, o) {
   const canvas = hidden(el("canvas"));
   const box2 = el("div", o.off ? "sigp off" : "sigp", canvas, hidden(el("span", "sigx", "\xD7")), hidden(el("span", "sigh", w(o.off ? "signOff" : "signHere"))));
@@ -2014,7 +2028,11 @@ function pad(w, o) {
   if (o.open && !o.off) {
     box2.tabIndex = 0;
     box2.onclick = () => opens() && o.open?.();
-    box2.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), o.open?.());
+    box2.onkeydown = (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      o.open?.();
+    };
   }
   if (!o.off) {
     let cur = [];
@@ -2060,13 +2078,22 @@ function inked(src, label5) {
 function signing(box2, x, o) {
   const w = o.w, label5 = x.label ?? x.name, off = !o.file, locked = x.enabled === false;
   let row6 = x.file ? { name: x.file.name ?? x.file.id, size: 0, mime: "image/png", state: "done", part: 1, id: x.file.id, src: x.file.src ?? void 0 } : void 0;
-  let kept2, editing = !row6, p;
+  let kept2, editing = !row6, p, typing4 = false, alt;
+  const typed3 = Object.assign(el("input", "sigy"), { type: "text", autocomplete: "name" });
+  typed3.setAttribute("aria-label", `${w("signName")}: ${label5}`);
+  typed3.onchange = async () => {
+    const name = typed3.value.trim();
+    if (!name) return clear();
+    const blob = await lettered(name, getComputedStyle(typed3).fontFamily);
+    if (typed3.value.trim() === name) take(blob, false, name);
+  };
   const ids3 = () => row6?.state === "done" && row6.id != null ? [row6.id] : [];
   const busy = () => ({ up: row6?.state === "uploading" ? 1 : 0, failed: row6?.state === "failed" ? 1 : 0 });
   const changed = (commit) => (paint(), o.changed(ids3(), busy(), commit));
   const go2 = (r) => o.file && send3(r, o.file, o.about, () => row6 === r && changed(r.state === "done"));
-  const take = (blob, inPlace) => {
+  const take = (blob, inPlace, name) => {
     if (!blob) return;
+    alt = name;
     if (row6 !== kept2) row6?.stop?.abort();
     const r = { name: `${slug(label5, "signature")}.png`, size: blob.size, mime: "image/png", state: "uploading", part: 0, blob, src: URL.createObjectURL(blob) };
     [row6, kept2, editing] = [r, void 0, inPlace];
@@ -2081,21 +2108,28 @@ function signing(box2, x, o) {
     if (r.state === "failed") return w("failed");
     return [r.name, r.size ? sized(r.size) : ""].filter(Boolean).join(" \xB7 ");
   };
-  const shown7 = (r) => r.src ? inked(r.src, label5) : el("span", "fun", r.name);
+  const shown7 = (r) => r.src ? inked(r.src, alt ?? label5) : el("span", "fun", r.name);
   const named5 = (k, f, dim = off) => btn2(w(k), f, "", `${w(k)}: ${label5}`, dim);
-  const paint = () => {
+  const clear = () => (p?.clear(), typed3.value = "", row6 !== kept2 && row6?.stop?.abort(), row6 = kept2, changed(true));
+  const paint = (to) => {
+    const held3 = document.activeElement instanceof HTMLElement && box2.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null;
+    draw3();
+    const focus = to ?? held3;
+    if (focus) ([...box2.querySelectorAll("[aria-label]")].find((e) => e.getAttribute("aria-label") === focus) ?? box2.querySelector("button"))?.focus();
+  };
+  const draw3 = () => {
     const error = x.error ? [el("span", "fe", x.error)] : [];
     if (locked) return box2.replaceChildren(...error, ...row6 ? [shown7(row6)] : []);
     const status2 = row6 && (!editing || row6.state !== "done") ? [el("span", row6.state === "failed" ? "fus bad" : "fus", line5(row6))] : [];
     const retry = row6?.state === "failed" ? [named5("retry", () => row6 && go2(row6), false)] : [];
     if (row6 && !editing) {
-      const change = named5("signChange", () => wide() ? ([kept2, editing, p] = [row6, true, void 0], paint()) : full());
+      const change = named5("signChange", () => wide() || typing4 ? ([kept2, editing, p] = [row6, true, void 0], paint()) : full());
       return box2.replaceChildren(...error, shown7(row6), el("div", "fub", ...status2, ...retry, change));
     }
     const at3 = p ??= pad(w, { off, open: full, inPlace: wide, drawn: async () => take(await at3.png(), true) });
-    const clear = named5("signClear", () => (at3.clear(), row6 !== kept2 && row6?.stop?.abort(), row6 = kept2, changed(true)));
+    const swap = x.typed === false || off ? [] : [named5(typing4 ? "signDraw" : "signType", () => (typing4 = !typing4, paint(typing4 ? `${w("signName")}: ${label5}` : `${w("signType")}: ${label5}`)))];
     const back = kept2 ? [named5("cancel", () => ([row6, kept2, editing, p] = [kept2, void 0, false, void 0], paint()), false)] : [];
-    box2.replaceChildren(...error, at3.el, el("div", "fub", clear, ...back, ...status2, ...retry));
+    box2.replaceChildren(...error, typing4 ? typed3 : at3.el, el("div", "fub", named5("signClear", clear), ...swap, ...back, ...status2, ...retry));
   };
   paint();
   return { sent: ids3, busy };

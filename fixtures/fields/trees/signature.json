@@ -55,6 +55,13 @@
           "drawn": "native",
           "role": "group",
           "label": "A label long enough to wrap onto a second line on a phone held upright"
+        },
+        {
+          "name": "sign-drawn",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "Received by"
         }
       ],
       "children": []

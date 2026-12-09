@@ -383,6 +383,7 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .sigw button{min-height:var(--hit);min-width:calc(var(--hit) * 2)}
 .fu.sig .fub button{min-height:var(--hit)}
 @media (orientation:landscape){.sigt{display:none}.sigw{grid-template-rows:auto minmax(0,1fr) auto}}
+.fd input.sigy{width:100%;box-sizing:border-box;font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;font-size:var(--fs-title)}
 .fd.sl{align-items:start;padding:var(--s2) 0}
 .fd.sl>.fs{flex:2}
 .fs{--th:var(--s4);position:relative;display:grid;grid-template-rows:auto var(--th) auto;row-gap:var(--s1);min-width:0;padding-top:var(--s1)}
