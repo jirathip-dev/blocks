@@ -25,7 +25,7 @@ case "$*" in
 "-sfL https://index.crates.io/bl/oc/blocks-macros") cat "$FAKE/crate-blocks-macros" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks") cat "$FAKE/crate-blocks" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks-cli") cat "$FAKE/crate-blocks-cli" 2>/dev/null || exit 22 ;;
-"-sS -w \n%{http_code} -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; if [ -e "$FAKE/exchange-refused" ]; then cat "$FAKE/exchange-refused"; printf '\n403'; else printf '{"token":"cio-short"}\n200'; fi ;;
+"-sS -A blocks-publish (github.com/jirathip-dev/blocks) -w \n%{http_code} -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; if [ -e "$FAKE/exchange-refused" ]; then cat "$FAKE/exchange-refused"; printf '\n403'; else printf '{"token":"cio-short"}\n200'; fi ;;
 *) echo "fake curl: $*" >&2; exit 1 ;;
 esac
 CURL

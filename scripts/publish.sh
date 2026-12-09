@@ -36,7 +36,7 @@ for c in blocks-macros blocks blocks-cli; do
   else
     if [ -z "$token" ]; then
       [ -n "${CRATES_IO_ID_TOKEN:-}" ] || { echo "publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job" >&2; exit 1; }
-      resp=$(curl -sS -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}" https://crates.io/api/v1/trusted_publishing/tokens) || true
+      resp=$(curl -sS -A 'blocks-publish (github.com/jirathip-dev/blocks)' -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}" https://crates.io/api/v1/trusted_publishing/tokens) || true
       code=$(printf '%s\n' "$resp" | tail -n 1)
       case $code in
       2??) token=$(printf '%s\n' "$resp" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p') ;;
