@@ -13,6 +13,9 @@ pub(crate) fn run(args: &[String]) -> Result<bool, String> {
     if flag != "--to" {
         return Err(format!("{flag}: unknown flag; {}", crate::USAGE));
     }
+    if let Some(warn) = crate::pin::warning() {
+        writeln!(std::io::stderr(), "{warn}").map_err(|e| e.to_string())?;
+    }
     let config: Config = files::read(files::CONFIG)?.unwrap_or_default();
     let screens = files::screens(&config, &mut vec![])?;
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
