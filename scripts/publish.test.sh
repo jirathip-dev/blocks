@@ -25,7 +25,7 @@ case "$*" in
 "-sfL https://index.crates.io/bl/oc/blocks-macros") cat "$FAKE/crate-blocks-macros" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks") cat "$FAKE/crate-blocks" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks-cli") cat "$FAKE/crate-blocks-cli" 2>/dev/null || exit 22 ;;
-"-sf -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; echo '{"token":"cio-short"}' ;;
+"-sS -w \n%{http_code} -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; if [ -e "$FAKE/exchange-refused" ]; then cat "$FAKE/exchange-refused"; printf '\n403'; else printf '{"token":"cio-short"}\n200'; fi ;;
 *) echo "fake curl: $*" >&2; exit 1 ;;
 esac
 CURL
@@ -66,6 +66,12 @@ test "$(cat "$t/calls")" = "exchange
 cargo publish -p blocks-cli --locked --token cio-short" || fail "partial publish: $(cat "$t/calls" 2>/dev/null)"
 grep -qx 'publish: @jirathip-dev/blocks@3.2.0 is on npm already' "$t/out.log" || fail "no npm no-op line"
 grep -qx 'publish: blocks 3.2.0 is on crates.io already' "$t/out.log" || fail "no crates.io no-op line"
+printf '{"errors":[{"detail":"No Trusted Publishing config found for repository `guyjrt/blocks`."}]}' > "$t/exchange-refused"
+if run v3.2 3.2.0 3.2.0; then fail "a refused token exchange published"; fi
+test "$(cat "$t/calls")" = exchange || fail "a refused exchange still published: $(cat "$t/calls")"
+grep -qx 'publish: crates.io refused the trusted-publishing token exchange: HTTP 403: {"errors":\[{"detail":"No Trusted Publishing config found for repository `guyjrt/blocks`."}\]}' "$t/err.log" || fail "no refused-exchange line"
+if grep -q gitlab-jwt "$t/out.log" "$t/err.log"; then fail "the JWT reached the log"; fi
+rm -f "$t/exchange-refused"
 if ID= run v3.2 3.2.0 3.2.0; then fail "a crate published with no ID token"; fi
 test ! -e "$t/calls" || fail "no ID token still called: $(cat "$t/calls")"
 grep -qx 'publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job' "$t/err.log" || fail "no ID-token line"

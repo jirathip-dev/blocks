@@ -36,8 +36,13 @@ for c in blocks-macros blocks blocks-cli; do
   else
     if [ -z "$token" ]; then
       [ -n "${CRATES_IO_ID_TOKEN:-}" ] || { echo "publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job" >&2; exit 1; }
-      token=$(curl -sf -X POST -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}" https://crates.io/api/v1/trusted_publishing/tokens | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
-      [ -n "$token" ] || { echo "publish: crates.io gave no trusted-publishing token" >&2; exit 1; }
+      resp=$(curl -sS -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}" https://crates.io/api/v1/trusted_publishing/tokens) || true
+      code=$(printf '%s\n' "$resp" | tail -n 1)
+      case $code in
+      2??) token=$(printf '%s\n' "$resp" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p') ;;
+      *) echo "publish: crates.io refused the trusted-publishing token exchange: HTTP ${code:-000}: $(printf '%s\n' "$resp" | sed '$d')" >&2; exit 1 ;;
+      esac
+      [ -n "$token" ] || { echo "publish: crates.io gave no trusted-publishing token (HTTP $code)" >&2; exit 1; }
     fi
     cargo publish -p "$c" --locked --token "$token"
   fi
