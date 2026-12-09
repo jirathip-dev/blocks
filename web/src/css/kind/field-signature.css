@@ -1,0 +1,23 @@
+.sigp{position:relative;width:100%;aspect-ratio:3/1;border:1px dashed var(--edge);border-radius:var(--radius);color:var(--fg);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:crosshair}
+.sigp>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sigp:before{content:"";position:absolute;left:calc(100% / 14);right:calc(100% / 14);top:calc(100% * 3 / 4);border-top:1px solid var(--mute);opacity:.55;pointer-events:none}
+.sigx{position:absolute;left:calc(100% / 14);bottom:calc(100% / 4);color:var(--mute);line-height:1;pointer-events:none}
+.sigh{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:var(--hit);color:var(--mute);pointer-events:none}
+.sigp.ink .sigh{display:none}
+.sigp.off{cursor:default;opacity:.6;touch-action:auto}
+.sigp[tabindex]{cursor:pointer}
+.sigp:focus-visible{outline:var(--mk-focus) solid var(--l)}
+.fd.err .sigp{border-color:var(--r)}
+.sigi{display:block;width:min(100%,calc(var(--hit) * 5.4));aspect-ratio:3/1;color:var(--fg);background:currentColor;-webkit-mask:var(--sig) left center/contain no-repeat;mask:var(--sig) left center/contain no-repeat}
+.fus.bad{color:var(--r)}
+.sigd{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border:0;background:var(--bg);color:var(--fg)}
+.sigd::backdrop{background:var(--scrim)}
+.sigw{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;gap:var(--s2);padding:var(--s2);box-sizing:border-box}
+.sign{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit)}
+.sign>.tw{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sigt{margin:0;color:var(--mute);font-size:var(--fs-meta);text-align:center}
+.sigw>.sigp{aspect-ratio:auto;height:100%;min-height:0}
+.sigb{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);min-height:calc(var(--hit) * 1.5)}
+.sigw button{min-height:var(--hit);min-width:calc(var(--hit) * 2)}
+.fu.sig .fub button{min-height:var(--hit)}
+@media (orientation:landscape){.sigt{display:none}.sigw{grid-template-rows:auto minmax(0,1fr) auto}}

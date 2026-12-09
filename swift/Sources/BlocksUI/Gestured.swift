@@ -155,6 +155,38 @@ internal struct Gestured<R: Rules>: ViewModifier where R.Change: Sendable {
     }
 }
 
+/// A stroke drawn in place through the machine: a press, each move the stroke so far as its candidate, and a release sends it once to `drawn`.
+internal struct Inked: ViewModifier {
+    internal let on: Bool
+    internal let show: ([CGPoint]?) -> Void
+    internal let drawn: ([CGPoint]) -> Void
+    @State private var phase: Phase<[CGPoint]> = .idle
+    @State private var stroke: [CGPoint] = []
+
+    internal func body(content: Content) -> some View {
+        content.gesture(
+            DragGesture(minimumDistance: 0)
+                .onChanged { v in
+                    if phase == .idle {
+                        stroke = [v.startLocation]
+                        go(.press)
+                    }
+                    stroke.append(v.location)
+                    go(.move(stroke))
+                }
+                .onEnded { _ in go(.release) }, including: on ? .all : .none)
+    }
+
+    private func go(_ e: GestureEvent<[CGPoint]>) {
+        let (next, fx) = step(phase, e, start: [])
+        phase = next
+        if case .previewing(let c) = next { show(c) } else { show(nil) }
+        guard let fx else { return }
+        if case .send(let c) = fx { drawn(c) } else if stroke.count > 0 { drawn(stroke) }
+        phase = .idle
+    }
+}
+
 /// The one pinch and double-tap zoom: the image viewer's, the pages' and later marks'; a pinch scales by transform, `scale` is written once on release.
 internal struct Zoomed: ViewModifier {
     @Binding internal var scale: CGFloat

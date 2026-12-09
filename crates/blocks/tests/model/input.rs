@@ -3,7 +3,7 @@
 use blocks::input::Read;
 use blocks::{
     Action, DateField, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit, PickerField,
-    SecretField, SliderField, Sometimes, TextField, TickField, ToggleField, UploadField,
+    SecretField, SignatureField, SliderField, Sometimes, TextField, TickField, ToggleField, UploadField,
 };
 use serde_json::{json, Value};
 
@@ -294,4 +294,20 @@ fn a_date_reads_an_iso_day_and_refuses_one_outside_min_and_max() {
         assert_eq!(one::<String, _>(json!({"x": bad}), &day), shape, "{bad}");
     }
     assert_eq!(one::<Option<String>, _>(json!({"x": ""}), &day), Ok(None));
+}
+
+#[test]
+fn a_signature_reads_its_one_png_id_and_an_empty_pad_as_none() {
+    let pad = SignatureField::new("x");
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": ["png-1"]}), &pad),
+        Ok(vec!["png-1".to_string()])
+    );
+    assert_eq!(one::<Vec<String>, _>(json!({"x": []}), &pad), Ok(vec![]));
+    assert_eq!(one::<Vec<String>, _>(json!({}), &pad), Ok(vec![]));
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": "data:image/png;base64,AA"}), &pad),
+        shape
+    );
 }

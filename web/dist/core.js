@@ -3599,6 +3599,19 @@ var defs = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/SignatureField",
+        "properties": {
+          "type": {
+            "const": "signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/OtherField"
       }
     ]
@@ -8339,6 +8352,87 @@ var defs = {
       }
     ]
   },
+  "SignatureField": {
+    "additionalProperties": true,
+    "properties": {
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "file": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FileRef"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "Sky": {
     "anyOf": [
       {
@@ -10905,9 +10999,10 @@ function send(r, file, about, again) {
   );
 }
 var scanner = () => import(new URL("./scan.js", import.meta.url).href);
+var slug = (label, or2) => label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || or2;
 var scanHeld = (x) => x.file ? held({ name: x.name, files: [x.file] }) : [];
 var scanned = (x, pdf, pages2, first) => {
-  const name = `${(x.label ?? x.name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "scan"}.pdf`;
+  const name = `${slug(x.label ?? x.name, "scan")}.pdf`;
   return { name, size: pdf.size, mime: "application/pdf", state: "uploading", part: 0, blob: pdf, pages: pages2, src: first };
 };
 function scanLine(r, w) {

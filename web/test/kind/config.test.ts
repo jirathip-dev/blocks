@@ -36,8 +36,8 @@ test("each fixtures/fields form draws every field with its type's view, its word
         deepStrictEqual([tick.type, tick.name || "", typed.name, typed.type, typed.disabled, part(r[i], "ta").children.at(-1).className.split(" ")[0]], ["checkbox", "", x.name, "text", x.on !== true, "fn"], `${f} ${x.name}`);
         continue;
       }
-      if (x.type === "scan") {
-        deepStrictEqual([part(r[i], "fu").dataset.field, ctl(r[i])], [x.name, null], `${f} ${x.name}: the scanner holds the file input`);
+      if (x.type === "scan" || x.type === "signature") {
+        deepStrictEqual([part(r[i], "fu").dataset.field, ctl(r[i])], [x.name, null], `${f} ${x.name}: no file input: the scanner or the pad makes the file`);
         continue;
       }
       const name = x.type === "upload" ? part(r[i], "fu").dataset.field : ctl(r[i]).name;

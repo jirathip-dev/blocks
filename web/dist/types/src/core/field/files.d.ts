@@ -46,6 +46,7 @@ export declare const scanner: () => Promise<typeof import("../../scan/index.ts")
 export type ScanRow = FileRow & {
     pages?: number;
 };
+export declare const slug: (label: string, or: string) => string;
 export declare const scanHeld: (x: ScanField) => ScanRow[];
 export declare const scanned: (x: ScanField, pdf: Blob, pages: number, first?: string) => ScanRow;
 export declare function scanLine(r: ScanRow, w: Word): string;

@@ -1,0 +1,7 @@
+[
+  { "shot": { "name": "empty" } },
+  { "sign": { "field": "sign-empty" } },
+  { "shot": { "name": "drawn" } },
+  { "sign": { "field": "sign-empty", "done": true } },
+  { "shot": { "name": "signed" } }
+]

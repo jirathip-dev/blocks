@@ -87,7 +87,8 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
         action: "send".into(),
         ..Submit::default()
     };
-    let form = Form::new(fields).id(kind).submit(send);
+    let form = Form::new(fields).id(kind);
+    let form = if kind == "signature" { form } else { form.submit(send) };
     let locale = Locale {
         lang: Some(Lang::En),
         ..Locale::default()

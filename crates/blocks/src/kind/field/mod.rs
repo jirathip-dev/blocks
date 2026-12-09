@@ -8,6 +8,7 @@ mod picker;
 mod scan;
 mod search;
 mod secret;
+mod signature;
 mod slider;
 mod text;
 mod tick;
@@ -20,6 +21,7 @@ pub use picker::{PickerField, PickerLook};
 pub use scan::ScanField;
 pub use search::SearchField;
 pub use secret::SecretField;
+pub use signature::SignatureField;
 pub use slider::{Num, SliderField};
 pub use text::TextField;
 pub use tick::TickField;
@@ -42,6 +44,7 @@ fields! {
     Slider(SliderField) = "slider",
     Tick(TickField) = "tick",
     Date(DateField) = "date",
+    Signature(SignatureField) = "signature",
 }
 
 field! {

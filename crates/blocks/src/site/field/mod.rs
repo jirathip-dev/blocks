@@ -8,6 +8,7 @@ mod plain;
 mod scan;
 mod search;
 mod secret;
+mod signature;
 mod slider;
 mod text;
 mod tick;
@@ -26,6 +27,7 @@ const VIEWS: &[(&str, &str, View)] = &[
     ("slider", " sl", slider::view),
     ("search", " sr", search::view),
     ("date", " dt", date::view),
+    ("signature", " up", signature::view),
 ];
 
 fn note(w: &W<'_>, x: &Value) -> (&'static str, String) {

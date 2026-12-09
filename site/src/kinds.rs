@@ -6,8 +6,8 @@ use blocks::{
     DateField, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize,
     Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part,
     PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
-    SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, ToggleField, Tone, Toned,
-    UploadField, Web,
+    SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, ToggleField,
+    Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -848,6 +848,7 @@ fn paperwork() -> Block {
         .many(true)
         .mb(10u32);
     let note = ScanField::new("note").label("Delivery note").max(20u32);
+    let sign = SignatureField::new("sign").label("Received by");
     let pin = SecretField::new("pin").label("Order PIN").placeholder("4 digits");
     let order = SearchField::new("order").label("Order").placeholder("Search orders");
     let hours = TickField::new("hours")
@@ -868,6 +869,7 @@ fn paperwork() -> Block {
             day.into(),
             photos.into(),
             note.into(),
+            sign.into(),
             pin.into()
         ])
         .id("claim")

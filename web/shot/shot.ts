@@ -6,7 +6,7 @@ import { native as drawn } from "../react/src/view.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
 import { tree } from "../src/core/tree.ts";
 import { at, blocks } from "./at.ts";
-import { leaks, pick } from "./file.ts";
+import { leaks, pick, sign } from "./file.ts";
 import { slide } from "./slide.ts"; import { keys } from "./keys.ts";
 import { gesture, menuTap } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
@@ -166,7 +166,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       if (type) await ((await live(type)) && (await type.isEditable().catch(() => false)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));
       if (s.scroll) frames.push(...(await page.evaluate((id) => window.h.scroll(id), s.scroll.id)));
       if (s.answer) await page.evaluate((ops) => (window.h.ops(ops), window.h.wait?.(true)), s.answer.ops ?? []);
-      await (s.key || s.paste ? keys(page, s, report.dropped) : s.gesture || s.refuse ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
+      await (s.key || s.paste ? keys(page, s, report.dropped) : s.gesture || s.refuse ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.sign ? sign(page, s.sign, report) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
       if (s.shot) {
         const n = s.shot.name;
         await still(page);
@@ -183,7 +183,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       }
       report.timings.steps_ms.push(performance.now() - t0);
     }
-    report.sent = await page.evaluate(() => window.h.sent);
+    [report.sent, report.files] = await page.evaluate(() => [window.h.sent, window.h.files]);
     report.dropped.push(...(await page.evaluate(() => window.h.dropped)));
     if (frames.length) {
       report.timings.longest_frame_ms = Math.max(...frames);

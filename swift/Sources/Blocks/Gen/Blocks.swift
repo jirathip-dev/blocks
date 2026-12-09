@@ -977,9 +977,10 @@ public enum Field: Codable, Equatable, Sendable {
     case slider(SliderField)
     case tick(TickField)
     case date(DateField)
+    case signature(SignatureField)
     case otherField(JSONValue)
 
-    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date"]
+    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date", "signature"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -995,6 +996,7 @@ public enum Field: Codable, Equatable, Sendable {
         case "slider": self = try (try? SliderField(from: decoder)).map(Self.slider) ?? .otherField(JSONValue(from: decoder))
         case "tick": self = try (try? TickField(from: decoder)).map(Self.tick) ?? .otherField(JSONValue(from: decoder))
         case "date": self = try (try? DateField(from: decoder)).map(Self.date) ?? .otherField(JSONValue(from: decoder))
+        case "signature": self = try (try? SignatureField(from: decoder)).map(Self.signature) ?? .otherField(JSONValue(from: decoder))
         default: self = .otherField(try JSONValue(from: decoder))
         }
     }
@@ -1011,6 +1013,7 @@ public enum Field: Codable, Equatable, Sendable {
         case .slider(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("slider", forKey: .tag)
         case .tick(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tick", forKey: .tag)
         case .date(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("date", forKey: .tag)
+        case .signature(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("signature", forKey: .tag)
         case .otherField(let v): try v.encode(to: encoder)
         }
     }
@@ -3356,6 +3359,32 @@ public enum Shown: Codable, Equatable, Sendable {
         case .bound(let v): try v.encode(to: encoder)
         case .time(let v): try v.encode(to: encoder)
         }
+    }
+}
+
+public struct SignatureField: Codable, Equatable, Sendable {
+    public var checks: [Check]?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var file: FileRef?
+    public var label: String?
+    public var name: String
+    public var open: Bool?
+    public var show: Expr?
+    public var was: String?
+
+    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, was: String? = nil) {
+        self.checks = checks
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.file = file
+        self.label = label
+        self.name = name
+        self.open = open
+        self.show = show
+        self.was = was
     }
 }
 

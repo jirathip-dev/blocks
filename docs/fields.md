@@ -17,6 +17,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 | `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
 | `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today` | `button` |
+| `signature` | `SignatureField` | `file` (the PNG it holds) | `group` |
 
 Every type also has `name` (required), `label`, `doc`, `was`, `error`, `open`, `show`, `enabled` and `checks`.
 Any other `type` is kept whole and drawn as a one-line text input; the drawn tree records it as `plain`.
@@ -123,6 +124,26 @@ device for the date. `required` is a `filled` check and read-only is `enabled: f
 
 ```rust
 DateField::new("visit").label("Inspected on").min("2026-01-01").max("2026-12-31").today(true)
+```
+
+## Signature
+
+A signature field is a pad as wide as the field at 3:1, with a dashed edge, a baseline with a "×" and "sign here"
+until the first stroke. Finger, pen or mouse draws a smooth line in the text colour (pointer events, a curve through
+the samples' midpoints, 1.5 to 3 px by the pen's pressure or the stroke's speed); [clear] empties it. A field 600 px
+wide or more is signed in place, and each stroke's end sends the drawing. A narrower one opens the full-screen pad on
+a tap: [cancel] and the label on top, "turn your phone sideways for more room" while upright, the pad, then [clear] and
+[done] in a bottom bar; Esc is [cancel]. The value is the drawing as a PNG: black ink on a transparent background,
+cropped to the ink plus 16 px, at twice the pad's size and at most 1200 × 400, named from the label
+(`received-by.png`) and sent through the file handler as `image/png`, as upload sends a file; the action carries a
+list of its one id, so `required` (a `filled` check) refuses an empty pad. A signed field shows the signature small
+with [change], which opens an empty pad and keeps the old value until a new one is drawn; read-only
+(`enabled: false`) shows only the image, and with no file handler the pad is drawn off. The web and React renderers
+share the pad (`web/src/sign/`); SwiftUI draws it with `Canvas` and a drag, in a `fullScreenCover` when the width is
+compact. The static page writes the browser's own image input, and the desktop renderer a text input.
+
+```rust
+SignatureField::new("sign").label("Received by")
 ```
 
 ## Search

@@ -26,6 +26,7 @@ internal struct FieldRow: View {
         #if !os(watchOS)
             case .files(let f): UploadRow(field: f)
             case .scan(let f): ScanRow(field: f)
+            case .sign(let f): SignatureRow(field: f)
         #endif
         case .search(let f): SearchRow(field: f, edits: $edits)
         case .lines(let f): LinesRow(field: f, edits: $edits)

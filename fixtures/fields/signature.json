@@ -1,0 +1,74 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Received by",
+          "name": "sign-empty",
+          "type": "signature"
+        },
+        {
+          "file": {
+            "id": "f-3",
+            "name": "received-by.png"
+          },
+          "label": "Received by",
+          "name": "sign",
+          "type": "signature"
+        },
+        {
+          "error": "Check this one",
+          "file": {
+            "id": "f-3",
+            "name": "received-by.png"
+          },
+          "label": "Received by",
+          "name": "sign-error",
+          "type": "signature"
+        },
+        {
+          "file": {
+            "id": "f-3",
+            "name": "received-by.png"
+          },
+          "label": "Received by",
+          "name": "sign-was",
+          "type": "signature",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "file": {
+            "id": "f-3",
+            "name": "received-by.png"
+          },
+          "label": "Received by",
+          "name": "sign-doc",
+          "type": "signature"
+        },
+        {
+          "file": {
+            "id": "f-3",
+            "name": "received-by.png"
+          },
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "name": "sign-label",
+          "type": "signature"
+        }
+      ],
+      "id": "signature",
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-signature",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

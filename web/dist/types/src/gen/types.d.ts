@@ -401,7 +401,9 @@ export type Field = ({
     type: "tick";
 } & TickField) | ({
     type: "date";
-} & DateField) | (OtherField & {
+} & DateField) | ({
+    type: "signature";
+} & SignatureField) | (OtherField & {
     [key: string]: unknown;
 });
 export type FieldDrawn = "native" | "plain" | "hidden";
@@ -1289,6 +1291,18 @@ export type SetState = {
 };
 export type Severity = "error" | "warn";
 export type Shown = string | number | Bound | Time;
+export type SignatureField = {
+    checks?: Check[] | null;
+    doc?: string | null;
+    enabled?: Expr | null;
+    error?: string | null;
+    file?: FileRef | null;
+    label?: string | null;
+    name: string;
+    open?: boolean | null;
+    show?: Expr | null;
+    was?: string | null;
+};
 export type Sky = "clear" | "windy" | "fog" | "storm";
 export type SliderField = {
     checks?: Check[] | null;

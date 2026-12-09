@@ -1,6 +1,6 @@
 import Blocks
 
-/// How a row edits its field: a tap flips it, an alert types it, a box of several lines types it in place, a dialog picks one of its options, a thumb slides it, it searches, it is ticked and typed in place, it picks a day, it lists files, or it scans pages.
+/// How a row edits its field: a tap flips it, an alert types it, a box of several lines types it in place, a dialog picks one of its options, a thumb slides it, it searches, it is ticked and typed in place, it picks a day, it lists files, it scans pages, or it is signed on a pad.
 internal enum FieldEdit {
     case flip
     case type(secure: Bool, hint: String?, number: Bool)
@@ -13,6 +13,7 @@ internal enum FieldEdit {
     #if !os(watchOS)
         case files(UploadField)
         case scan(ScanField)
+        case sign(SignatureField)
     #endif
 }
 
@@ -49,9 +50,11 @@ extension Field {
         #if os(watchOS)
             case .upload(let f): PlainField(json: (try? JSONValue(f)) ?? .null)
             case .scan(let f): PlainField(json: (try? JSONValue(f)) ?? .null)
+            case .signature(let f): PlainField(json: (try? JSONValue(f)) ?? .null)
         #else
             case .upload(let f): f
             case .scan(let f): f
+            case .signature(let f): f
         #endif
         case .otherField(let v): PlainField(json: v)
         }

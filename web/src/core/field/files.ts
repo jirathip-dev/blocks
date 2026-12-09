@@ -80,11 +80,13 @@ export function send(r: FileRow, file: OnFile, about: Omit<Picked, "name" | "mim
 export const scanner = (): Promise<typeof import("../../scan/index.ts")> => import(new URL("./scan.js", import.meta.url).href);
 /// A scan field's PDF row: a file row with its page count and the first page's picture.
 export type ScanRow = FileRow & { pages?: number };
+/// A label as a file name's stem: lower case, kebab case, else `or`.
+export const slug = (label: string, or: string): string => label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || or;
 /// The rows a scan field starts with: the PDF it holds, done.
 export const scanHeld = (x: ScanField): ScanRow[] => (x.file ? held({ name: x.name, files: [x.file] }) : []);
 /// The row of a PDF the scanner just made, named for the field's label, ready to send.
 export const scanned = (x: ScanField, pdf: Blob, pages: number, first?: string): ScanRow => {
-  const name = `${(x.label ?? x.name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "scan"}.pdf`;
+  const name = `${slug(x.label ?? x.name, "scan")}.pdf`;
   return { name, size: pdf.size, mime: "application/pdf", state: "uploading", part: 0, blob: pdf, pages, src: first };
 };
 /// A scan row's status line: uploading or failed, then its pages and size once known.
