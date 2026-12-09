@@ -2,6 +2,9 @@
   "type": "chips",
   "id": "effort",
   "name": "effort",
+  "selected": [
+    "high"
+  ],
   "options": [
     {
       "value": "low",

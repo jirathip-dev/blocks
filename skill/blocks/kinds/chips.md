@@ -28,6 +28,9 @@ The Rust type `Choice`; in TS, `chips(fields: Choice)` from `web/src/gen/builder
   "type": "chips",
   "id": "effort",
   "name": "effort",
+  "selected": [
+    "high"
+  ],
   "options": [
     {
       "value": "low",

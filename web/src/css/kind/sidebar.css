@@ -54,6 +54,8 @@ img.sdi{height:var(--icon);object-fit:contain}
 .sdtb .sdk{justify-content:center;gap:var(--s1);min-width:var(--hit);padding:0;border-radius:var(--r-pill,var(--radius))}
 .sdtb .sdl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 .sdtb .sdk .tag{padding:0 var(--s1);line-height:1.2}
+.scr>.sd{position:fixed;z-index:4;top:auto;left:var(--tb-gap);right:var(--tb-gap);bottom:max(var(--tb-gap),env(safe-area-inset-bottom))}
+.scr>.sd>.sdtb{position:static}
 .scr:has(>.sd),.scr:has(>.sd[data-side=pinned]){padding-left:0;padding-bottom:calc(var(--hit) + 2 * var(--s1) + 2 * var(--tb-gap))}
 :root:has(.sdtb) .b-tabs{display:none}
 }

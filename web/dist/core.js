@@ -342,7 +342,10 @@ function columns(b) {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
   const side = all.filter(aside);
-  return side.length && side.length < all.length ? [all.filter((x) => !aside(x)), side] : null;
+  const rest = all.filter((x) => !aside(x));
+  const rail = (x) => x["type"] === "sidebar";
+  const main = rest.filter((x) => !rail(x));
+  return side.length && main.length ? [rest.filter(rail), main, side] : null;
 }
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
@@ -392,6 +395,11 @@ function expect(got, want, at2 = "tree", out = []) {
 }
 
 // src/core/text.ts
+var toneGlyph = /* @__PURE__ */ new Map([
+  ["ok", "\u2713"],
+  ["warn", "!"],
+  ["bad", "\xD7"]
+]);
 var GLYPH = { working: "\u25CF", needs: "!", fail: "\u2717", done: "\u2713", merged: "\u2713", idle: "\u25CB" };
 var WORD = { working: "working", needs: "needs you", fail: "failed", done: "done", merged: "merged", idle: "idle" };
 var TONE = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
@@ -5378,6 +5386,16 @@ var defs = {
       }
     ]
   },
+  "MarkTool": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/MarkKind"
+      },
+      {
+        "$ref": "#/$defs/NamedTool"
+      }
+    ]
+  },
   "Match": {
     "properties": {
       "pattern": {
@@ -5419,6 +5437,12 @@ var defs = {
         "minimum": 0,
         "type": "integer"
       },
+      "hint": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -5453,7 +5477,7 @@ var defs = {
       "remove": {
         "anyOf": [
           {
-            "$ref": "#/$defs/Gesture"
+            "$ref": "#/$defs/Removal"
           },
           {
             "type": "null"
@@ -5485,7 +5509,7 @@ var defs = {
       },
       "tools": {
         "items": {
-          "$ref": "#/$defs/MarkKind"
+          "$ref": "#/$defs/MarkTool"
         },
         "type": [
           "array",
@@ -5794,6 +5818,29 @@ var defs = {
       "chart",
       "x",
       "series"
+    ],
+    "type": "object"
+  },
+  "NamedTool": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "kind": {
+        "$ref": "#/$defs/MarkKind"
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind"
     ],
     "type": "object"
   },
@@ -6871,6 +6918,50 @@ var defs = {
     "required": [
       "q",
       "text"
+    ],
+    "type": "object"
+  },
+  "Removal": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "confirm": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "kinds": {
+        "items": {
+          "$ref": "#/$defs/MarkKind"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "name"
     ],
     "type": "object"
   },
@@ -10766,6 +10857,7 @@ export {
   tiles,
   timeline,
   toast,
+  toneGlyph,
   tool,
   tree,
   typing,

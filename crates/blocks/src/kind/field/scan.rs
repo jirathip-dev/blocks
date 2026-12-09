@@ -99,3 +99,17 @@ impl ScanField {
         ScanField::new("note").label("Delivery note").max(20u32).file(note)
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for ScanField {}
+
+#[cfg(feature = "input")]
+impl crate::kind::FromField<ScanField> for Vec<String> {
+    fn read(sent: &serde_json::Value) -> Result<Self, crate::kind::Misfit> {
+        crate::kind::sent::ids(sent)
+    }
+
+    fn absent() -> Option<Self> {
+        Some(vec![])
+    }
+}

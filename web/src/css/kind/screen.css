@@ -3,10 +3,11 @@
 .scr>.msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--s2)}
 .scr.narrow{max-width:calc(40 * var(--s4));margin-inline:auto}
 .b-screen__title{text-transform:lowercase}
-.scr.split{container:scr/inline-size}
-.scr-main,.scr-side{min-width:0}
+.scr-cols{container:scr/inline-size;display:grid;grid-template-columns:minmax(0,1fr) calc(20 * var(--s4));gap:0 calc(2 * var(--dot-gap));align-items:start}
+.scr-main,.scr-side{min-width:0;grid-column:1/-1}
 @container scr (min-width:720px){
-.scr-cols{display:grid;grid-template-columns:minmax(0,1fr) calc(20 * var(--s4));gap:0 calc(2 * var(--dot-gap));align-items:start}
+.scr-main{grid-column:1}
+.scr-side{grid-column:2}
 .scr-main>.sec:first-child,.scr-side>.sec:first-child{margin-top:0}
 }
 @media (max-width:599px){.scr>.tabh>.b-screen__title{font-size:var(--fs-title);line-height:1}}

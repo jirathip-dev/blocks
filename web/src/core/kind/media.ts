@@ -1,4 +1,4 @@
-import type { Gesture, Mark, MarkKind, Media } from "../../gen/types.ts";
+import type { Confirm, Gesture, Mark, MarkKind, MarkTool, Media, Removal } from "../../gen/types.ts";
 import type { Nudge, Rules, Word } from "../gesture.ts";
 
 /// A place on the picture, `[x, y]` from 0 to 1 of it.
@@ -70,10 +70,13 @@ const toward = ([dx, dy]: Spot): Nudge["dir"] => (Math.abs(dx) >= Math.abs(dy) ?
 const BACK = { left: "right", right: "left", up: "down", down: "up" } as const;
 const idOf = (g: MarkGrab): string | null => ("body" in g ? g.body : "start" in g ? g.start : "end" in g ? g.end : "remove" in g ? g.remove : null);
 const of = (b: Media, id: string): Mark | undefined => b.marks?.find((m) => m.id === id);
-const live = (b: Media, id: string, g?: Gesture | null) => (g ? of(b, id) : undefined);
+const live = (b: Media, id: string, g?: Gesture | Removal | null) => (g ? of(b, id) : undefined);
 
-/// The word a mark's kind is spoken as.
-export const said = (k: MarkKind): string => WORDS[k] ?? k;
+const said = (k: MarkKind): string => WORDS[k] ?? k;
+/// The mark kind a tool draws, as the crate's `MarkTool::kind`.
+export const toolKind = (t: MarkTool): MarkKind => (typeof t === "string" ? t : t.kind);
+/// The word a tool's button shows, as the crate's `MarkTool::label`: its label, else its kind's word.
+export const toolLabel = (t: MarkTool): string => (typeof t === "string" ? null : t.label) ?? said(toolKind(t));
 
 /// The ninth of the picture a place is in: "upper left", "centre", "middle right".
 export const ninth = ([x, y]: Spot): string => {
@@ -95,12 +98,18 @@ export const named = (b: Media, id: string): string | null => {
   return `${group}${said(m.kind)} ${n}, ${place}`;
 };
 
+/// The question asked before the mark `id` is removed, as the crate's `Media::asks`: the removal's confirm, when it names the mark's kind or no kinds.
+export const asks = (b: Media, id: string): Confirm | null => {
+  const m = live(b, id, b.remove);
+  return m && !m.fixed && (b.remove?.kinds?.includes(m.kind) ?? true) ? (b.remove?.confirm ?? null) : null;
+};
+
 /// A picture's mark rules, as the crate's `impl Rules for Media`: a grab is a mark's body, an end, its removal or a pen.
 export const media: Rules<Media, MarkGrab, MarkReach, MarkChange> = {
   word: (b, g): Word | null => {
     const id = idOf(g);
     const m = id === null ? null : live(b, id, "body" in g ? b.move : "remove" in g ? b.remove : b.stretch);
-    if ("draw" in g) return b.draw != null && b.tools?.includes(g.draw.tool) && g.draw.tool in WORDS ? "draw" : null;
+    if ("draw" in g) return b.draw != null && b.tools?.some((t) => toolKind(t) === g.draw.tool) && g.draw.tool in WORDS ? "draw" : null;
     if (!m || m.fixed === true) return null;
     if ("body" in g) return "move";
     if ("remove" in g) return "remove";

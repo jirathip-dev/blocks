@@ -720,6 +720,7 @@ export type Mark = {
     tone?: Tone | null;
 };
 export type MarkKind = "arrow" | "box" | "ellipse" | "text" | "pin" | "highlight" | "line";
+export type MarkTool = MarkKind | NamedTool;
 export type Match = {
     pattern: Pattern;
     value: Expr;
@@ -729,15 +730,16 @@ export type Media = {
     caption?: string | null;
     draw?: Gesture | null;
     height: number;
+    hint?: boolean | null;
     id?: string | null;
     marks?: Mark[] | null;
     move?: Gesture | null;
     poster?: string | null;
-    remove?: Gesture | null;
+    remove?: Removal | null;
     show?: Expr | null;
     src: string;
     stretch?: Gesture | null;
-    tools?: MarkKind[] | null;
+    tools?: MarkTool[] | null;
     video?: boolean | null;
     width: number;
 };
@@ -781,6 +783,11 @@ export type Named = {
     tap?: Tap | null;
     title: string;
     x: string[];
+};
+export type NamedTool = {
+    icon?: string | null;
+    kind: MarkKind;
+    label?: string | null;
 };
 export type Nav = {
     brand?: NavLink | null;
@@ -1047,6 +1054,13 @@ export type PointMove = {
 export type Queued = {
     q: number;
     text: string;
+};
+export type Removal = {
+    action: string;
+    confirm?: Confirm | null;
+    enabled?: Expr | null;
+    kinds?: MarkKind[] | null;
+    name: string;
 };
 export type Report = {
     dropped: string[];

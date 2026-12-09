@@ -12,15 +12,16 @@ The Rust type `Media`; in TS, `media(fields: Media)` from `web/src/gen/builders.
 | `caption` | `string` | optional |
 | `draw` | `Gesture` | optional |
 | `height` | `number` | required |
+| `hint` | `boolean` | optional |
 | `id` | `string` | optional |
 | `marks` | `Mark[]` | optional |
 | `move` | `Gesture` | optional |
 | `poster` | `string` | optional |
-| `remove` | `Gesture` | optional |
+| `remove` | `Removal` | optional |
 | `show` | `Expr` | optional |
 | `src` | `string` | required |
 | `stretch` | `Gesture` | optional |
-| `tools` | `MarkKind[]` | optional |
+| `tools` | `MarkTool[]` | optional |
 | `video` | `boolean` | optional |
 | `width` | `number` | required |
 

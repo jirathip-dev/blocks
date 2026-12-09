@@ -9,7 +9,12 @@ tag=$(git tag -l "v$v.*" --points-at "$sha" | head -n 1)
 if [ -n "$tag" ]; then
   echo "release: $sha is tagged $tag already"
 else
-  tag="v$v.$(git tag -l "v$v.*" | grep -c . || true)"
+  tag="v$v.$(git tag -l "v$v.*" | grep -c "^v$v\.[0-9]*\$" || true)"
+  cargo_v=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)
+  case $cargo_v in
+  "$v".*.0) ;;
+  "$v".*.*) tag="v$cargo_v" ;;
+  esac
   sh "$(dirname "$0")/publish.sh" --check "$tag" || { echo "release: no tag, no release" >&2; exit 1; }
   [ -n "$make" ] || { echo "release: $sha would be tagged $tag"; exit 0; }
   prev=$(git describe --tags --abbrev=0 --match 'v*' "$sha^" 2>/dev/null || true)

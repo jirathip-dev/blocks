@@ -15,13 +15,14 @@ NPM
 cat > "$t/bin/cargo" <<'CARGO'
 #!/bin/sh
 case "$*" in
-"publish -p blocks --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
+"publish -p blocks-macros --locked --token cio-short" | "publish -p blocks --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
 *) echo "fake cargo: $*" >&2; exit 1 ;;
 esac
 CARGO
 cat > "$t/bin/curl" <<'CURL'
 #!/bin/sh
 case "$*" in
+"-sfL https://index.crates.io/bl/oc/blocks-macros") cat "$FAKE/crate-blocks-macros" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks") cat "$FAKE/crate-blocks" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks-cli") cat "$FAKE/crate-blocks-cli" 2>/dev/null || exit 22 ;;
 "-sf -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; echo '{"token":"cio-short"}' ;;
@@ -37,10 +38,11 @@ run() {
 }
 vis=
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
-rm -f "$t/npm-has" "$t/crate-blocks" "$t/crate-blocks-cli"
+rm -f "$t/npm-has" "$t/crate-blocks-macros" "$t/crate-blocks" "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a fresh v3.2 failed"
 want='npm publish --access public
 exchange
+cargo publish -p blocks-macros --locked --token cio-short
 cargo publish -p blocks --locked --token cio-short
 cargo publish -p blocks-cli --locked --token cio-short'
 test "$(cat "$t/calls")" = "$want" || fail "fresh v3.2 published: $(cat "$t/calls" 2>/dev/null)"
@@ -56,6 +58,7 @@ run "--check v3.0.1" 3.0.1 3.0.1 || fail "v3.0.1 is 3.0.1"
 if run "--check v3.0.1" 3.0.0 3.0.0; then fail "a 3.0.0 passed v3.0.1"; fi
 grep -qx 'publish: v3.0.1 needs version 3.0.1; Cargo.toml has 3.0.0, package.json has 3.0.0' "$t/err.log" || fail "patch mismatch line"
 printf '3.2.0\n' > "$t/npm-has"
+printf '{"name":"blocks-macros","vers":"3.2.0"}\n' > "$t/crate-blocks-macros"
 printf '{"name":"blocks","vers":"3.1.0"}\n{"name":"blocks","vers":"3.2.0"}\n' > "$t/crate-blocks"
 printf '{"name":"blocks-cli","vers":"3.1.0"}\n' > "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a partial publish failed"

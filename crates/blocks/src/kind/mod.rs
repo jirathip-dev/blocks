@@ -9,6 +9,8 @@ mod locale;
 mod parts;
 mod read;
 mod sample;
+#[cfg(feature = "input")]
+mod sent;
 
 pub(crate) use core::words as timeline_words;
 pub use core::*;
@@ -18,6 +20,8 @@ pub use locale::{Era, Lang, Locale};
 pub use parts::*;
 pub(crate) use read::linkable;
 pub use sample::{fixtures, samples};
+#[cfg(feature = "input")]
+pub use sent::{FromField, Misfit, Sends, Sometimes};
 
 wire! {
     /// A block of a `type` that is no core kind: an app's own, kept whole.

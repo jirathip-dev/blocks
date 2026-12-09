@@ -20,3 +20,5 @@ export const btn = (label: unknown, cls = "", url?: string, action?: unknown) =>
   b.append(h("span", "", String(label ?? "")));
   return acts(b, action);
 };
+/// The button `b` with its label wearing the `as-button-label` finish, so a style's button label case reaches it.
+export const labelled = <T extends Element>(b: T): T => (b.firstElementChild?.classList.add("as-button-label"), b);

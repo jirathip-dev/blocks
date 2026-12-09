@@ -26,3 +26,8 @@ impl SecretField {
         SecretField::new("key").label("API key").set(true)
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for SecretField {}
+
+reads!(SecretField: text => [String]);

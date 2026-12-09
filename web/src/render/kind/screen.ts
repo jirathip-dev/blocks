@@ -3,7 +3,7 @@ import type { Act, Screen } from "../../gen/types.ts";
 import { offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el } from "../dom.ts";
+import { btn, el, labelled } from "../dom.ts";
 import { menu } from "../menu.ts";
 
 export function screen(b: Screen, c: Ctx): HTMLElement {
@@ -20,11 +20,11 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   };
   if (b.back) head.append(button({ label: `‹ ${b.back}`, action: "back" }, "b-back"));
   head.append(title);
-  for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c) : [button(a, "b-screen__actions")]));
+  for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { part: "as-button-label" }) : [labelled(button(a, "b-screen__actions"))]));
   const bar = b.title || b.back || b.actions?.length ? [head] : [];
   const split = columns(b);
   if (split) {
-    const [mains, side] = split;
+    const [rails, mains, side] = split;
     const main = el("div", "scr-main");
     main.dataset["kids"] = "";
     main.append(...kids(mains, c));
@@ -34,7 +34,7 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
     const cols = el("div", "scr-cols");
     cols.append(main, col);
     s.classList.add("split");
-    s.append(...bar, cols);
+    s.append(...bar, ...kids(rails, c), cols);
     return s;
   }
   s.append(...bar, ...kids(b.blocks, c));

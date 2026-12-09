@@ -2,7 +2,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Block, Gesture, Tone};
+use crate::expr::Expr;
+use crate::kind::{Block, Confirm, Gesture, Tone};
 
 listed! { 25: Media(Media) = "media" }
 
@@ -18,12 +19,24 @@ kind! {
         poster: Option<String>,
         caption: Option<String>,
         marks: Option<Vec<Mark>>,
-        tools: Option<Vec<MarkKind>>,
+        tools: Option<Vec<MarkTool>>,
         draw: Option<Gesture>,
+        hint: Option<bool>,
         #[serde(rename = "move")]
         moves: Option<Gesture>,
         stretch: Option<Gesture>,
-        remove: Option<Gesture>,
+        remove: Option<Removal>,
+    }
+}
+
+wire! {
+    /// A mark's removal: a gesture whose `confirm` is asked first for the mark kinds `kinds` names, every kind when none.
+    pub struct Removal {
+        action: String,
+        name: String,
+        enabled: Option<Expr>,
+        confirm: Option<Confirm>,
+        kinds: Option<Vec<MarkKind>>,
     }
 }
 
@@ -36,6 +49,49 @@ words!(MarkKind {
     Highlight,
     Line
 });
+
+/// A drawing tool: a mark kind alone, or with the word and icon the app shows for it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum MarkTool {
+    Kind(MarkKind),
+    Named(NamedTool),
+}
+
+wire! {
+    /// A tool in the app's words: its mark kind, the word on its button and an icon beside it.
+    pub struct NamedTool {
+        kind: MarkKind,
+        label: Option<String>,
+        icon: Option<String>,
+    }
+}
+
+impl MarkTool {
+    /// The mark kind it draws.
+    #[must_use]
+    pub fn kind(&self) -> &MarkKind {
+        match self {
+            Self::Kind(k) | Self::Named(NamedTool { kind: k, .. }) => k,
+        }
+    }
+
+    /// The word its button shows: its label, else its kind's word.
+    #[must_use]
+    pub fn label(&self) -> &str {
+        match self {
+            Self::Named(NamedTool { label: Some(l), .. }) => l,
+            _ => said(self.kind()),
+        }
+    }
+}
+
+impl From<MarkKind> for MarkTool {
+    fn from(k: MarkKind) -> Self {
+        Self::Kind(k)
+    }
+}
 
 wire! {
     /// A mark the app keeps on a picture: places are `[x, y]` from 0 to 1 of it, `to` a two-ended mark's other end.
@@ -260,8 +316,17 @@ impl Media {
         self.marks.as_deref()?.iter().find(|m| m.id == id)
     }
 
-    fn live(&self, id: &str, g: Option<&Gesture>) -> Option<&Mark> {
+    fn live<G>(&self, id: &str, g: Option<&G>) -> Option<&Mark> {
         g.and(self.mark(id)).filter(|m| m.fixed != Some(true))
+    }
+
+    /// The question asked before the mark `id` is removed: the removal's confirm, when it names the mark's kind or no kinds.
+    #[must_use]
+    pub fn asks(&self, id: &str) -> Option<&Confirm> {
+        let r = self.remove.as_ref()?;
+        let m = self.live(id, Some(r))?;
+        let named = r.kinds.as_ref().is_none_or(|k| k.contains(&m.kind));
+        r.confirm.as_ref().filter(|_| named)
     }
 
     /// A mark's spoken name: its group, its kind and number (a pin's text, a text mark's words), and its ninth.
@@ -299,7 +364,7 @@ impl Rules for Media {
                 .map(|_| Word::Stretch),
             MarkGrab::Remove(id) => self.live(id, self.remove.as_ref()).map(|_| Word::Remove),
             MarkGrab::Draw(p) => {
-                let listed = self.tools.as_ref().is_some_and(|t| t.contains(&p.tool));
+                let listed = self.tools.as_ref().is_some_and(|t| t.iter().any(|t| *t.kind() == p.tool));
                 (self.draw.is_some() && listed && !matches!(p.tool, MarkKind::Other(_))).then_some(Word::Draw)
             }
         }

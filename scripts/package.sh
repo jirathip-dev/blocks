@@ -22,7 +22,7 @@ bad=0
 npm pack --dry-run --json --ignore-scripts > "$out/npm.json"
 node -e 'for (const f of JSON.parse(require("node:fs").readFileSync(0, "utf8"))[0].files) console.log(f.path)' < "$out/npm.json" | sort > "$out/npm.txt"
 fit ci/package/npm.txt "$out/npm.txt" "the npm tarball" || bad=1
-for c in blocks blocks-cli; do
+for c in blocks-macros blocks blocks-cli; do
   cargo package --list --allow-dirty --locked -p "$c" | sort > "$out/$c.txt"
   fit "ci/package/$c.txt" "$out/$c.txt" "the $c crate" || bad=1
 done

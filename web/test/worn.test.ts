@@ -6,13 +6,13 @@ import { shot } from "../shot/shot.ts";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const worn = read("../../fixtures/look/worn.json").kinds;
-const live = (k) => (k === "timeline" ? ["button", "surface"] : ["button"]);
+const live = (k) => ({ timeline: ["button", "surface"], table: ["button", "button-label"] })[k] ?? ["button"];
 
 let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-test("blocks-shot reports the finishes each kind wore: fixtures/look/worn.json's, and beside them only live-only controls' buttons and the timeline's draw ghost", async () => {
+test("blocks-shot reports the finishes each kind wore: fixtures/look/worn.json's, and beside them only live-only controls' buttons, the table toolbar's labels and the timeline's draw ghost", async () => {
   const drew = {};
   for (const f of readdirSync(new URL("../../fixtures/blocks/", import.meta.url))) {
     const { report } = await shot({ screen: read(`../../fixtures/blocks/${f}`), name: "worn", browser });

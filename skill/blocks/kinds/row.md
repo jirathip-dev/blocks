@@ -37,6 +37,10 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
   "id": "build",
   "title": "Build",
   "subtitle": "green",
+  "badge": {
+    "text": "passed",
+    "tone": "ok"
+  },
   "value": "2m"
 }
 ```

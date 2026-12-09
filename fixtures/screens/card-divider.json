@@ -31,6 +31,7 @@
       "id": "bare",
       "title": "Order 1044",
       "subtitle": "Delivered",
+      "badge": {"text": "Damaged", "tone": "bad"},
       "divider": true
     }
   ]

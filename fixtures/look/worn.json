@@ -18,7 +18,8 @@
     ],
     "chips": [
       "button",
-      "chip-label"
+      "chip-label",
+      "tint"
     ],
     "choice": [
       "button",
@@ -28,7 +29,8 @@
       "tint"
     ],
     "composer": [
-      "button"
+      "button",
+      "button-label"
     ],
     "config": [
       "surface"
@@ -84,6 +86,7 @@
     "prose": [],
     "row": [
       "button",
+      "button-label",
       "surface",
       "title-label"
     ],
@@ -96,6 +99,7 @@
     ],
     "screen": [
       "button",
+      "button-label",
       "screen-label",
       "surface"
     ],

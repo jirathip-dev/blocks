@@ -1,34 +1,11 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { after, before, test } from "node:test";
-import { webkit } from "playwright";
-import { defaultPair } from "../../src/gen/schemes.ts";
-import { css } from "../../src/theme.ts";
+import { test } from "node:test";
+import { fixture, open } from "./webkit.ts";
 
-const BASE = "http://blocks.test/";
-const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-const fixture = (name) => JSON.parse(read(`../../../fixtures/blocks/${name}.json`));
-const PAGE =
-  `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><style>${css(defaultPair.light)}</style>` +
-  `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>`;
-
-let browser, page;
-before(async () => {
-  browser = await webkit.launch();
-  page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.route("**/*", (r) => {
-    const p = r.request().url().slice(BASE.length);
-    if (p === "") return r.fulfill({ body: PAGE, contentType: "text/html" });
-    if (p === "blocks.js" || p === "blocks.css") return r.fulfill({ body: read(`../../dist/${p}`), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-    return r.fulfill({ status: 404 });
-  });
-  await page.goto(BASE);
-  await page.waitForFunction(() => window.B);
-});
-after(() => browser.close());
+const web = open({ width: 1440, height: 900 });
 
 const draw = (blocks, ops = []) =>
-  page.evaluate(
+  web.page.evaluate(
     ([blocks, ops]) => {
       const B = window.B;
       const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} } };
@@ -78,8 +55,8 @@ test("with no reading the face is empty, the number a dash and the empty text st
 
 test("Blocks' ring fills the lead colour for the fraction, and an app's rule on the finish replaces it", async () => {
   await draw([fixture("gauge")]);
-  const bg = () => page.$eval(".as-gauge.primary", (f) => getComputedStyle(f).backgroundImage);
+  const bg = () => web.page.$eval(".as-gauge.primary", (f) => getComputedStyle(f).backgroundImage);
   ok((await bg()).startsWith("conic-gradient"), await bg());
-  await page.addStyleTag({ content: ".as-gauge{background:none}" });
+  await web.page.addStyleTag({ content: ".as-gauge{background:none}" });
   strictEqual(await bg(), "none");
 });

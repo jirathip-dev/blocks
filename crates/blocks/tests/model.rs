@@ -5,6 +5,9 @@ use blocks::model::{self, Fit, Refusal};
 use blocks::Action;
 use serde_json::{json, Value};
 
+#[path = "model/input.rs"]
+mod input;
+
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/model")
 }

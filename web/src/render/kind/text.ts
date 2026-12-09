@@ -6,7 +6,7 @@ import { prose } from "./prose.ts";
 
 export function text(b: Text, c: Ctx): HTMLElement {
   if (b.parts) return prose(b, c);
-  const t = el("div", "txt", md(b.markdown, c.screen.startsWith("thread-")));
+  const t = el("div", `txt ${b.tone ?? ""}`.trimEnd(), md(b.markdown, c.screen.startsWith("thread-")));
   t.dataset["md"] = b.markdown ?? "";
   return t;
 }

@@ -157,6 +157,22 @@ macro_rules! fields {
                 label.unwrap_or(self.name())
             }
 
+            #[cfg(feature = "input")]
+            pub(crate) fn keep(&mut self, sent: &serde_json::Value) {
+                match self {
+                    $(Self::$v(f) => $crate::kind::Sends::keep(f, sent),)*
+                    Self::Other(_) => {}
+                }
+            }
+
+            #[cfg(feature = "input")]
+            pub(crate) fn error(&mut self, error: Option<String>) {
+                match self {
+                    $(Self::$v(f) => f.error = error,)*
+                    Self::Other(f) => f.error = error,
+                }
+            }
+
             /// Whether `enabled` is a bare false: the field is never typed into.
             pub fn locked(&self) -> bool {
                 let enabled = match self {
@@ -286,5 +302,21 @@ macro_rules! olds {
                 $($m::before(o);)*
             }
         }
+    };
+}
+
+macro_rules! reads {
+    ($k:ty: numbers $(, $read:ident => [$($t:ty),*])*) => {
+        reads!($k: whole => [u8, u16, u32, u64, usize, i8, i16, i32, i64, isize], float => [f32, f64] $(, $read => [$($t),*])*);
+    };
+    ($k:ty: $($read:ident => [$($t:ty),*]),*) => {
+        $($(
+            #[cfg(feature = "input")]
+            impl $crate::kind::FromField<$k> for $t {
+                fn read(sent: &serde_json::Value) -> Result<Self, $crate::kind::Misfit> {
+                    $crate::kind::sent::$read(sent)
+                }
+            }
+        )*)*
     };
 }

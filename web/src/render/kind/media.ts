@@ -1,4 +1,4 @@
-import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, said, type Spot } from "../../core/kind/media.ts";
+import { asks, type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../core/kind/media.ts";
 import type { Gesture, Mark, MarkKind, Media } from "../../gen/types.ts";
 import { gestured, held, zoomed } from "../../gesture.ts";
 import type { Ctx } from "../ctx.ts";
@@ -129,7 +129,8 @@ function marked(b: Media, c: Ctx, v: Record<string, unknown>, again: Again): HTM
   const img = el("img");
   set(img, { src: b.src, alt: b.alt, width: b.width, height: b.height });
   const { w, z, art, top } = frame(b, img);
-  const tool = (b.tools ?? []).find((t) => t === str(v["tool"])) ?? (b.tools?.length === 1 ? b.tools[0] : undefined);
+  const kinds = (b.tools ?? []).map(toolKind);
+  const tool = kinds.find((t) => t === str(v["tool"])) ?? (kinds.length === 1 ? kinds[0] : undefined);
   const groups = [...new Set(marks.filter((m) => !m.fixed && m.group != null).map((m) => m.group ?? ""))];
   const into = groups.find((g) => g === str(v["into"])) ?? groups[groups.length - 1];
   const sel = marks.find((m) => m.id === str(v["sel"]) && !m.fixed);
@@ -148,7 +149,7 @@ function marked(b: Media, c: Ctx, v: Record<string, unknown>, again: Again): HTM
   const faint = () => painter(" ghost", (m) => m);
   const draft = painter(" new", merged);
   const pen = (t: MarkKind) => ({ tool: t, ...(into != null ? { group: into } : {}) });
-  const out = held(c, { block: b, rules, grab: { draw: pen(tool ?? b.tools?.[0] ?? "pin") }, item: "draw" });
+  const out = held(c, { block: b, rules, grab: { draw: pen(tool ?? kinds[0] ?? "pin") }, item: "draw" });
   for (const m of marks) {
     const g: MarkGrab | undefined = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => rules.word(b, x));
     const h0 = g ? held(c, { block: b, rules, grab: g, item: m.id }) : undefined;
@@ -163,7 +164,7 @@ function marked(b: Media, c: Ctx, v: Record<string, unknown>, again: Again): HTM
   if (b.draw && tool === "text" && Array.isArray(v["typing"])) typing(b, c, { top, at: v["typing"], pen: pen("text"), v, redraw });
   if (tool === "pin" && b.tools?.length === 1) tools?.querySelector(".mkr")?.append(...zoom(w, z, v));
   parts.push(w);
-  if (!marks.length && b.draw) parts.push(h("p", "mkhint", HINT));
+  if (!marks.length && b.draw && b.hint !== false) parts.push(h("p", "mkhint", HINT));
   if (b.caption) parts.push(h("figcaption", "", b.caption));
   return parts;
 }
@@ -245,9 +246,17 @@ function bar(b: Media, c: Ctx, o: Bar): HTMLElement {
   set(tl, { role: "toolbar", "aria-label": "Marks" });
   box.append(tl);
   const draw: Gesture | null | undefined = b.draw;
-  for (const k of b.tools ?? []) {
-    const t = btn(k, o.tool === k ? "on" : "");
-    set(t, { "aria-label": `${said(k)} tool`, "aria-current": o.tool === k ? "true" : null });
+  for (const one of b.tools ?? []) {
+    const k = toolKind(one);
+    const t = Object.assign(el("button"), { type: "button" });
+    const icon = typeof one === "string" ? null : one.icon;
+    if (icon) {
+      const i = h("span", "mkti", icon);
+      set(i, { "aria-hidden": "true" });
+      t.append(i);
+    }
+    t.append(h("span", "", toolLabel(one)));
+    set(t, { "aria-label": `${toolLabel(one)} tool`, "aria-pressed": String(o.tool === k) });
     t.dataset["key"] = `tool:${k}`;
     t.addEventListener("click", () => {
       if ((t.dataset["phase"] ?? "idle") !== "idle") return;
@@ -256,7 +265,7 @@ function bar(b: Media, c: Ctx, o: Bar): HTMLElement {
     });
     tl.append(t);
     const show = (d: MarkChange | null) => o.draft({ id: "", kind: k, at: [] }, d);
-    if (draw) gestured(t, c, { block: b, gesture: draw, rules, grab: { draw: { ...o.pen(k), at: [0.5, 0.5] } }, item: "draw", reach: o.reach, show });
+    if (draw) gestured(t, c, { block: b, gesture: draw, rules, grab: { draw: { ...o.pen(k), at: [0.5, 0.5] } }, item: "draw", reach: o.reach, show, picked: o.tool === k });
   }
   if (o.groups.length) {
     const s = el("select");
@@ -275,7 +284,7 @@ function bar(b: Media, c: Ctx, o: Bar): HTMLElement {
   const id = o.sel && rules.word(b, { remove: o.sel.id }) ? o.sel.id : null;
   d.disabled = id === null;
   if (id === null) return box;
-  const run = gestured(d, c, { block: b, gesture: b.remove, rules, grab: { remove: id }, item: id, reach: o.reach, show: () => {} });
+  const run = gestured(d, c, { block: b, gesture: b.remove, rules, grab: { remove: id }, item: id, reach: o.reach, show: () => {}, confirm: asks(b, id) });
   d.addEventListener("click", () => run({ dir: "right" }));
   return box;
 }

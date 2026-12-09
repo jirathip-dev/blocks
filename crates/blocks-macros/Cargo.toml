@@ -1,0 +1,23 @@
+[package]
+name = "blocks-macros"
+description = "The FromValues derive of the blocks crate: one struct as a form's fields and its handler's typed input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["ui", "form", "derive", "blocks"]
+categories = ["gui", "web-programming"]
+include = ["src/**", "LICENSE"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+syn.workspace = true
+
+[lints]
+workspace = true

@@ -803,5 +803,8 @@
       "value": "high-199"
     }
   ],
+  "selected": [
+    "high"
+  ],
   "type": "chips"
 }

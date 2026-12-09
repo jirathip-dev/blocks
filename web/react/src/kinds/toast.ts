@@ -1,20 +1,14 @@
 import { createElement, type ReactNode, useContext, useState } from "react";
-import type { Toast } from "../../../src/core/index.ts";
+import { type Toast, toneGlyph } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { Fallen } from "../block.ts";
 import { btn, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
-const GLYPH = new Map([
-  ["ok", "✓"],
-  ["warn", "!"],
-  ["bad", "×"],
-  ["working", ""],
-]);
 
 function line(t: Toast, cls: string, attrs: Attrs | null, undo: ReactNode = null) {
-  const tone = t.tone && GLYPH.has(t.tone) ? t.tone : "";
-  const dots = tone === "working" ? [h("b", "", null, "•"), h("b", "", null, "•"), h("b", "", null, "•")] : [GLYPH.get(tone) ?? ""];
+  const tone = t.tone === "working" || toneGlyph.has(t.tone ?? "") ? (t.tone ?? "") : "";
+  const dots = tone === "working" ? [h("b", "", null, "•"), h("b", "", null, "•"), h("b", "", null, "•")] : [toneGlyph.get(tone) ?? ""];
   return h("div", ["tst", cls, tone].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots), h("span", "tsx", null, t.title), undo);
 }
 

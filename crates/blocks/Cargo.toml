@@ -14,8 +14,11 @@ include = ["src/**", "README.md", "LICENSE"]
 
 [features]
 schema = ["dep:schemars"]
+input = ["dep:blocks-macros"]
+testing = []
 
 [dependencies]
+blocks-macros = { workspace = true, optional = true }
 schemars = { workspace = true, optional = true }
 serde.workspace = true
 serde_json.workspace = true

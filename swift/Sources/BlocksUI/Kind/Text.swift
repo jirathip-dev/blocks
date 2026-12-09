@@ -21,7 +21,7 @@ internal struct TextBlock: View {
             let text = Relative.filled(markdown, until: until, at: now)
             let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
             Text((try? AttributedString(markdown: Self.linked(text), options: options)) ?? AttributedString(text))
-                .ui(footnote ? 12 : 16, .regular, look).foregroundStyle(footnote ? look.palette.mute : look.palette.foreground)
+                .ui(footnote ? 12 : 16, .regular, look).foregroundStyle(look.palette.tone(block.tone?.rawValue) ?? (footnote ? look.palette.mute : look.palette.foreground))
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

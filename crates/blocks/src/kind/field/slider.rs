@@ -80,3 +80,17 @@ impl SliderField {
             .value(110)
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for SliderField {
+    fn refuses(&self, sent: &serde_json::Value) -> Option<crate::kind::Misfit> {
+        let n = crate::kind::sent::number(sent).ok()?;
+        (n < self.min.get() || n > self.max.get()).then_some(crate::kind::Misfit::Range)
+    }
+
+    fn keep(&mut self, sent: &serde_json::Value) {
+        self.value = crate::kind::sent::count(sent).map(Num);
+    }
+}
+
+reads!(SliderField: numbers);

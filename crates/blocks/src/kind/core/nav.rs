@@ -163,7 +163,7 @@ fn item(l: NavLink) -> NavItem {
     }
 }
 
-fn side() -> Nav {
+pub(super) fn side() -> Nav {
     let home = NavLink {
         image: Some("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==".into()),
         ..page("Home", "#home")

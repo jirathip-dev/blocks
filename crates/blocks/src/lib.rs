@@ -5,6 +5,8 @@ mod diff;
 pub mod expr;
 pub mod gesture;
 pub mod guard;
+#[cfg(feature = "input")]
+pub mod input;
 mod kind;
 pub mod layout;
 mod mirror;
@@ -20,8 +22,15 @@ pub mod wire;
 #[cfg(feature = "schema")]
 pub mod codegen;
 
+#[cfg(feature = "testing")]
+pub mod testing;
+
+#[cfg(feature = "input")]
+pub use blocks_macros::FromValues;
 pub use built::{Built, Fault};
 pub use diff::diff;
+#[cfg(feature = "input")]
+pub use input::{FromValues, Invalid};
 pub use kind::*;
 pub use mirror::{Mirror, Took};
 pub use patch::{apply, ApplyError};

@@ -3,6 +3,7 @@ import { toggle } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { badge } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
 
 export function card(b: Card, c: Ctx): HTMLElement {
@@ -29,7 +30,7 @@ export function card(b: Card, c: Ctx): HTMLElement {
     if (shut) return k;
   }
   const head = h("div", "ch", h("b", "b-card__title as-title-label", b.title ?? ""));
-  if (b.badge) head.append(" ", h("span", `tag b-card__badge ${b.badge.tone ?? ""}`, ticked(b.badge.text)));
+  if (b.badge) head.append(" ", badge("b-card__badge", b.badge));
   if (b.meta) head.append(" ", h("span", "m", ticked(b.meta)));
   if (b.title || b.badge) k.append(head);
   if (b.subtitle) {

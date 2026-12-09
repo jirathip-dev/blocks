@@ -67,8 +67,15 @@ Since v3.0:
 - chore: bump Cargo.toml only (#8)
 - schema: a new field (#7)"
 test "$(git tag -l --format='%(contents)' v3.1)" = "$want" || fail "second notes: $(git tag -l --format='%(contents)' v3.1)"
+commit 3.1.1 '' 'chore: release 3.1.1 (#10)'
+run || fail "the patch check failed"
+grep -qx "release: $(git rev-parse HEAD) would be tagged v3.1.1" "$t/out.log" || fail "the patch check named no v3.1.1"
+run --tag || fail "the patch release failed"
+test "$(git tag -l --points-at HEAD)" = v3.1.1 || fail "patch tag: $(git tag -l)"
 printf 'evals.json: no such file\n' > "$t/evals"
-commit 3.2.0 '' 'chore: release 3.2 (#10)'
+commit 3.2.0 '' 'chore: release 3.2 (#11)'
+run || fail "the minor check after a patch tag failed"
+grep -qx "release: $(git rev-parse HEAD) would be tagged v3.2" "$t/out.log" || fail "a patch tag moved the next minor: $(cat "$t/out.log")"
 if run --tag; then fail "a release with no eval result passed"; fi
 test -z "$(git tag -l v3.2)" || fail "a release with no eval result tagged"
 grep -qx 'release: the skill evals gave no result' "$t/err.log" || fail "no eval-result line"

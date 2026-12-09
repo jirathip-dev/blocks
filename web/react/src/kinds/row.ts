@@ -2,7 +2,7 @@ import { type MouseEvent, type TouchEvent, useContext, useRef, useState } from "
 import type { Act, Round, Row } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { act, btn, figure, out, press, sends, ticked, urlOf, type V } from "../draw.ts";
+import { act, badge as tagged, btn, figure, out, press, sends, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { menu } from "../menu.ts";
 import { Tiles } from "./list.ts";
@@ -29,7 +29,7 @@ function trail(b: Row, cx: Ctx) {
   if (!a && !more) return null;
   const url = a ? urlOf(a.tap) : undefined;
   const go = (x: Act) => () => (x.tap ? cx.tap(x.tap) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm }));
-  return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a)) : null, more);
+  return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a), "as-button-label") : null, more);
 }
 
 export function row({ b, hooks }: V<Row>) {
@@ -43,7 +43,7 @@ export function row({ b, hooks }: V<Row>) {
   const last = rounds[rounds.length - 1];
   const open = last !== undefined && (last.state === "needs") !== flip;
   const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
-  const badge = b.badge ? [" ", h("span", `tag b-row__badge ${b.badge.tone ?? ""}`, null, ticked(b.badge.text, cx))] : [];
+  const badge = b.badge ? [" ", tagged("b-row__badge", b.badge, cx)] : [];
   const main = h("span", "rm", null, h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
   const id = { "data-id": b.id ?? "" };

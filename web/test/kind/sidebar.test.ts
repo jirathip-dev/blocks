@@ -12,6 +12,7 @@ const side = JSON.parse(read("../../../fixtures/blocks/sidebar.json"));
 const PAGE =
   `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><style>${css(defaultPair.light)}</style>` +
   `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script><script src=react.js></script>`;
+const RAIL = JSON.parse(read("../../../fixtures/blocks/screen-rail.json"));
 const SCREEN = { type: "screen", id: "s", title: "Inbox", blocks: [side, { type: "list", id: "l", rows: [{ type: "row", id: "r", title: "Quarterly numbers" }] }] };
 
 function boot([screen, adapter]) {
@@ -234,6 +235,19 @@ for (const adapter of ["html", "react"]) {
     page = await open(1440, adapter);
     strictEqual(await page.isVisible(".sdtb"), false);
     await page.close();
+  });
+
+  test(`${adapter}: a split screen draws its sidebar as a plain one does: a full-height fixed rail at 1440, the tab bar and no box in the flow at 390`, async () => {
+    const seen = async (width, screen) => {
+      const page = await open(width, adapter, screen);
+      const box = (sel) => page.$eval(sel, (e) => Object.values(e.getBoundingClientRect().toJSON()).map(Math.round));
+      const out = [await state(page), await page.isVisible(".sdp"), await page.isVisible(".sdtb"), await page.$eval(".sd", (e) => getComputedStyle(e).position)];
+      out.push(...(width > 600 ? [await box(".sdp"), await left(page, ".sec")] : [await page.$eval(".sd", (e) => Math.round(e.getBoundingClientRect().height))]));
+      await page.close();
+      return out;
+    };
+    const plain = { ...RAIL, blocks: RAIL.blocks.map((b) => ({ ...b, side: undefined })) };
+    for (const width of [1440, 390]) deepStrictEqual(await seen(width, RAIL), await seen(width, plain), `${width}`);
   });
 
   test(`${adapter}: an image icon and a glyph icon both draw at the icon size in the rail at 1440 and in the tab bar at 390, named by the label`, async () => {

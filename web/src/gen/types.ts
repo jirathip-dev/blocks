@@ -214,9 +214,11 @@ export type Mark = { at: number[]; fixed?: boolean | null; group?: string | null
 
 export type MarkKind = "arrow" | "box" | "ellipse" | "text" | "pin" | "highlight" | "line";
 
+export type MarkTool = MarkKind | NamedTool;
+
 export type Match = { pattern: Pattern; value: Expr };
 
-export type Media = { alt: string; caption?: string | null; draw?: Gesture | null; height: number; id?: string | null; marks?: Mark[] | null; move?: Gesture | null; poster?: string | null; remove?: Gesture | null; show?: Expr | null; src: string; stretch?: Gesture | null; tools?: MarkKind[] | null; video?: boolean | null; width: number };
+export type Media = { alt: string; caption?: string | null; draw?: Gesture | null; height: number; hint?: boolean | null; id?: string | null; marks?: Mark[] | null; move?: Gesture | null; poster?: string | null; remove?: Removal | null; show?: Expr | null; src: string; stretch?: Gesture | null; tools?: MarkTool[] | null; video?: boolean | null; width: number };
 
 export type Message = { avatar?: string | null; blocks?: Block[] | null; files?: Attachment[] | null; id?: string | null; name: string; role: Role; show?: Expr | null; time?: string | null };
 
@@ -227,6 +229,8 @@ export type ModalVariant = "dialog" | "alert" | "tool";
 export type More = string | Page;
 
 export type Named = { chart: ChartKind; currency?: string | null; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
+
+export type NamedTool = { icon?: string | null; kind: MarkKind; label?: string | null };
 
 export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavLink[] | null; groups: NavGroup[]; id?: string | null; label: string; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
 
@@ -295,6 +299,8 @@ export type PlotBox = { max: number; median: number; min: number; name: string; 
 export type PointMove = { at: string; series: string; y: number };
 
 export type Queued = { q: number; text: string };
+
+export type Removal = { action: string; confirm?: Confirm | null; enabled?: Expr | null; kinds?: MarkKind[] | null; name: string };
 
 export type Report = { dropped: string[]; sent: Action[]; shots: string[]; timings: Timings; worn?: Record<string, string[]> | null };
 

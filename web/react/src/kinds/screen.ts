@@ -11,8 +11,8 @@ const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type ==
 export function screen({ b, hooks }: V<Screen>) {
   const cx = useContext(Cx);
   const go = (m: Act) => () => (m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm }));
-  const button = (a: Act, cls: string) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a));
-  const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : button(a, "b-screen__actions")));
+  const button = (a: Act, cls: string, part = "") => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a), part);
+  const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { part: "as-button-label" }) : button(a, "b-screen__actions", "as-button-label")));
   const back = b.back ? button({ label: `‹ ${b.back}`, action: "back" }, "b-back") : null;
   const head = b.title || back || acts.length ? h("p", "tabh", null, back, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts) : null;
   const attrs = { ...hooks, "data-id": String(b.id) };
@@ -25,12 +25,13 @@ export function screen({ b, hooks }: V<Screen>) {
       `${cls} split`,
       attrs,
       head,
+      ...kids(split[0]),
       h(
         "div",
         "scr-cols",
         null,
-        h("div", "scr-main", { "data-kids": "" }, ...kids(split[0])),
-        h("aside", "scr-side", { "aria-label": split[1].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids(split[1])),
+        h("div", "scr-main", { "data-kids": "" }, ...kids(split[1])),
+        h("aside", "scr-side", { "aria-label": split[2].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids(split[2])),
       ),
     );
   if (!b.focus) return h("div", cls, attrs, head, ...kids(bs));

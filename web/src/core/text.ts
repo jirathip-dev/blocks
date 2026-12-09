@@ -1,6 +1,13 @@
 import { now } from "./clock.ts";
 import { isBlk } from "./tree.ts";
 
+/// The glyph a toast or badge in `ok`, `warn` or `bad` draws before its text.
+export const toneGlyph = new Map([
+  ["ok", "✓"],
+  ["warn", "!"],
+  ["bad", "×"],
+]);
+
 const GLYPH: Record<string, string> = { working: "●", needs: "!", fail: "✗", done: "✓", merged: "✓", idle: "○" };
 const WORD: Record<string, string> = { working: "working", needs: "needs you", fail: "failed", done: "done", merged: "merged", idle: "idle" };
 const TONE: Record<string, string> = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };

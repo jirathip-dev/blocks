@@ -11,5 +11,8 @@
       "value": "high"
     }
   ],
+  "selected": [
+    "high"
+  ],
   "type": "chips"
 }

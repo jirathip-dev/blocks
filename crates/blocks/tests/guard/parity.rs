@@ -37,7 +37,7 @@ const RENDERERS: &[Renderer] = &[
         draws: "swift/Sources/BlocksUI/Kind",
         reads: &["swift/Sources/BlocksUI", "swift/Sources/Blocks"],
         shell: &["swift/Sources/BlocksUI/BlocksView.swift"],
-        aliases: &[("form", "fields")],
+        aliases: &[("form", "fields"), ("media", "marks")],
         renamed: &[],
         ext: "swift",
     },

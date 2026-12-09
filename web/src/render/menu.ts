@@ -10,11 +10,11 @@ const sep = () => {
   return r;
 };
 
-/// The menu `name`: its button showing `label` (named `said`) with the classes `cls`, then its popover of `acts`, each sending its own tap or action on `block`; nothing for no acts.
-export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string } = {}): HTMLElement[] {
+/// The menu `name`: its button showing `label` (named `said`, the label wearing `part`) with the classes `cls`, then its popover of `acts`, each sending its own tap or action on `block`; nothing for no acts.
+export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; part?: string } = {}): HTMLElement[] {
   if (!acts.length) return [];
   const id = popoverId(c.screen, on.block ? `${on.block}-${name}` : name);
-  const button = Object.assign(h("button", `${cls} mnb`.trim(), h("span", "", label)), { type: "button" });
+  const button = Object.assign(h("button", `${cls} mnb`.trim(), h("span", on.part ?? "", label)), { type: "button" });
   button.setAttribute("popovertarget", id);
   button.setAttribute("aria-haspopup", "menu");
   button.dataset["menu"] = name;

@@ -16,6 +16,13 @@ test("a screen with a side section splits into a main column and a named side co
   strictEqual(side.getAttribute("aria-label"), "Trip summary, Customer");
 });
 
+test("a split screen keeps its sidebar a child of the screen, outside both columns, so it draws as a rail and a drawer", () => {
+  const e = render(fixture("screen-rail"), ctx());
+  deepStrictEqual(e.children.map((x) => x.dataset.block ?? x.className), ["tabh", "sidebar", "scr-cols"]);
+  const [main, side] = part(e, "scr-cols").children;
+  deepStrictEqual([ids(main), ids(side)], [["rail-lines"], ["rail-trip"]]);
+});
+
 test("a screen with no side section, only side sections or a focus draws one column in source order", () => {
   const sec = (id, side) => ({ type: "section", id, header: id, side, blocks: [] });
   for (const s of [

@@ -3,5 +3,9 @@
   "id": "build",
   "title": "Build",
   "subtitle": "green",
+  "badge": {
+    "text": "passed",
+    "tone": "ok"
+  },
   "value": "2m"
 }

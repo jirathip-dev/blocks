@@ -155,6 +155,28 @@ private func back(_ d: Nudge.Dir) -> Nudge.Dir {
 /// The word a mark's kind is spoken as.
 public func said(_ k: MarkKind) -> String { words[k] ?? k.rawValue }
 
+extension MarkTool {
+    /// The mark kind it draws, as the crate's `MarkTool::kind`.
+    public var kind: MarkKind {
+        switch self {
+        case .markKind(let k): k
+        case .namedTool(let t): t.kind
+        }
+    }
+
+    /// The word its button shows, as the crate's `MarkTool::label`: its label, else its kind's word.
+    public var label: String {
+        if case .namedTool(let t) = self, let l = t.label { return l }
+        return said(kind)
+    }
+
+    /// The icon drawn beside its word, if the app gave one.
+    public var icon: String? {
+        if case .namedTool(let t) = self { return t.icon }
+        return nil
+    }
+}
+
 /// The ninth of the picture a place is in: "upper left", "centre", "middle right".
 public func ninth(_ p: [Double]) -> String {
     let (x, y) = spot(p) ?? (0.5, 0.5)
@@ -169,7 +191,7 @@ extension Media: Rules {
         switch word(grab) {
         case .move?: move
         case .stretch?: stretch
-        case .remove?: remove
+        case .remove?: remove.map { Gesture(action: $0.action, enabled: $0.enabled, name: $0.name) }
         case .draw?: draw
         default: nil
         }
@@ -177,7 +199,13 @@ extension Media: Rules {
 
     private func mark(_ id: String) -> Mark? { marks?.first { $0.id == id } }
 
-    private func live(_ id: String, _ g: Gesture?) -> Mark? { g == nil ? nil : mark(id).flatMap { $0.fixed == true ? nil : $0 } }
+    private func live<G>(_ id: String, _ g: G?) -> Mark? { g == nil ? nil : mark(id).flatMap { $0.fixed == true ? nil : $0 } }
+
+    /// The question asked before the mark `id` is removed, as the crate's `Media::asks`: the removal's confirm, when it names the mark's kind or no kinds.
+    public func asks(_ id: String) -> Confirm? {
+        guard let r = remove, let m = live(id, r), r.kinds?.contains(m.kind) ?? true else { return nil }
+        return r.confirm
+    }
 
     /// A mark's spoken name, as the crate's `Media::named`: its group, its kind and number, and its ninth.
     public func named(_ id: String) -> String? {
@@ -197,7 +225,7 @@ extension Media: Rules {
         case .body(let id): live(id, move).map { _ in .move }
         case .start(let id), .end(let id): live(id, stretch).flatMap { $0.to == nil ? nil : .stretch }
         case .remove(let id): live(id, remove).map { _ in .remove }
-        case .draw(let p): draw != nil && tools?.contains(p.tool) == true && words[p.tool] != nil ? .draw : nil
+        case .draw(let p): draw != nil && tools?.contains { $0.kind == p.tool } == true && words[p.tool] != nil ? .draw : nil
         }
     }
 

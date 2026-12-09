@@ -4441,6 +4441,16 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "MarkTool": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/MarkKind"
+      },
+      {
+        "$ref": "#/$defs/NamedTool"
+      }
+    ]
+  },
   "Match": {
     "properties": {
       "pattern": {
@@ -4482,6 +4492,12 @@ export const defs: Record<string, Shape> = {
         "minimum": 0,
         "type": "integer"
       },
+      "hint": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -4516,7 +4532,7 @@ export const defs: Record<string, Shape> = {
       "remove": {
         "anyOf": [
           {
-            "$ref": "#/$defs/Gesture"
+            "$ref": "#/$defs/Removal"
           },
           {
             "type": "null"
@@ -4548,7 +4564,7 @@ export const defs: Record<string, Shape> = {
       },
       "tools": {
         "items": {
-          "$ref": "#/$defs/MarkKind"
+          "$ref": "#/$defs/MarkTool"
         },
         "type": [
           "array",
@@ -4857,6 +4873,29 @@ export const defs: Record<string, Shape> = {
       "chart",
       "x",
       "series"
+    ],
+    "type": "object"
+  },
+  "NamedTool": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "kind": {
+        "$ref": "#/$defs/MarkKind"
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind"
     ],
     "type": "object"
   },
@@ -5934,6 +5973,50 @@ export const defs: Record<string, Shape> = {
     "required": [
       "q",
       "text"
+    ],
+    "type": "object"
+  },
+  "Removal": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "confirm": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "kinds": {
+        "items": {
+          "$ref": "#/$defs/MarkKind"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "name"
     ],
     "type": "object"
   },

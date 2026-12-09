@@ -154,7 +154,7 @@ internal struct Marked: View {
     private var marks: [Blocks.Mark] { block.marks ?? [] }
     private var groups: [String] { marks.filter { $0.fixed != true }.compactMap(\.group).reduce(into: []) { if !$0.contains($1) { $0.append($1) } } }
     private var group: String? { into.flatMap { groups.contains($0) ? $0 : nil } ?? groups.last }
-    private var picked: MarkKind? { tool ?? (block.tools?.count == 1 ? block.tools?.first : nil) }
+    private var picked: MarkKind? { tool ?? (block.tools?.count == 1 ? block.tools?.first?.kind : nil) }
     private func pen(_ k: MarkKind, at: [Double]? = nil) -> Pen { Pen(k, at: at, text: k == .text ? words : nil, group: group) }
 
     internal var body: some View {
@@ -165,15 +165,15 @@ internal struct Marked: View {
                 .overlay { MarkLayer(marks: marks, held: held) }
                 .overlay { GeometryReader { g in stops(g.size, g.frame(in: .global)) } }
                 .clipped()
-            if marks.isEmpty && block.draw != nil {
+            if marks.isEmpty && block.draw != nil && block.hint != false {
                 Text("pick a tool, then drag on the photo").ui(Mk.meta, .regular, look).foregroundStyle(look.palette.mute).padding(.top, Mk.s1)
             }
         }
     }
 
-    private func bar(_ tools: [MarkKind]) -> some View {
+    private func bar(_ tools: [MarkTool]) -> some View {
         HStack(spacing: Mk.s2) {
-            ForEach(tools, id: \.rawValue) { toolButton($0) }
+            ForEach(tools, id: \.kind.rawValue) { toolButton($0) }
             if picked == .text { TextField("Words", text: $words).frame(maxWidth: Mk.input).accessibilityLabel("Text of the new mark") }
             if !groups.isEmpty {
                 Picker("into", selection: Binding(get: { group ?? "" }, set: { into = $0 })) {
@@ -184,19 +184,25 @@ internal struct Marked: View {
             if let id = sel, block.remove != nil {
                 Text("delete").ui(Mk.body, .regular, look).foregroundStyle(look.palette.red).frame(minHeight: 44)
                     .accessibilityAddTraits(.isButton)
-                    .modifier(gestured(.remove(id), block.remove, "Delete", id, .zero, tap: Nudge(.right)))
+                    .modifier(gestured(.remove(id), block.gesture(.remove(id)), "Delete", id, .zero, tap: Nudge(.right), confirm: block.asks(id)))
             }
         }
         .padding(.horizontal, Mk.s2).background(look.palette.card)
     }
 
-    private func toolButton(_ k: MarkKind) -> some View {
+    private func toolButton(_ t: MarkTool) -> some View {
+        let k = t.kind
         let on = picked == k
         let traits: AccessibilityTraits = on ? [.isButton, .isSelected] : .isButton
-        return Text(k.rawValue).ui(Mk.body, on ? .bold : .regular, look).frame(minHeight: 44)
-            .contentShape(Rectangle()).onTapGesture { tool = tool == k ? nil : k }
-            .accessibilityAddTraits(traits)
-            .modifier(gestured(.draw(pen(k, at: [0.5, 0.5])), block.draw, "\(said(k)) tool", "draw", .zero))
+        return HStack(spacing: Mk.s1) {
+            if let icon = t.icon { Text(icon).accessibilityHidden(true) }
+            Text(t.label)
+        }
+        .ui(Mk.body, on ? .bold : .regular, look).foregroundStyle(on ? look.palette.background : look.palette.foreground)
+        .padding(.horizontal, Mk.s2).frame(minHeight: 44).background(on ? look.palette.lead : .clear)
+        .contentShape(Rectangle()).onTapGesture { tool = tool == k ? nil : k }
+        .accessibilityAddTraits(traits)
+        .modifier(gestured(.draw(pen(k, at: [0.5, 0.5])), block.draw, "\(t.label) tool", "draw", .zero))
     }
 
     private func reach(_ frame: CGRect) -> (DragGesture.Value) -> MarkReach {
@@ -207,13 +213,14 @@ internal struct Marked: View {
     }
 
     private func gestured(
-        _ grab: MarkGrab, _ g: Blocks.Gesture?, _ label: String, _ item: String, _ frame: CGRect, tap: Nudge? = nil
+        _ grab: MarkGrab, _ g: Blocks.Gesture?, _ label: String, _ item: String, _ frame: CGRect, tap: Nudge? = nil,
+        confirm: Confirm? = nil
     ) -> Maybe<Gestured<Media>> {
         Maybe(
             m: g.map {
                 Gestured(
                     rules: block, grab: grab, gesture: $0, label: label, reach: reach(frame), value: \.value,
-                    show: { held[item] = $0 }, tapped: tap)
+                    show: { held[item] = $0 }, tapped: tap, confirm: confirm)
             })
     }
 

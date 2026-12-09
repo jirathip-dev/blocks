@@ -1,5 +1,5 @@
 import { type Nudge, type Phase, type Rules } from "./core/gesture.ts";
-import type { Gesture } from "./gen/types.ts";
+import type { Confirm, Gesture } from "./gen/types.ts";
 export type Held = {
     start: unknown;
     c: unknown;
@@ -13,6 +13,8 @@ export type Grabbed<B, G, R, C> = {
     item: string;
     reach: (dx: number, dy: number, x: number, y: number) => R;
     show: (c: C | null) => void;
+    picked?: boolean;
+    confirm?: Confirm | null;
 };
 type Block = {
     id?: string | null;
@@ -22,6 +24,7 @@ export type Driven = {
         action: string;
         block?: string | null | undefined;
         values: Record<string, unknown>;
+        confirm?: Confirm;
     }, el?: HTMLElement) => Promise<boolean>;
     held?: Map<string, Held>;
 };

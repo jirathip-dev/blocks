@@ -3,7 +3,7 @@ use serde_json::{Map, Value};
 use super::kids;
 use crate::site::menu::{menu, On};
 use crate::site::write::{get, list, shown, W};
-use crate::tree::columns;
+use crate::tree::{columns, Columns};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let split = columns(b);
@@ -25,6 +25,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         w.el("span", "tw b-screen__title as-screen-label", &shown(b.get("title")));
         for a in acts {
+            w.label = "as-button-label";
             match a.get("menu").and_then(Value::as_array) {
                 Some(acts) => {
                     let label = shown(a.get("label"));
@@ -35,10 +36,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         w.close("p");
     }
-    if let Some((main, side)) = split {
-        let main: Vec<Value> = main.into_iter().cloned().collect();
-        let side: Vec<Value> = side.into_iter().cloned().collect();
+    if let Some(Columns { rails, main, side }) = split {
+        let [rails, main, side] = [rails, main, side].map(|bs| bs.into_iter().cloned().collect::<Vec<Value>>());
         let names: Vec<&str> = side.iter().map(|x| get(x, "header").unwrap_or_default()).collect();
+        kids(w, &rails);
         w.open("div", "scr-cols", &[]);
         w.open("div", "scr-main", &[("data-kids", "")]);
         kids(w, &main);

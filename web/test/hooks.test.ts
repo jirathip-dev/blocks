@@ -110,7 +110,9 @@ test("a labelled time gives fixtures/times/labels.json's text at its clock, and 
     for (const c of f.cases) strictEqual(value(c.value), c.want, JSON.stringify(c.value));
     const e = render(fixture("card"), ctx());
     deepStrictEqual(
-      ["b-card__badge", "m", "b-row__subtitle", "b-row__value", "b-stat__value"].map((k) => part(e, k).textContent),
+      ["b-card__badge", "m", "b-row__subtitle", "b-row__value", "b-stat__value"].map((k) =>
+        [...part(e, k).childNodes].filter((n) => n.getAttribute?.("aria-hidden") !== "true").map((n) => n.textContent).join(""),
+      ),
       ["lapses in 13m", "as of 5m ago", "decides in 13m", "5m ago", "5m"],
     );
   } finally {

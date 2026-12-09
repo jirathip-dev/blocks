@@ -42,7 +42,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side(), taps(), menus(), bar()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), taps(), menus(), bar()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -95,6 +95,17 @@ fn side() -> Block {
         )),
     ];
     Block::Screen(Box::new(Screen::new().id("side").title("Run 14 · Harbour Rd").blocks(blocks)))
+}
+
+fn rail() -> Block {
+    let list = rows("rail-rows", &[("rail-1", "Sourdough loaf × 24"), ("rail-2", "Rye bread × 12")]);
+    let stops = Stat::new().id("rail-stops").label("stops left").value(Shown::Number(6.into()));
+    let blocks = vec![
+        Block::Sidebar(Box::new(super::nav::side().id("rail-nav"))),
+        Block::Section(Box::new(Section::new(vec![list]).id("rail-lines").header("Lines"))),
+        Block::Section(Box::new(Section::new(vec![Block::Stat(Box::new(stops))]).id("rail-trip").header("Trip summary").side(true))),
+    ];
+    Block::Screen(Box::new(Screen::new().id("rail").title("Run 15 · Dock St").blocks(blocks)))
 }
 
 fn taps() -> Block {

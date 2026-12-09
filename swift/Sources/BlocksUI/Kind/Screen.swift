@@ -31,11 +31,14 @@ internal struct ScreenBlock: View {
         let all = block.blocks ?? []
         let gap = look.tiles.map { $0.dotGap * 2 } ?? 14
         let side = block.focus == true ? [] : all.filter(Self.aside)
-        if side.isEmpty || side.count == all.count {
+        let rest = all.filter { !Self.aside($0) }
+        let mains = rest.filter { !Self.rail($0) }
+        if side.isEmpty || mains.isEmpty {
             BlockStack(blocks: all, spacing: gap)
         } else {
-            let main = BlockStack(blocks: all.filter { !Self.aside($0) }, spacing: gap)
+            let main = BlockStack(blocks: mains, spacing: gap)
             let column = BlockStack(blocks: side, spacing: gap)
+            BlockStack(blocks: rest.filter(Self.rail), spacing: gap)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: gap) {
                     main.frame(minWidth: Token.s4 * 23, idealWidth: Token.s4 * 23, maxWidth: .infinity, alignment: .leading)
@@ -47,6 +50,10 @@ internal struct ScreenBlock: View {
                 }
             }
         }
+    }
+
+    private static func rail(_ block: Block) -> Bool {
+        if case .sidebar = block { true } else { false }
     }
 
     private static func aside(_ block: Block) -> Bool {

@@ -8,6 +8,8 @@ mod message;
 mod parity;
 mod placeholder;
 mod repo;
+#[cfg(feature = "testing")]
+mod testing;
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};

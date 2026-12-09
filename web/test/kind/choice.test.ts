@@ -79,7 +79,7 @@ test("a choice with a name is a row of chips that sends its pick under the name:
   const lone = render({ ...fixture("choice-multi"), selected: ["lint"] }, ctx({ act }));
   chips(lone)[0].onclick();
   const old = render(fixture("chips"), ctx({ act }));
-  deepStrictEqual(chips(old).map((x) => x.getAttribute("aria-pressed")), ["false", "false"]);
+  deepStrictEqual(chips(old).map((x) => x.getAttribute("aria-pressed")), ["false", "true"]);
   chips(old)[1].onclick();
   await new Promise((r) => setImmediate(r));
   deepStrictEqual(posts, [

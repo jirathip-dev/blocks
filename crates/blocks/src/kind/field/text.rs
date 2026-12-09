@@ -26,3 +26,12 @@ impl TextField {
             .placeholder("Your name")
     }
 }
+
+#[cfg(feature = "input")]
+impl crate::kind::Sends for TextField {
+    fn keep(&mut self, sent: &serde_json::Value) {
+        self.value = crate::kind::sent::held(sent);
+    }
+}
+
+reads!(TextField: numbers, text => [String]);
