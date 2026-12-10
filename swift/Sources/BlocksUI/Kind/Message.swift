@@ -61,8 +61,16 @@ internal struct MessageBlock: View {
     }
 
     @ViewBuilder private func avatar(_ owner: Bool) -> some View {
+        if look.terminal, block.avatar == nil, appBlocks?.avatar == nil {
+            FaceGlyph(mask: Mask.of(nil, seed: block.name), state: "idle").accessibilityHidden(true)
+        } else {
+            drawn(owner)
+        }
+    }
+
+    private func drawn(_ owner: Bool) -> some View {
         let palette = look.palette
-        Group {
+        return Group {
             if let draw = appBlocks?.avatar, let json = try? JSONValue(block) {
                 draw(json)
             } else if let src = block.avatar {

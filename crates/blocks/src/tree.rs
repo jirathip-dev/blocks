@@ -23,7 +23,7 @@ pub(crate) const VARIANTS: [(&str, &str); 10] = [
 
 const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"), ("heat", "heat")];
 
-pub(crate) const ROLES: [(&str, &str); 15] = [
+pub(crate) const ROLES: [(&str, &str); 17] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -39,6 +39,8 @@ pub(crate) const ROLES: [(&str, &str); 15] = [
     ("boxplot", "figure"),
     ("glance", "status"),
     ("terminal", "log"),
+    ("face", "img"),
+    ("keyrow", "toolbar"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",

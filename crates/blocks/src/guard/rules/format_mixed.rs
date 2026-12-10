@@ -80,8 +80,12 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     }
 }
 
+const MARKS: [char; 17] = [
+    ',', '.', ';', ':', '!', '?', '(', ')', '[', ']', '{', '}', '"', '\'', '*', '_', '`',
+];
+
 fn trim(t: &str) -> &str {
-    t.trim_matches(|c: char| ",.;:!?()[]{}\"'*_`".contains(c))
+    t.trim_matches(MARKS)
 }
 
 fn iso(t: &str) -> bool {

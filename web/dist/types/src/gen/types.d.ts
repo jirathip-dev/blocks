@@ -150,7 +150,11 @@ export type Block = ({
     type: "gauge";
 } & Gauge) | ({
     type: "terminal";
-} & Terminal) | (AppBlock & {
+} & Terminal) | ({
+    type: "face";
+} & Face) | ({
+    type: "keyrow";
+} & Keyrow) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -383,6 +387,14 @@ export type Expr = {
 } | {
     pick: Expr[];
 } | Lit;
+export type Face = {
+    face?: FaceName | null;
+    id?: string | null;
+    name: string;
+    show?: Expr | null;
+    state?: LaneState | null;
+};
+export type FaceName = "kook" | "owo" | "zap" | "tin" | "bit" | "dj" | "moss" | "cat";
 export type Fallback = {
     subtitle?: string | null;
     tap?: Tap | null;
@@ -675,6 +687,11 @@ export type KeyState = {
     screen?: Block | null;
 };
 export type Keyboard = "default" | "url" | "number";
+export type Keyrow = {
+    action: string;
+    id?: string | null;
+    show?: Expr | null;
+};
 export type Label = {
     text: Shown;
     tone?: Tone | null;
@@ -1755,4 +1772,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow";

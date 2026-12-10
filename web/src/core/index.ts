@@ -10,6 +10,8 @@ export * as lookCode from "./code.ts";
 export * from "../gen/builders.ts";
 export { apply } from "./apply.ts";
 export { ext, glyph, initial, roleWord } from "./kind/message.ts";
+export { faceFrames, faceName, faceState, faceStates, type FaceState } from "./kind/face.ts";
+export { keyrowKeys } from "./kind/keyrow.ts";
 export { type IconPart, lineIcon } from "./icon.ts";
 export { type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "./kind/sidebar.ts";
 export { diffFolds, diffHead, diffMark, diffNumbers } from "./kind/diff.ts";

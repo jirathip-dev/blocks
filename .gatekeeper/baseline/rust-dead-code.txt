@@ -1,4 +1,3 @@
-crates/blocks-desktop/src/bidi.rs: pub fn caret: no other crate names it
 crates/blocks-desktop/src/bidi.rs: pub fn index_at: no other crate names it
 crates/blocks-desktop/src/bidi.rs: pub fn reads_rtl: no other crate names it
 crates/blocks-desktop/src/bidi.rs: pub fn rtl_at: no other crate names it

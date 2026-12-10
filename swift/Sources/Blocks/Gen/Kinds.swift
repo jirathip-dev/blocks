@@ -49,6 +49,8 @@ extension Block {
         case .glance(let b): ("glance", b.id)
         case .gauge(let b): ("gauge", b.id)
         case .terminal(let b): ("terminal", b.id)
+        case .face(let b): ("face", b.id)
+        case .keyrow(let b): ("keyrow", b.id)
         case .appBlock(let b): (b.type, b.id)
         }
     }

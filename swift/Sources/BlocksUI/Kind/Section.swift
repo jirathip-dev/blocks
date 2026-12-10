@@ -23,6 +23,8 @@ internal struct SectionBlock: View {
                     .buttonStyle(.plain).foregroundStyle(palette.mute)
                     .accessibilityValue(open ? "expanded" : "collapsed")
                     .modifier(Identified(id: "fold", action: true))
+                } else if look.terminal {
+                    BoxHeader { LookText(.header, header, 12, .semibold) }
                 } else {
                     LookText(.header, header, 12, .semibold)
                         .foregroundStyle(palette.mute)

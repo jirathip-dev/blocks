@@ -6940,6 +6940,23 @@
       ],
       "title": "Agent: build",
       "type": "terminal"
+    },
+    {
+      "face": "kook",
+      "fallback": {
+        "title": "caret"
+      },
+      "id": "caret",
+      "name": "caret",
+      "type": "face"
+    },
+    {
+      "action": "key",
+      "fallback": {
+        "title": "keyrow"
+      },
+      "id": "keys",
+      "type": "keyrow"
     }
   ],
   "fallback": {

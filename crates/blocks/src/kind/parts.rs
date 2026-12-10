@@ -33,6 +33,16 @@ words!(LaneState {
     Fail,
     Merged
 });
+words!(FaceName {
+    Kook,
+    Owo,
+    Zap,
+    Tin,
+    Bit,
+    Dj,
+    Moss,
+    Cat
+});
 words!(Keyboard { Default, Url, Number });
 words!(Accessory { Chevron, None });
 words!(RowStyle { Link, Destructive });

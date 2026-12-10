@@ -65,7 +65,8 @@ pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool) {
         if let Some(src) = link(b, "avatar") {
             w.open("img", "mav b-message__avatar", &[("src", src), ("alt", ""), ("aria-hidden", "true")]);
         } else {
-            w.open("span", "mav ini", &[("aria-hidden", "true")]);
+            let face = super::face::picked(name);
+            w.open("span", "mav ini", &[("aria-hidden", "true"), ("data-face", face)]);
             w.text(&name.trim().chars().next().map(String::from).unwrap_or_default());
             w.close("span");
         }

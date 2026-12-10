@@ -60,7 +60,7 @@ internal struct RowBlock: View {
             }
         let style = block.style?.rawValue
         return HStack(spacing: 10) {
-            if let figure = block.figure { Figure(figure: figure) }
+            if let figure = block.figure { Figure(figure: figure, seed: block.id ?? block.title ?? "") }
             VStack(alignment: .leading, spacing: 2) {
                 if let title = block.title {
                     let keyed = block.key.map { Text("\(Text($0).foregroundStyle(palette.mute)) \(title)") }
@@ -109,11 +109,14 @@ internal struct Figure: View {
     @Environment(\.look) private var look
     @Environment(\.appBlocks) private var appBlocks
     internal let figure: Blocks.Figure
+    internal var seed = ""
 
     internal var body: some View {
         let palette = look.palette
         if let draw = appBlocks?.figure, let json = try? JSONValue(figure) {
             draw(json)
+        } else if look.terminal, figure.icon == nil, figure.avatar == nil, TermGlyph.draws(figure.state?.rawValue) {
+            TermGlyph(state: figure.state?.rawValue ?? "", seed: seed).frame(minWidth: Scale.avatar)
         } else if let icon = figure.icon {
             Image(systemName: blocksIconSymbols[icon] ?? icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.link).frame(
                 width: 28)

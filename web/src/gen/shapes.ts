@@ -14,6 +14,7 @@ export const kinds: Record<string, string> = {
   "diagram": "Diagram",
   "diff": "Diff",
   "editor": "Editor",
+  "face": "Face",
   "form": "Form",
   "gauge": "Gauge",
   "glance": "Glance",
@@ -22,6 +23,7 @@ export const kinds: Record<string, string> = {
   "images": "Images",
   "import": "Import",
   "island": "Island",
+  "keyrow": "Keyrow",
   "lines": "Lines",
   "list": "List",
   "media": "Media",
@@ -254,7 +256,9 @@ export const defs: Record<string, Shape> = {
             "plot",
             "glance",
             "gauge",
-            "terminal"
+            "terminal",
+            "face",
+            "keyrow"
           ]
         },
         "type": "string"
@@ -951,6 +955,32 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "terminal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Face",
+        "properties": {
+          "type": {
+            "const": "face",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Keyrow",
+        "properties": {
+          "type": {
+            "const": "keyrow",
             "type": "string"
           }
         },
@@ -2540,6 +2570,74 @@ export const defs: Record<string, Shape> = {
       },
       {
         "$ref": "#/$defs/Lit"
+      }
+    ]
+  },
+  "Face": {
+    "additionalProperties": true,
+    "properties": {
+      "face": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FaceName"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LaneState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "FaceName": {
+    "anyOf": [
+      {
+        "enum": [
+          "kook",
+          "owo",
+          "zap",
+          "tin",
+          "bit",
+          "dj",
+          "moss",
+          "cat"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
       }
     ]
   },
@@ -4139,6 +4237,34 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "Keyrow": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
   },
   "Label": {
     "properties": {

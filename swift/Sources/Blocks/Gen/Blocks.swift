@@ -211,9 +211,11 @@ public enum Block: Codable, Equatable, Sendable {
     case glance(Glance)
     case gauge(Gauge)
     case terminal(Terminal)
+    case face(Face)
+    case keyrow(Keyrow)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -264,6 +266,8 @@ public enum Block: Codable, Equatable, Sendable {
         case "glance": self = try (try? Glance(from: decoder)).map(Self.glance) ?? .appBlock(JSONValue(from: decoder))
         case "gauge": self = try (try? Gauge(from: decoder)).map(Self.gauge) ?? .appBlock(JSONValue(from: decoder))
         case "terminal": self = try (try? Terminal(from: decoder)).map(Self.terminal) ?? .appBlock(JSONValue(from: decoder))
+        case "face": self = try (try? Face(from: decoder)).map(Self.face) ?? .appBlock(JSONValue(from: decoder))
+        case "keyrow": self = try (try? Keyrow(from: decoder)).map(Self.keyrow) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -315,6 +319,8 @@ public enum Block: Codable, Equatable, Sendable {
         case .glance(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("glance", forKey: .tag)
         case .gauge(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("gauge", forKey: .tag)
         case .terminal(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("terminal", forKey: .tag)
+        case .face(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("face", forKey: .tag)
+        case .keyrow(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("keyrow", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -974,6 +980,36 @@ public indirect enum Expr: Codable, Equatable, Sendable {
         case .unknown(let v): try v.encode(to: encoder)
         }
     }
+}
+
+public struct Face: Codable, Equatable, Sendable {
+    public var face: FaceName?
+    public var id: String?
+    public var name: String
+    public var show: Expr?
+    public var state: LaneState?
+
+    public init(face: FaceName? = nil, id: String? = nil, name: String, show: Expr? = nil, state: LaneState? = nil) {
+        self.face = face
+        self.id = id
+        self.name = name
+        self.show = show
+        self.state = state
+    }
+}
+
+public struct FaceName: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let kook = Self(rawValue: "kook")
+    public static let owo = Self(rawValue: "owo")
+    public static let zap = Self(rawValue: "zap")
+    public static let tin = Self(rawValue: "tin")
+    public static let bit = Self(rawValue: "bit")
+    public static let dj = Self(rawValue: "dj")
+    public static let moss = Self(rawValue: "moss")
+    public static let cat = Self(rawValue: "cat")
+    public static let all: [Self] = [.kook, .owo, .zap, .tin, .bit, .dj, .moss, .cat]
 }
 
 public struct Fallback: Codable, Equatable, Sendable {
@@ -1709,6 +1745,18 @@ public struct Keyboard: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let url = Self(rawValue: "url")
     public static let number = Self(rawValue: "number")
     public static let all: [Self] = [.`default`, .url, .number]
+}
+
+public struct Keyrow: Codable, Equatable, Sendable {
+    public var action: String
+    public var id: String?
+    public var show: Expr?
+
+    public init(action: String, id: String? = nil, show: Expr? = nil) {
+        self.action = action
+        self.id = id
+        self.show = show
+    }
 }
 
 public struct Label: Codable, Equatable, Sendable {

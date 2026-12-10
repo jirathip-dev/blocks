@@ -1,9 +1,11 @@
 import type { Answer, Block, Op } from "../gen/types.ts";
 import { behave } from "../behave.ts";
+import { find } from "../core/eval.ts";
+import { render } from "../render/block.ts";
 import { apply } from "../core/apply.ts";
 import { type Blk, blks, isBlk } from "../core/tree.ts";
 import { linkable } from "../render/act.ts";
-import { obj, type Post, posted, type Store } from "../render/ctx.ts";
+import { type Ctx, obj, type Post, posted, type Store } from "../render/ctx.ts";
 import { type Drawn, stream } from "../stream.ts";
 import { plain, type Theme } from "../theme.ts";
 import { type AppBlocks, host } from "./host.ts";
@@ -32,6 +34,13 @@ const held = (data: HTMLElement, screen: Block): Drawn | undefined => {
   const { epoch, rev } = data.dataset;
   return epoch !== undefined && /^\d+$/.test(rev ?? "") ? { epoch, rev: Number(rev), screen } : undefined;
 };
+
+const live = (root: HTMLElement, model: Block, c: Ctx) =>
+  root.querySelectorAll<HTMLElement>("[data-block=keyrow][data-id]").forEach((e) => {
+    const b = find(obj(model), e.dataset["id"] ?? "");
+    const d = b && render(b, c);
+    if (d) e.replaceWith(d);
+  });
 
 type Wearer = ReturnType<typeof wearer>;
 
@@ -113,6 +122,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     } else if (!worn(x["sheet"], store, wear) && typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
   };
   const page = host({ theme, store, apps: o.blocks }, { screen: () => screen, act, tap });
+  live(root, model, page.ctx());
   const p = page.patch(root, () => model);
   behave(root, () => model);
   const take = (ops: Op[]) => {

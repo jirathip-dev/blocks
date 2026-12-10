@@ -216,6 +216,17 @@ test("mount's look code is the app's own look, worn until the owner picks a sche
   shell.close();
 });
 
+test("the older look name console, by name or in a code, wears the terminal look when the app offers it", () => {
+  for (const look of ["console", "10lspy~BAMvLyAAEAFbAV0.console"]) {
+    const root = fresh();
+    kept.delete("b:look");
+    const schemes = { terminal: { light: { ...defaultPair.light, label: "Terminal light" }, dark: { ...defaultPair.dark, label: "Terminal dark" }, style: { type: "mono" } } };
+    const shell = mount({ root, layout, url, schemes, look });
+    strictEqual(document.documentElement.dataset.look, "terminal", look);
+    shell.close();
+  }
+});
+
 const fire = (e, type, ev = {}) => e.listeners.filter(([t]) => t === type).forEach(([, f]) => f({ preventDefault() {}, ...ev }));
 const editable = () => {
   const saved = [];

@@ -1,0 +1,55 @@
+:root{--face-idle:5440ms;--face-working:880ms;--face-done:2420ms;--face-needs:1680ms;--face-fail:3600ms}
+.face{--face:var(--fg);display:inline-grid;place-items:center;min-width:var(--hit);min-height:var(--hit);padding:0 var(--s1);box-sizing:border-box;border:1px solid var(--face);border-radius:var(--radius);color:var(--face);font:700 var(--fs-meta)/1 var(--font-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre}
+.face>i{grid-area:1/1;font-style:normal;opacity:0}.face>i:first-child{opacity:1}
+.face[data-face=kook]{--face:var(--a)}.face[data-face=owo]{--face:var(--p)}.face[data-face=zap]{--face:var(--c)}.face[data-face=tin]{--face:var(--fg)}.face[data-face=bit]{--face:var(--link)}.face[data-face=dj]{--face:var(--l)}.face[data-face=moss]{--face:var(--g)}.face[data-face=cat]{--face:color-mix(in srgb,var(--link),var(--p))}
+.face[data-state=needs]{border-color:var(--a)}.face[data-state=fail]{border-color:var(--r);color:color-mix(in srgb,var(--face),var(--mute))}
+.face[data-state=idle]>i:nth-child(1){animation:face-idle0 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(2){animation:face-idle1 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(3){animation:face-idle2 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(4){animation:face-idle3 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(5){animation:face-idle4 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(6){animation:face-idle5 var(--face-idle) step-end infinite}
+.face[data-state=working]>i:nth-child(1){animation:face-working0 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(2){animation:face-working1 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(3){animation:face-working2 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(4){animation:face-working3 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(5){animation:face-working4 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(6){animation:face-working5 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(7){animation:face-working6 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(8){animation:face-working7 var(--face-working) step-end infinite}
+.face[data-state=done]>i:nth-child(1){animation:face-done0 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(2){animation:face-done1 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(3){animation:face-done2 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(4){animation:face-done3 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(5){animation:face-done4 var(--face-done) step-end infinite}
+.face[data-state=needs]>i:nth-child(1){animation:face-needs0 var(--face-needs) step-end infinite}
+.face[data-state=needs]>i:nth-child(2){animation:face-needs1 var(--face-needs) step-end infinite}
+.face[data-state=needs]>i:nth-child(3){animation:face-needs2 var(--face-needs) step-end infinite}
+.face[data-state=needs]>i:nth-child(4){animation:face-needs3 var(--face-needs) step-end infinite}
+.face[data-state=fail]>i:nth-child(1){animation:face-fail0 var(--face-fail) step-end infinite}
+.face[data-state=fail]>i:nth-child(2){animation:face-fail1 var(--face-fail) step-end infinite}
+@keyframes face-idle0{40.44%{opacity:0}}
+@keyframes face-idle1{40.44%{opacity:1}42.65%{opacity:0}}
+@keyframes face-idle2{42.65%{opacity:1}59.19%{opacity:0}}
+@keyframes face-idle3{59.19%{opacity:1}61.4%{opacity:0}}
+@keyframes face-idle4{61.4%{opacity:1}87.13%{opacity:0}}
+@keyframes face-idle5{87.13%{opacity:1}}
+@keyframes face-working0{12.5%{opacity:0}}
+@keyframes face-working1{12.5%{opacity:1}25%{opacity:0}}
+@keyframes face-working2{25%{opacity:1}37.5%{opacity:0}}
+@keyframes face-working3{37.5%{opacity:1}50%{opacity:0}}
+@keyframes face-working4{50%{opacity:1}62.5%{opacity:0}}
+@keyframes face-working5{62.5%{opacity:1}75%{opacity:0}}
+@keyframes face-working6{75%{opacity:1}87.5%{opacity:0}}
+@keyframes face-working7{87.5%{opacity:1}}
+@keyframes face-done0{20.66%{opacity:0}}
+@keyframes face-done1{20.66%{opacity:1}31.4%{opacity:0}}
+@keyframes face-done2{31.4%{opacity:1}52.07%{opacity:0}}
+@keyframes face-done3{52.07%{opacity:1}62.81%{opacity:0}}
+@keyframes face-done4{62.81%{opacity:1}}
+@keyframes face-needs0{25%{opacity:0}}
+@keyframes face-needs1{25%{opacity:1}50%{opacity:0}}
+@keyframes face-needs2{50%{opacity:1}75%{opacity:0}}
+@keyframes face-needs3{75%{opacity:1}}
+@keyframes face-fail0{50%{opacity:0}}
+@keyframes face-fail1{50%{opacity:1}}

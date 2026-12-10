@@ -2339,6 +2339,17 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/face.json",
+    "screen": {
+      "face": "kook",
+      "id": "caret",
+      "name": "caret",
+      "type": "face"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/form.json",
     "screen": {
       "action": "sign-up",
@@ -3118,6 +3129,16 @@
         "zoom": 3
       },
       "type": "island"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/keyrow.json",
+    "screen": {
+      "action": "key",
+      "id": "keys",
+      "type": "keyrow"
     }
   },
   {
@@ -14975,6 +14996,23 @@
           ],
           "title": "Agent: build",
           "type": "terminal"
+        },
+        {
+          "face": "kook",
+          "fallback": {
+            "title": "caret"
+          },
+          "id": "caret",
+          "name": "caret",
+          "type": "face"
+        },
+        {
+          "action": "key",
+          "fallback": {
+            "title": "keyrow"
+          },
+          "id": "keys",
+          "type": "keyrow"
         }
       ],
       "fallback": {

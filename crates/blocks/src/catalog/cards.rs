@@ -454,6 +454,14 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "history", ty: "TermRow[]", need: false, names: &["TermRow"], sends: false },
         Slot { name: "input", ty: "string", need: false, names: &[], sends: false },
     ] },
+    Card { kind: "face", about: "An ASCII face as an avatar", fields: &[
+        Slot { name: "name", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "face", ty: "FaceName", need: false, names: &["FaceName"], sends: false },
+        Slot { name: "state", ty: "LaneState", need: false, names: &["LaneState"], sends: false },
+    ] },
+    Card { kind: "keyrow", about: "Terminal keys over the on-screen keyboard", fields: &[
+        Slot { name: "action", ty: "string", need: true, names: &[], sends: true },
+    ] },
 ];
 
 #[rustfmt::skip]
@@ -474,6 +482,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Confirm", input: "", line: "{title: string, destructive?: bool, message?: string, ok?: string}", names: &[] },
     Part { name: "DateField", input: "date", line: "{type: \"date\", name: string, doc?: string, error?: string, label?: string, max?: string, min?: string, today?: bool, value?: string, was?: string}", names: &[] },
     Part { name: "DiffStatus", input: "", line: "\"modified\"|\"added\"|\"deleted\"|\"renamed\"|\"binary\"", names: &[] },
+    Part { name: "FaceName", input: "", line: "\"kook\"|\"owo\"|\"zap\"|\"tin\"|\"bit\"|\"dj\"|\"moss\"|\"cat\"", names: &[] },
     Part { name: "FieldValue", input: "", line: "string | number | bool", names: &[] },
     Part { name: "Figure", input: "", line: "{act?: string, avatar?: string, coat?: string, grow?: string, icon?: string, issue?: number, load?: string, moment?: string, state?: Tone, tool?: string}", names: &["Tone"] },
     Part { name: "FileLink", input: "", line: "{name: string, src: string}", names: &[] },

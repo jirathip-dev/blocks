@@ -50,9 +50,11 @@ var hooks = {
   plot: { variant: null, parts: ["title"] },
   glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
   gauge: { variant: null, parts: ["title", "value"] },
-  terminal: { variant: null, parts: ["title"] }
+  terminal: { variant: null, parts: ["title"] },
+  face: { variant: null, parts: [] },
+  keyrow: { variant: null, parts: [] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
 var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
@@ -700,6 +702,8 @@ var plot = (fields) => ({ type: "plot", ...fields });
 var glance = (fields) => ({ type: "glance", ...fields });
 var gauge = (fields) => ({ type: "gauge", ...fields });
 var terminal = (fields) => ({ type: "terminal", ...fields });
+var face = (fields) => ({ type: "face", ...fields });
+var keyrow = (fields) => ({ type: "keyrow", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -948,6 +952,59 @@ var ext = (name) => {
 };
 var initial = (name) => [...name.trim()][0] ?? "";
 
+// src/core/kind/face.ts
+var kook = { name: "kook", left: "(", right: ")", eye: "\xB0", mouth: "v" };
+var masks = [
+  kook,
+  { name: "owo", left: "|", right: "|", eye: "o", mouth: "w" },
+  { name: "zap", left: "<", right: ">", eye: "0", mouth: "_" },
+  { name: "tin", left: "/", right: "\\", eye: "o", mouth: "-" },
+  { name: "bit", left: "[", right: "]", eye: "o", mouth: "_" },
+  { name: "dj", left: "d", right: "b", eye: "\xB7", mouth: "_" },
+  { name: "moss", left: "{", right: "}", eye: "\u2022", mouth: "." },
+  { name: "cat", left: "=", right: "=", eye: "o", mouth: "." }
+];
+var faceStates = ["idle", "working", "done", "needs", "fail"];
+var fnv = (seed) => {
+  let h = 2166136261;
+  for (const b of new TextEncoder().encode(seed)) h = Math.imul(h ^ b, 16777619) >>> 0;
+  return h;
+};
+var mask = (name, seed) => masks.find((m) => m.name === name) ?? masks[fnv(seed) % masks.length] ?? kook;
+var faceName = (face2, seed) => mask(face2, seed).name;
+var faceState = (state) => state === "merged" ? "done" : faceStates.find((s) => s === state) ?? "idle";
+function faceFrames(face2, seed, state) {
+  const m = mask(face2, seed);
+  const at2 = (eye, mouth, left = m.left, right = m.right) => `${left}${eye}${mouth}${eye}${right}`;
+  switch (state) {
+    case "working":
+      return ["-", "\\", "|", "/", "-", "\\", "|", "/"].map((s, i) => at2(i < 4 ? m.eye : "\xB0", s));
+    case "done":
+      return [at2("^", m.mouth), at2("^", "v", "\\", "/"), at2("^", m.mouth), at2("^", "v", "\\", "/"), at2("^", m.mouth)];
+    case "needs":
+      return [at2("O", "o", "!"), at2("O", "o", m.left, "!"), at2("O", "o"), at2("O", "o", "!")];
+    case "fail":
+      return [at2("x", m.mouth), at2("x", ".")];
+    case "idle":
+      return [at2(m.eye, m.mouth), at2("-", m.mouth), at2(m.eye, m.mouth), at2("-", m.mouth), at2(m.eye, m.mouth), at2(".", m.mouth)];
+  }
+}
+
+// src/core/kind/keyrow.ts
+var keyrowKeys = [
+  ["esc", "esc"],
+  ["tab", "tab"],
+  ["ctrl", "ctrl"],
+  ["\u2190", "left"],
+  ["\u2191", "up"],
+  ["\u2193", "down"],
+  ["\u2192", "right"],
+  ["/", "/"],
+  ["|", "|"],
+  ["~", "~"],
+  ["-", "-"]
+];
+
 // src/core/icon.ts
 var points2 = (p) => p.map((xy) => xy.join(",")).join(" ");
 function lineIcon(name) {
@@ -973,6 +1030,7 @@ var kinds = {
   "diagram": "Diagram",
   "diff": "Diff",
   "editor": "Editor",
+  "face": "Face",
   "form": "Form",
   "gauge": "Gauge",
   "glance": "Glance",
@@ -981,6 +1039,7 @@ var kinds = {
   "images": "Images",
   "import": "Import",
   "island": "Island",
+  "keyrow": "Keyrow",
   "lines": "Lines",
   "list": "List",
   "media": "Media",
@@ -1212,7 +1271,9 @@ var defs = {
             "plot",
             "glance",
             "gauge",
-            "terminal"
+            "terminal",
+            "face",
+            "keyrow"
           ]
         },
         "type": "string"
@@ -1909,6 +1970,32 @@ var defs = {
         "properties": {
           "type": {
             "const": "terminal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Face",
+        "properties": {
+          "type": {
+            "const": "face",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Keyrow",
+        "properties": {
+          "type": {
+            "const": "keyrow",
             "type": "string"
           }
         },
@@ -3498,6 +3585,74 @@ var defs = {
       },
       {
         "$ref": "#/$defs/Lit"
+      }
+    ]
+  },
+  "Face": {
+    "additionalProperties": true,
+    "properties": {
+      "face": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FaceName"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LaneState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "FaceName": {
+    "anyOf": [
+      {
+        "enum": [
+          "kook",
+          "owo",
+          "zap",
+          "tin",
+          "bit",
+          "dj",
+          "moss",
+          "cat"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
       }
     ]
   },
@@ -5097,6 +5252,34 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "Keyrow": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
   },
   "Label": {
     "properties": {
@@ -11126,6 +11309,11 @@ export {
   expect,
   expr,
   ext,
+  face,
+  faceFrames,
+  faceName,
+  faceState,
+  faceStates,
   figured,
   fill2 as fill,
   finishes,
@@ -11148,6 +11336,8 @@ export {
   import_,
   initial,
   island,
+  keyrow,
+  keyrowKeys,
   lineIcon,
   lines,
   linkable,

@@ -263,7 +263,9 @@
               "plot",
               "glance",
               "gauge",
-              "terminal"
+              "terminal",
+              "face",
+              "keyrow"
             ]
           },
           "type": "string"
@@ -972,6 +974,32 @@
           "properties": {
             "type": {
               "const": "terminal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Face",
+          "properties": {
+            "type": {
+              "const": "face",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Keyrow",
+          "properties": {
+            "type": {
+              "const": "keyrow",
               "type": "string"
             }
           },
@@ -2646,6 +2674,75 @@
         }
       ],
       "description": "The behaviour language: a tree sent like any field, `{\"get\":\"email\"}` or a bare value."
+    },
+    "Face": {
+      "additionalProperties": true,
+      "description": "An ASCII face as an avatar: `face` picks one of eight (else `name` does), and `state` plays its loop.",
+      "properties": {
+        "face": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaceName"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LaneState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "FaceName": {
+      "anyOf": [
+        {
+          "enum": [
+            "kook",
+            "owo",
+            "zap",
+            "tin",
+            "bit",
+            "dj",
+            "moss",
+            "cat"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Fallback": {
       "description": "What a client with no view for a block's `type` draws: a plain row.",
@@ -4533,6 +4630,35 @@
           "type": "string"
         }
       ]
+    },
+    "Keyrow": {
+      "additionalProperties": true,
+      "description": "Terminal keys over the on-screen keyboard: esc, tab, ctrl, the arrows, / | ~ and -; `ctrl` latches for the next key, and each tap sends `action` with `values.key`, the key's name, and `values.ctrl`.",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
     },
     "Label": {
       "description": "A short text and its tone: a badge, or a toned subtitle.",

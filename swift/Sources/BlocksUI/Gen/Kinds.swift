@@ -37,6 +37,7 @@ extension Block {
         case .boxplot(let b): Source(tap: b.tap)
         case .heat(let b): Source(tap: b.tap)
         case .glance(let b): Source(tap: b.tap)
+        case .keyrow(let b): Source(action: b.action)
         default: Source()
         }
     }
@@ -81,11 +82,12 @@ extension Block {
         case .glance(let b): [b.title]
         case .gauge(let b): [b.title]
         case .terminal(let b): [b.title]
+        case .face(let b): [b.name]
         default: []
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -104,6 +106,7 @@ internal struct KindView: View {
         case .config(let block): ConfigBlock(block: block)
         case .diagram(let block): DiagramBlock(block: block)
         case .diff(let block): DiffBlock(block: block)
+        case .face(let block): FaceBlock(block: block)
         case .form(let block): FormBlock(block: block)
         case .gauge(let block): GaugeBlock(block: block)
         case .glance(let block): GlanceBlock(block: block)
@@ -111,6 +114,7 @@ internal struct KindView: View {
         case .hero(let block): HeroBlock(block: block)
         case .images(let block): ImagesBlock(block: block)
         case .island(let block): IslandBlock(block: block)
+        case .keyrow(let block): KeyrowBlock(block: block)
         case .lines(let block): LinesBlock(block: block)
         case .list(let block): ListBlock(block: block)
         case .message(let block): MessageBlock(block: block)

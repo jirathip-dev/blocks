@@ -274,6 +274,61 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .ed textarea{display:block;box-sizing:border-box;width:100%;min-height:320px;margin:0;padding:0 var(--s3);font:inherit;color:var(--fg);background:none;border:0;border-radius:var(--radius);resize:vertical}
 .ed.on{cursor:auto;border-color:var(--l)}
 .ed.on .ede{margin-left:var(--s3)}
+:scope{--face-idle:5440ms;--face-working:880ms;--face-done:2420ms;--face-needs:1680ms;--face-fail:3600ms}
+.face{--face:var(--fg);display:inline-grid;place-items:center;min-width:var(--hit);min-height:var(--hit);padding:0 var(--s1);box-sizing:border-box;border:1px solid var(--face);border-radius:var(--radius);color:var(--face);font:700 var(--fs-meta)/1 var(--font-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre}
+.face>i{grid-area:1/1;font-style:normal;opacity:0}.face>i:first-child{opacity:1}
+.face[data-face=kook]{--face:var(--a)}.face[data-face=owo]{--face:var(--p)}.face[data-face=zap]{--face:var(--c)}.face[data-face=tin]{--face:var(--fg)}.face[data-face=bit]{--face:var(--link)}.face[data-face=dj]{--face:var(--l)}.face[data-face=moss]{--face:var(--g)}.face[data-face=cat]{--face:color-mix(in srgb,var(--link),var(--p))}
+.face[data-state=needs]{border-color:var(--a)}.face[data-state=fail]{border-color:var(--r);color:color-mix(in srgb,var(--face),var(--mute))}
+.face[data-state=idle]>i:nth-child(1){animation:face-idle0 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(2){animation:face-idle1 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(3){animation:face-idle2 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(4){animation:face-idle3 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(5){animation:face-idle4 var(--face-idle) step-end infinite}
+.face[data-state=idle]>i:nth-child(6){animation:face-idle5 var(--face-idle) step-end infinite}
+.face[data-state=working]>i:nth-child(1){animation:face-working0 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(2){animation:face-working1 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(3){animation:face-working2 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(4){animation:face-working3 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(5){animation:face-working4 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(6){animation:face-working5 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(7){animation:face-working6 var(--face-working) step-end infinite}
+.face[data-state=working]>i:nth-child(8){animation:face-working7 var(--face-working) step-end infinite}
+.face[data-state=done]>i:nth-child(1){animation:face-done0 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(2){animation:face-done1 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(3){animation:face-done2 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(4){animation:face-done3 var(--face-done) step-end infinite}
+.face[data-state=done]>i:nth-child(5){animation:face-done4 var(--face-done) step-end infinite}
+.face[data-state=needs]>i:nth-child(1){animation:face-needs0 var(--face-needs) step-end infinite}
+.face[data-state=needs]>i:nth-child(2){animation:face-needs1 var(--face-needs) step-end infinite}
+.face[data-state=needs]>i:nth-child(3){animation:face-needs2 var(--face-needs) step-end infinite}
+.face[data-state=needs]>i:nth-child(4){animation:face-needs3 var(--face-needs) step-end infinite}
+.face[data-state=fail]>i:nth-child(1){animation:face-fail0 var(--face-fail) step-end infinite}
+.face[data-state=fail]>i:nth-child(2){animation:face-fail1 var(--face-fail) step-end infinite}
+@keyframes face-idle0{40.44%{opacity:0}}
+@keyframes face-idle1{40.44%{opacity:1}42.65%{opacity:0}}
+@keyframes face-idle2{42.65%{opacity:1}59.19%{opacity:0}}
+@keyframes face-idle3{59.19%{opacity:1}61.4%{opacity:0}}
+@keyframes face-idle4{61.4%{opacity:1}87.13%{opacity:0}}
+@keyframes face-idle5{87.13%{opacity:1}}
+@keyframes face-working0{12.5%{opacity:0}}
+@keyframes face-working1{12.5%{opacity:1}25%{opacity:0}}
+@keyframes face-working2{25%{opacity:1}37.5%{opacity:0}}
+@keyframes face-working3{37.5%{opacity:1}50%{opacity:0}}
+@keyframes face-working4{50%{opacity:1}62.5%{opacity:0}}
+@keyframes face-working5{62.5%{opacity:1}75%{opacity:0}}
+@keyframes face-working6{75%{opacity:1}87.5%{opacity:0}}
+@keyframes face-working7{87.5%{opacity:1}}
+@keyframes face-done0{20.66%{opacity:0}}
+@keyframes face-done1{20.66%{opacity:1}31.4%{opacity:0}}
+@keyframes face-done2{31.4%{opacity:1}52.07%{opacity:0}}
+@keyframes face-done3{52.07%{opacity:1}62.81%{opacity:0}}
+@keyframes face-done4{62.81%{opacity:1}}
+@keyframes face-needs0{25%{opacity:0}}
+@keyframes face-needs1{25%{opacity:1}50%{opacity:0}}
+@keyframes face-needs2{50%{opacity:1}75%{opacity:0}}
+@keyframes face-needs3{75%{opacity:1}}
+@keyframes face-fail0{50%{opacity:0}}
+@keyframes face-fail1{50%{opacity:1}}
 .dtf{position:relative;display:flex;flex:2;min-width:0}
 .dtv{flex:1;font-size:var(--fs-input);color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s1) var(--s2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .dtv.none{color:var(--mute)}
@@ -627,6 +682,11 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .imf>.bar>button,.imh>a.btn,.imz a.btn{margin:0}
 .fus.spin::before{content:"";display:inline-block;width:var(--fs);height:var(--fs);margin-inline-end:var(--s1);vertical-align:middle;border:var(--ring) solid var(--line);border-top-color:var(--l);border-radius:100%}
 .imr.chg select{outline:var(--ring) solid var(--l)}
+.keys{display:flex;gap:var(--s1);padding:var(--s1);background:var(--bg);border-top:1px solid var(--edge)}
+.keys>.key{flex:1 1 0;min-width:0;min-height:var(--hit);padding:0;display:inline-flex;align-items:center;justify-content:center;font:var(--fs)/1 var(--font-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);cursor:pointer}
+.keys>.key:nth-child(-n+3){flex-grow:1.5;font-size:var(--fs-meta)}
+.keys>.key[aria-pressed=true]{background:var(--l);border-color:var(--l);color:var(--bg);font-weight:700}
+@media (min-width:600px){.keys{display:none}}
 .lq{container-type:inline-size;margin:var(--s2) 0 0}
 .lqh,.lqr,.lqt{display:grid;grid-template-columns:var(--lq-cols);gap:var(--s2);align-items:center}
 .lqh{padding:0 0 var(--s1);color:var(--mute);font-size:var(--fs-meta);border-bottom:1px solid var(--line)}
@@ -1467,4 +1527,45 @@ dialog.md.dlg.b-cmd{inset:0;width:100%;height:100%;max-height:none;transform:non
 .form:not(.say),.secret,.run{padding:var(--s2);margin:var(--seam) 0}
 .as-surface{background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
 :is(.card,.st,.form,.choice,.secret,.run) :is(.card,.st,.form,.choice,.secret,.run){margin:0;padding:0;border:0;background:none}
+:scope{--term-blink:1060ms;--term-idle:2400ms;--term-working:700ms;--term-done:1200ms;--term-needs:840ms;--term-fail:1800ms;--term-track:.04em}
+html[data-look=terminal] .tabh{position:relative;border:1px solid var(--edge);padding:var(--s2) var(--s3)}
+html[data-look=terminal] .tabh::before,html[data-look=terminal] .tabh::after{position:absolute;line-height:1;color:var(--a);background:var(--bg)}
+html[data-look=terminal] .tabh::before{content:"┌";top:calc(var(--fs) / -2);left:calc(var(--s1) * -1)}
+html[data-look=terminal] .tabh::after{content:"┘";bottom:calc(var(--fs) / -2);right:calc(var(--s1) * -1)}
+html[data-look=terminal] .tabh>.tw::before{content:"> ";color:var(--a)}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh{display:flex;align-items:center;color:var(--a);font-size:var(--fs-meta);letter-spacing:var(--term-track);margin:var(--s3) 0 var(--s2)}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh::before{content:"┌─ ";white-space:pre}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh.as-header-label::before{content:"┌─ // "!important}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh::after{content:"";flex:1;min-width:var(--s3);align-self:flex-end;height:calc(var(--s2) - 1px);margin-left:var(--s2);border:solid var(--edge);border-width:1px 1px 0 0}
+html[data-look=terminal] .txc{background:var(--a);opacity:1;animation:b-caret var(--term-blink) step-end infinite}
+html[data-look=terminal] .term:not(:focus-within) .txc:not([data-shape]){background:var(--a);box-shadow:none}
+html[data-look=terminal] .cmp .cr::before{content:"$";align-self:center;color:var(--a);font-weight:700}
+html[data-look=terminal] .rsg{--term:var(--term-idle);width:auto;min-width:var(--ctl);font-weight:700;white-space:pre}
+html[data-look=terminal] .rsg:is(.idle,.working,.done,.merged,.needs,.fail)>.gl{display:none}
+html[data-look=terminal] .rsg::before,html[data-look=terminal] .rsg::after{grid-area:1/1;animation:term-a var(--term) step-end infinite}
+html[data-look=terminal] .rsg::after{opacity:0;animation-name:term-b}
+html[data-look=terminal] .rsg.idle::before{animation-name:term-ia}html[data-look=terminal] .rsg.idle::after{animation-name:term-ib}
+html[data-look=terminal] .rsg.idle{--term:var(--term-idle);color:var(--mute)}html[data-look=terminal] .rsg.idle::before{content:"-.-"}html[data-look=terminal] .rsg.idle::after{content:"-_-"}
+html[data-look=terminal] .rsg.working{--term:var(--term-working);color:var(--g)}html[data-look=terminal] .rsg.working::before{content:"~o="}html[data-look=terminal] .rsg.working::after{content:"=o~"}
+html[data-look=terminal] .rsg.done{--term:var(--term-done);color:var(--g)}html[data-look=terminal] .rsg.done::before{content:"\\o/"}html[data-look=terminal] .rsg.done::after{content:"|o|"}
+html[data-look=terminal] .rsg.merged{--term:var(--term-done);color:var(--g)}html[data-look=terminal] .rsg.merged::before{content:"\\o/"}html[data-look=terminal] .rsg.merged::after{content:"|o|"}
+html[data-look=terminal] .rsg.needs{--term:var(--term-needs);color:var(--a)}html[data-look=terminal] .rsg.needs::before{content:"(!)"}html[data-look=terminal] .rsg.needs::after{content:"[!]"}
+html[data-look=terminal] .rsg.fail{--term:var(--term-fail);color:var(--r)}html[data-look=terminal] .rsg.fail::before{content:"x_x"}html[data-look=terminal] .rsg.fail::after{content:"x.x"}
+html[data-look=terminal] .row:nth-child(5n+2) .rsg::before,html[data-look=terminal] .row:nth-child(5n+2) .rsg::after{animation-delay:calc(var(--term) * -.37)}
+html[data-look=terminal] .row:nth-child(5n+3) .rsg::before,html[data-look=terminal] .row:nth-child(5n+3) .rsg::after{animation-delay:calc(var(--term) * -.73)}
+html[data-look=terminal] .row:nth-child(5n+4) .rsg::before,html[data-look=terminal] .row:nth-child(5n+4) .rsg::after{animation-delay:calc(var(--term) * -.19)}
+html[data-look=terminal] .row:nth-child(5n+5) .rsg::before,html[data-look=terminal] .row:nth-child(5n+5) .rsg::after{animation-delay:calc(var(--term) * -.58)}
+@keyframes term-a{50%{opacity:0}}@keyframes term-b{50%{opacity:1}}@keyframes term-ia{83.33%{opacity:0}}@keyframes term-ib{83.33%{opacity:1}}
+html[data-look=terminal] .mav.ini[data-face]{display:inline-grid;place-items:center;width:auto;min-width:var(--ctl);padding:0 var(--s1);font-size:0;text-transform:none;background:none;border:1px solid currentColor}
+html[data-look=terminal] .mav.ini[data-face]::before,html[data-look=terminal] .mav.ini[data-face]::after{grid-area:1/1;font-size:var(--fs-meta);white-space:pre;animation:term-ia var(--term-idle) step-end infinite}
+html[data-look=terminal] .mav.ini[data-face]::after{opacity:0;animation-name:term-ib}
+html[data-look=terminal] .mav.ini[data-face=kook]{color:var(--a)}html[data-look=terminal] .mav.ini[data-face=kook]::before{content:"(°v°)"}html[data-look=terminal] .mav.ini[data-face=kook]::after{content:"(-v-)"}
+html[data-look=terminal] .mav.ini[data-face=owo]{color:var(--p)}html[data-look=terminal] .mav.ini[data-face=owo]::before{content:"|owo|"}html[data-look=terminal] .mav.ini[data-face=owo]::after{content:"|-w-|"}
+html[data-look=terminal] .mav.ini[data-face=zap]{color:var(--c)}html[data-look=terminal] .mav.ini[data-face=zap]::before{content:"<0_0>"}html[data-look=terminal] .mav.ini[data-face=zap]::after{content:"<-_->"}
+html[data-look=terminal] .mav.ini[data-face=tin]{color:var(--fg)}html[data-look=terminal] .mav.ini[data-face=tin]::before{content:"/o-o\\"}html[data-look=terminal] .mav.ini[data-face=tin]::after{content:"/---\\"}
+html[data-look=terminal] .mav.ini[data-face=bit]{color:var(--link)}html[data-look=terminal] .mav.ini[data-face=bit]::before{content:"[o_o]"}html[data-look=terminal] .mav.ini[data-face=bit]::after{content:"[-_-]"}
+html[data-look=terminal] .mav.ini[data-face=dj]{color:var(--l)}html[data-look=terminal] .mav.ini[data-face=dj]::before{content:"d·_·b"}html[data-look=terminal] .mav.ini[data-face=dj]::after{content:"d-_-b"}
+html[data-look=terminal] .mav.ini[data-face=moss]{color:var(--g)}html[data-look=terminal] .mav.ini[data-face=moss]::before{content:"{•.•}"}html[data-look=terminal] .mav.ini[data-face=moss]::after{content:"{-.-}"}
+html[data-look=terminal] .mav.ini[data-face=cat]{color:color-mix(in srgb,var(--link),var(--p))}html[data-look=terminal] .mav.ini[data-face=cat]::before{content:"=o.o="}html[data-look=terminal] .mav.ini[data-face=cat]::after{content:"=-.-="}
+@media (prefers-reduced-motion:reduce){html[data-look=terminal] .rsg::before,html[data-look=terminal] .rsg::after,html[data-look=terminal] .mav.ini[data-face]::before,html[data-look=terminal] .mav.ini[data-face]::after{animation:none}}
 }}

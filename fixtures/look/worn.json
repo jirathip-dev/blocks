@@ -39,6 +39,7 @@
     "diagram": [],
     "diff": [],
     "editor": [],
+    "face": [],
     "form": [
       "button",
       "surface"
@@ -65,6 +66,9 @@
     ],
     "island": [
       "title-label"
+    ],
+    "keyrow": [
+      "button"
     ],
     "lines": [
       "button"

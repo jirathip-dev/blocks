@@ -1,0 +1,5 @@
+.keys{display:flex;gap:var(--s1);padding:var(--s1);background:var(--bg);border-top:1px solid var(--edge)}
+.keys>.key{flex:1 1 0;min-width:0;min-height:var(--hit);padding:0;display:inline-flex;align-items:center;justify-content:center;font:var(--fs)/1 var(--font-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);cursor:pointer}
+.keys>.key:nth-child(-n+3){flex-grow:1.5;font-size:var(--fs-meta)}
+.keys>.key[aria-pressed=true]{background:var(--l);border-color:var(--l);color:var(--bg);font-weight:700}
+@media (min-width:600px){.keys{display:none}}

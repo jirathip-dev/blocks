@@ -6,7 +6,7 @@ use serde_json::Value;
 pub const NAMES: [(&str, &str); 5] = [
     ("default", "Default"),
     ("paper", "Paper"),
-    ("console", "Console"),
+    ("terminal", "Terminal"),
     ("playful", "Playful"),
     ("clean", "Clean"),
 ];

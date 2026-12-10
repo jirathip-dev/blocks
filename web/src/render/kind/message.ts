@@ -1,4 +1,5 @@
 import { clock, secs } from "../../core/clock.ts";
+import { faceName } from "../../core/kind/face.ts";
 import { ext, initial, roleWord } from "../../core/kind/message.ts";
 import type { Activity, Attachment, Message } from "../../gen/types.ts";
 import { acts, linkable, sends, urlOf } from "../act.ts";
@@ -6,9 +7,15 @@ import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h, href } from "../dom.ts";
 
+function initials(name: string): HTMLElement {
+  const i = h("span", "mav ini", initial(name));
+  i.dataset["face"] = faceName(null, name);
+  return i;
+}
+
 function avatar(b: Message): HTMLElement | null {
   if (b.role === "system") return null;
-  const a = b.avatar != null && linkable(b.avatar) ? Object.assign(el("img", "mav b-message__avatar"), { src: b.avatar, alt: "" }) : h("span", "mav ini", initial(b.name));
+  const a = b.avatar != null && linkable(b.avatar) ? Object.assign(el("img", "mav b-message__avatar"), { src: b.avatar, alt: "" }) : initials(b.name);
   a.setAttribute("aria-hidden", "true");
   return a;
 }

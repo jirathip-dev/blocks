@@ -3,11 +3,11 @@ use std::collections::BTreeMap;
 use blocks::site::fragment;
 use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, Composer, ComposerChip,
-    DateField, Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize,
-    Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part,
-    PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
-    SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, ToggleField,
-    Tone, Toned, UploadField, Web,
+    DateField, Diagram, Diff, Editor, Face, FaceName, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
+    Island, IslandSize, Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node,
+    Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField,
+    Section, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField,
+    Tile, ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -21,7 +21,7 @@ const GROUPS: [(&str, &[&str]); 4] = [
     (
         "Words and pictures",
         &[
-            "text", "prose", "message", "tool", "hero", "nav", "sidebar", "media", "images", "pages", "diagram",
+            "text", "prose", "message", "face", "tool", "hero", "nav", "sidebar", "media", "images", "pages", "diagram",
         ],
     ),
     (
@@ -34,10 +34,26 @@ const GROUPS: [(&str, &[&str]); 4] = [
     (
         "Input",
         &[
-            "button", "choice", "form", "lines", "composer", "run", "toast", "import",
+            "button", "choice", "form", "lines", "composer", "keyrow", "run", "toast", "import",
         ],
     ),
 ];
+
+fn faces() -> Vec<Block> {
+    let face = |id: &str, name: &str, face: FaceName, state: LaneState| {
+        b!(Face(Face::new(name).id(id).face(face).state(state)))
+    };
+    vec![
+        face("face-kook", "kook", FaceName::Kook, LaneState::Idle),
+        face("face-owo", "owo", FaceName::Owo, LaneState::Working),
+        face("face-zap", "zap", FaceName::Zap, LaneState::Done),
+        face("face-tin", "tin", FaceName::Tin, LaneState::Needs),
+        face("face-bit", "bit", FaceName::Bit, LaneState::Fail),
+        face("face-dj", "dj", FaceName::Dj, LaneState::Idle),
+        face("face-moss", "moss", FaceName::Moss, LaneState::Working),
+        face("face-cat", "cat", FaceName::Cat, LaneState::Done),
+    ]
+}
 
 fn place(x: f64, y: f64) -> Vec<Number> {
     [x, y].into_iter().filter_map(Number::from_f64).collect()
@@ -114,6 +130,8 @@ pub fn about(kind: &str) -> &'static str {
         "web" => "A web view of a fixed height.",
         "scene" => "Workers at work, each in its state.",
         "island" => "An app's own component, its props in and events out.",
+        "face" => "An ASCII face as an avatar: one of eight, each in its own colour, with a loop for idle, working, done, needs you and failed.",
+        "keyrow" => "Terminal keys over a phone's keyboard: esc, tab, ctrl, the arrows, / | ~ and -; ctrl latches for the next key. It hides on a wide screen.",
         "terminal" => "A live terminal: rows of coloured text and a cursor in, keys, text and resizes out.",
         "table" => "Typed columns: sort, filter, totals, row select and export; rows on a phone.",
         "toast" => "A short line after an action, in a tone, with an optional undo.",
@@ -606,6 +624,8 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("glance"),
         picked("gauge"),
         picked("terminal"),
+        faces(),
+        picked("keyrow"),
         vec![paperwork()],
     ]
     .concat();

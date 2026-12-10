@@ -8,7 +8,7 @@ use blocks::theme::{
 const FIVE: [(&str, &str); 5] = [
     ("default", "101yx6"),
     ("paper", "11hioq~BQAA.paper"),
-    ("console", "10lspy~BAMvLyAAEAFbAV0.console"),
+    ("terminal", "10lspy~BAMvLyAAEAJbIAIgXQ.terminal"),
     ("playful", "108bd0.playful"),
     ("clean", "1dcscw0~DAAADwAAEgAAHgAA.clean"),
 ];

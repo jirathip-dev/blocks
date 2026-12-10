@@ -19,6 +19,7 @@ internal struct TerminalBlock: View {
     private static let shown = 24
     private static let cell = Token.fs * 1266 / 2048
     private static let line = Token.s4
+    private static let blink = [530, 530]
 
     internal var body: some View {
         let typing = (desk ?? own).typing(block.id ?? block.title)
@@ -106,7 +107,9 @@ internal struct TerminalBlock: View {
                 ink.frame(width: Self.cell, height: Token.ring).offset(x: x, y: y + Self.line - Token.ring)
             default:
                 Group {
-                    if focused {
+                    if look.terminal {
+                        Looped(holds: Self.blink) { look.palette.amber.opacity($0 == 0 ? 1 : 0) }
+                    } else if focused {
                         Rectangle().fill(ink)
                     } else {
                         Rectangle().strokeBorder(look.palette.foreground, lineWidth: 1)

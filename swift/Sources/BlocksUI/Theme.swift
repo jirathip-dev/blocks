@@ -78,6 +78,8 @@ public struct Look: Sendable {
     public var still: Bool
     public var tiles: Tiles?
     public var family: String?
+    /// The look's name, as a web page's `data-look` names it: `terminal` (or its older name `console`) draws box headers, a blinking cursor, ASCII status glyphs and a face for an avatar.
+    public var name: String?
 
     public init(palette: Palette = .defaultDark, style: Style = .bundled, still: Bool = false, tiles: Tiles? = .default) {
         self.palette = palette

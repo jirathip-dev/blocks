@@ -10,7 +10,13 @@ internal struct ScreenBlock: View {
     internal var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                if shown { Text(block.title ?? "").ui(block.large == false ? 17 : 30, .bold, look) }
+                if shown {
+                    HStack(spacing: 0) {
+                        if look.terminal { Text("> ").foregroundStyle(look.palette.amber) }
+                        Text(block.title ?? "")
+                    }
+                    .ui(block.large == false ? 17 : 30, .bold, look)
+                }
                 Spacer(minLength: 4)
                 ForEach(Array((block.actions ?? []).enumerated()), id: \.offset) { _, item in
                     ToolbarItemView(item: item)
@@ -21,6 +27,7 @@ internal struct ScreenBlock: View {
                 }
                 if let done = block.done { DoneButton(done: done) }
             }
+            .modifier(BoxTitle())
             stack
         }
         .modifier(Grounded())

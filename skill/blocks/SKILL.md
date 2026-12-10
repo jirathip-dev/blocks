@@ -47,6 +47,8 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`glance`](kinds/glance.md): What an island and a widget show of one thing: a head every form draws from, and each form's own part.
 - [`gauge`](kinds/gauge.md): One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.
 - [`terminal`](kinds/terminal.md): A live terminal: a grid of styled rows its source keeps, a cursor, and what is typed sent as one action.
+- [`face`](kinds/face.md): An ASCII face as an avatar: `face` picks one of eight (else `name` does), and `state` plays its loop.
+- [`keyrow`](kinds/keyrow.md): Terminal keys over the on-screen keyboard: esc, tab, ctrl, the arrows, / | ~ and -; `ctrl` latches for the next key, and each tap sends `action` with `values.key`, the key's name, and `values.ctrl`.
 
 ## More
 
