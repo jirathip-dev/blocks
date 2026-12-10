@@ -35,7 +35,7 @@ export function sheet(closed: () => void) {
 
 /// The confirm dialog: `ask(c)` shows `c`'s title and message and resolves with the button pressed.
 export function confirmer() {
-  const box = el("div", "b-confirm");
+  const box = el("div", "b-confirm as-surface");
   box.hidden = true;
   const ask = (c: Blk): Promise<boolean> =>
     new Promise((done) => {
