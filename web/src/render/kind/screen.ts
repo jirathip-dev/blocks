@@ -3,8 +3,9 @@ import type { Act, Screen } from "../../gen/types.ts";
 import { offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, labelled } from "../dom.ts";
+import { btn, el, h, labelled } from "../dom.ts";
 import { menu } from "../menu.ts";
+import { ticked } from "../text.ts";
 
 export function screen(b: Screen, c: Ctx): HTMLElement {
   const s = el("div", "scr");
@@ -19,8 +20,16 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
     return offable(x, a);
   };
   if (b.back) head.append(button({ label: `‹ ${b.back}`, action: "back" }, "b-back"));
+  if (b.mark) head.append(h("span", "sbm", b.mark));
+  for (const t of b.trail ?? []) {
+    const sl = h("span", "sbs", "/");
+    sl.setAttribute("aria-hidden", "true");
+    head.append(h("span", "sbc", t), sl);
+  }
   head.append(title);
+  if (b.aside) head.append(h("span", "sba", b.aside));
   for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { part: "as-button-label" }) : [labelled(button(a, "b-screen__actions"))]));
+  if (b.status) head.append(h("span", `sbl ${b.status.tone ?? ""}`.trim(), el("i", "sbd"), ticked(b.status.text)));
   const bar = b.title || b.back || b.actions?.length ? [head] : [];
   const split = columns(b);
   if (split) {

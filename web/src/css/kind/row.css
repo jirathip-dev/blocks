@@ -3,6 +3,7 @@
 .row.link .rt{color:var(--link);text-decoration:underline}
 .row.in1{padding-left:var(--s4)}.row.in2{padding-left:calc(2 * var(--s4))}.row.in3{padding-left:calc(3 * var(--s4))}
 .row.sticky{position:sticky;top:0;z-index:1;background:var(--bg)}
+.row[aria-current=page]{background:var(--edge)}
 .rm{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2)}
 .rt{min-width:0;max-width:100%}
 .rk{flex:none;color:var(--mute);white-space:nowrap}.rk+.rt{flex:1 1 0}

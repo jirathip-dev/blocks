@@ -2,10 +2,10 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 use blocks::theme::{Mode, Pinned, Scale, Style};
-use blocks::Block;
-use blocks_desktop::{Kit, Look, Stage};
+use blocks::{Block, Screen, Text};
+use blocks_desktop::{Kit, Look, Stage, BOLD_FAMILY};
 use egui::epaint::text::Glyph;
-use egui::{Color32, FontData, FontDefinitions, FontId, RawInput, Shape};
+use egui::{Color32, FontData, FontDefinitions, FontFamily, FontId, RawInput, Shape};
 
 fn ratio(g: &Glyph) -> f32 {
     g.font_face_ascent / g.font_face_height
@@ -177,4 +177,36 @@ fn the_pinned_themes_radius_and_card_finish_draw_cards_buttons_chips_and_inputs(
     }
     assert_eq!(rounded(look(0.0)), vec![]);
     assert_eq!(rounded(Look::default()), vec![]);
+}
+
+#[test]
+fn a_bold_text_draws_in_the_apps_bold_family_when_it_has_one() {
+    let bold = Block::Text(Box::new(Text::new().id("t").text("Hello").weight("bold")));
+    let mut stage = Stage::default();
+    stage.set(Some(&Block::Screen(Box::new(
+        Screen::new().id("host").blocks(vec![bold]),
+    ))));
+    let ctx = egui::Context::default();
+    let mut fonts = FontDefinitions::default();
+    let regular = fonts
+        .families
+        .get(&FontFamily::Proportional)
+        .cloned()
+        .unwrap_or_default();
+    fonts.families.insert(FontFamily::Name(BOLD_FAMILY.into()), regular);
+    ctx.set_fonts(fonts);
+    let kit = Kit::default();
+    let mut shapes = vec![];
+    for _ in 0..2 {
+        let mut out = ctx.run_ui(RawInput::default(), |ui| {
+            let _ = stage.show(ui, &kit, 0.0);
+        });
+        out.textures_delta.clear();
+        shapes = out.shapes;
+    }
+    let family = FontFamily::Name(BOLD_FAMILY.into());
+    let drawn = shapes.iter().any(|c| {
+        matches!(&c.shape, Shape::Text(t) if t.galley.job.sections.iter().any(|x| x.format.font_id.family == family))
+    });
+    assert!(drawn, "a bold text did not use the {BOLD_FAMILY} family");
 }

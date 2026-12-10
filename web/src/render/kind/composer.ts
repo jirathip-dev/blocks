@@ -48,6 +48,13 @@ function attached(d: Draft, draw: () => void): HTMLElement {
   return th;
 }
 
+function iconed(s: HTMLElement, icon: string | null | undefined): HTMLElement {
+  if (!icon) return s;
+  const glyph = h("span", "pki", icon);
+  glyph.setAttribute("aria-hidden", "true");
+  return h("span", "pkc", glyph, s);
+}
+
 export function composer(b: Composer, c: Ctx): HTMLElement {
   const key = `draft:${c.screen}:${String(b.id)}:text`;
   const act = (k: string) => b.acts?.[k] ?? "";
@@ -198,7 +205,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
       if (!cur) s.append(new Option(n, "", true, true));
       for (const o of ch.all) s.append(new Option(o, o, o === cur, o === cur));
       s.onchange = () => (act("model") ? post(act("model"), { [n]: s.value }, s) : ((d.picks[n] = s.value), draw()));
-      picks.append(s);
+      picks.append(iconed(s, ch.icon));
     }
     for (const k of Array.from(f.children)) if (k !== row) k.remove();
     if (row.parentNode !== f) f.append(row);

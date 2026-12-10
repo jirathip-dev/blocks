@@ -41,21 +41,29 @@ fn draw(b: &Stat, ui: &mut Ui, cx: &mut Cx<'_>) {
     if tiles.is_empty() {
         ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
     }
+    let look = cx.look;
     ui.horizontal_wrapped(|ui| {
         for t in &tiles {
-            ui.vertical(|ui| tile(t, ui, cx));
+            egui::Frame::new()
+                .fill(look.card(ui))
+                .stroke(Stroke::new(1.0, look.line(ui)))
+                .corner_radius(look.radius())
+                .inner_margin(egui::Margin::symmetric(12, 8))
+                .show(ui, |ui| {
+                    ui.vertical(|ui| tile(t, ui, cx));
+                });
         }
     });
 }
 
 fn tile(t: &Tile<'_>, ui: &mut Ui, cx: &Cx<'_>) {
     let look = cx.look;
+    if let Some(l) = t.label {
+        bidi::label(ui, RichText::new(l).small().color(look.mute(ui)));
+    }
     let value = t.value.map(|v| shown(v, cx.values(), cx.now)).unwrap_or_default();
     let unit = t.unit.map(|u| format!(" {u}")).unwrap_or_default();
-    bidi::label(ui, RichText::new(format!("{value}{unit}")).strong().size(20.0).color(look.tone(ui, t.tone)));
-    if let Some(l) = t.label {
-        bidi::label(ui, RichText::new(l).color(look.mute(ui)));
-    }
+    bidi::label(ui, RichText::new(format!("{value}{unit}")).strong().size(18.0).color(look.tone(ui, t.tone)));
     let points: Vec<f64> = t.spark.iter().filter_map(Number::as_f64).collect();
     if points.len() < 2 {
         return;

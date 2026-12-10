@@ -4,7 +4,10 @@ use std::f32::consts::{FRAC_PI_2, FRAC_PI_4};
 
 use blocks::{Composer, ComposerLook, Fields, Queued};
 use egui::emath::Numeric;
-use egui::{vec2, Button, Key, Label, Response, RichText, Stroke, TextStyle, TextWrapMode, Ui};
+use egui::{
+    vec2, Align, Button, Color32, CornerRadius, Frame, Key, Label, Layout, Margin, Response, RichText, Stroke,
+    TextStyle, TextWrapMode, Ui,
+};
 use serde_json::Value;
 
 use crate::act;
@@ -12,6 +15,7 @@ use crate::bidi;
 use crate::cx::{Cx, Draw};
 use crate::look::{MARK, TAP};
 use crate::menu;
+use crate::picture::{Crop, Fit, Frame as PicFrame, Have, Size};
 use crate::text::{clock, unix};
 
 pub(super) const DRAW: Option<Draw<Composer>> = Some(draw);
@@ -32,18 +36,39 @@ fn draw(b: &Composer, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.working.is_none() {
         d.stopping = false;
     }
-    if b.working.is_some() {
-        working(b, &mut d, ui, cx);
-    }
-    for q in b.queued.as_deref().unwrap_or_default() {
-        queued(b, q, &mut d, ui, cx);
-    }
     if b.look == Some(ComposerLook::Pill) {
-        chips(b, &mut d, ui, cx);
+        if b.working.is_some() {
+            working(b, &mut d, ui, cx);
+        }
+        for q in b.queued.as_deref().unwrap_or_default() {
+            queued(b, q, &mut d, ui, cx);
+        }
+        pill_chips(b, &mut d, ui, cx);
         pill(b, &mut d, ui, cx);
     } else {
-        row(b, &mut d, ui, cx);
-        chips(b, &mut d, ui, cx);
+        let look = cx.look;
+        let r = if look.radius() == CornerRadius::ZERO {
+            CornerRadius::ZERO
+        } else {
+            CornerRadius::same(14)
+        };
+        Frame::new()
+            .fill(look.well(ui))
+            .stroke(Stroke::new(1.0, look.edge(ui)))
+            .corner_radius(r)
+            .inner_margin(Margin::symmetric(16, 12))
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                if b.working.is_some() {
+                    working(b, &mut d, ui, cx);
+                }
+                for q in b.queued.as_deref().unwrap_or_default() {
+                    queued(b, q, &mut d, ui, cx);
+                }
+                let keyed = input_area(b, &mut d, ui, cx);
+                ui.add_space(6.0);
+                toolbar(b, &mut d, keyed, ui, cx);
+            });
     }
     ui.data_mut(|m| m.insert_temp(id, d));
 }
@@ -126,43 +151,103 @@ fn queued(b: &Composer, q: &Queued, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>)
         let room = ui.available_width() - wide(ui, &["send now", "edit", "remove"]);
         clipped(ui, room, RichText::new(&q.text).small().color(fg));
         let picked = Fields::from_iter([("q".into(), Value::from(n))]);
-        if let Some(a) = now.filter(|a| press(ui, cx, &format!("{a}:{n}"), Some(a), "send now", cx.on)) {
-            post(b, cx, a, picked.clone());
+        if let Some(s) = now.filter(|s| press(ui, cx, &format!("steer:{n}"), Some(s), "send now", cx.on)) {
+            post(b, cx, s, picked.clone());
         }
         if press(ui, cx, &format!("edit:{n}"), None, "edit", cx.on) {
-            (d.text, d.edit) = (q.text.clone(), Some(n));
+            d.text.clone_from(&q.text);
+            d.edit = Some(n);
         }
-        if let Some(a) = rm.filter(|a| press(ui, cx, &format!("{a}:{n}"), Some(a), RichText::new("remove").color(bad), cx.on)) {
-            post(b, cx, a, picked);
+        if let Some(u) = rm.filter(|u| press(ui, cx, &format!("unqueue:{n}"), Some(u), RichText::new("remove").color(bad), cx.on)) {
+            post(b, cx, u, picked);
         }
     });
 }
 
-fn row(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let queue = act(b, "queue").filter(|_| b.working.is_some() || d.edit.is_some());
-    let label = match (d.edit, queue) {
-        (Some(_), _) => "save",
-        (None, Some(_)) => "queue",
-        (None, None) => b.label.as_deref().unwrap_or("send"),
-    };
-    let action = queue.unwrap_or(&b.action);
-    ui.horizontal(|ui| {
-        let attach = act(b, "attach");
-        if let Some(a) = attach.filter(|a| press(ui, cx, "attach", Some(a), "+", cx.on)) {
-            post(b, cx, a, Fields::new());
-        }
-        let hint = bidi::text(ui, b.placeholder.as_deref().unwrap_or_default());
-        let width = ui.available_width() - wide(ui, &[label]);
-        let r = bidi::area(ui, &mut d.text, cx.on, |e| e.hint_text(hint).desired_rows(1).desired_width(width));
-        if let Some(me) = cx.me {
-            cx.rec.field(me, r.rect, cx.on);
-        }
-        let keyed = r.has_focus() && ui.input(|i| i.modifiers.command && i.key_pressed(Key::Enter));
-        let go = Button::new(bidi::text(ui, label));
-        if (act::press(ui, cx, Some(action), go) || keyed) && !d.text.trim().is_empty() {
-            send(b, d, cx, action, queue.is_some());
-        }
+fn input_area(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
+    let hint = bidi::text(ui, b.placeholder.as_deref().unwrap_or_default());
+    let width = ui.available_width();
+    let r = bidi::area(ui, &mut d.text, cx.on, |e| {
+        e.frame(Frame::NONE).hint_text(hint).desired_rows(2).desired_width(width)
     });
+    if let Some(me) = cx.me {
+        cx.rec.field(me, r.rect, cx.on);
+    }
+    r.has_focus() && ui.input(|i| i.modifiers.command && i.key_pressed(Key::Enter))
+}
+
+fn toolbar(b: &Composer, d: &mut Draft, keyed: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let queue = act(b, "queue").filter(|_| b.working.is_some() || d.edit.is_some());
+    let action = queue.unwrap_or(&b.action);
+    let has_text = !d.text.trim().is_empty();
+    let mut fired = keyed;
+    ui.horizontal(|ui| {
+        attach(b, ui, cx);
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            if send_button(b, d, queue, action, has_text, ui, cx) {
+                fired = true;
+            }
+            chips(b, d, ui, cx);
+        });
+    });
+    if fired && has_text {
+        send(b, d, cx, action, queue.is_some());
+    }
+}
+
+fn send_button(
+    b: &Composer,
+    d: &Draft,
+    queue: Option<&str>,
+    action: &str,
+    has_text: bool,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> bool {
+    let look = cx.look;
+    let custom = match (d.edit, queue) {
+        (Some(_), _) => Some("save"),
+        (None, Some(_)) => Some("queue"),
+        (None, None) => b.label.as_deref(),
+    };
+    let pill_r = if look.radius() == CornerRadius::ZERO {
+        CornerRadius::ZERO
+    } else {
+        CornerRadius::same(17)
+    };
+    let go = if let Some(lbl) = custom {
+        let fill = if has_text { look.link(ui) } else { look.hover(ui) };
+        let fg = if has_text { Color32::WHITE } else { look.mute(ui) };
+        Button::new(bidi::text(ui, RichText::new(lbl).small().color(fg)))
+            .fill(fill)
+            .stroke(Stroke::NONE)
+            .corner_radius(pill_r)
+    } else {
+        let (fill, fg) = if has_text {
+            (look.link(ui), Color32::WHITE)
+        } else {
+            (look.hover(ui), look.mute(ui))
+        };
+        Button::new(RichText::new("↑").strong().color(fg))
+            .fill(fill)
+            .stroke(Stroke::NONE)
+            .corner_radius(pill_r)
+            .min_size(vec2(34.0, 34.0))
+    };
+    act::press(ui, cx, Some(action), go)
+}
+
+fn attach(b: &Composer, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let Some(a) = act(b, "attach") else { return };
+    let look = cx.look;
+    let k = key(cx, "attach");
+    let btn = Button::new(RichText::new("📎").color(look.mute(ui)))
+        .fill(Color32::TRANSPARENT)
+        .stroke(Stroke::NONE)
+        .min_size(vec2(28.0, 28.0));
+    if act::press_as(ui, cx, k.as_deref(), cx.on && cx.act_on(Some(a)), Some(a), btn) {
+        post(b, cx, a, Fields::new());
+    }
 }
 
 fn send(b: &Composer, d: &mut Draft, cx: &mut Cx<'_>, action: &str, queued: bool) {
@@ -260,7 +345,7 @@ fn plus(b: &Composer, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
-fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn pill_chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
     let all = b.chips.as_deref().unwrap_or_default();
     if all.is_empty() {
         return;
@@ -272,7 +357,12 @@ fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
         let each = ((ui.available_width() - gaps) / n).floor().max(0.0);
         for c in all {
             let cur = d.picks.get(&c.name).map(String::as_str).or(c.cur.as_deref());
-            let shown = cur.map_or_else(|| c.name.clone(), |o| format!("{} {o}", c.name));
+            let base = cur.map_or_else(|| c.name.clone(), |o| format!("{} {o}", c.name));
+            let shown = c
+                .icon
+                .as_deref()
+                .and_then(act::glyph)
+                .map_or(base.clone(), |i| format!("{i}  {base}"));
             let chip = Button::new(bidi::text(ui, shown)).min_size(vec2(each, 0.0));
             let on = cx.act_on(model);
             let picked = menu::options(ui, cx, &c.name, chip, on, &c.all, cur).1;
@@ -285,4 +375,64 @@ fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
         }
     });
+}
+
+fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    let all = b.chips.as_deref().unwrap_or_default();
+    let model = act(b, "model");
+    let pic = PicFrame {
+        size: Size::Exact(vec2(15.0, 15.0)),
+        fit: Fit::Thumb,
+        crop: Crop::Contain,
+    };
+    for (i, c) in all.iter().enumerate().rev() {
+        let cur = d.picks.get(&c.name).map(String::as_str).or(c.cur.as_deref());
+        let value = cur.unwrap_or(&c.name);
+        let color = if i == 0 { look.fg(ui) } else { look.mute(ui) };
+        let chip = chip_button(ui, cx, c.icon.as_deref(), value, color, &pic);
+        let on = cx.act_on(model);
+        if c.all.is_empty() {
+            if let Some(a) = model {
+                let k = key(cx, &c.name);
+                if act::press_as(ui, cx, k.as_deref(), cx.on && on, Some(a), chip) {
+                    post(b, cx, a, Fields::from_iter([("open".into(), Value::from(c.name.clone()))]));
+                }
+            }
+            continue;
+        }
+        let picked = menu::options(ui, cx, &c.name, chip, on, &c.all, cur).1;
+        let Some(next) = picked.filter(|p| Some(*p) != cur) else { continue };
+        match model {
+            Some(a) => post(b, cx, a, Fields::from_iter([(c.name.clone(), Value::from(next))])),
+            None => {
+                d.picks.insert(c.name.clone(), next.into());
+            }
+        }
+    }
+}
+
+fn chip_button(
+    ui: &Ui,
+    cx: &Cx<'_>,
+    icon: Option<&str>,
+    value: &str,
+    color: Color32,
+    pic: &PicFrame,
+) -> Button<'static> {
+    if let Some(src) = icon.filter(|s| crate::art::is_picture_src(s)) {
+        if let Have::Ready(t) = cx.have(ui, src, pic) {
+        let text = bidi::text(ui, RichText::new(value.to_owned()).color(color));
+            return Button::new((pic.image(t, vec2(15.0, 15.0)), text))
+                .fill(Color32::TRANSPARENT)
+                .stroke(Stroke::NONE);
+        }
+    }
+    let shown = icon
+        .filter(|s| !crate::art::is_picture_src(s))
+        .and_then(act::glyph)
+        .map_or_else(|| value.to_owned(), |g| format!("{g}  {value}"));
+    Button::new(bidi::text(ui, RichText::new(shown).color(color)))
+        .fill(Color32::TRANSPARENT)
+        .stroke(Stroke::NONE)
 }

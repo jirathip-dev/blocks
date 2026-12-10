@@ -2,8 +2,8 @@ use blocks::{Act, Tone};
 use egui::accesskit::{Role, Toggled};
 use egui::emath::TSTransform;
 use egui::{
-    pos2, vec2, Align, AtomExt, Button, LayerId, Layout, Order, Popup, PopupCloseBehavior, Rect, RectAlign, Response,
-    RichText, ScrollArea, Shape, Stroke, Ui,
+    pos2, vec2, Align, AtomExt, Button, Color32, LayerId, Layout, Order, Popup, PopupCloseBehavior, Rect, RectAlign,
+    Response, RichText, ScrollArea, Shape, Stroke, Ui,
 };
 
 use crate::act;
@@ -15,6 +15,9 @@ use crate::look::{MARK, TAP};
 pub(crate) const MORE: &str = "…";
 const GAP: f32 = 4.0;
 const TALL: f32 = 0.6;
+const ITEM_H: f32 = 28.0;
+const CHECK_W: f32 = 18.0;
+const CHECK_K: f32 = 4.5;
 const ABOVE: [RectAlign; 2] = [RectAlign::TOP_START, RectAlign::BOTTOM_START];
 const BELOW: [RectAlign; 4] = [
     RectAlign::BOTTOM_END,
@@ -32,21 +35,50 @@ struct Entry<'a> {
 }
 
 pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
-    match a.menu.as_deref().filter(|m| !m.is_empty()) {
-        Some(list) => {
-            let b = Button::new(bidi::text(ui, &a.label));
+    match a.menu.as_deref() {
+        Some(list) if !list.is_empty() => {
+            let b = icon_label_button(ui, cx, a);
             acts(ui, cx, &a.label, b, None, list);
         }
-        None => act::act(ui, cx, a),
+        Some([]) if a.icon.as_deref().and_then(act::glyph).is_some() => {
+            let action = act::sends(a);
+            let key = action.unwrap_or(&a.label);
+            let on = cx.act_on(action);
+            let b = icon_label_button(ui, cx, a);
+            if act::press_as(ui, cx, Some(key), on, action, b) {
+                act::run(ui, cx, a);
+            }
+        }
+        _ => act::act(ui, cx, a),
     }
 }
 
-fn more(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act]) {
+fn icon_label_button<'a>(ui: &Ui, cx: &Cx<'_>, a: &'a Act) -> Button<'a> {
+    match a.icon.as_deref().and_then(act::glyph) {
+        Some(glyph) => {
+            let text = RichText::new(format!("{glyph}  {}", a.label)).color(cx.look.mute(ui));
+            Button::new(bidi::text(ui, text))
+                .fill(Color32::TRANSPARENT)
+                .stroke(Stroke::NONE)
+        }
+        None => Button::new(bidi::text(ui, &a.label)),
+    }
+}
+
+fn more(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], show: bool) {
     if list.is_empty() {
         return;
     }
     let said = format!("{} {title}", cx.art.word("more").unwrap_or("More"));
-    let b = Button::new(bidi::text(ui, MORE));
+    let ink = if show {
+        cx.look.mute(ui)
+    } else {
+        egui::Color32::TRANSPARENT
+    };
+    let text = RichText::new(MORE).color(ink);
+    let b = Button::new(bidi::text(ui, text))
+        .fill(egui::Color32::TRANSPARENT)
+        .stroke(egui::Stroke::NONE);
     acts(ui, cx, "menu", b, Some(&said), list);
 }
 
@@ -54,10 +86,24 @@ pub(crate) fn beside(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], ad
     if list.is_empty() {
         return add(ui, cx);
     }
-    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-        more(ui, cx, title, list);
-        ui.with_layout(Layout::top_down(Align::Min), |ui| add(ui, cx));
+    let id = ui.scope_id().with("row-hover");
+    let was_hovered: bool = ui.data(|d| d.get_temp(id)).unwrap_or(false);
+    let inner = ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+        more(ui, cx, title, list, was_hovered);
+        ui.with_layout(Layout::top_down(Align::Min), |ui| add(ui, cx)).response
     });
+    let hovered = ui.rect_contains_pointer(inner.response.rect);
+    if hovered != was_hovered {
+        ui.data_mut(|d| d.insert_temp(id, hovered));
+        ui.ctx().request_repaint();
+    }
+    let mut picked: Option<&Act> = None;
+    inner.inner.context_menu(|ui| {
+        picked = list_entries(ui, cx, "ctx", list);
+    });
+    if let Some(a) = picked {
+        act::run(ui, cx, a);
+    }
 }
 
 pub(crate) fn acts(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said: Option<&str>, list: &[Act]) {
@@ -105,29 +151,7 @@ fn acts_at(
     if let Some(s) = said {
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(s));
     }
-    let picked = popup(ui, cx, &r, at, |ui, cx| {
-        let (mut picked, mut plain, mut ruled) = (None, false, false);
-        for a in list {
-            let bad = a.tone == Some(Tone::Bad);
-            if bad && plain && !ruled {
-                ui.separator();
-                ruled = true;
-            }
-            plain |= !bad;
-            let action = act::sends(a);
-            let e = Entry {
-                label: &a.label,
-                action,
-                bad,
-                checked: None,
-                on: cx.act_on(action),
-            };
-            if entry(ui, cx, name, &e) {
-                picked = Some(a);
-            }
-        }
-        picked
-    });
+    let picked = popup(ui, cx, &r, at, |ui, cx| list_entries(ui, cx, name, list));
     if let Some(a) = picked.flatten() {
         act::run(ui, cx, a);
     }
@@ -179,17 +203,25 @@ fn popup<R>(
     add: impl FnOnce(&mut Ui, &mut Cx<'_>) -> R,
 ) -> Option<R> {
     let screen = ui.ctx().content_rect();
-    let wide = (screen.width() - 2.0 * cx.look.margin()).clamp(0.0, TAP * 8.0);
+    let wide = (screen.width() - 2.0 * cx.look.margin()).clamp(0.0, TAP * 7.0);
     Popup::menu(r)
         .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
         .align(at.first().copied().unwrap_or(RectAlign::BOTTOM_END))
         .align_alternatives(at)
         .gap(GAP)
         .show(|ui| {
-            ui.set_min_width(wide.min(TAP * 4.0));
+            ui.set_min_width(wide.min(180.0));
             ui.set_max_width(wide);
+            ui.spacing_mut().item_spacing = vec2(6.0, 2.0);
+            ui.spacing_mut().button_padding = vec2(8.0, 4.0);
             let tall = screen.height() * TALL;
-            ScrollArea::vertical().max_height(tall).show(ui, |ui| add(ui, cx)).inner
+            ScrollArea::vertical()
+                .max_height(tall)
+                .show(ui, |ui| {
+                    ui.with_layout(Layout::top_down_justified(Align::Min), |ui| add(ui, cx))
+                        .inner
+                })
+                .inner
         })
         .map(|r| r.inner)
 }
@@ -201,10 +233,16 @@ fn entry(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, e: &Entry<'_>) -> bool {
     }
     let label = bidi::text(ui, text);
     let b = match e.checked {
-        Some(_) => Button::new(("".atom_size(vec2(TAP / 2.0, 0.0)), label)),
+        Some(_) => Button::new(("".atom_size(vec2(CHECK_W, 0.0)), label)),
         None => Button::new(label),
     };
-    let r = ui.add_enabled(e.on, b.wrap().min_size(vec2(0.0, TAP)));
+    let r = ui.add_enabled(
+        e.on,
+        b.fill(Color32::TRANSPARENT)
+            .stroke(Stroke::NONE)
+            .wrap()
+            .min_size(vec2(0.0, ITEM_H)),
+    );
     if e.checked == Some(true) {
         check(ui, cx, r.rect);
     }
@@ -229,10 +267,40 @@ fn entry(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, e: &Entry<'_>) -> bool {
     picked
 }
 
-fn check(ui: &Ui, cx: &Cx<'_>, at: Rect) {
-    let k = TAP / 8.0;
-    let c = pos2(at.left() + ui.spacing().button_padding.x + TAP / 4.0, at.center().y);
-    let tick = vec![c + vec2(-k, 0.0), c + vec2(-k / 3.0, k * 0.7), c + vec2(k, -k * 0.7)];
+fn check(ui: &mut Ui, cx: &Cx<'_>, at: Rect) {
+    let c = pos2(
+        at.left() + ui.spacing().button_padding.x + CHECK_W / 2.0 - 2.0,
+        at.center().y,
+    );
+    let tick = vec![
+        c + vec2(-CHECK_K, 0.0),
+        c + vec2(-CHECK_K / 3.0, CHECK_K * 0.7),
+        c + vec2(CHECK_K, -CHECK_K * 0.7),
+    ];
     ui.painter()
         .add(Shape::line(tick, Stroke::new(MARK / 2.0, cx.look.fg(ui))));
+}
+
+fn list_entries<'a>(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, list: &'a [Act]) -> Option<&'a Act> {
+    let (mut picked, mut plain, mut ruled) = (None, false, false);
+    for a in list {
+        let bad = a.tone == Some(Tone::Bad);
+        if bad && plain && !ruled {
+            ui.separator();
+            ruled = true;
+        }
+        plain |= !bad;
+        let action = act::sends(a);
+        let e = Entry {
+            label: &a.label,
+            action,
+            bad,
+            checked: None,
+            on: cx.act_on(action),
+        };
+        if entry(ui, cx, name, &e) {
+            picked = Some(a);
+        }
+    }
+    picked
 }

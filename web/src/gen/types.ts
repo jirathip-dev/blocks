@@ -70,7 +70,7 @@ export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" |
 
 export type Composer = { action: string; acts?: Record<string, string> | null; add?: Act | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; look?: ComposerLook | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 
-export type ComposerChip = { all: string[]; cur?: string | null; name: string };
+export type ComposerChip = { all: string[]; cur?: string | null; icon?: string | null; name: string };
 
 export type ComposerLook = "box" | "pill";
 
@@ -324,7 +324,7 @@ export type Round = { blocks?: Block[] | null; id: string; lane?: RoundLane | nu
 
 export type RoundLane = { harness?: string | null; host?: string | null; lines?: string[] | null; model?: string | null; name?: string | null };
 
-export type Row = { accessory?: Accessory | null; badge?: Label | null; bar?: Bar | null; button?: Act | null; changed?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; title?: string | null; value?: Shown | null };
+export type Row = { accessory?: Accessory | null; badge?: Label | null; bar?: Bar | null; button?: Act | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; title?: string | null; value?: Shown | null };
 
 export type RowError = { message: string; name?: string | null; row?: string | null };
 
@@ -340,7 +340,7 @@ export type SceneRepo = { blocks: Band[]; color?: string | null; id: string; sub
 
 export type SceneRow = { blocked_by?: number | null; figure?: Figure | null; host?: string | null; id: string; needs?: number | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; value?: string | null };
 
-export type Screen = { actions?: Act[] | null; back?: string | null; badge?: number | null; blocks?: Block[] | null; done?: Submit | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; url?: string | null };
+export type Screen = { actions?: Act[] | null; aside?: string | null; back?: string | null; badge?: number | null; blocks?: Block[] | null; done?: Submit | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null };
 
 export type SearchField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; filters?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: string | null; was?: string | null };
 

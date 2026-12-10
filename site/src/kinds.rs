@@ -473,6 +473,7 @@ fn input() -> Vec<Block> {
         name: name.into(),
         cur: all.first().map(|s| (*s).to_string()),
         all: all.iter().map(|s| (*s).to_string()).collect(),
+        icon: None,
     };
     let composer = Composer::new("say")
         .id("say")

@@ -2,7 +2,7 @@ use blocks::theme::LabelRole;
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::{Block, Gesture, Section, SectionColumn};
 use egui::accesskit::Role;
-use egui::{vec2, Key, WidgetInfo, Align, Button, Id, Layout, Rect, RichText, ScrollArea, Sense, Ui};
+use egui::{vec2, Align, Button, Id, Key, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
 
 use crate::act;
@@ -27,14 +27,16 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
         let plain = look.label(LabelRole::Section, h);
         let key = h.split(' ').next().unwrap_or_default();
         let said = cx.art.word(key).map_or(plain.clone(), |w| format!("{w} · {plain}"));
+        ui.add_space(6.0);
         match open {
             None => {
-                bidi::label(ui, RichText::new(said).color(look.mute(ui)));
+                bidi::label(ui, RichText::new(said).small().color(look.mute(ui)));
             }
-            Some(open) => {
-                let mark = if open { "▾" } else { "▸" };
-                let text = RichText::new(format!("{mark} {said}")).color(look.mute(ui));
-                fold(ui, cx, text, open);
+            Some(is_open) => {
+                if fold_header(ui, cx, &said, is_open) {
+                    let values = [("open".to_string(), Value::Bool(!is_open))].into_iter().collect();
+                    act::send(cx, "fold", values);
+                }
             }
         }
     }
@@ -57,6 +59,33 @@ fn fold(ui: &mut Ui, cx: &mut Cx<'_>, text: RichText, open: bool) {
         let values = [("open".to_string(), Value::Bool(!open))].into_iter().collect();
         act::send(cx, "fold", values);
     }
+}
+
+fn fold_header(ui: &mut Ui, cx: &mut Cx<'_>, said: &str, open: bool) -> bool {
+    let look = cx.look;
+    let mark = if open { "▾" } else { "▸" };
+    let sense = if cx.on { Sense::click() } else { Sense::hover() };
+    let r = ui
+        .scope_builder(UiBuilder::new().sense(sense), |ui| {
+            ui.set_min_width(ui.available_width());
+            ui.set_min_height(20.0);
+            ui.style_mut().interaction.selectable_labels = false;
+            ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                ui.add_enabled(false, Button::new(RichText::new(mark).small().color(look.mute(ui))).frame(false));
+                ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+                    bidi::label(ui, RichText::new(said).small().color(look.mute(ui)));
+                });
+            });
+        })
+        .response;
+    cx.rec.action("fold");
+    ui.ctx()
+        .accesskit_node_builder(r.id, |n| n.set_author_id("action:fold".to_owned()));
+    if let Some(k) = cx.me {
+        cx.rec.tap(k, r.rect, cx.on);
+    }
+    cx.on && r.on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
 }
 
 fn dragged(ui: &Ui, id: &str) -> f32 {

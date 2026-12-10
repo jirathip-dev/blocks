@@ -3,12 +3,16 @@ use std::time::Duration;
 use blocks::{Activity, Attachment, Message, Role};
 use egui::accesskit;
 use egui::emath::Numeric;
-use egui::{vec2, Align2, Button, Label, RichText, Sense, TextStyle, TextWrapMode, Ui};
+use egui::{
+    vec2, Align, Align2, Button, CornerRadius, Frame, Label, Layout, Margin, RichText, Sense, Stroke, TextStyle,
+    TextWrapMode, Ui,
+};
 
-use crate::{act, bidi};
+use crate::act;
+use crate::bidi;
 use crate::cx::{Cx, Draw};
 use crate::look::{FACE, TAP};
-use crate::picture::{Crop, Fit, Frame, Have, Size};
+use crate::picture::{Crop, Fit, Frame as PictureFrame, Have, Size};
 use crate::text::{clock, unix};
 
 const ENTER: f64 = 0.16;
@@ -18,15 +22,37 @@ const SLOW: f64 = 10.0;
 pub(super) const DRAW: Option<Draw<Message>> = Some(draw);
 
 fn draw(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let system = b.role == Role::System;
-    if system {
+    if b.role == Role::System {
         ui.separator();
         ui.visuals_mut().override_text_color = Some(cx.look.mute(ui));
+        ui.vertical(|ui| {
+            if !cx.follows && !b.name.is_empty() {
+                head(b, ui, cx);
+            }
+            cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+            files(b.files.as_deref().unwrap_or_default(), ui, cx);
+        });
+        ui.separator();
+        return;
+    }
+    if b.role == Role::Owner {
+        draw_owner(b, ui, cx);
+        return;
+    }
+    if b.name.is_empty() {
+        ui.vertical(|ui| {
+            ui.set_width(ui.available_width());
+            cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+            files(b.files.as_deref().unwrap_or_default(), ui, cx);
+            if let Some(a) = &b.activity {
+                doing(&b.name, a, ui, cx);
+            }
+        });
+        ui.add_space(6.0);
+        return;
     }
     ui.horizontal_top(|ui| {
-        if !system {
-            face(b, ui, cx);
-        }
+        face(b, ui, cx);
         ui.vertical(|ui| {
             if !cx.follows {
                 head(b, ui, cx);
@@ -38,9 +64,43 @@ fn draw(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
         });
     });
-    if system {
-        ui.separator();
+    ui.add_space(4.0);
+}
+
+fn draw_owner(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    let max_w = (ui.available_width() * 0.78).max(160.0).floor();
+    let r = if look.radius() == CornerRadius::ZERO {
+        CornerRadius::ZERO
+    } else {
+        CornerRadius::same(12)
+    };
+    let said = serde_json::to_string(&b.blocks).unwrap_or_default();
+    let snug = ui.scope_id().with(("snug", said));
+    let width = ui.data(|d| d.get_temp::<f32>(snug)).map_or(max_w, |w| w.min(max_w));
+    let mut took = width;
+    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+        Frame::new()
+            .fill(look.card(ui))
+            .corner_radius(r)
+            .inner_margin(Margin::symmetric(14, 10))
+            .show(ui, |ui| {
+                ui.set_width(width);
+                let inner = ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                    if !cx.follows && !b.name.is_empty() {
+                        head(b, ui, cx);
+                    }
+                    cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+                    files(b.files.as_deref().unwrap_or_default(), ui, cx);
+                });
+                took = inner.response.rect.width().ceil() + 1.0;
+            });
+    });
+    if (took - width).abs() > 0.5 && took < max_w {
+        ui.data_mut(|d| d.insert_temp(snug, took));
+        ui.ctx().request_repaint();
     }
+    ui.add_space(6.0);
 }
 
 fn face(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
@@ -49,14 +109,11 @@ fn face(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
         return;
     }
     let look = cx.look;
-    let (fill, ink) = if b.role == Role::Owner {
-        (look.fg(ui), look.bg(ui))
-    } else {
-        (look.line(ui), look.fg(ui))
-    };
+    let (fill, ink) = (look.card(ui), look.fg(ui));
     let initial: String = b.name.chars().take(1).flat_map(char::to_uppercase).collect();
     let font = TextStyle::Body.resolve(ui.style());
-    ui.painter().rect_filled(rect, 0.0, fill);
+    ui.painter().rect_filled(rect, look.radius(), fill);
+    ui.painter().rect_stroke(rect, look.radius(), Stroke::new(1.0, look.line(ui)), egui::StrokeKind::Inside);
     ui.painter()
         .text(rect.center(), Align2::CENTER_CENTER, initial, font, ink);
 }
@@ -103,7 +160,7 @@ fn head(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
 fn files(all: &[Attachment], ui: &mut Ui, cx: &mut Cx<'_>) {
     let images = all.iter().filter(|f| f.src.is_some());
     for f in images.chain(all.iter().filter(|f| f.src.is_none())) {
-        let frame = Frame {
+        let frame = PictureFrame {
             size: Size::Tall {
                 height: 2.0 * TAP,
                 most: 4.0 * TAP,

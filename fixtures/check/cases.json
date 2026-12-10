@@ -5452,6 +5452,56 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-crumbs.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "report",
+          "label": "Report"
+        }
+      ],
+      "aside": "today",
+      "blocks": [
+        {
+          "id": "runs",
+          "rows": [
+            {
+              "id": "r-1",
+              "title": "Morning run",
+              "type": "row"
+            },
+            {
+              "current": true,
+              "id": "r-2",
+              "title": "Run 14",
+              "type": "row"
+            },
+            {
+              "id": "r-3",
+              "title": "Evening run",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "crumbs",
+      "mark": "HB",
+      "status": {
+        "text": "online",
+        "tone": "ok"
+      },
+      "title": "Run 14",
+      "trail": [
+        "Harbour",
+        "Runs"
+      ],
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-hub.json",
     "screen": {
       "blocks": [
@@ -8124,7 +8174,7 @@
       {
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/43"
+          "/blocks/44"
         ],
         "fault": "twice",
         "id": "say"
@@ -8133,7 +8183,7 @@
         "action": "say",
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/43"
+          "/blocks/44"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -8141,7 +8191,7 @@
       {
         "at": [
           "/blocks/6",
-          "/blocks/53"
+          "/blocks/54"
         ],
         "fault": "twice",
         "id": "bar"
@@ -8149,7 +8199,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/54"
+          "/blocks/55"
         ],
         "fault": "twice",
         "id": "side"
@@ -8157,7 +8207,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/61"
+          "/blocks/62"
         ],
         "fault": "twice",
         "id": "lines"
@@ -8962,6 +9012,57 @@
           "id": "bar",
           "narrow": true,
           "title": "Run 14",
+          "type": "screen"
+        },
+        {
+          "actions": [
+            {
+              "action": "report",
+              "label": "Report"
+            }
+          ],
+          "aside": "today",
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "runs",
+              "rows": [
+                {
+                  "id": "r-1",
+                  "title": "Morning run",
+                  "type": "row"
+                },
+                {
+                  "current": true,
+                  "id": "r-2",
+                  "title": "Run 14",
+                  "type": "row"
+                },
+                {
+                  "id": "r-3",
+                  "title": "Evening run",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Run 14"
+          },
+          "id": "crumbs",
+          "mark": "HB",
+          "status": {
+            "text": "online",
+            "tone": "ok"
+          },
+          "title": "Run 14",
+          "trail": [
+            "Harbour",
+            "Runs"
+          ],
           "type": "screen"
         },
         {

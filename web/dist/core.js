@@ -2962,6 +2962,12 @@ var defs = {
           "null"
         ]
       },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       }
@@ -7598,6 +7604,12 @@ var defs = {
           "null"
         ]
       },
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "figure": {
         "anyOf": [
           {
@@ -8097,6 +8109,12 @@ var defs = {
           "null"
         ]
       },
+      "aside": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "back": {
         "type": [
           "string",
@@ -8155,6 +8173,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "mark": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "narrow": {
@@ -8221,6 +8245,16 @@ var defs = {
           "null"
         ]
       },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "stream": {
         "type": [
           "string",
@@ -8240,6 +8274,15 @@ var defs = {
       "title": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "trail": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },

@@ -42,7 +42,8 @@ function chips(b: Composer, picks: Blk, pick: (n: string, v: string) => void): R
   const all = (b.chips ?? []).map(({ name: n, ...ch }) => {
     const cur = String(picks[n] ?? ch.cur ?? "");
     const opts = [...(cur ? [] : [h("option", "", { key: "", value: "" }, n)]), ...ch.all.map((o) => h("option", "", { key: o, value: o }, o))];
-    return h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e: { target: { value: string } }) => pick(n, e.target.value) }, ...opts);
+    const s = h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e: { target: { value: string } }) => pick(n, e.target.value) }, ...opts);
+    return ch.icon ? h("span", "pkc", { key: n }, h("span", "pki", { "aria-hidden": "true" }, ch.icon), s) : s;
   });
   return all.length ? h("div", "pk", null, ...all) : null;
 }

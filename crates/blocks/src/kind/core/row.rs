@@ -3,7 +3,7 @@ use crate::kind::{Accessory, Act, Bar, Block, Figure, Label, Round, RowStyle, Sh
 listed! { 4: Row(Row) = "row" }
 
 kind! {
-    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted.
     pub struct Row {
         id: Option<String>,
         key: Option<String>,
@@ -26,6 +26,7 @@ kind! {
         sticky: Option<bool>,
         rounds: Option<Vec<Round>>,
         bar: Option<Bar>,
+        current: Option<bool>,
     }
 }
 

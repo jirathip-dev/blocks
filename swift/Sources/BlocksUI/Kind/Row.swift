@@ -43,6 +43,7 @@ internal struct RowBlock: View {
                 .modifier(CommandOption(id: source.confirm == nil ? block.id : nil) { fire(source) })
             }
         }
+        .accessibilityAddTraits(block.current == true ? .isSelected : [])
         .modifier(BlockActs(menu: block.menu ?? [], swipe: block.swipe ?? []))
     }
 
@@ -85,6 +86,7 @@ internal struct RowBlock: View {
             trailing
         }
         .padding(.leading, CGFloat(block.indent ?? 0) * 18).padding(.horizontal, 12).frame(minHeight: 44)
+        .background(block.current == true ? palette.line : .clear)
         .contentShape(.rect)
         .overlay(alignment: .leading) {
             if block.changed == true {

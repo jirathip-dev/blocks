@@ -723,11 +723,13 @@ public struct Composer: Codable, Equatable, Sendable {
 public struct ComposerChip: Codable, Equatable, Sendable {
     public var all: [String]
     public var cur: String?
+    public var icon: String?
     public var name: String
 
-    public init(all: [String], cur: String? = nil, name: String) {
+    public init(all: [String], cur: String? = nil, icon: String? = nil, name: String) {
         self.all = all
         self.cur = cur
+        self.icon = icon
         self.name = name
     }
 }
@@ -3028,6 +3030,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var bar: Bar?
     public var button: Act?
     public var changed: Bool?
+    public var current: Bool?
     public var figure: Figure?
     public var handle: Bool?
     public var id: String?
@@ -3045,12 +3048,13 @@ public struct Row: Codable, Equatable, Sendable {
     public var title: String?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, title: String? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, title: String? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.badge = badge
         self.bar = bar
         self.button = button
         self.changed = changed
+        self.current = current
         self.figure = figure
         self.handle = handle
         self.id = id
@@ -3204,6 +3208,7 @@ public struct SceneRow: Codable, Equatable, Sendable {
 
 public struct Screen: Codable, Equatable, Sendable {
     public var actions: [Act]?
+    public var aside: String?
     public var back: String?
     public var badge: UInt64?
     public var blocks: [Block]?
@@ -3212,6 +3217,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var id: String?
     public var large: Bool?
     public var locale: Locale?
+    public var mark: String?
     public var narrow: Bool?
     public var pending: Pending?
     public var personas: [[String: JSONValue]]?
@@ -3220,13 +3226,16 @@ public struct Screen: Codable, Equatable, Sendable {
     public var sites: UInt64?
     public var source: String?
     public var state: [String: Lit]?
+    public var status: Label?
     public var stream: String?
     public var threads: [[String: JSONValue]]?
     public var title: String?
+    public var trail: [String]?
     public var url: String?
 
-    public init(actions: [Act]? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, url: String? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil) {
         self.actions = actions
+        self.aside = aside
         self.back = back
         self.badge = badge
         self.blocks = blocks
@@ -3235,6 +3244,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.id = id
         self.large = large
         self.locale = locale
+        self.mark = mark
         self.narrow = narrow
         self.pending = pending
         self.personas = personas
@@ -3243,9 +3253,11 @@ public struct Screen: Codable, Equatable, Sendable {
         self.sites = sites
         self.source = source
         self.state = state
+        self.status = status
         self.stream = stream
         self.threads = threads
         self.title = title
+        self.trail = trail
         self.url = url
     }
 }

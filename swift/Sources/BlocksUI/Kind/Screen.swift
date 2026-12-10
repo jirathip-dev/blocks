@@ -10,13 +10,7 @@ internal struct ScreenBlock: View {
     internal var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                if shown {
-                    HStack(spacing: 0) {
-                        if look.terminal { Text("> ").foregroundStyle(look.palette.amber) }
-                        Text(block.title ?? "")
-                    }
-                    .ui(block.large == false ? 17 : 30, .bold, look)
-                }
+                if shown { heading }
                 Spacer(minLength: 4)
                 ForEach(Array((block.actions ?? []).enumerated()), id: \.offset) { _, item in
                     ToolbarItemView(item: item)
@@ -26,12 +20,34 @@ internal struct ScreenBlock: View {
                         .buttonStyle(.plain).accessibilityLabel("Refresh")
                 }
                 if let done = block.done { DoneButton(done: done) }
+                if let status = block.status { ScreenStatus(status: status) }
             }
             .modifier(BoxTitle())
             stack
         }
         .modifier(Grounded())
         .modifier(BuildsUp())
+    }
+
+    private var heading: some View {
+        let mute = look.palette.mute
+        return HStack(alignment: .firstTextBaseline, spacing: Token.s2) {
+            if let mark = block.mark {
+                Text(mark).ui(Scale.count, .bold, look).foregroundStyle(mute).lineLimit(1)
+                    .padding(.horizontal, Scale.gap).padding(.vertical, Scale.pad)
+                    .overlay(RoundedRectangle(cornerRadius: look.radius(Scale.gap)).strokeBorder(look.palette.edge, lineWidth: 1))
+            }
+            ForEach(Array((block.trail ?? []).enumerated()), id: \.offset) { _, crumb in
+                Text(crumb).ui(Token.fs, .regular, look).foregroundStyle(mute).lineLimit(1)
+                Text("/").ui(Token.fs, .regular, look).foregroundStyle(mute).accessibilityHidden(true)
+            }
+            HStack(spacing: 0) {
+                if look.terminal { Text("> ").foregroundStyle(look.palette.amber) }
+                Text(block.title ?? "")
+            }
+            .ui(block.large == false ? 17 : 30, .bold, look).layoutPriority(1)
+            if let aside = block.aside { Text(aside).ui(Token.fs, .regular, look).foregroundStyle(mute).lineLimit(1) }
+        }
     }
 
     @ViewBuilder private var stack: some View {
@@ -65,6 +81,22 @@ internal struct ScreenBlock: View {
 
     private static func aside(_ block: Block) -> Bool {
         if case .section(let s) = block { s.side == true } else { false }
+    }
+}
+
+internal struct ScreenStatus: View {
+    @Environment(\.look) private var look
+    @Environment(\.behaved) private var behaved
+    internal let status: Blocks.Label
+
+    internal var body: some View {
+        HStack(spacing: Scale.gap) {
+            Circle().fill(look.palette.tone(status.tone?.rawValue) ?? look.palette.mute)
+                .frame(width: Token.s2, height: Token.s2)
+            RelativeValue { status.text.text(at: $0, behaved.view.values) }.ui(Token.meta, .regular, look)
+                .foregroundStyle(look.palette.mute).lineLimit(1)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

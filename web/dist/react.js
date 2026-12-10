@@ -1482,7 +1482,8 @@ function chips2(b, picks, pick2) {
   const all = (b.chips ?? []).map(({ name: n, ...ch }) => {
     const cur = String(picks[n] ?? ch.cur ?? "");
     const opts = [...cur ? [] : [h("option", "", { key: "", value: "" }, n)], ...ch.all.map((o) => h("option", "", { key: o, value: o }, o))];
-    return h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick2(n, e.target.value) }, ...opts);
+    const s = h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick2(n, e.target.value) }, ...opts);
+    return ch.icon ? h("span", "pkc", { key: n }, h("span", "pki", { "aria-hidden": "true" }, ch.icon), s) : s;
   });
   return all.length ? h("div", "pk", null, ...all) : null;
 }
@@ -4500,7 +4501,7 @@ function row2({ b, hooks: hooks4 }) {
   const badge4 = b.badge ? [" ", badge("b-row__badge", b.badge, cx)] : [];
   const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked2(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts2 = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, trail(b, cx)];
-  const id = { "data-id": b.id ?? "" };
+  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0 };
   if (last) {
     const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open2), ...press(toggle2) }, ...parts2, h("span", "rc", null, "\u203A"));
     return h("div", `rr${open2 ? " open" : ""}`, hooks4, r, open2 ? h("ol", "rds", null, ...rounds.map((d2) => round3(d2, d2 === last, cx))) : null);
@@ -4555,7 +4556,12 @@ function screen({ b, hooks: hooks4 }) {
   const button3 = (a, cls2, part3 = "") => act(a, cls2, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go2(a), part3);
   const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { part: "as-button-label" }) : button3(a, "b-screen__actions", "as-button-label"));
   const back = b.back ? button3({ label: `\u2039 ${b.back}`, action: "back" }, "b-back") : null;
-  const head4 = b.title || back || acts2.length ? h("p", "tabh", null, back, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts2) : null;
+  const mark2 = b.mark ? h("span", "sbm", null, b.mark) : null;
+  const trail2 = (b.trail ?? []).flatMap((t) => [h("span", "sbc", null, t), h("span", "sbs", { "aria-hidden": "true" }, "/")]);
+  const aside = b.aside ? h("span", "sba", null, b.aside) : null;
+  const status2 = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked2(b.status.text, cx)) : null;
+  const title = h("span", "tw b-screen__title as-screen-label", null, b.title ?? "");
+  const head4 = b.title || back || acts2.length ? h("p", "tabh", null, back, mark2, ...trail2, title, aside, ...acts2, status2) : null;
   const attrs = { ...hooks4, "data-id": String(b.id) };
   const bs = b.blocks ?? [];
   const split = columns(b);

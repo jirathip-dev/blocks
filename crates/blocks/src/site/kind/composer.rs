@@ -118,6 +118,13 @@ fn chips(w: &mut W<'_>, b: &Value, f: &str) {
     for ch in chips {
         let n = shown(ch.get("name"));
         let cur = shown(ch.get("cur"));
+        let icon = get(ch, "icon").filter(|i| !i.is_empty());
+        if let Some(i) = icon {
+            w.open("span", "pkc", &[]);
+            w.open("span", "pki", &[("aria-hidden", "true")]);
+            w.text(i);
+            w.close("span");
+        }
         w.open("select", "", &[("aria-label", &n), ("name", &n), ("form", f)]);
         if cur.is_empty() {
             w.option("", &n, true);
@@ -126,6 +133,9 @@ fn chips(w: &mut W<'_>, b: &Value, f: &str) {
             w.option(&o, &o, o == cur);
         }
         w.close("select");
+        if icon.is_some() {
+            w.close("span");
+        }
     }
     w.close("div");
 }

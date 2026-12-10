@@ -1,3 +1,4 @@
 [
-  {"type":"screen","id":"thread-1","title":"Talk","focus":true,"actions":[{"label":"Add","action":"add"},{"label":"Docs","tap":{"url":"https://x.test/d"}},{"label":"More","menu":[{"label":"Mute","action":"mute","enabled":false}]}],"blocks":[{"type":"row","id":"top","title":"Pinned","sticky":true},{"type":"text","id":"m","markdown":"see t12 and `a **b**`\n[docs](https://x.test/a) or https://x.test/b.\n```sh\nls\n```"}]}
+  {"type":"screen","id":"thread-1","title":"Talk","focus":true,"actions":[{"label":"Add","action":"add"},{"label":"Docs","tap":{"url":"https://x.test/d"}},{"label":"More","menu":[{"label":"Mute","action":"mute","enabled":false}]}],"blocks":[{"type":"row","id":"top","title":"Pinned","sticky":true},{"type":"text","id":"m","markdown":"see t12 and `a **b**`\n[docs](https://x.test/a) or https://x.test/b.\n```sh\nls\n```"}]},
+  {"type":"screen","id":"crumbs","title":"Run 14","mark":"HB","trail":["Harbour","Runs"],"aside":"today","status":{"text":"online","tone":"ok"},"actions":[{"label":"Report","action":"report"}],"blocks":[{"type":"row","id":"r-2","title":"Run 14","current":true}]}
 ]

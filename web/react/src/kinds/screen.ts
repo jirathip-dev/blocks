@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { type Act, type Block, columns, type Screen } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { act, urlOf, type V } from "../draw.ts";
+import { act, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { menu } from "../menu.ts";
 
@@ -14,7 +14,12 @@ export function screen({ b, hooks }: V<Screen>) {
   const button = (a: Act, cls: string, part = "") => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a), part);
   const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { part: "as-button-label" }) : button(a, "b-screen__actions", "as-button-label")));
   const back = b.back ? button({ label: `‹ ${b.back}`, action: "back" }, "b-back") : null;
-  const head = b.title || back || acts.length ? h("p", "tabh", null, back, h("span", "tw b-screen__title as-screen-label", null, b.title ?? ""), ...acts) : null;
+  const mark = b.mark ? h("span", "sbm", null, b.mark) : null;
+  const trail = (b.trail ?? []).flatMap((t) => [h("span", "sbc", null, t), h("span", "sbs", { "aria-hidden": "true" }, "/")]);
+  const aside = b.aside ? h("span", "sba", null, b.aside) : null;
+  const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked(b.status.text, cx)) : null;
+  const title = h("span", "tw b-screen__title as-screen-label", null, b.title ?? "");
+  const head = b.title || back || acts.length ? h("p", "tabh", null, back, mark, ...trail, title, aside, ...acts, status) : null;
   const attrs = { ...hooks, "data-id": String(b.id) };
   const bs = b.blocks ?? [];
   const split = columns(b);

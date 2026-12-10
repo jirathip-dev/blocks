@@ -35,3 +35,25 @@ test("a screen with no side section, only side sections or a focus draws one col
     deepStrictEqual(ids(e).slice(1), s.focus ? [] : ["a", "b"]);
   }
 });
+
+test("a screen's bar draws its mark, trail and aside around the title, its actions, then its status light at the end", () => {
+  const e = render(fixture("screen-crumbs"), ctx());
+  const bar = part(e, "tabh");
+  deepStrictEqual(
+    bar.children.map((x) => [x.className, x.textContent, x.getAttribute("aria-hidden")]),
+    [
+      ["sbm", "HB", null],
+      ["sbc", "Harbour", null],
+      ["sbs", "/", "true"],
+      ["sbc", "Runs", null],
+      ["sbs", "/", "true"],
+      ["tw b-screen__title as-screen-label", "Run 14", null],
+      ["sba", "today", null],
+      ["b-screen__actions", "Report", null],
+      ["sbl ok", "online", null],
+    ],
+  );
+  strictEqual(part(bar, "sbl").children[0].className, "sbd");
+  const plain = part(render({ type: "screen", id: "s", title: "S", status: { text: "idle" } }, ctx()), "tabh");
+  deepStrictEqual(plain.children.map((x) => x.className), ["tw b-screen__title as-screen-label", "sbl"]);
+});

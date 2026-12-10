@@ -205,7 +205,7 @@ wire! {
 }
 
 wire! {
-    /// A labelled action: a screen's button, a swipe, a menu item.
+    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label.
     pub struct Act {
         label: String,
         icon: Option<String>,
@@ -544,11 +544,12 @@ wire! {
 }
 
 wire! {
-    /// A composer's picker: its name, current value and choices.
+    /// A composer's picker: its name, current value and choices, and an `icon` drawn before the value.
     pub struct ComposerChip {
         name: String,
         cur: Nullable<String>,
         all: Vec<String>,
+        icon: Option<String>,
     }
 }
 

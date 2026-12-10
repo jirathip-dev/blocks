@@ -787,6 +787,57 @@
       "type": "screen"
     },
     {
+      "actions": [
+        {
+          "action": "report",
+          "label": "Report"
+        }
+      ],
+      "aside": "today",
+      "blocks": [
+        {
+          "fallback": {
+            "title": "list"
+          },
+          "id": "runs",
+          "rows": [
+            {
+              "id": "r-1",
+              "title": "Morning run",
+              "type": "row"
+            },
+            {
+              "current": true,
+              "id": "r-2",
+              "title": "Run 14",
+              "type": "row"
+            },
+            {
+              "id": "r-3",
+              "title": "Evening run",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "fallback": {
+        "title": "Run 14"
+      },
+      "id": "crumbs",
+      "mark": "HB",
+      "status": {
+        "text": "online",
+        "tone": "ok"
+      },
+      "title": "Run 14",
+      "trail": [
+        "Harbour",
+        "Runs"
+      ],
+      "type": "screen"
+    },
+    {
       "blocks": [
         {
           "id": "modal-note",

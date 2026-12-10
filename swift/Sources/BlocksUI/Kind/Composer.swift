@@ -224,9 +224,12 @@ internal struct ComposerBlock: View {
                 MenuButton(
                     name: key, said: said, options: chip.all, checked: cur, sends: name("model"), values: block.values ?? [:]
                 ) { picks[key] = .string($0) } label: {
-                    Text(said).ui(13, .regular, look)
-                        .foregroundStyle(look.palette.foreground).padding(.horizontal, 10).frame(height: 28)
-                        .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
+                    HStack(spacing: Scale.pad) {
+                        if let icon = chip.icon { Text(icon).ui(Token.fs, .regular, look).accessibilityHidden(true) }
+                        Text(said).ui(13, .regular, look)
+                    }
+                    .foregroundStyle(look.palette.foreground).padding(.horizontal, 10).frame(height: 28)
+                    .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
                 }
             }
         }

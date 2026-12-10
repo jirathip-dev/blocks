@@ -2,6 +2,7 @@ use blocks::{Act, Action, Fields, Set, Tap};
 use egui::{Button, CursorIcon, OpenUrl, Response, Role, Sense, StrokeKind, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
 
+pub(crate) use crate::art::icon_glyph as glyph;
 use crate::bidi;
 use crate::cx::Cx;
 
@@ -66,9 +67,43 @@ pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
     let action = sends(a);
     let key = action.unwrap_or(&a.label);
     let on = cx.act_on(action);
-    if press_as(ui, cx, Some(key), on, action, Button::new(bidi::text(ui, &a.label))) {
+    let pressed = match a.icon.as_deref().and_then(glyph) {
+        Some(glyph) => icon(ui, cx, (Some(key), on, action), glyph, &a.label),
+        None => press_as(ui, cx, Some(key), on, action, Button::new(bidi::text(ui, &a.label))),
+    };
+    if pressed {
         run(ui, cx, a);
     }
+}
+
+fn icon(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    (key, on, action): (Option<&str>, bool, Option<&str>),
+    glyph: &str,
+    label: &str,
+) -> bool {
+    let text = egui::RichText::new(glyph).size(15.0).color(cx.look.mute(ui));
+    let b = Button::new(text)
+        .fill(egui::Color32::TRANSPARENT)
+        .stroke(egui::Stroke::NONE)
+        .min_size(egui::vec2(26.0, 26.0));
+    let r = ui.add_enabled(on, b);
+    let said = label.to_owned();
+    ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said));
+    if let Some(a) = action {
+        cx.rec.action(a);
+        let author = format!("action:{a}");
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_author_id(author));
+    }
+    if let Some(k) = key {
+        cx.rec.tap(k, r.rect, on);
+    }
+    let r = r.on_hover_text(label);
+    if on {
+        r.clone().on_hover_cursor(CursorIcon::PointingHand);
+    }
+    r.clicked()
 }
 
 pub(crate) fn run(ui: &Ui, cx: &mut Cx<'_>, a: &Act) {
@@ -82,11 +117,17 @@ pub(crate) fn run(ui: &Ui, cx: &mut Cx<'_>, a: &Act) {
 pub(crate) fn whole(ui: &mut Ui, cx: &mut Cx<'_>, t: Option<&Tap>, name: &str, add: impl FnOnce(&mut Ui, &mut Cx<'_>)) {
     let Some(t) = t else { return add(ui, cx) };
     let sense = if cx.on { Sense::click() } else { Sense::hover() };
+    let bg_slot = ui.painter().add(egui::Shape::Noop);
     let r = ui
         .scope_builder(UiBuilder::new().sense(sense), |ui| {
             ui.set_min_width(ui.available_width());
             ui.style_mut().interaction.selectable_labels = false;
-            add(ui, cx);
+            egui::Frame::new()
+                .inner_margin(egui::Margin::symmetric(10, 7))
+                .show(ui, |ui| {
+                    ui.set_min_width(ui.available_width());
+                    add(ui, cx);
+                });
         })
         .response;
     r.widget_info(|| WidgetInfo::labeled(Role::Button, cx.on, name));
@@ -96,8 +137,12 @@ pub(crate) fn whole(ui: &mut Ui, cx: &mut Cx<'_>, t: Option<&Tap>, name: &str, a
     }
     if cx.on && (r.hovered() || r.has_focus()) {
         let v = ui.style().interact(&r);
-        ui.painter()
-            .rect_stroke(r.rect, v.corner_radius, v.bg_stroke, StrokeKind::Inside);
+        let fill = cx.look.hover(ui).gamma_multiply(0.55);
+        let stroke = egui::Stroke::new(1.0, cx.look.line(ui));
+        ui.painter().set(
+            bg_slot,
+            egui::epaint::RectShape::new(r.rect, v.corner_radius, fill, stroke, StrokeKind::Inside),
+        );
     }
     tapped(ui, cx, t, &r);
 }
@@ -153,4 +198,19 @@ pub(crate) fn tap(ui: &Ui, cx: &mut Cx<'_>, t: &Tap) {
 
 pub(crate) fn pick(cx: &mut Cx<'_>, name: &str, value: impl Into<Value>) {
     cx.rec.did(Did::Pick(name.into(), value.into()));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::glyph;
+
+    #[test]
+    fn an_icon_is_a_named_symbol_a_glyph_or_nothing() {
+        assert_eq!(glyph("more"), Some("…"));
+        assert_eq!(glyph("gear"), Some("⚙"));
+        assert_eq!(glyph("\u{e154}"), Some("\u{e154}"));
+        assert_eq!(glyph("★"), Some("★"));
+        assert_eq!(glyph("nothing-drawn"), None);
+        assert_eq!(glyph(""), None);
+    }
 }

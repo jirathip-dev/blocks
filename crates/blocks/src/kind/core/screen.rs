@@ -2,17 +2,21 @@ use std::collections::BTreeMap;
 
 use crate::expr::{Expr, Lit, State};
 use crate::kind::{
-    Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, List, Locale, Pending, Row, SearchField,
+    Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, Label, List, Locale, Pending, Row, SearchField,
     Section, Shown, Stat, Submit, Tap, Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app.
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
+        mark: Option<String>,
+        trail: Option<Vec<String>>,
+        aside: Option<String>,
+        status: Option<Label>,
         large: Option<bool>,
         state: Option<State>,
         stream: Option<String>,
@@ -42,7 +46,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), taps(), menus(), bar()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), taps(), menus(), bar(), crumbs()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -157,6 +161,29 @@ fn bar() -> Block {
     Block::Screen(Box::new(screen))
 }
 
+fn crumbs() -> Block {
+    let rows = [("r-1", "Morning run", false), ("r-2", "Run 14", true), ("r-3", "Evening run", false)];
+    let rows = rows.iter().map(|(id, t, on)| {
+        let row = Row::new(*t).id(*id);
+        Block::Row(Box::new(if *on { row.current(true) } else { row }))
+    });
+    let status = Label {
+        text: Shown::Text("online".into()),
+        tone: Some(Tone::Ok),
+        ..Label::default()
+    };
+    let screen = Screen::new()
+        .id("crumbs")
+        .title("Run 14")
+        .mark("HB")
+        .trail(vec!["Harbour".into(), "Runs".into()])
+        .aside("today")
+        .status(status)
+        .actions(vec![act("Report", "report")])
+        .blocks(vec![Block::List(Box::new(List::new(rows.collect::<Vec<_>>()).id("runs")))]);
+    Block::Screen(Box::new(screen))
+}
+
 fn act(label: &str, action: &str) -> Act {
     Act {
         label: label.into(),
@@ -220,6 +247,7 @@ fn say() -> Composer {
         name: name.into(),
         cur: cur.map(Into::into),
         all: all.iter().map(|a| (*a).into()).collect(),
+        icon: None,
     };
     let projects = [
         "blocks",

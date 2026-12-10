@@ -77,3 +77,11 @@ test("each send carries a fresh nonce, a retry of a failed send repeats it, and 
   match(sent.at(-1).values.nonce, /^[0-9a-f]{32}$/);
   notStrictEqual(sent.at(-1).values.nonce, next);
 });
+
+test("a chip with an icon draws its glyph, hidden from readers, before its select; one without draws the bare select", () => {
+  const e = render({ type: "composer", id: "say", action: "send", chips: [{ name: "model", icon: "◆", all: ["opus", "sonnet"], cur: "opus" }, { name: "effort", all: ["low", "high"] }] }, ctx());
+  const pk = all(e).find((x) => x.className === "pk");
+  deepStrictEqual(pk.children.map((x) => [x.tagName, x.className]), [["SPAN", "pkc"], ["SELECT", ""]]);
+  const [glyph, select] = pk.children[0].children;
+  deepStrictEqual([glyph.className, glyph.textContent, glyph.getAttribute("aria-hidden"), select.tagName, select.getAttribute("aria-label")], ["pki", "◆", "true", "SELECT", "model"]);
+});

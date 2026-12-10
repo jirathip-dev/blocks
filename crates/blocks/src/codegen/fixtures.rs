@@ -221,6 +221,7 @@ fn sample() -> Vec<OldFrame> {
             name: "effort".into(),
             cur: None,
             all: vec!["low".into(), "high".into()],
+            icon: None,
         }]),
         queued: Some(vec![Queued {
             q: 1,

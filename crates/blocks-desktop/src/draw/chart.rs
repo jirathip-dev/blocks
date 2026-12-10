@@ -318,10 +318,25 @@ fn lines(c: &Named, ui: &Ui, look: &Look, a: &Area) {
         let pts: Vec<Pos2> = (0..c.x.len())
             .filter_map(|i| Some(pos2(a.mid(i), a.y(at(s, i)?))))
             .collect();
-        let pen = Stroke::new(2.0, look.series(ui, s.tone.as_ref(), si));
+        let k = look.series(ui, s.tone.as_ref(), si);
+        let pen = Stroke::new(2.0, k);
         if s.dash == Some(true) {
             ui.painter().extend(Shape::dashed_line(&pts, pen, 4.0, 3.0));
         } else {
+            if c.chart == ChartKind::Line && pts.len() >= 2 {
+                let mut mesh = egui::Mesh::default();
+                let tint = k.gamma_multiply(0.16);
+                for (p0, p1) in pts.iter().copied().zip(pts.iter().copied().skip(1)) {
+                    let base = u32::try_from(mesh.vertices.len()).unwrap_or(u32::MAX);
+                    let (b0, b1) = (pos2(p0.x, a.p.bottom()), pos2(p1.x, a.p.bottom()));
+                    for pos in [p0, p1, b1, b0] {
+                        mesh.colored_vertex(pos, tint);
+                    }
+                    mesh.add_triangle(base, base + 1, base + 2);
+                    mesh.add_triangle(base, base + 2, base + 3);
+                }
+                ui.painter().add(Shape::mesh(mesh));
+            }
             ui.painter().add(Shape::line(pts, pen));
         }
     }

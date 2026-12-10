@@ -1944,6 +1944,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       }
@@ -6580,6 +6586,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "figure": {
         "anyOf": [
           {
@@ -7079,6 +7091,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "aside": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "back": {
         "type": [
           "string",
@@ -7137,6 +7155,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "mark": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "narrow": {
@@ -7203,6 +7227,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "stream": {
         "type": [
           "string",
@@ -7222,6 +7256,15 @@ export const defs: Record<string, Shape> = {
       "title": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "trail": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },

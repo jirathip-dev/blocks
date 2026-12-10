@@ -74,6 +74,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const url = rounds.length ? undefined : urlOf(b.tap);
   const r: HTMLElement = url ? href(el("a", cls), url) : el("div", cls);
   r.dataset["id"] = b.id ?? "";
+  if (b.current) r.setAttribute("aria-current", "page");
   const sub = b.subtitle == null || open ? null : tone(b.subtitle);
   const badge = b.badge == null ? null : tone(b.badge);
   const fig = b.figure ? c.theme.figure(b.figure) : null;

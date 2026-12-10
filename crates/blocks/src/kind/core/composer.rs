@@ -62,6 +62,7 @@ pub(super) fn sample() -> Vec<Block> {
                     name: "model".into(),
                     cur: Some("opus".into()),
                     all: vec!["opus".into(), "sonnet".into()],
+                    icon: None,
                 }])
                 .queued(vec![Queued {
                     q: 1,

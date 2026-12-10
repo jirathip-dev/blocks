@@ -68,31 +68,8 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value)
     let held = cx.held(name).unwrap_or(&Value::Null);
     let text = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let (r, v) = match f {
-        Field::Toggle(_) => {
-            let mut v = held.as_bool().unwrap_or_default();
-            (ui.add_enabled(on, Checkbox::without_text(&mut v)), Value::Bool(v))
-        }
-        Field::Picker(p) => {
-            let mut v = text.clone();
-            let opts = p.options.iter().flatten().filter(|o| **o != text);
-            let opts: Vec<&String> = std::iter::once(&text).chain(opts).filter(|o| !o.is_empty()).collect();
-            let r = ui.add_enabled_ui(on, |ui| {
-                let c = ComboBox::from_id_salt(name)
-                    .selected_text(bidi::text(ui, text.as_str()))
-                    .popup_style(StyleModifier::from(ui.style().as_ref().clone()));
-                c.show_ui(ui, |ui| {
-                    for o in opts {
-                        let t = bidi::text(ui, o);
-                        ui.selectable_value(&mut v, o.clone(), t);
-                    }
-                })
-            });
-            let mut r = r.inner.response;
-            if v != text {
-                r.mark_changed();
-            }
-            (r, Value::from(v))
-        }
+        Field::Toggle(t) => toggle_row(t, held, ui, cx, on),
+        Field::Picker(p) => picker_input(p, name, &text, ui, on),
         Field::Secret(s) => return secret(s, ui, cx, on),
         Field::Slider(s) => slider(s, held, ui, cx, on),
         Field::Tick(t) => tick(t, held, ui, cx, on),
@@ -104,7 +81,18 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value)
                 _ => None,
             };
             let (hint, wide) = (bidi::text(ui, hint.unwrap_or_default()), ui.available_width());
-            let r = bidi::edit(ui, &mut v, on, |e| e.hint_text(hint).desired_width(wide));
+            let search = matches!(f, Field::Search(_));
+            let r = bidi::edit(ui, &mut v, on, |e| {
+                let e = e.hint_text(hint).desired_width(wide);
+                if search {
+                    e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 })
+                } else {
+                    e
+                }
+            });
+            if search {
+                magnifier(ui, &r, cx);
+            }
             cx.rec.field(name, r.rect, on);
             (r, Value::from(v))
         }
@@ -113,6 +101,73 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value)
         act::pick(cx, name, v.clone());
     }
     (r, v)
+}
+
+
+fn toggle_row(t: &blocks::ToggleField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> (Response, Value) {
+    let mut v = held.as_bool().unwrap_or_default();
+    let r = ui
+        .horizontal(|ui| {
+            ui.set_min_width(ui.available_width());
+            bidi::label(ui, RichText::new(t.label.as_deref().unwrap_or(&t.name)).color(cx.look.fg(ui)));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                toggle_switch(ui, cx, &mut v, on)
+            })
+            .inner
+        })
+        .inner;
+    (r, Value::Bool(v))
+}
+
+fn picker_input(p: &blocks::PickerField, name: &str, text: &str, ui: &mut Ui, on: bool) -> (Response, Value) {
+    let mut v = text.to_owned();
+    let cur = text.to_owned();
+    let opts = p.options.iter().flatten().filter(|o| o.as_str() != text);
+    let opts: Vec<&String> = std::iter::once(&cur).chain(opts).filter(|o| !o.is_empty()).collect();
+    let r = ui.add_enabled_ui(on, |ui| {
+        let c = ComboBox::from_id_salt(name)
+            .selected_text(bidi::text(ui, text))
+            .popup_style(StyleModifier::from(ui.style().as_ref().clone()));
+        c.show_ui(ui, |ui| {
+            for o in opts {
+                let t = bidi::text(ui, o);
+                ui.selectable_value(&mut v, o.clone(), t);
+            }
+        })
+    });
+    let mut r = r.inner.response;
+    if v != text {
+        r.mark_changed();
+    }
+    (r, Value::from(v))
+}
+
+fn toggle_switch(ui: &mut Ui, cx: &Cx<'_>, on_val: &mut bool, enabled: bool) -> Response {
+    let size = vec2(36.0, 20.0);
+    let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
+    let (rect, mut r) = ui.allocate_exact_size(size, sense);
+    if enabled && r.clicked() {
+        *on_val = !*on_val;
+        r.mark_changed();
+    }
+    if enabled {
+        r = r.on_hover_cursor(egui::CursorIcon::PointingHand);
+    }
+    r.widget_info(|| egui::WidgetInfo::selected(egui::Role::Switch, enabled, *on_val, ""));
+    let fill = if *on_val { cx.look.link(ui) } else { cx.look.edge(ui) };
+    let radius = egui::CornerRadius::same(10);
+    ui.painter().rect_filled(rect, radius, fill);
+    let knob_x = if *on_val { rect.right() - 10.0 } else { rect.left() + 10.0 };
+    ui.painter()
+        .circle_filled(egui::pos2(knob_x, rect.center().y), 7.5, egui::Color32::WHITE);
+    r
+}
+
+fn magnifier(ui: &Ui, r: &Response, cx: &Cx<'_>) {
+    let ink = egui::Stroke::new(1.4, cx.look.mute(ui));
+    let c = r.rect.left_center() + vec2(13.0, -1.0);
+    ui.painter().circle_stroke(c, 4.5, ink);
+    ui.painter().line_segment([c + vec2(3.3, 3.3), c + vec2(6.5, 6.5)], ink);
 }
 
 fn slider(s: &SliderField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> (Response, Value) {
@@ -170,7 +225,9 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         if cx.hidden(name) {
             continue;
         }
-        if !matches!(f, Field::Tick(_)) {
+        let skip_label = matches!(f, Field::Tick(_) | Field::Toggle(_))
+            || matches!(f, Field::Search(s) if s.label.as_deref().is_none_or(str::is_empty));
+        if !skip_label {
             bidi::label(ui, RichText::new(f.label()).color(look.fg(ui)));
         }
         let (r, v) = input(f, ui, cx, open && !cx.off(name));
@@ -184,10 +241,11 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         let commit = match f {
             Field::Slider(_) => r.drag_stopped() || (r.changed() && !r.dragged()),
             Field::Tick(_) => r.lost_focus() || (r.changed() && !r.has_focus()),
+            Field::Search(_) => r.changed(),
             _ if typed => r.lost_focus(),
             _ => r.changed(),
         };
-        if let Some(a) = live.filter(|_| commit && (matches!(f, Field::Tick(_)) || !blank(&v))) {
+        if let Some(a) = live.filter(|_| commit && (matches!(f, Field::Tick(_) | Field::Search(_) | Field::Toggle(_)) || !blank(&v))) {
             forget(ui, name);
             act::send(cx, a, Fields::from_iter([(name.to_owned(), v.clone())]));
         }

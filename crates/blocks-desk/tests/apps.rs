@@ -208,6 +208,7 @@ fn play_menu(script: &serde_json::Value) -> blocks_desk::Run {
 fn each_menu_of_the_shared_fixture_opens_on_its_own_at_1440_and_its_shots_differ_from_closed() {
     let run = play_menu(&menu_fixture("menu/open.steps.json"));
     assert_eq!(run.report.dropped, Vec::<String>::new());
+    assert_eq!(run.report.sent, Vec::<Action>::new());
     let names: Vec<_> = run.shots.iter().map(|s| s.name.as_str()).collect();
     assert_eq!(names, ["closed", "account", "card", "row", "model", "project"]);
     for (i, a) in run.shots.iter().enumerate() {
@@ -219,7 +220,11 @@ fn each_menu_of_the_shared_fixture_opens_on_its_own_at_1440_and_its_shots_differ
 
 #[test]
 fn a_pick_in_each_menu_sends_its_action_and_an_off_entry_or_the_checked_option_sends_nothing() {
-    let run = play_menu(&menu_fixture("menu/pick.steps.json"));
+    let mut script = menu_fixture("menu/pick.steps.json");
+    let steps = script.as_array_mut().unwrap();
+    let off = steps.iter().position(|s| s["tap"]["entry"] == "Archive").unwrap();
+    steps.insert(off + 1, serde_json::json!({"key": {"key": "Escape"}}));
+    let run = play_menu(&script);
     let want: Vec<Action> = serde_json::from_value(menu_fixture("menu/pick.sent.json")).unwrap();
     assert_eq!(run.report.sent, want);
     assert_eq!(run.report.dropped, ["tap pack menu menu entry Archive"]);

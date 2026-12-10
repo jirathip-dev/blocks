@@ -21,3 +21,6 @@ pub use island::{Clash, Extensions, Island, Out, Styled};
 pub use look::Look;
 pub use picture::Pictures;
 pub use stage::{Kit, Stage};
+
+/// The font family an app registers its bold face under; a text whose `weight` asks for bold draws in it.
+pub const BOLD_FAMILY: &str = "bold";

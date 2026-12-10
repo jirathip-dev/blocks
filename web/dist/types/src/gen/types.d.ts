@@ -293,6 +293,7 @@ export type Composer = {
 export type ComposerChip = {
     all: string[];
     cur?: string | null;
+    icon?: string | null;
     name: string;
 };
 export type ComposerLook = "box" | "pill";
@@ -1150,6 +1151,7 @@ export type Row = {
     bar?: Bar | null;
     button?: Act | null;
     changed?: boolean | null;
+    current?: boolean | null;
     figure?: Figure | null;
     handle?: boolean | null;
     id?: string | null;
@@ -1226,6 +1228,7 @@ export type SceneRow = {
 };
 export type Screen = {
     actions?: Act[] | null;
+    aside?: string | null;
     back?: string | null;
     badge?: number | null;
     blocks?: Block[] | null;
@@ -1234,6 +1237,7 @@ export type Screen = {
     id?: string | null;
     large?: boolean | null;
     locale?: Locale | null;
+    mark?: string | null;
     narrow?: boolean | null;
     pending?: Pending | null;
     personas?: Record<string, unknown>[] | null;
@@ -1242,9 +1246,11 @@ export type Screen = {
     sites?: number | null;
     source?: string | null;
     state?: Record<string, Lit> | null;
+    status?: Label | null;
     stream?: string | null;
     threads?: Record<string, unknown>[] | null;
     title?: string | null;
+    trail?: string[] | null;
     url?: string | null;
 };
 export type SearchField = {

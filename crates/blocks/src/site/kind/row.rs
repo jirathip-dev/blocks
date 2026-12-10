@@ -123,6 +123,9 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
         attrs.extend([("tabindex", "0"), ("role", "button")]);
         attrs.extend(sends(b.get("tap")).map(|a| ("data-action", a)));
     }
+    if b.get("current").and_then(Value::as_bool) == Some(true) {
+        attrs.push(("aria-current", "page"));
+    }
     if !swipe.is_empty() && hooked {
         w.open_block("div", &format!("rw{tile}"), b, &[]);
     }

@@ -56,3 +56,8 @@ test("a last round with no lane, blocks or links draws no body, and a row with n
     deepStrictEqual([e.className, e.children.map((x) => x.className)], ["row b b-row", ["rm", "rv b-row__value"]]);
   }
 });
+
+test("the current row carries aria-current=page and the others none", () => {
+  const rows = part(render(fixture("screen-crumbs"), ctx()), "b-list").children;
+  deepStrictEqual(rows.map((x) => [x.dataset.id, x.getAttribute("aria-current")]), [["r-1", null], ["r-2", "page"], ["r-3", null]]);
+});

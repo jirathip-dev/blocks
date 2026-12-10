@@ -54,16 +54,16 @@ fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_
             let x = rect.left() + MARK / 2.0;
             ui.painter().vline(x, rect.y_range(), Stroke::new(MARK, look.line(ui)));
         }
-        Part::Code { text, fold, .. } => {
+        Part::Code { lang, text, fold } => {
             let lines = text.split('\n').count();
             let shut = fold
                 .and_then(|n| usize::try_from(n).ok())
                 .filter(|n| lines > *n && !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
             let Some(n) = shut else {
-                return code(text, at.0, ui, look, end);
+                return code(lang.as_deref(), text, at.0, ui, look, end);
             };
             let head: Vec<&str> = text.split('\n').take(n).collect();
-            code(&head.join("\n"), at.0, ui, look, false);
+            code(lang.as_deref(), &head.join("\n"), at.0, ui, look, false);
             let more = Button::new(bidi::text(ui, format!("Show all {lines} lines")));
             if act::press(ui, cx, None, more) {
                 ui.data_mut(|d| d.insert_temp(at.1, true));
@@ -193,12 +193,28 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], style: &TextStyle, end: bool) {
     }
 }
 
-fn code(text: &str, at: usize, ui: &mut Ui, look: &Look, end: bool) {
+fn code(lang: Option<&str>, text: &str, at: usize, ui: &mut Ui, look: &Look, end: bool) {
     let frame = Frame::group(ui.style())
         .fill(look.card(ui))
-        .stroke((1.0, look.line(ui)));
+        .stroke((1.0, look.line(ui)))
+        .corner_radius(look.radius())
+        .inner_margin(egui::Margin::symmetric(10, 8));
     frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
+        ui.horizontal(|ui| {
+            if let Some(l) = lang.filter(|s| !s.is_empty()) {
+                bidi::label(ui, RichText::new(l).small().monospace().color(look.mute(ui)));
+            }
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if ui
+                    .add(Button::new(bidi::text(ui, RichText::new("Copy").small().color(look.mute(ui)))).frame(false))
+                    .clicked()
+                {
+                    ui.ctx().copy_text(text.to_owned());
+                }
+            });
+        });
+        ui.separator();
         ScrollArea::horizontal().id_salt(("code", at)).show(ui, |ui| {
             ui.horizontal(|ui| {
                 bidi::label(ui, RichText::new(text).monospace().color(ink(ui, look)));
