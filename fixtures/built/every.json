@@ -1249,6 +1249,40 @@
       "type": "form"
     },
     {
+      "columns": 4,
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Total",
+          "name": "total",
+          "type": "text"
+        },
+        {
+          "label": "Sun",
+          "name": "sun",
+          "type": "text"
+        },
+        {
+          "label": "OT days",
+          "name": "days",
+          "type": "text"
+        },
+        {
+          "label": "OT hr",
+          "name": "hours",
+          "type": "text"
+        }
+      ],
+      "id": "crew",
+      "submit": {
+        "action": "set-crew",
+        "label": "Apply"
+      },
+      "type": "form"
+    },
+    {
       "action": "save",
       "fallback": {
         "title": "config"

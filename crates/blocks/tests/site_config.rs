@@ -57,3 +57,19 @@ fn a_form_without_beside_writes_its_submit_with_no_foot() {
     assert!(!h.contains("foot"), "{h}");
     assert!(h.contains("data-action=\"accept\""), "{h}");
 }
+
+#[test]
+fn a_form_with_columns_writes_a_cols_surface_with_its_count_and_one_column_writes_none() {
+    let mut b = split_form();
+    b["columns"] = serde_json::json!(3);
+    let h = site::fragment(&Built::new(b.clone()), "/act");
+    assert!(
+        h.contains(r#"<div class="form as-surface cols b b-form" data-block="form""#),
+        "{h}"
+    );
+    assert!(h.contains(r#"style="--cols:3""#), "{h}");
+    b["columns"] = serde_json::json!(1);
+    let h = site::fragment(&Built::new(b), "/act");
+    assert!(h.contains(r#"<div class="form say b b-form""#), "{h}");
+    assert!(!h.contains("cols"), "{h}");
+}

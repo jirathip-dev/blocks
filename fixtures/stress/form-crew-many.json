@@ -1,0 +1,1011 @@
+{
+  "columns": 4,
+  "fields": [
+    {
+      "label": "Total",
+      "name": "total-0",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-1",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-2",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-3",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-4",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-5",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-6",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-7",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-8",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-9",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-10",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-11",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-12",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-13",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-14",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-15",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-16",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-17",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-18",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-19",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-20",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-21",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-22",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-23",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-24",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-25",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-26",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-27",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-28",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-29",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-30",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-31",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-32",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-33",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-34",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-35",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-36",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-37",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-38",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-39",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-40",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-41",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-42",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-43",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-44",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-45",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-46",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-47",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-48",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-49",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-50",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-51",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-52",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-53",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-54",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-55",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-56",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-57",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-58",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-59",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-60",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-61",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-62",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-63",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-64",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-65",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-66",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-67",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-68",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-69",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-70",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-71",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-72",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-73",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-74",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-75",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-76",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-77",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-78",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-79",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-80",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-81",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-82",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-83",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-84",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-85",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-86",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-87",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-88",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-89",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-90",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-91",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-92",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-93",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-94",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-95",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-96",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-97",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-98",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-99",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-100",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-101",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-102",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-103",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-104",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-105",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-106",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-107",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-108",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-109",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-110",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-111",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-112",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-113",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-114",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-115",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-116",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-117",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-118",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-119",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-120",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-121",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-122",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-123",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-124",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-125",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-126",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-127",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-128",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-129",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-130",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-131",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-132",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-133",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-134",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-135",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-136",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-137",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-138",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-139",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-140",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-141",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-142",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-143",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-144",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-145",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-146",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-147",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-148",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-149",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-150",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-151",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-152",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-153",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-154",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-155",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-156",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-157",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-158",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-159",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-160",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-161",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-162",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-163",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-164",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-165",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-166",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-167",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-168",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-169",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-170",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-171",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-172",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-173",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-174",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-175",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-176",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-177",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-178",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-179",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-180",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-181",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-182",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-183",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-184",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-185",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-186",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-187",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-188",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-189",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-190",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-191",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-192",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-193",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-194",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-195",
+      "type": "text"
+    },
+    {
+      "label": "Total",
+      "name": "total-196",
+      "type": "text"
+    },
+    {
+      "label": "Sun",
+      "name": "sun-197",
+      "type": "text"
+    },
+    {
+      "label": "OT days",
+      "name": "days-198",
+      "type": "text"
+    },
+    {
+      "label": "OT hr",
+      "name": "hours-199",
+      "type": "text"
+    }
+  ],
+  "id": "crew",
+  "submit": {
+    "action": "set-crew",
+    "label": "Apply"
+  },
+  "type": "form"
+}

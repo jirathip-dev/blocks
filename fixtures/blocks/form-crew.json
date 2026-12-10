@@ -1,0 +1,31 @@
+{
+  "type": "form",
+  "id": "crew",
+  "submit": {
+    "label": "Apply",
+    "action": "set-crew"
+  },
+  "fields": [
+    {
+      "type": "text",
+      "name": "total",
+      "label": "Total"
+    },
+    {
+      "type": "text",
+      "name": "sun",
+      "label": "Sun"
+    },
+    {
+      "type": "text",
+      "name": "days",
+      "label": "OT days"
+    },
+    {
+      "type": "text",
+      "name": "hours",
+      "label": "OT hr"
+    }
+  ],
+  "columns": 4
+}

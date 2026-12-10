@@ -21,5 +21,8 @@ export declare function values(fields: Field[], sent: Record<string, unknown>, c
 export declare function form({ b, hooks }: V<Form>): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
+export declare const cols: (b: Form) => [string, {
+    "--cols": number;
+} | undefined];
 export declare function footer(b: Form, cx: Ctx, go: ReactNode, cls?: string): ReactNode;
 export {};

@@ -479,6 +479,7 @@ export type FoldMain = {
 export type Form = {
     action?: string | null;
     beside?: Act | null;
+    columns?: number | null;
     fields: Field[];
     id?: string | null;
     live?: boolean | null;

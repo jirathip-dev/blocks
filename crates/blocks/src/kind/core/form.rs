@@ -4,7 +4,7 @@ use crate::kind::{Act, Block, Field, FieldValue, PickerField, PickerLook, Submit
 listed! { 7: Form(Form) = "form", 8: #[doc = "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only."] Config(Form) = "config" }
 
 kind! {
-    /// A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).
+    /// A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line).
     pub struct Form {
         id: Option<String>,
         submit: Option<Submit>,
@@ -14,6 +14,7 @@ kind! {
         #[serde(rename = "more")]
         next: Option<String>,
         live: Option<bool>,
+        columns: Option<u8>,
     }
 }
 
@@ -21,6 +22,12 @@ pub(super) fn sample() -> Vec<Block> {
     vec![
         Block::Form(Box::new(
             Form::new(vec![field("email", "Email")]).id("signup").action("sign-up"),
+        )),
+        Block::Form(Box::new(
+            Form::new(vec![field("total", "Total"), field("sun", "Sun"), field("days", "OT days"), field("hours", "OT hr")])
+                .id("crew")
+                .submit(Submit { label: "Apply".into(), action: "set-crew".into(), ..Submit::default() })
+                .columns(4),
         )),
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),

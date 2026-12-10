@@ -1,5 +1,6 @@
 import { fill } from "../../core/field/files.ts";
 import { lit, view } from "../../core/eval.ts";
+import { formColumns } from "../../core/kind/form.ts";
 import { views } from "../../gen/fields.ts";
 import type { Field, Form } from "../../gen/types.ts";
 import { type FieldView, word } from "../field/_view.ts";
@@ -12,7 +13,7 @@ import { btn, el, h } from "../dom.ts";
 export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
 
 export function form(b: Form, c: Ctx): HTMLElement {
-  const f = el("div", `form${b.submit ? " say" : " as-surface"}`);
+  const f = columns(b, el("div", `form${b.submit && !formColumns(b) ? " say" : " as-surface"}`));
   f.dataset["id"] = b.id ?? "";
   const s = b.submit;
   const live = s ? undefined : b.action;
@@ -54,6 +55,15 @@ export function form(b: Form, c: Ctx): HTMLElement {
     send();
   });
   f.append(...(all.some((d) => d.busy) ? [wait] : []), footer(b, c, go));
+  return f;
+}
+
+/// The form's element set to draw `columns` fields to a line, when it asks for two or more.
+export function columns(b: Form, f: HTMLElement): HTMLElement {
+  const n = formColumns(b);
+  if (!n) return f;
+  f.classList.add("cols");
+  f.style.setProperty("--cols", String(n));
   return f;
 }
 

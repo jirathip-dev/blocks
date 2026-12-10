@@ -10,6 +10,7 @@ The Rust type `Form`; in TS, `config(fields: Form)` from `web/src/gen/builders.t
 |---|---|---|
 | `action` | `string` | optional |
 | `beside` | `Act` | optional |
+| `columns` | `number` | optional |
 | `fields` | `Field[]` | required |
 | `id` | `string` | optional |
 | `live` | `boolean` | optional |

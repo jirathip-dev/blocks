@@ -2350,6 +2350,42 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/form-crew.json",
+    "screen": {
+      "columns": 4,
+      "fields": [
+        {
+          "label": "Total",
+          "name": "total",
+          "type": "text"
+        },
+        {
+          "label": "Sun",
+          "name": "sun",
+          "type": "text"
+        },
+        {
+          "label": "OT days",
+          "name": "days",
+          "type": "text"
+        },
+        {
+          "label": "OT hr",
+          "name": "hours",
+          "type": "text"
+        }
+      ],
+      "id": "crew",
+      "submit": {
+        "action": "set-crew",
+        "label": "Apply"
+      },
+      "type": "form"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/form.json",
     "screen": {
       "action": "sign-up",
@@ -8068,7 +8104,7 @@
       {
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/42"
+          "/blocks/43"
         ],
         "fault": "twice",
         "id": "say"
@@ -8077,7 +8113,7 @@
         "action": "say",
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/42"
+          "/blocks/43"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -8085,7 +8121,7 @@
       {
         "at": [
           "/blocks/6",
-          "/blocks/52"
+          "/blocks/53"
         ],
         "fault": "twice",
         "id": "bar"
@@ -8093,7 +8129,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/53"
+          "/blocks/54"
         ],
         "fault": "twice",
         "id": "side"
@@ -8101,7 +8137,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/60"
+          "/blocks/61"
         ],
         "fault": "twice",
         "id": "lines"
@@ -9368,6 +9404,40 @@
             }
           ],
           "id": "signup",
+          "type": "form"
+        },
+        {
+          "columns": 4,
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "label": "Total",
+              "name": "total",
+              "type": "text"
+            },
+            {
+              "label": "Sun",
+              "name": "sun",
+              "type": "text"
+            },
+            {
+              "label": "OT days",
+              "name": "days",
+              "type": "text"
+            },
+            {
+              "label": "OT hr",
+              "name": "hours",
+              "type": "text"
+            }
+          ],
+          "id": "crew",
+          "submit": {
+            "action": "set-crew",
+            "label": "Apply"
+          },
           "type": "form"
         },
         {

@@ -528,6 +528,11 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .form.say:has(>.foot){flex-wrap:wrap}
 .foot{display:flex;flex:1 0 100%;gap:var(--s3)}
 .foot>button,.foot>a.btn{flex:1 1 0;min-width:0}
+.form.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(calc(var(--hit) * 3),calc((100% - (var(--cols) - 1) * var(--s4)) / var(--cols))),1fr));gap:var(--s2) var(--s4);align-items:end}
+.form.cols>.fd{display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);min-height:0;padding:0;border:0}
+.form.cols>.fd>.fl{display:flex;flex-direction:column;min-width:0}
+.form.cols>:not(.fd){grid-column:1/-1}
+.form.cols>button,.form.cols>a.btn{justify-self:end}
 .gg{container-type:inline-size;margin:var(--seam) 0;padding:var(--s3) var(--s4)}
 .gt{margin:0 0 var(--s3)}
 .gb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) calc(var(--s4) * 2)}

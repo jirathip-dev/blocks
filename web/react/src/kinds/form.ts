@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useContext, useRef, useState } from "react";
-import { type Field, fill, type Form, type Lit, lit } from "../../../src/core/index.ts";
+import { type Field, fill, type Form, formColumns, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { act, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
@@ -59,7 +59,8 @@ export function form({ b, hooks }: V<Form>) {
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
   const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
-  if (!s) return h("div", "form as-surface", { ...hooks, "data-id": b.id ?? "" }, ...rows);
+  const [wide, grid] = cols(b);
+  if (!s) return h("div", `form as-surface${wide}`, { ...hooks, "data-id": b.id ?? "", style: grid }, ...rows);
   const send = () => {
     const v = values(b.fields, sent.current, cx);
     if (holding(b.fields, cx)) return;
@@ -72,14 +73,24 @@ export function form({ b, hooks }: V<Form>) {
     send();
   };
   const busy = cx.busy.has(b.id ?? s.action);
-  const all = Object.values(waits), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
-  const stop = up > 0 || bad || holding(b.fields, cx);
+  const [stop, wait] = waiting(b, cx, waits);
   const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
   const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
+  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, "data-id": b.id ?? "", style: grid, "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
+}
+
+function waiting(b: Form, cx: Ctx, waits: Record<string, Wait>): [boolean, ReactNode] {
+  const all = Object.values(waits), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
   const line = bad ? word(cx, "stuck") : up ? fill(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
+  return [up > 0 || bad || holding(b.fields, cx), wait];
 }
+
+/// The class and style that draw a form's `columns` fields to a line, or none.
+export const cols = (b: Form): [string, { "--cols": number } | undefined] => {
+  const n = formColumns(b);
+  return n ? [" cols", { "--cols": n }] : ["", undefined];
+};
 
 /// The submit button, or a `.foot` of the form's `beside` act then the submit, side by side at equal width.
 export function footer(b: Form, cx: Ctx, go: ReactNode, cls = "") {

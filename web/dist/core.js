@@ -1005,6 +1005,9 @@ var keyrowKeys = [
   ["-", "-"]
 ];
 
+// src/core/kind/form.ts
+var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
+
 // src/core/icon.ts
 var points2 = (p) => p.map((xy) => xy.join(",")).join(" ");
 function lineIcon(name) {
@@ -4026,6 +4029,14 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
         ]
       },
       "fields": {
@@ -11377,6 +11388,7 @@ export {
   fill2 as fill,
   finishes,
   form,
+  formColumns,
   gate,
   gated,
   gauge,

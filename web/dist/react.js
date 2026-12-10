@@ -1281,7 +1281,7 @@ function bars({ c, over: over2, drag, tap, point: point2 }) {
     if (picked3 === null || v === void 0) return [];
     return [h("i", "chd", { style: { left: pc2((picked3 + 0.5) / n * 100), top: pc2((H - (v - lo) / (hi - lo) * H) / H * 100), ...colour2(s2.tone, si) } })];
   });
-  const cols = empty3 ? [h("div", "che", null, c.empty ?? "No data yet")] : c.x.map((x, i) => {
+  const cols2 = empty3 ? [h("div", "che", null, c.empty ?? "No data yet")] : c.x.map((x, i) => {
     const name = `${label(c, x, true)}: ${c.series.map((s2) => `${s2.name} ${value2(at2(s2, i), c)}`).join(", ")}`;
     return tap("chc", { style: band(i), "aria-label": name, "aria-pressed": picked3 === i ? "true" : void 0 }, x, i);
   });
@@ -1298,7 +1298,7 @@ function bars({ c, over: over2, drag, tap, point: point2 }) {
   );
   const wide = Math.max(1, Math.ceil(n / 12)), phone2 = Math.max(1, Math.ceil(n / 6));
   const xs = c.x.map((x, i) => h("span", [i % wide === 0 ? "w" : "", i % phone2 === 0 ? "p" : "", picked3 === i ? "sel" : ""].filter(Boolean).join(" "), { style: { left: pc2((i + 0.5) / n * 100) } }, label(c, x, false)));
-  const plot3 = h("div", "chp", null, picked3 !== null ? h("i", "chb", { style: band(picked3) }) : null, svg(shownC, lo, hi), ...dots3, ...cols, ...points2);
+  const plot3 = h("div", "chp", null, picked3 !== null ? h("i", "chb", { style: band(picked3) }) : null, svg(shownC, lo, hi), ...dots3, ...cols2, ...points2);
   const rows3 = c.x.map((x, i) => [label(c, x, true), ...c.series.map((s2) => value2(at2(s2, i), c))]);
   return [lg, h("div", "chg", null, h("div", "chy", null, ...ys, tip), plot3, h("div", "chx2", null, ...xs)), table2(c, ["", ...c.series.map((s2) => s2.name)], rows3)];
 }
@@ -1592,7 +1592,7 @@ import { useContext as useContext10, useEffect as useEffect3, useRef as useRef12
 
 // react/src/kinds/form.ts
 import { useContext as useContext9, useRef as useRef11, useState as useState12 } from "react";
-import { fill as fill4, lit } from "./core.js";
+import { fill as fill4, formColumns, lit } from "./core.js";
 
 // src/gen/words.ts
 var words = {
@@ -2240,7 +2240,8 @@ function form({ b, hooks: hooks4 }) {
   const out2 = live3 ? (name, v) => cx.act({ action: live3, block: b.id, values: { [name]: v } }) : void 0;
   const held3 = { sent: sent2.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), block: b.id ?? void 0, send: out2, solo: !s && b.fields.length === 1 };
   const rows3 = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held3));
-  if (!s) return h("div", "form as-surface", { ...hooks4, "data-id": b.id ?? "" }, ...rows3);
+  const [wide, grid4] = cols(b);
+  if (!s) return h("div", `form as-surface${wide}`, { ...hooks4, "data-id": b.id ?? "", style: grid4 }, ...rows3);
   const send5 = () => {
     const v = values3(b.fields, sent2.current, cx);
     if (holding(b.fields, cx)) return;
@@ -2253,14 +2254,21 @@ function form({ b, hooks: hooks4 }) {
     send5();
   };
   const busy = cx.busy.has(b.id ?? s.action);
-  const all = Object.values(waits4), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
-  const stop = up > 0 || bad || holding(b.fields, cx);
+  const [stop, wait] = waiting(b, cx, waits4);
   const off = b.id != null && cx.v.disabled.has(b.id) || stop;
   const go2 = btn(busy ? "sending\u2026" : s.label, "", void 0, s.action, { "data-submit": "", onClick: send5 }, off);
+  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks4, "data-id": b.id ?? "", style: grid4, "data-busy": stop ? "" : void 0, onKeyDown: enter }, ...rows3, wait, footer(b, cx, go2));
+}
+function waiting(b, cx, waits4) {
+  const all = Object.values(waits4), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
   const line5 = bad ? word(cx, "stuck") : up ? fill4(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line5) : null;
-  return h("div", "form say", { ...hooks4, "data-id": b.id ?? "", "data-busy": stop ? "" : void 0, onKeyDown: enter }, ...rows3, wait, footer(b, cx, go2));
+  return [up > 0 || bad || holding(b.fields, cx), wait];
 }
+var cols = (b) => {
+  const n = formColumns(b);
+  return n ? [" cols", { "--cols": n }] : ["", void 0];
+};
 function footer(b, cx, go2, cls = "") {
   const a = b.beside;
   if (!a) return cls ? h("div", cls, null, go2) : go2;
@@ -2334,7 +2342,8 @@ function config({ b, hooks: hooks4 }) {
   const s = b.submit;
   const go2 = () => s && void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...values3(b.fields, sent2.current, cx) } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, void 0)));
   const bar6 = s ? footer(b, cx, btn(s.label, "", void 0, s.action, { onClick: go2 }, !!s.off || holding(b.fields, cx)), "bar") : null;
-  return h("div", "form cfg as-surface", { ...hooks4, ref: root, "data-id": b.id ?? "" }, ...rows3, bar6);
+  const [wide, grid4] = cols(b);
+  return h("div", `form cfg as-surface${wide}`, { ...hooks4, ref: root, "data-id": b.id ?? "", style: grid4 }, ...rows3, bar6);
 }
 
 // react/src/kinds/diagram.ts
@@ -3322,7 +3331,7 @@ function input2(k, r, i, x, bad) {
 }
 function line3(k, r, i) {
   const mine = errors(k).filter((e) => e.row === r.id);
-  const cols = k.b.columns.map((x2) => {
+  const cols2 = k.b.columns.map((x2) => {
     const bad = mine.some((e) => e.name === x2.name);
     const v = ro(k, x2) ? h("span", "lqv", { "data-row": r.id, "data-cell": x2.name }, shown3(k, r, x2)) : input2(k, r, i, x2, bad);
     return h("label", `lqc${num7(k, x2) ? " num" : ""}${ro(k, x2) ? " ro" : ""}${bad ? " err" : ""}`, null, h("span", "lqk", null, label3(x2)), v);
@@ -3332,7 +3341,7 @@ function line3(k, r, i) {
     k.change((e) => e.querySelectorAll(".lqx")[i] ?? e.querySelector(".lqa button"));
   };
   const x = fixed2(k) ? null : btn("\xD7", "lqx", void 0, void 0, { "aria-label": `remove line ${i + 1}`, onClick: drop }, k.d.rows.length <= (k.b.min ?? 0));
-  const row6 = h("div", mine.length ? "lqr err" : "lqr", { key: r.id, role: "group", "aria-label": `line ${i + 1}` }, h("i", "lqn", null, String(i + 1)), ...cols, x);
+  const row6 = h("div", mine.length ? "lqr err" : "lqr", { key: r.id, role: "group", "aria-label": `line ${i + 1}` }, h("i", "lqn", null, String(i + 1)), ...cols2, x);
   return [row6, ...mine.map((e, j) => h("p", "lqe", { key: `${r.id}:e${j}` }, e.message))];
 }
 function foot(k) {
@@ -3387,11 +3396,11 @@ function lines({ b, hooks: hooks4 }) {
     if (num7(k, x)) return "10ch";
     return x.type === "picker" ? "minmax(0,1.4fr)" : "minmax(0,2fr)";
   };
-  const cols = ["3ch", ...b.columns.map(width), ...fixed2(k) ? [] : ["32px"]];
+  const cols2 = ["3ch", ...b.columns.map(width), ...fixed2(k) ? [] : ["32px"]];
   const adder = fixed2(k) ? null : h("div", "lqa", null, btn(b.add ?? "", "", void 0, void 0, { onClick: add }, b.max != null && d2.rows.length >= b.max));
   const loose = errors(k).filter((e) => e.row == null).map((e) => h("p", "lqe", null, e.message));
   const empty3 = d2.rows.length ? null : h("p", "empty", null, b.empty ?? "no lines yet");
-  return h("div", "lq", { ...hooks4, ref: root, style: { "--lq-cols": cols.join(" ") } }, head4, empty3, ...d2.rows.flatMap((r, i) => line3(k, r, i)), ...loose, adder, foot(k));
+  return h("div", "lq", { ...hooks4, ref: root, style: { "--lq-cols": cols2.join(" ") } }, head4, empty3, ...d2.rows.flatMap((r, i) => line3(k, r, i)), ...loose, adder, foot(k));
 }
 
 // react/src/kinds/list.ts
@@ -4901,16 +4910,16 @@ var itemsOf = (rows3, i) => {
   const n = rows3.slice(i + 1).findIndex((r) => r.group);
   return rows3.slice(i + 1, n < 0 ? void 0 : i + 1 + n);
 };
-function roles2(cols) {
-  const r = cols.map((c) => c.phone ?? void 0);
+function roles2(cols2) {
+  const r = cols2.map((c) => c.phone ?? void 0);
   const claim = (part3, ok, pick2) => {
-    const i = r.includes(part3) ? void 0 : pick2(cols.flatMap((c, i2) => r[i2] === void 0 && ok(c) ? [i2] : []));
+    const i = r.includes(part3) ? void 0 : pick2(cols2.flatMap((c, i2) => r[i2] === void 0 && ok(c) ? [i2] : []));
     if (i !== void 0) r[i] = part3;
   };
   claim("title", (c) => c.kind === "text", (f) => f[0]);
   claim("tag", (c) => c.kind === "tone", (f) => f[0]);
   claim("tag", (c) => c.kind === "pick", (f) => f[0]);
-  claim("value", (c) => c.kind === "number" || c.kind === "money", (f) => f.filter((i) => cols[i]?.total).pop() ?? f.pop());
+  claim("value", (c) => c.kind === "number" || c.kind === "money", (f) => f.filter((i) => cols2[i]?.total).pop() ?? f.pop());
   return r.map((x) => x ?? "meta");
 }
 var cellRole = (b, x) => b.edit && editable(b, x) ? "ed" : b.calc?.[x.id] != null ? "fx" : x.kind === "number" || x.kind === "money" ? "app" : "";
@@ -5079,9 +5088,9 @@ ${pk(p)}`;
       st.bad.delete(ik);
       if (field3) return st.fields.set(x.id, (st.fields.get(x.id) ?? 0) + 1), v.draw();
       st.open = null;
-      const d2 = shows(v), ids3 = d2.items.map((i) => i.id), cols = d2.cols.map((i) => i.id);
+      const d2 = shows(v), ids3 = d2.items.map((i) => i.id), cols2 = d2.cols.map((i) => i.id);
       const [dr, dc] = { down: [1, 0], right: [0, 1], left: [0, -1] }[how] ?? [0, 0];
-      if (how !== "blur") st.cur = { row: fit4(ids3, p.row, dr), col: fit4(cols, p.col, dc) }, st.focus = true;
+      if (how !== "blur") st.cur = { row: fit4(ids3, p.row, dr), col: fit4(cols2, p.col, dc) }, st.focus = true;
       v.draw();
     };
     edited(e, v.c, { block: b, gesture, rules: grid3, grab: { row: p.row, column: p.col }, item: pk(p), show, left });
@@ -5169,20 +5178,20 @@ function live2(v, r) {
 }
 function shows(v) {
   const { b, st } = v;
-  const cols = b.columns.filter((x, i) => i === 0 || !st.hidden.has(x.id));
+  const cols2 = b.columns.filter((x, i) => i === 0 || !st.hidden.has(x.id));
   const words3 = st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const out2 = b.rows.map((r) => held(v.c, { block: b, rules: grid3, grab: r.id, item: r.id })).find(isIds);
   const all = (out2 ? out2.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows).map((r) => live2(v, r));
-  const hit = (r) => words3.every((w) => cols.some((x) => shown5(x, at(r, x.id)).toLowerCase().includes(w)));
+  const hit = (r) => words3.every((w) => cols2.some((x) => shown5(x, at(r, x.id)).toLowerCase().includes(w)));
   const kept2 = all.filter((r, i) => r.group ? itemsOf(all, i).some(hit) : hit(r));
   const rows3 = sorted(kept2, sort(v), st.sort?.dir);
   const items = rows3.filter((r) => !r.group);
   for (const s of st.sel) if (!items.some((r) => r.id === s)) st.sel.delete(s);
   const sel = st.sel.size;
   const handles = !!b.reorder && !st.sort && !st.q;
-  const cur = st.cur && items.some((r) => r.id === st.cur?.row) && cols.some((x) => x.id === st.cur?.col) ? pk(st.cur) : null;
-  const first3 = items[0] && cols[0] ? pk({ row: items[0].id, col: cols[0].id }) : "";
-  return { cols, role: roles2(cols), rows: rows3, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles, ed: !!b.edit, tab: cur ?? first3 };
+  const cur = st.cur && items.some((r) => r.id === st.cur?.row) && cols2.some((x) => x.id === st.cur?.col) ? pk(st.cur) : null;
+  const first3 = items[0] && cols2[0] ? pk({ row: items[0].id, col: cols2[0].id }) : "";
+  return { cols: cols2, role: roles2(cols2), rows: rows3, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles, ed: !!b.edit, tab: cur ?? first3 };
 }
 function open(v, p, typed3 = null) {
   const td = cellAt(v, p);
@@ -5201,8 +5210,8 @@ function keys2(v) {
     if (!td || !row6 || !td.dataset["c"]) return;
     const p = { row: row6, col: td.dataset["c"] };
     const m = moves[e.key];
-    const d2 = shows(v), ids3 = d2.items.map((i) => i.id), cols = d2.cols.map((i) => i.id);
-    if (m) v.st.cur = { row: fit4(ids3, row6, m[0]), col: fit4(cols, p.col, m[1]) }, v.st.focus = true;
+    const d2 = shows(v), ids3 = d2.items.map((i) => i.id), cols2 = d2.cols.map((i) => i.id);
+    if (m) v.st.cur = { row: fit4(ids3, row6, m[0]), col: fit4(cols2, p.col, m[1]) }, v.st.focus = true;
     else if (e.key === "Enter" || e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check")) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, e.key);
     else return;

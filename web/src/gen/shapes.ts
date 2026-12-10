@@ -3013,6 +3013,14 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "fields": {
         "items": {
           "$ref": "#/$defs/Field"
