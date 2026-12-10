@@ -40,7 +40,7 @@ export type ButtonStyle = "primary" | "plain" | "destructive";
 
 export type Bye = { why: Why };
 
-export type Card = { badge?: Label | null; blocks?: Block[] | null; buttons?: Block[] | null; color?: string | null; divider?: boolean | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
+export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: Label[] | null; blocks?: Block[] | null; buttons?: Block[] | null; color?: string | null; divider?: boolean | null; dot?: Tone | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
@@ -198,7 +198,7 @@ export type Keyboard = "default" | "url" | "number";
 
 export type Keyrow = { action: string; id?: string | null; show?: Expr | null };
 
-export type Label = { text: Shown; tone?: Tone | null };
+export type Label = { glyph?: string | null; mono?: boolean | null; text: Shown; tone?: Tone | null };
 
 export type Lane = { id: string; since?: string | null; stage?: string | null; state: LaneState; tap?: Tap | null; title: string; tool?: string | null };
 

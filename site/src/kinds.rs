@@ -213,6 +213,7 @@ fn holders() -> Vec<Block> {
         .badge(Label {
             text: "needs you".into(),
             tone: Some(Tone::Needs),
+            ..Label::default()
         })
         .buttons(vec![
             button("ship", "ship", ButtonStyle::Primary),

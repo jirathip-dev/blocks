@@ -49,8 +49,7 @@ internal struct CardBlock: View {
             if let fold = block.fold { line(fold) }
             if block.fold == nil || open { content(tint) }
         }
-        .padding(14)
-        .surface(look, radius: 20, stripe: tint)
+        .padding(14).surface(look, radius: 20, stripe: tint, wash: block.tone == .bad ? look.palette.red : nil)
         .modifier(BlockActs(menu: block.menu ?? []))
     }
 
@@ -77,9 +76,15 @@ internal struct CardBlock: View {
 
     @ViewBuilder private func content(_ tint: Color) -> some View {
         header(tint)
-        if let title = block.title {
-            Text(title).ui(16, .semibold, look).foregroundStyle(look.palette.foreground)
+        let avatars = (block.avatars ?? []).filter { !$0.isEmpty }
+        if block.dot != nil || block.title != nil || !avatars.isEmpty {
+            HStack(spacing: Scale.gap) {
+                if let dot = block.dot { PhaseDot(tone: dot) }
+                if let title = block.title { Text(title).ui(16, .semibold, look).foregroundStyle(look.palette.foreground) }
+                if !avatars.isEmpty { Spacer(minLength: Scale.pad); AvatarRow(avatars: avatars) }
+            }
         }
+        if let badges = block.badges, !badges.isEmpty { PillList(badges: badges) }
         if let subtitle = block.subtitle {
             Group {
                 switch subtitle {
@@ -92,18 +97,11 @@ internal struct CardBlock: View {
             .ui(13, .regular, look).lineLimit(2)
         }
         if let buttons = block.buttons, !buttons.isEmpty {
-            HStack(spacing: 8) {
-                ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) }
-            }
+            HStack(spacing: 8) { ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) } }
         }
-        if block.divider == true, block.title != nil || block.badge != nil || block.subtitle != nil,
-            !(block.blocks ?? []).isEmpty
-        {
-            Rectangle().fill(look.palette.line).frame(height: 1)
-        }
-        BlockStack(blocks: block.blocks ?? []).environment(
-            \.card, CardContext(poster: context.poster, tint: tint)
-        ).environment(\.onSurface, true)
+        let headed = block.title != nil || block.badge != nil || block.dot != nil || !avatars.isEmpty || !(block.badges ?? []).isEmpty || block.subtitle != nil
+        if block.divider == true, headed, !(block.blocks ?? []).isEmpty { Rectangle().fill(look.palette.line).frame(height: 1) }
+        BlockStack(blocks: block.blocks ?? []).environment(\.card, CardContext(poster: context.poster, tint: tint)).environment(\.onSurface, true)
     }
 
     @ViewBuilder

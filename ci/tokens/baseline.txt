@@ -396,7 +396,6 @@ swift/Sources/BlocksUI/Part/Fields.swift spacing: 10
 swift/Sources/BlocksUI/Part/Picture.swift .ui(12
 swift/Sources/BlocksUI/Part/Pill.swift .padding(.horizontal, 8
 swift/Sources/BlocksUI/Part/Pill.swift .padding(.vertical, 3
-swift/Sources/BlocksUI/Part/Pill.swift .ui(11
 swift/Sources/BlocksUI/Part/RoundButton.swift size: 15
 web/lint-fixtures/stale.css padding 6px
 web/src/css/base/control.css animation 1s
@@ -404,7 +403,6 @@ web/src/css/base/control.css min-width 28px
 web/src/css/base/control.css padding 1ch
 web/src/css/base/root.css background 25%
 web/src/css/kind/card.css border-top 3px
-web/src/css/kind/card.css box-shadow 3px
 web/src/css/kind/card.css box-shadow 3px
 web/src/css/kind/card.css max-width 40%
 web/src/css/kind/chart.css --chh 150px

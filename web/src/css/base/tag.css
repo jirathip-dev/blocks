@@ -1,5 +1,6 @@
 .tag{border:1px solid currentColor;border-radius:var(--radius);padding:0 var(--s1);font-size:var(--fs-meta);white-space:nowrap;color:var(--mute)}
-.tag.working,.tag.ok{color:var(--g)}.tag.needs,.tag.warn{color:var(--a)}.tag.fail,.tag.bad{color:var(--r)}.tag.done{color:var(--l)}
+.tag.working,.tag.ok{color:var(--g)}.tag.needs,.tag.warn{color:var(--a)}.tag.fail,.tag.bad{color:var(--r)}.tag.done{color:var(--l)}.tag.info{color:var(--c)}.tag.accent{color:var(--p)}
+.tag.mono{font-family:var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace)}
 .thw{font-weight:700}
 .pw{color:var(--mute);font-size:var(--fs-meta);font-weight:400;white-space:nowrap}
 .tag>.tgg{font-style:normal;font-weight:700;margin-inline-end:var(--s1)}

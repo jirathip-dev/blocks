@@ -378,18 +378,33 @@ fn tick_text(w: &mut W<'_>, v: Option<&Value>) {
 
 pub(crate) fn badge(w: &mut W<'_>, cls: &str, v: Option<&Value>) {
     if let Some(b) = v.filter(|v| !v.is_null()) {
-        let text = if b.is_object() { b.get("text") } else { Some(b) };
-        let tone = toned(Some(b)).1;
         w.raw(" ");
-        w.open("span", &format!("tag {cls} {tone}"), &[]);
-        if let Some(g) = tone_glyph(&tone) {
-            w.open("i", "tgg", &[("aria-hidden", "true")]);
-            w.text(g);
-            w.close("i");
-        }
-        tick_text(w, text);
-        w.close("span");
+        badge_inline(w, cls, b);
     }
+}
+
+pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value) {
+    let text = if b.is_object() { b.get("text") } else { Some(b) };
+    let tone = toned(Some(b)).1;
+    let mono = if b.get("mono") == Some(&Value::Bool(true)) {
+        "mono"
+    } else {
+        ""
+    };
+    let glyph = get(b, "glyph").filter(|s| !s.is_empty()).or_else(|| tone_glyph(&tone));
+    let all = ["tag", cls, tone.as_str(), mono]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    w.open("span", &all, &[]);
+    if let Some(g) = glyph {
+        w.open("i", "tgg", &[("aria-hidden", "true")]);
+        w.text(g);
+        w.close("i");
+    }
+    tick_text(w, text);
+    w.close("span");
 }
 
 pub(crate) fn tone_glyph(tone: &str) -> Option<&'static str> {

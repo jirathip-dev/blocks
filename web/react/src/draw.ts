@@ -37,10 +37,11 @@ export function ticked(v: unknown, cx: Ctx): ReactNode {
   return rec(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value(v)) : value(v);
 }
 
-/// A row's or card's badge: its tone's glyph, hidden from a screen reader, then its text.
+/// A row's or card's badge: its glyph (explicit or its tone's), hidden from a screen reader, then its text.
 export function badge(cls: string, l: Label, cx: Ctx): ReactNode {
-  const g = toneGlyph.get(l.tone ?? "");
-  return h("span", `tag ${cls} ${l.tone ?? ""}`, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(l.text, cx));
+  const g = l.glyph || toneGlyph.get(l.tone ?? "");
+  const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
+  return h("span", all, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(l.text, cx));
 }
 
 /// A figure as the plain theme draws it: the state's glyph, named by its word.

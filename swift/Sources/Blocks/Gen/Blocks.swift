@@ -412,11 +412,14 @@ public struct Bye: Codable, Equatable, Sendable {
 }
 
 public struct Card: Codable, Equatable, Sendable {
+    public var avatars: [String]?
     public var badge: Label?
+    public var badges: [Label]?
     public var blocks: [Block]?
     public var buttons: [Block]?
     public var color: String?
     public var divider: Bool?
+    public var dot: Tone?
     public var fold: Fold?
     public var id: String?
     public var kind: CardKind?
@@ -429,12 +432,15 @@ public struct Card: Codable, Equatable, Sendable {
     public var title: String?
     public var tone: Tone?
 
-    public init(badge: Label? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, color: String? = nil, divider: Bool? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Label]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+        self.avatars = avatars
         self.badge = badge
+        self.badges = badges
         self.blocks = blocks
         self.buttons = buttons
         self.color = color
         self.divider = divider
+        self.dot = dot
         self.fold = fold
         self.id = id
         self.kind = kind
@@ -1762,10 +1768,14 @@ public struct Keyrow: Codable, Equatable, Sendable {
 }
 
 public struct Label: Codable, Equatable, Sendable {
+    public var glyph: String?
+    public var mono: Bool?
     public var text: Shown
     public var tone: Tone?
 
-    public init(text: Shown, tone: Tone? = nil) {
+    public init(glyph: String? = nil, mono: Bool? = nil, text: Shown, tone: Tone? = nil) {
+        self.glyph = glyph
+        self.mono = mono
         self.text = text
         self.tone = tone
     }

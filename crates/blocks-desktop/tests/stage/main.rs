@@ -1,3 +1,4 @@
+mod card;
 mod chart;
 mod choice;
 mod composer;

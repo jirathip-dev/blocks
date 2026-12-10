@@ -120,10 +120,12 @@ impl From<Time> for Shown {
 }
 
 wire! {
-    /// A short text and its tone: a badge, or a toned subtitle.
+    /// A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face and `glyph` draws a mark before it.
     pub struct Label {
         text: Shown,
         tone: Option<Tone>,
+        mono: Option<bool>,
+        glyph: Option<String>,
     }
 }
 

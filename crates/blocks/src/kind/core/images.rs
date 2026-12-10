@@ -19,6 +19,7 @@ pub(super) fn sample() -> Vec<Block> {
         badge: Some(Label {
             text: "✎ 4".into(),
             tone: Some(Tone::Warn),
+            ..Label::default()
         }),
     };
     vec![Block::Images(Box::new(Images::new(vec![image]).id("shots")))]

@@ -1192,6 +1192,15 @@ export const defs: Record<string, Shape> = {
   "Card": {
     "additionalProperties": true,
     "properties": {
+      "avatars": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "badge": {
         "anyOf": [
           {
@@ -1200,6 +1209,15 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "badges": {
+        "items": {
+          "$ref": "#/$defs/Label"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "blocks": {
@@ -1230,6 +1248,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "dot": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "fold": {
@@ -4276,6 +4304,18 @@ export const defs: Record<string, Shape> = {
   },
   "Label": {
     "properties": {
+      "glyph": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mono": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "text": {
         "$ref": "#/$defs/Shown"
       },

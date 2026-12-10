@@ -37,4 +37,51 @@ extension RenderTests {
         XCTAssertGreaterThan(try pixels(asked, try near(palette.red)), 0)
         XCTAssertEqual(try pixels(asked, amber), 0)
     }
+
+    func testACardDrawsItsPhaseDotAvatarsWrappingBadgesAndBadToneBorderAndWash() throws {
+        let palette = Look(still: true).palette
+        let green = try near(palette.green)
+        let red = try near(palette.red)
+        let washed = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in
+            a > 200 && Int(r) - Int(g) >= 6 && Int(r) - Int(b) >= 6
+        }
+        let plain = BlocksView(
+            try block(#"{"type": "card", "id": "p", "title": "Deal"}"#),
+            source: .core
+        )
+        let bad = BlocksView(
+            try block(#"{"type": "card", "id": "b", "title": "Deal", "tone": "bad"}"#),
+            source: .core
+        )
+        let rich = BlocksView(
+            try block(
+                #"""
+                {
+                  "type": "card",
+                  "id": "r",
+                  "dot": "ok",
+                  "title": "ACME",
+                  "avatars": ["JK", "AL"],
+                  "badges": [
+                    {"text": "Quoted", "tone": "info"},
+                    {"text": "CR-2611-09", "mono": true},
+                    {"text": "SC", "tone": "ok", "glyph": "✓"},
+                    {"text": "QU", "tone": "warn", "glyph": "⏳"},
+                    {"text": "JO", "tone": "bad", "glyph": "✕"},
+                    {"text": "Costing", "glyph": "📄"},
+                    {"text": "Technical", "glyph": "🔧"}
+                  ]
+                }
+                """#
+            ),
+            source: .core
+        )
+        XCTAssertEqual(try pixels(plain, columns: 0.0...0.15, green), 0)
+        XCTAssertGreaterThan(try pixels(rich, columns: 0.0...0.15, green), 15, "dot draws in ok green before title")
+        XCTAssertGreaterThan(height(rich), height(plain) + 30, "badges row wraps beneath the title")
+        XCTAssertEqual(try pixels(plain, red), 0, "plain card has no red border")
+        XCTAssertGreaterThan(try pixels(bad, red), 200, "bad card draws a red border")
+        XCTAssertEqual(try pixels(plain, columns: 0.2...0.8, washed), 0, "plain card has no interior danger wash")
+        XCTAssertGreaterThan(try pixels(bad, columns: 0.2...0.8, washed), 500, "bad card washes the interior surface")
+    }
 }

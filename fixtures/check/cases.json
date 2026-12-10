@@ -1186,6 +1186,10 @@
     "faults": [],
     "name": "fixtures/blocks/card.json",
     "screen": {
+      "avatars": [
+        "JK",
+        "AL"
+      ],
       "badge": {
         "text": {
           "label": "lapses in {rel}",
@@ -1193,6 +1197,21 @@
         },
         "tone": "warn"
       },
+      "badges": [
+        {
+          "text": "Quoted",
+          "tone": "info"
+        },
+        {
+          "mono": true,
+          "text": "CR-2611-09"
+        },
+        {
+          "glyph": "✓",
+          "text": "SC",
+          "tone": "ok"
+        }
+      ],
       "blocks": [
         {
           "badge": {
@@ -1223,6 +1242,7 @@
           }
         }
       ],
+      "dot": "info",
       "id": "card",
       "kind": "ask",
       "meta": {
@@ -9207,6 +9227,10 @@
           "value": "2m"
         },
         {
+          "avatars": [
+            "JK",
+            "AL"
+          ],
           "badge": {
             "text": {
               "label": "lapses in {rel}",
@@ -9214,6 +9238,21 @@
             },
             "tone": "warn"
           },
+          "badges": [
+            {
+              "text": "Quoted",
+              "tone": "info"
+            },
+            {
+              "mono": true,
+              "text": "CR-2611-09"
+            },
+            {
+              "glyph": "✓",
+              "text": "SC",
+              "tone": "ok"
+            }
+          ],
           "blocks": [
             {
               "badge": {
@@ -9247,6 +9286,7 @@
               }
             }
           ],
+          "dot": "info",
           "fallback": {
             "subtitle": "waiting",
             "title": "q1"

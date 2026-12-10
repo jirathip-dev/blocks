@@ -545,8 +545,9 @@ function ticked2(v, cx) {
   return rec(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value(v)) : value(v);
 }
 function badge(cls, l, cx) {
-  const g = toneGlyph.get(l.tone ?? "");
-  return h("span", `tag ${cls} ${l.tone ?? ""}`, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked2(l.text, cx));
+  const g = l.glyph || toneGlyph.get(l.tone ?? "");
+  const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
+  return h("span", all, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked2(l.text, cx));
 }
 var figure = (f, cls) => {
   const s = String(f.state);
@@ -703,15 +704,21 @@ function card({ b, hooks: hooks4 }) {
   const mainBtn = main && shut ? btn(main.label, "main", void 0, main.action, { onClick: send5 }) : null;
   const line5 = fold2 ? h("div", "fold", { tabIndex: 0, role: "button", "aria-expanded": String(!shut), onClick: flip2 }, h("span", "fl", null, fold2.line), mainBtn) : null;
   if (shut) return h("div", cls, attrs, line5);
+  const avatars = (b.avatars ?? []).filter(Boolean);
+  const badges = b.badges ?? [];
+  const dot = b.dot ? h("i", `b-card__dot ${b.dot}`, { "aria-hidden": "true" }) : null;
+  const avs = avatars.length ? h("div", "b-card__avatars", null, ...avatars.map((a) => h("span", "b-card__avatar", null, a))) : null;
   const badge4 = b.badge ? [" ", badge("b-card__badge", b.badge, cx)] : [];
   const meta = b.meta ? [" ", h("span", "m", null, ticked2(b.meta, cx))] : [];
-  const head4 = b.title || b.badge ? h("div", "ch", null, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta) : null;
+  const head4 = b.title || b.badge || b.dot || avatars.length ? h("div", "ch", null, dot, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta, avs) : null;
+  const pills2 = badges.length ? h("div", "b-card__badges", null, ...badges.map((l) => badge("b-card__badge", l, cx))) : null;
   const buttons = b.buttons ?? [];
   const bar6 = buttons.length ? h("div", "bar b-card__actions", null, ...kids2(buttons)) : null;
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
   const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), null, ticked2(s.text, cx)) : null;
-  const rule = b.divider && (b.title || b.badge || b.subtitle) && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
-  return h("div", cls, attrs, line5, head4, sub, rule, ...kids2(b.blocks), bar6);
+  const headed = Boolean(b.title || b.badge || b.dot || avatars.length || badges.length || b.subtitle);
+  const rule = b.divider && headed && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
+  return h("div", cls, attrs, line5, head4, pills2, sub, rule, ...kids2(b.blocks), bar6);
 }
 
 // react/src/kinds/chart.ts

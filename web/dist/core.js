@@ -2210,6 +2210,15 @@ var defs = {
   "Card": {
     "additionalProperties": true,
     "properties": {
+      "avatars": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "badge": {
         "anyOf": [
           {
@@ -2218,6 +2227,15 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "badges": {
+        "items": {
+          "$ref": "#/$defs/Label"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "blocks": {
@@ -2248,6 +2266,16 @@ var defs = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "dot": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "fold": {
@@ -5294,6 +5322,18 @@ var defs = {
   },
   "Label": {
     "properties": {
+      "glyph": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mono": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "text": {
         "$ref": "#/$defs/Shown"
       },

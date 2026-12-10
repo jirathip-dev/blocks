@@ -186,6 +186,7 @@ fn paged() -> Block {
                 Cell::Label(Label {
                     text: status.into(),
                     tone: Some(tone),
+                    ..Label::default()
                 }),
             ),
             ("hours".into(), Cell::Number(hours.into())),
@@ -211,6 +212,7 @@ fn invoices() -> Vec<TableRow> {
         Cell::Label(Label {
             text: text.into(),
             tone: Some(tone),
+            ..Label::default()
         })
     };
     vec![

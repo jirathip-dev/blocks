@@ -29,15 +29,34 @@ export function card(b: Card, c: Ctx): HTMLElement {
     k.append(line);
     if (shut) return k;
   }
-  const head = h("div", "ch", h("b", "b-card__title as-title-label", b.title ?? ""));
+  const avatars = (b.avatars ?? []).filter(Boolean);
+  const badges = b.badges ?? [];
+  const head = el("div", "ch");
+  if (b.dot) {
+    const dot = el("i", `b-card__dot ${b.dot}`);
+    dot.setAttribute("aria-hidden", "true");
+    head.append(dot);
+  }
+  head.append(h("b", "b-card__title as-title-label", b.title ?? ""));
   if (b.badge) head.append(" ", badge("b-card__badge", b.badge));
   if (b.meta) head.append(" ", h("span", "m", ticked(b.meta)));
-  if (b.title || b.badge) k.append(head);
+  if (avatars.length) {
+    const row = el("div", "b-card__avatars");
+    for (const a of avatars) row.append(h("span", "b-card__avatar", a));
+    head.append(row);
+  }
+  if (b.title || b.badge || b.dot || avatars.length) k.append(head);
+  if (badges.length) {
+    const row = el("div", "b-card__badges");
+    for (const l of badges) row.append(badge("b-card__badge", l));
+    k.append(row);
+  }
   if (b.subtitle) {
     const s = tone(b.subtitle);
     k.append(h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), ticked(s.text)));
   }
-  if (b.divider && (b.title || b.badge || b.subtitle) && b.blocks?.length) k.append(el("hr", "b-card__divider"));
+  const headed = Boolean(b.title || b.badge || b.dot || avatars.length || badges.length || b.subtitle);
+  if (b.divider && headed && b.blocks?.length) k.append(el("hr", "b-card__divider"));
   k.append(...kids(b.blocks, c));
   const buttons = b.buttons ?? [];
   if (buttons.length) {

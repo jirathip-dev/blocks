@@ -40,6 +40,7 @@ pub(super) fn sample() -> Vec<Block> {
     let passed = Label {
         text: Shown::Text("passed".into()),
         tone: Some(Tone::Ok),
+        ..Label::default()
     };
     vec![Block::Row(Box::new(build().key("#686").badge(passed)))]
 }

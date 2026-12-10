@@ -138,8 +138,13 @@ impl Look {
             _ => 1.0,
         };
         let edge = tone.map_or_else(|| self.edge(ui), |t| self.tone(ui, Some(t)));
+        let fill = if matches!(tone, Some(Tone::Bad)) {
+            self.card(ui).lerp_to_gamma(self.tone(ui, tone), 0.08)
+        } else {
+            self.card(ui)
+        };
         Frame::group(ui.style())
-            .fill(self.card(ui))
+            .fill(fill)
             .stroke((width, edge))
             .corner_radius(self.radius())
     }
@@ -169,9 +174,11 @@ impl Look {
         let t = self.tokens(ui);
         let hex = match tone {
             Some(Tone::Ok | Tone::Done) => &t.g,
-            Some(Tone::Warn) => &t.a,
+            Some(Tone::Warn | Tone::Needs) => &t.a,
             Some(Tone::Bad | Tone::Fail) => &t.r,
-            Some(Tone::Mute) => &t.mute,
+            Some(Tone::Info | Tone::Working) => &t.c,
+            Some(Tone::Accent) => &t.p,
+            Some(Tone::Mute | Tone::Idle) => &t.mute,
             _ => &t.fg,
         };
         color(hex.as_str())
