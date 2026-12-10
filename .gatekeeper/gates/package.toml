@@ -1,4 +1,4 @@
-about = "one version in Cargo.toml and package.json; the npm tarball and the blocks and blocks-cli crates hold exactly ci/package/*.txt; publint and attw (esm-only) pass on the tarball; scripts/publish.test.sh and scripts/release.test.sh hold the tag, mismatch, notes, provenance and already-published rules; scripts/history-scrub.test.sh holds the history scrub"
+about = "one version in Cargo.toml (including workspace.dependencies pins) and package.json; the npm tarball and the blocks-macros, blocks, blocks-desktop and blocks-cli crates hold exactly ci/package/*.txt and pass cargo publish --dry-run; publint and attw (esm-only) pass on the tarball; scripts/publish.test.sh and scripts/release.test.sh hold the tag, mismatch, notes, provenance and already-published rules; scripts/history-scrub.test.sh holds the history scrub"
 fix = "bump Cargo.toml and package.json together; keep a package's files and its ci/package list in step (package.json `files`, a crate's `include`); fix what publint or attw names"
 budget_secs = 300
 setup = ["rust", "node"]

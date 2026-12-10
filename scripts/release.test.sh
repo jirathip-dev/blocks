@@ -15,7 +15,8 @@ cd "$t/repo"
 git init -q
 printf 'pub const SCHEMA_VERSION: u8 = 3;\n' > crates/blocks/src/lib.rs
 commit() {
-  printf '[workspace.package]\nversion = "%s"\n' "$1" > Cargo.toml
+  dv=${4:-=$1}
+  printf '[workspace.package]\nversion = "%s"\n\n[workspace.dependencies]\nblocks = { path = "crates/blocks", version = "%s" }\nblocks-macros = { path = "crates/blocks-macros", version = "=%s" }\n' "$1" "$dv" "$1" > Cargo.toml
   printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n}\n' "${2:-$1}" > package.json
   git add -A
   git commit -q --allow-empty -m "$3"
@@ -79,4 +80,7 @@ grep -qx "release: $(git rev-parse HEAD) would be tagged v3.2" "$t/out.log" || f
 if run --tag; then fail "a release with no eval result passed"; fi
 test -z "$(git tag -l v3.2)" || fail "a release with no eval result tagged"
 grep -qx 'release: the skill evals gave no result' "$t/err.log" || fail "no eval-result line"
+commit 3.2.0 '' 'chore: stale blocks dep (#12)' '=3.1.1'
+if run; then fail "a stale workspace.dependencies.blocks passed release.sh"; fi
+grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has =3.1.1, expected =3.2.0' "$t/err.log" || fail "no stale-dep line"
 echo "release tests pass"

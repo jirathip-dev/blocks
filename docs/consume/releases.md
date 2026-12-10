@@ -5,24 +5,27 @@
   publishes nothing.
 - The tag is `v<SCHEMA_VERSION>.<n>`: `SCHEMA_VERSION` from `crates/blocks/src/lib.rs`, `<n>` counting that
   version's earlier tags from 0. A commit is tagged once.
-- The tag is the version: `v<S>.<n>` needs the workspace `version` in `Cargo.toml` and `package.json`'s `version` at
-  `<S>.<n>.0`, bumped together in the commit that is released; else `release.sh` tags nothing and fails, naming the
-  version it wanted and each file's. The `package` gate fails a PR whose two versions disagree.
+- The tag is the version: `v<S>.<n>` needs the workspace `version` in `Cargo.toml`, the exact internal pins in
+  `[workspace.dependencies]` (`blocks`, `blocks-macros`) and `package.json`'s `version` at `<S>.<n>.0`, bumped together
+  in the commit that is released; else `release.sh` tags nothing and fails, naming the version it wanted and what
+  disagreed. The `package` gate fails a PR whose versions disagree.
 - Then the run waits for the owner's run card: the owner approves the tag. The approved `tag` step
   (`scripts/release.sh --tag`) tags the commit in the forge and publishes nothing; the mirror push carries the tag to
   GitLab.
 - GitLab CI publishes it: the `release` job in `.gitlab-ci.yml` runs only on tag pipelines. It runs
   `scripts/publish.sh --check` on the tag, then `scripts/publish.sh`: `npm publish --access public` (the committed
-  `web/dist`, no rebuild) through npm's trusted publisher, then `cargo publish` of `blocks` and `blocks-cli` with a
-  short-lived token crates.io's trusted publishing gives for the job's ID token. No registry token is stored anywhere.
-  A version already on a registry is skipped with a log line. `blocks-desk`, `blocks-desktop` and `blocks-site` are
-  not published.
+  `web/dist`, no rebuild) through npm's trusted publisher, then `cargo publish` of `blocks-macros`, `blocks`,
+  `blocks-desktop` and `blocks-cli` (in dependency order) with a short-lived token crates.io's trusted publishing gives
+  for the job's ID token. No registry token is stored anywhere. A version already on a registry is skipped with a log
+  line. `blocks-desk` and `blocks-site` are not published.
 - A failed or partial publish is run again by retrying the GitLab tag pipeline's `release` job: what is published
   already is skipped. Rerunning the local release run does not tag a tagged commit again.
 - Each package holds only its files: the npm tarball `package.json`, `README.md`, `LICENSE` and `web/dist`'s listed
-  files; each crate its `Cargo.toml`, `src/`, `README.md` and `LICENSE` (blocks-cli also its `templates/`). The lists
-  are `ci/package/*.txt`; the `package` gate packs all three on every PR and fails on a file outside or missing from
-  its list, and runs publint and attw (`--profile esm-only`) on the tarball.
+  files; each crate its `Cargo.toml`, `src/` and `LICENSE` (plus `README.md` on `blocks`, `blocks-desktop` and
+  `blocks-cli`, and `templates/` on `blocks-cli`). The lists are `ci/package/*.txt`; the `package` gate checks every
+  package on every PR, fails on a file outside or missing from its list, runs `cargo publish --dry-run` on all four
+  crates so an unpublishable manifest fails before the tag, and runs publint and attw (`--profile esm-only`) on the
+  tarball.
 - Before moving its pin, an app reads the tags between its pinned commit and the new one
   (`git tag -l 'v*' -n99`). Each tag's message opens with a "For apps" section: every `For apps:` line of the
   commits merged since the previous tag, so an app owner reads only that. Below it, each commit's subject.
