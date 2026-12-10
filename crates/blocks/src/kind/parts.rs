@@ -546,6 +546,14 @@ wire! {
 }
 
 wire! {
+    /// What a message's speaker is doing now: a short phrase and when it began.
+    pub struct Activity {
+        phrase: String,
+        since: String,
+    }
+}
+
+wire! {
     /// A gesture a block allows: the action its result is sent as, under `name` in the action's values.
     pub struct Gesture {
         action: String,

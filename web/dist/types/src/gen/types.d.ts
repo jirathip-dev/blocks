@@ -25,6 +25,10 @@ export type Action = {
     screen: string;
     values?: Record<string, unknown> | null;
 };
+export type Activity = {
+    phrase: string;
+    since: string;
+};
 export type Align = "start" | "end";
 export type Answer = {
     close?: boolean | null;
@@ -765,6 +769,7 @@ export type Media = {
     width: number;
 };
 export type Message = {
+    activity?: Activity | null;
     avatar?: string | null;
     blocks?: Block[] | null;
     files?: Attachment[] | null;

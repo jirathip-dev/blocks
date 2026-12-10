@@ -135,6 +135,22 @@
       ],
       "type": "object"
     },
+    "Activity": {
+      "description": "What a message's speaker is doing now: a short phrase and when it began.",
+      "properties": {
+        "phrase": {
+          "type": "string"
+        },
+        "since": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phrase",
+        "since"
+      ],
+      "type": "object"
+    },
     "Align": {
       "anyOf": [
         {
@@ -5145,8 +5161,18 @@
     },
     "Message": {
       "additionalProperties": true,
-      "description": "One message of a conversation: who said it, what was said as blocks, and its attachments.",
+      "description": "One message of a conversation: who said it, what was said as blocks, its attachments and what its speaker is doing now.",
       "properties": {
+        "activity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Activity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "avatar": {
           "type": [
             "string",

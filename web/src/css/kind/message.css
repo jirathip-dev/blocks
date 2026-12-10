@@ -25,3 +25,17 @@
 .mff{display:flex;align-items:center;justify-content:flex-start;height:auto;line-height:inherit;text-transform:none;gap:var(--s2);min-height:var(--hit);max-width:100%;padding:0 var(--s3);box-sizing:border-box;border:1px solid var(--edge);background:var(--card);color:var(--fg);font:inherit;text-align:left;text-decoration:none}
 .mff>.mfx{flex:none;font-size:var(--fs-meta);color:var(--mute);text-transform:lowercase}
 .mff>.mfn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--link);text-decoration:underline;text-underline-offset:var(--seam)}
+.mact{display:flex;align-items:baseline;gap:var(--s1);min-width:0;margin:0;color:var(--mute)}
+.maw{display:grid;min-width:0}
+.map{grid-area:1/1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mat{flex:none;font-size:var(--fs-meta);font-variant-numeric:tabular-nums}
+.map.mao{animation:mact-out calc(var(--enter) * var(--motion,1)) var(--ease) forwards}
+.map.mai{animation:mact-in calc(var(--enter) * var(--motion,1)) var(--ease) backwards}
+.mb.mho{position:relative}
+.mb>.mact.mao{position:absolute;top:0;left:0;right:0;animation:mact-fade calc(var(--enter) * var(--motion,1)) var(--ease) forwards}
+.mb.mho>:not(.mact){animation:mact-rise calc(var(--enter) * var(--motion,1)) var(--ease) backwards}
+@keyframes mact-out{to{opacity:0;transform:translateY(calc(-1 * var(--rise)))}}
+@keyframes mact-in{from{opacity:0;transform:translateY(var(--rise))}}
+@keyframes mact-rise{from{opacity:0;transform:translateY(calc(var(--rise) / 2))}}
+@keyframes mact-fade{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.maw>.map.mao,.mb>.mact.mao{animation:mact-fade calc(var(--enter) * var(--motion,1)) var(--ease) forwards!important}.maw>.map.mai,.mb.mho>:not(.mact){animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease) backwards!important}}

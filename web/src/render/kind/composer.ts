@@ -1,7 +1,7 @@
 import type { Composer, Queued } from "../../gen/types.ts";
 import type { Blk } from "../../core/tree.ts";
 import { type FileRow, send as upload } from "../../core/field/files.ts";
-import { now } from "../../core/clock.ts";
+import { clock, secs } from "../../core/clock.ts";
 import { nonce } from "../../core/nonce.ts";
 import { type Ctx, obj } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
@@ -90,9 +90,9 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     const p = el("div", "pill");
     const tick = () => {
       if (!navigator.onLine) return p.replaceChildren(el("span", "r", "offline · tap to retry"));
-      const s = Math.max(0, Math.floor((now() - Date.parse(String(obj(b.working)["since"]))) / 1000));
+      const s = secs(String(obj(b.working)["since"]));
       const fig = c.theme.figure({ state: "working" });
-      p.replaceChildren(...(fig ? [fig] : []), h("span", "pt", d.stopping ? "stopping…" : `working ${s >= 60 ? `${Math.floor(s / 60)}m ` : ""}${s % 60}s`));
+      p.replaceChildren(...(fig ? [fig] : []), h("span", "pt", d.stopping ? "stopping…" : `working ${clock(s)}`));
       const x = btn("stop", "bad", undefined, act("stop"));
       x.onclick = async (e) => {
         e.stopPropagation();

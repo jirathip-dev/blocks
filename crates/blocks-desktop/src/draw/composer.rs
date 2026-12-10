@@ -8,7 +8,7 @@ use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
 use crate::menu;
-use crate::text::unix;
+use crate::text::{clock, unix};
 
 pub(super) const DRAW: Option<Draw<Composer>> = Some(draw);
 
@@ -79,10 +79,7 @@ fn clipped(ui: &mut Ui, room: f32, text: RichText) {
 
 fn since(b: &Composer, now: f64) -> String {
     let start = b.working.as_ref().and_then(|w| unix(&w.since)).unwrap_or(now);
-    let s = (now - start).max(0.0).floor();
-    let m = (s / 60.0).floor();
-    let min = if m > 0.0 { format!("{m:.0}m ") } else { String::new() };
-    format!("working {min}{:.0}s", s % 60.0)
+    format!("working {}", clock(now - start))
 }
 
 fn working(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {

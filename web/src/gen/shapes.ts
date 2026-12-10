@@ -159,6 +159,21 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Activity": {
+    "properties": {
+      "phrase": {
+        "type": "string"
+      },
+      "since": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "phrase",
+      "since"
+    ],
+    "type": "object"
+  },
   "Align": {
     "anyOf": [
       {
@@ -4734,6 +4749,16 @@ export const defs: Record<string, Shape> = {
   "Message": {
     "additionalProperties": true,
     "properties": {
+      "activity": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Activity"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "avatar": {
         "type": [
           "string",

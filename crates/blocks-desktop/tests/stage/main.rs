@@ -4,6 +4,7 @@ mod diff;
 mod form;
 mod island;
 mod lines;
+mod message;
 mod nav;
 mod pictures;
 mod row;

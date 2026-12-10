@@ -71,6 +71,16 @@ public struct Action: Codable, Equatable, Sendable {
     }
 }
 
+public struct Activity: Codable, Equatable, Sendable {
+    public var phrase: String
+    public var since: String
+
+    public init(phrase: String, since: String) {
+        self.phrase = phrase
+        self.since = since
+    }
+}
+
 public struct Align: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -1970,6 +1980,7 @@ public struct Media: Codable, Equatable, Sendable {
 }
 
 public struct Message: Codable, Equatable, Sendable {
+    public var activity: Activity?
     public var avatar: String?
     public var blocks: [Block]?
     public var files: [Attachment]?
@@ -1979,7 +1990,8 @@ public struct Message: Codable, Equatable, Sendable {
     public var show: Expr?
     public var time: String?
 
-    public init(avatar: String? = nil, blocks: [Block]? = nil, files: [Attachment]? = nil, id: String? = nil, name: String, role: Role, show: Expr? = nil, time: String? = nil) {
+    public init(activity: Activity? = nil, avatar: String? = nil, blocks: [Block]? = nil, files: [Attachment]? = nil, id: String? = nil, name: String, role: Role, show: Expr? = nil, time: String? = nil) {
+        self.activity = activity
         self.avatar = avatar
         self.blocks = blocks
         self.files = files

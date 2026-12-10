@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Block, Part, Span, Tap, Text, Tool, ToolState};
+use crate::kind::{Activity, Block, Part, Span, Tap, Text, Tool, ToolState};
 
 listed! { 35: Message(Message) = "message" }
 
@@ -16,7 +16,7 @@ wire! {
 }
 
 kind! {
-    /// One message of a conversation: who said it, what was said as blocks, and its attachments.
+    /// One message of a conversation: who said it, what was said as blocks, its attachments and what its speaker is doing now.
     pub struct Message {
         id: Option<String>,
         role: Role,
@@ -25,6 +25,7 @@ kind! {
         time: Option<String>,
         blocks: Option<Vec<Block>>,
         files: Option<Vec<Attachment>>,
+        activity: Option<Activity>,
     }
 }
 
@@ -49,7 +50,12 @@ pub(super) fn sample() -> Vec<Block> {
         .id("chat-read")
         .summary("patch.rs, 238 lines")
         .body("use std::fmt;");
-    vec![Block::Message(Box::new(
+    let doing = Activity {
+        phrase: "Reading both files".into(),
+        since: "2026-01-01T09:00:00Z".into(),
+    };
+    vec![
+        Block::Message(Box::new(
         Message::new(Role::Agent, "Scout")
             .id("chat")
             .avatar("media/sample.svg")
@@ -63,5 +69,12 @@ pub(super) fn sample() -> Vec<Block> {
                 file("page.svg", false),
                 file("sample.svg", true),
             ]),
-    ))]
+        )),
+        Block::Message(Box::new(
+            Message::new(Role::Agent, "Scout")
+                .id("activity")
+                .avatar("media/sample.svg")
+                .activity(doing),
+        )),
+    ]
 }

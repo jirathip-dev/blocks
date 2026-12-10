@@ -85,7 +85,7 @@ internal struct ComposerBlock: View {
             Circle().fill(look.palette.foreground).frame(width: 6, height: 6)
             Clocked(every: 1) { now in
                 let seconds = Int(max(0, now.timeIntervalSince(since ?? now)))
-                Text("working \(seconds >= 60 ? "\(seconds / 60)m " : "")\(seconds % 60)s").ui(13, .regular, look)
+                Text("working \(clock(seconds))").ui(13, .regular, look)
             }
             Spacer(minLength: 4)
             if let stop = name("stop") {

@@ -1,0 +1,9 @@
+{
+  "kind": "message",
+  "id": "activity",
+  "variant": "agent",
+  "drawn": "native",
+  "role": "article",
+  "name": "Scout",
+  "children": []
+}

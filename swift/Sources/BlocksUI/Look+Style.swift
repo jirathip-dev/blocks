@@ -34,6 +34,7 @@ internal enum Scale {
     static let figure: CGFloat = 40
     static let blink = 0.5
     static let held = 0.6
+    static let settled = 1.0
     static let caret = "▍"
 }
 

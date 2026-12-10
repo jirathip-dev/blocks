@@ -1,6 +1,6 @@
 # `message`
 
-One message of a conversation: who said it, what was said as blocks, and its attachments.
+One message of a conversation: who said it, what was said as blocks, its attachments and what its speaker is doing now.
 
 The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/builders.ts`.
 
@@ -8,6 +8,7 @@ The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/bui
 
 | field | type | |
 |---|---|---|
+| `activity` | `Activity` | optional |
 | `avatar` | `string` | optional |
 | `blocks` | `Block[]` | optional |
 | `files` | `Attachment[]` | optional |

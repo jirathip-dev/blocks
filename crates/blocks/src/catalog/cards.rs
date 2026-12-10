@@ -379,6 +379,7 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "message", about: "One message of a conversation", fields: &[
         Slot { name: "name", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "role", ty: "\"agent\"|\"owner\"|\"system\"", need: true, names: &[], sends: false },
+        Slot { name: "activity", ty: "Activity", need: false, names: &["Activity"], sends: false },
         Slot { name: "avatar", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "files", ty: "Attachment[]", need: false, names: &["Attachment"], sends: false },
@@ -456,6 +457,7 @@ pub(crate) static KINDS: &[Card] = &[
 #[rustfmt::skip]
 pub(crate) static PARTS: &[Part] = &[
     Part { name: "Act", input: "", line: "{label: string, action?: string, confirm?: Confirm, icon?: string, menu?: Act[], tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
+    Part { name: "Activity", input: "", line: "{phrase: string, since: string}", names: &[] },
     Part { name: "Attachment", input: "", line: "{name: string, tap: Tap, src?: string}", names: &["Tap"] },
     Part { name: "Band", input: "", line: "{id: string, type: string, blocks?: Block[], header?: string, rows?: SceneRow[]}", names: &["SceneRow"] },
     Part { name: "Bar", input: "", line: "{label: string, value: number, sub?: string, tone?: Tone}", names: &["Tone"] },

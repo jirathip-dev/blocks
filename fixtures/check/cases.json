@@ -3205,6 +3205,22 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/message-activity.json",
+    "screen": {
+      "activity": {
+        "phrase": "Reading both files",
+        "since": "2026-01-01T09:00:00Z"
+      },
+      "avatar": "media/sample.svg",
+      "id": "activity",
+      "name": "Scout",
+      "role": "agent",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/message.json",
     "screen": {
       "avatar": "media/sample.svg",
@@ -11703,6 +11719,20 @@
           "name": "Scout",
           "role": "agent",
           "time": "14:32",
+          "type": "message"
+        },
+        {
+          "activity": {
+            "phrase": "Reading both files",
+            "since": "2026-01-01T09:00:00Z"
+          },
+          "avatar": "media/sample.svg",
+          "fallback": {
+            "title": "Scout"
+          },
+          "id": "activity",
+          "name": "Scout",
+          "role": "agent",
           "type": "message"
         },
         {

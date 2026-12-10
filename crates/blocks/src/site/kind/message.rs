@@ -91,6 +91,17 @@ pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool) {
         files.iter().filter(|f| !image(f)).for_each(|f| file(w, b, f));
         w.close("div");
     }
+    if let Some(phrase) = b.get("activity").and_then(|a| get(a, "phrase")) {
+        let live = [("role", "status"), ("aria-live", "polite"), ("aria-atomic", "true")];
+        w.open("p", "mact", &live);
+        w.el("span", "b-sr", &format!("{name}: {phrase}"));
+        w.open("span", "maw", &[]);
+        w.open("span", "map", &[("title", phrase), ("aria-hidden", "true")]);
+        w.text(phrase);
+        w.close("span");
+        w.close("span");
+        w.close("p");
+    }
     w.close("div");
     w.close("article");
 }

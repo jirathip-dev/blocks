@@ -26,3 +26,6 @@ internal struct Clocked<Content: View>: View {
         }
     }
 }
+
+/// Seconds as a running clock: `42s`, `1m 5s`.
+internal func clock(_ seconds: Int) -> String { "\(seconds >= 60 ? "\(seconds / 60)m " : "")\(seconds % 60)s" }

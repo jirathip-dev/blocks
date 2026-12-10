@@ -29,3 +29,12 @@ fn a_message_draws_its_time_in_the_head_omits_it_unset_and_a_repeat_speaker_hide
         "{html}"
     );
 }
+
+#[test]
+fn a_working_message_draws_its_phrase_still_in_a_polite_status_read_with_its_speaker() {
+    let b: serde_json::Value =
+        serde_json::from_str(include_str!("../../../fixtures/blocks/message-activity.json")).unwrap();
+    let html = site::fragment(&Built::new(b), "/act");
+    let row = r#"<p class="mact" role="status" aria-live="polite" aria-atomic="true"><span class="b-sr">Scout: Reading both files</span><span class="maw"><span class="map" title="Reading both files" aria-hidden="true">Reading both files</span></span></p></div></article>"#;
+    assert!(html.contains(row), "{html}");
+}

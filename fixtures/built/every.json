@@ -3810,6 +3810,20 @@
       "type": "message"
     },
     {
+      "activity": {
+        "phrase": "Reading both files",
+        "since": "2026-01-01T09:00:00Z"
+      },
+      "avatar": "media/sample.svg",
+      "fallback": {
+        "title": "Scout"
+      },
+      "id": "activity",
+      "name": "Scout",
+      "role": "agent",
+      "type": "message"
+    },
+    {
       "fallback": {
         "title": "Test"
       },

@@ -4,6 +4,7 @@ import SwiftUI
 internal struct MessageBlock: View {
     @Environment(\.look) private var look
     @Environment(\.continues) private var continues
+    @Environment(\.appBlocks) private var appBlocks
     internal let block: Blocks.Message
 
     internal var body: some View {
@@ -36,8 +37,14 @@ internal struct MessageBlock: View {
                         if owner { Rectangle().fill(look.palette.foreground).frame(width: Scale.mark) }
                     }
                 files
+                if let activity = block.activity {
+                    Doing(name: block.name, activity: activity).transition(.opacity)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .animation(
+                look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion),
+                value: block.activity == nil)
         }
     }
 
@@ -56,7 +63,9 @@ internal struct MessageBlock: View {
     @ViewBuilder private func avatar(_ owner: Bool) -> some View {
         let palette = look.palette
         Group {
-            if let src = block.avatar {
+            if let draw = appBlocks?.avatar, let json = try? JSONValue(block) {
+                draw(json)
+            } else if let src = block.avatar {
                 Picture(src: src, alt: nil)
             } else {
                 Text(block.name.first.map { String($0).uppercased() } ?? "").ui(Scale.cell, .bold, look)
@@ -88,6 +97,46 @@ internal struct MessageBlock: View {
         }
         ForEach(Array(files.filter { $0.src == nil }.enumerated()), id: \.offset) { _, file in
             Attached(file: file) { FileLine(name: file.name) }
+        }
+    }
+}
+
+private struct Doing: View {
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    fileprivate let name: String
+    fileprivate let activity: Activity
+
+    fileprivate var body: some View {
+        let tiles = look.tiles ?? .default
+        let since = activity.since.date
+        HStack(alignment: .firstTextBaseline, spacing: Scale.pad) {
+            ZStack(alignment: .leading) {
+                Text(activity.phrase).ui(Scale.cell, .regular, look).lineLimit(1).truncationMode(.tail)
+                    .help(activity.phrase).id(activity.phrase)
+                    .transition(
+                        reduce
+                            ? .opacity
+                            : .asymmetric(
+                                insertion: .offset(y: tiles.rise).combined(with: .opacity),
+                                removal: .offset(y: -tiles.rise).combined(with: .opacity)))
+            }
+            .clipped()
+            Clocked(every: 1) { now in
+                let seconds = Int(max(0, now.timeIntervalSince(since ?? now)))
+                if seconds >= 10 {
+                    Text("· \(clock(seconds))").ui(Scale.meta, .regular, look).monospacedDigit().fixedSize()
+                }
+            }
+            .accessibilityHidden(true)
+        }
+        .foregroundStyle(look.palette.mute)
+        .animation(look.motion == 0 ? nil : eased(look.easing, tiles.enter * look.motion), value: activity.phrase)
+        .task(id: activity.phrase) {
+            guard (try? await Task.sleep(for: .seconds(Scale.settled))) != nil else { return }
+            var said = AttributedString("\(name): \(activity.phrase)")
+            said.accessibilitySpeechAnnouncementPriority = .low
+            AccessibilityNotification.Announcement(said).post()
         }
     }
 }

@@ -1,6 +1,6 @@
 import { createElement, type KeyboardEvent, type MouseEvent, type ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type Composer, type FileRow, nonce as mint, type Queued, send as upload } from "../../../src/core/index.ts";
-import { now } from "../../../src/core/clock.ts";
+import { clock, secs } from "../../../src/core/clock.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { btn, figure, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -22,8 +22,7 @@ function Pill({ b, post }: { b: Composer; post: Post }) {
     if (await post(stop, {})) setStopping(true);
   };
   if (!navigator.onLine) return h("div", "pill", { onClick: () => tick((n) => n + 1) }, h("span", "r", null, "offline · tap to retry"));
-  const s = Math.max(0, Math.floor((now() - Date.parse(String(b.working?.since))) / 1000));
-  const said = stopping ? "stopping…" : `working ${s >= 60 ? `${Math.floor(s / 60)}m ` : ""}${s % 60}s`;
+  const said = stopping ? "stopping…" : `working ${clock(secs(String(b.working?.since)))}`;
   return h("div", "pill", null, figure({ state: "working" }, ""), h("span", "pt", null, said), stop && !stopping ? btn("stop", "bad", undefined, stop, { onClick: halt }) : null);
 }
 

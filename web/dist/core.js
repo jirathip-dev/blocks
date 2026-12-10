@@ -1117,6 +1117,21 @@ var defs = {
     ],
     "type": "object"
   },
+  "Activity": {
+    "properties": {
+      "phrase": {
+        "type": "string"
+      },
+      "since": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "phrase",
+      "since"
+    ],
+    "type": "object"
+  },
   "Align": {
     "anyOf": [
       {
@@ -5692,6 +5707,16 @@ var defs = {
   "Message": {
     "additionalProperties": true,
     "properties": {
+      "activity": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Activity"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "avatar": {
         "type": [
           "string",
