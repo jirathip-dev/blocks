@@ -3,6 +3,7 @@
 .sh.r{color:var(--r)}.sh.g{color:var(--g)}
 .sh .thw{color:inherit}
 .foot{font-size:var(--fs-meta)}
-.sf{display:flex;align-items:center;gap:var(--s1);width:100%;min-height:var(--hit);padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
-.sf::before{content:"▾"}
-.sf[aria-expanded=false]::before{content:"▸"}
+.sf{display:flex;align-items:center;gap:var(--s1);width:100%;min-height:var(--hit);padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;justify-content:flex-start;cursor:pointer}
+.sf::before{content:"▾"!important;position:static}
+.sf[aria-expanded=false]::before{content:"▸"!important}
+.sf::after{content:none}
