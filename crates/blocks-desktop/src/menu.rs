@@ -1,8 +1,9 @@
 use blocks::{Act, Tone};
 use egui::accesskit::{Role, Toggled};
+use egui::emath::TSTransform;
 use egui::{
-    pos2, vec2, Align, AtomExt, Button, Layout, Popup, PopupCloseBehavior, Rect, RectAlign, Response, RichText,
-    ScrollArea, Shape, Stroke, Ui,
+    pos2, vec2, Align, AtomExt, Button, LayerId, Layout, Order, Popup, PopupCloseBehavior, Rect, RectAlign, Response,
+    RichText, ScrollArea, Shape, Stroke, Ui,
 };
 
 use crate::act;
@@ -14,7 +15,13 @@ use crate::look::{MARK, TAP};
 pub(crate) const MORE: &str = "…";
 const GAP: f32 = 4.0;
 const TALL: f32 = 0.6;
-const BELOW: [RectAlign; 3] = [RectAlign::BOTTOM_START, RectAlign::TOP_END, RectAlign::TOP_START];
+const ABOVE: [RectAlign; 2] = [RectAlign::TOP_START, RectAlign::BOTTOM_START];
+const BELOW: [RectAlign; 4] = [
+    RectAlign::BOTTOM_END,
+    RectAlign::BOTTOM_START,
+    RectAlign::TOP_END,
+    RectAlign::TOP_START,
+];
 
 struct Entry<'a> {
     label: &'a str,
@@ -54,9 +61,43 @@ pub(crate) fn beside(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], ad
 }
 
 pub(crate) fn acts(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said: Option<&str>, list: &[Act]) {
-    if list.is_empty() {
-        return;
+    if !list.is_empty() {
+        acts_at(ui, cx, name, b, said, list, &BELOW);
     }
+}
+
+pub(crate) fn grows(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    name: &str,
+    b: Button<'_>,
+    said: (&str, &str),
+    list: &[Act],
+    took: f32,
+) -> (Response, f32) {
+    let r = acts_at(ui, cx, name, b, None, list, &ABOVE);
+    let pop = Popup::default_response_id(&r);
+    let open = Popup::is_id_open(ui.ctx(), pop);
+    ui.ctx()
+        .accesskit_node_builder(r.id, |n| n.set_label(if open { said.1 } else { said.0 }));
+    let k = ui.ctx().animate_bool_with_time(pop.with("grow"), open, took);
+    let at = r.rect.center().to_vec2();
+    let grow = TSTransform::from_translation(at)
+        * TSTransform::from_scaling(0.4 + 0.6 * k)
+        * TSTransform::from_translation(-at);
+    ui.ctx().set_transform_layer(LayerId::new(Order::Foreground, pop), grow);
+    (r, k)
+}
+
+fn acts_at(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    name: &str,
+    b: Button<'_>,
+    said: Option<&str>,
+    list: &[Act],
+    at: &[RectAlign],
+) -> Response {
     for a in list.iter().filter_map(act::sends) {
         cx.rec.action(a);
     }
@@ -64,7 +105,7 @@ pub(crate) fn acts(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said
     if let Some(s) = said {
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(s));
     }
-    let picked = popup(ui, cx, &r, |ui, cx| {
+    let picked = popup(ui, cx, &r, at, |ui, cx| {
         let (mut picked, mut plain, mut ruled) = (None, false, false);
         for a in list {
             let bad = a.tone == Some(Tone::Bad);
@@ -90,6 +131,7 @@ pub(crate) fn acts(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said
     if let Some(a) = picked.flatten() {
         act::run(ui, cx, a);
     }
+    r
 }
 
 pub(crate) fn options<'a>(
@@ -102,7 +144,7 @@ pub(crate) fn options<'a>(
     cur: Option<&str>,
 ) -> (Response, Option<&'a str>) {
     let r = button(ui, cx, name, b, on && !all.is_empty());
-    let picked = popup(ui, cx, &r, |ui, cx| {
+    let picked = popup(ui, cx, &r, &BELOW, |ui, cx| {
         let mut picked = None;
         for o in all {
             let e = Entry {
@@ -129,13 +171,19 @@ fn button(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, on: bool) -> 
     r
 }
 
-fn popup<R>(ui: &Ui, cx: &mut Cx<'_>, r: &Response, add: impl FnOnce(&mut Ui, &mut Cx<'_>) -> R) -> Option<R> {
+fn popup<R>(
+    ui: &Ui,
+    cx: &mut Cx<'_>,
+    r: &Response,
+    at: &[RectAlign],
+    add: impl FnOnce(&mut Ui, &mut Cx<'_>) -> R,
+) -> Option<R> {
     let screen = ui.ctx().content_rect();
     let wide = (screen.width() - 2.0 * cx.look.margin()).clamp(0.0, TAP * 8.0);
     Popup::menu(r)
         .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
-        .align(RectAlign::BOTTOM_END)
-        .align_alternatives(&BELOW)
+        .align(at.first().copied().unwrap_or(RectAlign::BOTTOM_END))
+        .align_alternatives(at)
         .gap(GAP)
         .show(|ui| {
             ui.set_min_width(wide.min(TAP * 4.0));

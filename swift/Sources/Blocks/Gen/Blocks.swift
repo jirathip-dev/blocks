@@ -681,21 +681,25 @@ public struct ColumnKind: RawRepresentable, Hashable, Codable, Equatable, Sendab
 public struct Composer: Codable, Equatable, Sendable {
     public var action: String
     public var acts: [String: String]?
+    public var add: Act?
     public var chips: [ComposerChip]?
     public var id: String?
     public var label: String?
+    public var look: ComposerLook?
     public var placeholder: String?
     public var queued: [Queued]?
     public var show: Expr?
     public var values: [String: JSONValue]?
     public var working: Working?
 
-    public init(action: String, acts: [String: String]? = nil, chips: [ComposerChip]? = nil, id: String? = nil, label: String? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
+    public init(action: String, acts: [String: String]? = nil, add: Act? = nil, chips: [ComposerChip]? = nil, id: String? = nil, label: String? = nil, look: ComposerLook? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
         self.action = action
         self.acts = acts
+        self.add = add
         self.chips = chips
         self.id = id
         self.label = label
+        self.look = look
         self.placeholder = placeholder
         self.queued = queued
         self.show = show
@@ -714,6 +718,14 @@ public struct ComposerChip: Codable, Equatable, Sendable {
         self.cur = cur
         self.name = name
     }
+}
+
+public struct ComposerLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let box = Self(rawValue: "box")
+    public static let pill = Self(rawValue: "pill")
+    public static let all: [Self] = [.box, .pill]
 }
 
 public struct Confirm: Codable, Equatable, Sendable {

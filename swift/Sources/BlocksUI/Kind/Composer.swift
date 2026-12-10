@@ -18,22 +18,69 @@ internal struct Outbox {
     internal mutating func edited() { nonce = nil }
 }
 
+/// The pill's last button: call while the field is empty and the composer has `acts.call`, else send.
+internal struct PillGo: Equatable {
+    internal let said: String
+    internal let action: String
+    internal let calls: Bool
+
+    internal init(_ block: Composer, draft: String) {
+        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let call = empty ? block.acts?["call"] : nil
+        (said, action, calls) = call.map { ("Call", $0, true) } ?? ("Send", block.action, false)
+    }
+}
+
+/// How the pill moves: call and send trade places by scale and fade, and + grows its menu from its own corner; still, they swap and the menu only fades.
+internal struct PillMotion {
+    internal let still: Bool
+    internal var shrunk: CGFloat { still ? 1 : 0.6 }
+    internal var seed: CGFloat { still ? 1 : 0.4 }
+    internal var turn: Double { 45 }
+    internal var morph: AnyTransition { still ? .identity : .scale(scale: shrunk).combined(with: .opacity) }
+    internal var grow: AnyTransition { still ? .opacity : .scale(scale: seed, anchor: .bottomLeading).combined(with: .opacity) }
+}
+
 internal struct ComposerBlock: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
     @Environment(\.acted) private var acted
-    @State private var draft = ""
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var draft: String
     @State private var picks: [String: JSONValue] = [:]
     @State private var editing: Queued?
     @State private var outbox = Outbox()
+    @State private var open = false
     internal let block: Composer
+
+    internal init(block: Composer) {
+        self.block = block
+        _draft = State(initialValue: block.look == .pill ? block.values?["text"]?.string ?? "" : "")
+    }
 
     private var working: Working? { block.working }
 
     internal var body: some View {
+        if block.look == .pill {
+            VStack(alignment: .leading, spacing: Scale.pad * 2) {
+                above
+                chips
+                pill
+            }
+            .onChange(of: draft) { outbox.edited() }
+        } else {
+            box
+        }
+    }
+
+    @ViewBuilder private var above: some View {
+        if let working { strip(working) }
+        ForEach(Array((block.queued ?? []).enumerated()), id: \.offset) { _, item in queued(item) }
+    }
+
+    private var box: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let working { strip(working) }
-            ForEach(Array((block.queued ?? []).enumerated()), id: \.offset) { _, item in queued(item) }
+            above
             HStack(alignment: .bottom, spacing: 8) {
                 SwiftUI.TextField(block.placeholder ?? "", text: $draft, axis: .vertical).lineLimit(1...6)
                     .ui(15, .regular, look).textFieldStyle(.plain).padding(.horizontal, 12).padding(.vertical, 9)
@@ -52,6 +99,64 @@ internal struct ComposerBlock: View {
         }
         .padding(12).surface(look, radius: 22)
         .onChange(of: draft) { outbox.edited() }
+    }
+
+    private var pill: some View {
+        let go = PillGo(block, draft: draft)
+        let tiles = look.tiles ?? .default
+        let motion = PillMotion(still: reduce || look.still || look.motion == 0)
+        let ease = motion.still ? nil : eased(look.easing, tiles.enter * look.motion)
+        return HStack(spacing: Scale.pad) {
+            Button { withAnimation(ease ?? .linear(duration: 0)) { open.toggle() } } label: {
+                round("+").rotationEffect(.degrees(open ? motion.turn : 0))
+            }
+            .buttonStyle(.plain).accessibilityLabel(open ? "Close" : "More")
+            SwiftUI.TextField(block.placeholder ?? "", text: $draft, axis: .vertical).lineLimit(1...6)
+                .ui(Scale.title, .regular, look).textFieldStyle(.plain).accessibilityLabel("message")
+            if let mic = name("mic") {
+                Button { post(mic, [:]) } label: { round("mic") }.buttonStyle(.plain)
+                    .accessibilityLabel("Dictate").modifier(Identified(id: mic, action: true))
+            }
+            Button { if go.calls { post(go.action, [:]) } else { send() } } label: {
+                ZStack {
+                    if go.calls { round("call").transition(motion.morph) } else { round("send").transition(motion.morph) }
+                }
+            }
+            .buttonStyle(.plain).accessibilityLabel(go.said).modifier(Identified(id: go.action, action: true))
+            #if !os(watchOS)
+                .keyboardShortcut(.return, modifiers: .command)
+            #endif
+        }
+        .animation(ease, value: go.calls)
+        .padding(Scale.pad).surface(look, radius: 44)
+        .overlay(alignment: .topLeading) {
+            if open, let items = block.add?.menu, !items.isEmpty {
+                menu(items).alignmentGuide(.top) { $0[.bottom] + Scale.gap }.transition(motion.grow)
+            }
+        }
+    }
+
+    private func round(_ word: String) -> some View {
+        Text(word).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.foreground)
+            .frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+    }
+
+    private func menu(_ items: [Act]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                Button {
+                    open = false
+                    post(item.action, item.values ?? [:])
+                } label: {
+                    Text(item.label).ui(Scale.cell, .regular, look).foregroundStyle(look.palette.foreground)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(.horizontal, Scale.gap * 2)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain).modifier(Identified(id: item.action, action: true))
+            }
+        }
+        .frame(width: Scale.fold).padding(.vertical, Scale.pad).surface(look)
+        .accessibilityElement(children: .contain).accessibilityLabel("More")
     }
 
     private var sendLabel: String {

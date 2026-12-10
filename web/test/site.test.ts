@@ -67,7 +67,7 @@ test("site and render give the same element per kind: tag, classes, hooks, role,
         const B = await import("/blocks.js");
         const bare = (x) => {
           const c = x.cloneNode(true);
-          c.querySelectorAll(".tbh :is(select, button), .tbm, .tbg, .tbo, .dcc, .dcb, .tmz, .mat, .b-sr, .im > *").forEach((e) => e.remove());
+          c.querySelectorAll(".tbh :is(select, button), .tbm, .tbg, .tbo, .dcc, .dcb, .tmz, .mat, .b-sr, .im > *, .cmp > .pill > :not(button)").forEach((e) => e.remove());
           return c;
         };
         const sig = (e) =>

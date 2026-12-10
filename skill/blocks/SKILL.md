@@ -29,7 +29,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`editor`](kinds/editor.md): A text editor and its errors.
 - [`scene`](kinds/scene.md): Lanes at work.
 - [`diagram`](kinds/diagram.md): A diagram from its source, with counts and its nodes.
-- [`composer`](kinds/composer.md): A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.
+- [`composer`](kinds/composer.md): A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: "pill"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu.
 - [`lines`](kinds/lines.md): Repeating rows of fields with add and remove, running totals and a balance check.
 - [`hero`](kinds/hero.md): A page's opening: a title, a line, a picture and its actions.
 - [`media`](kinds/media.md): A picture or a video of a known size.

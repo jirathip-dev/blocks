@@ -1835,7 +1835,7 @@
     },
     "Composer": {
       "additionalProperties": true,
-      "description": "A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.",
+      "description": "A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: \"pill\"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu.",
       "properties": {
         "action": {
           "type": "string"
@@ -1847,6 +1847,16 @@
           "type": [
             "object",
             "null"
+          ]
+        },
+        "add": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Act"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "chips": {
@@ -1868,6 +1878,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ComposerLook"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "placeholder": {
@@ -1942,6 +1962,20 @@
         "all"
       ],
       "type": "object"
+    },
+    "ComposerLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "box",
+            "pill"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Confirm": {
       "description": "The question asked before an action runs.",

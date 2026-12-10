@@ -2013,6 +2013,129 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/composer-pill-typing.json",
+    "screen": {
+      "action": "say",
+      "acts": {
+        "call": "call",
+        "mic": "dictate"
+      },
+      "add": {
+        "label": "More",
+        "menu": [
+          {
+            "action": "photo",
+            "label": "Photo"
+          },
+          {
+            "action": "file",
+            "label": "File"
+          },
+          {
+            "action": "poll",
+            "label": "Poll"
+          }
+        ]
+      },
+      "id": "pill-typing",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer",
+      "values": {
+        "text": "Ship the fix tonight?"
+      }
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/composer-pill-working.json",
+    "screen": {
+      "action": "say",
+      "acts": {
+        "call": "call",
+        "mic": "dictate",
+        "queue": "enqueue",
+        "stop": "stop"
+      },
+      "add": {
+        "label": "More",
+        "menu": [
+          {
+            "action": "photo",
+            "label": "Photo"
+          },
+          {
+            "action": "file",
+            "label": "File"
+          },
+          {
+            "action": "poll",
+            "label": "Poll"
+          }
+        ]
+      },
+      "chips": [
+        {
+          "all": [
+            "opus",
+            "sonnet"
+          ],
+          "cur": "opus",
+          "name": "model"
+        }
+      ],
+      "id": "pill-working",
+      "look": "pill",
+      "placeholder": "Message",
+      "queued": [
+        {
+          "q": 1,
+          "text": "then run the stage tests"
+        }
+      ],
+      "type": "composer",
+      "working": {
+        "since": "2026-01-01T00:00:00Z"
+      }
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/composer-pill.json",
+    "screen": {
+      "action": "say",
+      "acts": {
+        "call": "call",
+        "mic": "dictate"
+      },
+      "add": {
+        "label": "More",
+        "menu": [
+          {
+            "action": "photo",
+            "label": "Photo"
+          },
+          {
+            "action": "file",
+            "label": "File"
+          },
+          {
+            "action": "poll",
+            "label": "Poll"
+          }
+        ]
+      },
+      "id": "pill",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/composer.json",
     "screen": {
       "action": "say",
@@ -7875,7 +7998,7 @@
       {
         "at": [
           "/blocks/6",
-          "/blocks/48"
+          "/blocks/51"
         ],
         "fault": "twice",
         "id": "bar"
@@ -7883,7 +8006,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/49"
+          "/blocks/52"
         ],
         "fault": "twice",
         "id": "side"
@@ -7891,7 +8014,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/56"
+          "/blocks/59"
         ],
         "fault": "twice",
         "id": "lines"
@@ -9401,6 +9524,123 @@
           "id": "say",
           "placeholder": "message the team",
           "type": "composer"
+        },
+        {
+          "action": "say",
+          "acts": {
+            "call": "call",
+            "mic": "dictate"
+          },
+          "add": {
+            "label": "More",
+            "menu": [
+              {
+                "action": "photo",
+                "label": "Photo"
+              },
+              {
+                "action": "file",
+                "label": "File"
+              },
+              {
+                "action": "poll",
+                "label": "Poll"
+              }
+            ]
+          },
+          "fallback": {
+            "title": "composer"
+          },
+          "id": "pill",
+          "look": "pill",
+          "placeholder": "Message",
+          "type": "composer"
+        },
+        {
+          "action": "say",
+          "acts": {
+            "call": "call",
+            "mic": "dictate"
+          },
+          "add": {
+            "label": "More",
+            "menu": [
+              {
+                "action": "photo",
+                "label": "Photo"
+              },
+              {
+                "action": "file",
+                "label": "File"
+              },
+              {
+                "action": "poll",
+                "label": "Poll"
+              }
+            ]
+          },
+          "fallback": {
+            "title": "composer"
+          },
+          "id": "pill-typing",
+          "look": "pill",
+          "placeholder": "Message",
+          "type": "composer",
+          "values": {
+            "text": "Ship the fix tonight?"
+          }
+        },
+        {
+          "action": "say",
+          "acts": {
+            "call": "call",
+            "mic": "dictate",
+            "queue": "enqueue",
+            "stop": "stop"
+          },
+          "add": {
+            "label": "More",
+            "menu": [
+              {
+                "action": "photo",
+                "label": "Photo"
+              },
+              {
+                "action": "file",
+                "label": "File"
+              },
+              {
+                "action": "poll",
+                "label": "Poll"
+              }
+            ]
+          },
+          "chips": [
+            {
+              "all": [
+                "opus",
+                "sonnet"
+              ],
+              "cur": "opus",
+              "name": "model"
+            }
+          ],
+          "fallback": {
+            "title": "composer"
+          },
+          "id": "pill-working",
+          "look": "pill",
+          "placeholder": "Message",
+          "queued": [
+            {
+              "q": 1,
+              "text": "then run the stage tests"
+            }
+          ],
+          "type": "composer",
+          "working": {
+            "since": "2026-01-01T00:00:00Z"
+          }
         },
         {
           "action": "check-journal",

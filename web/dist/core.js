@@ -28,7 +28,7 @@ var hooks = {
   editor: { variant: null, parts: [] },
   scene: { variant: null, parts: [] },
   diagram: { variant: null, parts: ["title"] },
-  composer: { variant: null, parts: [] },
+  composer: { variant: "look", parts: [] },
   lines: { variant: null, parts: [] },
   prose: { variant: null, parts: [] },
   hero: { variant: null, parts: ["title", "subtitle", "actions"] },
@@ -2741,6 +2741,16 @@ var defs = {
           "null"
         ]
       },
+      "add": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "chips": {
         "items": {
           "$ref": "#/$defs/ComposerChip"
@@ -2760,6 +2770,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ComposerLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "placeholder": {
@@ -2833,6 +2853,20 @@ var defs = {
       "all"
     ],
     "type": "object"
+  },
+  "ComposerLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "box",
+          "pill"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Confirm": {
     "properties": {

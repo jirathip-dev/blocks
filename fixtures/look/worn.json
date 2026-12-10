@@ -30,7 +30,8 @@
     ],
     "composer": [
       "button",
-      "button-label"
+      "button-label",
+      "surface"
     ],
     "config": [
       "surface"

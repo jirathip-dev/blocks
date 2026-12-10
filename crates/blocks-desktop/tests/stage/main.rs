@@ -1,5 +1,6 @@
 mod chart;
 mod choice;
+mod composer;
 mod diff;
 mod form;
 mod island;

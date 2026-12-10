@@ -1,5 +1,7 @@
 #[path = "site/anchor.rs"]
 mod anchor;
+#[path = "site/composer.rs"]
+mod composer;
 #[path = "site/field.rs"]
 mod field;
 #[path = "site/live.rs"]

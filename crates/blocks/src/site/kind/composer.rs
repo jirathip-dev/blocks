@@ -1,11 +1,20 @@
 use serde_json::Value;
 
+use crate::site::menu::{menu, On};
 use crate::site::write::{fields, get, list, one, shown, Go, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let acts = b.get("acts");
     let act = |k: &str| acts.and_then(|a| get(a, k)).unwrap_or_default().to_string();
     w.open_block("div", "cmp", b, &[]);
+    if b.get("working").is_some_and(|x| !x.is_null()) {
+        w.open("div", "pill", &[]);
+        w.el("span", "pt", "working");
+        if !act("stop").is_empty() {
+            w.submit("stop", "bad", b.get("id"), &act("stop"), &fields(&[b.get("values")]), &[]);
+        }
+        w.close("div");
+    }
     for m in list(b, "queued").iter().filter(|m| m.is_object()) {
         let q = shown(m.get("q"));
         w.open("div", "qd", &[("data-q", &q)]);
@@ -17,16 +26,21 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         w.close("div");
     }
     let f = w.post(b.get("id"), &shown(b.get("action")), &fields(&[b.get("values")]));
+    if get(b, "look") == Some("pill") {
+        chips(w, b, &f);
+        pill(w, b, &f, &act);
+    } else {
+        row(w, b, &f);
+        chips(w, b, &f);
+    }
+    w.close("div");
+}
+
+fn row(w: &mut W<'_>, b: &Value, f: &str) {
     w.open("div", "cr", &[]);
     w.btn("+", "", &Go::Stay, &[("aria-label", "attach")], None);
     w.open("input", "", &[("type", "file"), ("multiple", ""), ("hidden", "")]);
-    let hint = shown(b.get("placeholder"));
-    w.open(
-        "textarea",
-        "",
-        &[("name", "text"), ("rows", "1"), ("placeholder", &hint), ("form", &f)],
-    );
-    w.close("textarea");
+    field(w, b, f, "");
     let label = if b.get("working").is_some_and(|x| !x.is_null()) {
         "queue".into()
     } else {
@@ -37,27 +51,81 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.btn(
         &label,
         "primary",
-        &Go::Post(f.clone(), shown(b.get("action"))),
+        &Go::Post(f.into(), shown(b.get("action"))),
         &[("aria-label", said)],
         None,
     );
     w.close("div");
+}
+
+fn pill(w: &mut W<'_>, b: &Value, f: &str, act: &dyn Fn(&str) -> String) {
+    let values = fields(&[b.get("values")]);
+    let typed = values.get("text").and_then(Value::as_str).unwrap_or_default().to_string();
+    w.open("div", "cr cpr as-surface", &[]);
+    if let Some(items) = b.get("add").map(|a| list(a, "menu")).filter(|m| !m.is_empty()) {
+        let on = On {
+            block: b.get("id"),
+            said: Some("More"),
+        };
+        menu(w, "add", "+", items, "cpa", &on);
+    } else {
+        w.btn("+", "cpa", &Go::Stay, &[("aria-label", "attach")], None);
+        w.open("input", "", &[("type", "file"), ("multiple", ""), ("hidden", "")]);
+    }
+    field(w, b, f, &typed);
+    let (mic, call) = (act("mic"), act("call"));
+    if !mic.is_empty() {
+        w.submit("mic", "cpm", b.get("id"), &mic, &values, &[("aria-label", "Dictate")]);
+    }
+    let calls = typed.trim().is_empty() && !call.is_empty();
+    let (said, action, morph) = if calls {
+        ("Call", call, "call")
+    } else {
+        ("Send", shown(b.get("action")), "send")
+    };
+    let form = if calls { w.post(b.get("id"), &action, &values) } else { f.into() };
+    let at = [
+        ("aria-label", said),
+        ("type", "submit"),
+        ("form", form.as_str()),
+        ("data-action", action.as_str()),
+        ("data-morph", morph),
+    ];
+    w.open("button", "primary cpg", &at);
+    for (cls, word) in [("cpc", "call"), ("cps", "send")] {
+        w.open("span", cls, &[("aria-hidden", "true")]);
+        w.text(word);
+        w.close("span");
+    }
+    w.close("button");
+    w.close("div");
+}
+
+fn field(w: &mut W<'_>, b: &Value, f: &str, typed: &str) {
+    let hint = shown(b.get("placeholder"));
+    let at = [("name", "text"), ("rows", "1"), ("placeholder", &hint), ("form", f)];
+    w.open("textarea", "", &at);
+    w.text(typed);
+    w.close("textarea");
+}
+
+fn chips(w: &mut W<'_>, b: &Value, f: &str) {
     let chips: Vec<&Value> = list(b, "chips").iter().filter(|c| c.is_object()).collect();
-    if !chips.is_empty() {
-        w.open("div", "pk", &[]);
-        for ch in chips {
-            let n = shown(ch.get("name"));
-            let cur = shown(ch.get("cur"));
-            w.open("select", "", &[("aria-label", &n), ("name", &n), ("form", &f)]);
-            if cur.is_empty() {
-                w.option("", &n, true);
-            }
-            for o in list(ch, "all").iter().map(|o| shown(Some(o))) {
-                w.option(&o, &o, o == cur);
-            }
-            w.close("select");
+    if chips.is_empty() {
+        return;
+    }
+    w.open("div", "pk", &[]);
+    for ch in chips {
+        let n = shown(ch.get("name"));
+        let cur = shown(ch.get("cur"));
+        w.open("select", "", &[("aria-label", &n), ("name", &n), ("form", f)]);
+        if cur.is_empty() {
+            w.option("", &n, true);
         }
-        w.close("div");
+        for o in list(ch, "all").iter().map(|o| shown(Some(o))) {
+            w.option(&o, &o, o == cur);
+        }
+        w.close("select");
     }
     w.close("div");
 }

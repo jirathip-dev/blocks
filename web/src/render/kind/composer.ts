@@ -3,12 +3,50 @@ import type { Blk } from "../../core/tree.ts";
 import { type FileRow, send as upload } from "../../core/field/files.ts";
 import { clock, secs } from "../../core/clock.ts";
 import { nonce } from "../../core/nonce.ts";
+import { acts } from "../act.ts";
 import { type Ctx, obj } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
+import { menu } from "../menu.ts";
 
 type Draft = { files: FileRow[]; picks: Blk; nonce?: string | undefined; q?: number; st?: string | undefined; steer?: boolean; stopping?: boolean };
 const drafts = new Map<string, Draft>();
 const SAID: Record<string, string> = { sending: "sending…", sent: "✓ sent", failed: "not sent" };
+type Post = (action: string, values: Blk, x?: HTMLElement) => Promise<boolean>;
+
+function pilled(b: Composer, c: Ctx, go: HTMLElement, attach: HTMLElement[], post: Post) {
+  const [call, mic] = [b.acts?.["call"] ?? "", b.acts?.["mic"] ?? ""];
+  const plus = b.add?.menu?.length ? menu("add", "+", b.add.menu, "cpa", c, { block: b.id, said: "More", open: "Close" }) : attach;
+  const dictate = mic ? [btn("mic", "cpm", undefined, mic)] : [];
+  for (const x of dictate) {
+    x.setAttribute("aria-label", "Dictate");
+    x.onclick = () => post(mic, {}, x);
+  }
+  go.className = "primary cpg";
+  go.replaceChildren(...[h("span", "cpc", "call"), h("span", "cps", "send")].map((x) => (x.setAttribute("aria-hidden", "true"), x)));
+  const morph = (empty: boolean) => {
+    const calls = empty && !!call;
+    go.dataset["morph"] = calls ? "call" : "send";
+    go.setAttribute("aria-label", calls ? "Call" : "Send");
+    acts(go, calls ? call : b.action);
+  };
+  return { plus, dictate, morph };
+}
+
+function attached(d: Draft, draw: () => void): HTMLElement {
+  const th = el("div", "th");
+  d.files.forEach((a, i) => {
+    const t = h("span", `tb ${a.state}`, a.src ? Object.assign(el("img"), { alt: a.name, src: a.src }) : h("span", "", a.name));
+    const x = btn("×");
+    x.setAttribute("aria-label", `remove ${a.name}`);
+    x.onclick = () => {
+      d.files.splice(i, 1)[0]?.stop?.abort();
+      draw();
+    };
+    t.append(x);
+    th.append(t);
+  });
+  return th;
+}
 
 export function composer(b: Composer, c: Ctx): HTMLElement {
   const key = `draft:${c.screen}:${String(b.id)}:text`;
@@ -17,18 +55,23 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   drafts.set(key, d);
   const f = el("div", "cmp");
   f.dataset["id"] = b.id ?? "";
+  const pill = b.look === "pill";
+  const seed = b.values?.["text"];
   const ta = el("textarea");
-  Object.assign(ta, { name: "text", rows: 1, value: c.store.get(key) ?? "", placeholder: b.placeholder ?? "" });
+  if (pill && typeof seed === "string") ta.textContent = seed;
+  Object.assign(ta, { name: "text", rows: 1, value: c.store.get(key) ?? ta.textContent, placeholder: b.placeholder ?? "" });
   const grow = () => {
     ta.style.height = "auto";
     ta.style.height = `${ta.scrollHeight}px`;
   };
   const pick = el("input");
   Object.assign(pick, { type: "file", multiple: true, hidden: true });
-  const post = async (action: string, values: Blk, x?: HTMLElement) => c.act({ action, block: b.id, values: { ...b.values, ...values } }, x);
-  const row = el("div", "cr");
-  const add = Object.assign(btn("+"), { disabled: !c.file });
+  const post: Post = async (action, values, x) => c.act({ action, block: b.id, values: { ...b.values, ...values } }, x);
+  const row = el("div", pill ? "cr cpr as-surface" : "cr");
+  const add = Object.assign(btn("+", pill ? "cpa" : ""), { disabled: !c.file });
   const go = labelled(btn("", "primary", undefined, b.action));
+  const p = pill ? pilled(b, c, go, [add, pick], post) : null;
+  const empty = () => !ta.value.trim() && !d.files.length;
   const st = btn("steer");
   const send = async (steer = false) => {
     const done = d.files.filter((r) => r.state === "done");
@@ -51,6 +94,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     c.store.put(key, ta.value || null);
     [d.st, d.nonce] = [d.st === "sent" ? "" : d.st, undefined];
     grow();
+    p?.morph(empty());
   };
   ta.onkeydown = (e) => {
     if (e.key !== "Enter" || !(e.metaKey || e.ctrlKey)) return;
@@ -81,11 +125,11 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   go.onpointerup = go.onpointerleave = () => clearTimeout(hold);
   go.oncontextmenu = (e) => e.preventDefault();
   go.onclick = () => {
-    if (!held) send();
+    if (!held) void (go.dataset["morph"] === "call" ? post(act("call"), {}, go) : send());
     held = false;
   };
   st.onclick = () => send(true);
-  row.append(add, pick, ta, go);
+  row.append(...(p ? [...p.plus, ta, ...p.dictate] : [add, pick, ta]), go);
   function working(): HTMLElement {
     const p = el("div", "pill");
     const tick = () => {
@@ -125,21 +169,6 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     r.append(now, edit, rm);
     return r;
   }
-  function attached(): HTMLElement {
-    const th = el("div", "th");
-    d.files.forEach((a, i) => {
-      const t = h("span", `tb ${a.state}`, a.src ? Object.assign(el("img"), { alt: a.name, src: a.src }) : h("span", "", a.name));
-      const x = btn("×");
-      x.setAttribute("aria-label", `remove ${a.name}`);
-      x.onclick = () => {
-        d.files.splice(i, 1)[0]?.stop?.abort();
-        draw();
-      };
-      t.append(x);
-      th.append(t);
-    });
-    return th;
-  }
   function status(): HTMLElement {
     const s = h("p", `cs ${d.st === "failed" ? "r" : "m"}`, SAID[d.st ?? ""] ?? "");
     if (d.st !== "failed") return s;
@@ -153,12 +182,12 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     const top: HTMLElement[] = [];
     if (b.working) top.push(working());
     top.push(...(b.queued ?? []).map(queued));
-    if (d.files.length) top.push(attached());
+    if (d.files.length) top.push(attached(d, draw));
     if (d.st) top.push(status());
     ta.placeholder = b.placeholder ?? "";
     const said = d.q != null ? "save" : b.working ? "queue" : (b.label ?? "");
-    (go.firstElementChild ?? go).textContent = said;
-    go.setAttribute("aria-label", said || "send");
+    if (p) p.morph(empty());
+    else go.setAttribute("aria-label", ((go.firstElementChild ?? go).textContent = said) || "send");
     if (d.st === "sending") go.setAttribute("aria-busy", "true"); else go.removeAttribute("aria-busy");
     if (d.steer) row.append(st); else st.remove();
     const picks = el("div", "pk");
@@ -173,8 +202,9 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     }
     for (const k of Array.from(f.children)) if (k !== row) k.remove();
     if (row.parentNode !== f) f.append(row);
+    if (pill && picks.childElementCount) top.push(picks);
     row.before(...top);
-    if (picks.childElementCount) row.after(picks);
+    if (!pill && picks.childElementCount) row.after(picks);
   }
   draw();
   setTimeout(grow);

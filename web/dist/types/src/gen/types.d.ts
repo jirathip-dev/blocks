@@ -272,9 +272,11 @@ export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" |
 export type Composer = {
     action: string;
     acts?: Record<string, string> | null;
+    add?: Act | null;
     chips?: ComposerChip[] | null;
     id?: string | null;
     label?: string | null;
+    look?: ComposerLook | null;
     placeholder?: string | null;
     queued?: Queued[] | null;
     show?: Expr | null;
@@ -286,6 +288,7 @@ export type ComposerChip = {
     cur?: string | null;
     name: string;
 };
+export type ComposerLook = "box" | "pill";
 export type Confirm = {
     destructive?: boolean | null;
     message?: string | null;

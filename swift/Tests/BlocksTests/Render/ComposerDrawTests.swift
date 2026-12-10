@@ -17,4 +17,12 @@ extension RenderTests {
         XCTAssertEqual(try pixels(BlocksView(block(idle), source: .core), red), 0)
         XCTAssertGreaterThan(try pixels(BlocksView(block(busy), source: .core), red), 0)
     }
+
+    func testAPillIsOneRowATapTallAndItsTypingFixtureDrawsItsText() throws {
+        let empty = try fixture("composer-pill"), typed = try fixture("composer-pill-typing")
+        XCTAssertGreaterThanOrEqual(height(BlocksView(empty, source: .core)), 52)
+        let fg = try near(Look(still: true).palette.foreground)
+        let ink = { (b: Block) in try self.pixels(BlocksView(b, source: .core), fg) }
+        XCTAssertGreaterThan(try ink(typed), try ink(empty))
+    }
 }

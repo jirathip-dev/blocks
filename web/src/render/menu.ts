@@ -10,8 +10,8 @@ const sep = () => {
   return r;
 };
 
-/// The menu `name`: its button showing `label` (named `said`, the label wearing `part`) with the classes `cls`, then its popover of `acts`, each sending its own tap or action on `block`; nothing for no acts.
-export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; part?: string } = {}): HTMLElement[] {
+/// The menu `name`: its button showing `label` (named `said`, or `open` while open, the label wearing `part`) with the classes `cls`, then its popover of `acts`, each sending its own tap or action on `block`; nothing for no acts.
+export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; open?: string; part?: string } = {}): HTMLElement[] {
   if (!acts.length) return [];
   const id = popoverId(c.screen, on.block ? `${on.block}-${name}` : name);
   const button = Object.assign(h("button", `${cls} mnb`.trim(), h("span", on.part ?? "", label)), { type: "button" });
@@ -30,6 +30,8 @@ export function menu(name: string, label: string, acts: Act[], cls: string, c: C
     x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, block: on.block, values: a.values, confirm: a.confirm }, x));
     pop.append(offable(x, a));
   });
+  const { said, open } = on;
+  if (said && open) pop.addEventListener("toggle", () => button.setAttribute("aria-label", pop.matches(":popover-open") ? open : said));
   wired(button, pop);
   return [button, pop];
 }

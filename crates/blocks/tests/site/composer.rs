@@ -1,0 +1,58 @@
+use blocks::{site, Built};
+
+fn drawn(name: &str) -> String {
+    let path = format!("{}/../../fixtures/blocks/{name}.json", env!("CARGO_MANIFEST_DIR"));
+    let b: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    site::fragment(&Built::new(b), "/act")
+}
+
+#[test]
+fn an_empty_pill_draws_more_dictate_and_call_each_posting_its_own_action() {
+    let html = drawn("composer-pill");
+    assert!(html.contains(r#"data-variant="pill""#), "{html}");
+    assert!(
+        html.contains(r#"<div class="cr cpr as-surface"><button class="cpa mnb" type="button" popovertarget="#),
+        "{html}"
+    );
+    for (label, action) in [("Dictate", "dictate"), ("Call", "call")] {
+        let want = format!(r#"aria-label="{label}""#);
+        assert!(html.contains(&want), "{label}: {html}");
+        assert!(html.contains(&format!(r#"data-action="{action}""#)), "{action}: {html}");
+    }
+    for item in ["photo", "file", "poll"] {
+        assert!(html.contains(&format!(r#"data-action="{item}""#)), "{item}: {html}");
+    }
+    assert!(!html.contains(r#"aria-label="Send""#), "{html}");
+}
+
+#[test]
+fn a_typed_pill_draws_send_in_calls_place_with_its_text_and_no_add_keeps_attach() {
+    let html = drawn("composer-pill-typing");
+    assert!(html.contains(">Ship the fix tonight?</textarea>"), "{html}");
+    assert!(
+        html.contains(
+            r#"class="primary cpg" aria-label="Send" type="submit" form="b-f1" data-action="say" data-morph="send""#
+        ),
+        "{html}"
+    );
+    assert!(!html.contains(r#"aria-label="Call""#), "{html}");
+    let bare = drawn("composer");
+    assert!(
+        bare.contains(r#"aria-label="attach""#) && !bare.contains("cpr"),
+        "{bare}"
+    );
+}
+
+#[test]
+fn a_working_pill_draws_the_working_line_and_its_stop_above_the_chips_and_the_pill() {
+    let html = drawn("composer-pill-working");
+    let line = r#"<div class="pill"><span class="pt">working</span><button class="bad" type="submit""#;
+    let at = |s: &str| html.find(s).unwrap_or_else(|| panic!("no {s}: {html}"));
+    assert!(at(line) < at(r#"<div class="qd""#), "{html}");
+    assert!(at(r#"<div class="qd""#) < at(r#"<div class="pk">"#), "{html}");
+    assert!(
+        at(r#"<div class="pk">"#) < at(r#"<div class="cr cpr as-surface">"#),
+        "{html}"
+    );
+    assert!(html.contains(r#"data-action="stop""#), "{html}");
+}

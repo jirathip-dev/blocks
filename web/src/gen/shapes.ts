@@ -1783,6 +1783,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "add": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "chips": {
         "items": {
           "$ref": "#/$defs/ComposerChip"
@@ -1802,6 +1812,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ComposerLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "placeholder": {
@@ -1875,6 +1895,20 @@ export const defs: Record<string, Shape> = {
       "all"
     ],
     "type": "object"
+  },
+  "ComposerLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "box",
+          "pill"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Confirm": {
     "properties": {

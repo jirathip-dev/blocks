@@ -35,6 +35,17 @@ pub(crate) fn press_as(
     action: Option<&str>,
     b: Button<'_>,
 ) -> bool {
+    pressed(ui, cx, key, on, action, b).clicked()
+}
+
+pub(crate) fn pressed(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    key: Option<&str>,
+    on: bool,
+    action: Option<&str>,
+    b: Button<'_>,
+) -> Response {
     let r = ui.add_enabled(on, b);
     if let Some(a) = action {
         cx.rec.action(a);
@@ -44,7 +55,7 @@ pub(crate) fn press_as(
     if let Some(k) = key {
         cx.rec.tap(k, r.rect, on);
     }
-    r.clicked()
+    r
 }
 
 pub(crate) fn sends(a: &Act) -> Option<&str> {

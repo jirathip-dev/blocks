@@ -1,6 +1,6 @@
 # `composer`
 
-A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.
+A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: "pill"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu.
 
 The Rust type `Composer`; in TS, `composer(fields: Composer)` from `web/src/gen/builders.ts`.
 
@@ -10,9 +10,11 @@ The Rust type `Composer`; in TS, `composer(fields: Composer)` from `web/src/gen/
 |---|---|---|
 | `action` | `string` | required |
 | `acts` | `Record<string, string>` | optional |
+| `add` | `Act` | optional |
 | `chips` | `ComposerChip[]` | optional |
 | `id` | `string` | optional |
 | `label` | `string` | optional |
+| `look` | `ComposerLook` | optional |
 | `placeholder` | `string` | optional |
 | `queued` | `Queued[]` | optional |
 | `show` | `Expr` | optional |

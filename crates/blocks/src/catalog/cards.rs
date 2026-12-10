@@ -220,8 +220,10 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "composer", about: "A message box", fields: &[
         Slot { name: "action", ty: "string", need: true, names: &[], sends: true },
         Slot { name: "acts", ty: "{}", need: false, names: &[], sends: false },
+        Slot { name: "add", ty: "Act", need: false, names: &["Act"], sends: true },
         Slot { name: "chips", ty: "ComposerChip[]", need: false, names: &["ComposerChip"], sends: false },
         Slot { name: "label", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "look", ty: "\"box\"|\"pill\"", need: false, names: &[], sends: false },
         Slot { name: "placeholder", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "queued", ty: "Queued[]", need: false, names: &["Queued"], sends: false },
         Slot { name: "values", ty: "{}", need: false, names: &[], sends: false },

@@ -1,0 +1,49 @@
+{
+  "type": "composer",
+  "id": "pill-working",
+  "action": "say",
+  "placeholder": "Message",
+  "acts": {
+    "call": "call",
+    "mic": "dictate",
+    "queue": "enqueue",
+    "stop": "stop"
+  },
+  "chips": [
+    {
+      "name": "model",
+      "cur": "opus",
+      "all": [
+        "opus",
+        "sonnet"
+      ]
+    }
+  ],
+  "queued": [
+    {
+      "q": 1,
+      "text": "then run the stage tests"
+    }
+  ],
+  "working": {
+    "since": "2026-01-01T00:00:00Z"
+  },
+  "look": "pill",
+  "add": {
+    "label": "More",
+    "menu": [
+      {
+        "label": "Photo",
+        "action": "photo"
+      },
+      {
+        "label": "File",
+        "action": "file"
+      },
+      {
+        "label": "Poll",
+        "action": "poll"
+      }
+    ]
+  }
+}

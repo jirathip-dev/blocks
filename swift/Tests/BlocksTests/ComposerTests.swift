@@ -28,4 +28,20 @@ final class ComposerTests: XCTestCase {
         guard case .string(let c) = queued["nonce"] else { return XCTFail("a queue without a nonce") }
         XCTAssertNotNil(UUID(uuidString: c))
     }
+
+    func testThePillsLastButtonIsCallWhileTheFieldIsEmptyAndSendOnceTextIsTyped() {
+        let b = Composer(action: "say", acts: ["call": "ring", "mic": "dictate"], look: .pill)
+        let empty = PillGo(b, draft: "  \n")
+        XCTAssertEqual([empty.said, empty.action], ["Call", "ring"])
+        let typed = PillGo(b, draft: "hi")
+        XCTAssertEqual([typed.said, typed.action], ["Send", "say"])
+        let none = PillGo(Composer(action: "say", look: .pill), draft: "")
+        XCTAssertEqual([none.said, none.action], ["Send", "say"])
+    }
+
+    func testStillThePillSwapsCallAndSendAtFullSizeAndOnlyFadesTheMenu() {
+        let moving = PillMotion(still: false), still = PillMotion(still: true)
+        XCTAssertEqual([moving.shrunk, moving.seed], [0.6, 0.4])
+        XCTAssertEqual([still.shrunk, still.seed], [1, 1])
+    }
 }
