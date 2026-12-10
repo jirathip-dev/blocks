@@ -1,0 +1,61 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "pane-form-note",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "column": {
+        "width": 300
+      },
+      "fold": {
+        "open": false
+      },
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "pane-form",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "pane-doc-note",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "column": {
+        "min": 320
+      },
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "pane-doc",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "pane-editor-note",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "column": {
+        "max": 900,
+        "min": 280,
+        "width": 500
+      },
+      "fold": {
+        "open": true
+      },
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "pane-editor",
+      "type": "section"
+    }
+  ],
+  "columns": true,
+  "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "id": "columns",
+  "type": "section"
+}

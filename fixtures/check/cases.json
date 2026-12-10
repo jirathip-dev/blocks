@@ -5979,6 +5979,72 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/section-columns.json",
+    "screen": {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "pane-form-note",
+              "markdown": "Quiet",
+              "type": "text"
+            }
+          ],
+          "column": {
+            "width": 300
+          },
+          "fold": {
+            "open": false
+          },
+          "header": "Form",
+          "id": "pane-form",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "pane-doc-note",
+              "markdown": "Quiet",
+              "type": "text"
+            }
+          ],
+          "column": {
+            "min": 320
+          },
+          "header": "Document",
+          "id": "pane-doc",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "pane-editor-note",
+              "markdown": "Quiet",
+              "type": "text"
+            }
+          ],
+          "column": {
+            "max": 900,
+            "min": 280,
+            "width": 500
+          },
+          "fold": {
+            "open": true
+          },
+          "header": "Editor",
+          "id": "pane-editor",
+          "type": "section"
+        }
+      ],
+      "columns": true,
+      "header": "Panes",
+      "id": "columns",
+      "type": "section"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/section-fold-open.json",
     "screen": {
       "blocks": [
@@ -8002,7 +8068,7 @@
       {
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/41"
+          "/blocks/42"
         ],
         "fault": "twice",
         "id": "say"
@@ -8011,7 +8077,7 @@
         "action": "say",
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/41"
+          "/blocks/42"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -8019,7 +8085,7 @@
       {
         "at": [
           "/blocks/6",
-          "/blocks/51"
+          "/blocks/52"
         ],
         "fault": "twice",
         "id": "bar"
@@ -8027,7 +8093,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/52"
+          "/blocks/53"
         ],
         "fault": "twice",
         "id": "side"
@@ -8035,7 +8101,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/59"
+          "/blocks/60"
         ],
         "fault": "twice",
         "id": "lines"
@@ -8962,6 +9028,79 @@
           },
           "header": "Needs approval",
           "id": "fold-shut",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "pane-form-note",
+                  "markdown": "Quiet",
+                  "type": "text"
+                }
+              ],
+              "column": {
+                "width": 300
+              },
+              "fallback": {
+                "title": "Form"
+              },
+              "fold": {
+                "open": false
+              },
+              "header": "Form",
+              "id": "pane-form",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "pane-doc-note",
+                  "markdown": "Quiet",
+                  "type": "text"
+                }
+              ],
+              "column": {
+                "min": 320
+              },
+              "fallback": {
+                "title": "Document"
+              },
+              "header": "Document",
+              "id": "pane-doc",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "pane-editor-note",
+                  "markdown": "Quiet",
+                  "type": "text"
+                }
+              ],
+              "column": {
+                "max": 900,
+                "min": 280,
+                "width": 500
+              },
+              "fallback": {
+                "title": "Editor"
+              },
+              "fold": {
+                "open": true
+              },
+              "header": "Editor",
+              "id": "pane-editor",
+              "type": "section"
+            }
+          ],
+          "columns": true,
+          "fallback": {
+            "title": "Panes"
+          },
+          "header": "Panes",
+          "id": "columns",
           "type": "section"
         },
         {

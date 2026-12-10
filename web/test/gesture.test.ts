@@ -5,6 +5,7 @@ import { view } from "../src/core/eval.ts";
 import { step } from "../src/core/gesture.ts";
 import { list } from "../src/core/kind/list.ts";
 import { asks, media, named } from "../src/core/kind/media.ts";
+import { section } from "../src/core/kind/section.ts";
 import { timeline } from "../src/core/kind/timeline.ts";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../../fixtures/gesture/${f}`, import.meta.url), "utf8"));
@@ -33,6 +34,17 @@ test("list rules give fixtures/gesture/list.json the crate's orders, words and s
     deepStrictEqual(got && list.says(block, c.grab, got), c.says ?? null, c.grab);
   }
   for (const [g, want] of Object.entries(steps)) deepStrictEqual(list.steps(block, g).map(([n]) => n), want, g);
+});
+
+test("section rules give fixtures/gesture/section.json the crate's widths, words and steps", () => {
+  const { block, cases, steps } = read("section.json");
+  ok(cases.length >= 10);
+  for (const c of cases) {
+    const got = c.reach !== undefined ? section.candidate(block, c.grab, c.reach) : c.nudges.reduce((from, n) => from && section.nudge(block, c.grab, from, n), section.start(block, c.grab));
+    deepStrictEqual(got, c.want, `${c.grab} ${JSON.stringify(c.reach ?? c.nudges)}`);
+    deepStrictEqual(got && section.says(block, c.grab, got), c.says ?? null, c.grab);
+  }
+  for (const [g, want] of Object.entries(steps)) deepStrictEqual(section.steps(block, g).map(([n]) => n), want, g);
 });
 
 test("media rules give fixtures/gesture/media.json the crate's changes, words, steps and names", () => {

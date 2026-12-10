@@ -7,3 +7,19 @@
 .sf::before{content:"▾"!important;position:static}
 .sf[aria-expanded=false]::before{content:"▸"!important}
 .sf::after{content:none}
+.cl{container:cols/inline-size}
+.cols>.sec{position:relative}
+.cz{display:none}
+@container cols (min-width:720px){
+.cols{display:flex;align-items:stretch;gap:var(--s3);overflow-x:auto}
+.cols>*{flex:var(--cg,1) 0 var(--cw,0);min-width:var(--cm,calc(15 * var(--s4)));max-width:var(--cx,none);max-height:var(--view);overflow-y:auto;margin-top:0}
+.cols>.sec:has(>h3>.sf[aria-expanded=false]){flex:0 0 calc(3 * var(--s3));min-width:0}
+.cols>.sec:has(>h3>.sf[aria-expanded=false])>h3{writing-mode:vertical-rl;margin:0}
+.cols .sf::before{content:"◀"!important}
+.cols .sf[aria-expanded=false]::before{content:"▶"!important}
+.cols>.sec:last-child:not(:first-child)>h3 .sf::before{content:"▶"!important}
+.cols>.sec:last-child:not(:first-child)>h3 .sf[aria-expanded=false]::before{content:"◀"!important}
+.cz{display:block;position:absolute;top:0;bottom:0;inset-inline-end:0;width:var(--s2);cursor:col-resize;touch-action:none}
+.cols>.sec:last-child>.cz{inset-inline-end:auto;inset-inline-start:0}
+.cz:hover,.cz:focus-visible{background:var(--edge)}
+}

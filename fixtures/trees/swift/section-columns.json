@@ -1,0 +1,57 @@
+{
+  "kind": "section",
+  "id": "columns",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Panes",
+  "children": [
+    {
+      "kind": "section",
+      "id": "pane-form",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Form",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "pane-doc",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Document",
+      "children": [
+        {
+          "kind": "text",
+          "id": "pane-doc-note",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "pane-doc-note",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "pane-editor",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Editor",
+      "children": [
+        {
+          "kind": "text",
+          "id": "pane-editor-note",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "pane-editor-note",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

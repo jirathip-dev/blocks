@@ -267,3 +267,45 @@ fn side_counts_only_on_a_non_focus_screens_own_section() {
     assert_eq!(sides("side"), 2);
     assert_eq!(sides("side-focus"), 1);
 }
+
+#[test]
+fn a_column_counts_only_in_a_columns_section_and_a_stretch_needs_an_id_and_a_width() {
+    let stretch = json!({"action": "resize", "name": "width"});
+    let lane = |id: Option<&str>, column: Value, stretches: bool| {
+        let mut s = json!({"type": "section", "header": "Lane", "column": column, "blocks": []});
+        if let Some(id) = id {
+            s["id"] = id.into();
+        }
+        if stretches {
+            s["stretch"] = stretch.clone();
+        }
+        s
+    };
+    let screen = |blocks: Vec<Value>| json!({"type": "screen", "id": "s", "blocks": [{"type": "section", "id": "board", "columns": true, "blocks": blocks}]});
+    let faults = |v: Value| serde_json::to_value(Built::new(v).check(&[])).unwrap();
+    let fine = screen(vec![
+        lane(Some("a"), json!({"width": 300}), false),
+        lane(Some("b"), json!({"fill": 2, "min": 240}), false),
+        lane(Some("c"), json!({"width": 500, "min": 280, "max": 900}), true),
+    ]);
+    assert_eq!(faults(fine), json!([]));
+    let stray = json!({"type": "screen", "id": "s", "blocks": [{"type": "section", "id": "board", "blocks": [lane(Some("a"), json!({"width": 300}), false)]}]});
+    let why = "column is set on a section that is not a columns section's own block";
+    assert_eq!(
+        faults(stray),
+        json!([{"fault": "shape", "kind": "section", "why": why}])
+    );
+    let bad = screen(vec![
+        lane(None, json!({"width": 500}), true),
+        lane(Some("b"), json!({"min": 280}), true),
+        lane(Some("c"), json!({"width": 500, "min": 900, "max": 280}), false),
+    ]);
+    assert_eq!(
+        faults(bad),
+        json!([
+            {"fault": "unnamed", "kind": "section"},
+            {"fault": "shape", "kind": "section", "why": "stretch is set on a section with no column width to start from"},
+            {"fault": "shape", "kind": "section", "why": "a column from 900 px up to 280 px"},
+        ])
+    );
+}

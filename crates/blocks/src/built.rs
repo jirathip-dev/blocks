@@ -209,6 +209,10 @@ impl Walk<'_> {
             }
             None if k == "island"
                 || (k == "section" && o.get("fold").is_some_and(Value::is_object))
+                || (k == "section"
+                    && o.get("column")
+                        .and_then(|c| c.get("resize"))
+                        .is_some_and(Value::is_object))
                 || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) =>
             {
                 self.out.push(Fault::Unnamed { kind: k.clone() });
@@ -229,21 +233,30 @@ impl Walk<'_> {
             let top = shallow(o);
             self.sends(sent_once(&top).as_ref().unwrap_or(&top), at, scope);
             self.core(&k, o, top);
-            let own = k == "screen" && o.get("focus") != Some(&Value::Bool(true));
             for (p, c) in placed(o) {
-                let side = c.get("type") == Some(&"section".into()) && c.get("side") == Some(&Value::Bool(true));
-                if side && !(own && p.starts_with("blocks/")) {
-                    let why = "side is set on a section that is not a non-focus screen's own block".into();
-                    self.out.push(Fault::Shape {
-                        kind: "section".into(),
-                        why,
-                    });
-                }
+                self.placement(&k, o, &p, c);
                 self.block(c, &format!("{at}/{p}"), scope);
             }
         } else if !self.app.contains(&k.as_str()) {
             self.out.push(Fault::Unknown { kind: k });
         }
+    }
+
+    fn placement(&mut self, k: &str, o: &Fields, p: &str, c: &Value) {
+        let section = c.get("type") == Some(&"section".into());
+        let own = k == "screen" && o.get("focus") != Some(&Value::Bool(true)) && p.starts_with("blocks/");
+        let cols = k == "section" && o.get("columns") == Some(&Value::Bool(true));
+        let why = if section && c.get("side") == Some(&Value::Bool(true)) && !own {
+            "side is set on a section that is not a non-focus screen's own block"
+        } else if section && !cols && c.get("column").is_some_and(Value::is_object) {
+            "column is set on a section that is not a columns section's own block"
+        } else {
+            return;
+        };
+        self.out.push(Fault::Shape {
+            kind: "section".into(),
+            why: why.into(),
+        });
     }
 
     fn sends(&mut self, v: &Value, at: &str, scope: &str) {

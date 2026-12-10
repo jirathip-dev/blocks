@@ -3322,21 +3322,41 @@ public struct SecretField: Codable, Equatable, Sendable {
 
 public struct Section: Codable, Equatable, Sendable {
     public var blocks: [Block]
+    public var column: SectionColumn?
+    public var columns: Bool?
     public var fold: SectionFold?
     public var footer: String?
     public var header: String?
     public var id: String?
     public var show: Expr?
     public var side: Bool?
+    public var stretch: Gesture?
 
-    public init(blocks: [Block], fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: Bool? = nil) {
+    public init(blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: Bool? = nil, stretch: Gesture? = nil) {
         self.blocks = blocks
+        self.column = column
+        self.columns = columns
         self.fold = fold
         self.footer = footer
         self.header = header
         self.id = id
         self.show = show
         self.side = side
+        self.stretch = stretch
+    }
+}
+
+public struct SectionColumn: Codable, Equatable, Sendable {
+    public var fill: UInt32?
+    public var max: UInt32?
+    public var min: UInt32?
+    public var width: UInt32?
+
+    public init(fill: UInt32? = nil, max: UInt32? = nil, min: UInt32? = nil, width: UInt32? = nil) {
+        self.fill = fill
+        self.max = max
+        self.min = min
+        self.width = width
     }
 }
 

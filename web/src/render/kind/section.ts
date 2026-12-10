@@ -1,4 +1,5 @@
 import type { Section } from "../../gen/types.ts";
+import { colStyle, grip } from "../../columns.ts";
 import { acts } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
@@ -8,8 +9,10 @@ const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asle
 const SH: Record<string, string> = { needs: "r", working: "g" };
 
 export function section(b: Section, c: Ctx): HTMLElement {
-  const s = el("section", "sec");
+  const s = el("section", b.columns ? "sec cl" : "sec");
   if (b.id) s.id = b.id;
+  const col = b.column;
+  if (col) for (const [k, v] of Object.entries(colStyle(col))) s.style.setProperty(k, v);
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;
   const open = b.fold?.open ?? null;
@@ -27,7 +30,8 @@ export function section(b: Section, c: Ctx): HTMLElement {
     s.append(head);
   }
   if (open === false) return s;
-  s.append(...kids(b.blocks, c));
+  s.append(...(b.columns ? [h("div", "cols", ...kids(b.blocks, c))] : kids(b.blocks, c)));
+  if (b.stretch) grip(s, b, c);
   if (b.footer) s.append(h("p", "m foot", b.footer));
   return s;
 }

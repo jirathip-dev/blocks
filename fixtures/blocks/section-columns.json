@@ -1,0 +1,61 @@
+{
+  "type": "section",
+  "id": "columns",
+  "header": "Panes",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "pane-form",
+      "header": "Form",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "pane-form-note",
+          "markdown": "Quiet"
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "column": {
+        "width": 300
+      }
+    },
+    {
+      "type": "section",
+      "id": "pane-doc",
+      "header": "Document",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "pane-doc-note",
+          "markdown": "Quiet"
+        }
+      ],
+      "column": {
+        "min": 320
+      }
+    },
+    {
+      "type": "section",
+      "id": "pane-editor",
+      "header": "Editor",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "pane-editor-note",
+          "markdown": "Quiet"
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "column": {
+        "width": 500,
+        "min": 280,
+        "max": 900
+      }
+    }
+  ],
+  "columns": true
+}

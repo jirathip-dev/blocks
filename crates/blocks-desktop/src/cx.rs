@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use blocks::tree::{Drawn as Way, Node};
 use blocks::Block;
 use egui::accesskit::Role;
-use egui::{Ui, UiBuilder};
+use egui::{Align, Ui, UiBuilder};
 use serde_json::Value;
 
 use crate::art::Art;
@@ -46,6 +46,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) on: bool,
     pub(crate) up: bool,
     pub(crate) follows: bool,
+    pub(crate) column: Option<Align>,
     local: &'a Local,
     plan: &'a [Node],
     next: usize,
@@ -91,6 +92,7 @@ impl<'a> Cx<'a> {
             on: true,
             up: true,
             follows: false,
+            column: None,
             local: g.local,
             plan,
             next: 0,
@@ -185,6 +187,7 @@ impl<'a> Cx<'a> {
         inner.me = plan.id.as_deref();
         inner.on = on;
         inner.up = self.on;
+        inner.column = self.column.take();
         let before = at.checked_sub(1).and_then(|i| plans.get(i));
         inner.follows = before.is_some_and(|p| {
             p.drawn != Way::Hidden && p.kind == plan.kind && p.variant == plan.variant && p.name == plan.name

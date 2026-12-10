@@ -34,7 +34,7 @@ input[type=checkbox]{width:var(--s4);height:var(--s4);accent-color:var(--l)}
 .mnu>.mni::before,.mnu>.mni::after{content:none}
 .mnu>.mni:focus-visible{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}
 .mnr{display:block;margin:var(--s1) 0;border-top:1px solid var(--edge)}
-:scope{--fs:13px;--fs-title:28px;--fs-meta:11px;--fs-input:16px;--ctl:28px;--hit:44px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--ring:2px;--mark:3px;--sep:1ch;--cell:1ch;--paper:#fff}
+:scope{--fs:13px;--fs-title:28px;--fs-meta:11px;--fs-input:16px;--ctl:28px;--hit:44px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--ring:2px;--mark:3px;--sep:1ch;--cell:1ch;--paper:#fff;--view:100dvh}
 [hidden]{display:none!important}
 :scope{background:conic-gradient(from 90deg at calc(100% - var(--dot-size)) calc(100% - var(--dot-size)),var(--dot) 25%,transparent 0) 0 0/var(--dot-gap) var(--dot-gap),var(--bg)}
 a{color:var(--link)}
@@ -1050,6 +1050,22 @@ dialog.md:not([data-live]){position:relative;z-index:auto;inset:auto;transform:n
 .sf::before{content:"▾"!important;position:static}
 .sf[aria-expanded=false]::before{content:"▸"!important}
 .sf::after{content:none}
+.cl{container:cols/inline-size}
+.cols>.sec{position:relative}
+.cz{display:none}
+@container cols (min-width:720px){
+.cols{display:flex;align-items:stretch;gap:var(--s3);overflow-x:auto}
+.cols>*{flex:var(--cg,1) 0 var(--cw,0);min-width:var(--cm,calc(15 * var(--s4)));max-width:var(--cx,none);max-height:var(--view);overflow-y:auto;margin-top:0}
+.cols>.sec:has(>h3>.sf[aria-expanded=false]){flex:0 0 calc(3 * var(--s3));min-width:0}
+.cols>.sec:has(>h3>.sf[aria-expanded=false])>h3{writing-mode:vertical-rl;margin:0}
+.cols .sf::before{content:"◀"!important}
+.cols .sf[aria-expanded=false]::before{content:"▶"!important}
+.cols>.sec:last-child:not(:first-child)>h3 .sf::before{content:"▶"!important}
+.cols>.sec:last-child:not(:first-child)>h3 .sf[aria-expanded=false]::before{content:"◀"!important}
+.cz{display:block;position:absolute;top:0;bottom:0;inset-inline-end:0;width:var(--s2);cursor:col-resize;touch-action:none}
+.cols>.sec:last-child>.cz{inset-inline-end:auto;inset-inline-start:0}
+.cz:hover,.cz:focus-visible{background:var(--edge)}
+}
 :scope{--tb-gap:12px;--tb-lift:0 2px 12px rgb(0 0 0 / .12)}
 .sd{--rail:calc(4 * var(--s4));--side:calc(14 * var(--s4));--icon:calc(2 * var(--s3));--slide:calc(var(--enter) * var(--motion,1)) var(--ease);position:fixed;z-index:6;top:0;bottom:0;left:0;width:var(--rail)}
 .sd,.sd *{box-sizing:border-box}

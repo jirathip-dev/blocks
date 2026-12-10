@@ -67,6 +67,19 @@ the section's `id` and `values.open` the state it asks for. The app owns it and 
 launches: no renderer opens or shuts it on a tap or stores it, the app's next screen does. `Built::check` refuses a
 folding section without an `id` (`Unnamed`) or a `header` (`Shape`). A section without `fold` draws as before.
 
+A `section` with `columns: true` lays its blocks side by side once it is at least 720 px wide; narrower (a phone), they
+stack in order as plain or folding sections. Each child section's `column` gives its width: `width` px, else a `fill`
+share (default 1) of the width the fixed ones leave, never under `min` px (a fill column's default is 240) or over
+`max`. Each column scrolls on its own, and the row scrolls sideways when the columns are wider than it. A column with
+`fold` folds to a 36 px strip with a ◀/▶ button, sending `fold` as above. A column with a `width` and a `stretch`
+gesture has a drag handle on the edge facing its neighbour (the start edge on the last column), run by the gesture
+machine like any other: a drag shows the width as it goes and, on release, sends the gesture's `action` with `block`
+the section's `id` and the new width in px (from `min` to `max`) under the gesture's `name`; Space, ← or → and Enter
+send a 16 px step (Shift: 64), and "Wider" and "Narrower" are its named actions. The app keeps the width and sends it
+back as `column.width`; no renderer stores it, and the static page draws no handle. `Built::check` refuses a `column`
+on a section that is not a `columns` section's own block, a `stretch` with no `column.width` or a `min` over `max`
+(`Shape`), and a stretch without an `id` (`Unnamed`).
+
 Several small pictures that open a viewer are `images`; one picture or video at its size is `media`.
 
 A picture's `src` (in `images`, `media`, a `choice` tile, a `message` file) is a `data:image/` URI, an `http(s)`

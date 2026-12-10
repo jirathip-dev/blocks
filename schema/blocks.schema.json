@@ -8439,13 +8439,29 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.",
+      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side.",
       "properties": {
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
           },
           "type": "array"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionColumn"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "columns": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "fold": {
           "anyOf": [
@@ -8490,11 +8506,59 @@
             "boolean",
             "null"
           ]
+        },
+        "stretch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "blocks"
       ],
+      "type": "object"
+    },
+    "SectionColumn": {
+      "description": "A section's place in a `columns` section: `width` px, else a `fill` share of the width left (1); never under `min` or over `max` px, a drag on its `stretch` included.",
+      "properties": {
+        "fill": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "width": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "SectionFold": {

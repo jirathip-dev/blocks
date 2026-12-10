@@ -33,9 +33,9 @@ private final class Frames {
 final class LiveTests: XCTestCase {
     private func block(_ json: String) throws -> Block { try JSONDecoder().decode(Block.self, from: Data(json.utf8)) }
 
-    private func hosted(_ view: some View) -> (NSHostingView<AnyView>, NSWindow) {
-        let host = NSHostingView(rootView: AnyView(view.frame(width: 390, height: 600).environment(\.look, Look(still: true))))
-        let window = Keyed(contentRect: CGRect(x: 0, y: 0, width: 390, height: 600), styleMask: [], backing: .buffered, defer: false)
+    private func hosted(_ view: some View, width: CGFloat = 390) -> (NSHostingView<AnyView>, NSWindow) {
+        let host = NSHostingView(rootView: AnyView(view.frame(width: width, height: 600).environment(\.look, Look(still: true))))
+        let window = Keyed(contentRect: CGRect(x: 0, y: 0, width: width, height: 600), styleMask: [], backing: .buffered, defer: false)
         window.contentView = host
         window.setFrameOrigin(CGPoint(x: -10_000, y: -10_000))
         window.orderFrontRegardless()
@@ -133,6 +133,51 @@ final class LiveTests: XCTestCase {
                 BlockAction(action: "fold", block: "working", values: ["open": .bool(false)]),
                 BlockAction(action: "fold", block: "needs", values: ["open": .bool(true)]),
             ])
+    }
+
+    private func panes(_ width: CGFloat) throws -> (Frames, NSWindow, () -> [BlockAction]) {
+        let screen = try block(
+            #"""
+            {"type": "screen", "id": "s", "blocks": [{"type": "section", "id": "panes", "columns": true, "blocks": [
+              {"type": "section", "id": "form", "header": "Form", "fold": {"open": false}, "column": {"width": 300},
+               "blocks": [{"type": "text", "id": "f1", "markdown": "name"}]},
+              {"type": "section", "id": "doc", "header": "Document", "column": {"min": 320},
+               "blocks": [{"type": "text", "id": "d1", "markdown": "page"}]},
+              {"type": "section", "id": "editor", "header": "Editor", "column": {"width": 500, "min": 280, "max": 900}, "stretch": {"action": "resize", "name": "width"},
+               "blocks": [{"type": "text", "id": "e1", "markdown": "source"}]}]}]}
+            """#)
+        var sent = [BlockAction]()
+        let frames = Frames()
+        let (host, window) = hosted(
+            BlocksView(screen, source: .core, act: { sent.append($0) })
+                .frame(width: width, height: 600, alignment: .topLeading).reportsBlocks()
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks.blocks, $0) } },
+            width: width)
+        host.layout()
+        return (frames, window, { sent })
+    }
+
+    func testColumnsSitSideBySideOnAWideWindowAndATapOnAStripSendsFoldOpen() async throws {
+        let (frames, window, sent) = try panes(1440)
+        defer { window.orderOut(nil) }
+        for _ in 0..<10 { await Task.yield() }
+        let (form, doc, editor) = try (XCTUnwrap(frames.all["form"]), XCTUnwrap(frames.all["doc"]), XCTUnwrap(frames.all["editor"]))
+        XCTAssert(form.minX < doc.minX && doc.minX < editor.minX, "\(form) \(doc) \(editor)")
+        XCTAssertEqual([form.minY, doc.minY], [editor.minY, editor.minY])
+        XCTAssertEqual(editor.width, 500, accuracy: 1)
+        XCTAssertLessThanOrEqual(form.width, 36)
+        XCTAssertNil(frames.all["f1"], "a shut column is a strip with no blocks")
+        try await click(window, frames, "form", top: true)
+        XCTAssertEqual(sent(), [BlockAction(action: "fold", block: "form", values: ["open": .bool(true)])])
+    }
+
+    func testColumnsStackInOrderOnAPhone() async throws {
+        let (frames, window, _) = try panes(390)
+        defer { window.orderOut(nil) }
+        for _ in 0..<10 { await Task.yield() }
+        let (form, doc, editor) = try (XCTUnwrap(frames.all["form"]), XCTUnwrap(frames.all["doc"]), XCTUnwrap(frames.all["editor"]))
+        XCTAssert(form.minY < doc.minY && doc.minY < editor.minY, "\(form) \(doc) \(editor)")
+        XCTAssertEqual([form.minX, doc.minX], [editor.minX, editor.minX])
     }
 
     func testAToastsUndoAtItsEndSendsTheUndoWithItsValuesThenTheToastCloses() async throws {

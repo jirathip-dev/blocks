@@ -427,6 +427,16 @@ wire! {
 }
 
 wire! {
+    /// A section's place in a `columns` section: `width` px, else a `fill` share of the width left (1); never under `min` or over `max` px, a drag on its `stretch` included.
+    pub struct SectionColumn {
+        width: Option<u32>,
+        fill: Option<u32>,
+        min: Option<u32>,
+        max: Option<u32>,
+    }
+}
+
+wire! {
     /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.
     pub struct ChoiceOption {
         value: String,

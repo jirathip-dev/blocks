@@ -8445,6 +8445,22 @@ var defs = {
         },
         "type": "array"
       },
+      "column": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionColumn"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "columns": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {
@@ -8488,11 +8504,54 @@ var defs = {
           "boolean",
           "null"
         ]
+      },
+      "stretch": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
       "blocks"
     ],
+    "type": "object"
+  },
+  "SectionColumn": {
+    "properties": {
+      "fill": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "max": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "min": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "width": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
     "type": "object"
   },
   "SectionFold": {

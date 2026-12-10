@@ -1281,12 +1281,21 @@ export type SecretField = {
 };
 export type Section = {
     blocks: Block[];
+    column?: SectionColumn | null;
+    columns?: boolean | null;
     fold?: SectionFold | null;
     footer?: string | null;
     header?: string | null;
     id?: string | null;
     show?: Expr | null;
     side?: boolean | null;
+    stretch?: Gesture | null;
+};
+export type SectionColumn = {
+    fill?: number | null;
+    max?: number | null;
+    min?: number | null;
+    width?: number | null;
 };
 export type SectionFold = {
     open: boolean;

@@ -91,6 +91,25 @@ final class GestureTests: XCTestCase {
         }
     }
 
+    func testSectionRulesGiveEveryCaseTheCratesWidthWordsAndSteps() throws {
+        let f = try read("section.json")
+        let s = try XCTUnwrap(f["block"]).decode(Blocks.Section.self)
+        for c in f.list("cases") {
+            let grab = c.string("grab") ?? ""
+            let got: UInt32? =
+                if let r = number(c["reach"]) {
+                    s.candidate(grab, r)
+                } else {
+                    c.list("nudges").reduce(s.start(grab)) { from, n in from.flatMap { s.nudge(grab, from: $0, by: nudge(n)) } }
+                }
+            XCTAssertEqual(got, number(c["want"]).map { UInt32($0) }, grab)
+            XCTAssertEqual(got.map { s.says(grab, $0) }, c.string("says"), grab)
+        }
+        for (grab, want) in f["steps"]?.fields ?? [:] {
+            XCTAssertEqual(s.steps(grab).map(\.0), want.items.compactMap(\.string), grab)
+        }
+    }
+
     private func cell(_ v: JSONValue?) -> GridGrab {
         if let id = v?.string { return .row(id) }
         return .cell(row: v?.string("row") ?? "", column: v?.string("column") ?? "")
