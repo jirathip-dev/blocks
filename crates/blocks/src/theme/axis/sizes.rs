@@ -13,7 +13,7 @@ const READABLE: &[Rule] = &[Rule::sheet(concat!(
                 ":is(.df,.dff,.dfb){font-size:var(--fs-meta)}",
                 "@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}",
                 ":is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}",
-                ":is(label:has(>input[type=checkbox]),label:has(>input[type=radio])){display:inline-flex;align-items:center;min-height:var(--ctl)}",
+                "label:has(>input:is([type=checkbox],[type=radio])){min-height:var(--ctl)}label:not(.fd):has(>input:is([type=checkbox],[type=radio])){display:inline-flex;align-items:center}",
                 "input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}",
                 ":is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}",
                 ".mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}",
