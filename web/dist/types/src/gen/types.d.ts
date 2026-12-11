@@ -1223,6 +1223,7 @@ export type Row = {
     subtitle?: Toned | null;
     swipe?: Act[] | null;
     tap?: Tap | null;
+    tick?: RowTick | null;
     title?: string | null;
     value?: Shown | null;
 };
@@ -1233,6 +1234,12 @@ export type RowError = {
     tone?: RowTone | null;
 };
 export type RowStyle = "link" | "destructive";
+export type RowTick = {
+    action?: string | null;
+    checked?: boolean | null;
+    disabled?: boolean | null;
+    values?: Record<string, unknown> | null;
+};
 export type RowTone = "bad" | "warn";
 export type Run = {
     action: string;

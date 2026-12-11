@@ -519,6 +519,16 @@ wire! {
 }
 
 wire! {
+    /// A row's leading checkbox, ticked while `checked`; a tap sends `action` with `values` and `checked` set to its new state, and `disabled` or no `action` draws it read-only.
+    pub struct RowTick {
+        checked: Option<bool>,
+        action: Option<String>,
+        values: Option<Fields>,
+        disabled: Option<bool>,
+    }
+}
+
+wire! {
     /// One image: its caption drawn under it, its badge on its corner.
     pub struct Image {
         src: String,

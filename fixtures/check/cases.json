@@ -6035,6 +6035,39 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/row-tick.json",
+    "screen": {
+      "badge": {
+        "text": "ready",
+        "tone": "ok"
+      },
+      "button": {
+        "action": "attach-doc",
+        "label": "Attach"
+      },
+      "id": "tick",
+      "menu": [
+        {
+          "action": "rename-doc",
+          "label": "Rename"
+        },
+        {
+          "action": "remove-doc",
+          "label": "Remove"
+        }
+      ],
+      "subtitle": "spec.pdf, site-plan.pdf",
+      "tick": {
+        "action": "tick-doc",
+        "checked": true
+      },
+      "title": "Technical",
+      "type": "row"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/row.json",
     "screen": {
       "badge": {
@@ -9505,7 +9538,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/56"
+          "/blocks/57"
         ],
         "fault": "twice",
         "id": "say"
@@ -9514,7 +9547,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/56"
+          "/blocks/57"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -9522,7 +9555,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/68"
+          "/blocks/69"
         ],
         "fault": "twice",
         "id": "bar"
@@ -9530,7 +9563,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/70"
+          "/blocks/71"
         ],
         "fault": "twice",
         "id": "side"
@@ -9538,7 +9571,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/77"
+          "/blocks/78"
         ],
         "fault": "twice",
         "id": "lines"
@@ -11123,6 +11156,34 @@
           "title": "Build",
           "type": "row",
           "value": "2m"
+        },
+        {
+          "badge": {
+            "text": "ready",
+            "tone": "ok"
+          },
+          "button": {
+            "action": "attach-doc",
+            "label": "Attach"
+          },
+          "id": "tick",
+          "menu": [
+            {
+              "action": "rename-doc",
+              "label": "Rename"
+            },
+            {
+              "action": "remove-doc",
+              "label": "Remove"
+            }
+          ],
+          "subtitle": "spec.pdf, site-plan.pdf",
+          "tick": {
+            "action": "tick-doc",
+            "checked": true
+          },
+          "title": "Technical",
+          "type": "row"
         },
         {
           "avatars": [

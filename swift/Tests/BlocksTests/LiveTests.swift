@@ -48,9 +48,9 @@ final class LiveTests: XCTestCase {
         view.subviews.flatMap { sub in (sub as? NSTextField).map { [$0] } ?? fields(sub) }
     }
 
-    private func click(_ window: NSWindow, _ frames: Frames, _ id: String, top: Bool = false, end: Bool = false) async throws {
+    private func click(_ window: NSWindow, _ frames: Frames, _ id: String, top: Bool = false, end: Bool = false, start: Bool = false) async throws {
         let rect = try XCTUnwrap(frames.all[id], "no block \(id)")
-        let at = CGPoint(x: end ? rect.maxX - 30 : rect.midX, y: window.frame.height - (top ? rect.minY + 6 : rect.midY))
+        let at = CGPoint(x: end ? rect.maxX - 30 : start ? rect.minX + 34 : rect.midX, y: window.frame.height - (top ? rect.minY + 6 : rect.midY))
         for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
             let event = try XCTUnwrap(
                 NSEvent.mouseEvent(
@@ -178,6 +178,28 @@ final class LiveTests: XCTestCase {
         let (form, doc, editor) = try (XCTUnwrap(frames.all["form"]), XCTUnwrap(frames.all["doc"]), XCTUnwrap(frames.all["editor"]))
         XCTAssert(form.minY < doc.minY && doc.minY < editor.minY, "\(form) \(doc) \(editor)")
         XCTAssertEqual([form.minX, doc.minX], [editor.minX, editor.minX])
+    }
+
+    func testARowsTickSendsItsActionWithItsValuesAndTheNewStateAndADisabledTickSendsNothing() async throws {
+        let screen = try block(
+            #"""
+            {"type": "screen", "id": "s", "blocks": [
+              {"type": "row", "id": "doc", "title": "Technical", "tick": {"checked": true, "action": "tick-doc", "values": {"doc": "tech"}},
+               "button": {"label": "Attach", "action": "attach"}, "menu": [{"label": "Remove", "action": "remove"}]},
+              {"type": "row", "id": "off", "title": "Fixed", "tick": {"checked": true, "action": "tick-doc", "disabled": true}}]}
+            """#)
+        var sent = [BlockAction]()
+        let frames = Frames()
+        let (host, window) = hosted(
+            BlocksView(screen, source: .core, act: { sent.append($0) })
+                .frame(width: 390, height: 600, alignment: .topLeading).reportsBlocks()
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks.blocks, $0) } })
+        defer { window.orderOut(nil) }
+        host.layout()
+        XCTAssertGreaterThanOrEqual(try XCTUnwrap(frames.all["doc"]).height, 44)
+        try await click(window, frames, "doc", start: true)
+        try await click(window, frames, "off", start: true)
+        XCTAssertEqual(sent, [BlockAction(action: "tick-doc", block: "doc", values: ["doc": .string("tech"), "checked": .bool(false)])])
     }
 
     func testAToastsUndoAtItsEndSendsTheUndoWithItsValuesThenTheToastCloses() async throws {

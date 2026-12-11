@@ -1,5 +1,5 @@
-use blocks::{Bar, Row, Toned};
-use egui::{vec2, Align, Layout, Rect, RichText, Sense, TextWrapMode, Ui};
+use blocks::{Bar, Row, RowTick, Toned};
+use egui::{vec2, Align, Checkbox, Layout, Rect, RichText, Sense, TextWrapMode, Ui, WidgetInfo};
 
 use crate::act;
 use crate::bidi;
@@ -39,6 +39,9 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     let text = |s| shown(s, values, now);
     ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
+        if let Some(t) = &b.tick {
+            tick(t, &b.title, ui, cx);
+        }
         if let Some(f) = &b.figure {
             draw_figure(f, ui, cx);
         }
@@ -66,6 +69,18 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             });
         });
     });
+}
+
+fn tick(t: &RowTick, title: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let live = cx.on && t.action.is_some() && t.disabled != Some(true);
+    let mut on = t.checked == Some(true);
+    let r = ui.add_enabled(live, Checkbox::without_text(&mut on));
+    r.widget_info(|| WidgetInfo::selected(egui::Role::CheckBox, live, on, title));
+    if let Some(a) = t.action.as_deref().filter(|_| r.clicked()) {
+        let mut values = t.values.clone().unwrap_or_default();
+        values.insert("checked".into(), on.into());
+        act::send(cx, a, values);
+    }
 }
 
 fn side(ui: &mut Ui, text: RichText) {

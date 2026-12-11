@@ -1133,6 +1133,9 @@ dialog.md:not([data-live]){position:relative;z-index:auto;inset:auto;transform:n
 .rpg>b{display:block;height:100%;background:var(--l);border-radius:var(--radius);transform:scaleX(calc(var(--v) / 100));transform-origin:left;transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}
 .rpg::after{content:"";position:absolute;top:calc(-1 * var(--ring));left:0;width:100%;height:calc(var(--s1) + 2 * var(--ring));background:linear-gradient(var(--tk),var(--tk)) 0 0/var(--mark) 100% no-repeat;transform:translateX(calc(var(--v) / 100 * (100% - var(--mark))));transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}
 .rpg:is(.ok,.working){--tk:var(--g)}.rpg:is(.warn,.needs){--tk:var(--a)}.rpg:is(.bad,.fail){--tk:var(--r)}.rpg.info{--tk:var(--c)}.rpg.accent{--tk:var(--p)}.rpg.zero{--tk:transparent}
+.rtk{flex:none;display:inline-grid;place-items:center;width:var(--ctl);min-height:var(--ctl);cursor:pointer}
+.rtk:has(:disabled){cursor:default}
+@media (max-width:599px){.rtk{--ctl:var(--hit)}}
 .run .cmd{font-size:var(--fs-meta)}
 .scn{container-type:inline-size;margin:var(--s2) 0 0}
 .scn>.sh{margin-top:0}

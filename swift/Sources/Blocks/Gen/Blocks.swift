@@ -3212,10 +3212,11 @@ public struct Row: Codable, Equatable, Sendable {
     public var subtitle: Toned?
     public var swipe: [Act]?
     public var tap: Tap?
+    public var tick: RowTick?
     public var title: String?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, title: String? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.badge = badge
         self.bar = bar
@@ -3236,6 +3237,7 @@ public struct Row: Codable, Equatable, Sendable {
         self.subtitle = subtitle
         self.swipe = swipe
         self.tap = tap
+        self.tick = tick
         self.title = title
         self.value = value
     }
@@ -3261,6 +3263,20 @@ public struct RowStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let link = Self(rawValue: "link")
     public static let destructive = Self(rawValue: "destructive")
     public static let all: [Self] = [.link, .destructive]
+}
+
+public struct RowTick: Codable, Equatable, Sendable {
+    public var action: String?
+    public var checked: Bool?
+    public var disabled: Bool?
+    public var values: [String: JSONValue]?
+
+    public init(action: String? = nil, checked: Bool? = nil, disabled: Bool? = nil, values: [String: JSONValue]? = nil) {
+        self.action = action
+        self.checked = checked
+        self.disabled = disabled
+        self.values = values
+    }
 }
 
 public struct RowTone: RawRepresentable, Hashable, Codable, Equatable, Sendable {

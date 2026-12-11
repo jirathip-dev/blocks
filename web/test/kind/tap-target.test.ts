@@ -58,6 +58,7 @@ const screen = {
       menu: [{ label: "Edit", action: "edit" }],
     },
     { type: "row", id: "row-short", title: "Short", button: { label: "Go", action: "go" } },
+    { type: "row", id: "row-tick", title: "Technical", tick: { checked: true, action: "tick-doc" }, button: { label: "Attach", action: "attach" } },
     {
       type: "form",
       id: "say",
@@ -96,7 +97,7 @@ const screen = {
   ],
 };
 
-test("at 390 plain buttons, choice options, bar nav links, row buttons, form submit and upload buttons are at least 44 by 44 px in every look", async () => {
+test("at 390 plain buttons, choice options, bar nav links, row buttons and ticks, form submit and upload buttons are at least 44 by 44 px in every look", async () => {
   const looks: [string, string][] = [
     ["fit", ""],
     ...Object.entries(axes).flatMap(([axis, o]) => Object.entries(o).filter(([, css]) => css).map(([k, css]): [string, string] => [`${axis}=${k}`, css])),

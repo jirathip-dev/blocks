@@ -67,6 +67,24 @@ function trail(b: Row, c: Ctx): HTMLElement[] {
   return [t];
 }
 
+function tick(b: Row, c: Ctx): HTMLElement[] {
+  const t = b.tick;
+  if (!t) return [];
+  const live = t.action != null && !t.disabled;
+  const i = Object.assign(el("input"), { type: "checkbox", checked: !!t.checked, disabled: !live });
+  i.setAttribute("aria-label", b.title ?? "");
+  if (live) {
+    i.dataset["action"] = t.action ?? "";
+    i.onchange = () =>
+      void c.act({ action: t.action ?? "", block: b.id, values: { ...t.values, checked: i.checked } }, i).then((ok) => {
+        if (!ok) i.checked = !i.checked;
+      });
+  }
+  const l = h("label", "rtk b-row__tick", i);
+  l.onclick = (e) => e.stopPropagation();
+  return [l];
+}
+
 export function row(b: Row, c: Ctx): HTMLElement {
   const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
   const rounds = b.rounds ?? [];
@@ -87,7 +105,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
     x.setAttribute("style", `--v:${percent(b.bar)}`);
     main.append(x);
   }
-  r.replaceChildren(...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...trail(b, c));
+  r.replaceChildren(...tick(b, c), ...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...trail(b, c));
   if (rounds.length) {
     r.classList.add("tap");
     r.setAttribute("aria-expanded", String(open));

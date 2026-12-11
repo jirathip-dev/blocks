@@ -1566,6 +1566,34 @@
       "value": "2m"
     },
     {
+      "badge": {
+        "text": "ready",
+        "tone": "ok"
+      },
+      "button": {
+        "action": "attach-doc",
+        "label": "Attach"
+      },
+      "id": "tick",
+      "menu": [
+        {
+          "action": "rename-doc",
+          "label": "Rename"
+        },
+        {
+          "action": "remove-doc",
+          "label": "Remove"
+        }
+      ],
+      "subtitle": "spec.pdf, site-plan.pdf",
+      "tick": {
+        "action": "tick-doc",
+        "checked": true
+      },
+      "title": "Technical",
+      "type": "row"
+    },
+    {
       "avatars": [
         "JK",
         "AL"

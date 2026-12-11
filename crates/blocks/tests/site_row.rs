@@ -157,3 +157,30 @@ fn a_row_without_bar_writes_no_progressbar() {
     let h = case("none");
     assert!(!h.contains("rpg") && !h.contains("progressbar"), "{h}");
 }
+
+#[test]
+fn a_rows_tick_writes_a_named_checkbox_before_its_title_live_with_its_action_and_read_only_when_disabled_or_actionless()
+{
+    let row = |tick: Value| {
+        site::fragment(
+            &Built::new(
+                serde_json::json!({"type": "row", "id": "doc", "title": "Technical", "tick": tick, "button": {"label": "Attach", "action": "attach"}}),
+            ),
+            "/act",
+        )
+    };
+    let live = row(serde_json::json!({"checked": true, "action": "tick-doc"}));
+    let lead = "<label class=\"rtk b-row__tick\"><input type=\"checkbox\" aria-label=\"Technical\" checked=\"\" data-action=\"tick-doc\"></label><span class=\"rm\"><span class=\"rt b-row__title";
+    assert!(live.contains(lead), "{live}");
+    assert!(live.contains("data-action=\"attach\""), "{live}");
+    for tick in [
+        serde_json::json!({"action": "tick-doc", "disabled": true}),
+        serde_json::json!({}),
+    ] {
+        let off = row(tick);
+        assert!(
+            off.contains("<label class=\"rtk b-row__tick\"><input type=\"checkbox\" aria-label=\"Technical\" disabled=\"\"></label>"),
+            "{off}"
+        );
+    }
+}

@@ -34,7 +34,25 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
 }
 
+fn tick(w: &mut W<'_>, b: &Value, t: &Value) {
+    let title = shown(b.get("title"));
+    let mut attrs = vec![("type", "checkbox"), ("aria-label", title.as_str())];
+    if on(t, "checked") {
+        attrs.push(("checked", ""));
+    }
+    match get(t, "action") {
+        Some(a) if !on(t, "disabled") => attrs.push(("data-action", a)),
+        _ => attrs.push(("disabled", "")),
+    }
+    w.open("label", "rtk b-row__tick", &[]);
+    w.open("input", "", &attrs);
+    w.close("label");
+}
+
 pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
+    if let Some(t) = b.get("tick").filter(|t| t.is_object()) {
+        tick(w, b, t);
+    }
     if let Some(f) = b.get("figure").filter(|f| f.is_object()) {
         figure(w, f);
     }

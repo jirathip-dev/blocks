@@ -1,4 +1,4 @@
-import { type MouseEvent, type TouchEvent, useContext, useRef, useState } from "react";
+import { type ChangeEvent, type MouseEvent, type TouchEvent, useContext, useRef, useState } from "react";
 import { type Act, haptic, type Round, type Row } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
@@ -32,6 +32,15 @@ function trail(b: Row, cx: Ctx) {
   return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a), "as-button-label") : null, more);
 }
 
+function tick(b: Row, cx: Ctx) {
+  const t = b.tick;
+  if (!t) return null;
+  const live = t.action != null && !t.disabled;
+  const change = (e: ChangeEvent<HTMLInputElement>) => void cx.act({ action: t.action ?? "", block: b.id, values: { ...t.values, checked: e.target.checked } });
+  const box = h("input", "", { type: "checkbox", checked: !!t.checked, disabled: !live || undefined, "aria-label": b.title ?? "", "data-action": live ? (t.action ?? undefined) : undefined, onChange: live ? change : undefined, readOnly: !live || undefined });
+  return h("label", "rtk b-row__tick", { onClick: (e: MouseEvent) => e.stopPropagation() }, box);
+}
+
 export function row({ b, hooks }: V<Row>) {
   const cx = useContext(Cx);
   const tile = useContext(Tiles).includes(b) ? " as-surface" : "";
@@ -45,7 +54,7 @@ export function row({ b, hooks }: V<Row>) {
   const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
   const badge = b.badge ? [" ", tagged("b-row__badge", b.badge, cx)] : [];
   const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
-  const parts = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
+  const parts = [tick(b, cx), b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined };
   if (last) {
     const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open), ...press(toggle) }, ...parts, h("span", "rc", null, "›"));

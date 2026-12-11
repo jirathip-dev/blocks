@@ -1669,10 +1669,10 @@ var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c)
 // react/src/kinds/composer.ts
 var SAID = { sending: "sending\u2026", sent: "\u2713 sent", failed: "not sent" };
 function Pill({ b, post: post2 }) {
-  const [, tick3] = useState8(0);
+  const [, tick4] = useState8(0);
   const [stopping, setStopping] = useState8(false);
   useEffect2(() => {
-    const t = setInterval(() => tick3((n) => n + 1), 1e3);
+    const t = setInterval(() => tick4((n) => n + 1), 1e3);
     return () => clearInterval(t);
   }, []);
   const stop = b.acts?.["stop"] ?? "";
@@ -1680,7 +1680,7 @@ function Pill({ b, post: post2 }) {
     e.stopPropagation();
     if (await post2(stop, {})) setStopping(true);
   };
-  if (!navigator.onLine) return h("div", "pill", { onClick: () => tick3((n) => n + 1) }, h("span", "r", null, "offline \xB7 tap to retry"));
+  if (!navigator.onLine) return h("div", "pill", { onClick: () => tick4((n) => n + 1) }, h("span", "r", null, "offline \xB7 tap to retry"));
   const said6 = stopping ? "stopping\u2026" : `working ${clock2(secs(String(b.working?.since)))}`;
   return h("div", "pill", null, figure({ state: "working" }, ""), h("span", "pt", null, said6), stop && !stopping ? btn("stop", "bad", void 0, stop, { onClick: halt }) : null);
 }
@@ -2534,8 +2534,8 @@ function footer(b, cx, go2, cls = "") {
 // react/src/kinds/config.ts
 var typed = (i) => {
   if (i instanceof HTMLSelectElement) return i.value;
-  const tick3 = i.closest(".tk")?.querySelector(":scope > input[type=checkbox]");
-  if (tick3 instanceof HTMLInputElement) return tick3.checked && i.value;
+  const tick4 = i.closest(".tk")?.querySelector(":scope > input[type=checkbox]");
+  if (tick4 instanceof HTMLInputElement) return tick4.checked && i.value;
   if (i.type === "checkbox") return i.checked;
   return i.type === "range" ? Number(i.value) : i.value;
 };
@@ -3955,10 +3955,10 @@ import { createElement as createElement21, useContext as useContext21, useEffect
 import { ext, faceName as faceName2, initial, linkable as linkable5, roleWord } from "./core.js";
 var image = (f) => f.src != null && linkable5(f.src);
 function Doing({ name, a }) {
-  const [, tick3] = useState17(0);
+  const [, tick4] = useState17(0);
   const [said6, setSaid] = useState17(null);
   useEffect6(() => {
-    const t = setInterval(() => tick3((n) => n + 1), 1e3);
+    const t = setInterval(() => tick4((n) => n + 1), 1e3);
     return () => clearInterval(t);
   }, []);
   useEffect6(() => {
@@ -4952,6 +4952,14 @@ function trail(b, cx) {
   const go2 = (x) => () => x.tap ? (haptic7(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic });
   return h("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go2(a), "as-button-label") : null, more);
 }
+function tick2(b, cx) {
+  const t = b.tick;
+  if (!t) return null;
+  const live3 = t.action != null && !t.disabled;
+  const change = (e) => void cx.act({ action: t.action ?? "", block: b.id, values: { ...t.values, checked: e.target.checked } });
+  const box3 = h("input", "", { type: "checkbox", checked: !!t.checked, disabled: !live3 || void 0, "aria-label": b.title ?? "", "data-action": live3 ? t.action ?? void 0 : void 0, onChange: live3 ? change : void 0, readOnly: !live3 || void 0 });
+  return h("label", "rtk b-row__tick", { onClick: (e) => e.stopPropagation() }, box3);
+}
 function row2({ b, hooks: hooks4 }) {
   const cx = useContext25(Cx);
   const tile = useContext25(Tiles).includes(b) ? " as-surface" : "";
@@ -4965,7 +4973,7 @@ function row2({ b, hooks: hooks4 }) {
   const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
   const badge4 = b.badge ? [" ", badge("b-row__badge", b.badge, cx)] : [];
   const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked2(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
-  const parts2 = [b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, trail(b, cx)];
+  const parts2 = [tick2(b, cx), b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, trail(b, cx)];
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0 };
   if (last) {
     const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open2), ...press(toggle2) }, ...parts2, h("span", "rc", null, "\u203A"));
@@ -5420,7 +5428,7 @@ var waits3 = (v, r) => v.b.columns.some((x) => sent2(v, r.id, x.id) !== void 0);
 var sort = (v) => v.b.columns.find((x) => x.id === v.st.sort?.by);
 var cellAt = (v, p) => Array.from(v.box.current?.querySelectorAll("tbody td[data-c]") ?? []).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
 var fit4 = (ids3, i, by) => ids3[Math.max(0, Math.min(ids3.length - 1, ids3.indexOf(i) + by))] ?? i;
-function tick2(v, on, label5, set, mixed = false, cls = "", off = false) {
+function tick3(v, on, label5, set, mixed = false, cls = "", off = false) {
   const ref3 = (e) => {
     if (e) e.indeterminate = mixed;
   };
@@ -5452,7 +5460,7 @@ ${pk(p)}`;
   const closed = () => st.pick === k && (st.pick = "", v.draw());
   return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named3(b, r)}`, x.options ?? [], r.cells[x.id], pick2, closed, field3);
 }
-var every = (v, d2, cls = "") => tick2(v, d2.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d2.items.map((r) => r.id) : []), d2.sel > 0 && !d2.all, cls);
+var every = (v, d2, cls = "") => tick3(v, d2.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d2.items.map((r) => r.id) : []), d2.sel > 0 && !d2.all, cls);
 var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) }, false, "as-button-label");
 function exporter(v, d2, f) {
   const label5 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
@@ -5492,7 +5500,7 @@ function bar4(v, d2) {
   const menus = [];
   if (st.menu === "columns" && !d2.sel && n) {
     const ticks3 = b.columns.map((x, i) => {
-      const k = tick2(v, i === 0 || !st.hidden.has(x.id), `Show ${x.label}`, (on) => on ? st.hidden.delete(x.id) : st.hidden.add(x.id), false, "", i === 0);
+      const k = tick3(v, i === 0 || !st.hidden.has(x.id), `Show ${x.label}`, (on) => on ? st.hidden.delete(x.id) : st.hidden.add(x.id), false, "", i === 0);
       return h("label", "", null, k, x.label);
     });
     menus.push(h("div", "tbm", { role: "group", "aria-label": "Columns" }, ...ticks3));
@@ -5615,7 +5623,7 @@ ${pk(p)}`) ? "bad" : ""].filter(Boolean).join(" ");
     return cell3("td", x, d2.role[i] ?? "meta", [...typed3 && x.kind !== "check" ? [h("span", "tbf", null, ...kids3)] : kids3, ...ing ? input3(v, r, x, false) : [], picker2(v, r, x, false)], c === void 0 && !typed3, attrs);
   });
   const edit2 = d2.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named3(b, r)}`, ...go(v, () => st.sheet = r.id) }, "\u203A")) : null;
-  const pick2 = d2.pick ? h("td", "tbc", null, tick2(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
+  const pick2 = d2.pick ? h("td", "tbc", null, tick3(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
   return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d2.ed ? () => v.tap(tap) : void 0 }, d2.handles ? grip2(v, r) : null, pick2, ...tds, edit2);
 }
 function body2(v, d2) {

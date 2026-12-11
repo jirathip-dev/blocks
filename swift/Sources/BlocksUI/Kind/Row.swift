@@ -61,6 +61,7 @@ internal struct RowBlock: View {
             }
         let style = block.style?.rawValue
         return HStack(spacing: 10) {
+            if let tick = block.tick { RowTickBox(tick: tick, title: block.title ?? "") }
             if let figure = block.figure { Figure(figure: figure, seed: block.id ?? block.title ?? "") }
             VStack(alignment: .leading, spacing: 2) {
                 if let title = block.title {

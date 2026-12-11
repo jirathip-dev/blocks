@@ -103,3 +103,49 @@ fn a_rows_key_draws_before_its_title_on_its_line() {
         "key {key:?} off title {title:?}'s line"
     );
 }
+
+#[test]
+fn a_rows_tick_is_a_named_checkbox_whose_click_sends_its_action_with_its_values_and_the_new_state_and_a_disabled_one_sends_nothing(
+) {
+    let box_at = |tick: serde_json::Value| {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut stage = Stage::default();
+        let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+            {"type": "row", "id": "doc", "title": "Technical", "tick": tick,
+             "button": {"label": "Attach", "action": "attach"}, "menu": [{"label": "Remove", "action": "remove"}]}
+        ]});
+        stage.set(Some(&serde_json::from_value(screen).unwrap()));
+        let (update, _) = crate::support::frame(&ctx, &mut stage, vec![]);
+        let (_, n) = update
+            .nodes
+            .iter()
+            .find(|(_, n)| n.role() == egui::accesskit::Role::CheckBox)
+            .expect("a checkbox");
+        assert_eq!(n.label(), Some("Technical"));
+        let b = n.bounds().unwrap();
+        let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+        let at = egui::pos2(mid(b.x0, b.x1), mid(b.y0, b.y1));
+        (ctx, stage, at)
+    };
+    let (ctx, mut stage, at) =
+        box_at(serde_json::json!({"checked": true, "action": "tick-doc", "values": {"doc": "tech"}}));
+    let values = serde_json::from_value(serde_json::json!({"doc": "tech", "checked": false})).unwrap();
+    assert_eq!(
+        click_at(&ctx, &mut stage, at),
+        [("doc".to_owned(), "tick-doc".to_owned(), values)]
+    );
+    let (ctx, mut stage, at) = box_at(serde_json::json!({"action": "tick-doc"}));
+    let values = serde_json::from_value(serde_json::json!({"checked": true})).unwrap();
+    assert_eq!(
+        click_at(&ctx, &mut stage, at),
+        [("doc".to_owned(), "tick-doc".to_owned(), values)]
+    );
+    for tick in [
+        serde_json::json!({"checked": true, "action": "tick-doc", "disabled": true}),
+        serde_json::json!({"checked": true}),
+    ] {
+        let (ctx, mut stage, at) = box_at(tick);
+        assert_eq!(click_at(&ctx, &mut stage, at), []);
+    }
+}

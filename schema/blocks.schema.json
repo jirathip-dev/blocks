@@ -8001,7 +8001,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -8171,6 +8171,16 @@
             }
           ]
         },
+        "tick": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowTick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "title": {
           "default": "",
           "type": "string"
@@ -8233,6 +8243,37 @@
           "type": "string"
         }
       ]
+    },
+    "RowTick": {
+      "description": "A row's leading checkbox, ticked while `checked`; a tap sends `action` with `values` and `checked` set to its new state, and `disabled` or no `action` draws it read-only.",
+      "properties": {
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "disabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "values": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
     },
     "RowTone": {
       "anyOf": [

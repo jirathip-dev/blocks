@@ -7164,6 +7164,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "tick": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTick"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": "string"
       },
@@ -7223,6 +7233,36 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "RowTick": {
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checked": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "values": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
   },
   "RowTone": {
     "anyOf": [

@@ -8193,6 +8193,16 @@ var defs = {
           }
         ]
       },
+      "tick": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTick"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": "string"
       },
@@ -8252,6 +8262,36 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "RowTick": {
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checked": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "values": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
   },
   "RowTone": {
     "anyOf": [
