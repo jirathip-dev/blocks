@@ -259,6 +259,20 @@ export type ChoiceOption = {
     value: string;
     values?: Record<string, unknown> | null;
 };
+export type ColourField = {
+    checks?: Check[] | null;
+    divider?: boolean | null;
+    doc?: string | null;
+    enabled?: Expr | null;
+    error?: string | null;
+    label?: string | null;
+    name: string;
+    open?: boolean | null;
+    palette?: SeriesHue[] | null;
+    show?: Expr | null;
+    value?: SeriesHue | null;
+    was?: string | null;
+};
 export type Column = {
     align?: Align | null;
     currency?: string | null;
@@ -310,6 +324,7 @@ export type Confirm = {
 export type CursorShape = "block" | "bar" | "underline";
 export type DateField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -318,6 +333,7 @@ export type DateField = {
     min?: string | null;
     name: string;
     open?: boolean | null;
+    range?: boolean | null;
     show?: Expr | null;
     today?: boolean | null;
     value?: string | null;
@@ -429,6 +445,8 @@ export type Field = ({
 } & TickField) | ({
     type: "date";
 } & DateField) | ({
+    type: "colour";
+} & ColourField) | ({
     type: "signature";
 } & SignatureField) | (OtherField & {
     [key: string]: unknown;
@@ -490,6 +508,7 @@ export type Form = {
     columns?: number | null;
     fields: Field[];
     id?: string | null;
+    inline?: boolean | null;
     live?: boolean | null;
     more?: string | null;
     show?: Expr | null;
@@ -952,6 +971,7 @@ export type Other = {
 };
 export type OtherField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1042,6 +1062,8 @@ export type Picked = string | string[];
 export type PickerField = {
     as?: PickerLook | null;
     checks?: Check[] | null;
+    clear?: boolean | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1193,6 +1215,7 @@ export type Run = {
 };
 export type ScanField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1261,6 +1284,7 @@ export type Screen = {
 };
 export type SearchField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1286,6 +1310,7 @@ export type Secret = {
 };
 export type SecretField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1353,6 +1378,7 @@ export type Severity = "error" | "warn";
 export type Shown = string | number | Bound | Time;
 export type SignatureField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1367,6 +1393,7 @@ export type SignatureField = {
 export type Sky = "clear" | "windy" | "fog" | "storm";
 export type SliderField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1630,6 +1657,7 @@ export type Text = {
 };
 export type TextField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1647,6 +1675,7 @@ export type TextField = {
 export type TextStyle = "body" | "footnote";
 export type TickField = {
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1724,6 +1753,7 @@ export type Toast = {
 export type ToggleField = {
     as?: ToggleLook | null;
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
@@ -1778,6 +1808,7 @@ export type UploadField = {
     accept?: Accept[] | null;
     capture?: boolean | null;
     checks?: Check[] | null;
+    divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;

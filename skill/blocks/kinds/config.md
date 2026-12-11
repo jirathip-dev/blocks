@@ -13,6 +13,7 @@ The Rust type `Form`; in TS, `config(fields: Form)` from `web/src/gen/builders.t
 | `columns` | `number` | optional |
 | `fields` | `Field[]` | required |
 | `id` | `string` | optional |
+| `inline` | `boolean` | optional |
 | `live` | `boolean` | optional |
 | `more` | `string` | optional |
 | `show` | `Expr` | optional |

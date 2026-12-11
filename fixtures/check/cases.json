@@ -2514,6 +2514,69 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/form-filters.json",
+    "screen": {
+      "action": "filter",
+      "fields": [
+        {
+          "as": "segmented",
+          "label": "Sort",
+          "name": "sort",
+          "options": [
+            "Date",
+            "Sales",
+            "Zone"
+          ],
+          "type": "picker",
+          "value": "Date"
+        },
+        {
+          "clear": true,
+          "divider": true,
+          "label": "Sales",
+          "name": "sales",
+          "options": [
+            "Ann",
+            "Ben",
+            "Chai"
+          ],
+          "type": "picker"
+        },
+        {
+          "clear": true,
+          "label": "Zone",
+          "name": "zone",
+          "options": [
+            "North",
+            "South"
+          ],
+          "type": "picker"
+        },
+        {
+          "as": "segmented",
+          "label": "Type",
+          "name": "kind",
+          "options": [
+            "RFQ",
+            "PO"
+          ],
+          "type": "picker",
+          "value": "RFQ"
+        },
+        {
+          "label": "RFQ pending",
+          "name": "pending",
+          "type": "toggle"
+        }
+      ],
+      "id": "filters",
+      "inline": true,
+      "type": "form"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/form.json",
     "screen": {
       "action": "sign-up",
@@ -8554,7 +8617,7 @@
       {
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/47"
+          "/blocks/48"
         ],
         "fault": "twice",
         "id": "say"
@@ -8563,7 +8626,7 @@
         "action": "say",
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/47"
+          "/blocks/48"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -8571,7 +8634,7 @@
       {
         "at": [
           "/blocks/6",
-          "/blocks/58"
+          "/blocks/59"
         ],
         "fault": "twice",
         "id": "bar"
@@ -8579,7 +8642,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/59"
+          "/blocks/60"
         ],
         "fault": "twice",
         "id": "side"
@@ -8587,7 +8650,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/66"
+          "/blocks/67"
         ],
         "fault": "twice",
         "id": "lines"
@@ -9983,6 +10046,67 @@
             "action": "set-crew",
             "label": "Apply"
           },
+          "type": "form"
+        },
+        {
+          "action": "filter",
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "as": "segmented",
+              "label": "Sort",
+              "name": "sort",
+              "options": [
+                "Date",
+                "Sales",
+                "Zone"
+              ],
+              "type": "picker",
+              "value": "Date"
+            },
+            {
+              "clear": true,
+              "divider": true,
+              "label": "Sales",
+              "name": "sales",
+              "options": [
+                "Ann",
+                "Ben",
+                "Chai"
+              ],
+              "type": "picker"
+            },
+            {
+              "clear": true,
+              "label": "Zone",
+              "name": "zone",
+              "options": [
+                "North",
+                "South"
+              ],
+              "type": "picker"
+            },
+            {
+              "as": "segmented",
+              "label": "Type",
+              "name": "kind",
+              "options": [
+                "RFQ",
+                "PO"
+              ],
+              "type": "picker",
+              "value": "RFQ"
+            },
+            {
+              "label": "RFQ pending",
+              "name": "pending",
+              "type": "toggle"
+            }
+          ],
+          "id": "filters",
+          "inline": true,
           "type": "form"
         },
         {

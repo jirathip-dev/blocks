@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 use super::Check;
 use crate::expr::Expr;
 
+mod colour;
 mod date;
 mod picker;
 mod scan;
@@ -15,6 +16,7 @@ mod tick;
 mod toggle;
 mod upload;
 
+pub use colour::ColourField;
 pub use date::DateField;
 pub(crate) use picker::segments;
 pub use picker::{PickerField, PickerLook};
@@ -44,6 +46,7 @@ fields! {
     Slider(SliderField) = "slider",
     Tick(TickField) = "tick",
     Date(DateField) = "date",
+    Colour(ColourField) = "colour",
     Signature(SignatureField) = "signature",
 }
 

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { choices, type Field, segments } from "../../../src/core/index.ts";
 import { h } from "../h.ts";
-import type { FieldView } from "./_view.ts";
+import { type FieldView, word } from "./_view.ts";
 
 const empty = (v: unknown) => v == null || v === "";
 
@@ -9,6 +9,11 @@ export const picker: FieldView<Extract<Field, { type: "picker" }>> = {
   group: (x) => segments(x) != null,
   draw(x, c, attrs) {
     const segs = segments(x);
+    if (!segs && x.clear) {
+      const now = c.value == null ? String(x.value ?? "") : String(c.value);
+      const s = createElement("select", { ...attrs, value: now, onChange: (e: { target: { value: string } }) => c.put(e.target.value) }, ...["", ...choices(x)].map((o) => createElement("option", { key: o, value: o }, o)));
+      return h("span", "pk", { "aria-invalid": attrs["aria-invalid"] }, s, createElement("button", { type: "button", className: "fx", "aria-label": word(c, "clear"), onClick: () => c.put("") }));
+    }
     if (!segs) return createElement("select", { ...attrs, value: empty(c.value) ? choices(x)[0] : String(c.value), onChange: (e: { target: { value: string } }) => c.put(e.target.value) }, ...choices(x).map((o) => createElement("option", { key: o, value: o }, o)));
     const now = empty(c.value) ? String(x.value ?? "") : String(c.value);
     const { "aria-invalid": bad, ...each } = attrs;
@@ -17,6 +22,7 @@ export const picker: FieldView<Extract<Field, { type: "picker" }>> = {
   },
   sent(x, v) {
     if (!empty(v)) return v;
+    if (x.clear && !segments(x)) return v === "" ? "" : String(x.value ?? "");
     if (!segments(x)) return choices(x)[0] ?? "";
     return empty(x.value) ? undefined : x.value;
   },

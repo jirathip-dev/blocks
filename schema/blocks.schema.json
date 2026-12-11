@@ -1769,6 +1769,103 @@
       ],
       "type": "object"
     },
+    "ColourField": {
+      "additionalProperties": true,
+      "description": "A colour picked from swatches of the theme's twelve series hues, or only those `palette` names; sent as the hue's name (`teal`), as a timeline bar's `series` takes it.",
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "doc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "palette": {
+          "items": {
+            "$ref": "#/$defs/SeriesHue"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeriesHue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "was": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "Column": {
       "description": "A table's column: its id, header, kind, a pick column's `options`, and how it aligns, formats, totals, sizes and shows on a phone.",
       "properties": {
@@ -2130,7 +2227,7 @@
     },
     "DateField": {
       "additionalProperties": true,
-      "description": "A calendar day, sent as an ISO date (`2026-12-09`): the platform's own date picker, the day drawn in the screen's date style; `today` starts an empty one on the screen's today.",
+      "description": "A calendar day, sent as an ISO date (`2026-12-09`): the platform's own date picker, the day drawn in the screen's date style; `today` starts an empty one on the screen's today. With `range` it picks a first and a last day, sent as an ISO interval (`2026-12-09/2026-12-12`).",
       "properties": {
         "checks": {
           "items": {
@@ -2138,6 +2235,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -2185,6 +2288,12 @@
           "type": "string"
         },
         "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "range": {
           "type": [
             "boolean",
             "null"
@@ -2983,6 +3092,19 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/ColourField",
+          "properties": {
+            "type": {
+              "const": "colour",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
           "$ref": "#/$defs/SignatureField",
           "properties": {
             "type": {
@@ -3305,6 +3427,12 @@
         "id": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "inline": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -6382,6 +6510,12 @@
             "null"
           ]
         },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "doc": {
           "type": [
             "string",
@@ -6924,7 +7058,7 @@
     },
     "PickerField": {
       "additionalProperties": true,
-      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control.",
+      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control. `clear` adds an empty choice and a ✕ that picks it, sent as `\"\"`.",
       "properties": {
         "as": {
           "anyOf": [
@@ -6942,6 +7076,18 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "clear": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -7901,6 +8047,12 @@
             "null"
           ]
         },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "doc": {
           "type": [
             "string",
@@ -8374,6 +8526,12 @@
             "null"
           ]
         },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "doc": {
           "type": [
             "string",
@@ -8529,6 +8687,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -8982,6 +9146,12 @@
             "null"
           ]
         },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "doc": {
           "type": [
             "string",
@@ -9083,6 +9253,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -10649,6 +10825,12 @@
             "null"
           ]
         },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "doc": {
           "type": [
             "string",
@@ -10775,6 +10957,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -11283,6 +11471,12 @@
             "null"
           ]
         },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "doc": {
           "type": [
             "string",
@@ -11669,6 +11863,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },

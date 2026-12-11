@@ -1,4 +1,5 @@
 import type { FieldView } from "../render/field/_view.ts";
+import { colour } from "../render/field/colour.ts";
 import { date } from "../render/field/date.ts";
 import { picker } from "../render/field/picker.ts";
 import { scan } from "../render/field/scan.ts";
@@ -11,4 +12,4 @@ import { tick } from "../render/field/tick.ts";
 import { toggle } from "../render/field/toggle.ts";
 import { upload } from "../render/field/upload.ts";
 
-export const views: Record<string, FieldView | undefined> = { date, picker, scan, search, secret, signature, slider, text, tick, toggle, upload };
+export const views: Record<string, FieldView | undefined> = { colour, date, picker, scan, search, secret, signature, slider, text, tick, toggle, upload };

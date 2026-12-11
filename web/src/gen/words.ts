@@ -71,6 +71,7 @@ export const words: Record<string, [en: string, th: string]> = {
   denied: ["the camera is blocked for this site", "กล้องถูกปิดสำหรับเว็บนี้"],
   deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "เปิดได้ในการตั้งค่าเบราว์เซอร์ หรือเลือกรูปของแต่ละหน้า"],
   day: ["Pick a day", "เลือกวัน"],
+  to: ["to", "ถึง"],
   signHere: ["sign here", "เซ็นชื่อที่นี่"],
   signPad: ["signature pad", "ช่องเซ็นชื่อ"],
   signEmpty: ["empty", "ว่าง"],

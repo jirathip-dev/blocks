@@ -1,5 +1,5 @@
 use crate::kind::sample::field;
-use crate::kind::{Act, Block, Field, FieldValue, PickerField, PickerLook, Submit};
+use crate::kind::{Act, Block, Field, FieldValue, PickerField, PickerLook, Submit, ToggleField};
 
 listed! { 7: Form(Form) = "form", 8: #[doc = "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only."] Config(Form) = "config" }
 
@@ -15,6 +15,7 @@ kind! {
         next: Option<String>,
         live: Option<bool>,
         columns: Option<u8>,
+        inline: Option<bool>,
     }
 }
 
@@ -28,6 +29,18 @@ pub(super) fn sample() -> Vec<Block> {
                 .id("crew")
                 .submit(Submit { label: "Apply".into(), action: "set-crew".into(), ..Submit::default() })
                 .columns(4),
+        )),
+        Block::Form(Box::new(
+            Form::new(vec![
+                segmented("sort", "Sort", &["Date", "Sales", "Zone"], "Date"),
+                dropdown("sales", "Sales", &["Ann", "Ben", "Chai"]).divider(true).into(),
+                dropdown("zone", "Zone", &["North", "South"]).into(),
+                segmented("kind", "Type", &["RFQ", "PO"], "RFQ"),
+                ToggleField::new("pending").label("RFQ pending").into(),
+            ])
+            .id("filters")
+            .action("filter")
+            .inline(true),
         )),
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),
@@ -50,4 +63,11 @@ fn segmented(name: &str, label: &str, options: &[&str], value: &str) -> Field {
         .options(options.iter().map(|o| (*o).to_string()).collect::<Vec<_>>())
         .value(FieldValue::Text(value.into()))
         .into()
+}
+
+fn dropdown(name: &str, label: &str, options: &[&str]) -> PickerField {
+    PickerField::new(name)
+        .label(label)
+        .options(options.iter().map(|o| (*o).to_string()).collect::<Vec<_>>())
+        .clear(true)
 }

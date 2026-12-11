@@ -2729,6 +2729,102 @@ var defs = {
     ],
     "type": "object"
   },
+  "ColourField": {
+    "additionalProperties": true,
+    "properties": {
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "palette": {
+        "items": {
+          "$ref": "#/$defs/SeriesHue"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesHue"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "Column": {
     "properties": {
       "align": {
@@ -3094,6 +3190,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -3138,6 +3240,12 @@ var defs = {
         "type": "string"
       },
       "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "range": {
         "type": [
           "boolean",
           "null"
@@ -3899,6 +4007,19 @@ var defs = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/ColourField",
+        "properties": {
+          "type": {
+            "const": "colour",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/SignatureField",
         "properties": {
           "type": {
@@ -4128,6 +4249,12 @@ var defs = {
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "inline": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6694,6 +6821,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -7164,6 +7297,18 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "clear": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7916,6 +8061,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -8379,6 +8530,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -8532,6 +8689,12 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8917,6 +9080,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -9017,6 +9186,12 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -9996,6 +10171,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -10119,6 +10300,12 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -10569,6 +10756,12 @@ var defs = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -10871,6 +11064,12 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -11552,6 +11751,16 @@ var tickHeld = (x, v) => !!x.error && v !== false && String(v ?? "") === String(
 var dayStart = (x, locale) => x.value ?? (x.today === true ? locale.today ?? "" : "");
 var dayShown = (day, locale) => dated(day, locale.era === "be", locale.lang === "th");
 
+// src/core/field/colour.ts
+var swatches = (x) => {
+  const out = [];
+  for (const n of x.palette ?? seriesNames) {
+    const k = seriesNames.indexOf(n);
+    if (k >= 0) out.push([k, n]);
+  }
+  return out;
+};
+
 // src/core/field/files.ts
 var OWN = {
   image: (_, m) => m.startsWith("image/"),
@@ -11742,6 +11951,7 @@ export {
   stat,
   status,
   steps,
+  swatches,
   table,
   termColours,
   terminal,

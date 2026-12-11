@@ -2,12 +2,12 @@ use std::collections::BTreeMap;
 
 use blocks::site::fragment;
 use blocks::{
-    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, Composer, ComposerChip,
-    DateField, Diagram, Diff, Editor, Face, FaceName, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images,
-    Island, IslandSize, Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node,
-    Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField,
-    Section, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField,
-    Tile, ToggleField, Tone, Toned, UploadField, Web,
+    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, ColourField, Composer,
+    ComposerChip, DateField, Diagram, Diff, Editor, Face, FaceName, Fallback, Field, FieldValue, Form, Hero, Hunk,
+    Image, Images, Island, IslandSize, Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal,
+    NavItem, Node, Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret,
+    SecretField, Section, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField,
+    TickField, Tile, ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -884,11 +884,13 @@ fn paperwork() -> Block {
         .label("Delivered on")
         .max("2026-12-31")
         .today(true);
+    let tag = ColourField::new("tag").label("Tag colour");
     b!(Form(
         Form::new(vec![
             order.into(),
             hours.into(),
             day.into(),
+            tag.into(),
             photos.into(),
             note.into(),
             sign.into(),

@@ -108,6 +108,7 @@ macro_rules! field {
                 open: Option<bool>,
                 enabled: Option<Expr>,
                 checks: Option<Vec<Check>>,
+                divider: Option<bool>,
             }
         }
     };

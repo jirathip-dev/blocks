@@ -1,0 +1,58 @@
+{
+  "action": "filter",
+  "fields": [
+    {
+      "as": "segmented",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "sort",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "sales",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "zone",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "kind",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "pending",
+      "type": "toggle"
+    }
+  ],
+  "id": "filters",
+  "inline": true,
+  "type": "form"
+}

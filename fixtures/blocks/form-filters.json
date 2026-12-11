@@ -1,0 +1,58 @@
+{
+  "type": "form",
+  "id": "filters",
+  "action": "filter",
+  "fields": [
+    {
+      "type": "picker",
+      "name": "sort",
+      "label": "Sort",
+      "value": "Date",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "as": "segmented"
+    },
+    {
+      "type": "picker",
+      "name": "sales",
+      "label": "Sales",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "clear": true,
+      "divider": true
+    },
+    {
+      "type": "picker",
+      "name": "zone",
+      "label": "Zone",
+      "options": [
+        "North",
+        "South"
+      ],
+      "clear": true
+    },
+    {
+      "type": "picker",
+      "name": "kind",
+      "label": "Type",
+      "value": "RFQ",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "as": "segmented"
+    },
+    {
+      "type": "toggle",
+      "name": "pending",
+      "label": "RFQ pending"
+    }
+  ],
+  "inline": true
+}

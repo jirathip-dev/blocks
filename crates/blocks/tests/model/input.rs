@@ -2,8 +2,9 @@
 
 use blocks::input::Read;
 use blocks::{
-    Action, DateField, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit, PickerField,
-    SecretField, SignatureField, SliderField, Sometimes, TextField, TickField, ToggleField, UploadField,
+    Action, ColourField, DateField, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit,
+    PickerField, SecretField, SeriesHue, SignatureField, SliderField, Sometimes, TextField, TickField, ToggleField,
+    UploadField,
 };
 use serde_json::{json, Value};
 
@@ -294,6 +295,37 @@ fn a_date_reads_an_iso_day_and_refuses_one_outside_min_and_max() {
         assert_eq!(one::<String, _>(json!({"x": bad}), &day), shape, "{bad}");
     }
     assert_eq!(one::<Option<String>, _>(json!({"x": ""}), &day), Ok(None));
+    assert_eq!(one::<String, _>(json!({"x": "2026-12-09/2026-12-12"}), &day), shape);
+}
+
+#[test]
+fn a_date_range_reads_an_iso_interval_in_order_inside_min_and_max() {
+    let days = DateField::new("x").min("2026-01-01").max("2026-12-31").range(true);
+    assert_eq!(
+        one::<String, _>(json!({"x": "2026-12-09/2026-12-12"}), &days),
+        Ok("2026-12-09/2026-12-12".into())
+    );
+    let range = Err(vec![("x".to_string(), Misfit::Range)]);
+    for bad in ["2026-12-12/2026-12-09", "2026-12-30/2027-01-02"] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &days), range, "{bad}");
+    }
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    for bad in ["2026-12-09", "2026-12-09/", "2026-12-09/2026-02-30"] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &days), shape, "{bad}");
+    }
+}
+
+#[test]
+fn a_colour_reads_one_of_its_palettes_hue_names() {
+    let any = ColourField::new("x");
+    let some = ColourField::new("x").palette(vec![SeriesHue::Teal, SeriesHue::Rose]);
+    assert_eq!(one::<String, _>(json!({"x": "slate"}), &any), Ok("slate".into()));
+    assert_eq!(one::<String, _>(json!({"x": "rose"}), &some), Ok("rose".into()));
+    let choice = Err(vec![("x".to_string(), Misfit::Choice)]);
+    for (bad, field) in [("slate", &some), ("#ff0000", &any), ("pink", &any)] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), field), choice, "{bad}");
+    }
+    assert_eq!(some.swatches(), vec![(1, "teal".to_string()), (7, "rose".to_string())]);
 }
 
 #[test]

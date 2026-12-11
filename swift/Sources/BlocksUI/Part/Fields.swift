@@ -44,11 +44,25 @@ internal struct FieldsBlock: View {
         }
     }
 
+    @ViewBuilder private func rows(_ edits: Binding<[String: JSONValue]>) -> some View {
+        ForEach(Array(block.fields.enumerated()), id: \.offset) { _, field in
+            if !behaved.view.hidden.contains(field.kind.name) {
+                if (try? JSONValue(field))?["divider"]?.bool == true { Divider() }
+                FieldRow(field: field.kind, edits: edits)
+            }
+        }
+    }
+
     private var fields: some View {
         let edits = live ?? (block.submit == nil ? shared ?? $own : $own)
         return VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(block.fields.enumerated()), id: \.offset) { _, field in
-                if !behaved.view.hidden.contains(field.kind.name) { FieldRow(field: field.kind, edits: edits) }
+            if block.inline == true {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Token.s2) { rows(edits) }
+                    VStack(alignment: .leading, spacing: Token.s2) { rows(edits) }
+                }
+            } else {
+                rows(edits)
             }
             if let submit = block.submit {
                 let source = Source(action: submit.action, values: submit.values)

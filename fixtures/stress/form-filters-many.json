@@ -1,0 +1,2008 @@
+{
+  "action": "filter",
+  "fields": [
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-0",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-0"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-1",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-2",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-3",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-3"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-4",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-5",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-5"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-6",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-7",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-8",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-8"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-9",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-10",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-10"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-11",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-12",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-13",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-13"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-14",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-15",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-15"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-16",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-17",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-18",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-18"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-19",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-20",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-20"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-21",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-22",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-23",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-23"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-24",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-25",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-25"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-26",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-27",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-28",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-28"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-29",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-30",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-30"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-31",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-32",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-33",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-33"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-34",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-35",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-35"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-36",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-37",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-38",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-38"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-39",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-40",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-40"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-41",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-42",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-43",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-43"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-44",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-45",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-45"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-46",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-47",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-48",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-48"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-49",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-50",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-50"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-51",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-52",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-53",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-53"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-54",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-55",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-55"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-56",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-57",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-58",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-58"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-59",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-60",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-60"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-61",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-62",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-63",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-63"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-64",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-65",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-65"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-66",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-67",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-68",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-68"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-69",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-70",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-70"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-71",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-72",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-73",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-73"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-74",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-75",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-75"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-76",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-77",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-78",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-78"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-79",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-80",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-80"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-81",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-82",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-83",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-83"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-84",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-85",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-85"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-86",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-87",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-88",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-88"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-89",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-90",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-90"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-91",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-92",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-93",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-93"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-94",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-95",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-95"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-96",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-97",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-98",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-98"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-99",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-100",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-100"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-101",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-102",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-103",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-103"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-104",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-105",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-105"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-106",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-107",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-108",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-108"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-109",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-110",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-110"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-111",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-112",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-113",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-113"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-114",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-115",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-115"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-116",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-117",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-118",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-118"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-119",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-120",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-120"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-121",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-122",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-123",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-123"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-124",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-125",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-125"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-126",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-127",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-128",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-128"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-129",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-130",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-130"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-131",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-132",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-133",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-133"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-134",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-135",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-135"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-136",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-137",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-138",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-138"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-139",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-140",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-140"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-141",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-142",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-143",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-143"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-144",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-145",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-145"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-146",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-147",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-148",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-148"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-149",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-150",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-150"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-151",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-152",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-153",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-153"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-154",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-155",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-155"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-156",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-157",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-158",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-158"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-159",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-160",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-160"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-161",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-162",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-163",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-163"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-164",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-165",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-165"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-166",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-167",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-168",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-168"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-169",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-170",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-170"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-171",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-172",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-173",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-173"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-174",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-175",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-175"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-176",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-177",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-178",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-178"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-179",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-180",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-180"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-181",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-182",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-183",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-183"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-184",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-185",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-185"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-186",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-187",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-188",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-188"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-189",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-190",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-190"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-191",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-192",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-193",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-193"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-194",
+      "type": "toggle"
+    },
+    {
+      "as": "segmented",
+      "label": "Sort",
+      "name": "sort-195",
+      "options": [
+        "Date",
+        "Sales",
+        "Zone"
+      ],
+      "type": "picker",
+      "value": "Date-195"
+    },
+    {
+      "clear": true,
+      "divider": true,
+      "label": "Sales",
+      "name": "sales-196",
+      "options": [
+        "Ann",
+        "Ben",
+        "Chai"
+      ],
+      "type": "picker"
+    },
+    {
+      "clear": true,
+      "label": "Zone",
+      "name": "zone-197",
+      "options": [
+        "North",
+        "South"
+      ],
+      "type": "picker"
+    },
+    {
+      "as": "segmented",
+      "label": "Type",
+      "name": "kind-198",
+      "options": [
+        "RFQ",
+        "PO"
+      ],
+      "type": "picker",
+      "value": "RFQ-198"
+    },
+    {
+      "label": "RFQ pending",
+      "name": "pending-199",
+      "type": "toggle"
+    }
+  ],
+  "id": "filters",
+  "inline": true,
+  "type": "form"
+}

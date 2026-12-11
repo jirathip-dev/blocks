@@ -30,7 +30,7 @@ extension DateField: FieldKind {
     }
 }
 
-/// A calendar day picked with the platform's own date picker, drawn in the device's locale and calendar; it sends an ISO day.
+/// A calendar day picked with the platform's own date picker, drawn in the device's locale and calendar; it sends an ISO day, or with `range` an ISO interval of a first and a last day.
 internal struct DateRow: View {
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
@@ -64,10 +64,16 @@ internal struct DateRow: View {
                 if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
             }
             Spacer(minLength: Scale.gap)
-            if let day = DateField.day(now) {
+            if field.range == true, let e = ends {
+                HStack(spacing: Scale.pad) {
+                    picker(Binding { e.from } set: { set("\(DateField.iso($0))/\(DateField.iso(Swift.max($0, e.to)))") })
+                    Text("–").foregroundStyle(palette.mute)
+                    picker(Binding { e.to } set: { set("\(DateField.iso(Swift.min(e.from, $0)))/\(DateField.iso($0))") }, label: fieldWord("to"))
+                }
+            } else if field.range != true, let day = DateField.day(now) {
                 picker(Binding { day } set: { set(DateField.iso($0)) })
             } else {
-                Button(fieldWord("day")) { set(DateField.iso(first)) }
+                Button(fieldWord("day")) { set(field.range == true ? "\(DateField.iso(first))/\(DateField.iso(first))" : DateField.iso(first)) }
                     .buttonStyle(.plain).ui(Scale.cell, .regular, look).foregroundStyle(palette.lead)
                     .accessibilityLabel(field.label ?? field.name)
             }
@@ -76,14 +82,20 @@ internal struct DateRow: View {
         .onAppear { if edits[field.name] == nil, field.value == nil, let day = field.begins(today) { edits[field.name] = .string(day) } }
     }
 
+    private var ends: (from: Date, to: Date)? {
+        let p = (now ?? "").split(separator: "/").map(String.init)
+        guard p.count == 2, let a = DateField.day(p[0]), let b = DateField.day(p[1]) else { return nil }
+        return (from: a, to: b)
+    }
+
     private var first: Date {
         let near = DateField.day(today) ?? DateField.day(field.min) ?? DateField.day(field.max) ?? Date(timeIntervalSinceReferenceDate: 0)
         return Swift.min(Swift.max(near, range.lowerBound), range.upperBound)
     }
 
-    private func picker(_ picked: Binding<Date>) -> some View {
-        let p = DatePicker(field.label ?? field.name, selection: picked, in: range, displayedComponents: .date)
-            .labelsHidden().accessibilityLabel(field.label ?? field.name)
+    private func picker(_ picked: Binding<Date>, label: String? = nil) -> some View {
+        let p = DatePicker(label ?? field.label ?? field.name, selection: picked, in: range, displayedComponents: .date)
+            .labelsHidden().accessibilityLabel(label ?? field.label ?? field.name)
             .environment(\.timeZone, TimeZone(identifier: "UTC") ?? .current)
         #if os(watchOS)
             return p

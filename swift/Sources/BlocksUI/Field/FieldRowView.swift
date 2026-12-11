@@ -32,7 +32,8 @@ internal struct FieldRow: View {
         case .lines(let f): LinesRow(field: f, edits: $edits)
         case .tick(let f): TickRow(field: f, edits: $edits)
         case .date(let f): DateRow(field: f, edits: $edits)
-        default: row
+        default:
+            if let f = field as? ColourField { ColourRow(field: f, edits: $edits) } else { row }
         }
     }
 
@@ -60,6 +61,7 @@ internal struct FieldRow: View {
             ForEach(options ?? [], id: \.self) { option in
                 Button(option) { set(.string(option)) }
             }
+            if (field as? PickerField)?.clear == true { Button(fieldWord("clear"), role: .destructive) { set(.string("")) } }
         }
     }
 

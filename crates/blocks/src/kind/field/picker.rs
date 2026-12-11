@@ -8,12 +8,13 @@ use crate::kind::{Check, FieldValue};
 words!(PickerLook { Dropdown, Segmented });
 
 field! {
-    /// One of a list of options; `as: "segmented"` draws up to four as a segmented control.
+    /// One of a list of options; `as: "segmented"` draws up to four as a segmented control. `clear` adds an empty choice and a ✕ that picks it, sent as `""`.
     pub struct PickerField {
         value: Option<FieldValue>,
         options: Option<Vec<String>>,
         #[serde(rename = "as")]
         look: Option<PickerLook>,
+        clear: Option<bool>,
     }
 }
 

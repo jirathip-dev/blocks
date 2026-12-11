@@ -1708,6 +1708,102 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "ColourField": {
+    "additionalProperties": true,
+    "properties": {
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "palette": {
+        "items": {
+          "$ref": "#/$defs/SeriesHue"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesHue"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "Column": {
     "properties": {
       "align": {
@@ -2073,6 +2169,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -2117,6 +2219,12 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       },
       "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "range": {
         "type": [
           "boolean",
           "null"
@@ -2878,6 +2986,19 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/ColourField",
+        "properties": {
+          "type": {
+            "const": "colour",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/SignatureField",
         "properties": {
           "type": {
@@ -3107,6 +3228,12 @@ export const defs: Record<string, Shape> = {
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "inline": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -5673,6 +5800,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -6143,6 +6276,18 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "clear": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6895,6 +7040,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -7358,6 +7509,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -7511,6 +7668,12 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7896,6 +8059,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -7996,6 +8165,12 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8975,6 +9150,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -9098,6 +9279,12 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -9548,6 +9735,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "doc": {
         "type": [
           "string",
@@ -9850,6 +10043,12 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },

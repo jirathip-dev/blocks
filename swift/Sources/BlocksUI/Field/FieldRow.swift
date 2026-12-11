@@ -47,6 +47,7 @@ extension Field {
         case .search(let f): f
         case .tick(let f): f
         case .date(let f): f
+        case .colour(let f): f
         #if os(watchOS)
             case .upload(let f): PlainField(json: (try? JSONValue(f)) ?? .null)
             case .scan(let f): PlainField(json: (try? JSONValue(f)) ?? .null)

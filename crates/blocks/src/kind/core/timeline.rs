@@ -69,6 +69,31 @@ pub enum BarSeries {
 }
 
 impl SeriesHue {
+    /// The twelve named hues, in palette order.
+    pub const ALL: [Self; 12] = [
+        Self::Blue,
+        Self::Teal,
+        Self::Green,
+        Self::Olive,
+        Self::Amber,
+        Self::Orange,
+        Self::Red,
+        Self::Rose,
+        Self::Purple,
+        Self::Indigo,
+        Self::Brown,
+        Self::Slate,
+    ];
+
+    /// The hue's name as sent: `teal`.
+    #[must_use]
+    pub fn name(&self) -> String {
+        match serde_json::to_value(self) {
+            Ok(serde_json::Value::String(s)) => s,
+            _ => String::new(),
+        }
+    }
+
     /// The hue's palette slot from `0` to `11`, or `None` for an unknown name.
     #[must_use]
     pub const fn index(&self) -> Option<usize> {

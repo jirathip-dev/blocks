@@ -1,0 +1,7 @@
+{
+  "action": "filter",
+  "fields": [],
+  "id": "filters",
+  "inline": true,
+  "type": "form"
+}

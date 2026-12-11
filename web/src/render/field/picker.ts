@@ -1,7 +1,7 @@
 import { choices, segments } from "../../core/field/picker.ts";
 import type { Field } from "../../gen/types.ts";
 import { el, h } from "../dom.ts";
-import type { FieldView } from "./_view.ts";
+import { type FieldView, word } from "./_view.ts";
 
 export const picker: FieldView<Extract<Field, { type: "picker" }>> = {
   group: (x) => segments(x) != null,
@@ -20,8 +20,17 @@ export const picker: FieldView<Extract<Field, { type: "picker" }>> = {
       return { el: box, sent: () => radios.find((r) => r.checked)?.value };
     }
     const s = el("select");
-    for (const o of choices(x)) s.append(Object.assign(el("option"), { value: o, textContent: o, selected: o === String(x.value) }));
+    for (const o of [...(x.clear ? [""] : []), ...choices(x)]) s.append(Object.assign(el("option"), { value: o, textContent: o, selected: o === String(x.value ?? "") }));
     if (c.set) s.onchange = () => c.set?.(s.value);
-    return { el: s, sent: () => s.value };
+    if (!x.clear) return { el: s, sent: () => s.value };
+    s.name = x.name;
+    if (x.error) s.setAttribute("aria-invalid", "true");
+    const clr = Object.assign(el("button", "fx"), { type: "button" });
+    clr.setAttribute("aria-label", word(c, "clear"));
+    clr.onclick = () => {
+      s.value = "";
+      c.set?.("");
+    };
+    return { el: h("span", "pk", s, clr), sent: () => s.value };
   },
 };

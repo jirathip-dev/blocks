@@ -1378,6 +1378,67 @@
       "type": "form"
     },
     {
+      "action": "filter",
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "as": "segmented",
+          "label": "Sort",
+          "name": "sort",
+          "options": [
+            "Date",
+            "Sales",
+            "Zone"
+          ],
+          "type": "picker",
+          "value": "Date"
+        },
+        {
+          "clear": true,
+          "divider": true,
+          "label": "Sales",
+          "name": "sales",
+          "options": [
+            "Ann",
+            "Ben",
+            "Chai"
+          ],
+          "type": "picker"
+        },
+        {
+          "clear": true,
+          "label": "Zone",
+          "name": "zone",
+          "options": [
+            "North",
+            "South"
+          ],
+          "type": "picker"
+        },
+        {
+          "as": "segmented",
+          "label": "Type",
+          "name": "kind",
+          "options": [
+            "RFQ",
+            "PO"
+          ],
+          "type": "picker",
+          "value": "RFQ"
+        },
+        {
+          "label": "RFQ pending",
+          "name": "pending",
+          "type": "toggle"
+        }
+      ],
+      "id": "filters",
+      "inline": true,
+      "type": "form"
+    },
+    {
       "action": "save",
       "fallback": {
         "title": "config"

@@ -8,3 +8,8 @@
 .sgt:has(input:disabled){opacity:.6}
 .sgt:has(input:disabled)>label{cursor:default}
 .sg>.fe{padding:0;box-shadow:none;border:0}
+.pk{flex:2;display:flex;align-items:center;min-width:0}
+.pk>select{flex:1;min-width:0}
+.pk>.fx{flex:none;min-width:var(--hit);min-height:var(--hit);padding:0;background:none;border:0;color:var(--mute);cursor:pointer}
+.pk>.fx::before{content:"✕"}
+.pk:has(option[value=""]:checked)>.fx{visibility:hidden}

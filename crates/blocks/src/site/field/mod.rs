@@ -2,6 +2,7 @@ use serde_json::Value;
 
 use crate::site::write::{get, on, shown, W};
 
+mod colour;
 mod date;
 mod picker;
 mod plain;
@@ -27,6 +28,7 @@ const VIEWS: &[(&str, &str, View)] = &[
     ("slider", " sl", slider::view),
     ("search", " sr", search::view),
     ("date", " dt", date::view),
+    ("colour", " co", colour::view),
     ("signature", " up", signature::view),
 ];
 
@@ -52,15 +54,13 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)]) {
         return;
     }
     let row = format!(
-        "fd{tg}{}{}",
+        "fd{tg}{}{}{}",
         if error.is_some() { " err" } else { "" },
         if on(x, "open") { " open" } else { "" },
+        if on(x, "divider") { " dv" } else { "" },
     );
-    let tag = if crate::kind::segments(x).is_some() {
-        "div"
-    } else {
-        "label"
-    };
+    let group = crate::kind::segments(x).is_some() || kind == "colour";
+    let tag = if group { "div" } else { "label" };
     w.open(tag, &row, if hidden { &[("hidden", "")] } else { &[] });
     w.open("span", "fl", &[]);
     let label = get(x, "label").map_or_else(|| name.clone(), String::from);

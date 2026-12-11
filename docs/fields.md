@@ -9,17 +9,22 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 |---|---|---|---|
 | `text` | `TextField` | `value`, `placeholder`, `keyboard`, `lines`, `max` | `textbox` |
 | `toggle` | `ToggleField` | `value` | `switch` |
-| `picker` | `PickerField` | `value`, `options`, `as` (`dropdown`, `segmented`) | `combobox`; `radiogroup` when segmented |
+| `picker` | `PickerField` | `value`, `options`, `as` (`dropdown`, `segmented`), `clear` | `combobox`; `radiogroup` when segmented |
 | `secret` | `SecretField` | `placeholder`, `set` | `textbox` |
 | `search` | `SearchField` | `value`, `placeholder`, `filters` (a list's or table's id) | `searchbox` |
 | `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `style` (`files`, `photo`), `many`, `mb`, `files` | `group` |
 | `scan` | `ScanField` | `max` (pages, default 20), `file` (the PDF it holds) | `group` |
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 | `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
-| `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today` | `button` |
+| `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today`, `range` | `button` |
+| `colour` | `ColourField` | `value`, `palette` (series hue names) | `radiogroup` |
 | `signature` | `SignatureField` | `file` (the PNG it holds), `typed` (default on; `false` drops "type your name instead") | `group` |
 
-Every type also has `name` (required), `label`, `doc`, `was`, `error`, `open`, `show`, `enabled` and `checks`.
+Every type also has `name` (required), `label`, `doc`, `was`, `error`, `open`, `show`, `enabled`, `checks` and
+`divider` (in an `inline` form, a line before the field).
+
+A dropdown `picker` with `clear` gets an empty first choice and a ✕ beside it that picks it; it sends `""`. SwiftUI
+puts the clear in its dialog, the desktop renderer draws the ✕, the static page draws the empty choice only.
 Any other `type` is kept whole and drawn as a one-line text input; the drawn tree records it as `plain`.
 
 A `text` field with `lines: N` is a box of several lines (fixture: `fixtures/fields/text-lines.json`): it opens `N`
@@ -125,6 +130,30 @@ device for the date. `required` is a `filled` check and read-only is `enabled: f
 ```rust
 DateField::new("visit").label("Inspected on").min("2026-01-01").max("2026-12-31").today(true)
 ```
+
+With `range` it picks a first and a last day and sends them as one ISO interval (`2026-12-24/2026-12-26`, fixture:
+`fixtures/fields/date-range.json`): two of the pickers above with a dash between, the second named "to". The web and
+React renderers send it once both days are set; SwiftUI keeps the first day not after the last. An input refuses a
+lone day, an interval whose first day is after its last, or a day outside `min` and `max`.
+
+## Colour
+
+A colour field picks one of the theme's twelve series hues (`blue` to `slate`, the ones a timeline bar's `series`
+takes), or one of `palette`'s; it holds and sends the hue's name. Every renderer draws a row of round swatches in the
+scheme's series colours, a `radiogroup` named by the label with each swatch a `radio` named by its hue; the picked one
+is ringed. An input refuses a name outside the swatches as not one of the options. There is no free colour: a raw
+colour would bypass the scheme.
+
+```rust
+ColourField::new("group").label("Group colour").palette(vec![SeriesHue::Teal, SeriesHue::Rose])
+```
+
+## Inline form
+
+A `form` with `inline` draws its fields side by side on one row that wraps, each at its own width with its label
+before it: a filter toolbar of dropdowns with `clear`, segmented pickers and toggles, a `divider` between groups
+(fixture: `fixtures/blocks/form-filters.json`). SwiftUI lays the row out when it fits and stacks it when not; the
+desktop renderer wraps it.
 
 ## Signature
 

@@ -5,8 +5,8 @@ use serde_json::Value;
 use super::Files;
 use crate::kind::Word;
 use crate::{
-    site, tree, Block, Built, Field, Form, Import, Lang, Locale, PickerField, PickerLook, Screen, Submit, TextField,
-    ToggleField, ToggleLook,
+    site, tree, Block, Built, DateField, Field, Form, Import, Lang, Locale, PickerField, PickerLook, Screen, Submit,
+    TextField, ToggleField, ToggleLook,
 };
 
 const STATES: [(&str, &str); 4] = [
@@ -32,14 +32,17 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
     let check = ToggleField::sample().look(ToggleLook::Check);
     let segmented = PickerField::sample().look(PickerLook::Segmented);
     let lines = TextField::sample_lines();
+    let range = DateField::sample_range();
     for f in Field::samples()
         .into_iter()
-        .chain([check.into(), segmented.into(), lines.into()])
+        .chain([check.into(), segmented.into(), lines.into(), range.into()])
     {
         let filled = serde_json::to_value(&f)?;
         let text = |k| filled.get(k).and_then(Value::as_str);
         let kind = text("type").unwrap_or_default();
-        let look = text("as").or(filled.get("lines").map(|_| "lines"));
+        let look = text("as")
+            .or(filled.get("lines").map(|_| "lines"))
+            .or(filled.get("range").map(|_| "range"));
         let kind = look.map_or_else(|| kind.to_string(), |a| format!("{kind}-{a}"));
         let screen = Built::of(&screen(&kind, &filled)?);
         let start = crate::behave::start(&screen);

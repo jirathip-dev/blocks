@@ -6,3 +6,5 @@
 .dtf:has(input:disabled) .dtv{color:var(--mute);opacity:.6}
 .dtf:has(input:disabled) input{cursor:default}
 .fd.dt.err .dtv{border-color:var(--r)}
+.dtr{flex:2;display:flex;align-items:center;gap:var(--s1);min-width:0}
+.dtr>span:not(.dtf){color:var(--mute)}

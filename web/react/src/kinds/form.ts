@@ -31,7 +31,7 @@ export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [strin
   const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || undefined, "aria-invalid": x.error ? "true" : undefined };
   const c = controlCx(x, key, cx, held);
   const control = v.draw(x, { ...c, note: h("span", cls, null, say) }, attrs);
-  const l = `fd${v.row ?? ""}${held.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`;
+  const l = `fd${v.row ?? ""}${held.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
   const head = v.whole ? null : h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say));
   return h(v.group?.(x) || v.whole ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
 }
@@ -59,7 +59,8 @@ export function form({ b, hooks }: V<Form>) {
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
   const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
-  const [wide, grid] = cols(b);
+  const [cls, grid] = cols(b);
+  const wide = `${cls}${b.inline ? " inline" : ""}`;
   if (!s) return h("div", `form as-surface${wide}`, { ...hooks, "data-id": b.id ?? "", style: grid }, ...rows);
   const send = () => {
     const v = values(b.fields, sent.current, cx);

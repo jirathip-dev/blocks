@@ -13,7 +13,7 @@ import { btn, el, h } from "../dom.ts";
 export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
 
 export function form(b: Form, c: Ctx): HTMLElement {
-  const f = columns(b, el("div", `form${b.submit && !formColumns(b) ? " say" : " as-surface"}`));
+  const f = columns(b, el("div", `form${b.submit && !formColumns(b) && !b.inline ? " say" : " as-surface"}${b.inline ? " inline" : ""}`));
   f.dataset["id"] = b.id ?? "";
   const s = b.submit;
   const live = s ? undefined : b.action;
@@ -87,7 +87,7 @@ export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unkno
     const out = v.draw(x, { ...fc, note: h("span", cls, say) });
     return { row: out.el, name: x.name, sent: out.sent, held: out.held };
   }
-  const l = h(v.group?.(x) ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
+  const l = h(v.group?.(x) ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
   const out = v.draw(x, fc);
   if (out.el instanceof HTMLInputElement || out.el instanceof HTMLSelectElement) out.el.name = x.name;
   if (x.error) out.el.setAttribute("aria-invalid", "true");

@@ -121,7 +121,11 @@ fn digits(v: &Value) -> Result<String, Misfit> {
 
 pub(crate) fn day(v: &Value) -> Result<String, Misfit> {
     let s = v.as_str().map(str::trim).ok_or(Misfit::Shape)?;
-    super::day(s).map(|_| s.to_string()).ok_or(Misfit::Shape)
+    let (a, b) = s.split_once('/').unwrap_or((s, s));
+    super::day(a)
+        .and(super::day(b))
+        .map(|_| s.to_string())
+        .ok_or(Misfit::Shape)
 }
 
 pub(crate) fn number(v: &Value) -> Result<f64, Misfit> {

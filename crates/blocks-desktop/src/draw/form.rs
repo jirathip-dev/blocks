@@ -1,4 +1,4 @@
-use blocks::{Field, Fields, Form, Num, SecretField, SliderField, TickField};
+use blocks::{ColourField, Field, Fields, Form, Num, SecretField, SliderField, TickField};
 use egui::style::StyleModifier;
 use egui::{vec2, Button, Checkbox, ComboBox, Response, RichText, Slider, Ui};
 use serde_json::Value;
@@ -21,6 +21,7 @@ macro_rules! each {
             Field::Slider($x) => $e,
             Field::Tick($x) => $e,
             Field::Date($x) => $e,
+            Field::Colour($x) => $e,
             Field::Signature($x) => $e,
             Field::Other($x) => $e,
         }
@@ -63,16 +64,17 @@ fn note(f: &Field, ui: &Ui, cx: &Cx<'_>) -> Option<RichText> {
         .map(|t| RichText::new(t).color(look.mute(ui)))
 }
 
-fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
+fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
     let name = f.name();
     let held = cx.held(name).unwrap_or(&Value::Null);
     let text = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let (r, v) = match f {
-        Field::Toggle(t) => toggle_row(t, held, ui, cx, on),
+        Field::Toggle(t) => toggle_row(t, held, ui, cx, on, inline),
         Field::Picker(p) => picker_input(p, name, &text, ui, on),
         Field::Secret(s) => return secret(s, ui, cx, on),
         Field::Slider(s) => slider(s, held, ui, cx, on),
         Field::Tick(t) => tick(t, held, ui, cx, on),
+        Field::Colour(c) => colour(c, &text, ui, cx, on),
         Field::Text(_) | Field::Search(_) | Field::Upload(_) | Field::Scan(_) | Field::Date(_) | Field::Signature(_) | Field::Other(_) => {
             let mut v = text;
             let hint = match f {
@@ -104,8 +106,12 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value)
 }
 
 
-fn toggle_row(t: &blocks::ToggleField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> (Response, Value) {
+fn toggle_row(t: &blocks::ToggleField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
     let mut v = held.as_bool().unwrap_or_default();
+    if inline {
+        bidi::label(ui, RichText::new(t.label.as_deref().unwrap_or(&t.name)).color(cx.look.fg(ui)));
+        return (toggle_switch(ui, cx, &mut v, on), Value::Bool(v));
+    }
     let r = ui
         .horizontal(|ui| {
             ui.set_min_width(ui.available_width());
@@ -136,7 +142,46 @@ fn picker_input(p: &blocks::PickerField, name: &str, text: &str, ui: &mut Ui, on
         })
     });
     let mut r = r.inner.response;
+    if p.clear == Some(true) && !text.is_empty() {
+        let x = ui.add_enabled(on, Button::new(bidi::text(ui, "✕")).small());
+        if x.clicked() {
+            v.clear();
+        }
+        r = r.union(x);
+    }
     if v != text {
+        r.mark_changed();
+    }
+    (r, Value::from(v))
+}
+
+fn colour(c: &ColourField, text: &str, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> (Response, Value) {
+    let now = if text.is_empty() { c.value.as_ref().map(blocks::SeriesHue::name).unwrap_or_default() } else { text.to_owned() };
+    let mut v = now.clone();
+    let side = ui.spacing().interact_size.y;
+    let r = ui.horizontal_wrapped(|ui| {
+        let mut all = None::<Response>;
+        for (k, name) in c.swatches() {
+            let sense = if on { egui::Sense::click() } else { egui::Sense::hover() };
+            let (rect, r) = ui.allocate_exact_size(vec2(side, side), sense);
+            let picked = name == now;
+            r.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, on, picked, &name));
+            ui.painter().circle_filled(rect.center(), side * 0.4, cx.look.cat(ui, k));
+            if picked {
+                ui.painter().circle_stroke(rect.center(), side * 0.48, egui::Stroke::new(2.0, cx.look.fg(ui)));
+            }
+            if r.clicked() {
+                v.clone_from(&name);
+            }
+            all = Some(match all {
+                Some(a) => a.union(r),
+                None => r,
+            });
+        }
+        all
+    });
+    let mut r = r.inner.unwrap_or(r.response);
+    if v != now {
         r.mark_changed();
     }
     (r, Value::from(v))
@@ -212,7 +257,6 @@ fn secret(s: &SecretField, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response,
 }
 
 fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let look = cx.look;
     let checked = b.fields.iter().any(|f| cx.say(f.name()).is_some());
     let open = if checked { cx.up } else { cx.on };
     if b.fields.is_empty() && b.submit.is_none() {
@@ -220,38 +264,10 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     let live = b.action.as_deref().filter(|_| b.submit.is_none());
     let mut values = Fields::new();
-    for f in &b.fields {
-        let name = f.name();
-        if cx.hidden(name) {
-            continue;
-        }
-        let skip_label = matches!(f, Field::Tick(_) | Field::Toggle(_))
-            || matches!(f, Field::Search(s) if s.label.as_deref().is_none_or(str::is_empty));
-        if !skip_label {
-            bidi::label(ui, RichText::new(f.label()).color(look.fg(ui)));
-        }
-        let (r, v) = input(f, ui, cx, open && !cx.off(name));
-        if let Some(n) = note(f, ui, cx) {
-            bidi::para(ui, n);
-        }
-        let typed = !matches!(f, Field::Toggle(_) | Field::Picker(_) | Field::Slider(_));
-        if let Some(me) = cx.me.filter(|_| typed) {
-            cx.rec.field(me, r.rect, open);
-        }
-        let commit = match f {
-            Field::Slider(_) => r.drag_stopped() || (r.changed() && !r.dragged()),
-            Field::Tick(_) => r.lost_focus() || (r.changed() && !r.has_focus()),
-            Field::Search(_) => r.changed(),
-            _ if typed => r.lost_focus(),
-            _ => r.changed(),
-        };
-        if let Some(a) = live.filter(|_| commit && (matches!(f, Field::Tick(_) | Field::Search(_) | Field::Toggle(_)) || !blank(&v))) {
-            forget(ui, name);
-            act::send(cx, a, Fields::from_iter([(name.to_owned(), v.clone())]));
-        }
-        if !v.is_null() {
-            values.insert(name.into(), v);
-        }
+    if b.inline == Some(true) {
+        ui.horizontal_wrapped(|ui| fields(b, ui, cx, open, live, &mut values));
+    } else {
+        fields(b, ui, cx, open, live, &mut values);
     }
     let Some(s) = &b.submit else { return };
     let held = b.fields.iter().any(|f| match f {
@@ -268,5 +284,90 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     if let Some(a) = &b.beside {
         act::act(ui, cx, a);
+    }
+}
+
+fn cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
+    let skip_label = matches!(f, Field::Tick(_) | Field::Toggle(_))
+        || matches!(f, Field::Search(s) if s.label.as_deref().is_none_or(str::is_empty));
+    if !skip_label {
+        bidi::label(ui, RichText::new(f.label()).color(cx.look.fg(ui)));
+    }
+    let (r, v) = input(f, ui, cx, on, inline);
+    if let Some(n) = note(f, ui, cx) {
+        bidi::para(ui, n);
+    }
+    (r, v)
+}
+
+fn inline_cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, edge: f32) -> (Response, Value) {
+    let name = f.name();
+    let (id, row_id) = (ui.scope_id().with(("inline", name)), ui.scope_id().with(("inline row", name)));
+    let (wide, row): (f32, f32) = ui.data(|d| (d.get_temp(id).unwrap_or_default(), d.get_temp(row_id).unwrap_or_default()));
+    if wide > edge - ui.cursor().min.x {
+        ui.end_row();
+    }
+    let full = edge - ui.max_rect().left();
+    let stacked = row > full;
+    let draw = |ui: &mut Ui, cx: &mut Cx<'_>| {
+        if each!(f, x => x.divider) == Some(true) {
+            ui.separator();
+        }
+        cell(f, ui, cx, on, true)
+    };
+    let cell = if stacked {
+        ui.vertical(|ui| {
+            ui.set_max_width(full);
+            draw(ui, cx)
+        })
+    } else {
+        ui.horizontal(|ui| draw(ui, cx))
+    };
+    let now = cell.response.rect.width();
+    if (now - wide).abs() > 0.5 || (!stacked && (now - row).abs() > 0.5) {
+        ui.data_mut(|d| {
+            d.insert_temp(id, now);
+            if !stacked {
+                d.insert_temp(row_id, now);
+            }
+        });
+        ui.ctx().request_repaint();
+    }
+    cell.inner
+}
+
+fn fields(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>, open: bool, live: Option<&str>, values: &mut Fields) {
+    let edge = ui.max_rect().right();
+    for f in &b.fields {
+        let name = f.name();
+        if cx.hidden(name) {
+            continue;
+        }
+        let on = open && !cx.off(name);
+        let (r, v) = if b.inline == Some(true) {
+            inline_cell(f, ui, cx, on, edge)
+        } else {
+            cell(f, ui, cx, on, false)
+        };
+        let typed = !matches!(f, Field::Toggle(_) | Field::Picker(_) | Field::Slider(_) | Field::Colour(_));
+        if let Some(me) = cx.me.filter(|_| typed) {
+            cx.rec.field(me, r.rect, open);
+        }
+        let commit = match f {
+            Field::Slider(_) => r.drag_stopped() || (r.changed() && !r.dragged()),
+            Field::Tick(_) => r.lost_focus() || (r.changed() && !r.has_focus()),
+            Field::Search(_) => r.changed(),
+            _ if typed => r.lost_focus(),
+            _ => r.changed(),
+        };
+        let sends_blank = matches!(f, Field::Tick(_) | Field::Search(_) | Field::Toggle(_))
+            || matches!(f, Field::Picker(p) if p.clear == Some(true));
+        if let Some(a) = live.filter(|_| commit && (sends_blank || !blank(&v))) {
+            forget(ui, name);
+            act::send(cx, a, Fields::from_iter([(name.to_owned(), v.clone())]));
+        }
+        if !v.is_null() {
+            values.insert(name.into(), v);
+        }
     }
 }
