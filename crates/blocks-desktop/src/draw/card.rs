@@ -20,29 +20,18 @@ fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn body(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let avatars: Vec<&str> = b
-        .avatars
-        .iter()
-        .flatten()
-        .map(String::as_str)
-        .filter(|s| !s.is_empty())
-        .collect();
-    parts::heading(b, &avatars, ui, cx);
-    let badges = b.badges.as_deref().unwrap_or_default();
-    parts::badges(badges, ui, cx);
-    if let Some(s) = &b.subtitle {
-        super::row::toned(ui, cx, s);
-    }
+    let headed = parts::header(b, ui, cx);
     let blocks = b.blocks.as_deref().unwrap_or_default();
-    let headed = b.title.is_some()
-        || b.badge.is_some()
-        || b.dot.is_some()
-        || !avatars.is_empty()
-        || !badges.is_empty()
-        || b.subtitle.is_some();
-    if b.divider == Some(true) && headed && !blocks.is_empty() {
-        ui.separator();
+    if headed && !blocks.is_empty() {
+        ui.add_space(4.0);
+        if b.divider == Some(true) {
+            ui.separator();
+        }
     }
     cx.blocks(ui, blocks);
-    ui.horizontal_wrapped(|ui| cx.blocks(ui, b.buttons.as_deref().unwrap_or_default()));
+    let buttons = b.buttons.as_deref().unwrap_or_default();
+    if !buttons.is_empty() {
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| cx.blocks(ui, buttons));
+    }
 }

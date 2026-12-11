@@ -41,7 +41,7 @@ fn glyph(t: &Tone) -> Option<(&'static str, &'static str)> {
     })
 }
 
-fn coat_palette(coat: Option<&str>, seed: &str) -> (Color32, Color32) {
+pub(crate) fn coat_palette(coat: Option<&str>, seed: &str) -> (Color32, Color32) {
     const PALETTE: [(Color32, Color32); 6] = [
         (Color32::from_rgb(20, 48, 36), Color32::from_rgb(74, 222, 128)),
         (Color32::from_rgb(20, 44, 52), Color32::from_rgb(45, 212, 191)),

@@ -77,8 +77,8 @@ fn more(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], show: bool) {
     };
     let text = RichText::new(MORE).color(ink);
     let b = Button::new(bidi::text(ui, text))
-        .fill(egui::Color32::TRANSPARENT)
-        .stroke(egui::Stroke::NONE);
+        .frame(false)
+        .min_size(vec2(14.0, 16.0));
     acts(ui, cx, "menu", b, Some(&said), list);
 }
 
@@ -89,7 +89,10 @@ pub(crate) fn beside(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], ad
     let id = ui.scope_id().with("row-hover");
     let was_hovered: bool = ui.data(|d| d.get_temp(id)).unwrap_or(false);
     let inner = ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+        let prev_gap = ui.spacing().item_spacing.x;
+        ui.spacing_mut().item_spacing.x = 2.0;
         more(ui, cx, title, list, was_hovered);
+        ui.spacing_mut().item_spacing.x = prev_gap;
         ui.with_layout(Layout::top_down(Align::Min), |ui| add(ui, cx)).response
     });
     let hovered = ui.rect_contains_pointer(inner.response.rect);

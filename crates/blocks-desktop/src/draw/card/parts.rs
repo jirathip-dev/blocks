@@ -15,63 +15,97 @@ fn label_text(l: &Label, cx: &Cx<'_>) -> String {
     }
 }
 
-pub(super) fn pill(l: &Label, ui: &mut Ui, cx: &Cx<'_>) {
-    let color = cx.look.tone(ui, l.tone.as_ref());
-    let mut rt = RichText::new(label_text(l, cx)).small().color(color);
-    if l.mono == Some(true) {
-        rt = rt.monospace();
-    }
-    Frame::NONE
-        .stroke((1.0, color))
-        .corner_radius(CornerRadius::same(4))
-        .inner_margin(Margin::symmetric(4, 1))
-        .show(ui, |ui| {
-            bidi::label(ui, rt);
-        });
+fn pill(l: &Label, ui: &mut Ui, cx: &Cx<'_>) {
+    cx.look
+        .badge_pill_styled(ui, &label_text(l, cx), l.tone.as_ref(), l.mono == Some(true));
 }
 
-pub(super) fn heading(b: &Card, avatars: &[&str], ui: &mut Ui, cx: &Cx<'_>) {
+fn draw_avatars(avatars: &[&str], ui: &mut Ui, cx: &Cx<'_>) {
     let look = cx.look;
-    ui.horizontal_wrapped(|ui| {
-        if let Some(dot) = &b.dot {
-            let (rect, _) = ui.allocate_exact_size(vec2(DOT, DOT), Sense::hover());
-            ui.painter().circle_filled(rect.center(), DOT / 2.0, look.tone(ui, Some(dot)));
-        }
-        let title = RichText::new(b.title.as_deref().unwrap_or_default()).strong().color(look.fg(ui));
-        bidi::label(ui, title);
-        if let Some(l) = &b.badge {
-            let mut rt = RichText::new(label_text(l, cx)).color(look.tone(ui, l.tone.as_ref()));
-            if l.mono == Some(true) {
-                rt = rt.monospace();
-            }
-            bidi::label(ui, rt);
-        }
-        if let Some(m) = &b.meta {
-            bidi::label(ui, RichText::new(shown(m, cx.values(), cx.now)).color(look.mute(ui)));
-        }
-        if !avatars.is_empty() {
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                for av in avatars.iter().rev() {
-                    Frame::NONE
-                        .fill(look.line(ui))
-                        .stroke((1.0, look.edge(ui)))
-                        .corner_radius(CornerRadius::same(11))
-                        .inner_margin(Margin::symmetric(5, 2))
-                        .show(ui, |ui| {
-                            bidi::label(ui, RichText::new(*av).small().strong().color(look.fg(ui)));
-                        });
-                }
+    for av in avatars.iter().rev() {
+        Frame::NONE
+            .fill(look.line(ui))
+            .stroke((1.0, look.edge(ui)))
+            .corner_radius(CornerRadius::same(11))
+            .inner_margin(Margin::symmetric(5, 2))
+            .show(ui, |ui| {
+                bidi::label(ui, RichText::new(*av).small().strong().color(look.fg(ui)));
             });
+    }
+}
+
+fn draw_title(b: &Card, ui: &mut Ui, cx: &Cx<'_>) {
+    let look = cx.look;
+    if let Some(dot) = &b.dot {
+        ui.horizontal_top(|ui| {
+            let (rect, _) = ui.allocate_exact_size(vec2(DOT, DOT + 6.0), Sense::hover());
+            ui.painter().circle_filled(rect.center(), DOT / 2.0, look.tone(ui, Some(dot)));
+            if let Some(t) = &b.title {
+                ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                    ui.set_width(ui.available_width().max(0.0));
+                    bidi::label(ui, RichText::new(t).strong().color(look.fg(ui)));
+                });
+            }
+        });
+    } else if let Some(t) = &b.title {
+        ui.with_layout(Layout::top_down(Align::Min), |ui| {
+            ui.set_width(ui.available_width().max(0.0));
+            bidi::label(ui, RichText::new(t).strong().color(look.fg(ui)));
+        });
+    }
+}
+
+fn heading(b: &Card, avatars: &[&str], ui: &mut Ui, cx: &Cx<'_>) -> bool {
+    let has_head = b.dot.is_some() || b.title.is_some() || b.badge.is_some() || b.meta.is_some() || !avatars.is_empty();
+    if !has_head {
+        return false;
+    }
+    let has_right = b.badge.is_some() || b.meta.is_some() || !avatars.is_empty();
+    ui.horizontal(|ui| {
+        ui.set_min_width(ui.available_width());
+        if has_right {
+            ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                draw_avatars(avatars, ui, cx);
+                if let Some(l) = &b.badge {
+                    pill(l, ui, cx);
+                }
+                if let Some(m) = &b.meta {
+                    bidi::label(
+                        ui,
+                        RichText::new(shown(m, cx.values(), cx.now))
+                            .small()
+                            .color(cx.look.mute(ui)),
+                    );
+                }
+                draw_title(b, ui, cx);
+            });
+        } else {
+            draw_title(b, ui, cx);
         }
     });
+    true
 }
 
-pub(super) fn badges(list: &[Label], ui: &mut Ui, cx: &Cx<'_>) {
-    if !list.is_empty() {
+pub(super) fn header(b: &Card, ui: &mut Ui, cx: &Cx<'_>) -> bool {
+    let avatars: Vec<&str> = b
+        .avatars
+        .iter()
+        .flatten()
+        .map(String::as_str)
+        .filter(|s| !s.is_empty())
+        .collect();
+    let has_head = heading(b, &avatars, ui, cx);
+    let badges = b.badges.as_deref().unwrap_or_default();
+    if !badges.is_empty() {
         ui.horizontal_wrapped(|ui| {
-            for l in list {
+            for l in badges {
                 pill(l, ui, cx);
             }
         });
     }
+    if let Some(s) = &b.subtitle {
+        ui.add_space(2.0);
+        super::super::row::toned(ui, cx, s);
+    }
+    has_head || !badges.is_empty() || b.subtitle.is_some()
 }

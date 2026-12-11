@@ -55,7 +55,7 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
                 menu::act(ui, cx, a);
             }
             if let Some(l) = &b.badge {
-                side(ui, RichText::new(text(&l.text)).small().color(look.tone(ui, l.tone.as_ref())));
+                look.badge_pill(ui, &text(&l.text), l.tone.as_ref());
             }
             if let Some(v) = &b.value {
                 side(ui, RichText::new(text(v)).small().color(look.mute(ui)));
@@ -100,9 +100,8 @@ fn left_col(b: &Row, ui: &mut Ui, cx: &Cx<'_>) {
     });
 }
 
-const TRACK: f32 = 4.0;
+const TRACK: f32 = 5.0;
 const ABOVE: f32 = 6.0;
-const TICK: f32 = 3.0;
 
 fn bar(ui: &mut Ui, cx: &Cx<'_>, r: &Bar) {
     let look = cx.look;
@@ -111,11 +110,11 @@ fn bar(ui: &mut Ui, cx: &Cx<'_>, r: &Bar) {
     let (track, _) = ui.allocate_exact_size(vec2(ui.available_width(), TRACK), Sense::hover());
     let fill = track.width() * v;
     let p = ui.painter();
-    p.rect_filled(track, 0.0, look.line(ui));
-    p.rect_filled(Rect::from_min_size(track.min, vec2(fill, TRACK)), 0.0, look.lead(ui));
-    if let Some(t) = r.tone.as_ref().filter(|_| r.value > 0) {
-        let at = track.min + vec2((fill - TICK).max(0.0), -TRACK / 2.0);
-        p.rect_filled(Rect::from_min_size(at, vec2(TICK, TRACK * 2.0)), 0.0, look.tone(ui, Some(t)));
+    let rad = egui::CornerRadius::same(3);
+    p.rect_filled(track, rad, look.line(ui));
+    if fill > 0.5 {
+        let ink = r.tone.as_ref().map_or_else(|| look.lead(ui), |t| look.tone(ui, Some(t)));
+        p.rect_filled(Rect::from_min_size(track.min, vec2(fill.max(TRACK), TRACK)), rad, ink);
     }
 }
 

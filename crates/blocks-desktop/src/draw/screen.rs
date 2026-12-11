@@ -1,5 +1,5 @@
 use blocks::{Block, Screen};
-use egui::{Align, Layout, RichText, Stroke, Ui};
+use egui::{Align, Layout, RichText, Ui};
 
 use crate::bidi;
 use crate::cx::{Cx, Draw};
@@ -16,23 +16,29 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
         draw_bar(b, acts, ui, cx);
         return;
     }
-    if b.title.is_some() || b.mark.is_some() || b.trail.is_some() || b.status.is_some() {
-        ui.horizontal_top(|ui| {
-            mark(b, ui, cx);
-            ui.vertical(|ui| {
-                bidi::label(ui, words(b, true, ui, cx));
-                if let Some(s) = &b.status {
-                    ui.horizontal(|ui| status(s, ui, cx));
+    let headed = b.title.is_some() || b.mark.is_some() || b.trail.is_some() || b.status.is_some();
+    let compact_bar = headed && !acts.is_empty() && acts.len() <= 3 && b.status.is_none() && acts.iter().all(|a| a.icon.is_some());
+    if compact_bar {
+        draw_bar(b, acts, ui, cx);
+    } else {
+        if headed {
+            ui.horizontal_top(|ui| {
+                mark(b, ui, cx);
+                ui.vertical(|ui| {
+                    bidi::label(ui, words(b, true, ui, cx));
+                    if let Some(s) = &b.status {
+                        ui.horizontal(|ui| status(s, ui, cx));
+                    }
+                });
+            });
+        }
+        if !acts.is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                for a in acts {
+                    menu::act(ui, cx, a);
                 }
             });
-        });
-    }
-    if !acts.is_empty() {
-        ui.horizontal_wrapped(|ui| {
-            for a in acts {
-                menu::act(ui, cx, a);
-            }
-        });
+        }
     }
     let aside = |x: &&Block| matches!(x, Block::Section(s) if s.side == Some(true));
     let (side, main): (Vec<&Block>, Vec<&Block>) = all.iter().partition(aside);
@@ -67,36 +73,49 @@ fn draw_bar(b: &Screen, acts: &[blocks::Act], ui: &mut Ui, cx: &mut Cx<'_>) {
     let named = b.title.is_some() || b.mark.is_some() || b.trail.is_some();
     ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
-        if named {
-            mark(b, ui, cx);
-            bidi::label(ui, words(b, false, ui, cx));
-        } else {
+        if !named {
             for a in acts {
                 menu::act(ui, cx, a);
             }
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if let Some(s) = &b.status {
+                    status(s, ui, cx);
+                }
+            });
+            return;
         }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             if let Some(s) = &b.status {
                 status(s, ui, cx);
             }
-            if named {
-                for a in acts.iter().rev() {
-                    menu::act(ui, cx, a);
-                }
+            for a in acts.iter().rev() {
+                menu::act(ui, cx, a);
             }
+            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                ui.set_max_width(ui.available_width().max(0.0));
+                mark(b, ui, cx);
+                ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                    ui.set_width(ui.available_width().max(0.0));
+                    bidi::label(ui, words(b, false, ui, cx));
+                });
+            });
         });
     });
 }
 
 fn mark(b: &Screen, ui: &mut Ui, cx: &Cx<'_>) {
     let Some(m) = &b.mark else { return };
-    let look = cx.look;
-    let text = RichText::new(m).small().color(look.lead(ui));
-    egui::Frame::new()
-        .stroke(Stroke::new(1.0, look.edge(ui)))
-        .corner_radius(4)
-        .inner_margin(egui::Margin::symmetric(4, 1))
-        .show(ui, |ui| bidi::label(ui, text));
+    let _ = cx;
+    let (bg, fg) = crate::art::coat_palette(None, m);
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(22.0, 22.0), egui::Sense::hover());
+    ui.painter().rect_filled(rect, egui::CornerRadius::same(5), bg);
+    ui.painter().text(
+        rect.center(),
+        egui::Align2::CENTER_CENTER,
+        m,
+        egui::FontId::proportional(10.0),
+        fg,
+    );
 }
 
 fn words(b: &Screen, heading: bool, ui: &Ui, cx: &Cx<'_>) -> egui::text::LayoutJob {

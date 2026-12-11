@@ -247,6 +247,66 @@ impl Look {
         color(hex.as_str())
     }
 
+    pub(crate) fn tint(&self, ui: &Ui, ink: Color32, amount: f32) -> Color32 {
+        mix(self.card(ui), ink, amount)
+    }
+
+    pub(crate) fn bg_tint(&self, ui: &Ui, ink: Color32, amount: f32) -> Color32 {
+        mix(self.bg(ui), ink, amount)
+    }
+
+    pub(crate) fn badge_pill(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>) {
+        self.badge_pill_styled(ui, text, tone, false);
+    }
+
+    pub(crate) fn badge_pill_styled(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>, mono: bool) {
+        let ink = self.tone(ui, tone);
+        let mut chars = text.chars();
+        let single_icon = chars
+            .next()
+            .is_some_and(|ch| chars.next().is_none() && matches!(ch, '✓' | '✔' | '\u{e000}'..='\u{f8ff}'));
+        if single_icon {
+            crate::bidi::label(ui, egui::RichText::new(text).strong().color(ink));
+            return;
+        }
+        let colored = matches!(
+            tone,
+            Some(
+                Tone::Ok
+                    | Tone::Done
+                    | Tone::Warn
+                    | Tone::Needs
+                    | Tone::Bad
+                    | Tone::Fail
+                    | Tone::Info
+                    | Tone::Working
+                    | Tone::Accent
+            )
+        );
+        let fill = if colored {
+            self.tint(ui, ink, 0.14)
+        } else {
+            self.tint(ui, self.mute(ui), 0.10)
+        };
+        let border = if colored {
+            self.tint(ui, ink, 0.28)
+        } else {
+            self.line(ui)
+        };
+        let mut rt = egui::RichText::new(text).small().color(ink);
+        if mono {
+            rt = rt.monospace();
+        }
+        Frame::new()
+            .fill(fill)
+            .stroke(Stroke::new(1.0, border))
+            .corner_radius(CornerRadius::same(6))
+            .inner_margin(Margin::symmetric(6, 2))
+            .show(ui, |ui| {
+                crate::bidi::label(ui, rt);
+            });
+    }
+
     pub(crate) fn lead(&self, ui: &Ui) -> Color32 {
         color(self.tokens(ui).l.as_str())
     }

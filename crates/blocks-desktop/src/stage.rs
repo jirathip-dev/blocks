@@ -154,8 +154,8 @@ impl Stage {
             return;
         };
         let built = Built::new(serde_json::to_value(b).unwrap_or_default());
-        if self.held.is_none() {
-            self.state = start(&built);
+        for (k, v) in start(&built) {
+            self.state.entry(k).or_insert(v);
         }
         let plan = expect(&built, &kinds(), &self.state);
         let local = local(&built, &self.state);
