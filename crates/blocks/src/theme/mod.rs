@@ -30,7 +30,7 @@ mod scheme;
 mod series;
 mod style;
 
-pub use brand::{Brand, Family, Fonts, FontsOver, Name, Over, ThemeError, ThemeFormat, ThemeVariant};
+pub use brand::*;
 pub use code::{CodeError, LookCode, SchemeName};
 pub use finish::{At, Axis, Finish, LabelCase, LabelRole, On, Rule, Variant};
 pub use gate::{gate, gate_series, Miss};

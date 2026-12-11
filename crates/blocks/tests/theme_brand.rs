@@ -1,6 +1,8 @@
 use std::path::{Path, PathBuf};
 
-use blocks::theme::{resolve, Brand, Mode, Name, Pinned, ThemeError, ThemeVariant};
+use blocks::theme::{
+    resolve, Backdrop, Brand, Buttons, Figures, LabelCase, LabelRole, Mode, Name, Pinned, ThemeError, ThemeVariant,
+};
 
 fn repo() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/theme-repo")
@@ -14,19 +16,28 @@ fn name(n: &str) -> Name {
     Name::try_from(n.to_owned()).unwrap()
 }
 
-fn acme(variant: Option<&str>) -> Result<Pinned, ThemeError> {
-    let brand = Brand::read(&bytes("acme/theme.json"))?;
+fn theme(brand: &str, variant: Option<&str>) -> Result<Pinned, ThemeError> {
+    let b = Brand::read(&bytes(&format!("{brand}/theme.json")))?;
     let v = variant
-        .map(|v| ThemeVariant::read(&bytes(&format!("acme/variants/{v}.json"))))
+        .map(|v| ThemeVariant::read(&bytes(&format!("{brand}/variants/{v}.json"))))
         .transpose()?;
-    resolve(brand, &name("acme"), v)
+    resolve(b, &name(brand), v)
+}
+
+fn acme(variant: Option<&str>) -> Result<Pinned, ThemeError> {
+    theme("acme", variant)
 }
 
 #[test]
 fn the_goldens_are_what_css_and_json_write() {
     let dir = repo().join("gen");
-    for (file, variant) in [("acme", None), ("acme.night", Some("night"))] {
-        let pinned = acme(variant).unwrap();
+    for (file, brand, variant) in [
+        ("acme", "acme", None),
+        ("acme.night", "acme", Some("night")),
+        ("acme.app", "acme", Some("app")),
+        ("clean.neutral", "clean", Some("neutral")),
+    ] {
+        let pinned = theme(brand, variant).unwrap();
         let (css, json) = (pinned.css(), pinned.json());
         if std::env::var_os("BLOCKS_GEN").is_some() {
             std::fs::create_dir_all(&dir).unwrap();
@@ -58,6 +69,68 @@ fn a_variant_overrides_only_what_it_sets_and_the_rest_is_its_brands() {
 }
 
 #[test]
+fn a_variant_sets_the_style_axes_and_label_cases_and_tokens_css_draws_them() {
+    let (brand, app) = (acme(None).unwrap(), acme(Some("app")).unwrap());
+    let s = app.style();
+    assert_eq!(
+        (s.buttons, s.page, s.figures),
+        (Buttons::Filled, Backdrop::Plain, Figures::Tabular)
+    );
+    for role in [LabelRole::Button, LabelRole::Title] {
+        assert_eq!(s.labels[&role].case, LabelCase::AsIs);
+    }
+    assert_eq!(app.schemes(), &{
+        let mut b = brand.schemes().clone();
+        b.light.label = "Acme app light".into();
+        b.dark.label = "Acme app dark".into();
+        b
+    });
+    let css = app.css();
+    for rule in [
+        "--dot:transparent",
+        "background:var(--l);color:var(--bg)",
+        "font-variant-numeric:tabular-nums",
+        ".as-button-label{text-transform:none}",
+        ".as-title-label{text-transform:none}",
+    ] {
+        assert!(css.contains(rule), "{rule} in {css}");
+        assert!(!brand.css().contains(rule), "{rule}");
+    }
+    assert!(!css.contains("font-family:system-ui"), "{css}");
+}
+
+#[test]
+fn a_neutral_accent_draws_the_accent_in_each_modes_text_colour_over_its_brands_style() {
+    let (clean, neutral) = (theme("clean", None).unwrap(), theme("clean", Some("neutral")).unwrap());
+    for (s, c) in [
+        (&neutral.schemes().light, &clean.schemes().light),
+        (&neutral.schemes().dark, &clean.schemes().dark),
+    ] {
+        assert_eq!((&s.tokens.l, &s.tokens.fk_l), (&s.tokens.fg, &s.tokens.fg));
+        assert_ne!(c.tokens.l, c.tokens.fg);
+        assert_eq!(s.tokens.link, c.tokens.link);
+    }
+    assert_eq!(neutral.style(), clean.style());
+    assert_eq!(neutral.style().buttons, Buttons::Filled);
+    assert_eq!(neutral.style().page, Backdrop::Plain);
+}
+
+#[test]
+fn a_solid_fill_holds_the_theme_to_the_solid_gate() {
+    let solid = r#"{"format": 1, "brand": "acme", "style": {"fills": "solid"}}"#;
+    let v = ThemeVariant::read(solid.as_bytes()).unwrap();
+    let brand = Brand::read(&bytes("acme/theme.json")).unwrap();
+    let e = resolve(brand, &name("acme"), Some(v)).unwrap_err();
+    let ThemeError::Gate(misses) = &e else { panic!("{e}") };
+    assert!(misses.iter().all(|(_, m)| m.what.starts_with("--bg on ")), "{e}");
+    let json = acme(None)
+        .unwrap()
+        .json()
+        .replace("\"fills\": \"tint\"", "\"fills\": \"solid\"");
+    assert!(matches!(Pinned::read(&json), Err(ThemeError::Gate(_))));
+}
+
+#[test]
 fn a_key_outside_the_format_is_refused_by_name() {
     let e = Brand::read(&bytes("shadow/theme.json")).unwrap_err().to_string();
     assert!(e.contains("unknown field `shadow`"), "{e}");
@@ -74,6 +147,10 @@ fn a_key_outside_the_format_is_refused_by_name() {
         let k = key.split('"').nth(1).unwrap();
         assert!(e.contains(&format!("unknown field `{k}`")), "{e}");
     }
+    let e = ThemeVariant::read(br#"{"format": 1, "brand": "acme", "style": {"motion": 1}}"#)
+        .unwrap_err()
+        .to_string();
+    assert!(e.contains("unknown field `motion`"), "{e}");
 }
 
 #[test]

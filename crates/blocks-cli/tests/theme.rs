@@ -184,6 +184,24 @@ fn a_bump_sets_the_files_checksum_and_writes_the_outputs_and_a_second_bump_chang
 }
 
 #[test]
+fn a_variant_with_style_axes_writes_their_rules_into_tokens_css_and_its_style_into_the_json() {
+    let themes = Themes::new("axes");
+    let app = App::bumped("axes", &themes, "acme", Some("app"));
+    let css = app.read("web/tokens.css");
+    assert!(css.ends_with("--dot:transparent}button::before,a.btn::before{content:none}button::after,a.btn::after{content:\"\"}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}.as-title-label{text-transform:none}.as-button-label{text-transform:none}\n"), "{css}");
+    let json: Value = serde_json::from_str(&app.read("apple/theme.json")).unwrap();
+    assert_eq!(
+        (
+            &json["style"]["buttons"],
+            &json["style"]["page"],
+            &json["style"]["labels"]["button"]["case"]
+        ),
+        (&json!("filled"), &json!("plain"), &json!("as-is"))
+    );
+    assert_eq!(app.check().0, 0);
+}
+
+#[test]
 fn a_committed_output_that_differs_or_is_missing_is_theme_stale_and_write_mends_it() {
     let themes = Themes::new("stale");
     let app = App::bumped("stale", &themes, "acme", None);
@@ -343,6 +361,13 @@ fn theme_gate_lists_every_brand_and_variant_with_its_checksum_and_fails_on_a_gat
         text.contains(&format!("ok    {:<24} sha256 {night}\n", "acme/night")),
         "{text}"
     );
+    for (name, files) in [
+        ("acme/app", ["acme/theme.json", "acme/variants/app.json"]),
+        ("clean/neutral", ["clean/theme.json", "clean/variants/neutral.json"]),
+    ] {
+        let sum = themes.shasum(&files);
+        assert!(text.contains(&format!("ok    {name:<24} sha256 {sum}\n")), "{text}");
+    }
     assert!(
         text.contains(&format!("FAIL  {:<24} fails the gate: dark: --fg on --bg", "acme/dim")),
         "{text}"

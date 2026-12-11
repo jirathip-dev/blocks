@@ -1,5 +1,5 @@
 use super::finish::write;
-use super::{At, Finish, On, PerMode, Scheme, Style, AXES, DEFAULT_STYLE};
+use super::{At, Axis, Finish, On, PerMode, Scheme, Style, AXES, DEFAULT_STYLE};
 
 fn vars(s: &Scheme) -> String {
     s.tokens
@@ -22,12 +22,17 @@ pub fn css(schemes: &PerMode<Scheme>, style: &Style) -> String {
         tiles.iter().map(|(k, v)| format!("{k}:{v};")).collect::<String>(),
         vars(&schemes.light),
         vars(&schemes.dark),
-        axes(style)
+        axes(style, |_| true)
     )
 }
 
-fn axes(style: &Style) -> String {
-    let mut out: String = AXES.iter().flat_map(|a| (a.of)(style)).map(|rule| rule.css()).collect();
+pub(super) fn axes(style: &Style, keep: fn(&Axis) -> bool) -> String {
+    let mut out: String = AXES
+        .iter()
+        .filter(|a| keep(a))
+        .flat_map(|a| (a.of)(style))
+        .map(|rule| rule.css())
+        .collect();
     for (role, label) in &style.labels {
         let on = On::Finish(Finish::Label(*role));
         out.push_str(&write(on, At::Part, &format!("text-transform:{}", label.case.css())));
