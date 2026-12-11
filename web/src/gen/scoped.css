@@ -1692,7 +1692,7 @@ dialog.md.dlg.b-cmd{top:var(--cmd-top);max-height:calc(100% - var(--cmd-top) - v
 dialog.md.dlg.b-cmd{inset:0;width:100%;height:100%;max-height:none;transform:none;border:0;border-radius:0}
 .b-cmd__keys,.b-cmd__open>span{display:none}
 }
-.b-confirm{position:fixed;left:var(--s4);right:var(--s4);top:30%;z-index:7;padding:var(--s4)}
+.b-confirm{margin:auto;padding:var(--s4);max-width:calc(100% - 2 * var(--s4))}
 .b-sheet[hidden]{display:none}
 .b-sheet__card{width:100%;max-width:640px;max-height:90%;overflow-y:auto;padding:var(--s2) var(--s4);background:var(--bg);border-radius:var(--radius) var(--radius) 0 0}
 .b-sheet__head{display:flex;align-items:center;gap:var(--s3);min-height:var(--hit)}

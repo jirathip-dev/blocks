@@ -5328,7 +5328,19 @@ export const defs: Record<string, Shape> = {
         },
         "type": "array"
       },
+      "busy": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "cancel": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "close": {
         "type": [
           "string",
           "null"
@@ -5348,6 +5360,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "drag": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "id": {
@@ -5436,6 +5454,16 @@ export const defs: Record<string, Shape> = {
       },
       "title": {
         "type": "string"
+      },
+      "unsaved": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "variant": {
         "anyOf": [

@@ -60,8 +60,8 @@ internal struct DrawerBlock: View {
         HStack(spacing: Token.s4) {
             if let status = block.status { ScreenStatus(status: status) }
             Spacer(minLength: 0)
-            if let cancel = block.cancel {
-                Text(cancel).ui(Token.s4, .regular, look).foregroundStyle(look.palette.link)
+            if block.cancel != nil || block.close != nil {
+                DismissButton(block: block, changed: !values.isEmpty)
             }
             if let done = block.done {
                 DoneButton(done: done, values: block.blocks.fieldValues.merging(values) { $1 })

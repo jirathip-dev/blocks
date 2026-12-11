@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::kind::sample::text;
-use crate::kind::{Act, Block, Label, Locale, Section, Shown, Submit, Tone};
+use crate::kind::{Act, Block, Confirm, Label, Locale, Section, Shown, Submit, Tone};
 
 listed! { 1: Modal(Modal) = "modal", 1: #[doc = "The modal kind under its older name, drawn the same way: write `modal` in a new screen."] Sheet(Modal) = "sheet" }
 
@@ -31,7 +31,7 @@ wire! {
 }
 
 kind! {
-    /// A box over a screen: a dialog dragged by its header, a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: "sheet"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed.
+    /// A box over a screen: a dialog (dragged by its header with `drag: true`), a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: "sheet"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed. Every dismiss (Escape, a tap outside, the close or cancel button, a swipe) sends `close`; nothing dismisses it while `busy`, and `unsaved` is asked first once a field inside it changed.
     pub struct Modal {
         id: Option<String>,
         title: String,
@@ -49,6 +49,10 @@ kind! {
         size: Option<ModalSize>,
         phone: Option<ModalPhone>,
         tab: Option<ModalTab>,
+        drag: Option<bool>,
+        close: Option<String>,
+        busy: Option<bool>,
+        unsaved: Option<Confirm>,
     }
 }
 

@@ -8,6 +8,7 @@ mod island;
 mod lines;
 mod media;
 mod message;
+mod modal;
 mod nav;
 mod pictures;
 mod row;

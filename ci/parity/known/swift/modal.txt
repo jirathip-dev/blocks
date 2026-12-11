@@ -1,4 +1,5 @@
 destructive #492
+drag #1004
 locale #492
 message #492
 ok #492

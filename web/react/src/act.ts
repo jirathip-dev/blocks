@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, type ReactNode, type SyntheticEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type Action, type Built, check, type Confirm, evaluate, type Haptic, haptic, type Fault, type Lit, linkable, type Locale, type OnFile, type Seek, seeks, start, type State, type Tap, view, type View } from "../../src/core/index.ts";
 import { h } from "./h.ts";
 
@@ -42,6 +42,20 @@ const none: View = { hidden: new Set(), disabled: new Set(), says: {}, acts: new
 export const Cx = createContext<Ctx>({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {}, busy: new Set(), act: async () => false, tap: () => {}, report: () => {}, kinds: {}, islands: {}, seek: {} });
 
 const goOf = (t: Tap): Go | null => (t.open != null ? { open: t.open } : t.sheet != null ? { sheet: t.sheet } : t.thread != null ? { thread: t.thread } : null);
+
+const top = (d: HTMLDialogElement | null) => {
+  if (!d || d.open) return;
+  const back = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  try {
+    d.showModal();
+  } catch {
+    d.setAttribute("open", "");
+  }
+  d.querySelector<HTMLElement>(".bar button:last-child")?.focus();
+  return () => {
+    if (back?.isConnected) back.focus();
+  };
+};
 
 /// The view's state for `screen`: edits over `start()`, the senders in flight, the confirm being asked and the context built from them.
 export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
@@ -105,7 +119,7 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
   };
   const button = (label: string, ok: boolean, cls = "") => h("button", cls, { type: "button", onClick: () => end(ok) }, h("span", "", null, label));
   const ask = asking
-    ? h("div", "b-confirm", { role: "dialog" }, h("p", "", null, h("b", "", null, asking.c.title)), asking.c.message ? h("p", "m", null, asking.c.message) : null, h("div", "bar", null, button("cancel", false), button(asking.c.ok ?? "ok", true, asking.c.destructive ? "bad" : "")))
+    ? h("dialog", "b-confirm as-surface", { role: "alertdialog", "aria-label": asking.c.title, ref: top, onCancel: (e: SyntheticEvent) => (e.preventDefault(), end(false)) }, h("p", "", null, h("b", "", null, asking.c.title)), asking.c.message ? h("p", "m", null, asking.c.message) : null, h("div", "bar", null, button("cancel", false), button(asking.c.ok ?? "ok", true, asking.c.destructive ? "bad" : "")))
     : null;
   return { cx, ask };
 }

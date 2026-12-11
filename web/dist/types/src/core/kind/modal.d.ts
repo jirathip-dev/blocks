@@ -24,6 +24,7 @@ export declare const TOOL: {
 export type Variant = "dialog" | "alert" | "tool" | "side" | "full";
 export declare const variant: (b: Modal) => Variant;
 export declare const boxed: (b: Modal) => string;
+export declare const floats: (b: Modal) => boolean;
 export declare const moves: (b: Modal) => boolean;
 export declare const swipes: (b: Modal) => boolean;
 export declare const tabOf: (b: Modal) => {

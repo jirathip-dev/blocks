@@ -20,11 +20,13 @@ export function modal({ b, hooks }: V<Modal>) {
   const d = useRef<HTMLDialogElement>(null);
   const send = useRef(cx.act);
   send.current = cx.act;
+  const now = useRef(b);
+  now.current = b;
+  const v = variant(b);
   useLayoutEffect(() => {
     const e = d.current;
-    return e ? framed(e, b, { done: (a) => send.current(a) }) : undefined;
-  }, [b]);
-  const v = variant(b);
+    return e ? framed(e, now.current, { done: (a) => send.current(a), now: () => now.current }) : undefined;
+  }, [b.id, v, moves(b)]);
   const mid = `${b.id ?? "modal"}-m`;
   const own = v === "tool" ? { role: "dialog" } : { role: v === "alert" ? "alertdialog" : "dialog", "aria-modal": "true", "aria-describedby": v === "alert" && b.message ? mid : undefined };
   const ok = b.ok ?? b.done?.label ?? (v === "alert" ? "ok" : null);
@@ -56,7 +58,7 @@ export function modal({ b, hooks }: V<Modal>) {
   return h(
     "dialog",
     boxed(b),
-    { ...hooks, ...own, ref: d },
+    { ...hooks, ...own, "aria-busy": b.busy ? "true" : undefined, ref: d },
     swipes(b) ? h("div", "mdk", { role: "button", tabIndex: 0, "aria-label": "close" }) : null,
     head,
     h("div", "mdb", null, b.message ? h("p", "mdm", { id: mid }, b.message) : null, ...body(b)),

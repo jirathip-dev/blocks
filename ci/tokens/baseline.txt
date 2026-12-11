@@ -597,7 +597,6 @@ web/src/css/kind/toast.css width 100vw
 web/src/css/kind/toast.css width 3px
 web/src/css/kind/toast.css width 520px
 web/src/css/kind/web.css max-height 80svh
-web/src/css/shell/notice.css top 30%
 web/src/css/shell/sheet.css max-height 90%
 web/src/css/shell/sheet.css max-width 640px
 web/src/css/shell/tabs.css box-shadow -2px

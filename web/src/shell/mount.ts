@@ -367,14 +367,13 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
   const every = walk(resolved(o.layout.root, wide));
   const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
   const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
-  const ask = confirmer();
   const s: Shell = {
     o,
     store,
     theme,
     live: sources(o),
     notes: toasts(),
-    ask: ask.ask,
+    ask: confirmer(o.root),
     sheet: sheet(() => {
       hide(s.sheetView);
       s.sheetView = undefined;
@@ -402,7 +401,7 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
   more.onclick = m.all;
   s.menu = m.rows;
   tabsBar.append(more, ...extra);
-  o.root.append(...parts, tabsBar, main, s.sheet.box, ask.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
+  o.root.append(...parts, tabsBar, main, s.sheet.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
   const first = tabs.find((t) => `#${t.node.id}` === location.hash) ?? tabs[0];
   if (first) pick(first);
   return {
@@ -410,7 +409,7 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
       s.split?.close();
       s.cmd?.end();
       for (const v of [...tabs.map((t) => t.view), ...always, s.sheetView, s.cmdView]) hide(v);
-      for (const e of [...parts, tabsBar, main, s.sheet.box, ask.box]) e.remove();
+      for (const e of [...parts, tabsBar, main, s.sheet.box]) e.remove();
       s.notes.close();
     },
   };

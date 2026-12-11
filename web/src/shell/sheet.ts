@@ -1,5 +1,6 @@
 import type { Blk } from "../core/tree.ts";
-import { btn, el, h } from "../render/dom.ts";
+import { asked } from "../modal.ts";
+import { btn, el } from "../render/dom.ts";
 import { box as modal } from "../render/kind/modal.ts";
 
 /// A sheet: a modal over the page around a body; `closed` runs before it closes or shows anew.
@@ -33,23 +34,8 @@ export function sheet(closed: () => void) {
   return { box, body, close, frame, show };
 }
 
-/// The confirm dialog: `ask(c)` shows `c`'s title and message and resolves with the button pressed.
-export function confirmer() {
-  const box = el("div", "b-confirm as-surface");
-  box.hidden = true;
-  const ask = (c: Blk): Promise<boolean> =>
-    new Promise((done) => {
-      const no = btn("cancel");
-      const yes = btn(c["ok"] ?? "ok", c["destructive"] ? "bad" : "");
-      const end = (v: boolean) => {
-        box.hidden = true;
-        done(v);
-      };
-      no.onclick = () => end(false);
-      yes.onclick = () => end(true);
-      box.replaceChildren(h("p", "", h("b", "", String(c["title"] ?? ""))), ...(c["message"] ? [h("p", "m", String(c["message"]))] : []), h("div", "bar", no, yes));
-      box.hidden = false;
-      yes.focus();
-    });
-  return { box, ask };
-}
+/// The confirm dialog over everything in `host`, a modal included: `ask(c)` shows `c`'s title and message and resolves with the button pressed.
+export const confirmer =
+  (host: HTMLElement) =>
+  (c: Blk): Promise<boolean> =>
+    asked({ title: String(c["title"] ?? ""), message: c["message"] ? String(c["message"]) : null, ok: c["ok"] ? String(c["ok"]) : null, destructive: c["destructive"] === true }, host);

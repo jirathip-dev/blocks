@@ -21,8 +21,12 @@ const PAGE = `<!doctype html><meta charset=utf-8><link rel=stylesheet href=/bloc
 window.draw = async (adapter, b) => {
   document.getElementById("opener").focus();
   const root = document.getElementById("root");
-  if (adapter === "react") return R.boot(root, { type: "screen", id: "s", blocks: [b] }, { sent: (a) => (window.sent.push(a), true), dropped() {}, file() {} });
+  if (adapter === "react") return (window.view = R.boot(root, { type: "screen", id: "s", blocks: [b] }, { sent: (a) => (window.sent.push(a), true), dropped() {}, file() {} }));
   const B = await import("/blocks.js");
+  const at = { compact: "strip", wide: "strip" };
+  const core = { open: (_, f) => f({ type: "screen", id: "s", blocks: [b] }), close() {}, act: async (_, a) => (window.sent.push(a), {}) };
+  const layout = { format: 1, root: { type: "nav", id: "root", place: { compact: "inline", wide: "inline" }, transition: "push", slots: { main: [{ type: "screen", id: "s", source: "core", path: "/s", label: "S", place: at, transition: "push" }] } } };
+  if (adapter === "shell") return B.mount({ root, layout, sources: { core }, store: { get: () => null, put() {} } });
   const store = { get: (k) => localStorage.getItem(k), put: (k, v) => (v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v)) };
   root.append(B.render(b, { screen: "s", act: async (a) => (window.sent.push(a), true), tap() {}, open: new Set(), theme: B.plain, store }));
 };
@@ -60,7 +64,8 @@ const drag = async (page, sel, dx, dy) => {
 const near = (a, b, what) => ok(Math.abs(a - b) <= 1, `${what}: ${a} vs ${b}`);
 
 for (const adapter of ["react", "html"]) {
-  test(`${adapter}: a dialog drags by its header, keeps its place per id across a reload, clamps to the viewport and moves by keys`, async () => {
+  test(`${adapter}: a dialog that opts in with drag drags by its header, keeps its place per id across a reload, clamps to the viewport and moves by keys`, async () => {
+    const dialog = { ...fixture("modal"), drag: true };
     const { page, ctx, close } = await open(adapter, dialog);
     const was = await box(page);
     near(was.x + was.width / 2, 720, "opens centred");
@@ -303,3 +308,105 @@ for (const adapter of ["react", "html"]) {
     await close();
   });
 }
+
+const asking = { ...dialog, actions: [{ label: "Delete", action: "drop", confirm: { title: "Delete this item?", ok: "delete", destructive: true } }] };
+const topmost = (page) =>
+  page.evaluate(() => {
+    const b = document.querySelector(".b-confirm button.bad");
+    const r = b.getBoundingClientRect();
+    return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("button") === b;
+  });
+
+for (const adapter of ["react", "shell"]) {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    test(`${adapter} at ${width}: a confirm asked from inside an open modal draws above it and takes the click`, async () => {
+      const { page, close } = await open(adapter, asking, width, height);
+      await page.click("dialog.md .mda");
+      await page.waitForSelector(".b-confirm button.bad");
+      strictEqual(await topmost(page), true, "the confirm's button is the topmost element");
+      await page.click(".b-confirm button.bad", { timeout: 2000 });
+      await page.waitForFunction(() => window.sent.some((a) => a.action === "drop"));
+      strictEqual(await page.evaluate(() => document.querySelector("dialog.md").open), true, "the modal stays open under it");
+      await close();
+    });
+  }
+}
+
+const form = { ...dialog, close: "close-item", blocks: [{ type: "form", id: "f", fields: [{ type: "text", name: "name", label: "Name", value: "Launch" }, { type: "text", name: "note", label: "Note", value: "" }] }] };
+const closes = (page) => page.evaluate(() => window.sent.filter((a) => a.action === "close-item").length);
+const outside = async (page) => {
+  await page.mouse.click(8, 8);
+};
+
+for (const adapter of ["react", "html"]) {
+  test(`${adapter}: a default form dialog has no drag grip and its header does not move it`, async () => {
+    const { page, close } = await open(adapter, form);
+    strictEqual(await page.locator("dialog.md .mdg").count(), 0);
+    strictEqual(await page.getAttribute("dialog.md .mdt", "aria-roledescription"), null);
+    const was = await box(page);
+    await drag(page, "dialog.md .mdt", 200, -100);
+    deepStrictEqual(await box(page), was);
+    await close();
+  });
+
+  test(`${adapter}: Escape, the close button, cancel and a tap outside each send the close action`, async () => {
+    for (const how of ["Escape", ".mdx", ".mdc", "outside"]) {
+      const { page, close } = await open(adapter, form);
+      if (how === "Escape") await page.keyboard.press("Escape");
+      else if (how === "outside") await outside(page);
+      else await page.click(`dialog.md ${how}`);
+      await page.waitForFunction(() => !document.querySelector("dialog.md").open);
+      strictEqual(await closes(page), 1, how);
+      await close();
+    }
+    const { page, close } = await open(adapter, form);
+    await page.click("dialog.md .mdo");
+    await page.waitForFunction(() => !document.querySelector("dialog.md").open);
+    strictEqual(await closes(page), 0, "a done is no dismiss");
+    await close();
+  });
+
+  test(`${adapter}: while busy, Escape, the close button and a tap outside leave it open and send nothing`, async () => {
+    const { page, close } = await open(adapter, { ...form, busy: true });
+    strictEqual(await page.getAttribute("dialog.md", "aria-busy"), "true");
+    await page.keyboard.press("Escape");
+    await page.click("dialog.md .mdx");
+    await outside(page);
+    strictEqual(await isOpen(page), true);
+    strictEqual(await closes(page), 0);
+    await close();
+  });
+
+  test(`${adapter}: with unsaved set, a dismiss after an edit asks first above the modal; cancel keeps it open, the ok closes it`, async () => {
+    const guarded = { ...form, unsaved: { title: "Discard changes?", ok: "discard", destructive: true } };
+    const clean = await open(adapter, guarded);
+    await clean.page.keyboard.press("Escape");
+    strictEqual(await isOpen(clean.page), false, "nothing changed: no ask");
+    await clean.close();
+    const { page, close } = await open(adapter, guarded);
+    await page.fill("dialog.md input[name=note]", "x");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".b-confirm button.bad");
+    strictEqual(await topmost(page), true);
+    await page.click(".b-confirm button:not(.bad)");
+    strictEqual(await isOpen(page), true);
+    strictEqual(await closes(page), 0);
+    await page.click("dialog.md .mdx");
+    await page.click(".b-confirm button.bad");
+    await page.waitForFunction(() => !document.querySelector("dialog.md").open);
+    strictEqual(await closes(page), 1);
+    await close();
+  });
+}
+
+test("react: a prop update while the modal is open keeps focus where it was", async () => {
+  const { page, close } = await open("react", form);
+  await page.focus("dialog.md input[name=note]");
+  await page.evaluate((b) => window.view.set({ type: "screen", id: "s", blocks: [{ ...b, meta: "edited", busy: true }] }), form);
+  strictEqual(await page.textContent("dialog.md .mdu"), "edited");
+  strictEqual(await page.evaluate(() => document.activeElement?.getAttribute("name")), "note");
+  strictEqual(await page.getAttribute("dialog.md", "aria-busy"), "true");
+  await page.keyboard.press("Escape");
+  strictEqual(await isOpen(page), true, "the new busy is read");
+  await close();
+});

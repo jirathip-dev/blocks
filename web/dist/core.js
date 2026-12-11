@@ -6357,7 +6357,19 @@ var defs = {
         },
         "type": "array"
       },
+      "busy": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "cancel": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "close": {
         "type": [
           "string",
           "null"
@@ -6377,6 +6389,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "drag": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "id": {
@@ -6465,6 +6483,16 @@ var defs = {
       },
       "title": {
         "type": "string"
+      },
+      "unsaved": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "variant": {
         "anyOf": [

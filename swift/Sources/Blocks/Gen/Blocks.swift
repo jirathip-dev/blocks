@@ -2177,9 +2177,12 @@ public struct Message: Codable, Equatable, Sendable {
 public struct Modal: Codable, Equatable, Sendable {
     public var actions: [Act]?
     public var blocks: [Block]
+    public var busy: Bool?
     public var cancel: String?
+    public var close: String?
     public var destructive: Bool?
     public var done: Submit?
+    public var drag: Bool?
     public var id: String?
     public var locale: Locale?
     public var message: String?
@@ -2191,14 +2194,18 @@ public struct Modal: Codable, Equatable, Sendable {
     public var status: Label?
     public var tab: ModalTab?
     public var title: String
+    public var unsaved: Confirm?
     public var variant: ModalVariant?
 
-    public init(actions: [Act]? = nil, blocks: [Block], cancel: String? = nil, destructive: Bool? = nil, done: Submit? = nil, id: String? = nil, locale: Locale? = nil, message: String? = nil, meta: String? = nil, ok: String? = nil, phone: ModalPhone? = nil, show: Expr? = nil, size: ModalSize? = nil, status: Label? = nil, tab: ModalTab? = nil, title: String, variant: ModalVariant? = nil) {
+    public init(actions: [Act]? = nil, blocks: [Block], busy: Bool? = nil, cancel: String? = nil, close: String? = nil, destructive: Bool? = nil, done: Submit? = nil, drag: Bool? = nil, id: String? = nil, locale: Locale? = nil, message: String? = nil, meta: String? = nil, ok: String? = nil, phone: ModalPhone? = nil, show: Expr? = nil, size: ModalSize? = nil, status: Label? = nil, tab: ModalTab? = nil, title: String, unsaved: Confirm? = nil, variant: ModalVariant? = nil) {
         self.actions = actions
         self.blocks = blocks
+        self.busy = busy
         self.cancel = cancel
+        self.close = close
         self.destructive = destructive
         self.done = done
+        self.drag = drag
         self.id = id
         self.locale = locale
         self.message = message
@@ -2210,6 +2217,7 @@ public struct Modal: Codable, Equatable, Sendable {
         self.status = status
         self.tab = tab
         self.title = title
+        self.unsaved = unsaved
         self.variant = variant
     }
 }

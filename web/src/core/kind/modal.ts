@@ -26,11 +26,13 @@ const CLS: Record<Variant, string> = { dialog: "dlg", alert: "alert", tool: "too
 export const variant = (b: Modal): Variant => VARIANTS.find((v) => v === b.variant) ?? "dialog";
 /// The classes a modal's box wears: its variant's, and `sheet` for a side drawer drawn as a phone sheet.
 export const boxed = (b: Modal) => `md ${CLS[variant(b)]}${sheeted(b) ? " sheet" : ""}`;
-/// Whether its header moves it: a dialog or a tool window.
-export const moves = (b: Modal) => variant(b) === "dialog" || variant(b) === "tool";
+/// Whether it floats over the screen as a box: a dialog or a tool window, a bottom sheet on a phone.
+export const floats = (b: Modal) => variant(b) === "dialog" || variant(b) === "tool";
+/// Whether its header moves it: a tool window, or a dialog that opts in with `drag`.
+export const moves = (b: Modal) => variant(b) === "tool" || (variant(b) === "dialog" && b.drag === true);
 const sheeted = (b: Modal) => variant(b) === "side" && b.phone === "sheet";
-/// Whether a phone handle swipes it away: a moving modal, or a side drawer drawn as a phone sheet.
-export const swipes = (b: Modal) => moves(b) || sheeted(b);
+/// Whether a phone handle swipes it away: a floating modal, or a side drawer drawn as a phone sheet.
+export const swipes = (b: Modal) => floats(b) || sheeted(b);
 
 /// Its edge tab's classes, label and flag chip; null when it has no tab.
 export const tabOf = (b: Modal) => (b.tab ? { cls: `mdtab ${b.tab.tone ?? ""}`.trim(), label: b.tab.label, flag: b.tab.flag ?? null } : null);

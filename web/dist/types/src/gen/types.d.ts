@@ -843,9 +843,12 @@ export type Message = {
 export type Modal = {
     actions?: Act[] | null;
     blocks: Block[];
+    busy?: boolean | null;
     cancel?: string | null;
+    close?: string | null;
     destructive?: boolean | null;
     done?: Submit | null;
+    drag?: boolean | null;
     id?: string | null;
     locale?: Locale | null;
     message?: string | null;
@@ -857,6 +860,7 @@ export type Modal = {
     status?: Label | null;
     tab?: ModalTab | null;
     title: string;
+    unsaved?: Confirm | null;
     variant?: ModalVariant | null;
 };
 export type ModalEdge = "start" | "end";

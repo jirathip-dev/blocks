@@ -21,6 +21,7 @@ export function box(b: Modal, inner: HTMLElement[], o: { done: Done; store?: Kep
   const mid = `${b.id ?? "modal"}-m`;
   at(d, v === "tool" ? { role: "dialog" } : { role: v === "alert" ? "alertdialog" : "dialog", "aria-modal": "true", ...(v === "alert" && b.message ? { "aria-describedby": mid } : {}) });
   d.setAttribute("aria-label", b.title);
+  if (b.busy) d.setAttribute("aria-busy", "true");
   const head = h("header", "mdh");
   const title = h("span", "mdt", b.title);
   if (v !== "alert") {
