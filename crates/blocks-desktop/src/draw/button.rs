@@ -10,7 +10,9 @@ pub(super) const DRAW: Option<Draw<Button>> = Some(draw);
 fn draw(b: &Button, ui: &mut Ui, cx: &mut Cx<'_>) {
     let tap = b.tap.as_ref();
     let action = tap.map_or(b.action.as_deref(), |t| t.action.as_deref());
-    if !act::press(ui, cx, action, styled(b, ui, cx)) {
+    let (key, on) = (cx.me, cx.on);
+    let r = act::pressed(ui, cx, key, on, action, styled(b, ui, cx));
+    if !act::hinted(ui, r, b.hint.as_deref()).clicked() {
         return;
     }
     match (tap, &b.action) {

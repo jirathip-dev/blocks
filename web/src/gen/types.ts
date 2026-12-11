@@ -36,7 +36,7 @@ export type Boxplot = { axis: string; boxes: PlotBox[]; empty?: string | null; i
 
 export type BulkAction = { action: string; bad?: boolean | null; label: string };
 
-export type Button = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; id?: string | null; label: string; show?: Expr | null; style?: ButtonStyle | null; tap?: Tap | null; values?: Record<string, unknown> | null };
+export type Button = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; hint?: string | null; id?: string | null; label: string; show?: Expr | null; style?: ButtonStyle | null; tap?: Tap | null; values?: Record<string, unknown> | null };
 
 export type ButtonStyle = "primary" | "plain" | "destructive";
 

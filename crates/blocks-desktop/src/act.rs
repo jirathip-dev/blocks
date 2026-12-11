@@ -59,6 +59,16 @@ pub(crate) fn pressed(
     r
 }
 
+pub(crate) fn hinted(ui: &Ui, r: Response, hint: Option<&str>) -> Response {
+    let Some(h) = hint else { return r };
+    if r.has_focus() {
+        r.show_tooltip_text(bidi::text(ui, h));
+        return r;
+    }
+    r.on_hover_text(bidi::text(ui, h))
+        .on_disabled_hover_text(bidi::text(ui, h))
+}
+
 pub(crate) fn sends(a: &Act) -> Option<&str> {
     a.tap.as_ref().map_or(a.action.as_deref(), |t| t.action.as_deref())
 }

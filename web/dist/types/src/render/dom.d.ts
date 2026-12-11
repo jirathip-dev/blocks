@@ -14,4 +14,5 @@ export declare const btn: (label: unknown, cls?: string, url?: string, action?: 
 }) | (HTMLButtonElement & {
     type: string;
 });
+export declare const hinted: <T extends Element>(b: T, hint?: string | null) => T;
 export declare const labelled: <T extends Element>(b: T) => T;

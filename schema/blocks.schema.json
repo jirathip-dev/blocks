@@ -1142,7 +1142,7 @@
     },
     "Button": {
       "additionalProperties": true,
-      "description": "A button.",
+      "description": "A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why).",
       "properties": {
         "action": {
           "type": [
@@ -1168,6 +1168,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "id": {

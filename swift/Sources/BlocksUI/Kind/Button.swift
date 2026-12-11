@@ -15,3 +15,9 @@ internal struct ButtonBlock: View {
         }
     }
 }
+
+extension Block {
+    internal var buttonHint: String? {
+        if case .button(let button) = self { button.hint } else { nil }
+    }
+}

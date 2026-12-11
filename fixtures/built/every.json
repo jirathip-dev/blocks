@@ -2248,6 +2248,17 @@
       "type": "button"
     },
     {
+      "action": "publish",
+      "enabled": false,
+      "fallback": {
+        "title": "Publish"
+      },
+      "hint": "Add a title before you publish",
+      "id": "hint",
+      "label": "Publish",
+      "type": "button"
+    },
+    {
       "fallback": {
         "title": "effort"
       },

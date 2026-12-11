@@ -1242,6 +1242,19 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/button-hint.json",
+    "screen": {
+      "action": "publish",
+      "enabled": false,
+      "hint": "Add a title before you publish",
+      "id": "hint",
+      "label": "Publish",
+      "type": "button"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/button.json",
     "screen": {
       "action": "save",
@@ -9665,8 +9678,16 @@
       },
       {
         "at": [
+          "/blocks/7/blocks/1",
+          "/blocks/45"
+        ],
+        "fault": "twice",
+        "id": "hint"
+      },
+      {
+        "at": [
           "/blocks/7/blocks/2",
-          "/blocks/58"
+          "/blocks/59"
         ],
         "fault": "twice",
         "id": "say"
@@ -9675,7 +9696,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/58"
+          "/blocks/59"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -9683,7 +9704,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/70"
+          "/blocks/71"
         ],
         "fault": "twice",
         "id": "bar"
@@ -9691,7 +9712,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/72"
+          "/blocks/73"
         ],
         "fault": "twice",
         "id": "side"
@@ -9699,7 +9720,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/79"
+          "/blocks/80"
         ],
         "fault": "twice",
         "id": "lines"
@@ -11965,6 +11986,17 @@
           },
           "id": "save",
           "label": "Save",
+          "type": "button"
+        },
+        {
+          "action": "publish",
+          "enabled": false,
+          "fallback": {
+            "title": "Publish"
+          },
+          "hint": "Add a title before you publish",
+          "id": "hint",
+          "label": "Publish",
           "type": "button"
         },
         {

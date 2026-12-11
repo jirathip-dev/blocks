@@ -16,6 +16,7 @@ public struct BlockNode: View {
             Color.clear.frame(width: 0, height: 0).modifier(Reported(block: block, hidden: true))
         } else {
             drawn.disabled(!["form", "config"].contains(block.type) && block.id.map(behaved.view.disabled.contains) == true)
+                .hinted(block.buttonHint)
         }
     }
 

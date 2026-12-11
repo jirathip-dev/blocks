@@ -18,7 +18,7 @@ internal struct ChipsBlock: View {
                         } label: {
                             chip(option, selected: selected.contains(option.value))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.plain).pointer()
                         ForEach(Array((option.acts ?? []).enumerated()), id: \.offset) { _, item in
                             ActButton(source: Source(item)) { glyph(item) }
                                 .buttonStyle(.plain)

@@ -691,10 +691,11 @@ var sends2 = (t, action) => {
 };
 var out = (url2) => ({ href: url2, target: "_blank", rel: "noopener" });
 var press = (go2) => ({ role: "button", tabIndex: 0, onClick: go2, onKeyDown: (e) => e.key === "Enter" && go2() });
-var btn = (label5, cls, url2, action, attrs, off = false, part3 = "") => {
-  const own4 = { "data-action": typeof action === "string" && action ? action : void 0, ...attrs };
+var btn = (label5, cls, url2, action, attrs, off = false, part3 = "", hint3) => {
+  const own4 = { "data-action": typeof action === "string" && action ? action : void 0, "aria-description": hint3 || void 0, ...attrs };
   const span2 = h("span", part3, null, String(label5 ?? ""));
-  return url2 ? h("a", `btn ${cls}`, { ...own4, ...out(url2) }, span2) : h("button", cls, { type: "button", ...own4, disabled: off || void 0 }, span2);
+  const tip = hint3 ? h("small", "b-hint", { "aria-hidden": "true" }, hint3) : null;
+  return url2 ? h("a", `btn ${cls}`, { ...own4, ...out(url2) }, span2, tip) : h("button", cls, { type: "button", ...own4, disabled: off || void 0 }, span2, tip);
 };
 var act = (a, cls, cx, url2, go2, part3 = "") => {
   const k = actionOf2(a);
@@ -850,7 +851,7 @@ function button({ b, hooks: hooks4 }) {
   const cx = useContext3(Cx);
   const url2 = urlOf(b.tap);
   const go2 = () => b.tap ? cx.tap(b.tap) : void cx.act({ action: b.action ?? "", block: b.id, values: b.values ?? {}, confirm: b.confirm });
-  return btn(b.label, b.style ?? "", url2, sends2(b.tap, b.action), { ...hooks4, "data-id": b.id ?? "", onClick: url2 ? void 0 : go2 }, b.id != null && cx.v.disabled.has(b.id), "as-button-label");
+  return btn(b.label, b.style ?? "", url2, sends2(b.tap, b.action), { ...hooks4, "data-id": b.id ?? "", onClick: url2 ? void 0 : go2 }, b.id != null && cx.v.disabled.has(b.id), "as-button-label", b.hint);
 }
 
 // react/src/kinds/card.ts

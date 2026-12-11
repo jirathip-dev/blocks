@@ -2174,6 +2174,12 @@ var defs = {
           }
         ]
       },
+      "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",

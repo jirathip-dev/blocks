@@ -1145,6 +1145,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",

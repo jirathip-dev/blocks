@@ -182,6 +182,7 @@ export type Button = {
     action?: string | null;
     confirm?: Confirm | null;
     enabled?: Expr | null;
+    hint?: string | null;
     id?: string | null;
     label: string;
     show?: Expr | null;

@@ -1,0 +1,8 @@
+{
+  "type": "button",
+  "id": "hint",
+  "label": "Publish",
+  "action": "publish",
+  "enabled": false,
+  "hint": "Add a title before you publish"
+}

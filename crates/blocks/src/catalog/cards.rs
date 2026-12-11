@@ -177,10 +177,11 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "touches", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "until", ty: "string", need: false, names: &[], sends: false },
     ] },
-    Card { kind: "button", about: "A button.", fields: &[
+    Card { kind: "button", about: "A button", fields: &[
         Slot { name: "label", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
         Slot { name: "confirm", ty: "Confirm", need: false, names: &["Confirm"], sends: false },
+        Slot { name: "hint", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "style", ty: "\"primary\"|\"plain\"|\"destructive\"", need: false, names: &[], sends: false },
         Slot { name: "tap", ty: "Tap", need: false, names: &["Tap"], sends: true },
         Slot { name: "values", ty: "{}", need: false, names: &[], sends: false },

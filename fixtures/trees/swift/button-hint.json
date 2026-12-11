@@ -1,0 +1,9 @@
+{
+  "kind": "button",
+  "id": "hint",
+  "variant": null,
+  "drawn": "native",
+  "role": "button",
+  "name": "Publish",
+  "children": []
+}

@@ -23,7 +23,7 @@ internal struct RowBlock: View {
                         } label: {
                             line(more: false)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.plain).pointer()
                         more
                     }
                     if unfolded { RoundsView(rounds: rounds) }

@@ -60,7 +60,7 @@ internal struct CardBlock: View {
                     .foregroundStyle(look.palette.fleet(block.color) ?? look.palette.foreground).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
             }
-            .buttonStyle(.plain).accessibilityValue(open ? "expanded" : "collapsed")
+            .buttonStyle(.plain).pointer().accessibilityValue(open ? "expanded" : "collapsed")
             if let main = fold.main, !open {
                 Button {
                     let choice = main.value.map { ["choice": JSONValue.string($0)] } ?? [:]

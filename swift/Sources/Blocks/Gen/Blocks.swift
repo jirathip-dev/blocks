@@ -392,6 +392,7 @@ public struct Button: Codable, Equatable, Sendable {
     public var action: String?
     public var confirm: Confirm?
     public var enabled: Expr?
+    public var hint: String?
     public var id: String?
     public var label: String
     public var show: Expr?
@@ -399,10 +400,11 @@ public struct Button: Codable, Equatable, Sendable {
     public var tap: Tap?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, id: String? = nil, label: String, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, hint: String? = nil, id: String? = nil, label: String, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
+        self.hint = hint
         self.id = id
         self.label = label
         self.show = show

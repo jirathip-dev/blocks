@@ -17,11 +17,12 @@ export const out = (url: string) => ({ href: url, target: "_blank", rel: "noopen
 /// What makes a non-button element pressable, by click or Enter.
 export const press = (go: () => void) => ({ role: "button", tabIndex: 0, onClick: go, onKeyDown: (e: { key: string }) => e.key === "Enter" && go() });
 
-/// A button as the HTML renderer's `btn` draws one: a link when it has a url, its label in a span; `off` disables a button.
-export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "") => {
-  const own = { "data-action": typeof action === "string" && action ? action : undefined, ...attrs };
+/// A button as the HTML renderer's `btn` draws one: a link when it has a url, its label in a span, then its `hint` tip; `off` disables a button.
+export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "", hint?: string | null) => {
+  const own = { "data-action": typeof action === "string" && action ? action : undefined, "aria-description": hint || undefined, ...attrs };
   const span = h("span", part, null, String(label ?? ""));
-  return url ? h("a", `btn ${cls}`, { ...own, ...out(url) }, span) : h("button", cls, { type: "button", ...own, disabled: off || undefined }, span);
+  const tip = hint ? h("small", "b-hint", { "aria-hidden": "true" }, hint) : null;
+  return url ? h("a", `btn ${cls}`, { ...own, ...out(url) }, span, tip) : h("button", cls, { type: "button", ...own, disabled: off || undefined }, span, tip);
 };
 
 /// An act's button, marked with the action its `enabled` turns off and off while it does.

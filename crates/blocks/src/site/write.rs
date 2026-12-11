@@ -217,35 +217,11 @@ impl<'a> W<'a> {
 
     pub(crate) fn btn(&mut self, label: &str, cls: &str, go: &Go, attrs: &[(&str, &str)], hook: Option<&Value>) {
         let mut all: Vec<(&str, &str)> = attrs.to_vec();
-        let a = match go {
-            Go::Url(u) => {
-                all.extend([("href", u.as_str()), ("target", "_blank"), ("rel", "noopener")]);
-                true
-            }
-            Go::Open(u) => {
-                all.push(("href", u.as_str()));
-                true
-            }
-            Go::Post(f, x) => {
-                all.extend([("type", "submit"), ("form", f.as_str())]);
-                if !x.is_empty() {
-                    all.push(("data-action", x.as_str()));
-                }
-                false
-            }
-            Go::Sheet(s) => {
-                all.extend([("type", "button"), ("data-sheet", s.as_str())]);
-                false
-            }
-            Go::Copy(s) => {
-                all.extend([("type", "button"), ("data-copy", s.as_str())]);
-                false
-            }
-            Go::Stay => {
-                all.push(("type", "button"));
-                false
-            }
-        };
+        let a = go_attrs(go, &mut all);
+        let hint = hook.and_then(|b| get(b, "hint"));
+        if let Some(t) = hint {
+            all.push(("aria-description", t));
+        }
         let (tag, cls) = if a {
             ("a", format!("btn {cls}").trim_end().to_string())
         } else {
@@ -269,6 +245,11 @@ impl<'a> W<'a> {
         }
         let part = std::mem::take(&mut self.label);
         self.el("span", part, label);
+        if let Some(t) = hint {
+            self.open("small", "b-hint", &[("aria-hidden", "true")]);
+            self.text(t);
+            self.close("small");
+        }
         self.close(tag);
     }
 
@@ -450,5 +431,37 @@ pub(crate) fn tone_glyph(tone: &str) -> Option<&'static str> {
         "warn" => Some("!"),
         "bad" => Some("×"),
         _ => None,
+    }
+}
+
+fn go_attrs<'g>(go: &'g Go, all: &mut Vec<(&str, &'g str)>) -> bool {
+    match go {
+        Go::Url(u) => {
+            all.extend([("href", u.as_str()), ("target", "_blank"), ("rel", "noopener")]);
+            true
+        }
+        Go::Open(u) => {
+            all.push(("href", u.as_str()));
+            true
+        }
+        Go::Post(f, x) => {
+            all.extend([("type", "submit"), ("form", f.as_str())]);
+            if !x.is_empty() {
+                all.push(("data-action", x.as_str()));
+            }
+            false
+        }
+        Go::Sheet(s) => {
+            all.extend([("type", "button"), ("data-sheet", s.as_str())]);
+            false
+        }
+        Go::Copy(s) => {
+            all.extend([("type", "button"), ("data-copy", s.as_str())]);
+            false
+        }
+        Go::Stay => {
+            all.push(("type", "button"));
+            false
+        }
     }
 }
