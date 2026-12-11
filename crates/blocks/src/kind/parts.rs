@@ -128,12 +128,21 @@ impl From<Time> for Shown {
 }
 
 wire! {
-    /// A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face and `glyph` draws a mark before it.
+    /// A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it and `popover` makes a badge open an anchored preview.
     pub struct Label {
         text: Shown,
         tone: Option<Tone>,
         mono: Option<bool>,
         glyph: Option<String>,
+        popover: Option<Popover>,
+    }
+}
+
+wire! {
+    /// A badge's anchored preview: hover or tap opens it beside the badge without dimming the screen, an outside tap or Escape closes it; each item is a line.
+    pub struct Popover {
+        title: Option<String>,
+        items: Vec<Label>,
     }
 }
 

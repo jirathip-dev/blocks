@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { type Act, actionOf, type Figure, figured, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h } from "./h.ts";
+import { peeked } from "./menu.ts";
 
 /// A kind's view props: its block and the hooks for its root.
 export type V<T> = { b: T; hooks: Attrs };
@@ -37,11 +38,14 @@ export function ticked(v: unknown, cx: Ctx): ReactNode {
   return rec(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value(v)) : value(v);
 }
 
-/// A row's or card's badge: its glyph (explicit or its tone's), hidden from a screen reader, then its text.
+/// A row's or card's badge: its glyph (explicit or its tone's), hidden from a screen reader, then its text; with a preview, a button that opens it anchored beside it.
 export function badge(cls: string, l: Label, cx: Ctx): ReactNode {
-  const g = l.glyph || toneGlyph.get(l.tone ?? "");
+  const marked = (m: Label) => {
+    const g = m.glyph || toneGlyph.get(m.tone ?? "");
+    return [g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked(m.text, cx)];
+  };
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
-  return h("span", all, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(l.text, cx));
+  return peeked(all, l, marked) ?? h("span", all, null, ...marked(l));
 }
 
 /// A figure as the plain theme draws it: the state's glyph, named by its word.

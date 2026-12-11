@@ -1,9 +1,9 @@
-use blocks::{Act, Tone};
+use blocks::{Act, Popover, Tone};
 use egui::accesskit::{Role, Toggled};
 use egui::emath::TSTransform;
 use egui::{
     pos2, vec2, Align, AtomExt, Button, Color32, LayerId, Layout, Order, Popup, PopupCloseBehavior, Rect, RectAlign,
-    Response, RichText, ScrollArea, Shape, Stroke, Ui,
+    Response, RichText, ScrollArea, SetOpenCommand, Shape, Stroke, Ui,
 };
 
 use crate::act;
@@ -11,6 +11,7 @@ use crate::bidi;
 use crate::cx::Cx;
 use crate::drawn::menu_key;
 use crate::look::{MARK, TAP};
+use crate::text::shown;
 
 pub(crate) const MORE: &str = "…";
 const GAP: f32 = 4.0;
@@ -306,4 +307,56 @@ fn list_entries<'a>(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, list: &'a [Act]) -
         }
     }
     picked
+}
+
+pub(crate) fn peek(p: &Popover, text: &str, r: &Response, ui: &Ui, cx: &Cx<'_>) {
+    ui.ctx().accesskit_node_builder(r.id, |n| {
+        n.set_role(Role::Button);
+        n.set_label(text);
+    });
+    let opens = (r.clicked() || r.hovered()).then_some(SetOpenCommand::Bool(true));
+    let name = p.title.clone().unwrap_or_else(|| text.to_owned());
+    let shown = Popup::from_response(r)
+        .open_memory(opens)
+        .close_behavior(PopupCloseBehavior::IgnoreClicks)
+        .align(RectAlign::BOTTOM_START)
+        .align_alternatives(&ABOVE)
+        .accessible_name(name)
+        .show(|ui| {
+            if let Some(t) = &p.title {
+                bidi::label(ui, RichText::new(t).small().strong().color(cx.look.fg(ui)));
+            }
+            for i in &p.items {
+                let glyph = i.glyph.as_deref().filter(|g| !g.is_empty()).or(match i.tone {
+                    Some(Tone::Ok) => Some("✓"),
+                    Some(Tone::Warn) => Some("!"),
+                    Some(Tone::Bad) => Some("×"),
+                    _ => None,
+                });
+                let line = shown(&i.text, cx.values(), cx.now);
+                let ink = if i.tone == Some(Tone::Mute) {
+                    cx.look.mute(ui)
+                } else {
+                    cx.look.fg(ui)
+                };
+                ui.horizontal(|ui| {
+                    if let Some(g) = glyph {
+                        bidi::label(
+                            ui,
+                            RichText::new(g)
+                                .small()
+                                .strong()
+                                .color(cx.look.tone(ui, i.tone.as_ref())),
+                        );
+                    }
+                    bidi::label(ui, RichText::new(line).small().color(ink));
+                });
+            }
+        });
+    let at = ui.input(|i| i.pointer.any_click().then(|| i.pointer.interact_pos()).flatten());
+    if let (Some(s), Some(at)) = (shown, at) {
+        if !s.response.rect.contains(at) && !r.rect.contains(at) {
+            Popup::close_id(ui.ctx(), Popup::default_response_id(r));
+        }
+    }
 }

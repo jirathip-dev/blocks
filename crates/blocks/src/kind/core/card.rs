@@ -1,4 +1,4 @@
-use crate::kind::{Act, Block, CardKind, Fold, Label, Row, Shown, Stat, Tap, Time, Tone, Toned};
+use crate::kind::{Act, Block, CardKind, Fold, Label, Popover, Row, Shown, Stat, Tap, Time, Tone, Toned};
 
 listed! { 5: Card(Card) = "card" }
 
@@ -84,6 +84,39 @@ fn card() -> Card {
         ])
 }
 
+fn docs() -> Card {
+    let doc = |text: &str, done: bool| Label {
+        text: text.into(),
+        tone: Some(if done { Tone::Ok } else { Tone::Mute }),
+        ..Label::default()
+    };
+    Card::new()
+        .id("docs")
+        .title("Siam Steel Co.")
+        .subtitle("RFQ-2611-14")
+        .badges(vec![
+            Label {
+                text: "Docs 2/4".into(),
+                tone: Some(Tone::Warn),
+                popover: Some(Popover {
+                    title: Some("Docs".into()),
+                    items: vec![
+                        doc("Quotation", true),
+                        doc("Company certificate", true),
+                        doc("Purchase order", false),
+                        doc("Tax invoice", false),
+                    ],
+                }),
+                ..Label::default()
+            },
+            Label {
+                text: "Quoted".into(),
+                tone: Some(Tone::Info),
+                ..Label::default()
+            },
+        ])
+}
+
 pub(super) fn sample() -> Vec<Block> {
-    vec![Block::Card(Box::new(card()))]
+    vec![Block::Card(Box::new(card())), Block::Card(Box::new(docs()))]
 }

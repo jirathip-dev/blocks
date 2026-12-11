@@ -1847,12 +1847,14 @@ public struct Keyrow: Codable, Equatable, Sendable {
 public struct Label: Codable, Equatable, Sendable {
     public var glyph: String?
     public var mono: Bool?
+    public var popover: Popover?
     public var text: Shown
     public var tone: Tone?
 
-    public init(glyph: String? = nil, mono: Bool? = nil, text: Shown, tone: Tone? = nil) {
+    public init(glyph: String? = nil, mono: Bool? = nil, popover: Popover? = nil, text: Shown, tone: Tone? = nil) {
         self.glyph = glyph
         self.mono = mono
+        self.popover = popover
         self.text = text
         self.tone = tone
     }
@@ -3097,6 +3099,16 @@ public struct PointMove: Codable, Equatable, Sendable {
         self.at = at
         self.series = series
         self.y = y
+    }
+}
+
+public struct Popover: Codable, Equatable, Sendable {
+    public var items: [Label]
+    public var title: String?
+
+    public init(items: [Label], title: String? = nil) {
+        self.items = items
+        self.title = title
     }
 }
 

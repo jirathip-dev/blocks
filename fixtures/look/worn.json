@@ -9,6 +9,7 @@
       "button-label"
     ],
     "card": [
+      "button",
       "surface",
       "title-label"
     ],

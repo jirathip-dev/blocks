@@ -4527,6 +4527,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "popover": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Popover"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "text": {
         "$ref": "#/$defs/Shown"
       },
@@ -6809,6 +6819,26 @@ export const defs: Record<string, Shape> = {
       "median",
       "q3",
       "max"
+    ],
+    "type": "object"
+  },
+  "Popover": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/Label"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "items"
     ],
     "type": "object"
   },

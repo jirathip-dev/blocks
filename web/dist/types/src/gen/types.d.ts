@@ -726,6 +726,7 @@ export type Keyrow = {
 export type Label = {
     glyph?: string | null;
     mono?: boolean | null;
+    popover?: Popover | null;
     text: Shown;
     tone?: Tone | null;
 };
@@ -1164,6 +1165,10 @@ export type PointMove = {
     at: string;
     series: string;
     y: number;
+};
+export type Popover = {
+    items: Label[];
+    title?: string | null;
 };
 export type Queued = {
     q: number;

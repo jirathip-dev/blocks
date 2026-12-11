@@ -44,3 +44,40 @@ export function wired(button: HTMLElement, popover: HTMLElement): () => void {
     button.removeEventListener("keydown", opens);
   };
 }
+
+/// Opens a badge's preview `pop` while a mouse rests on `button` or on it, keeps it open once the badge is clicked, and mirrors it in `aria-expanded`; returns what stops it.
+export function peek(button: HTMLElement, pop: HTMLElement): () => void {
+  let hovered = false;
+  const open = () => pop.matches(":popover-open");
+  const enter = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse" || open()) return;
+    hovered = true;
+    pop.showPopover({ source: button });
+  };
+  const leave = (e: PointerEvent) => {
+    const to = e.relatedTarget;
+    if (e.pointerType !== "mouse" || !hovered || (to instanceof Node && (button.contains(to) || pop.contains(to)))) return;
+    pop.hidePopover();
+  };
+  const pin = (e: Event) => {
+    if (!hovered || !open()) return;
+    hovered = false;
+    e.preventDefault();
+  };
+  const toggled = () => {
+    if (!open()) hovered = false;
+    button.setAttribute("aria-expanded", String(open()));
+  };
+  button.addEventListener("pointerenter", enter);
+  button.addEventListener("pointerleave", leave);
+  button.addEventListener("click", pin);
+  pop.addEventListener("pointerleave", leave);
+  pop.addEventListener("toggle", toggled);
+  return () => {
+    button.removeEventListener("pointerenter", enter);
+    button.removeEventListener("pointerleave", leave);
+    button.removeEventListener("click", pin);
+    pop.removeEventListener("pointerleave", leave);
+    pop.removeEventListener("toggle", toggled);
+  };
+}

@@ -5556,6 +5556,16 @@ var defs = {
           "null"
         ]
       },
+      "popover": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Popover"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "text": {
         "$ref": "#/$defs/Shown"
       },
@@ -7838,6 +7848,26 @@ var defs = {
       "median",
       "q3",
       "max"
+    ],
+    "type": "object"
+  },
+  "Popover": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/Label"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "items"
     ],
     "type": "object"
   },

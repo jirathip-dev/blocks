@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type Act, type PickOption } from "../../src/core/index.ts";
+import { type Act, type Label, type PickOption } from "../../src/core/index.ts";
 type On = {
     block?: string | null | undefined;
     said?: string;
@@ -14,6 +14,7 @@ type P = {
 };
 export declare const menu: (name: string, label: string, acts: Act[], cls: string, on?: On) => import("react").FunctionComponentElement<P> | null;
 export declare function options(name: string, said: string, all: PickOption[], now: unknown, pick: (value: string) => void, closed: () => void, beside: boolean): ReactNode;
+export declare function peeked(cls: string, l: Label, mark: (l: Label) => ReactNode[]): ReactNode;
 export declare const asDrawer: (on: boolean, id?: string) => {
     id: string | undefined;
     popover: string;

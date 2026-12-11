@@ -386,27 +386,62 @@ pub(crate) fn badge(w: &mut W<'_>, cls: &str, v: Option<&Value>) {
 }
 
 pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value) {
-    let text = if b.is_object() { b.get("text") } else { Some(b) };
     let tone = toned(Some(b)).1;
     let mono = if b.get("mono") == Some(&Value::Bool(true)) {
         "mono"
     } else {
         ""
     };
-    let glyph = get(b, "glyph").filter(|s| !s.is_empty()).or_else(|| tone_glyph(&tone));
-    let all = ["tag", cls, tone.as_str(), mono]
+    let pop = b.get("popover").filter(|p| p.is_object());
+    let all = ["tag", cls, tone.as_str(), mono, if pop.is_some() { "pvo" } else { "" }]
         .into_iter()
         .filter(|s| !s.is_empty())
         .collect::<Vec<_>>()
         .join(" ");
-    w.open("span", &all, &[]);
-    if let Some(g) = glyph {
+    let Some(pop) = pop else {
+        w.open("span", &all, &[]);
+        marked(w, b, &tone);
+        w.close("span");
+        return;
+    };
+    w.n += 1;
+    let id = format!("b-pv{}", w.n);
+    let attrs = [
+        ("type", "button"),
+        ("popovertarget", id.as_str()),
+        ("aria-haspopup", "dialog"),
+        ("aria-expanded", "false"),
+    ];
+    w.open("button", &all, &attrs);
+    marked(w, b, &tone);
+    w.close("button");
+    let title = get(pop, "title").filter(|t| !t.is_empty());
+    let name = title.map_or_else(|| shown(b.get("text")), str::to_owned);
+    w.open(
+        "span",
+        "pov as-surface",
+        &[("id", &id), ("popover", ""), ("role", "dialog"), ("aria-label", &name)],
+    );
+    if let Some(t) = title {
+        w.el("b", "pvt", t);
+    }
+    for i in pop.get("items").and_then(Value::as_array).into_iter().flatten() {
+        let tone = toned(Some(i)).1;
+        w.open("span", format!("pvi {tone}").trim(), &[]);
+        marked(w, i, &tone);
+        w.close("span");
+    }
+    w.close("span");
+}
+
+fn marked(w: &mut W<'_>, b: &Value, tone: &str) {
+    let text = if b.is_object() { b.get("text") } else { Some(b) };
+    if let Some(g) = get(b, "glyph").filter(|s| !s.is_empty()).or_else(|| tone_glyph(tone)) {
         w.open("i", "tgg", &[("aria-hidden", "true")]);
         w.text(g);
         w.close("i");
     }
     tick_text(w, text);
-    w.close("span");
 }
 
 pub(crate) fn tone_glyph(tone: &str) -> Option<&'static str> {

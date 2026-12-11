@@ -67,6 +67,17 @@ summary.stl:hover .sto{text-decoration:underline}
 .thw{font-weight:700}
 .pw{color:var(--mute);font-size:var(--fs-meta);font-weight:400;white-space:nowrap}
 .tag>.tgg{font-style:normal;font-weight:700;margin-inline-end:var(--s1)}
+button.tag.pvo{height:auto;min-width:0;min-height:0;font-size:var(--fs-meta);line-height:inherit;text-transform:none;cursor:pointer}
+button.tag.pvo::before{content:none}
+button.tag.pvo::after{content:"";inset:calc(-1 * var(--s1));padding:0}
+button.tag.pvo:active{background:none;color:inherit}
+.pov{flex-direction:column;gap:var(--s1);box-sizing:border-box;min-inline-size:calc(var(--hit) * 3);max-inline-size:min(calc(var(--hit) * 7),calc(100% - 2 * var(--s4)));margin:auto;padding:var(--s2) var(--s3);color:var(--fg);font-size:var(--fs);white-space:normal}
+.pov:popover-open{display:flex}
+@supports (position-area:block-end){.pov{inset:auto;margin:0;position-area:block-end span-inline-end;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}}
+.pvt{font-weight:700}
+.pvi{display:flex;align-items:baseline;gap:var(--s1);overflow-wrap:anywhere}
+.pvi>.tgg{font-style:normal;font-weight:700;color:var(--mute)}
+.pvi.ok>.tgg{color:var(--g)}.pvi.warn>.tgg{color:var(--a)}.pvi.bad>.tgg{color:var(--r)}.pvi.mute{color:var(--mute)}
 .bxp .chg{grid-template-rows:auto auto auto}
 .bxp .bxa{grid-column:1/-1;font-size:var(--fs-meta);color:var(--mute);margin-bottom:var(--s2)}
 .bxp .chy{min-width:calc(var(--s4) * 2);width:auto}

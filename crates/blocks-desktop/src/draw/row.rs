@@ -58,7 +58,11 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
                 menu::act(ui, cx, a);
             }
             if let Some(l) = &b.badge {
-                look.badge_pill(ui, &text(&l.text), l.tone.as_ref());
+                if l.popover.is_some() {
+                    super::card::pill(l, ui, cx);
+                } else {
+                    look.badge_pill(ui, &text(&l.text), l.tone.as_ref());
+                }
             }
             if let Some(v) = &b.value {
                 side(ui, RichText::new(text(v)).small().color(look.mute(ui)));

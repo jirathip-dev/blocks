@@ -7,13 +7,21 @@ internal struct Pill: View {
     internal let badge: Blocks.Label
 
     internal var body: some View {
+        if let popover = badge.popover {
+            Peek(popover: popover) { chip }
+        } else {
+            chip
+        }
+    }
+
+    private var chip: some View {
         let tint = look.palette.tone(badge.tone?.rawValue) ?? look.palette.mute
         let glyph = badge.glyph.flatMap { $0.isEmpty ? nil : $0 }
         let label = HStack(spacing: Scale.pad) {
             if let glyph { Text(glyph).accessibilityHidden(true) }
             RelativeValue { badge.text.text(at: $0, behaved.view.values) }
         }
-        Group {
+        return Group {
             if badge.mono == true {
                 label.font(.system(size: Scale.count, weight: .bold, design: .monospaced))
             } else {
@@ -24,6 +32,53 @@ internal struct Pill: View {
         .padding(.horizontal, 8).padding(.vertical, 3)
         .background(tint.opacity(0.15), in: look.pill)
     }
+}
+
+internal struct Peek<Chip: View>: View {
+    @State private var shown = false
+    internal let popover: Blocks.Popover
+    @ViewBuilder internal let chip: () -> Chip
+
+    internal var body: some View {
+        let button = Button { shown.toggle() } label: { chip() }
+            .buttonStyle(.plain)
+        #if os(watchOS)
+        button.sheet(isPresented: $shown) { PeekLines(popover: popover) }
+        #else
+        button
+            .onHover { if $0 { shown = true } }
+            .popover(isPresented: $shown) { PeekLines(popover: popover).presentationCompactAdaptation(.popover) }
+        #endif
+    }
+}
+
+internal struct PeekLines: View {
+    @Environment(\.look) private var look
+    @Environment(\.behaved) private var behaved
+    internal let popover: Blocks.Popover
+
+    internal var body: some View {
+        VStack(alignment: .leading, spacing: Scale.pad) {
+            if let title = popover.title {
+                Text(title).ui(Scale.meta, .bold, look).foregroundStyle(look.palette.foreground)
+            }
+            ForEach(Array(popover.items.enumerated()), id: \.offset) { _, item in
+                HStack(spacing: Scale.pad) {
+                    if let glyph = item.glyph.flatMap({ $0.isEmpty ? nil : $0 }) ?? PeekLines.glyphs[item.tone?.rawValue ?? ""] {
+                        Text(glyph).accessibilityHidden(true)
+                            .foregroundStyle(look.palette.tone(item.tone?.rawValue) ?? look.palette.mute)
+                    }
+                    RelativeValue { item.text.text(at: $0, behaved.view.values) }
+                        .foregroundStyle(item.tone == .mute ? look.palette.mute : look.palette.foreground)
+                }
+                .ui(Scale.meta, .regular, look)
+            }
+        }
+        .padding(Token.s2)
+        .accessibilityElement(children: .combine)
+    }
+
+    private static var glyphs: [String: String] { ["ok": "✓", "warn": "!", "bad": "×"] }
 }
 
 internal struct PhaseDot: View {

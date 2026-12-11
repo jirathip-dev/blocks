@@ -15,9 +15,15 @@ fn label_text(l: &Label, cx: &Cx<'_>) -> String {
     }
 }
 
-fn pill(l: &Label, ui: &mut Ui, cx: &Cx<'_>) {
-    cx.look
-        .badge_pill_styled(ui, &label_text(l, cx), l.tone.as_ref(), l.mono == Some(true));
+pub(crate) fn pill(l: &Label, ui: &mut Ui, cx: &Cx<'_>) {
+    let text = label_text(l, cx);
+    let r = ui
+        .scope(|ui| cx.look.badge_pill_styled(ui, &text, l.tone.as_ref(), l.mono == Some(true)))
+        .response;
+    if let Some(p) = &l.popover {
+        let r = ui.interact(r.rect, r.id.with("peek"), Sense::click());
+        crate::menu::peek(p, &text, &r, ui, cx);
+    }
 }
 
 fn draw_avatars(avatars: &[&str], ui: &mut Ui, cx: &Cx<'_>) {

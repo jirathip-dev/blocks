@@ -1669,6 +1669,47 @@
       "type": "card"
     },
     {
+      "badges": [
+        {
+          "popover": {
+            "items": [
+              {
+                "text": "Quotation",
+                "tone": "ok"
+              },
+              {
+                "text": "Company certificate",
+                "tone": "ok"
+              },
+              {
+                "text": "Purchase order",
+                "tone": "mute"
+              },
+              {
+                "text": "Tax invoice",
+                "tone": "mute"
+              }
+            ],
+            "title": "Docs"
+          },
+          "text": "Docs 2/4",
+          "tone": "warn"
+        },
+        {
+          "text": "Quoted",
+          "tone": "info"
+        }
+      ],
+      "fallback": {
+        "subtitle": "RFQ-2611-14",
+        "title": "Siam Steel Co."
+      },
+      "id": "docs",
+      "subtitle": "RFQ-2611-14",
+      "title": "Siam Steel Co.",
+      "type": "card"
+    },
+    {
       "action": "answer",
       "fallback": {
         "title": "Merge it?"

@@ -105,6 +105,18 @@ fn a_rows_key_draws_before_its_title_on_its_line() {
 }
 
 #[test]
+fn a_rows_badge_with_a_popover_opens_it_on_a_click() {
+    use crate::support::run::run;
+    let mut r = run(serde_json::json!({
+        "type": "row", "id": "p", "title": "Siam Steel",
+        "badge": {"text": "Docs 1/2", "popover": {"items": [{"text": "Quotation", "tone": "ok"}, {"text": "Tax invoice"}]}}
+    }));
+    assert!(!r.has("Tax invoice"));
+    r.press("Docs 1/2");
+    assert!(r.has("Quotation") && r.has("Tax invoice"));
+}
+
+#[test]
 fn a_rows_tick_is_a_named_checkbox_whose_click_sends_its_action_with_its_values_and_the_new_state_and_a_disabled_one_sends_nothing(
 ) {
     let box_at = |tick: serde_json::Value| {

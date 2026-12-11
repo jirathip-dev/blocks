@@ -1,6 +1,6 @@
 import { createElement, Fragment, type ReactNode, useContext, useEffect, useRef } from "react";
-import { type Act, actionOf, haptic, type PickOption } from "../../src/core/index.ts";
-import { popoverId, wired } from "../../src/menu.ts";
+import { type Act, actionOf, haptic, type Label, type PickOption, value } from "../../src/core/index.ts";
+import { peek, popoverId, wired } from "../../src/menu.ts";
 import { Cx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
 import { h } from "./h.ts";
@@ -53,6 +53,26 @@ export function options(name: string, said: string, all: PickOption[], now: unkn
   };
   const items = all.map((o) => h("button", "mni", { key: o.value, type: "button", role: "menuitemradio", "data-value": o.value, "aria-checked": String(o.value === now), onClick: () => pick(o.value) }, h("span", "", null, o.label)));
   return h("span", "mnu as-surface", { key: "pick", id: popoverId("t", name), ref: wire, popover: "auto", role: "menu", "aria-label": said }, ...items);
+}
+
+const opener = (e: HTMLButtonElement | null) => {
+  const pop = e?.nextElementSibling;
+  if (!e || !(pop instanceof HTMLElement)) return;
+  e.popoverTargetElement = pop;
+  return peek(e, pop);
+};
+
+/// The badge `l` wearing `cls` as a button that opens its popover anchored beside it, each line drawn by `mark`; null for a badge with none.
+export function peeked(cls: string, l: Label, mark: (l: Label) => ReactNode[]): ReactNode {
+  const p = l.popover;
+  if (!p) return null;
+  const items = p.items.map((i, n) => h("span", `pvi ${i.tone ?? ""}`.trim(), { key: n }, ...mark(i)));
+  return createElement(
+    Fragment,
+    null,
+    h("button", `${cls} pvo`, { type: "button", ref: opener, "aria-haspopup": "dialog", "aria-expanded": "false" }, ...mark(l)),
+    h("span", "pov as-surface", { popover: "auto", role: "dialog", "aria-label": p.title || value(l.text) }, p.title ? h("b", "pvt", null, p.title) : null, ...items),
+  );
 }
 
 /// The attributes that make a panel a drawer with the id `id` when `on`, opened by `drawerOpener`.

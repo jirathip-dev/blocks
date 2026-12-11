@@ -83,3 +83,28 @@ fn a_bad_card_draws_a_red_border_and_a_washed_fill_unlike_a_plain_card() {
         "bad card border should be toned: {bad:?} vs {plain:?}"
     );
 }
+
+#[test]
+fn a_chips_popover_opens_on_a_hover_or_a_click_lists_its_lines_and_closes_on_escape_or_a_click_outside() {
+    use crate::support::run::{fixture, key, run};
+    let mut r = run(fixture("card-docs.json"));
+    assert!(r.has("Docs 2/4") && !r.has("Company certificate"), "closed at first");
+    let b = r.node("Docs 2/4").bounds().unwrap();
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+    let on = egui::pos2(mid(b.x0, b.x1), mid(b.y0, b.y1));
+    r.pass(vec![egui::Event::PointerMoved(on)]);
+    r.pass(vec![]);
+    assert!(r.has("Company certificate"), "a hover opens it");
+    r.pass(vec![egui::Event::PointerGone]);
+    r.pass(vec![key(egui::Key::Escape, egui::Modifiers::NONE)]);
+    r.pass(vec![]);
+    assert!(!r.has("Company certificate"), "Escape closes it");
+    assert!(r.press("Docs 2/4").is_empty(), "opening sends nothing");
+    assert!(
+        r.has("Docs") && r.has("Company certificate") && r.has("Tax invoice"),
+        "a click opens it"
+    );
+    r.press("Siam Steel Co.");
+    r.pass(vec![]);
+    assert!(!r.has("Company certificate"), "a click outside closes it");
+}

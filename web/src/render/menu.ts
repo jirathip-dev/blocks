@@ -1,5 +1,6 @@
-import type { Act, PickOption } from "../gen/types.ts";
-import { popoverId, wired } from "../menu.ts";
+import type { Act, Label, PickOption } from "../gen/types.ts";
+import { value } from "../core/text.ts";
+import { peek, popoverId, wired } from "../menu.ts";
 import { haptic, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
@@ -61,6 +62,25 @@ export function options(name: string, said: string, all: PickOption[], now: unkn
   });
   pop.showPopover();
   focus();
+}
+
+/// The badge `l` wearing `cls` as a button that opens its popover anchored beside it, each line drawn by `mark`; null for a badge with none.
+export function peeked(cls: string, l: Label, mark: <E extends HTMLElement>(e: E, l: Label) => E): DocumentFragment | null {
+  const p = l.popover;
+  if (!p) return null;
+  const b = Object.assign(mark(h("button", `${cls} pvo`), l), { type: "button" });
+  b.setAttribute("aria-haspopup", "dialog");
+  b.setAttribute("aria-expanded", "false");
+  const pop = Object.assign(el("span", "pov as-surface"), { popover: "auto" });
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", p.title || value(l.text));
+  if (p.title) pop.append(h("b", "pvt", p.title));
+  for (const i of p.items) pop.append(mark(el("span", `pvi ${i.tone ?? ""}`.trim()), i));
+  b.popoverTargetElement = pop;
+  peek(b, pop);
+  const out = document.createDocumentFragment();
+  out.append(b, pop);
+  return out;
 }
 
 /// Makes `panel` a drawer with the id `id` (kept when empty), opened by `drawerOpener`.

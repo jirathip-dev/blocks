@@ -54,7 +54,7 @@ internal struct ChipsBlock: View {
 
     private func glyph(_ item: Act) -> some View {
         let icon = item.icon.flatMap { $0.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" } ? nil : $0 }
-        return Text(icon ?? item.label).ui(13, .regular, look).foregroundStyle(look.palette.mute)
+        return Text(icon ?? item.label).ui(Token.fs, .regular, look).foregroundStyle(look.palette.mute)
             .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
     }
 

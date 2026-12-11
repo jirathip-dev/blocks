@@ -4911,7 +4911,7 @@
       "type": "object"
     },
     "Label": {
-      "description": "A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face and `glyph` draws a mark before it.",
+      "description": "A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it and `popover` makes a badge open an anchored preview.",
       "properties": {
         "glyph": {
           "type": [
@@ -4923,6 +4923,16 @@
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "popover": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Popover"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "text": {
@@ -7764,6 +7774,27 @@
         "series",
         "at",
         "y"
+      ],
+      "type": "object"
+    },
+    "Popover": {
+      "description": "A badge's anchored preview: hover or tap opens it beside the badge without dimming the screen, an outside tap or Escape closes it; each item is a line.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Label"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
       ],
       "type": "object"
     },

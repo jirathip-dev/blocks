@@ -1,5 +1,7 @@
 mod parts;
 
+pub(super) use parts::pill;
+
 use blocks::Card;
 use egui::Ui;
 

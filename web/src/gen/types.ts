@@ -204,7 +204,7 @@ export type Keyboard = "default" | "url" | "number";
 
 export type Keyrow = { action: string; id?: string | null; show?: Expr | null };
 
-export type Label = { glyph?: string | null; mono?: boolean | null; text: Shown; tone?: Tone | null };
+export type Label = { glyph?: string | null; mono?: boolean | null; popover?: Popover | null; text: Shown; tone?: Tone | null };
 
 export type Lane = { id: string; since?: string | null; stage?: string | null; state: LaneState; tap?: Tap | null; title: string; tool?: string | null };
 
@@ -329,6 +329,8 @@ export type PlotAxis = { label?: string | null; max?: number | null; min?: numbe
 export type PlotBox = { max: number; median: number; min: number; name: string; outliers?: number[] | null; q1: number; q3: number; tone?: Tone | null };
 
 export type PointMove = { at: string; series: string; y: number };
+
+export type Popover = { items: Label[]; title?: string | null };
 
 export type Queued = { q: number; text: string };
 

@@ -14,6 +14,7 @@ import { sheet } from "./sheet.ts";
 import { local } from "./store.ts";
 import { decode } from "../core/code.ts";
 import { haptic } from "../core/haptic.ts";
+import { peek } from "../menu.ts";
 import { toasts } from "../toasts.ts";
 
 const drawn = (b: Blk): [string, string][] =>
@@ -82,6 +83,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   let model: Block = JSON.parse(data.textContent ?? "null");
   if (!fits(model, root)) return false;
   const screen = String(obj(model)["id"] ?? "");
+  for (const b of root.querySelectorAll<HTMLElement>(".pvo")) if (b.nextElementSibling instanceof HTMLElement) peek(b, b.nextElementSibling);
   const theme = o.theme ?? plain;
   const store = o.store ?? local();
   const schemes: Record<string, Worn> = JSON.parse(data.dataset["looks"] || "{}");
