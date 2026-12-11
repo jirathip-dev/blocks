@@ -1864,6 +1864,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "caret": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "chips": {
         "items": {
           "$ref": "#/$defs/ComposerChip"

@@ -25,6 +25,49 @@ pub(crate) struct Local {
     pub(crate) says: BTreeMap<String, String>,
 }
 
+#[derive(Default)]
+pub(crate) struct Arrivals {
+    said: BTreeSet<String>,
+    pub(crate) fresh: BTreeSet<String>,
+}
+
+impl Arrivals {
+    pub(crate) fn saw(&mut self, screen: &Value, first: bool) {
+        let mut said = vec![];
+        messages(screen, &mut said);
+        if !first {
+            let last = said.iter().rposition(|m| self.said.contains(m)).map_or(0, |l| l + 1);
+            let new: Vec<String> = said
+                .iter()
+                .skip(last)
+                .filter(|m| !self.said.contains(*m))
+                .cloned()
+                .collect();
+            self.fresh.extend(new);
+        }
+        self.fresh.retain(|m| said.contains(m));
+        self.said = said.into_iter().collect();
+    }
+}
+
+pub(crate) fn ids(n: &Node, out: &mut BTreeSet<String>) {
+    out.extend(n.id.clone());
+    n.children.iter().for_each(|c| ids(c, out));
+}
+
+fn messages(v: &Value, out: &mut Vec<String>) {
+    match v {
+        Value::Object(o) => {
+            if o.get("type").and_then(Value::as_str) == Some("message") {
+                out.extend(o.get("id").and_then(Value::as_str).map(String::from));
+            }
+            o.values().for_each(|x| messages(x, out));
+        }
+        Value::Array(a) => a.iter().for_each(|x| messages(x, out)),
+        _ => {}
+    }
+}
+
 #[derive(Clone, Copy)]
 pub(crate) struct Ground<'a> {
     pub(crate) look: &'a Look,
@@ -33,6 +76,7 @@ pub(crate) struct Ground<'a> {
     pub(crate) pictures: Option<&'a Pictures>,
     pub(crate) local: &'a Local,
     pub(crate) now: f64,
+    pub(crate) fresh: &'a BTreeSet<String>,
 }
 
 pub(crate) struct Cx<'a> {
@@ -41,6 +85,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) apps: &'a Extensions,
     pictures: Option<&'a Pictures>,
     pub(crate) now: f64,
+    pub(crate) fresh: &'a BTreeSet<String>,
     pub(crate) rec: &'a mut Rec,
     pub(crate) me: Option<&'a str>,
     pub(crate) on: bool,
@@ -87,6 +132,7 @@ impl<'a> Cx<'a> {
             apps: g.apps,
             pictures: g.pictures,
             now: g.now,
+            fresh: g.fresh,
             rec,
             me: None,
             on: true,
@@ -112,6 +158,7 @@ impl<'a> Cx<'a> {
             pictures: self.pictures,
             local: self.local,
             now: self.now,
+            fresh: self.fresh,
         }
     }
 

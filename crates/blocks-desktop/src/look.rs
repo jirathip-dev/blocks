@@ -93,6 +93,16 @@ impl Look {
         }
     }
 
+    pub(crate) fn cat(&self, ui: &Ui, i: usize) -> Color32 {
+        let mode = self.mode.unwrap_or(if ui.visuals().dark_mode {
+            Mode::Dark
+        } else {
+            Mode::Light
+        });
+        let hues = blocks::theme::series(mode);
+        hues.get(i % hues.len()).map_or_else(|| self.lead(ui), |h| color(h))
+    }
+
     pub(crate) fn accent_tint(&self, ui: &Ui) -> Color32 {
         mix(self.card(ui), self.link(ui), 0.18)
     }

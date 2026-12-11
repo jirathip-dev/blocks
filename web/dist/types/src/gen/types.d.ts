@@ -281,6 +281,7 @@ export type Composer = {
     action: string;
     acts?: Record<string, string> | null;
     add?: Act | null;
+    caret?: SeriesColour | null;
     chips?: ComposerChip[] | null;
     id?: string | null;
     label?: string | null;

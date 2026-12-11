@@ -39,3 +39,6 @@
 @keyframes mact-rise{from{opacity:0;transform:translateY(calc(var(--rise) / 2))}}
 @keyframes mact-fade{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.maw>.map.mao,.mb>.mact.mao{animation:mact-fade calc(var(--enter) * var(--motion,1)) var(--ease) forwards!important}.maw>.map.mai,.mb.mho>:not(.mact){animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease) backwards!important}}
+.msg.b-late{animation-name:msg-in}
+@keyframes msg-in{from{opacity:0;transform:translateY(var(--rise))}}
+@media (prefers-reduced-motion:reduce){.msg.b-late{animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease) backwards!important}}

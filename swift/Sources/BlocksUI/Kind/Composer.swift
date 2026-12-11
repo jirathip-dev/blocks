@@ -60,6 +60,8 @@ internal struct ComposerBlock: View {
 
     private var working: Working? { block.working }
 
+    internal var caret: Color? { block.caret.flatMap(look.palette.series) }
+
     internal var body: some View {
         if block.look == .pill {
             VStack(alignment: .leading, spacing: Scale.pad * 2) {
@@ -83,7 +85,7 @@ internal struct ComposerBlock: View {
             above
             HStack(alignment: .bottom, spacing: 8) {
                 SwiftUI.TextField(block.placeholder ?? "", text: $draft, axis: .vertical).lineLimit(1...6)
-                    .ui(15, .regular, look).textFieldStyle(.plain).padding(.horizontal, 12).padding(.vertical, 9)
+                    .ui(15, .regular, look).textFieldStyle(.plain).padding(.horizontal, 12).padding(.vertical, 9).tint(caret)
                     .background(look.palette.background).accessibilityLabel("message")
                 Button { send() } label: { CardButton(title: sendLabel, primary: true).fixedSize() }
                     .modifier(Identified(id: block.action, action: true))
@@ -112,7 +114,7 @@ internal struct ComposerBlock: View {
             }
             .buttonStyle(.plain).accessibilityLabel(open ? "Close" : "More")
             SwiftUI.TextField(block.placeholder ?? "", text: $draft, axis: .vertical).lineLimit(1...6)
-                .ui(Scale.title, .regular, look).textFieldStyle(.plain).accessibilityLabel("message")
+                .ui(Scale.title, .regular, look).textFieldStyle(.plain).tint(caret).accessibilityLabel("message")
             if let mic = name("mic") {
                 Button { post(mic, [:]) } label: { round("mic") }.buttonStyle(.plain)
                     .accessibilityLabel("Dictate").modifier(Identified(id: mic, action: true))

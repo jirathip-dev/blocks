@@ -3,6 +3,7 @@ import type { Blk } from "../../core/tree.ts";
 import { type FileRow, send as upload } from "../../core/field/files.ts";
 import { clock, secs } from "../../core/clock.ts";
 import { nonce } from "../../core/nonce.ts";
+import { barSeries } from "../../core/kind/timeline.ts";
 import { acts } from "../act.ts";
 import { type Ctx, obj } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
@@ -55,6 +56,12 @@ function iconed(s: HTMLElement, icon: string | null | undefined): HTMLElement {
   return h("span", "pkc", glyph, s);
 }
 
+function tinted(ta: HTMLTextAreaElement, b: Composer): HTMLTextAreaElement {
+  const [caret] = barSeries(b.caret);
+  if (caret != null) ta.style.caretColor = `var(--cat-${caret})`;
+  return ta;
+}
+
 export function composer(b: Composer, c: Ctx): HTMLElement {
   const key = `draft:${c.screen}:${String(b.id)}:text`;
   const act = (k: string) => b.acts?.[k] ?? "";
@@ -64,7 +71,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   f.dataset["id"] = b.id ?? "";
   const pill = b.look === "pill";
   const seed = b.values?.["text"];
-  const ta = el("textarea");
+  const ta = tinted(el("textarea"), b);
   if (pill && typeof seed === "string") ta.textContent = seed;
   Object.assign(ta, { name: "text", rows: 1, value: c.store.get(key) ?? ta.textContent, placeholder: b.placeholder ?? "" });
   const grow = () => {

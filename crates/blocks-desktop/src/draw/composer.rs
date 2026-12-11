@@ -164,7 +164,17 @@ fn queued(b: &Composer, q: &Queued, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>)
     });
 }
 
+fn caret(b: &Composer, ui: &mut Ui, cx: &Cx<'_>) {
+    let ink = b.caret.as_ref().and_then(blocks::SeriesColour::index).map(|k| cx.look.cat(ui, k));
+    let pen = &mut ui.visuals_mut().text_cursor;
+    pen.blink = !cx.look.still;
+    if let Some(ink) = ink {
+        pen.stroke.color = ink;
+    }
+}
+
 fn input_area(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
+    caret(b, ui, cx);
     let hint = bidi::text(ui, b.placeholder.as_deref().unwrap_or_default());
     let width = ui.available_width();
     let r = bidi::area(ui, &mut d.text, cx.on, |e| {
@@ -278,6 +288,7 @@ fn pill(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
             let call = act(b, "call").filter(|_| d.text.trim().is_empty());
             let n = if mic.is_some() { 2.0 } else { 1.0 };
             let width = ui.available_width() - n * (TAP + ui.spacing().item_spacing.x);
+            caret(b, ui, cx);
             let hint = bidi::text(ui, b.placeholder.as_deref().unwrap_or_default());
             let r = bidi::area(ui, &mut d.text, cx.on, |e| e.hint_text(hint).desired_rows(1).desired_width(width));
             if let Some(me) = cx.me {

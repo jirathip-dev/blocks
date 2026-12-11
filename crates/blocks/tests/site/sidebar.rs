@@ -85,3 +85,25 @@ fn a_named_icon_writes_inline_line_svg_in_the_rail_bar_and_tab_and_an_unknown_na
     let h = site::fragment(&bar, "/act");
     assert!(h.contains("<a href=\"/docs\"><svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.25\"></circle><polyline points=\"10.25,10.25 13.75,13.75\"></polyline></svg>Docs</a>"), "{h}");
 }
+
+#[test]
+fn mic_phone_and_send_are_built_in_line_icons_not_their_words() {
+    let bar = Built::new(
+        serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "groups": [{"links": [
+            {"label": "Dictate", "href": "#mic", "icon": "mic"},
+            {"label": "Call", "href": "#call", "icon": "phone"},
+            {"label": "Send", "href": "#send", "icon": "send"}
+        ]}]}),
+    );
+    let h = site::fragment(&bar, "/act");
+    assert_eq!(
+        h.matches("<svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\">")
+            .count(),
+        3,
+        "{h}"
+    );
+    assert!(h.contains("<a href=\"#send\"><svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><polyline points=\"8,13.75 8,2.5\"></polyline><polyline points=\"3.75,6.75 8,2.5 12.25,6.75\"></polyline></svg>Send</a>"), "{h}");
+    for word in [">mic<", ">phone<", ">send<"] {
+        assert!(!h.contains(word), "{word} drawn as text: {h}");
+    }
+}

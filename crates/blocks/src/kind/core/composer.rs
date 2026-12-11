@@ -2,14 +2,14 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Act, Block, ComposerChip, Fields, Queued, Working};
+use crate::kind::{Act, Block, ComposerChip, Fields, Queued, SeriesColour, SeriesHue, Working};
 
 listed! { 21: Composer(Composer) = "composer" }
 
 words!(ComposerLook { Box, Pill });
 
 kind! {
-    /// A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: "pill"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu.
+    /// A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: "pill"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu. `caret` tints the field's text caret a categorical series colour, as a thread's avatar is; left out, the caret keeps the theme's.
     pub struct Composer {
         id: Option<String>,
         action: String,
@@ -23,6 +23,7 @@ kind! {
         look: Option<ComposerLook>,
         #[serde(rename = "add")]
         adds: Option<Act>,
+        caret: Option<SeriesColour>,
     }
 }
 
@@ -55,6 +56,7 @@ pub(super) fn sample() -> Vec<Block> {
         )),
         Block::Composer(Box::new(pill("pill"))),
         Block::Composer(Box::new(pill("pill-typing").values(typed))),
+        Block::Composer(Box::new(pill("pill-caret").caret(SeriesColour::Name(SeriesHue::Teal)))),
         Block::Composer(Box::new(
             pill("pill-working")
                 .acts(busy)

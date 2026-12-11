@@ -70,7 +70,7 @@ export type Column = { align?: Align | null; currency?: string | null; digits?: 
 
 export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
 
-export type Composer = { action: string; acts?: Record<string, string> | null; add?: Act | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; look?: ComposerLook | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
+export type Composer = { action: string; acts?: Record<string, string> | null; add?: Act | null; caret?: SeriesColour | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; look?: ComposerLook | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 
 export type ComposerChip = { all: string[]; cur?: string | null; icon?: string | null; name: string };
 

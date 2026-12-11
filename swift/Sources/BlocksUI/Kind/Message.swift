@@ -7,8 +7,11 @@ internal struct MessageBlock: View {
     @Environment(\.appBlocks) private var appBlocks
     internal let block: Blocks.Message
 
+    @Environment(\.arrived) private var arrived
+
     internal var body: some View {
-        if block.role == .system { system } else { spoken }
+        Group { if block.role == .system { system } else { spoken } }
+            .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false))
     }
 
     private var system: some View {
@@ -175,4 +178,74 @@ private struct FileLine: View {
         .padding(.horizontal, Token.s2).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
     }
+}
+
+/// Which messages came after the screen first drew: those past the last one already seen, so neither the first draw nor a scroll-back load moves.
+internal final class Arrivals {
+    private var said: [String]?
+    private var screen: String?
+    private(set) var fresh: Set<String> = []
+
+    internal func saw(_ ids: [String], in screen: String? = nil) -> Set<String> {
+        if screen != self.screen { (said, fresh, self.screen) = (nil, [], screen) }
+        if let said {
+            let known = Set(said)
+            let last = ids.lastIndex(where: known.contains).map { $0 + 1 } ?? 0
+            fresh.formUnion(ids[last...].filter { !known.contains($0) })
+        }
+        fresh.formIntersection(ids)
+        said = ids
+        return fresh
+    }
+
+    internal static func messages(_ v: JSONValue) -> [String] {
+        switch v {
+        case .object(let o):
+            let own = o["type"] == .string("message") ? o["id"]?.string : nil
+            return (own.map { [$0] } ?? []) + o.keys.sorted().flatMap { messages(o[$0] ?? .null) }
+        case .array(let a): return a.flatMap(messages)
+        default: return []
+        }
+    }
+}
+
+/// How a new message comes in: a fade, and a rise from below unless motion is reduced.
+internal struct MessageMotion {
+    internal let still: Bool
+    internal let rise: CGFloat
+    internal func offset(shown: Bool) -> CGFloat { shown || still ? 0 : rise }
+    internal func opacity(shown: Bool) -> Double { shown ? 1 : 0 }
+}
+
+private struct Arrives: ViewModifier {
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var shown = false
+    let fresh: Bool
+
+    func body(content: Content) -> some View {
+        let tiles = look.tiles ?? .default
+        let motion = MessageMotion(still: reduce || look.still, rise: tiles.rise)
+        let seen = shown || !fresh || look.motion == 0
+        content.opacity(motion.opacity(shown: seen)).offset(y: motion.offset(shown: seen))
+            .onAppear {
+                guard fresh, !shown else { return }
+                withAnimation(eased(look.easing, tiles.enter * look.motion)) { shown = true }
+            }
+    }
+}
+
+/// A screen's messages: which arrived after it first drew, for each message's `Arrives`.
+internal struct MessagesArrive: ViewModifier {
+    @State private var arrivals = Arrivals()
+    let screen: Screen
+
+    func body(content: Content) -> some View {
+        let json = (try? JSONValue(screen)) ?? .null
+        content.environment(\.arrived, arrivals.saw(Arrivals.messages(json), in: screen.id))
+    }
+}
+
+extension EnvironmentValues {
+    @Entry internal var arrived: Set<String> = []
 }

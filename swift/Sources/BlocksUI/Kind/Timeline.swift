@@ -214,17 +214,10 @@ internal struct TimelineBlock: View {
         }
     }
 
-    private func seriesColor(_ c: SeriesColour) -> Color? {
-        switch c {
-        case .int(let i): return look.palette.series(Int(i))
-        case .seriesHue(let h): return SeriesHue.all.firstIndex(of: h).map(look.palette.series)
-        }
-    }
-
     private func seriesColors(_ x: TimeBar) -> [Color] {
         switch x.series {
-        case .seriesColour(let c): return seriesColor(c).map { [$0] } ?? []
-        case .list(let cs): return cs.compactMap(seriesColor)
+        case .seriesColour(let c): return look.palette.series(c).map { [$0] } ?? []
+        case .list(let cs): return cs.compactMap(look.palette.series)
         case nil: return []
         }
     }
@@ -284,5 +277,14 @@ internal struct TimelineBlock: View {
                     block: block, grab: .bar(x.id, part), gesture: block.stretch,
                     label: "\(part == .start ? "Start" : "End") of \(x.label ?? "bar")", day: ax.day
                 ) { held[x.id] = $0 })
+    }
+}
+
+extension Palette {
+    internal func series(_ c: SeriesColour) -> Color? {
+        switch c {
+        case .int(let i): series(Int(i))
+        case .seriesHue(let h): SeriesHue.all.firstIndex(of: h).map(series)
+        }
     }
 }

@@ -1491,6 +1491,146 @@ var now = () => Date.now();
 var secs = (since) => Math.max(0, Math.floor((now() - Date.parse(since)) / 1e3));
 var clock2 = (s) => `${s >= 60 ? `${Math.floor(s / 60)}m ` : ""}${s % 60}s`;
 
+// src/gen/schemes.ts
+var termColours = ["--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "--mute", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "#000000", "#00005f", "#000087", "#0000af", "#0000d7", "#0000ff", "#005f00", "#005f5f", "#005f87", "#005faf", "#005fd7", "#005fff", "#008700", "#00875f", "#008787", "#0087af", "#0087d7", "#0087ff", "#00af00", "#00af5f", "#00af87", "#00afaf", "#00afd7", "#00afff", "#00d700", "#00d75f", "#00d787", "#00d7af", "#00d7d7", "#00d7ff", "#00ff00", "#00ff5f", "#00ff87", "#00ffaf", "#00ffd7", "#00ffff", "#5f0000", "#5f005f", "#5f0087", "#5f00af", "#5f00d7", "#5f00ff", "#5f5f00", "#5f5f5f", "#5f5f87", "#5f5faf", "#5f5fd7", "#5f5fff", "#5f8700", "#5f875f", "#5f8787", "#5f87af", "#5f87d7", "#5f87ff", "#5faf00", "#5faf5f", "#5faf87", "#5fafaf", "#5fafd7", "#5fafff", "#5fd700", "#5fd75f", "#5fd787", "#5fd7af", "#5fd7d7", "#5fd7ff", "#5fff00", "#5fff5f", "#5fff87", "#5fffaf", "#5fffd7", "#5fffff", "#870000", "#87005f", "#870087", "#8700af", "#8700d7", "#8700ff", "#875f00", "#875f5f", "#875f87", "#875faf", "#875fd7", "#875fff", "#878700", "#87875f", "#878787", "#8787af", "#8787d7", "#8787ff", "#87af00", "#87af5f", "#87af87", "#87afaf", "#87afd7", "#87afff", "#87d700", "#87d75f", "#87d787", "#87d7af", "#87d7d7", "#87d7ff", "#87ff00", "#87ff5f", "#87ff87", "#87ffaf", "#87ffd7", "#87ffff", "#af0000", "#af005f", "#af0087", "#af00af", "#af00d7", "#af00ff", "#af5f00", "#af5f5f", "#af5f87", "#af5faf", "#af5fd7", "#af5fff", "#af8700", "#af875f", "#af8787", "#af87af", "#af87d7", "#af87ff", "#afaf00", "#afaf5f", "#afaf87", "#afafaf", "#afafd7", "#afafff", "#afd700", "#afd75f", "#afd787", "#afd7af", "#afd7d7", "#afd7ff", "#afff00", "#afff5f", "#afff87", "#afffaf", "#afffd7", "#afffff", "#d70000", "#d7005f", "#d70087", "#d700af", "#d700d7", "#d700ff", "#d75f00", "#d75f5f", "#d75f87", "#d75faf", "#d75fd7", "#d75fff", "#d78700", "#d7875f", "#d78787", "#d787af", "#d787d7", "#d787ff", "#d7af00", "#d7af5f", "#d7af87", "#d7afaf", "#d7afd7", "#d7afff", "#d7d700", "#d7d75f", "#d7d787", "#d7d7af", "#d7d7d7", "#d7d7ff", "#d7ff00", "#d7ff5f", "#d7ff87", "#d7ffaf", "#d7ffd7", "#d7ffff", "#ff0000", "#ff005f", "#ff0087", "#ff00af", "#ff00d7", "#ff00ff", "#ff5f00", "#ff5f5f", "#ff5f87", "#ff5faf", "#ff5fd7", "#ff5fff", "#ff8700", "#ff875f", "#ff8787", "#ff87af", "#ff87d7", "#ff87ff", "#ffaf00", "#ffaf5f", "#ffaf87", "#ffafaf", "#ffafd7", "#ffafff", "#ffd700", "#ffd75f", "#ffd787", "#ffd7af", "#ffd7d7", "#ffd7ff", "#ffff00", "#ffff5f", "#ffff87", "#ffffaf", "#ffffd7", "#ffffff", "#080808", "#121212", "#1c1c1c", "#262626", "#303030", "#3a3a3a", "#444444", "#4e4e4e", "#585858", "#626262", "#6c6c6c", "#767676", "#808080", "#8a8a8a", "#949494", "#9e9e9e", "#a8a8a8", "#b2b2b2", "#bcbcbc", "#c6c6c6", "#d0d0d0", "#dadada", "#e4e4e4", "#eeeeee"];
+var seriesNames = ["blue", "teal", "green", "olive", "amber", "orange", "red", "rose", "purple", "indigo", "brown", "slate"];
+
+// src/core/kind/timeline.ts
+var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var MS = 864e5;
+var STEPS2 = [
+  ["body", "One day earlier", { dir: "left" }],
+  ["body", "One day later", { dir: "right" }],
+  ["body", "One week earlier", { dir: "left", big: true }],
+  ["body", "One week later", { dir: "right", big: true }],
+  ["start", "Start one day earlier", { dir: "left" }],
+  ["start", "Start one day later", { dir: "right" }],
+  ["end", "End one day earlier", { dir: "left" }],
+  ["end", "End one day later", { dir: "right" }]
+];
+function day(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return null;
+  const n = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / MS;
+  return iso(n) === s ? n : null;
+}
+var iso = (n) => new Date(n * MS).toISOString().slice(0, 10);
+var parts = (n) => {
+  const d2 = new Date(n * MS);
+  return { date: d2.getUTCDate(), month: d2.getUTCMonth(), year: d2.getUTCFullYear(), weekday: d2.getUTCDay() };
+};
+var short = (n) => `${parts(n).date} ${MONTHS[parts(n).month] ?? ""}`;
+function words(start2, end) {
+  const [a, b] = [day(start2), day(end)];
+  if (a === null || b === null) return `${start2} to ${end}`;
+  const k = b - a + 1;
+  return `${a === b ? short(a) : `${short(a)} to ${short(b)}`}, ${k} ${k === 1 ? "day" : "days"}`;
+}
+var covers = (b, a, z) => {
+  const [s, e] = [day(b.start), day(b.end)];
+  return s !== null && e !== null && s <= z && e >= a;
+};
+var range2 = (t) => {
+  const [f, z] = [day(t.from), day(t.to)];
+  return f === null || z === null ? null : { f, z };
+};
+var track = (t, id) => t.tracks.find((r) => r.id === id);
+var bar = (t, id) => {
+  for (const r of t.tracks) for (const b of r.bars) if (b.id === id) return [r, b];
+  return null;
+};
+function firstFree(t, r) {
+  const at3 = range2(t);
+  for (let d2 = at3?.f ?? 0; at3 && d2 <= at3.z; d2++) if (!r.bars.some((b) => covers(b, d2, d2))) return d2;
+  return null;
+}
+var span = (a, b, id) => ({ ...id, start: iso(a), end: iso(b) });
+function fits(t, g, a, b) {
+  const at3 = range2(t);
+  if (!at3 || a > b) return null;
+  if ("row" in g) {
+    const r = track(t, g.row);
+    return r && a >= at3.f && b <= at3.z && !r.bars.some((o) => covers(o, a, b)) ? span(a, b, { row: g.row }) : null;
+  }
+  const found = bar(t, g.bar);
+  const [s, e] = found ? [day(found[1].start), day(found[1].end)] : [null, null];
+  if (!found || s === null || e === null) return null;
+  const past = a !== s && a < at3.f || b !== e && b > at3.z;
+  const onto = found[0].bars.some((o) => o.id !== g.bar && o.fixed === true && covers(o, a, b));
+  return past || onto ? null : span(a, b, { id: g.bar });
+}
+function edit(t, g, from, by) {
+  const [a, b] = [day(from.start), day(from.end)];
+  if (a === null || b === null) return null;
+  if ("row" in g) return by >= 0 ? fits(t, g, a, a + by) : fits(t, g, a + by, a);
+  if (g.part === "body") return fits(t, g, a + by, b + by);
+  return g.part === "start" ? fits(t, g, Math.min(a + by, b), b) : fits(t, g, a, Math.max(b + by, a));
+}
+var same3 = (x, y) => x.id === y.id && x.row === y.row && x.start === y.start && x.end === y.end;
+var timeline = {
+  word: (t, g) => {
+    if ("row" in g) {
+      const r = track(t, g.row);
+      return t.draw != null && r && firstFree(t, r) !== null ? "draw" : null;
+    }
+    const x = bar(t, g.bar)?.[1];
+    if (!x || x.fixed === true || day(x.start) === null || day(x.end) === null) return null;
+    if (g.part === "body") return t.move != null ? "move" : null;
+    return t.stretch != null ? "stretch" : null;
+  },
+  start: (t, g) => {
+    if (!timeline.word(t, g)) return null;
+    if ("bar" in g) {
+      const x = bar(t, g.bar)?.[1];
+      return x ? { id: x.id, start: x.start, end: x.end } : null;
+    }
+    const r = track(t, g.row);
+    const d2 = r ? firstFree(t, r) : null;
+    return d2 === null ? null : { start: iso(d2), end: iso(d2) };
+  },
+  candidate: (t, g, r) => {
+    const s = timeline.start(t, g);
+    if (!s) return null;
+    return edit(t, g, "row" in g && r.from != null ? { start: r.from, end: r.from } : s, r.days);
+  },
+  nudge: (t, g, from, n) => {
+    if (n.dir === "up" || n.dir === "down") return null;
+    const by = (n.dir === "left" ? -1 : 1) * (n.big ? 7 : 1);
+    const [a, b] = [day(from.start), day(from.end)];
+    let next;
+    if ("row" in g && from.row == null) next = edit(t, g, from, Math.min(Math.abs(by) - 1, 6));
+    else if ("row" in g) next = a === null || b === null ? null : fits(t, g, a, Math.max(b + by, a));
+    else next = edit(t, g, from, by);
+    return next && !same3(next, from) ? next : null;
+  },
+  steps: (t, g) => {
+    const s = timeline.start(t, g);
+    if (!s) return [];
+    if ("row" in g) return [["Add a bar", { dir: "right" }]];
+    return STEPS2.filter(([p, , n]) => p === g.part && timeline.nudge(t, g, s, n) !== null).map(([, name, n]) => [name, n]);
+  },
+  says: (_, __, c) => words(c.start, c.end)
+};
+function lanes(bars2) {
+  const ends2 = [];
+  const of2 = /* @__PURE__ */ new Map();
+  for (const x of [...bars2].sort((p, q) => (day(p.start) ?? 0) - (day(q.start) ?? 0))) {
+    const s = day(x.start) ?? 0;
+    let i = ends2.findIndex((e) => e < s);
+    if (i < 0) i = ends2.push(0) - 1;
+    ends2[i] = day(x.end) ?? s;
+    of2.set(x.id, i);
+  }
+  return { of: of2, n: Math.max(1, ends2.length) };
+}
+var barName = (x) => `${x.label ?? "Bar"}, ${words(x.start, x.end)}${x.progress != null ? `, ${x.progress} % done` : ""}${x.fixed ? ", fixed" : ""}`;
+var slot = (c) => {
+  if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
+  const i = seriesNames.indexOf(c);
+  return i < 0 ? null : i;
+};
+var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
+
 // react/src/kinds/composer.ts
 var SAID = { sending: "sending\u2026", sent: "\u2713 sent", failed: "not sent" };
 function Pill({ b, post: post2 }) {
@@ -1618,13 +1758,14 @@ function composer({ b, hooks: hooks4 }) {
     nonce.current = void 0;
     setSt("");
   };
+  const [caret] = barSeries(b.caret);
   const row6 = h(
     "div",
     "cr",
     { key: "cr" },
     btn("+", "", void 0, void 0, { "aria-label": "attach", onClick: () => pick2.current?.click() }, !cx.file),
     h("input", "", { ref: pick2, type: "file", multiple: true, hidden: true, onChange: took }),
-    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text5, placeholder: b.placeholder ?? "", onChange: typed3, onKeyDown: key3 }),
+    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text5, placeholder: b.placeholder ?? "", onChange: typed3, onKeyDown: key3, ...caret == null ? {} : { style: { caretColor: `var(--cat-${caret})` } } }),
     go2,
     b.working && steering ? btn("steer", "", void 0, void 0, { onClick: () => void send5(true) }) : null
   );
@@ -1643,7 +1784,7 @@ import { useContext as useContext9, useRef as useRef11, useState as useState12 }
 import { fill as fill4, formColumns, lit } from "./core.js";
 
 // src/gen/words.ts
-var words = {
+var words2 = {
   was: ["was", "\u0E40\u0E14\u0E34\u0E21"],
   set: ["set \u2713 \xB7 type to replace", "\u0E15\u0E31\u0E49\u0E07\u0E44\u0E27\u0E49\u0E41\u0E25\u0E49\u0E27 \u2713 \xB7 \u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19\u0E17\u0E35\u0E48"],
   unset: ["not set", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E15\u0E31\u0E49\u0E07"],
@@ -1731,7 +1872,7 @@ var words = {
 };
 
 // react/src/fields/_view.ts
-var word = (c, key3) => words[key3]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
+var word = (c, key3) => words2[key3]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
 
 // react/src/fields/text.ts
 import { createElement as createElement5, useLayoutEffect as useLayoutEffect3, useRef as useRef6 } from "react";
@@ -2402,7 +2543,7 @@ var WIDE2 = { cls: "wide", widths: [156, 176, 140], gap: 40, gutter: 18, height:
 var PHONE = { cls: "phone", widths: [108, 100, 78], gap: 22, gutter: 12, height: 46, rowGap: 20 };
 var TOP = 34;
 var seen = /* @__PURE__ */ new Map();
-var same3 = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+var same4 = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
 var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var obj = (v) => isObj(v) ? v : {};
 var node = (b, id) => {
@@ -2533,7 +2674,7 @@ function diagrams(b) {
   if (!g.order.length) return [];
   const counts = Object.fromEntries(Object.entries(obj(b["counts"])).map(([k, v]) => [k, Number(v)]));
   const key3 = String(b["id"] ?? ""), prev = seen.get(key3);
-  const was = !prev ? {} : same3(prev.counts, counts) ? prev.was : prev.counts;
+  const was = !prev ? {} : same4(prev.counts, counts) ? prev.was : prev.counts;
   seen.set(key3, { counts, was });
   return [WIDE2, PHONE].map((m) => plan(g, b, m, counts, was));
 }
@@ -2945,7 +3086,7 @@ function marked(o, c, z) {
   art.push(...late);
   const zooms2 = b.draw && b.tools?.length === 1 && tool2 === "pin";
   const w = ref();
-  const tools = b.draw && b.tools?.length ? bar(o, { tool: tool2, groups, into, sel, pen: pen2, zoom: zooms2 ? { w, z } : null }) : null;
+  const tools = b.draw && b.tools?.length ? bar2(o, { tool: tool2, groups, into, sel, pen: pen2, zoom: zooms2 ? { w, z } : null }) : null;
   const under = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2) }) : null;
   if (b.draw && tool2 === "text" && Array.isArray(v["typing"])) top2.push(typing2(o, { at: v["typing"], pen: pen2("text") }));
   const parts2 = [tools, frame2(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top2, { w, z, cls: zooms2 ? " zoom" : "", under })];
@@ -3004,7 +3145,7 @@ function stops(o, s) {
     });
   }
 }
-function bar(o, t) {
+function bar2(o, t) {
   const { b, k, v } = o;
   const draw3 = b.draw;
   const tools = (b.tools ?? []).map((one) => {
@@ -3456,7 +3597,7 @@ import { createContext as createContext2, createElement as createElement18, useC
 import { fill as fill5, hits, said as said3 } from "./core.js";
 
 // src/core/kind/list.ts
-var STEPS2 = [
+var STEPS3 = [
   ["Move up", { dir: "up" }],
   ["Move down", { dir: "down" }],
   ["Move to top", { dir: "up", big: true }],
@@ -3487,7 +3628,7 @@ var list = {
   },
   steps: (b, g) => {
     const s = list.start(b, g);
-    return s ? STEPS2.filter(([, n]) => list.nudge(b, g, s, n) !== null) : [];
+    return s ? STEPS3.filter(([, n]) => list.nudge(b, g, s, n) !== null) : [];
   },
   says: (b, g, c) => `${row(b, g)?.title ?? g}, ${c.indexOf(g) + 1} of ${c.length}`
 };
@@ -4482,7 +4623,7 @@ function meter(tag, base, r, more, ...kids3) {
   const aria = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v), "aria-label": r.label, "aria-valuetext": r.sub ? `${v}%, ${r.sub}` : void 0 };
   return h(tag, `${base}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, { ...aria, ...more }, ...kids3);
 }
-function bar2(r) {
+function bar3(r) {
   const v = percent(r);
   const t = h("span", "pgt", null, h("b", "", { style: { "--v": v } }));
   return meter("div", "pgr", r, null, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
@@ -4496,7 +4637,7 @@ function steps2({ b, hooks: hooks4 }) {
   const at3 = b.current != null ? list4.findIndex((s) => s.id === b.current) : end;
   if (n ? at3 < 0 : !bars2.length) return createElement24(Fallen, { b });
   const title = b.title ? h("div", "sh as-section-label", null, b.title) : null;
-  if (!n) return h("div", "pg", hooks4, title, h("div", bars2.length > 1 ? "pgl rows" : "pgl", null, ...bars2.map(bar2)));
+  if (!n) return h("div", "pg", hooks4, title, h("div", bars2.length > 1 ? "pgl rows" : "pgl", null, ...bars2.map(bar3)));
   if (b.style === "dots") return h("div", "spd", hooks4, title, dots2(list4, at3));
   const cur = list4[at3];
   const tail = cur?.sub ? ` \xB7 ${cur.sub}` : "";
@@ -4658,7 +4799,7 @@ import { useContext as useContext30, useLayoutEffect as useLayoutEffect11, useRe
 // src/core/kind/section.ts
 var STEP2 = 16;
 var BIG2 = 64;
-var STEPS3 = [
+var STEPS4 = [
   ["Wider", { dir: "right" }],
   ["Narrower", { dir: "left" }]
 ];
@@ -4681,7 +4822,7 @@ var section = {
   },
   steps: (b, g) => {
     const s = section.start(b, g);
-    return s === null ? [] : STEPS3.filter(([, n]) => section.nudge(b, g, s, n) !== null);
+    return s === null ? [] : STEPS4.filter(([, n]) => section.nudge(b, g, s, n) !== null);
   },
   says: (b, g, c) => `${b.header ?? g}, ${c} px`
 };
@@ -4776,7 +4917,7 @@ function value3(v) {
 }
 
 // src/core/kind/table.ts
-var STEPS4 = [
+var STEPS5 = [
   ["Move up", { dir: "up" }],
   ["Move down", { dir: "down" }],
   ["Move to top", { dir: "up", big: true }],
@@ -4925,7 +5066,7 @@ var grid3 = {
   nudge: (b, g, from, by) => grid3.word(b, g) && typeof g === "string" && Array.isArray(from) ? nudged(b, from, g, by) : null,
   steps: (b, g) => {
     const s = grid3.start(b, g);
-    return s ? STEPS4.filter(([, n]) => grid3.nudge(b, g, s, n) !== null) : [];
+    return s ? STEPS5.filter(([, n]) => grid3.nudge(b, g, s, n) !== null) : [];
   },
   says: (b, g, ch) => {
     if (Array.isArray(ch)) return typeof g === "string" ? place2(b, g, ch) : "";
@@ -5048,7 +5189,7 @@ function sorter(v, d2) {
   };
   return h("select", "tbs", { "aria-label": "Sort", value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
 }
-function bar3(v, d2) {
+function bar4(v, d2) {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length;
   const q = h("input", "tbq", { key: "q", type: "search", placeholder: "filter", value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e) => (st.q = e.target.value, v.draw()) });
   const out2 = [];
@@ -5365,15 +5506,11 @@ function table4({ b, hooks: hooks4 }) {
   const d2 = shows(v);
   const t = h("table", "", d2.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head3(v, d2), body(v, d2), foot2(v, d2));
   const cls = ["tbl as-surface", d2.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
-  return h("div", cls, { ...hooks4, ref: box2 }, ...bar3(v, d2), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d2));
+  return h("div", cls, { ...hooks4, ref: box2 }, ...bar4(v, d2), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d2));
 }
 
 // react/src/kinds/terminal.ts
 import { useContext as useContext33, useEffect as useEffect7, useLayoutEffect as useLayoutEffect13, useRef as useRef26 } from "react";
-
-// src/gen/schemes.ts
-var termColours = ["--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "--mute", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "#000000", "#00005f", "#000087", "#0000af", "#0000d7", "#0000ff", "#005f00", "#005f5f", "#005f87", "#005faf", "#005fd7", "#005fff", "#008700", "#00875f", "#008787", "#0087af", "#0087d7", "#0087ff", "#00af00", "#00af5f", "#00af87", "#00afaf", "#00afd7", "#00afff", "#00d700", "#00d75f", "#00d787", "#00d7af", "#00d7d7", "#00d7ff", "#00ff00", "#00ff5f", "#00ff87", "#00ffaf", "#00ffd7", "#00ffff", "#5f0000", "#5f005f", "#5f0087", "#5f00af", "#5f00d7", "#5f00ff", "#5f5f00", "#5f5f5f", "#5f5f87", "#5f5faf", "#5f5fd7", "#5f5fff", "#5f8700", "#5f875f", "#5f8787", "#5f87af", "#5f87d7", "#5f87ff", "#5faf00", "#5faf5f", "#5faf87", "#5fafaf", "#5fafd7", "#5fafff", "#5fd700", "#5fd75f", "#5fd787", "#5fd7af", "#5fd7d7", "#5fd7ff", "#5fff00", "#5fff5f", "#5fff87", "#5fffaf", "#5fffd7", "#5fffff", "#870000", "#87005f", "#870087", "#8700af", "#8700d7", "#8700ff", "#875f00", "#875f5f", "#875f87", "#875faf", "#875fd7", "#875fff", "#878700", "#87875f", "#878787", "#8787af", "#8787d7", "#8787ff", "#87af00", "#87af5f", "#87af87", "#87afaf", "#87afd7", "#87afff", "#87d700", "#87d75f", "#87d787", "#87d7af", "#87d7d7", "#87d7ff", "#87ff00", "#87ff5f", "#87ff87", "#87ffaf", "#87ffd7", "#87ffff", "#af0000", "#af005f", "#af0087", "#af00af", "#af00d7", "#af00ff", "#af5f00", "#af5f5f", "#af5f87", "#af5faf", "#af5fd7", "#af5fff", "#af8700", "#af875f", "#af8787", "#af87af", "#af87d7", "#af87ff", "#afaf00", "#afaf5f", "#afaf87", "#afafaf", "#afafd7", "#afafff", "#afd700", "#afd75f", "#afd787", "#afd7af", "#afd7d7", "#afd7ff", "#afff00", "#afff5f", "#afff87", "#afffaf", "#afffd7", "#afffff", "#d70000", "#d7005f", "#d70087", "#d700af", "#d700d7", "#d700ff", "#d75f00", "#d75f5f", "#d75f87", "#d75faf", "#d75fd7", "#d75fff", "#d78700", "#d7875f", "#d78787", "#d787af", "#d787d7", "#d787ff", "#d7af00", "#d7af5f", "#d7af87", "#d7afaf", "#d7afd7", "#d7afff", "#d7d700", "#d7d75f", "#d7d787", "#d7d7af", "#d7d7d7", "#d7d7ff", "#d7ff00", "#d7ff5f", "#d7ff87", "#d7ffaf", "#d7ffd7", "#d7ffff", "#ff0000", "#ff005f", "#ff0087", "#ff00af", "#ff00d7", "#ff00ff", "#ff5f00", "#ff5f5f", "#ff5f87", "#ff5faf", "#ff5fd7", "#ff5fff", "#ff8700", "#ff875f", "#ff8787", "#ff87af", "#ff87d7", "#ff87ff", "#ffaf00", "#ffaf5f", "#ffaf87", "#ffafaf", "#ffafd7", "#ffafff", "#ffd700", "#ffd75f", "#ffd787", "#ffd7af", "#ffd7d7", "#ffd7ff", "#ffff00", "#ffff5f", "#ffff87", "#ffffaf", "#ffffd7", "#ffffff", "#080808", "#121212", "#1c1c1c", "#262626", "#303030", "#3a3a3a", "#444444", "#4e4e4e", "#585858", "#626262", "#6c6c6c", "#767676", "#808080", "#8a8a8a", "#949494", "#9e9e9e", "#a8a8a8", "#b2b2b2", "#bcbcbc", "#c6c6c6", "#d0d0d0", "#dadada", "#e4e4e4", "#eeeeee"];
-var seriesNames = ["blue", "teal", "green", "olive", "amber", "orange", "red", "rose", "purple", "indigo", "brown", "slate"];
 
 // src/core/kind/terminal.ts
 var MOST2 = 500;
@@ -5462,7 +5599,7 @@ var run2 = (r, i) => {
   return r.link ? h("a", "", { ...look, ...out(r.link) }, r.text) : h("span", "", look, r.text);
 };
 var row4 = (r, i) => h("div", "txr", { key: i }, ...r.runs.map(run2));
-var same4 = (a, b) => a?.cols === b?.cols && a?.rows === b?.rows;
+var same5 = (a, b) => a?.cols === b?.cols && a?.rows === b?.rows;
 function terminal({ b, hooks: hooks4 }) {
   const cx = useContext33(Cx);
   const view2 = useRef26(null);
@@ -5495,7 +5632,7 @@ function terminal({ b, hooks: hooks4 }) {
   };
   const refit = (from) => {
     const f = fitted();
-    if (!f || same4(f, from)) return;
+    if (!f || same5(f, from)) return;
     live3.current.sent = f;
     push({ on: "resize", ...f });
   };
@@ -5588,144 +5725,6 @@ function text4({ b, hooks: hooks4 }) {
 
 // react/src/kinds/timeline.ts
 import { useContext as useContext35, useLayoutEffect as useLayoutEffect14, useRef as useRef27, useState as useState21 } from "react";
-
-// src/core/kind/timeline.ts
-var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-var MS = 864e5;
-var STEPS5 = [
-  ["body", "One day earlier", { dir: "left" }],
-  ["body", "One day later", { dir: "right" }],
-  ["body", "One week earlier", { dir: "left", big: true }],
-  ["body", "One week later", { dir: "right", big: true }],
-  ["start", "Start one day earlier", { dir: "left" }],
-  ["start", "Start one day later", { dir: "right" }],
-  ["end", "End one day earlier", { dir: "left" }],
-  ["end", "End one day later", { dir: "right" }]
-];
-function day(s) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-  if (!m) return null;
-  const n = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / MS;
-  return iso(n) === s ? n : null;
-}
-var iso = (n) => new Date(n * MS).toISOString().slice(0, 10);
-var parts = (n) => {
-  const d2 = new Date(n * MS);
-  return { date: d2.getUTCDate(), month: d2.getUTCMonth(), year: d2.getUTCFullYear(), weekday: d2.getUTCDay() };
-};
-var short = (n) => `${parts(n).date} ${MONTHS[parts(n).month] ?? ""}`;
-function words2(start2, end) {
-  const [a, b] = [day(start2), day(end)];
-  if (a === null || b === null) return `${start2} to ${end}`;
-  const k = b - a + 1;
-  return `${a === b ? short(a) : `${short(a)} to ${short(b)}`}, ${k} ${k === 1 ? "day" : "days"}`;
-}
-var covers = (b, a, z) => {
-  const [s, e] = [day(b.start), day(b.end)];
-  return s !== null && e !== null && s <= z && e >= a;
-};
-var range2 = (t) => {
-  const [f, z] = [day(t.from), day(t.to)];
-  return f === null || z === null ? null : { f, z };
-};
-var track = (t, id) => t.tracks.find((r) => r.id === id);
-var bar4 = (t, id) => {
-  for (const r of t.tracks) for (const b of r.bars) if (b.id === id) return [r, b];
-  return null;
-};
-function firstFree(t, r) {
-  const at3 = range2(t);
-  for (let d2 = at3?.f ?? 0; at3 && d2 <= at3.z; d2++) if (!r.bars.some((b) => covers(b, d2, d2))) return d2;
-  return null;
-}
-var span = (a, b, id) => ({ ...id, start: iso(a), end: iso(b) });
-function fits(t, g, a, b) {
-  const at3 = range2(t);
-  if (!at3 || a > b) return null;
-  if ("row" in g) {
-    const r = track(t, g.row);
-    return r && a >= at3.f && b <= at3.z && !r.bars.some((o) => covers(o, a, b)) ? span(a, b, { row: g.row }) : null;
-  }
-  const found = bar4(t, g.bar);
-  const [s, e] = found ? [day(found[1].start), day(found[1].end)] : [null, null];
-  if (!found || s === null || e === null) return null;
-  const past = a !== s && a < at3.f || b !== e && b > at3.z;
-  const onto = found[0].bars.some((o) => o.id !== g.bar && o.fixed === true && covers(o, a, b));
-  return past || onto ? null : span(a, b, { id: g.bar });
-}
-function edit(t, g, from, by) {
-  const [a, b] = [day(from.start), day(from.end)];
-  if (a === null || b === null) return null;
-  if ("row" in g) return by >= 0 ? fits(t, g, a, a + by) : fits(t, g, a + by, a);
-  if (g.part === "body") return fits(t, g, a + by, b + by);
-  return g.part === "start" ? fits(t, g, Math.min(a + by, b), b) : fits(t, g, a, Math.max(b + by, a));
-}
-var same5 = (x, y) => x.id === y.id && x.row === y.row && x.start === y.start && x.end === y.end;
-var timeline = {
-  word: (t, g) => {
-    if ("row" in g) {
-      const r = track(t, g.row);
-      return t.draw != null && r && firstFree(t, r) !== null ? "draw" : null;
-    }
-    const x = bar4(t, g.bar)?.[1];
-    if (!x || x.fixed === true || day(x.start) === null || day(x.end) === null) return null;
-    if (g.part === "body") return t.move != null ? "move" : null;
-    return t.stretch != null ? "stretch" : null;
-  },
-  start: (t, g) => {
-    if (!timeline.word(t, g)) return null;
-    if ("bar" in g) {
-      const x = bar4(t, g.bar)?.[1];
-      return x ? { id: x.id, start: x.start, end: x.end } : null;
-    }
-    const r = track(t, g.row);
-    const d2 = r ? firstFree(t, r) : null;
-    return d2 === null ? null : { start: iso(d2), end: iso(d2) };
-  },
-  candidate: (t, g, r) => {
-    const s = timeline.start(t, g);
-    if (!s) return null;
-    return edit(t, g, "row" in g && r.from != null ? { start: r.from, end: r.from } : s, r.days);
-  },
-  nudge: (t, g, from, n) => {
-    if (n.dir === "up" || n.dir === "down") return null;
-    const by = (n.dir === "left" ? -1 : 1) * (n.big ? 7 : 1);
-    const [a, b] = [day(from.start), day(from.end)];
-    let next;
-    if ("row" in g && from.row == null) next = edit(t, g, from, Math.min(Math.abs(by) - 1, 6));
-    else if ("row" in g) next = a === null || b === null ? null : fits(t, g, a, Math.max(b + by, a));
-    else next = edit(t, g, from, by);
-    return next && !same5(next, from) ? next : null;
-  },
-  steps: (t, g) => {
-    const s = timeline.start(t, g);
-    if (!s) return [];
-    if ("row" in g) return [["Add a bar", { dir: "right" }]];
-    return STEPS5.filter(([p, , n]) => p === g.part && timeline.nudge(t, g, s, n) !== null).map(([, name, n]) => [name, n]);
-  },
-  says: (_, __, c) => words2(c.start, c.end)
-};
-function lanes(bars2) {
-  const ends2 = [];
-  const of2 = /* @__PURE__ */ new Map();
-  for (const x of [...bars2].sort((p, q) => (day(p.start) ?? 0) - (day(q.start) ?? 0))) {
-    const s = day(x.start) ?? 0;
-    let i = ends2.findIndex((e) => e < s);
-    if (i < 0) i = ends2.push(0) - 1;
-    ends2[i] = day(x.end) ?? s;
-    of2.set(x.id, i);
-  }
-  return { of: of2, n: Math.max(1, ends2.length) };
-}
-var barName = (x) => `${x.label ?? "Bar"}, ${words2(x.start, x.end)}${x.progress != null ? `, ${x.progress} % done` : ""}${x.fixed ? ", fixed" : ""}`;
-var slot = (c) => {
-  if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
-  const i = seriesNames.indexOf(c);
-  return i < 0 ? null : i;
-};
-var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
-
-// react/src/kinds/timeline.ts
 var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var STEPS6 = [48, 32, 24, 16, 8, 4];
 var WD = "SMTWTFS";
@@ -5798,7 +5797,7 @@ function bar5(b, x, y, gap, ax, wires) {
       const show = (span2) => {
         const [a, z] = span2 ? [day(span2.start) ?? s, day(span2.end) ?? e] : [s, e];
         const px2 = ax.lane() / ax.n;
-        const text5 = span2 ? words2(span2.start, span2.end) : g.dataset["phase"] === "dragging" ? "no drop here" : "";
+        const text5 = span2 ? words(span2.start, span2.end) : g.dataset["phase"] === "dragging" ? "no drop here" : "";
         if (part3 !== "body") return shown6(gh, tg, home, span2 ? clip(a, z, ax) : null, px2, text5);
         we.style.transform = span2 ? `translate(${(a - s) * px2}px, -3px)` : "";
         shown6(gh, tg, home, null, px2, text5);
@@ -5830,7 +5829,7 @@ function draw2(b, r, ax, gesture, wires) {
     const grab = { row: r.id };
     const show = (span2) => {
       const to = span2 ? clip(day(span2.start) ?? ax.f, day(span2.end) ?? ax.f, ax) : null;
-      shown6(gh, tg, home, to, ax.lane() / ax.n, span2 ? words2(span2.start, span2.end) : "");
+      shown6(gh, tg, home, to, ax.lane() / ax.n, span2 ? words(span2.start, span2.end) : "");
     };
     const n = lane2.children.length;
     gestured(ht, c, { block: b, gesture, rules: timeline, grab, item: `row:${r.id}`, reach: (dx) => ({ days: Math.round(dx / (ax.lane() / ax.n)), from }), show });

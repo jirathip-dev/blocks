@@ -710,6 +710,7 @@ public struct Composer: Codable, Equatable, Sendable {
     public var action: String
     public var acts: [String: String]?
     public var add: Act?
+    public var caret: SeriesColour?
     public var chips: [ComposerChip]?
     public var id: String?
     public var label: String?
@@ -720,10 +721,11 @@ public struct Composer: Codable, Equatable, Sendable {
     public var values: [String: JSONValue]?
     public var working: Working?
 
-    public init(action: String, acts: [String: String]? = nil, add: Act? = nil, chips: [ComposerChip]? = nil, id: String? = nil, label: String? = nil, look: ComposerLook? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
+    public init(action: String, acts: [String: String]? = nil, add: Act? = nil, caret: SeriesColour? = nil, chips: [ComposerChip]? = nil, id: String? = nil, label: String? = nil, look: ComposerLook? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
         self.action = action
         self.acts = acts
         self.add = add
+        self.caret = caret
         self.chips = chips
         self.id = id
         self.label = label

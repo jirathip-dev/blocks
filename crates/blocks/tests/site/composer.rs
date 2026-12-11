@@ -56,3 +56,22 @@ fn a_working_pill_draws_the_working_line_and_its_stop_above_the_chips_and_the_pi
     );
     assert!(html.contains(r#"data-action="stop""#), "{html}");
 }
+
+#[test]
+fn a_caret_tints_the_field_with_its_series_colour_by_name_or_index_and_none_keeps_the_themes() {
+    assert!(
+        drawn("composer-pill-caret").contains(r#"placeholder="Message" form="b-f1" style="caret-color:var(--cat-1)">"#)
+    );
+    let mut b: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(format!(
+            "{}/../../fixtures/blocks/composer-pill-caret.json",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap(),
+    )
+    .unwrap();
+    b["caret"] = 19.into();
+    let html = site::fragment(&Built::new(b), "/act");
+    assert!(html.contains("caret-color:var(--cat-7)"), "{html}");
+    assert!(!drawn("composer-pill").contains("caret-color"));
+}

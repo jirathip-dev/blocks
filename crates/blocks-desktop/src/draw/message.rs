@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use blocks::{Activity, Attachment, Message, Role};
 use egui::accesskit;
-use egui::emath::Numeric;
+use egui::emath::{Numeric, TSTransform};
 use egui::{
     vec2, Align, Align2, Button, CornerRadius, Frame, Label, Layout, Margin, RichText, Sense, Stroke, TextStyle,
     TextWrapMode, Ui,
@@ -16,12 +16,39 @@ use crate::picture::{Crop, Fit, Frame as PictureFrame, Have, Size};
 use crate::text::{clock, unix};
 
 const ENTER: f64 = 0.16;
+const RISE: f32 = 8.0;
 const SETTLED: f64 = 1.0;
 const SLOW: f64 = 10.0;
 
 pub(super) const DRAW: Option<Draw<Message>> = Some(draw);
 
 fn draw(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let k = arrived(b, ui, cx);
+    if k >= 1.0 {
+        return said(b, ui, cx);
+    }
+    let rise = if cx.look.still { 0.0 } else { RISE * (1.0 - k) };
+    ui.scope(|ui| {
+        ui.multiply_opacity(k);
+        ui.with_visual_transform(TSTransform::from_translation(vec2(0.0, rise)), |ui| said(b, ui, cx));
+    });
+    ui.ctx().request_repaint();
+}
+
+fn arrived(b: &Message, ui: &Ui, cx: &Cx<'_>) -> f32 {
+    let Some(id) = b.id.as_deref().filter(|m| cx.fresh.contains(*m)) else {
+        return 1.0;
+    };
+    let took = ENTER * cx.look.style.as_ref().map_or(1.0, |s| f64::from(s.motion));
+    if took <= 0.0 {
+        return 1.0;
+    }
+    let t = ui.input(|i| i.time);
+    let at = ui.data_mut(|d| *d.get_temp_mut_or(ui.scope_id().with(("message-in", id)), t));
+    f32::from_f64(((t - at) / took).clamp(0.0, 1.0))
+}
+
+fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.role == Role::System {
         ui.separator();
         ui.visuals_mut().override_text_color = Some(cx.look.mute(ui));

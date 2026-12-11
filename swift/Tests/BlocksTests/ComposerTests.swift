@@ -44,4 +44,16 @@ final class ComposerTests: XCTestCase {
         XCTAssertEqual([moving.shrunk, moving.seed], [0.6, 0.4])
         XCTAssertEqual([still.shrunk, still.seed], [1, 1])
     }
+
+    func testACaretTakesItsThreadsSeriesColourInEachPaletteAndNoneKeepsTheTheme() {
+        let teal = Composer(action: "say", caret: .seriesHue(.teal)).caret
+        let rose = Composer(action: "say", caret: .int(19)).caret
+        XCTAssertNil(Composer(action: "say").caret)
+        for p in [Palette.defaultLight, Palette.defaultDark] {
+            XCTAssertEqual(teal.flatMap(p.series), p.series(1))
+            XCTAssertEqual(rose.flatMap(p.series), p.series(7))
+            XCTAssertNotEqual(teal.flatMap(p.series), rose.flatMap(p.series))
+        }
+        XCTAssertNotEqual(teal.flatMap(Palette.defaultLight.series), teal.flatMap(Palette.defaultDark.series))
+    }
 }

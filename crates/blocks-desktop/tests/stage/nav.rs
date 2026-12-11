@@ -98,6 +98,24 @@ fn a_named_icon_is_drawn_as_line_strokes_in_its_rows_text_colour_and_an_unknown_
 }
 
 #[test]
+fn mic_phone_and_send_are_drawn_as_line_strokes_not_their_words() {
+    let side = serde_json::json!({"type": "nav", "id": "n", "label": "main", "groups": [{"links": [
+        {"label": "Dictate", "href": "#mic", "icon": "mic"},
+        {"label": "Call", "href": "#call", "icon": "phone"},
+        {"label": "Send", "href": "#send", "icon": "send"}
+    ]}]});
+    let shapes = painted(side);
+    let words = ["mic", "phone", "send"];
+    assert!(!shapes
+        .iter()
+        .any(|s| matches!(s, egui::Shape::Text(t) if words.contains(&t.galley.text()))));
+    let handset = shapes
+        .iter()
+        .any(|s| matches!(s, egui::Shape::Path(p) if p.closed && p.points.len() == 14));
+    assert!(handset, "the phone's outline");
+}
+
+#[test]
 fn a_bar_link_draws_its_named_icon_in_the_links_colour() {
     let bar = serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "groups": [{"links": [
         {"label": "Docs", "href": "/docs", "icon": "search", "current": true},

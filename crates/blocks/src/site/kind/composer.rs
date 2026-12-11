@@ -1,4 +1,7 @@
+use serde::Deserialize;
 use serde_json::Value;
+
+use crate::kind::SeriesColour;
 
 use crate::site::menu::{menu, On};
 use crate::site::write::{fields, get, list, one, shown, Go, W};
@@ -103,7 +106,15 @@ fn pill(w: &mut W<'_>, b: &Value, f: &str, act: &dyn Fn(&str) -> String) {
 
 fn field(w: &mut W<'_>, b: &Value, f: &str, typed: &str) {
     let hint = shown(b.get("placeholder"));
-    let at = [("name", "text"), ("rows", "1"), ("placeholder", &hint), ("form", f)];
+    let caret = b
+        .get("caret")
+        .and_then(|c| SeriesColour::deserialize(c).ok())
+        .and_then(|c| c.index())
+        .map(|k| format!("caret-color:var(--cat-{k})"));
+    let mut at = vec![("name", "text"), ("rows", "1"), ("placeholder", hint.as_str()), ("form", f)];
+    if let Some(c) = &caret {
+        at.push(("style", c));
+    }
     w.open("textarea", "", &at);
     w.text(typed);
     w.close("textarea");

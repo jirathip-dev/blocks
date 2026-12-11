@@ -298,3 +298,16 @@ for (const adapter of ["html", "react"]) {
     }
   });
 }
+
+test("mic, phone and send draw as built-in line icons, not their words", async () => {
+  const links = [
+    { label: "Dictate", href: "#mic", icon: "mic" },
+    { label: "Call", href: "#call", icon: "phone" },
+    { label: "Send", href: "#send", icon: "send" },
+  ];
+  const screen = { ...SCREEN, blocks: [{ type: "sidebar", id: "side", label: "main", groups: [{ links }] }, SCREEN.blocks[1]] };
+  const page = await open(1440, "html", screen);
+  const drawn = await Promise.all(links.map(({ label }) => page.locator(".sdp").getByRole("link", { name: label, exact: true }).locator(".sdi").evaluate((e) => [e.tagName, e.querySelectorAll("polyline,polygon,rect,circle").length > 0, e.textContent])));
+  deepStrictEqual(drawn, [["svg", true, ""], ["svg", true, ""], ["svg", true, ""]]);
+  await page.close();
+});

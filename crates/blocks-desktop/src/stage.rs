@@ -9,7 +9,7 @@ use serde_json::Value;
 
 use crate::act::{Did, Event};
 use crate::art::{Art, Plain};
-use crate::cx::{Cx, Ground, Local};
+use crate::cx::{ids, Arrivals, Cx, Ground, Local};
 use crate::draw::kinds;
 use crate::drawn::{Drawn, Rec};
 use crate::island::{Clash, Extensions, Island, Live, Out, Styled};
@@ -115,11 +115,7 @@ pub struct Stage {
     drawn: Option<Drawn>,
     islands: Live,
     loading: usize,
-}
-
-fn ids(n: &Node, out: &mut std::collections::BTreeSet<String>) {
-    out.extend(n.id.clone());
-    n.children.iter().for_each(|c| ids(c, out));
+    arrivals: Arrivals,
 }
 
 fn local(built: &Built, state: &State) -> Local {
@@ -154,6 +150,7 @@ impl Stage {
             return;
         };
         let built = Built::new(serde_json::to_value(b).unwrap_or_default());
+        self.arrivals.saw(built.value(), self.held.is_none());
         for (k, v) in start(&built) {
             self.state.entry(k).or_insert(v);
         }
@@ -185,6 +182,7 @@ impl Stage {
             pictures: kit.pictures.as_ref(),
             local: &h.local,
             now: unix_now,
+            fresh: &self.arrivals.fresh,
         };
         let mut cx = Cx::new(ground, &mut rec, std::slice::from_ref(&h.plan));
         Frame::new().inner_margin(kit.look.margin()).show(ui, |ui| {

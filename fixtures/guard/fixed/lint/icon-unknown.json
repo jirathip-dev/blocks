@@ -20,6 +20,21 @@
               "label": "Settings",
               "href": "#settings",
               "icon": "gear"
+            },
+            {
+              "label": "Dictate",
+              "href": "#dictate",
+              "icon": "mic"
+            },
+            {
+              "label": "Call",
+              "href": "#call",
+              "icon": "phone"
+            },
+            {
+              "label": "Send",
+              "href": "#send",
+              "icon": "send"
             }
           ]
         }

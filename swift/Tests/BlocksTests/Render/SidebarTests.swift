@@ -72,6 +72,10 @@ extension RenderTests {
         }
         let entry = { (icon: String) in Entry(NavLink(href: "#a", icon: icon, label: "A")).symbol }
         XCTAssertEqual(entry("gear"), "gearshape", "a built-in name draws its SF Symbol")
+        for (name, symbol) in [("mic", "mic"), ("phone", "phone"), ("send", "arrow.up")] {
+            XCTAssertEqual(entry(name), symbol, "\(name) draws its SF Symbol")
+            XCTAssertNotNil(NSImage(systemSymbolName: symbol, accessibilityDescription: nil), "\(symbol) is an SF Symbol")
+        }
         XCTAssertNil(entry("gears"), "an unknown name keeps its glyph")
         XCTAssertNil(entry("⚙"), "a glyph stays a glyph")
         XCTAssertNotEqual(try rail(links("gear", false), lead), try rail(links("gears", false), lead), "an unknown name draws as its text, not the icon")

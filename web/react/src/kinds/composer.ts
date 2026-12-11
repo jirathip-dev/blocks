@@ -1,6 +1,7 @@
 import { createElement, type KeyboardEvent, type MouseEvent, type ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type Composer, type FileRow, nonce as mint, type Queued, send as upload } from "../../../src/core/index.ts";
 import { clock, secs } from "../../../src/core/clock.ts";
+import { barSeries } from "../../../src/core/kind/timeline.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { btn, figure, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -141,13 +142,14 @@ export function composer({ b, hooks }: V<Composer>) {
     nonce.current = undefined;
     setSt("");
   };
+  const [caret] = barSeries(b.caret);
   const row = h(
     "div",
     "cr",
     { key: "cr" },
     btn("+", "", undefined, undefined, { "aria-label": "attach", onClick: () => pick.current?.click() }, !cx.file),
     h("input", "", { ref: pick, type: "file", multiple: true, hidden: true, onChange: took }),
-    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text, placeholder: b.placeholder ?? "", onChange: typed, onKeyDown: key }),
+    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text, placeholder: b.placeholder ?? "", onChange: typed, onKeyDown: key, ...(caret == null ? {} : { style: { caretColor: `var(--cat-${caret})` } }) }),
     go,
     b.working && steering ? btn("steer", "", undefined, undefined, { onClick: () => void send(true) }) : null,
   );

@@ -1688,6 +1688,21 @@ Correct:
               "href": "#settings",
               "icon": "gear",
               "label": "Settings"
+            },
+            {
+              "href": "#dictate",
+              "icon": "mic",
+              "label": "Dictate"
+            },
+            {
+              "href": "#call",
+              "icon": "phone",
+              "label": "Call"
+            },
+            {
+              "href": "#send",
+              "icon": "send",
+              "label": "Send"
             }
           ]
         }
