@@ -1257,6 +1257,30 @@
       "type": "choice"
     },
     {
+      "action": "pick",
+      "fallback": {
+        "title": "Which issue next?"
+      },
+      "id": "picked",
+      "options": [
+        {
+          "label": "#1268",
+          "value": "1268"
+        },
+        {
+          "label": "#1270",
+          "value": "1270"
+        }
+      ],
+      "question": "Which issue next?",
+      "selected": "1268",
+      "settled": {
+        "reopen": "change",
+        "text": "You picked #1268"
+      },
+      "type": "choice"
+    },
+    {
       "action": "filter",
       "fallback": {
         "title": "effort"
@@ -1413,6 +1437,22 @@
       "type": "secret"
     },
     {
+      "action": "save-token",
+      "fallback": {
+        "title": "Linear key"
+      },
+      "id": "linear",
+      "label": "Linear key",
+      "name": "linear",
+      "set": true,
+      "settled": {
+        "reopen": "manage",
+        "text": "Linear connected",
+        "tone": "ok"
+      },
+      "type": "secret"
+    },
+    {
       "action": "approve",
       "command": "cargo test",
       "dir": "crates",
@@ -1420,6 +1460,22 @@
         "title": "cargo test"
       },
       "id": "run",
+      "sha": "4f2a9c1",
+      "type": "run"
+    },
+    {
+      "action": "approve",
+      "command": "cargo test",
+      "dir": "crates",
+      "fallback": {
+        "title": "cargo test"
+      },
+      "id": "ran",
+      "settled": {
+        "reopen": "show output",
+        "text": "ran, exit 0",
+        "tone": "ok"
+      },
       "sha": "4f2a9c1",
       "type": "run"
     },
@@ -2176,6 +2232,7 @@
       "actions": [
         {
           "action": "start",
+          "haptic": "light",
           "label": "Start"
         }
       ],
@@ -3845,6 +3902,7 @@
       "fallback": {
         "title": "Archived 3 orders"
       },
+      "haptic": "success",
       "id": "archived",
       "title": "Archived 3 orders",
       "tone": "ok",
@@ -4430,6 +4488,45 @@
       },
       "id": "tool-edit",
       "name": "Edit",
+      "state": "done",
+      "summary": "src/run.rs",
+      "type": "tool"
+    },
+    {
+      "blocks": [
+        {
+          "added": 1,
+          "fallback": {
+            "title": "src/run.rs"
+          },
+          "file": "src/run.rs",
+          "hunks": [
+            {
+              "at": "@@ -1 +1 @@",
+              "lines": [
+                "-fn main() {}",
+                "+fn main() { warm(); }"
+              ],
+              "new": 1,
+              "old": 1
+            }
+          ],
+          "id": "edited-diff",
+          "removed": 1,
+          "type": "diff"
+        }
+      ],
+      "body": "The file has been updated.",
+      "fallback": {
+        "title": "Edit"
+      },
+      "id": "edited",
+      "name": "Edit",
+      "settled": {
+        "reopen": "show diff",
+        "text": "edited src/run.rs",
+        "tone": "ok"
+      },
       "state": "done",
       "summary": "src/run.rs",
       "type": "tool"

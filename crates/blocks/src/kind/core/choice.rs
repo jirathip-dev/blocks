@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Block, ChoiceDefault, ChoiceOption, Fields, Fit, Other, Tap};
+use crate::kind::{Block, ChoiceDefault, ChoiceOption, Fields, Fit, Other, Settled, Tap};
 
 listed! { 6: Choice(Choice) = "choice" }
 
@@ -39,6 +39,7 @@ kind! {
         other: Option<Other>,
         default: Option<ChoiceDefault>,
         values: Option<Fields>,
+        settled: Option<Settled>,
     }
 }
 
@@ -90,6 +91,11 @@ pub(super) fn sample() -> Vec<Block> {
         url: Some(u.into()),
         ..Tap::default()
     };
+    let picked = |v: &str| ChoiceOption {
+        value: v.into(),
+        label: format!("#{v}"),
+        ..ChoiceOption::default()
+    };
     let apps = vec![
         app("mail", "Mail", url("https://mail.example.com")),
         app("files", "Files", url("https://files.example.com")),
@@ -108,6 +114,14 @@ pub(super) fn sample() -> Vec<Block> {
                 .selected("dark"),
         )),
         Block::Choice(Box::new(Choice::new(apps).action("open-app").id("apps").question("Apps"))),
+        Block::Choice(Box::new(
+            Choice::new(vec![picked("1268"), picked("1270")])
+                .action("pick")
+                .id("picked")
+                .question("Which issue next?")
+                .selected("1268")
+                .settled(Settled { text: "You picked #1268".into(), reopen: Some("change".into()), ..Settled::default() }),
+        )),
     ]
     .into_iter()
     .chain(chips())

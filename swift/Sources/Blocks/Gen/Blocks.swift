@@ -37,6 +37,7 @@ public struct Act: Codable, Equatable, Sendable {
     public var action: String?
     public var confirm: Confirm?
     public var enabled: Expr?
+    public var haptic: Haptic?
     public var icon: String?
     public var label: String
     public var menu: [Act]?
@@ -44,10 +45,11 @@ public struct Act: Codable, Equatable, Sendable {
     public var tone: Tone?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, icon: String? = nil, label: String, menu: [Act]? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, haptic: Haptic? = nil, icon: String? = nil, label: String, menu: [Act]? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
+        self.haptic = haptic
         self.icon = icon
         self.label = label
         self.menu = menu
@@ -602,10 +604,11 @@ public struct Choice: Codable, Equatable, Sendable {
     public var question: String?
     public var recommended: String?
     public var selected: Picked?
+    public var settled: Settled?
     public var show: Expr?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, settled: Settled? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.`default` = `default`
         self.id = id
@@ -616,6 +619,7 @@ public struct Choice: Codable, Equatable, Sendable {
         self.question = question
         self.recommended = recommended
         self.selected = selected
+        self.settled = settled
         self.show = show
         self.values = values
     }
@@ -1405,6 +1409,16 @@ public struct Handler: RawRepresentable, Hashable, Codable, Equatable, Sendable 
     public static let fails = Self(rawValue: "fails")
     public static let waits = Self(rawValue: "waits")
     public static let all: [Self] = [.answers, .fails, .waits]
+}
+
+public struct Haptic: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let light = Self(rawValue: "light")
+    public static let success = Self(rawValue: "success")
+    public static let warning = Self(rawValue: "warning")
+    public static let heavy = Self(rawValue: "heavy")
+    public static let all: [Self] = [.light, .success, .warning, .heavy]
 }
 
 public struct Have: Codable, Equatable, Sendable {
@@ -3117,16 +3131,18 @@ public struct Run: Codable, Equatable, Sendable {
     public var command: String
     public var dir: String?
     public var id: String?
+    public var settled: Settled?
     public var sha: String
     public var show: Expr?
     public var touches: String?
     public var until: String?
 
-    public init(action: String, command: String, dir: String? = nil, id: String? = nil, sha: String, show: Expr? = nil, touches: String? = nil, until: String? = nil) {
+    public init(action: String, command: String, dir: String? = nil, id: String? = nil, settled: Settled? = nil, sha: String, show: Expr? = nil, touches: String? = nil, until: String? = nil) {
         self.action = action
         self.command = command
         self.dir = dir
         self.id = id
+        self.settled = settled
         self.sha = sha
         self.show = show
         self.touches = touches
@@ -3317,16 +3333,18 @@ public struct Secret: Codable, Equatable, Sendable {
     public var name: String
     public var placeholder: String?
     public var set: Bool?
+    public var settled: Settled?
     public var show: Expr?
     public var values: [String: JSONValue]?
 
-    public init(action: String, id: String? = nil, label: String? = nil, name: String, placeholder: String? = nil, set: Bool? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String, id: String? = nil, label: String? = nil, name: String, placeholder: String? = nil, set: Bool? = nil, settled: Settled? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.id = id
         self.label = label
         self.name = name
         self.placeholder = placeholder
         self.set = set
+        self.settled = settled
         self.show = show
         self.values = values
     }
@@ -3499,6 +3517,18 @@ public struct SetState: Codable, Equatable, Sendable {
     public init(key: String, to: Expr) {
         self.key = key
         self.to = to
+    }
+}
+
+public struct Settled: Codable, Equatable, Sendable {
+    public var reopen: String?
+    public var text: String
+    public var tone: Tone?
+
+    public init(reopen: String? = nil, text: String, tone: Tone? = nil) {
+        self.reopen = reopen
+        self.text = text
+        self.tone = tone
     }
 }
 
@@ -4427,14 +4457,16 @@ public struct Timings: Codable, Equatable, Sendable {
 
 public struct Toast: Codable, Equatable, Sendable {
     public var fallback: Fallback?
+    public var haptic: Haptic?
     public var id: String?
     public var show: Expr?
     public var title: String
     public var tone: Tone?
     public var undo: Undo?
 
-    public init(fallback: Fallback? = nil, id: String? = nil, show: Expr? = nil, title: String, tone: Tone? = nil, undo: Undo? = nil) {
+    public init(fallback: Fallback? = nil, haptic: Haptic? = nil, id: String? = nil, show: Expr? = nil, title: String, tone: Tone? = nil, undo: Undo? = nil) {
         self.fallback = fallback
+        self.haptic = haptic
         self.id = id
         self.show = show
         self.title = title
@@ -4517,15 +4549,17 @@ public struct Tool: Codable, Equatable, Sendable {
     public var body: String?
     public var id: String?
     public var name: String
+    public var settled: Settled?
     public var show: Expr?
     public var state: ToolState
     public var summary: String?
 
-    public init(blocks: [Block]? = nil, body: String? = nil, id: String? = nil, name: String, show: Expr? = nil, state: ToolState, summary: String? = nil) {
+    public init(blocks: [Block]? = nil, body: String? = nil, id: String? = nil, name: String, settled: Settled? = nil, show: Expr? = nil, state: ToolState, summary: String? = nil) {
         self.blocks = blocks
         self.body = body
         self.id = id
         self.name = name
+        self.settled = settled
         self.show = show
         self.state = state
         self.summary = summary

@@ -1,6 +1,7 @@
 import type { Run } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, esc } from "../dom.ts";
+import { settled } from "../settled.ts";
 
 export function run(b: Run, c: Ctx): HTMLElement {
   const s = el("div", "run as-surface", `<pre class=cmd>${esc(b.command)}</pre><p class=m>${[b.dir, b.touches, b.sha && `sha ${b.sha}`].filter(Boolean).map(esc).join(" · ")}</p>`);
@@ -11,5 +12,5 @@ export function run(b: Run, c: Ctx): HTMLElement {
     bar.append(x);
   }
   s.append(bar);
-  return s;
+  return settled(s, b.settled, c, b.id);
 }

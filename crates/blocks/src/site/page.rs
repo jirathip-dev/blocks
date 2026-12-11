@@ -1,7 +1,7 @@
 use serde::Serialize;
 use serde_json::{Map, Value};
 
-use super::kind::block;
+use super::kind::{block, viewers};
 use super::write::{esc, W};
 use crate::theme::{css, PerMode, Scheme, Style};
 use crate::Built;
@@ -54,6 +54,7 @@ pub fn page(screen: &Built, site: &Site<'_>) -> String {
     let mut w = W::new(screen.value(), site.action);
     w.thai = h.lang.starts_with("th");
     block(&mut w, screen.value());
+    viewers(&mut w);
     let mut out = format!(
         "<!doctype html><html lang=\"{}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>{}</title>",
         esc(h.lang),
@@ -159,5 +160,6 @@ fn style(site: &Site<'_>) -> String {
 pub fn fragment(b: &Built, action: &str) -> String {
     let mut w = W::new(b.value(), action);
     block(&mut w, b.value());
+    viewers(&mut w);
     w.out + &w.forms
 }

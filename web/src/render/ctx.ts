@@ -4,7 +4,7 @@ import type { Held } from "../gesture.ts";
 import type { Locale } from "../gen/types.ts";
 import type { Theme } from "../theme.ts";
 
-export type Post = { action: unknown; block?: unknown; values?: unknown; confirm?: unknown };
+export type Post = { action: unknown; block?: unknown; values?: unknown; confirm?: unknown; haptic?: unknown };
 export type Store = { get(key: string): string | null; put(key: string, value: string | null): void };
 export type Renderer = (b: Blk, c: Ctx) => HTMLElement | null;
 export type Ctx = {

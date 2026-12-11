@@ -58,6 +58,24 @@ impl Run {
         found.unwrap_or_else(|| panic!("no node {name}"))
     }
 
+    pub(crate) fn has(&self, name: &str) -> bool {
+        let said = |n: &&Node| n.value() == Some(name) || n.label() == Some(name);
+        self.tree
+            .as_ref()
+            .unwrap()
+            .nodes
+            .iter()
+            .map(|(_, n)| n)
+            .any(|n| said(&n))
+    }
+
+    pub(crate) fn dialog(&self) -> Option<&str> {
+        let nodes = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
+        nodes
+            .filter(|n| n.role() == egui::accesskit::Role::Dialog)
+            .find_map(|n| n.label())
+    }
+
     pub(crate) fn click(&mut self, at: Rect) -> Vec<Event> {
         let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
         let pos = egui::pos2(mid(at.x0, at.x1), mid(at.y0, at.y1));

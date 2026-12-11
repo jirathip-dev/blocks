@@ -10,6 +10,10 @@ internal struct ToolBlock: View {
     private var open: Bool { folds.open.contains(key) }
 
     internal var body: some View {
+        SettledBlock(settled: block.settled) { full }
+    }
+
+    @ViewBuilder private var full: some View {
         let palette = look.palette
         let failed = block.state == .failed
         VStack(alignment: .leading, spacing: 0) {

@@ -189,6 +189,7 @@ impl Stage {
             kit.look.dress(ui);
             cx.block(ui, &h.block);
         });
+        cx.full(ui);
         let tree = cx.done().into_iter().next();
         self.islands = std::mem::take(&mut rec.islands);
         let (drawn, did) = rec.done(tree.unwrap_or_else(|| h.plan.clone()));

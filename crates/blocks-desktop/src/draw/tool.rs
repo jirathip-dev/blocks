@@ -14,6 +14,10 @@ const LINES: f32 = 12.0;
 const NAME_SHARE: f32 = 0.4;
 
 fn draw(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    super::settle::or(ui, cx, b.settled.as_ref(), b.id.as_deref(), |ui, cx| full(b, ui, cx));
+}
+
+fn full(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let key =
         b.id.as_deref()

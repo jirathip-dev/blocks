@@ -14,6 +14,7 @@ The Rust type `Secret`; in TS, `secret(fields: Secret)` from `web/src/gen/builde
 | `name` | `string` | required |
 | `placeholder` | `string` | optional |
 | `set` | `boolean` | optional |
+| `settled` | `Settled` | optional |
 | `show` | `Expr` | optional |
 | `values` | `Record<string, unknown>` | optional |
 

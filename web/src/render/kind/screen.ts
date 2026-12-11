@@ -1,6 +1,6 @@
 import { columns } from "../../core/tree.ts";
 import type { Act, Screen } from "../../gen/types.ts";
-import { offable, sends, urlOf } from "../act.ts";
+import { haptic, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
@@ -16,7 +16,7 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   const head = el("p", "tabh");
   const button = (a: Act, cls: string) => {
     const x = btn(a.label, cls, urlOf(a.tap), sends(a.tap, a.action));
-    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, values: a.values, confirm: a.confirm }, x));
+    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
     return offable(x, a);
   };
   if (b.back) head.append(button({ label: `‹ ${b.back}`, action: "back" }, "b-back"));

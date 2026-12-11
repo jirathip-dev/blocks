@@ -1,5 +1,5 @@
-import { createElement, type ReactNode, useContext, useState } from "react";
-import { type Toast, toneGlyph } from "../../../src/core/index.ts";
+import { createElement, type ReactNode, useContext, useEffect, useState } from "react";
+import { haptic, type Toast, toneGlyph } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { Fallen } from "../block.ts";
 import { btn, type V } from "../draw.ts";
@@ -16,6 +16,7 @@ export function toast({ b, hooks }: V<Toast>) {
   const cx = useContext(Cx);
   const [busy, setBusy] = useState(false);
   const [gone, setGone] = useState(false);
+  useEffect(() => haptic(b.haptic), [b.id]);
   if (gone) return null;
   if (!b.title) return createElement(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
   const u = b.undo;

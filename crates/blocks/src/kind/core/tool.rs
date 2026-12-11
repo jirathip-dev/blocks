@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Block, Diff};
+use crate::kind::{Block, Diff, Settled, Tone};
 
 listed! { 36: Tool(Tool) = "tool" }
 
@@ -15,6 +15,7 @@ kind! {
         summary: Option<String>,
         body: Option<String>,
         blocks: Option<Vec<Block>>,
+        settled: Option<Settled>,
     }
 }
 
@@ -31,7 +32,15 @@ pub(super) fn sample() -> Vec<Block> {
                 .id("tool-edit")
                 .summary("src/run.rs")
                 .body("The file has been updated.")
-                .blocks(vec![Block::Diff(Box::new(diff))]),
+                .blocks(vec![Block::Diff(Box::new(diff.clone()))]),
+        )),
+        Block::Tool(Box::new(
+            Tool::new("Edit", ToolState::Done)
+                .id("edited")
+                .summary("src/run.rs")
+                .body("The file has been updated.")
+                .blocks(vec![Block::Diff(Box::new(diff.id("edited-diff")))])
+                .settled(Settled { text: "edited src/run.rs".into(), tone: Some(Tone::Ok), reopen: Some("show diff".into()) }),
         )),
     ]
 }

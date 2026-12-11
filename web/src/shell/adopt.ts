@@ -13,6 +13,7 @@ import { looks, type Worn, wearer } from "./look.ts";
 import { sheet } from "./sheet.ts";
 import { local } from "./store.ts";
 import { decode } from "../core/code.ts";
+import { haptic } from "../core/haptic.ts";
 import { toasts } from "../toasts.ts";
 
 const drawn = (b: Blk): [string, string][] =>
@@ -67,6 +68,12 @@ function worn(sheet: unknown, store: Store, wear: (name: string | null, keep?: S
   return true;
 }
 
+function landed(j: Answer, take: (ops: Op[]) => void) {
+  haptic(j.toast?.haptic);
+  if (j.ops?.length) take(j.ops);
+  if (j.open && linkable(j.open)) location.assign(j.open);
+}
+
 /// Takes over a page `site` wrote without redrawing it: its forms post in place and the stream patches it; false: it stays static.
 export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = {}): boolean {
   const data = document.getElementById("blocks-screen");
@@ -100,11 +107,9 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   });
   const act = async (a: Post): Promise<boolean> => {
     if (isBlk(a.confirm) && !confirm(String(a.confirm["title"] ?? ""))) return false;
-    const body = posted(screen, a);
-    const r = await fetch(data.dataset["action"] ?? "", { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => undefined);
-    const j: Answer = (await r?.json().catch(() => undefined)) ?? {};
-    if (j.ops?.length) take(j.ops);
-    if (j.open && linkable(j.open)) location.assign(j.open);
+    haptic(a.haptic);
+    const r = await fetch(data.dataset["action"] ?? "", { method: "POST", headers: { "content-type": "application/json" }, body: posted(screen, a) }).catch(() => undefined);
+    landed((await r?.json().catch(() => undefined)) ?? {}, take);
     return !!r?.ok;
   };
   const tap = (t: unknown) => {

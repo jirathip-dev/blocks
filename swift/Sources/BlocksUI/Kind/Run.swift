@@ -6,6 +6,10 @@ internal struct RunBlock: View {
     internal let block: Run
 
     internal var body: some View {
+        SettledBlock(settled: block.settled) { full }
+    }
+
+    @ViewBuilder private var full: some View {
         let palette = look.palette
         let command = block.command
         let confirm = Confirmation(title: "Run it?", message: command, accept: "Run", destructive: false)

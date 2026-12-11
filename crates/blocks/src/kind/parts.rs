@@ -44,6 +44,12 @@ words!(FaceName {
     Cat
 });
 words!(Keyboard { Default, Url, Number });
+words!(Haptic {
+    Light,
+    Success,
+    Warning,
+    Heavy
+});
 words!(Accessory { Chevron, None });
 words!(RowStyle { Link, Destructive });
 words!(CardKind {
@@ -205,7 +211,7 @@ wire! {
 }
 
 wire! {
-    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label.
+    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one.
     pub struct Act {
         label: String,
         icon: Option<String>,
@@ -216,6 +222,16 @@ wire! {
         confirm: Option<Confirm>,
         menu: Option<Vec<Act>>,
         enabled: Option<Expr>,
+        haptic: Option<Haptic>,
+    }
+}
+
+wire! {
+    /// An acted-on block's one-line result: its mark's tone, its text, and the label of the action that opens the full block again.
+    pub struct Settled {
+        text: String,
+        tone: Option<Tone>,
+        reopen: Option<String>,
     }
 }
 

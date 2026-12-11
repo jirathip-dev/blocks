@@ -13,15 +13,23 @@ fn glyph(state: &str) -> &'static str {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let name = get(b, "name").unwrap_or_default();
-    let body = get(b, "body");
-    let opens = body.is_some() || b.get("blocks").is_some_and(Value::is_array);
+    let opens = get(b, "body").is_some() || b.get("blocks").is_some_and(Value::is_array);
     let busy: &[(&str, &str)] = if get(b, "state") == Some("running") {
         &[("aria-busy", "true")]
     } else {
         &[]
     };
     w.open_block("div", if opens { "tol has" } else { "tol" }, b, busy);
+    if super::settle::open(w, b) {
+        head_and_body(w, b, opens);
+    }
+    super::settle::close(w, b);
+    w.close("div");
+}
+
+fn head_and_body(w: &mut W<'_>, b: &Value, opens: bool) {
+    let name = get(b, "name").unwrap_or_default();
+    let body = get(b, "body");
     if opens {
         w.open("details", "", &[]);
         w.open("summary", "toh", &[("aria-label", name)]);
@@ -46,5 +54,4 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     } else {
         w.close("div");
     }
-    w.close("div");
 }

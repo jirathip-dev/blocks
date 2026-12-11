@@ -50,6 +50,7 @@ internal struct ToastBlock<Parts: View>: View {
             .overlay(alignment: .leading) { Rectangle().fill(tick).frame(width: 3) }
             .overlay(Rectangle().strokeBorder(floating ? look.palette.lead : look.palette.edge, lineWidth: 1))
             .accessibilityElement(children: .contain)
+            .onAppear { Haptics.play(block.haptic) }
         }
     }
 

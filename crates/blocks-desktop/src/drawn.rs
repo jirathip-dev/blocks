@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 
 use blocks::tree::Node;
+use blocks::Media;
 use egui::Rect;
 
 use crate::act::Did;
@@ -43,6 +44,8 @@ pub(crate) struct Rec {
     hits: BTreeMap<String, Hit>,
     did: Vec<Did>,
     pub(crate) islands: Live,
+    pub(crate) shown: Vec<Media>,
+    pub(crate) opened: Option<usize>,
 }
 
 pub(crate) fn spot(r: Rect) -> [f64; 4] {

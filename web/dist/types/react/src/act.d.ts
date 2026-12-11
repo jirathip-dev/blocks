@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type Action, type Built, type Confirm, type Fault, type Lit, type Locale, type OnFile, type Seek, type State, type Tap, type View } from "../../src/core/index.ts";
+import { type Action, type Built, type Confirm, type Haptic, type Fault, type Lit, type Locale, type OnFile, type Seek, type State, type Tap, type View } from "../../src/core/index.ts";
 export type Go = {
     open: string;
 } | {
@@ -28,6 +28,7 @@ export type Post = {
     block?: string | null | undefined;
     values?: Record<string, unknown> | null | undefined;
     confirm?: Confirm | null | undefined;
+    haptic?: Haptic | null | undefined;
 };
 export type KindProps = {
     block: Record<string, unknown> & {

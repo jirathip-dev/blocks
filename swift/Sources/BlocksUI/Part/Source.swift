@@ -7,6 +7,7 @@ public struct Source {
     internal var tap: Tap?
     internal var values: [String: JSONValue]?
     internal var confirm: Confirmation?
+    internal var haptic: Haptic?
 
     public init(action: String? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
         (self.action, self.tap, self.values) = (action, tap, values)
@@ -29,5 +30,6 @@ extension Source {
         self.init(
             action: act.action, tap: act.tap, values: act.values,
             confirm: Confirmation(act.confirm, label: act.label, destructive: act.tone?.rawValue == "bad"))
+        haptic = act.haptic
     }
 }

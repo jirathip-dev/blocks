@@ -9,6 +9,10 @@ use crate::cx::{Cx, Draw};
 pub(super) const DRAW: Option<Draw<Secret>> = Some(draw);
 
 fn draw(b: &Secret, ui: &mut Ui, cx: &mut Cx<'_>) {
+    super::settle::or(ui, cx, b.settled.as_ref(), b.id.as_deref(), |ui, cx| full(b, ui, cx));
+}
+
+fn full(b: &Secret, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let set = b.set == Some(true);
     let label = b.label.as_deref().unwrap_or(&b.name);

@@ -1131,6 +1131,16 @@ var defs = {
           }
         ]
       },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "icon": {
         "type": [
           "string",
@@ -2611,6 +2621,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Picked"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
           },
           {
             "type": "null"
@@ -4532,6 +4552,22 @@ var defs = {
       }
     },
     "type": "object"
+  },
+  "Haptic": {
+    "anyOf": [
+      {
+        "enum": [
+          "light",
+          "success",
+          "warning",
+          "heavy"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Heat": {
     "additionalProperties": true,
@@ -7825,6 +7861,16 @@ var defs = {
           "null"
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "sha": {
         "type": "string"
       },
@@ -8443,6 +8489,16 @@ var defs = {
           "null"
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -8803,6 +8859,33 @@ var defs = {
     "required": [
       "key",
       "to"
+    ],
+    "type": "object"
+  },
+  "Settled": {
+    "properties": {
+      "reopen": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
     ],
     "type": "object"
   },
@@ -10409,6 +10492,16 @@ var defs = {
           }
         ]
       },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -10618,6 +10711,16 @@ var defs = {
       },
       "name": {
         "type": "string"
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "show": {
         "anyOf": [
@@ -11339,6 +11442,25 @@ function share(prev, next) {
   return same ? prev : next;
 }
 
+// src/core/haptic.ts
+var PATTERNS2 = /* @__PURE__ */ new Map([
+  ["light", [10]],
+  ["success", [10, 60, 10]],
+  ["warning", [30, 60, 30]],
+  ["heavy", [40]]
+]);
+function haptic(h) {
+  const p = typeof h === "string" ? PATTERNS2.get(h) : void 0;
+  if (p && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(p);
+}
+
+// src/core/settled.ts
+var settledGlyph = (tone) => {
+  if (tone === "bad" || tone === "fail") return "\u2715";
+  if (tone === "warn" || tone === "needs") return "!";
+  return "\u2713";
+};
+
 // src/core/nonce.ts
 var nonce = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) => n.toString(16).padStart(2, "0")).join("");
 
@@ -11549,6 +11671,7 @@ export {
   gauge,
   glance,
   glyph,
+  haptic,
   heat,
   held,
   hero,
@@ -11606,6 +11729,7 @@ export {
   seriesDark,
   seriesLight,
   seriesNames,
+  settledGlyph,
   share,
   sheet,
   sideCount,

@@ -2,10 +2,15 @@ import type { Choice } from "../../gen/types.ts";
 import { linkable, sends, urlOf } from "../act.ts";
 import { type Ctx, draft, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { settled } from "../settled.ts";
 import { ticked } from "../text.ts";
 import { chips } from "./chips.ts";
 
 export function choice(b: Choice, c: Ctx): HTMLElement {
+  return settled(drawn(b, c), b.settled, c, b.id);
+}
+
+function drawn(b: Choice, c: Ctx): HTMLElement {
   const tiled = b.options.some((o) => o.src != null);
   if (b.name && !tiled) return chips(b, c);
   const picked = Array.isArray(b.selected) ? b.selected[0] : b.selected;

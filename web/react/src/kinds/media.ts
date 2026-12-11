@@ -3,6 +3,7 @@ import type { Mark, MarkKind, Media } from "../../../src/core/index.ts";
 import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../../src/core/kind/media.ts";
 import type { Nudge } from "../../../src/core/gesture.ts";
 import { type Driven, gestured, type Held, held, zoomed } from "../../../src/gesture.ts";
+import { full, opens } from "../../../src/full.ts";
 import { Cx } from "../act.ts";
 import type { V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
@@ -73,7 +74,7 @@ function frame(b: Media, img: ReactNode, art: ReactNode[], top: ReactNode[], o: 
 }
 
 /// A picture with no editing, as the HTML renderer's `figure` draws one.
-export function still(b: Media, hooks: Attrs): ReactNode {
+export function still(b: Media, hooks: Attrs, open = false): ReactNode {
   const marks = b.marks ?? [];
   const alt = marks.length ? `${b.alt}. ${marks.length} marks: ${marks.map((x) => named(b, x.id)).join("; ")}` : b.alt;
   const size = { width: b.width, height: b.height };
@@ -81,7 +82,10 @@ export function still(b: Media, hooks: Attrs): ReactNode {
     ? h("video", "", { src: b.src, "aria-label": b.alt, controls: true, preload: "metadata", ...size, poster: b.poster ?? undefined })
     : h("img", "", { src: b.src, alt, loading: "lazy", ...size });
   const drawn = marks.map((m) => painted(b, m));
-  const body = !marks.length || b.video ? v : frame(b, v, drawn.map((p) => p.art), drawn.map((p) => p.top));
+  const pic = !marks.length || b.video ? v : frame(b, v, drawn.map((p) => p.art), drawn.map((p) => p.top));
+  const body = b.video || b.tools?.length || b.draw || !open ? pic : h("button", "mfo", { type: "button", "aria-label": `Open full screen: ${b.alt}`, ref: (e: HTMLElement | null) => {
+        if (e) opens(e, b);
+      }, onClick: (e: { currentTarget: HTMLElement }) => full(e.currentTarget) }, pic);
   return h("figure", "media", hooks, body, b.caption ? h("figcaption", "", null, b.caption) : null);
 }
 
@@ -109,7 +113,7 @@ export function media({ b, hooks }: V<Media>): ReactNode {
     at(focus)?.focus();
     at(press)?.click();
   });
-  if (b.video || b.id == null || !(b.draw ?? b.move ?? b.stretch ?? b.remove)) return still(b, hooks);
+  if (b.video || b.id == null || !(b.draw ?? b.move ?? b.stretch ?? b.remove)) return still(b, hooks, true);
   const again: Again = (press) => {
     const a = document.activeElement;
     after.current = { focus: a instanceof HTMLElement && root.current?.contains(a) ? a.dataset["key"] : undefined, press };

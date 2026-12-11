@@ -4,6 +4,7 @@ use super::write::{get, W};
 
 mod fallback;
 mod marks;
+mod settle;
 use fallback::fallback_as;
 
 macro_rules! kinds {
@@ -40,4 +41,8 @@ fn kids_of(w: &mut W<'_>, bs: &[Value], listed: bool) {
 
 pub(crate) fn fallback(w: &mut W<'_>, b: &Value) {
     fallback_as(w, b, "div", &[]);
+}
+
+pub(crate) fn viewers(w: &mut W<'_>) {
+    media::viewers(w);
 }

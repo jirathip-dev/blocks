@@ -377,3 +377,39 @@ test("a screen's sidebar folds the shell's menu into its More: the menu-placed s
   ok(!sheet.hidden && find(sheet, (x) => x.textContent === "look"), "the look row opens the shell's look sheet");
   shell.close();
 });
+
+test("an act's haptic plays on its tap and posts the same action as without it; an answer's toast's plays when it lands", async () => {
+  const buzz = [];
+  Object.defineProperty(g.navigator, "vibrate", { value: (p) => (buzz.push(p), true), configurable: true });
+  try {
+    const root = fresh();
+    const acts = [{ label: "Start", action: "start", haptic: "light" }, { label: "Again", action: "start" }];
+    kept.set("b:core/screens/queue", JSON.stringify({ type: "screen", id: "queue", title: "Queue", blocks: [{ type: "hero", id: "h", title: "Go", actions: acts }] }));
+    const shell = mount({ root, layout, url });
+    const press = (label) => find(byId(root, "h"), (x) => x.tagName === "BUTTON" && x.textContent === label).onclick();
+    answers.push({ status: 200, body: { toast: { title: "done", haptic: "success" } } }, { status: 200, body: { toast: { title: "late", haptic: "warning" } } });
+    press("Start");
+    await tick();
+    deepStrictEqual(buzz, [[10], [10, 60, 10]]);
+    press("Again");
+    await tick();
+    deepStrictEqual(posts[0], posts[1]);
+    deepStrictEqual(posts[0].body, { action: "start", block: "h", values: {}, screen: "queue" });
+    deepStrictEqual(buzz, [[10], [10, 60, 10], [30, 60, 30]]);
+    shell.close();
+  } finally {
+    delete g.navigator.vibrate;
+  }
+});
+
+test("an act's haptic on a platform with no vibration still posts its action", async () => {
+  strictEqual(typeof g.navigator.vibrate, "undefined");
+  const root = fresh();
+  kept.set("b:core/screens/queue", JSON.stringify({ type: "screen", id: "queue", title: "Queue", blocks: [{ type: "hero", id: "h", title: "Go", actions: [{ label: "Start", action: "start", haptic: "heavy" }] }] }));
+  const shell = mount({ root, layout, url });
+  answers.push({ status: 200, body: { toast: { title: "done", haptic: "heavy" } } });
+  find(byId(root, "h"), (x) => x.tagName === "BUTTON").onclick();
+  await tick();
+  deepStrictEqual(posts[0].body, { action: "start", block: "h", values: {}, screen: "queue" });
+  shell.close();
+});

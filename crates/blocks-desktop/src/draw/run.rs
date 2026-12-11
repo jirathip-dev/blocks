@@ -10,6 +10,10 @@ use crate::text::age;
 pub(super) const DRAW: Option<Draw<Run>> = Some(draw);
 
 fn draw(b: &Run, ui: &mut Ui, cx: &mut Cx<'_>) {
+    super::settle::or(ui, cx, b.settled.as_ref(), b.id.as_deref(), |ui, cx| full(b, ui, cx));
+}
+
+fn full(b: &Run, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     bidi::label(ui, RichText::new(&b.command).monospace().color(look.fg(ui)));
     let sha = format!("sha {}", b.sha);

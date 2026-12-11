@@ -110,6 +110,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "icon": {
         "type": [
           "string",
@@ -1590,6 +1600,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Picked"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
           },
           {
             "type": "null"
@@ -3511,6 +3531,22 @@ export const defs: Record<string, Shape> = {
       }
     },
     "type": "object"
+  },
+  "Haptic": {
+    "anyOf": [
+      {
+        "enum": [
+          "light",
+          "success",
+          "warning",
+          "heavy"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Heat": {
     "additionalProperties": true,
@@ -6804,6 +6840,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "sha": {
         "type": "string"
       },
@@ -7422,6 +7468,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -7782,6 +7838,33 @@ export const defs: Record<string, Shape> = {
     "required": [
       "key",
       "to"
+    ],
+    "type": "object"
+  },
+  "Settled": {
+    "properties": {
+      "reopen": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
     ],
     "type": "object"
   },
@@ -9388,6 +9471,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -9597,6 +9690,16 @@ export const defs: Record<string, Shape> = {
       },
       "name": {
         "type": "string"
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "show": {
         "anyOf": [

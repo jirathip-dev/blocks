@@ -12,6 +12,7 @@ export type Act = {
     action?: string | null;
     confirm?: Confirm | null;
     enabled?: Expr | null;
+    haptic?: Haptic | null;
     icon?: string | null;
     label: string;
     menu?: Act[] | null;
@@ -241,6 +242,7 @@ export type Choice = {
     question?: string | null;
     recommended?: string | null;
     selected?: Picked | null;
+    settled?: Settled | null;
     show?: Expr | null;
     values?: Record<string, unknown> | null;
 };
@@ -552,6 +554,7 @@ export type GlanceSide = {
     tone?: Tone | null;
 };
 export type Handler = "answers" | "fails" | "waits";
+export type Haptic = "light" | "success" | "warning" | "heavy";
 export type Have = {
     k: string;
     rev?: number | null;
@@ -1182,6 +1185,7 @@ export type Run = {
     command: string;
     dir?: string | null;
     id?: string | null;
+    settled?: Settled | null;
     sha: string;
     show?: Expr | null;
     touches?: string | null;
@@ -1276,6 +1280,7 @@ export type Secret = {
     name: string;
     placeholder?: string | null;
     set?: boolean | null;
+    settled?: Settled | null;
     show?: Expr | null;
     values?: Record<string, unknown> | null;
 };
@@ -1338,6 +1343,11 @@ export type SeriesMark = "bar" | "line";
 export type SetState = {
     key: string;
     to: Expr;
+};
+export type Settled = {
+    reopen?: string | null;
+    text: string;
+    tone?: Tone | null;
 };
 export type Severity = "error" | "warn";
 export type Shown = string | number | Bound | Time;
@@ -1704,6 +1714,7 @@ export type Timings = {
 };
 export type Toast = {
     fallback?: Fallback | null;
+    haptic?: Haptic | null;
     id?: string | null;
     show?: Expr | null;
     title: string;
@@ -1731,6 +1742,7 @@ export type Tool = {
     body?: string | null;
     id?: string | null;
     name: string;
+    settled?: Settled | null;
     show?: Expr | null;
     state: ToolState;
     summary?: string | null;

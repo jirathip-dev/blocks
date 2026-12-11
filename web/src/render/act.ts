@@ -4,6 +4,7 @@ import { actionOf } from "../core/eval.ts";
 import type { Ctx } from "./ctx.ts";
 
 export { linkable };
+export { haptic } from "../core/haptic.ts";
 export const urlOf = (t?: Tap | null): string | undefined => (t?.url != null && linkable(t.url) ? t.url : undefined);
 /// The action a tap sends: the tap's own when it goes nowhere else, else `action`.
 export const sends = (t?: Tap | null, action?: unknown): unknown => (t ? (t.url != null || t.open != null || t.sheet != null ? null : t.action) : action);

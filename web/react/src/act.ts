@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { type Action, type Built, check, type Confirm, evaluate, type Fault, type Lit, linkable, type Locale, type OnFile, type Seek, seeks, start, type State, type Tap, view, type View } from "../../src/core/index.ts";
+import { type Action, type Built, check, type Confirm, evaluate, type Haptic, haptic, type Fault, type Lit, linkable, type Locale, type OnFile, type Seek, seeks, start, type State, type Tap, view, type View } from "../../src/core/index.ts";
 import { h } from "./h.ts";
 
 export type Go = { open: string } | { sheet: string } | { thread: string };
@@ -8,7 +8,7 @@ export type Report =
   | { what: "dropped"; block: string; event: string }
   | { what: "failed"; action: string; error: unknown }
   | { what: "threw"; block: string; error: unknown };
-export type Post = { action: string; block?: string | null | undefined; values?: Record<string, unknown> | null | undefined; confirm?: Confirm | null | undefined };
+export type Post = { action: string; block?: string | null | undefined; values?: Record<string, unknown> | null | undefined; confirm?: Confirm | null | undefined; haptic?: Haptic | null | undefined };
 export type KindProps = { block: Record<string, unknown> & { type: string }; act: (a: Omit<Post, "block">) => Promise<boolean> };
 export type IslandProps = { props: Record<string, unknown>; emit: (name: string, values?: Record<string, unknown>) => void };
 export type Islands = Record<string, (p: IslandProps) => ReactNode>;
@@ -73,6 +73,7 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
       if (live.current.busy.has(k) || (a.block != null && live.current.v.disabled.has(a.block))) return false;
       const c = a.confirm;
       if (c && !(await new Promise<boolean>((done) => setAsking({ c, done })))) return false;
+      haptic(a.haptic);
       mark(k, true);
       try {
         const sent = { screen: String(live.current.screen.id ?? ""), action: a.action, block: a.block ?? null, values: a.values ?? null };

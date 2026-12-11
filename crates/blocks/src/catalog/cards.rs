@@ -115,6 +115,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "question", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "recommended", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "selected", ty: "Picked", need: false, names: &["Picked"], sends: false },
+        Slot { name: "settled", ty: "Settled", need: false, names: &["Settled"], sends: false },
         Slot { name: "values", ty: "{}", need: false, names: &[], sends: false },
     ] },
     Card { kind: "form", about: "A form of fields", fields: &[
@@ -140,6 +141,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "name", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "label", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "placeholder", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "settled", ty: "Settled", need: false, names: &["Settled"], sends: false },
         Slot { name: "values", ty: "{}", need: false, names: &[], sends: false },
     ] },
     Card { kind: "run", about: "A command the owner approves to run.", fields: &[
@@ -147,6 +149,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "command", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "sha", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "dir", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "settled", ty: "Settled", need: false, names: &["Settled"], sends: false },
         Slot { name: "touches", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "until", ty: "string", need: false, names: &[], sends: false },
     ] },
@@ -168,6 +171,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "question", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "recommended", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "selected", ty: "Picked", need: false, names: &["Picked"], sends: false },
+        Slot { name: "settled", ty: "Settled", need: false, names: &["Settled"], sends: false },
         Slot { name: "values", ty: "{}", need: false, names: &[], sends: false },
     ] },
     Card { kind: "stat", about: "Figures", fields: &[
@@ -359,6 +363,7 @@ pub(crate) static KINDS: &[Card] = &[
     ] },
     Card { kind: "toast", about: "A short line after an action, in a tone, with an optional undo", fields: &[
         Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "haptic", ty: "\"light\"|\"success\"|\"warning\"|\"heavy\"", need: false, names: &[], sends: false },
         Slot { name: "tone", ty: "Tone", need: false, names: &["Tone"], sends: false },
         Slot { name: "undo", ty: "Undo", need: false, names: &["Undo"], sends: true },
     ] },
@@ -406,6 +411,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "state", ty: "\"running\"|\"done\"|\"failed\"", need: true, names: &[], sends: false },
         Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "body", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "settled", ty: "Settled", need: false, names: &["Settled"], sends: false },
         Slot { name: "summary", ty: "string", need: false, names: &[], sends: false },
     ] },
     Card { kind: "boxplot", about: "The chart kind's box plot under its older name", fields: &[
@@ -480,7 +486,7 @@ pub(crate) static KINDS: &[Card] = &[
 
 #[rustfmt::skip]
 pub(crate) static PARTS: &[Part] = &[
-    Part { name: "Act", input: "", line: "{label: string, action?: string, confirm?: Confirm, icon?: string, menu?: Act[], tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
+    Part { name: "Act", input: "", line: "{label: string, action?: string, confirm?: Confirm, haptic?: \"light\"|\"success\"|\"warning\"|\"heavy\", icon?: string, menu?: Act[], tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
     Part { name: "Activity", input: "", line: "{phrase: string, since: string}", names: &[] },
     Part { name: "Attachment", input: "", line: "{name: string, tap: Tap, src?: string}", names: &["Tap"] },
     Part { name: "Band", input: "", line: "{id: string, type: string, blocks?: Block[], header?: string, rows?: SceneRow[]}", names: &["SceneRow"] },
@@ -566,6 +572,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Series", input: "", line: "{name: string, values: number[], as?: \"bar\"|\"line\", dash?: bool, fixed?: bool, step?: number, tone?: Tone}", names: &["Tone"] },
     Part { name: "SeriesColour", input: "", line: "number | SeriesHue", names: &["SeriesHue"] },
     Part { name: "SeriesHue", input: "", line: "\"blue\"|\"teal\"|\"green\"|\"olive\"|\"amber\"|\"orange\"|\"red\"|\"rose\"|\"purple\"|\"indigo\"|\"brown\"|\"slate\"", names: &[] },
+    Part { name: "Settled", input: "", line: "{text: string, reopen?: string, tone?: Tone}", names: &["Tone"] },
     Part { name: "Shown", input: "", line: "string | number | Time", names: &["Time"] },
     Part { name: "SignatureField", input: "signature", line: "{type: \"signature\", name: string, doc?: string, error?: string, file?: FileRef, label?: string, typed?: bool, was?: string}", names: &["FileRef"] },
     Part { name: "SliderField", input: "slider", line: "{type: \"slider\", max: number, min: number, name: string, doc?: string, error?: string, label?: string, step?: number, unit?: string, value?: number, was?: string}", names: &[] },

@@ -6,7 +6,7 @@ export type Accept = "image" | "pdf" | "sheet";
 
 export type Accessory = "chevron" | "none";
 
-export type Act = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; icon?: string | null; label: string; menu?: Act[] | null; tap?: Tap | null; tone?: Tone | null; values?: Record<string, unknown> | null };
+export type Act = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; haptic?: Haptic | null; icon?: string | null; label: string; menu?: Act[] | null; tap?: Tap | null; tone?: Tone | null; values?: Record<string, unknown> | null };
 
 export type Action = { action: string; block?: string | null; screen: string; values?: Record<string, unknown> | null };
 
@@ -60,7 +60,7 @@ export type Check = { ok: Expr; say: string };
 
 export type Child = Block | Lane | Round | TableRow;
 
-export type Choice = { action?: string | null; default?: ChoiceDefault | null; id?: string | null; multi?: boolean | null; name?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: Picked | null; show?: Expr | null; values?: Record<string, unknown> | null };
+export type Choice = { action?: string | null; default?: ChoiceDefault | null; id?: string | null; multi?: boolean | null; name?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: Picked | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
 export type ChoiceDefault = { label?: string | null; until: string; value: string };
 
@@ -145,6 +145,8 @@ export type GlanceRow = { figure?: Figure | null; subtitle?: string | null; tap?
 export type GlanceSide = { figure?: Figure | null; text?: Shown | null; tone?: Tone | null };
 
 export type Handler = "answers" | "fails" | "waits";
+
+export type Haptic = "light" | "success" | "warning" | "heavy";
 
 export type Have = { k: string; rev?: number | null };
 
@@ -332,7 +334,7 @@ export type RowError = { message: string; name?: string | null; row?: string | n
 
 export type RowStyle = "link" | "destructive";
 
-export type Run = { action: string; command: string; dir?: string | null; id?: string | null; sha: string; show?: Expr | null; touches?: string | null; until?: string | null };
+export type Run = { action: string; command: string; dir?: string | null; id?: string | null; settled?: Settled | null; sha: string; show?: Expr | null; touches?: string | null; until?: string | null };
 
 export type ScanField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; file?: FileRef | null; label?: string | null; max?: number | null; name: string; open?: boolean | null; show?: Expr | null; was?: string | null };
 
@@ -346,7 +348,7 @@ export type Screen = { actions?: Act[] | null; aside?: string | null; back?: str
 
 export type SearchField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; filters?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: string | null; was?: string | null };
 
-export type Secret = { action: string; id?: string | null; label?: string | null; name: string; placeholder?: string | null; set?: boolean | null; show?: Expr | null; values?: Record<string, unknown> | null };
+export type Secret = { action: string; id?: string | null; label?: string | null; name: string; placeholder?: string | null; set?: boolean | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
 export type SecretField = { checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
 
@@ -367,6 +369,8 @@ export type SeriesHue = "blue" | "teal" | "green" | "olive" | "amber" | "orange"
 export type SeriesMark = "bar" | "line";
 
 export type SetState = { key: string; to: Expr };
+
+export type Settled = { reopen?: string | null; text: string; tone?: Tone | null };
 
 export type Severity = "error" | "warn";
 
@@ -466,7 +470,7 @@ export type Timeline = { draw?: Gesture | null; empty?: string | null; from: str
 
 export type Timings = { first_paint_ms: number; frames_over_budget?: number | null; longest_frame_ms?: number | null; longest_patch_ms?: number | null; p99_patch_ms?: number | null; steps_ms: number[] };
 
-export type Toast = { fallback?: Fallback | null; id?: string | null; show?: Expr | null; title: string; tone?: Tone | null; undo?: Undo | null };
+export type Toast = { fallback?: Fallback | null; haptic?: Haptic | null; id?: string | null; show?: Expr | null; title: string; tone?: Tone | null; undo?: Undo | null };
 
 export type ToggleField = { as?: ToggleLook | null; checks?: Check[] | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
 
@@ -476,7 +480,7 @@ export type Tone = "ok" | "warn" | "bad" | "info" | "mute" | "accent" | "working
 
 export type Toned = string | Label;
 
-export type Tool = { blocks?: Block[] | null; body?: string | null; id?: string | null; name: string; show?: Expr | null; state: ToolState; summary?: string | null };
+export type Tool = { blocks?: Block[] | null; body?: string | null; id?: string | null; name: string; settled?: Settled | null; show?: Expr | null; state: ToolState; summary?: string | null };
 
 export type ToolState = "running" | "done" | "failed";
 

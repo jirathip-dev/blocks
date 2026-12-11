@@ -1,0 +1,33 @@
+{
+  "type": "tool",
+  "id": "edited",
+  "name": "Edit",
+  "state": "done",
+  "summary": "src/run.rs",
+  "body": "The file has been updated.",
+  "blocks": [
+    {
+      "type": "diff",
+      "id": "edited-diff",
+      "file": "src/run.rs",
+      "hunks": [
+        {
+          "at": "@@ -1 +1 @@",
+          "lines": [
+            "-fn main() {}",
+            "+fn main() { warm(); }"
+          ],
+          "old": 1,
+          "new": 1
+        }
+      ],
+      "added": 1,
+      "removed": 1
+    }
+  ],
+  "settled": {
+    "text": "edited src/run.rs",
+    "tone": "ok",
+    "reopen": "show diff"
+  }
+}

@@ -3,6 +3,7 @@ import { type Choice, linkable } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { btn, out, sends, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { settled } from "../settled.ts";
 import { chips } from "./chips.ts";
 
 export function choice({ b, hooks }: V<Choice>) {
@@ -32,7 +33,7 @@ export function choice({ b, hooks }: V<Choice>) {
   const input = h("input", "", { name: "other", value: v, placeholder: other?.placeholder ?? "other…", autoComplete: "off", "data-draft": draft, onChange: (e: { target: { value: string } }) => setV(e.target.value) });
   const form = other ? h("form", "other", { onSubmit: submit }, input, btn("send", "", undefined, b.action, { type: "submit" })) : null;
   const d = b.default;
-  return h("div", tiled ? "choice as-surface tiles" : "choice as-surface", hooks, ...picks, d ? h("p", "m", null, ticked({ until: d.until, label: d.label }, cx)) : null, form);
+  return h("div", tiled ? "choice as-surface tiles" : "choice as-surface", hooks, ...settled(b.settled, [...picks, d ? h("p", "m", null, ticked({ until: d.until, label: d.label }, cx)) : null, form]));
 }
 
 const pic = (src: string | null | undefined) => (src && linkable(src) ? h("img", "pic", { src, alt: "", "aria-hidden": "true", loading: "lazy" }) : h("span", "pic", { "aria-hidden": "true" }));

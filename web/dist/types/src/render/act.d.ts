@@ -2,6 +2,7 @@ import type { Act, Tap } from "../gen/types.ts";
 import { linkable } from "../core/check.ts";
 import type { Ctx } from "./ctx.ts";
 export { linkable };
+export { haptic } from "../core/haptic.ts";
 export declare const urlOf: (t?: Tap | null) => string | undefined;
 export declare const sends: (t?: Tap | null, action?: unknown) => unknown;
 export declare const acts: <E extends HTMLElement>(e: E, action: unknown) => E;

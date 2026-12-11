@@ -3,6 +3,7 @@ import type { Tool } from "../../gen/types.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
+import { settled } from "../settled.ts";
 
 export function tool(b: Tool, c: Ctx): HTMLElement {
   const opens = b.body != null || b.blocks != null;
@@ -13,7 +14,7 @@ export function tool(b: Tool, c: Ctx): HTMLElement {
   const parts = [glyph, h("span", "ton b-tool__name", b.name), h("span", "tos b-tool__summary", b.summary ?? "")];
   if (!opens) {
     t.append(h("div", "toh", ...parts));
-    return t;
+    return settled(t, b.settled, c, b.id);
   }
   const key = `tool:${b.id ?? b.name}`;
   const head = h("button", "toh", ...parts, h("span", "toc", "›"));
@@ -25,10 +26,10 @@ export function tool(b: Tool, c: Ctx): HTMLElement {
     head.setAttribute("aria-expanded", String(open));
     shown?.remove();
     shown = open ? h("div", "tov", ...(b.body != null ? [h("pre", "tob b-tool__body", b.body)] : []), ...kids(b.blocks, c)) : null;
-    if (shown) t.append(shown);
+    if (shown) head.after(shown);
   };
   head.onclick = () => (c.open.has(key) ? c.open.delete(key) : c.open.add(key), show());
   t.append(head);
   show();
-  return t;
+  return settled(t, b.settled, c, b.id);
 }

@@ -5,12 +5,15 @@
 
     internal struct MediaBlock: View {
         @Environment(\.look) private var look
+        @Environment(\.pictures) private var pictures
         @State private var zoomed = false
         @State private var playing = false
         internal let block: Media
 
-        private var takes: Bool {
-            block.id != nil && block.video != true && ((block.draw ?? block.move ?? block.stretch) != nil || block.remove != nil)
+        private var takes: Bool { Pictures.takes(block) }
+
+        private var set: (all: [Media], at: Int) {
+            pictures.firstIndex(of: block).map { (pictures, $0) } ?? ([block], 0)
         }
 
         private var named: String {
@@ -38,7 +41,7 @@
                 }
             }
             .frame(maxWidth: 720, alignment: .leading)
-            .sheet(isPresented: $zoomed) { ZoomedPicture(src: block.src, alt: block.alt) }
+            .fullPicture($zoomed, set: set.all, at: set.at)
         }
 
         @ViewBuilder private var picture: some View {

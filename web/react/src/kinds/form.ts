@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useContext, useRef, useState } from "react";
-import { type Field, fill, type Form, formColumns, type Lit, lit } from "../../../src/core/index.ts";
+import { type Field, fill, type Form, formColumns, haptic, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { act, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
@@ -97,6 +97,6 @@ export function footer(b: Form, cx: Ctx, go: ReactNode, cls = "") {
   const a = b.beside;
   if (!a) return cls ? h("div", cls, null, go) : go;
   const url = urlOf(a.tap);
-  const run = () => (a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm }));
+  const run = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic }));
   return h("div", `${cls} foot`.trim(), null, act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : run), go);
 }

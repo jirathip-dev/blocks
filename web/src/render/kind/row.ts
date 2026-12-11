@@ -1,5 +1,5 @@
 import type { Round, Row, Tap } from "../../gen/types.ts";
-import { acts, offable, sends, toggle, urlOf } from "../act.ts";
+import { acts, haptic, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, href, labelled } from "../dom.ts";
@@ -58,7 +58,7 @@ function trail(b: Row, c: Ctx): HTMLElement[] {
   const out = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
   if (a) {
     const x = labelled(btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action)));
-    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, block: b.id, values: a.values ?? {}, confirm: a.confirm }, x));
+    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic }, x));
     out.unshift(offable(x, a));
   }
   if (!out.length) return [];
@@ -114,7 +114,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
   bar.hidden = !c.open.has(`sw:${b.id}`);
   for (const s of swipe) {
     const x = btn(s.label, s.tone === "bad" ? "bad" : "", undefined, sends(s.tap, s.action));
-    x.onclick = () => c.act({ action: s.action, block: b.id, values: s.values ?? {}, confirm: s.confirm }, x);
+    x.onclick = () => c.act({ action: s.action, block: b.id, values: s.values ?? {}, confirm: s.confirm, haptic: s.haptic }, x);
     bar.append(offable(x, s));
   }
   w.append(bar);

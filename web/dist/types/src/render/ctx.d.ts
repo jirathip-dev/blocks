@@ -8,6 +8,7 @@ export type Post = {
     block?: unknown;
     values?: unknown;
     confirm?: unknown;
+    haptic?: unknown;
 };
 export type Store = {
     get(key: string): string | null;

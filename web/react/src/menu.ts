@@ -1,5 +1,5 @@
 import { createElement, Fragment, type ReactNode, useContext, useEffect, useRef } from "react";
-import { type Act, actionOf, type PickOption } from "../../src/core/index.ts";
+import { type Act, actionOf, haptic, type PickOption } from "../../src/core/index.ts";
 import { popoverId, wired } from "../../src/menu.ts";
 import { Cx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
@@ -17,7 +17,7 @@ function Menu({ name, label, acts, cls, on }: P) {
   const rule = acts.findIndex((a) => a.tone === "bad");
   const entry = (a: Act, i: number) => {
     const k = actionOf(a);
-    const go = () => (a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", block: on.block, values: a.values, confirm: a.confirm }));
+    const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: on.block, values: a.values, confirm: a.confirm, haptic: a.haptic }));
     const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || undefined, onClick: urlOf(a.tap) ? undefined : go }, k !== undefined && cx.v.acts.has(k));
     return i === rule && i > 0 ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
   };

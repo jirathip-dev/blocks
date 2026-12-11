@@ -3,6 +3,7 @@ import type { Action, Block, Toast } from "../gen/types.ts";
 import { type Editing, editor } from "../arrange.ts";
 import { behave } from "../behave.ts";
 import { apply } from "../core/apply.ts";
+import { haptic } from "../core/haptic.ts";
 import type { OnFile } from "../core/field/files.ts";
 import { type Blk, isBlk } from "../core/tree.ts";
 import { settle } from "../motion.ts";
@@ -245,6 +246,7 @@ function tap(s: Shell, from: View, t: unknown) {
 
 async function act(s: Shell, v: View, a: Post, b?: HTMLElement, first = false): Promise<boolean> {
   if (isBlk(a.confirm) && !(await s.ask(a.confirm))) return false;
+  haptic(a.haptic);
   b?.setAttribute("aria-busy", "true");
   const settle = first ? undefined : s.notes.pend();
   try {
@@ -257,6 +259,7 @@ async function act(s: Shell, v: View, a: Post, b?: HTMLElement, first = false): 
     }
     if (j.close && v === s.sheetView) s.sheet.close();
     if (j.open) tap(s, v, { open: j.open });
+    haptic(j.toast?.haptic);
     say(s, v, j.toast, first, settle);
     return true;
   } catch (e) {

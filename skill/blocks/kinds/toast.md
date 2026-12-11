@@ -9,6 +9,7 @@ The Rust type `Toast`; in TS, `toast(fields: Toast)` from `web/src/gen/builders.
 | field | type | |
 |---|---|---|
 | `fallback` | `Fallback` | optional |
+| `haptic` | `Haptic` | optional |
 | `id` | `string` | optional |
 | `show` | `Expr` | optional |
 | `title` | `string` | required |
@@ -32,7 +33,8 @@ The Rust type `Toast`; in TS, `toast(fields: Toast)` from `web/src/gen/builders.
         "o-4825"
       ]
     }
-  }
+  },
+  "haptic": "success"
 }
 ```
 

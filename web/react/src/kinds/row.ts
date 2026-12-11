@@ -1,5 +1,5 @@
 import { type MouseEvent, type TouchEvent, useContext, useRef, useState } from "react";
-import type { Act, Round, Row } from "../../../src/core/index.ts";
+import { type Act, haptic, type Round, type Row } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, badge as tagged, btn, figure, out, press, sends, ticked, urlOf, type V } from "../draw.ts";
@@ -28,7 +28,7 @@ function trail(b: Row, cx: Ctx) {
   const a = b.button;
   if (!a && !more) return null;
   const url = a ? urlOf(a.tap) : undefined;
-  const go = (x: Act) => () => (x.tap ? cx.tap(x.tap) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm }));
+  const go = (x: Act) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic }));
   return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a), "as-button-label") : null, more);
 }
 
@@ -58,7 +58,7 @@ export function row({ b, hooks }: V<Row>) {
   const rc = url || tapped ? `${cls} tap` : cls;
   if (!swipe.length) return url ? h("a", `${rc}${tile}`, { ...hooks, ...own, ...out(url) }, ...parts) : h("div", `${rc}${tile}`, { ...hooks, ...own }, ...parts);
   const touch = { onTouchStart: (e: TouchEvent) => (x0.current = e.touches[0]?.clientX ?? x0.current), onTouchEnd: (e: TouchEvent) => x0.current - (e.changedTouches[0]?.clientX ?? x0.current) > 40 && !flip && toggle() };
-  const go = (s: (typeof swipe)[number]) => () => void cx.act({ action: s.action ?? "", block: b.id, values: s.values ?? {}, confirm: s.confirm });
+  const go = (s: (typeof swipe)[number]) => () => void cx.act({ action: s.action ?? "", block: b.id, values: s.values ?? {}, confirm: s.confirm, haptic: s.haptic });
   const bar = h("div", "ra b-row__actions", { hidden: !flip }, ...swipe.map((s) => act(s, s.tone === "bad" ? "bad" : "", cx, undefined, go(s))));
   return h("div", `rw${tile}`, hooks, h("div", rc, { ...own, ...touch }, ...parts), bar);
 }

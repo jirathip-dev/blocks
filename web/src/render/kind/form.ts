@@ -5,7 +5,7 @@ import { views } from "../../gen/fields.ts";
 import type { Field, Form } from "../../gen/types.ts";
 import { type FieldView, word } from "../field/_view.ts";
 import { text } from "../field/text.ts";
-import { offable, sends, urlOf } from "../act.ts";
+import { haptic, offable, sends, urlOf } from "../act.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 
@@ -72,7 +72,7 @@ export function footer(b: Form, c: Ctx, go: HTMLElement, cls = ""): HTMLElement 
   const a = b.beside;
   if (!a) return cls ? h("div", cls, go) : go;
   const x = btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action));
-  x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, values: a.values, confirm: a.confirm }, x));
+  x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
   return h("div", `${cls} foot`.trim(), offable(x, a), go);
 }
 

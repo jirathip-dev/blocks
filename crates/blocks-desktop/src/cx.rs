@@ -146,6 +146,10 @@ impl<'a> Cx<'a> {
         }
     }
 
+    pub(crate) fn full(&mut self, ui: &mut Ui) {
+        draw::full(ui, self);
+    }
+
     pub(crate) fn done(self) -> Vec<Node> {
         self.out
     }

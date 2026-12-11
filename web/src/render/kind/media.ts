@@ -3,6 +3,7 @@ import type { Gesture, Mark, MarkKind, Media } from "../../gen/types.ts";
 import { gestured, held, zoomed } from "../../gesture.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { openable } from "../../full.ts";
 
 const NS = "http://www.w3.org/2000/svg";
 const TONES = ["ok", "warn", "bad", "info", "accent", "ink"];
@@ -105,7 +106,7 @@ const isChange = (v: unknown): v is MarkChange => typeof v === "object" && v !==
 
 /// A picture whose marks take gestures: the tools over it, a focus stop per mark, grips on the picked one.
 export function media(b: Media, c: Ctx): HTMLElement {
-  if (b.video || b.id == null || !(b.draw ?? b.move ?? b.stretch ?? b.remove)) return figure(b);
+  if (b.video || b.id == null || !(b.draw ?? b.move ?? b.stretch ?? b.remove)) return b.video || b.tools?.length || b.draw ? figure(b) : openable(figure(b), b);
   const f = el("figure", "media mkm");
   const v = c.view?.get(b.id) ?? {};
   c.view?.set(b.id, v);

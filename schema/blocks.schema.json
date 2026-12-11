@@ -30,7 +30,7 @@
       ]
     },
     "Act": {
-      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label.",
+      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one.",
       "properties": {
         "action": {
           "type": [
@@ -52,6 +52,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "haptic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Haptic"
             },
             {
               "type": "null"
@@ -1649,6 +1659,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Picked"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
             },
             {
               "type": "null"
@@ -3774,6 +3794,22 @@
         "waits"
       ],
       "type": "string"
+    },
+    "Haptic": {
+      "anyOf": [
+        {
+          "enum": [
+            "light",
+            "success",
+            "warning",
+            "heavy"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Have": {
       "description": "A key a client opens, with the rev of its copy when that copy came from the same epoch.",
@@ -7809,6 +7845,16 @@
             "null"
           ]
         },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "sha": {
           "type": "string"
         },
@@ -8439,6 +8485,16 @@
             "null"
           ]
         },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -8857,6 +8913,34 @@
       "required": [
         "key",
         "to"
+      ],
+      "type": "object"
+    },
+    "Settled": {
+      "description": "An acted-on block's one-line result: its mark's tone, its text, and the label of the action that opens the full block again.",
+      "properties": {
+        "reopen": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "text"
       ],
       "type": "object"
     },
@@ -11121,6 +11205,16 @@
             }
           ]
         },
+        "haptic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Haptic"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "id": {
           "type": [
             "string",
@@ -11333,6 +11427,16 @@
         },
         "name": {
           "type": "string"
+        },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "show": {
           "anyOf": [

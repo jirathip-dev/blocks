@@ -49,6 +49,7 @@ internal struct Fire: DynamicProperty {
     @Environment(\.openBeside) private var openBeside
 
     internal func callAsFunction(_ source: Source, action: String? = nil, values: [String: JSONValue] = [:]) {
+        Haptics.play(source.haptic)
         let tap = source.tap
         let set = Behaviour.tap(tap?.set ?? [], state: behaved.state)
         if !set.isEmpty { edit(set) }

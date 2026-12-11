@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { type Act, type Block, columns, type Screen } from "../../../src/core/index.ts";
+import { type Act, type Block, columns, haptic, type Screen } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, ticked, urlOf, type V } from "../draw.ts";
@@ -10,7 +10,7 @@ const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type ==
 
 export function screen({ b, hooks }: V<Screen>) {
   const cx = useContext(Cx);
-  const go = (m: Act) => () => (m.tap ? cx.tap(m.tap) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm }));
+  const go = (m: Act) => () => (m.tap ? (haptic(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic }));
   const button = (a: Act, cls: string, part = "") => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a), part);
   const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { part: "as-button-label" }) : button(a, "b-screen__actions", "as-button-label")));
   const back = b.back ? button({ label: `‹ ${b.back}`, action: "back" }, "b-back") : null;

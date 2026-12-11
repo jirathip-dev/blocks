@@ -1,4 +1,4 @@
-use crate::kind::{Block, Fallback, Tone, Undo};
+use crate::kind::{Block, Fallback, Haptic, Tone, Undo};
 
 listed! { 31: Toast(Toast) = "toast" }
 
@@ -9,6 +9,7 @@ kind! {
         tone: Option<Tone>,
         title: String,
         undo: Option<Undo>,
+        haptic: Option<Haptic>,
         fallback: Option<Fallback>,
     }
 }
@@ -21,6 +22,6 @@ pub(super) fn sample() -> Vec<Block> {
         ..Undo::default()
     };
     vec![Block::Toast(Box::new(
-        Toast::new("Archived 3 orders").id("archived").tone(Tone::Ok).undo(undo),
+        Toast::new("Archived 3 orders").id("archived").tone(Tone::Ok).undo(undo).haptic(Haptic::Success),
     ))]
 }

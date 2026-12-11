@@ -1,4 +1,4 @@
-use crate::kind::{Act, Block, Media};
+use crate::kind::{Act, Block, Haptic, Media};
 
 listed! { 24: Hero(Hero) = "hero" }
 
@@ -18,6 +18,7 @@ pub(super) fn sample() -> Vec<Block> {
     let act = Act {
         label: "Start".into(),
         action: Some("start".into()),
+        haptic: Some(Haptic::Light),
         ..Act::default()
     };
     let hero = Hero::new("Blocks")

@@ -1,6 +1,6 @@
 import type { Act, PickOption } from "../gen/types.ts";
 import { popoverId, wired } from "../menu.ts";
-import { offable, sends, urlOf } from "./act.ts";
+import { haptic, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
 
@@ -27,7 +27,7 @@ export function menu(name: string, label: string, acts: Act[], cls: string, c: C
     if (i === rule && i > 0) pop.append(sep());
     const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action));
     x.setAttribute("role", "menuitem");
-    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, block: on.block, values: a.values, confirm: a.confirm }, x));
+    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, block: on.block, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
     pop.append(offable(x, a));
   });
   const { said, open } = on;

@@ -5,6 +5,8 @@ use egui::Ui;
 use crate::cx::{Cx, Draw};
 use crate::{fallback, island};
 
+mod settle;
+
 fn either<T>(view: Option<Draw<T>>, x: &T, b: &Block, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) -> Way {
     if let Some(view) = view {
         view(x, ui, cx);
@@ -13,6 +15,10 @@ fn either<T>(view: Option<Draw<T>>, x: &T, b: &Block, name: &str, ui: &mut Ui, c
         fallback::draw(b, name, ui, cx);
         Way::Fallback
     }
+}
+
+pub(crate) fn full(ui: &mut Ui, cx: &mut Cx<'_>) {
+    media::full(ui, cx);
 }
 
 macro_rules! switch {
