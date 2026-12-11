@@ -134,6 +134,7 @@ class Walk {
   sends(v: unknown, at: string, scope: string) {
     if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at}/${i}`, scope));
     if (!isObj(v)) return;
+    if ("values" in v && "menu" in v && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
     for (const k of LINKS) {
       const url = str(v[k]);
       if (url !== undefined && !linkable(url)) this.out.push({ fault: "link", at, url });

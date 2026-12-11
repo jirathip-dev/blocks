@@ -199,7 +199,7 @@ public struct Behaviour: Equatable, Sendable {
     }
 
     private static func kids(_ b: JSONValue) -> [JSONValue] {
-        b.list("blocks") + b.list("rows") + b.list("buttons") + b.list("rounds").flatMap { $0.list("blocks") }
+        b.list("blocks") + b.list("rows") + b.list("buttons") + (b.list("rounds") + b.list("items")).flatMap { $0.list("blocks") }
     }
 
     private static func seed(_ b: JSONValue, _ s: inout BlockState) {

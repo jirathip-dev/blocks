@@ -745,15 +745,22 @@ export type LineError = {
     message: string;
 };
 export type LineItem = {
+    blocks?: Block[] | null;
     id: string;
+    kind?: LineKind | null;
+    menu?: Act[] | null;
+    open?: boolean | null;
+    parent?: string | null;
     values: Record<string, unknown>;
 };
+export type LineKind = "item" | "note";
 export type Lines = {
     action?: string | null;
     add?: string | null;
     balance?: string[] | null;
     calc?: Record<string, Expr> | null;
     columns: Field[];
+    detail?: Field[] | null;
     empty?: string | null;
     errors?: RowError[] | null;
     id?: string | null;
@@ -1220,11 +1227,13 @@ export type Row = {
     value?: Shown | null;
 };
 export type RowError = {
-    message: string;
+    message?: string | null;
     name?: string | null;
     row?: string | null;
+    tone?: RowTone | null;
 };
 export type RowStyle = "link" | "destructive";
+export type RowTone = "bad" | "warn";
 export type Run = {
     action: string;
     command: string;

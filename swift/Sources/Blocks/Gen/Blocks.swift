@@ -1909,13 +1909,31 @@ public struct LineError: Codable, Equatable, Sendable {
 }
 
 public struct LineItem: Codable, Equatable, Sendable {
+    public var blocks: [Block]?
     public var id: String
+    public var kind: LineKind?
+    public var menu: [Act]?
+    public var open: Bool?
+    public var parent: String?
     public var values: [String: JSONValue]
 
-    public init(id: String, values: [String: JSONValue]) {
+    public init(blocks: [Block]? = nil, id: String, kind: LineKind? = nil, menu: [Act]? = nil, open: Bool? = nil, parent: String? = nil, values: [String: JSONValue]) {
+        self.blocks = blocks
         self.id = id
+        self.kind = kind
+        self.menu = menu
+        self.open = open
+        self.parent = parent
         self.values = values
     }
+}
+
+public struct LineKind: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let item = Self(rawValue: "item")
+    public static let note = Self(rawValue: "note")
+    public static let all: [Self] = [.item, .note]
 }
 
 public struct Lines: Codable, Equatable, Sendable {
@@ -1924,6 +1942,7 @@ public struct Lines: Codable, Equatable, Sendable {
     public var balance: [String]?
     public var calc: [String: Expr]?
     public var columns: [Field]
+    public var detail: [Field]?
     public var empty: String?
     public var errors: [RowError]?
     public var id: String?
@@ -1937,12 +1956,13 @@ public struct Lines: Codable, Equatable, Sendable {
     public var submit: Submit?
     public var sum: [String]?
 
-    public init(action: String? = nil, add: String? = nil, balance: [String]? = nil, calc: [String: Expr]? = nil, columns: [Field], empty: String? = nil, errors: [RowError]? = nil, id: String? = nil, items: [LineItem], label: String? = nil, max: UInt32? = nil, min: UInt32? = nil, name: String, scale: UInt8? = nil, show: Expr? = nil, submit: Submit? = nil, sum: [String]? = nil) {
+    public init(action: String? = nil, add: String? = nil, balance: [String]? = nil, calc: [String: Expr]? = nil, columns: [Field], detail: [Field]? = nil, empty: String? = nil, errors: [RowError]? = nil, id: String? = nil, items: [LineItem], label: String? = nil, max: UInt32? = nil, min: UInt32? = nil, name: String, scale: UInt8? = nil, show: Expr? = nil, submit: Submit? = nil, sum: [String]? = nil) {
         self.action = action
         self.add = add
         self.balance = balance
         self.calc = calc
         self.columns = columns
+        self.detail = detail
         self.empty = empty
         self.errors = errors
         self.id = id
@@ -3222,14 +3242,16 @@ public struct Row: Codable, Equatable, Sendable {
 }
 
 public struct RowError: Codable, Equatable, Sendable {
-    public var message: String
+    public var message: String?
     public var name: String?
     public var row: String?
+    public var tone: RowTone?
 
-    public init(message: String, name: String? = nil, row: String? = nil) {
+    public init(message: String? = nil, name: String? = nil, row: String? = nil, tone: RowTone? = nil) {
         self.message = message
         self.name = name
         self.row = row
+        self.tone = tone
     }
 }
 
@@ -3239,6 +3261,14 @@ public struct RowStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let link = Self(rawValue: "link")
     public static let destructive = Self(rawValue: "destructive")
     public static let all: [Self] = [.link, .destructive]
+}
+
+public struct RowTone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let bad = Self(rawValue: "bad")
+    public static let warn = Self(rawValue: "warn")
+    public static let all: [Self] = [.bad, .warn]
 }
 
 public struct Run: Codable, Equatable, Sendable {

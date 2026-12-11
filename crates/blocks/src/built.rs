@@ -79,8 +79,8 @@ fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
 }
 
 pub(crate) fn children(o: &Fields) -> impl Iterator<Item = &Value> {
-    let rounds = o.get("rounds").and_then(Value::as_array).into_iter().flatten();
-    let in_rounds = rounds.filter_map(|r| r.get("blocks"));
+    let rounds = ["rounds", "items"].iter().filter_map(|k| o.get(*k)?.as_array());
+    let in_rounds = rounds.flatten().filter_map(|r| r.get("blocks"));
     let rows = !matches!(kind(o), "table" | "terminal");
     LISTS
         .iter()
@@ -265,14 +265,15 @@ impl Walk<'_> {
         let inner = |x: &Value, k: &dyn std::fmt::Display| (x.is_object() || x.is_array()).then(|| format!("{at}/{k}"));
         match v {
             Value::Object(o) => {
+                let row = o.get("values").and(o.get("menu")).and(o.get("id"));
+                let scope = &row.map_or(scope.into(), |r| format!("{scope}/{r}"));
                 let links = LINKS.iter().filter_map(|k| o.get(*k).and_then(Value::as_str));
-                let bad = links.filter(|u| !linkable(u)).map(|u| Fault::Link {
+                self.out.extend(links.filter(|u| !linkable(u)).map(|u| Fault::Link {
                     at: at.into(),
                     url: u.into(),
-                });
-                self.out.extend(bad.collect::<Vec<_>>());
+                }));
                 if let Some(a) = o.get("action").and_then(Value::as_str) {
-                    if let Some(first) = self.acts.insert((scope.to_string(), a.to_string()), at.into()) {
+                    if let Some(first) = self.acts.insert((scope.clone(), a.to_string()), at.into()) {
                         self.out.push(Fault::ActTwice {
                             block: scope.into(),
                             action: a.into(),
@@ -306,11 +307,10 @@ impl Walk<'_> {
             }),
             Ok(b) => {
                 let extra = b.more().into_iter().flat_map(Map::keys).filter(|f| *f != "fallback");
-                let faults = extra.map(|f| Fault::Extra {
+                self.out.extend(extra.map(|f| Fault::Extra {
                     kind: k.into(),
                     field: f.clone(),
-                });
-                self.out.extend(faults.collect::<Vec<_>>());
+                }));
                 self.out
                     .extend(b.unfit().map(|why| Fault::Shape { kind: k.into(), why }));
             }

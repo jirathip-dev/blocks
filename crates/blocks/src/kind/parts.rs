@@ -73,6 +73,8 @@ words!(Sky {
     Storm
 });
 words!(ImageSize { Small, Large });
+words!(LineKind { Item, Note });
+words!(RowTone { Bad, Warn });
 
 wire! {
     /// A moment a value counts from or to; `label` shows it, `{}` the age since `since`, `{rel}` what is left until `until`.
@@ -545,19 +547,26 @@ wire! {
 }
 
 wire! {
-    /// One row of a `lines` block: its id and its values by column name.
+    /// One row of a `lines` block: its id and values by column name; a `note` row draws `values.note` across the row and is left out of `calc`, `sum` and `balance`; `parent` names the row it sits under, listed after it, drawn indented and removed with it; `menu` sends each act with `row`, the row's id; `blocks` fold out under the row with the block's `detail` fields, `open` at first.
     pub struct LineItem {
         id: String,
         values: Fields,
+        kind: Option<LineKind>,
+        parent: Option<String>,
+        menu: Option<Vec<Act>>,
+        blocks: Option<Vec<Block>>,
+        open: Option<bool>,
     }
 }
 
 wire! {
-    /// An app's check on a `lines` block: on a row and a column, or on the whole block.
+    /// An app's check on a `lines` block: on a row and a column, or on the whole block; a `warn` mark draws the cell in the warn tone and never holds the submit, and an empty `message` adds no line.
     pub struct RowError {
         row: Option<String>,
         name: Option<String>,
+        #[serde(default)]
         message: String,
+        tone: Option<RowTone>,
     }
 }
 

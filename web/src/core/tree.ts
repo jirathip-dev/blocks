@@ -46,7 +46,7 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   const split = columns(b);
   if (split) return split.flat();
   const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
-  return lists.concat(blks(b["rounds"]).flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
+  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 
 /// The role block `b` of `kind` is drawn with, as the crate's `tree::expect` reads it.

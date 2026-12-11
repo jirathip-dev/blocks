@@ -269,7 +269,7 @@ function holds(e, s) {
   return x === void 0 || !sound(x) ? void 0 : ev(x, s) === true;
 }
 var list = (v) => Array.isArray(v) ? v.filter(rec) : [];
-var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["buttons"]), ...list(b["rounds"]).flatMap((r) => list(r["blocks"]))];
+var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
 var named = (b) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
 var actionOf = (a) => {
   const k = a["action"] ?? (rec(a["tap"]) ? a["tap"]["action"] : void 0);
@@ -369,7 +369,7 @@ function under(b, drawn2) {
   const split = columns(b);
   if (split) return split.flat();
   const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
-  return lists.concat(blks(b["rounds"]).flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
+  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function role(b, kind) {
   const tap = isBlk(b["tap"]) ? b["tap"] : null;
@@ -5671,8 +5671,48 @@ var defs = {
   },
   "LineItem": {
     "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": "string"
+      },
+      "kind": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LineKind"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "parent": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "values": {
         "additionalProperties": true,
@@ -5684,6 +5724,20 @@ var defs = {
       "values"
     ],
     "type": "object"
+  },
+  "LineKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "item",
+          "note"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Lines": {
     "additionalProperties": true,
@@ -5725,6 +5779,15 @@ var defs = {
           "$ref": "#/$defs/Field"
         },
         "type": "array"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/Field"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "empty": {
         "type": [
@@ -8162,11 +8225,18 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTone"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
-    "required": [
-      "message"
-    ],
     "type": "object"
   },
   "RowStyle": {
@@ -8175,6 +8245,20 @@ var defs = {
         "enum": [
           "link",
           "destructive"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "RowTone": {
+    "anyOf": [
+      {
+        "enum": [
+          "bad",
+          "warn"
         ],
         "type": "string"
       },
@@ -11609,6 +11693,7 @@ var Walk = class {
   sends(v, at2, scope) {
     if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at2}/${i}`, scope));
     if (!isObj(v)) return;
+    if ("values" in v && "menu" in v && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
     for (const k of LINKS) {
       const url2 = str2(v[k]);
       if (url2 !== void 0 && !linkable(url2)) this.out.push({ fault: "link", at: at2, url: url2 });

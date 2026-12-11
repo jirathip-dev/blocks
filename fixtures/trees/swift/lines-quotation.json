@@ -1,0 +1,19 @@
+{
+  "kind": "lines",
+  "id": "quotation",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "quotation lines",
+  "children": [
+    {
+      "kind": "images",
+      "id": "q1-photos",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "q1-photos",
+      "children": []
+    }
+  ]
+}

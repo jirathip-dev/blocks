@@ -214,9 +214,11 @@ export type Lang = "en" | "th";
 
 export type LineError = { line: number; message: string };
 
-export type LineItem = { id: string; values: Record<string, unknown> };
+export type LineItem = { blocks?: Block[] | null; id: string; kind?: LineKind | null; menu?: Act[] | null; open?: boolean | null; parent?: string | null; values: Record<string, unknown> };
 
-export type Lines = { action?: string | null; add?: string | null; balance?: string[] | null; calc?: Record<string, Expr> | null; columns: Field[]; empty?: string | null; errors?: RowError[] | null; id?: string | null; items: LineItem[]; label?: string | null; max?: number | null; min?: number | null; name: string; scale?: number | null; show?: Expr | null; submit?: Submit | null; sum?: string[] | null };
+export type LineKind = "item" | "note";
+
+export type Lines = { action?: string | null; add?: string | null; balance?: string[] | null; calc?: Record<string, Expr> | null; columns: Field[]; detail?: Field[] | null; empty?: string | null; errors?: RowError[] | null; id?: string | null; items: LineItem[]; label?: string | null; max?: number | null; min?: number | null; name: string; scale?: number | null; show?: Expr | null; submit?: Submit | null; sum?: string[] | null };
 
 export type Link = { label: string; tap: Tap };
 
@@ -342,9 +344,11 @@ export type RoundLane = { harness?: string | null; host?: string | null; lines?:
 
 export type Row = { accessory?: Accessory | null; badge?: Label | null; bar?: Bar | null; button?: Act | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; title?: string | null; value?: Shown | null };
 
-export type RowError = { message: string; name?: string | null; row?: string | null };
+export type RowError = { message?: string | null; name?: string | null; row?: string | null; tone?: RowTone | null };
 
 export type RowStyle = "link" | "destructive";
+
+export type RowTone = "bad" | "warn";
 
 export type Run = { action: string; command: string; dir?: string | null; id?: string | null; settled?: Settled | null; sha: string; show?: Expr | null; touches?: string | null; until?: string | null };
 

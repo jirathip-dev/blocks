@@ -5042,10 +5042,50 @@
       "type": "object"
     },
     "LineItem": {
-      "description": "One row of a `lines` block: its id and its values by column name.",
+      "description": "One row of a `lines` block: its id and values by column name; a `note` row draws `values.note` across the row and is left out of `calc`, `sum` and `balance`; `parent` names the row it sits under, listed after it, drawn indented and removed with it; `menu` sends each act with `row`, the row's id; `blocks` fold out under the row with the block's `detail` fields, `open` at first.",
       "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "id": {
           "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "menu": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "values": {
           "additionalProperties": true,
@@ -5058,9 +5098,23 @@
       ],
       "type": "object"
     },
+    "LineKind": {
+      "anyOf": [
+        {
+          "enum": [
+            "item",
+            "note"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Lines": {
       "additionalProperties": true,
-      "description": "Repeating rows of fields with add and remove, running totals and a balance check.",
+      "description": "Repeating rows of fields with add and remove, running totals and a balance check; `detail` fields fold out under a row behind its chevron, edited into its values.",
       "properties": {
         "action": {
           "type": [
@@ -5099,6 +5153,15 @@
             "$ref": "#/$defs/Field"
           },
           "type": "array"
+        },
+        "detail": {
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "empty": {
           "type": [
@@ -8126,9 +8189,10 @@
       "type": "object"
     },
     "RowError": {
-      "description": "An app's check on a `lines` block: on a row and a column, or on the whole block.",
+      "description": "An app's check on a `lines` block: on a row and a column, or on the whole block; a `warn` mark draws the cell in the warn tone and never holds the submit, and an empty `message` adds no line.",
       "properties": {
         "message": {
+          "default": "",
           "type": "string"
         },
         "name": {
@@ -8142,11 +8206,18 @@
             "string",
             "null"
           ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowTone"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
-      "required": [
-        "message"
-      ],
       "type": "object"
     },
     "RowStyle": {
@@ -8155,6 +8226,20 @@
           "enum": [
             "link",
             "destructive"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "RowTone": {
+      "anyOf": [
+        {
+          "enum": [
+            "bad",
+            "warn"
           ],
           "type": "string"
         },

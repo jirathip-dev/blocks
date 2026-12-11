@@ -4642,8 +4642,48 @@ export const defs: Record<string, Shape> = {
   },
   "LineItem": {
     "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": "string"
+      },
+      "kind": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LineKind"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "parent": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "values": {
         "additionalProperties": true,
@@ -4655,6 +4695,20 @@ export const defs: Record<string, Shape> = {
       "values"
     ],
     "type": "object"
+  },
+  "LineKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "item",
+          "note"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Lines": {
     "additionalProperties": true,
@@ -4696,6 +4750,15 @@ export const defs: Record<string, Shape> = {
           "$ref": "#/$defs/Field"
         },
         "type": "array"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/Field"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "empty": {
         "type": [
@@ -7133,11 +7196,18 @@ export const defs: Record<string, Shape> = {
           "string",
           "null"
         ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTone"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
-    "required": [
-      "message"
-    ],
     "type": "object"
   },
   "RowStyle": {
@@ -7146,6 +7216,20 @@ export const defs: Record<string, Shape> = {
         "enum": [
           "link",
           "destructive"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "RowTone": {
+    "anyOf": [
+      {
+        "enum": [
+          "bad",
+          "warn"
         ],
         "type": "string"
       },

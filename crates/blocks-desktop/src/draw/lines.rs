@@ -1,12 +1,14 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
-use blocks::{Field, Fields, Keyboard, LineItem, Lines, RowError, Tone};
+use blocks::{Act, Field, Fields, Keyboard, LineItem, LineKind, Lines, RowError, TextField, Tone};
 use egui::style::StyleModifier;
-use egui::{vec2, Align, Button, ComboBox, Id, Layout, Response, RichText, Sense, Stroke, TextStyle, Ui, UiBuilder};
+use egui::{
+    vec2, Align, Button, ComboBox, Id, Layout, Response, RichText, Sense, Stroke, StrokeKind, TextStyle, Ui, UiBuilder,
+};
 use serde_json::Value;
 
 use crate::cx::{Cx, Draw};
-use crate::{act, bidi};
+use crate::{act, bidi, menu};
 
 pub(super) const DRAW: Option<Draw<Lines>> = Some(draw);
 
@@ -16,6 +18,7 @@ struct Draft {
     rows: Vec<LineItem>,
     typed: BTreeMap<(String, String), String>,
     dirty: bool,
+    open: BTreeSet<String>,
 }
 
 struct Row<'a> {
@@ -23,9 +26,48 @@ struct Row<'a> {
     errors: &'a [RowError],
     widths: &'a [f32],
     narrow: bool,
+    tail: bool,
+    rm: bool,
+    open: bool,
 }
 
 const NARROW: f32 = 560.0;
+const INDENT: f32 = 16.0;
+
+fn folds(b: &Lines, r: &LineItem) -> bool {
+    !r.is_note() && (b.detail.as_ref().is_some_and(|d| !d.is_empty()) || r.blocks.as_ref().is_some_and(|x| !x.is_empty()))
+}
+
+fn extra(b: &Lines, rows: &[LineItem]) -> bool {
+    rows.iter().any(|r| folds(b, r) || r.menu.as_ref().is_some_and(|m| !m.is_empty()))
+}
+
+fn tools(b: &Lines, rows: &[LineItem]) -> bool {
+    b.adds.is_some() || extra(b, rows) || rows.iter().any(LineItem::is_note)
+}
+
+fn mark(errors: &[RowError], name: Option<&str>) -> Option<Tone> {
+    let on: Vec<&RowError> = errors.iter().filter(|e| name.is_none() || e.name.as_deref() == name).collect();
+    if on.iter().any(|e| e.holds()) {
+        Some(Tone::Bad)
+    } else {
+        on.first().map(|_| Tone::Warn)
+    }
+}
+
+fn drop(rows: &mut Vec<LineItem>, id: &str) {
+    let mut gone = BTreeSet::from([id.to_owned()]);
+    for r in rows.iter() {
+        if r.parent.as_ref().is_some_and(|p| gone.contains(p)) {
+            gone.insert(r.id.clone());
+        }
+    }
+    rows.retain(|r| !gone.contains(&r.id));
+}
+
+fn note_field() -> Field {
+    TextField::new("note").label("Note").into()
+}
 
 fn text(v: Option<&Value>) -> String {
     match v {
@@ -62,21 +104,29 @@ fn shown(b: &Lines, r: &LineItem, x: &Field) -> String {
 }
 
 fn total(b: &Lines, rows: &[LineItem], name: &str) -> i128 {
-    let each = rows.iter().map(|r| text(Some(&b.cell(r, name))));
+    let each = rows.iter().filter(|r| !r.is_note()).map(|r| text(Some(&b.cell(r, name))));
     each.filter_map(|v| Lines::minor(&v, scale(b))).sum()
 }
 
 fn sent(b: &Lines, rows: &[LineItem]) -> Fields {
     let blank = |v: Value| if v.is_null() { Value::from("") } else { v };
+    let all = b.columns.iter().chain(b.detail.iter().flatten());
     let row = |r: &LineItem| LineItem {
         id: r.id.clone(),
-        values: b.columns.iter().map(|x| (x.name().to_owned(), blank(b.cell(r, x.name())))).collect(),
+        parent: r.parent.clone(),
+        kind: r.is_note().then_some(LineKind::Note),
+        values: if r.is_note() {
+            Fields::from_iter([("note".to_owned(), blank(r.values.get("note").cloned().unwrap_or_default()))])
+        } else {
+            all.clone().map(|x| (x.name().to_owned(), blank(b.cell(r, x.name())))).collect()
+        },
+        ..LineItem::default()
     };
     let all: Vec<LineItem> = rows.iter().map(row).collect();
     Fields::from_iter([(b.name.clone(), serde_json::to_value(all).unwrap_or_default())])
 }
 
-fn widths(b: &Lines, ui: &Ui) -> Vec<f32> {
+fn widths(b: &Lines, rows: &[LineItem], ui: &Ui) -> Vec<f32> {
     let font = TextStyle::Body.resolve(ui.style());
     let ch = ui.fonts_mut(|f| f.glyph_width(&font, '0'));
     let gap = ui.spacing().item_spacing.x;
@@ -87,18 +137,20 @@ fn widths(b: &Lines, ui: &Ui) -> Vec<f32> {
         _ => None,
     };
     let fr = |x: &Field| if matches!(x, Field::Picker(_)) { 1.4 } else { 2.0 };
-    let tail = if b.adds.is_some() { x + gap } else { 0.0 };
+    let button = x + 2.0 * ui.spacing().button_padding.x;
+    let end = if extra(b, rows) { 3.0 * button + 2.0 * gap } else { x };
+    let tail = if tools(b, rows) { end + gap } else { 0.0 };
     let n = f32::from(u16::try_from(b.columns.len()).unwrap_or(u16::MAX));
     let taken: f32 = 3.0 * ch + tail + gap * n + b.columns.iter().filter_map(fixed).sum::<f32>();
     let parts: f32 = b.columns.iter().filter(|x| fixed(x).is_none()).map(fr).sum();
     let all = ui.available_width();
     if all < NARROW {
-        return [0.0].into_iter().chain(b.columns.iter().map(|_| all)).chain([x]).collect();
+        return [0.0].into_iter().chain(b.columns.iter().map(|_| all)).chain([end]).collect();
     }
     let left = (all - taken).max(0.0);
     let mut out = vec![3.0 * ch];
     out.extend(b.columns.iter().map(|x| fixed(x).unwrap_or_else(|| (left * fr(x) / parts.max(1.0)).max(6.0 * ch))));
-    out.push(x);
+    out.push(end);
     out
 }
 
@@ -118,23 +170,25 @@ fn draw(b: &Lines, ui: &mut Ui, cx: &mut Cx<'_>) {
     let id = ui.scope_id().with("lines");
     let mut d: Draft = ui.data_mut(|m| m.get_temp(id)).unwrap_or_default();
     if d.base != b.items {
-        d = Draft { base: b.items.clone(), rows: b.items.clone(), ..Draft::default() };
+        let open = b.items.iter().filter(|r| r.open == Some(true)).map(|r| r.id.clone()).collect();
+        d = Draft { base: b.items.clone(), rows: b.items.clone(), open, ..Draft::default() };
     }
     if let Some(a) = &b.action {
         cx.rec.action(a);
     }
-    let widths = widths(b, ui);
+    let widths = widths(b, &d.rows, ui);
     let narrow = ui.available_width() < NARROW;
     if !narrow {
         head(b, &widths, ui, cx);
     }
+    let tail = tools(b, &d.rows);
     if d.rows.is_empty() {
         bidi::para(ui, RichText::new(b.empty.as_deref().unwrap_or("no lines yet")).color(cx.look.mute(ui)));
     }
-    let mut check = rows(b, &mut d, (&widths, narrow), id, ui, cx);
+    let mut check = rows(b, &mut d, (&widths, narrow, tail), id, ui, cx);
     let errors = errors(b, &d.rows);
     for e in errors.iter().filter(|e| e.row.is_none()) {
-        bidi::para(ui, RichText::new(&e.message).color(cx.look.tone(ui, Some(&Tone::Bad))));
+        said(e, ui, cx);
     }
     if let Some(add) = &b.adds {
         let room = b.max.is_none_or(|m| u32::try_from(d.rows.len()).is_ok_and(|n| n < m));
@@ -143,16 +197,24 @@ fn draw(b: &Lines, ui: &mut Ui, cx: &mut Cx<'_>) {
             while d.rows.iter().any(|r| r.id == format!("new-{n}")) {
                 n += 1;
             }
-            d.rows.push(LineItem { id: format!("new-{n}"), values: Fields::new() });
+            d.rows.push(LineItem { id: format!("new-{n}"), ..LineItem::default() });
             check = true;
         }
     }
-    let out = foot(b, &d.rows, (&widths, narrow), ui, cx);
+    let out = foot(b, &d.rows, (&widths, narrow, tail), ui, cx);
     if let Some(a) = b.action.as_deref().filter(|a| check && cx.act_on(Some(a))) {
         act::send(cx, a, sent(b, &d.rows));
     }
     submit(b, &d.rows, &errors, out, ui, cx);
     ui.data_mut(|m| m.insert_temp(id, d));
+}
+
+fn said(e: &RowError, ui: &mut Ui, cx: &Cx<'_>) {
+    if e.message.is_empty() {
+        return;
+    }
+    let tone = if e.holds() { Tone::Bad } else { Tone::Warn };
+    bidi::para(ui, RichText::new(&e.message).color(cx.look.tone(ui, Some(&tone))));
 }
 
 fn errors(b: &Lines, rows: &[LineItem]) -> Vec<RowError> {
@@ -172,40 +234,176 @@ fn head(b: &Lines, widths: &[f32], ui: &mut Ui, cx: &Cx<'_>) {
     });
 }
 
-fn rows(b: &Lines, d: &mut Draft, (widths, narrow): (&[f32], bool), id: Id, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
+#[derive(Default)]
+struct Tail {
+    gone: bool,
+    flip: bool,
+    check: bool,
+}
+
+fn rows(
+    b: &Lines,
+    d: &mut Draft,
+    (widths, narrow, tail): (&[f32], bool, bool),
+    id: Id,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> bool {
     let errs = errors(b, &d.rows);
-    let (n, mut check, mut gone) = (d.rows.len(), false, None);
+    let (n, mut check, mut gone, mut flip) = (d.rows.len(), false, None, None);
     let few = n <= usize::try_from(b.min.unwrap_or(0)).unwrap_or(usize::MAX);
-    for (i, r) in d.rows.iter_mut().enumerate() {
+    let rm = b.adds.is_some() && cx.on && !few;
+    let Draft { rows, typed, dirty, open, .. } = d;
+    for (i, r) in rows.iter_mut().enumerate() {
         let mine: Vec<RowError> = errs.iter().filter(|e| e.row.as_ref() == Some(&r.id)).cloned().collect();
-        let row = Row { i, errors: &mine, widths, narrow };
-        let rm = b.adds.is_some() && cx.on && !few;
-        ui.push_id(id.with(&r.id), |ui| {
-            if narrow {
-                ui.horizontal(|ui| {
-                    bidi::label(ui, RichText::new(format!("line {}", i + 1)).color(cx.look.mute(ui)));
-                    if b.adds.is_some() && remove(i, rm, ui) {
-                        gone = Some(i);
-                    }
-                });
-                check |= line(b, r, &row, &mut d.typed, &mut d.dirty, ui, cx);
-                return;
-            }
-            ui.horizontal(|ui| {
-                check |= line(b, r, &row, &mut d.typed, &mut d.dirty, ui, cx);
-                if b.adds.is_some() && remove(i, rm, ui) {
-                    gone = Some(i);
-                }
-            });
-        });
-        for e in &mine {
-            bidi::para(ui, RichText::new(&e.message).color(cx.look.tone(ui, Some(&Tone::Bad))));
+        let row = Row { i, errors: &mine, widths, narrow, tail, rm, open: open.contains(&r.id) };
+        let t = ui.push_id(id.with(&r.id), |ui| one(b, r, &row, (typed, dirty), ui, cx)).inner;
+        check |= t.check;
+        if t.gone {
+            gone = Some(r.id.clone());
+        }
+        if t.flip {
+            flip = Some(r.id.clone());
         }
     }
-    if let Some(i) = gone {
-        d.rows.remove(i);
+    if let Some(f) = flip {
+        if !open.remove(&f) {
+            open.insert(f);
+        }
+    }
+    if let Some(g) = gone {
+        drop(rows, &g);
         check = true;
     }
+    check
+}
+
+fn one(
+    b: &Lines,
+    r: &mut LineItem,
+    row: &Row<'_>,
+    (typed, dirty): (&mut BTreeMap<(String, String), String>, &mut bool),
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> Tail {
+    let mut t = Tail::default();
+    let sub = r.parent.is_some();
+    let mut body = |ui: &mut Ui, cx: &mut Cx<'_>, t: &mut Tail| {
+        if row.narrow {
+            ui.horizontal(|ui| {
+                bidi::label(ui, RichText::new(format!("line {}", row.i + 1)).color(cx.look.mute(ui)));
+                if row.tail {
+                    *t = tools_at(b, r, (row.i, row.open, row.rm), ui, cx);
+                }
+            });
+            t.check |= cells(b, r, row, (typed, dirty), ui, cx);
+            return;
+        }
+        ui.horizontal(|ui| {
+            if sub {
+                ui.add_space(INDENT);
+            }
+            let check = cells(b, r, row, (typed, dirty), ui, cx);
+            if row.tail {
+                *t = tools_at(b, r, (row.i, row.open, row.rm), ui, cx);
+            }
+            t.check |= check;
+        });
+    };
+    if sub && row.narrow {
+        ui.indent("sub", |ui| body(ui, cx, &mut t));
+    } else {
+        body(ui, cx, &mut t);
+    }
+    for e in row.errors {
+        said(e, ui, cx);
+    }
+    if folds(b, r) && row.open {
+        t.check |= detail(b, r, row, (typed, dirty), ui, cx);
+    }
+    t
+}
+
+fn cells(
+    b: &Lines,
+    r: &mut LineItem,
+    row: &Row<'_>,
+    typed: (&mut BTreeMap<(String, String), String>, &mut bool),
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> bool {
+    if !r.is_note() {
+        return line(b, r, row, typed, ui, cx);
+    }
+    let look = cx.look;
+    let mut w = row.widths.iter().copied();
+    let first = w.next().unwrap_or_default();
+    if !row.narrow {
+        at(ui, first, false, |ui| bidi::label(ui, RichText::new((row.i + 1).to_string()).color(look.mute(ui))));
+    }
+    let gap = ui.spacing().item_spacing.x;
+    let span = w.take(b.columns.len()).map(|x| x + gap).sum::<f32>() - gap;
+    let x = note_field();
+    let width = if row.narrow { ui.available_width() } else { span.max(0.0) };
+    let (typed, dirty) = typed;
+    at(ui, width, false, |ui| {
+        bidi::label(ui, RichText::new("Note").strong().color(look.mute(ui)));
+        let resp = typing(b, r, &x, typed, cx.on, ui);
+        named(ui, &resp, format!("Note, line {}", row.i + 1));
+        cx.rec.field(&format!("{}.{}.note", b.name, row.i), resp.rect, cx.on);
+        *dirty |= resp.changed();
+        resp.lost_focus() && std::mem::take(dirty)
+    })
+}
+
+fn tools_at(b: &Lines, r: &LineItem, (i, open, rm): (usize, bool, bool), ui: &mut Ui, cx: &mut Cx<'_>) -> Tail {
+    let mut t = Tail::default();
+    if folds(b, r) {
+        let c = ui.add_enabled(cx.on, Button::new(bidi::text(ui, if open { "▾" } else { "▸" })));
+        let name = format!("details, line {}", i + 1);
+        ui.ctx().accesskit_node_builder(c.id, |n| {
+            n.set_label(name);
+            n.set_expanded(open);
+        });
+        t.flip = c.clicked();
+    }
+    let acts: Vec<Act> = r
+        .menu
+        .iter()
+        .flatten()
+        .map(|a| {
+            let mut a = a.clone();
+            a.values.get_or_insert_with(Fields::new).insert("row".into(), r.id.clone().into());
+            a
+        })
+        .collect();
+    let more = format!("More, line {}", i + 1);
+    let dots = Button::new(bidi::text(ui, "⋯"));
+    menu::acts(ui, cx, &format!("row-{}", r.id), dots, Some(&more), &acts);
+    if b.adds.is_some() {
+        t.gone = remove(i, rm, ui);
+    }
+    t
+}
+
+fn detail(
+    b: &Lines,
+    r: &mut LineItem,
+    row: &Row<'_>,
+    (typed, dirty): (&mut BTreeMap<(String, String), String>, &mut bool),
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> bool {
+    let mut check = false;
+    let look = cx.look;
+    ui.indent("detail", |ui| {
+        for x in b.detail.iter().flatten() {
+            bidi::label(ui, RichText::new(x.label()).color(look.mute(ui)));
+            let width = ui.available_width();
+            check |= cell(b, r, x, row, width, (typed, dirty), ui, cx);
+        }
+        cx.blocks(ui, r.blocks.as_deref().unwrap_or_default());
+    });
     check
 }
 
@@ -219,8 +417,7 @@ fn line(
     b: &Lines,
     r: &mut LineItem,
     row: &Row<'_>,
-    typed: &mut BTreeMap<(String, String), String>,
-    dirty: &mut bool,
+    (typed, dirty): (&mut BTreeMap<(String, String), String>, &mut bool),
     ui: &mut Ui,
     cx: &mut Cx<'_>,
 ) -> bool {
@@ -232,39 +429,62 @@ fn line(
         at(ui, first, false, |ui| bidi::label(ui, no));
     }
     let mut check = false;
-    for x in &b.columns {
-        let width = w.next().unwrap_or_default();
-        let end = num(b, x);
+    for (j, x) in b.columns.iter().enumerate() {
+        let mut width = w.next().unwrap_or_default();
         if row.narrow {
             bidi::label(ui, RichText::new(x.label()).color(look.mute(ui)));
+            width = ui.available_width();
+        } else if j == 0 && r.parent.is_some() {
+            width = (width - INDENT).max(0.0);
         }
-        if locked(b, x) {
-            let v = RichText::new(shown(b, r, x)).color(look.fg(ui));
-            at(ui, width, end, |ui| bidi::label(ui, v));
-            continue;
-        }
-        let bad = row.errors.iter().any(|e| e.name.as_deref() == Some(x.name()));
-        let name = format!("{}, line {}", x.label(), row.i + 1);
-        let key = format!("{}.{}.{}", b.name, row.i, x.name());
-        at(ui, width, end, |ui| {
-            if bad {
-                let red = Stroke::new(1.0, look.tone(ui, Some(&Tone::Bad)));
-                let v = &mut ui.visuals_mut().widgets;
-                (v.inactive.bg_stroke, v.hovered.bg_stroke) = (red, red);
-            }
-            let commit = if let Field::Picker(p) = x {
-                pick(r, x, p.options.as_deref().unwrap_or_default(), name, ui, cx)
-            } else {
-                let resp = typing(b, r, x, typed, cx.on, ui);
-                named(ui, &resp, name);
-                cx.rec.field(&key, resp.rect, cx.on);
-                *dirty |= resp.changed();
-                resp.lost_focus() && std::mem::take(dirty)
-            };
-            check |= commit;
-        });
+        check |= cell(b, r, x, row, width, (typed, dirty), ui, cx);
     }
     check
+}
+
+#[allow(clippy::too_many_arguments, reason = "a cell needs its row, column, width and the draft's typed buffers")]
+fn cell(
+    b: &Lines,
+    r: &mut LineItem,
+    x: &Field,
+    row: &Row<'_>,
+    width: f32,
+    (typed, dirty): (&mut BTreeMap<(String, String), String>, &mut bool),
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> bool {
+    let look = cx.look;
+    let end = num(b, x);
+    let tone = mark(row.errors, Some(x.name()));
+    if locked(b, x) {
+        let v = RichText::new(shown(b, r, x)).color(look.fg(ui));
+        at(ui, width, end, |ui| {
+            if let Some(t) = &tone {
+                let s = Stroke::new(1.0, look.tone(ui, Some(t)));
+                ui.painter().rect_stroke(ui.max_rect(), 0.0, s, StrokeKind::Inside);
+            }
+            bidi::label(ui, v);
+        });
+        return false;
+    }
+    let name = format!("{}, line {}", x.label(), row.i + 1);
+    let key = format!("{}.{}.{}", b.name, row.i, x.name());
+    at(ui, width, end, |ui| {
+        if let Some(t) = &tone {
+            let s = Stroke::new(1.0, look.tone(ui, Some(t)));
+            let v = &mut ui.visuals_mut().widgets;
+            (v.inactive.bg_stroke, v.hovered.bg_stroke) = (s, s);
+        }
+        if let Field::Picker(p) = x {
+            pick(r, x, p.options.as_deref().unwrap_or_default(), name, ui, cx)
+        } else {
+            let resp = typing(b, r, x, typed, cx.on, ui);
+            named(ui, &resp, name);
+            cx.rec.field(&key, resp.rect, cx.on);
+            *dirty |= resp.changed();
+            resp.lost_focus() && std::mem::take(dirty)
+        }
+    })
 }
 
 fn pick(r: &mut LineItem, x: &Field, options: &[String], name: String, ui: &mut Ui, cx: &Cx<'_>) -> bool {
@@ -319,7 +539,7 @@ fn typing(
     resp
 }
 
-fn foot(b: &Lines, rows: &[LineItem], (widths, narrow): (&[f32], bool), ui: &mut Ui, cx: &Cx<'_>) -> bool {
+fn foot(b: &Lines, rows: &[LineItem], (widths, narrow, _): (&[f32], bool, bool), ui: &mut Ui, cx: &Cx<'_>) -> bool {
     let look = cx.look;
     if narrow {
         for x in b.columns.iter().filter(|x| summed(b, x)) {
@@ -362,10 +582,11 @@ fn foot(b: &Lines, rows: &[LineItem], (widths, narrow): (&[f32], bool), ui: &mut
 
 fn submit(b: &Lines, rows: &[LineItem], errors: &[RowError], out: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
     let Some(s) = &b.submit else { return };
-    let mut bad: Vec<&String> = errors.iter().filter_map(|e| e.row.as_ref()).collect();
+    let holding: Vec<&RowError> = errors.iter().filter(|e| e.holds()).collect();
+    let mut bad: Vec<&String> = holding.iter().filter_map(|e| e.row.as_ref()).collect();
     bad.sort();
     bad.dedup();
-    let note = Lines::hold(bad.len(), !errors.is_empty(), out);
+    let note = Lines::hold(bad.len(), !holding.is_empty(), out);
     ui.horizontal_wrapped(|ui| {
         if !note.is_empty() {
             let say = format!("{note} to {}", s.label);

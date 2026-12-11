@@ -75,7 +75,7 @@ internal struct ModalColumns: View {
     internal var spacing = Token.s4
 
     private static func aside(_ block: Block) -> Bool {
-        if case .section(let s) = block { s.side == true } else { false }
+        if case .section(let s) = block { s.side == .bool(true) } else { false }
     }
 
     internal var body: some View {

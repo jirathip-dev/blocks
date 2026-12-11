@@ -3608,6 +3608,143 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/lines-quotation.json",
+    "screen": {
+      "add": "add line",
+      "calc": {
+        "amount": {
+          "mul": [
+            {
+              "get": "qty"
+            },
+            {
+              "get": "price"
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "label": "Item",
+          "name": "item",
+          "type": "text"
+        },
+        {
+          "keyboard": "number",
+          "label": "Qty",
+          "name": "qty",
+          "type": "text"
+        },
+        {
+          "keyboard": "number",
+          "label": "Price",
+          "name": "price",
+          "type": "text"
+        },
+        {
+          "label": "Amount",
+          "name": "amount",
+          "type": "text"
+        }
+      ],
+      "detail": [
+        {
+          "label": "Specification",
+          "name": "spec",
+          "type": "text"
+        },
+        {
+          "label": "Finish",
+          "name": "finish",
+          "type": "text"
+        }
+      ],
+      "errors": [
+        {
+          "message": "",
+          "name": "price",
+          "row": "q1",
+          "tone": "warn"
+        },
+        {
+          "message": "",
+          "name": "amount",
+          "row": "q1",
+          "tone": "warn"
+        }
+      ],
+      "id": "quotation",
+      "items": [
+        {
+          "blocks": [
+            {
+              "id": "q1-photos",
+              "items": [
+                {
+                  "alt": "the desk as fitted",
+                  "src": "media/sample.svg"
+                }
+              ],
+              "type": "images"
+            }
+          ],
+          "id": "q1",
+          "menu": [
+            {
+              "action": "split",
+              "label": "Split line"
+            },
+            {
+              "action": "to-note",
+              "confirm": {
+                "message": "Its quantity and price are cleared.",
+                "ok": "Turn into note",
+                "title": "Turn line 1 into a note?"
+              },
+              "label": "Turn into note"
+            }
+          ],
+          "open": true,
+          "values": {
+            "item": "Oak desk",
+            "price": "380",
+            "qty": "2"
+          }
+        },
+        {
+          "id": "q1a",
+          "parent": "q1",
+          "values": {
+            "item": "Fitting",
+            "price": "60",
+            "qty": "1"
+          }
+        },
+        {
+          "id": "q2",
+          "kind": "note",
+          "menu": [
+            {
+              "action": "to-item",
+              "label": "Turn into item"
+            }
+          ],
+          "values": {
+            "note": "Delivery within two weeks of the order."
+          }
+        }
+      ],
+      "label": "quotation lines",
+      "name": "items",
+      "sum": [
+        "amount"
+      ],
+      "type": "lines"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/lines.json",
     "screen": {
       "action": "check-journal",
@@ -9385,7 +9522,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/67"
+          "/blocks/68"
         ],
         "fault": "twice",
         "id": "bar"
@@ -9393,7 +9530,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/69"
+          "/blocks/70"
         ],
         "fault": "twice",
         "id": "side"
@@ -9401,7 +9538,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/76"
+          "/blocks/77"
         ],
         "fault": "twice",
         "id": "lines"
@@ -12068,6 +12205,141 @@
           "sum": [
             "debit",
             "credit"
+          ],
+          "type": "lines"
+        },
+        {
+          "add": "add line",
+          "calc": {
+            "amount": {
+              "mul": [
+                {
+                  "get": "qty"
+                },
+                {
+                  "get": "price"
+                }
+              ]
+            }
+          },
+          "columns": [
+            {
+              "label": "Item",
+              "name": "item",
+              "type": "text"
+            },
+            {
+              "keyboard": "number",
+              "label": "Qty",
+              "name": "qty",
+              "type": "text"
+            },
+            {
+              "keyboard": "number",
+              "label": "Price",
+              "name": "price",
+              "type": "text"
+            },
+            {
+              "label": "Amount",
+              "name": "amount",
+              "type": "text"
+            }
+          ],
+          "detail": [
+            {
+              "label": "Specification",
+              "name": "spec",
+              "type": "text"
+            },
+            {
+              "label": "Finish",
+              "name": "finish",
+              "type": "text"
+            }
+          ],
+          "errors": [
+            {
+              "message": "",
+              "name": "price",
+              "row": "q1",
+              "tone": "warn"
+            },
+            {
+              "message": "",
+              "name": "amount",
+              "row": "q1",
+              "tone": "warn"
+            }
+          ],
+          "fallback": {
+            "title": "quotation lines"
+          },
+          "id": "quotation",
+          "items": [
+            {
+              "blocks": [
+                {
+                  "id": "q1-photos",
+                  "items": [
+                    {
+                      "alt": "the desk as fitted",
+                      "src": "media/sample.svg"
+                    }
+                  ],
+                  "type": "images"
+                }
+              ],
+              "id": "q1",
+              "menu": [
+                {
+                  "action": "split",
+                  "label": "Split line"
+                },
+                {
+                  "action": "to-note",
+                  "confirm": {
+                    "message": "Its quantity and price are cleared.",
+                    "ok": "Turn into note",
+                    "title": "Turn line 1 into a note?"
+                  },
+                  "label": "Turn into note"
+                }
+              ],
+              "open": true,
+              "values": {
+                "item": "Oak desk",
+                "price": "380",
+                "qty": "2"
+              }
+            },
+            {
+              "id": "q1a",
+              "parent": "q1",
+              "values": {
+                "item": "Fitting",
+                "price": "60",
+                "qty": "1"
+              }
+            },
+            {
+              "id": "q2",
+              "kind": "note",
+              "menu": [
+                {
+                  "action": "to-item",
+                  "label": "Turn into item"
+                }
+              ],
+              "values": {
+                "note": "Delivery within two weeks of the order."
+              }
+            }
+          ],
+          "label": "quotation lines",
+          "name": "items",
+          "sum": [
+            "amount"
           ],
           "type": "lines"
         },
