@@ -42,7 +42,7 @@
     { "grab": { "row": "v2", "column": "unit" }, "reach": "metre", "want": null },
     { "grab": { "row": "v2", "column": "unit" }, "reach": "kg", "want": null },
     { "grab": { "row": "x", "column": "qty" }, "reach": "2", "want": null },
-    { "grab": { "row": "gb", "column": "name" }, "reach": "Taps", "want": null },
+    { "grab": { "row": "gb", "column": "name" }, "reach": "Taps", "want": { "row": "gb", "column": "name", "value": "Taps" }, "says": "Item, Valves, Taps" },
     { "grab": { "row": "v2", "column": "qty" }, "reach": 1, "want": null },
     { "grab": { "row": "v2", "column": "qty" }, "nudges": [{ "dir": "down" }], "want": null },
     { "grab": "v1", "reach": 1, "want": ["ga", "p1", "p2", "gb", "v2", "v1", "x"], "says": "Gate, 2 of 3 in Valves" },
@@ -68,5 +68,31 @@
     "gb": ["Move up", "Move to top"],
     "x": []
   },
-  "worked": { "p1": { "cost": 40 }, "v2": { "cost": 9900 }, "ga": {} }
+  "worked": { "p1": { "cost": 40 }, "v2": { "cost": 9900 }, "ga": {} },
+  "folded": {
+    "block": {
+      "type": "table",
+      "id": "folded",
+      "columns": [{ "id": "name", "label": "Item", "kind": "text" }],
+      "rows": [
+        { "id": "ga", "group": true, "fold": { "open": true }, "cells": { "name": "Pipes" } },
+        { "id": "p1", "cells": { "name": "Pipe" } },
+        { "id": "p2", "cells": { "name": "Elbow" } },
+        { "id": "gb", "group": true, "fold": { "open": false }, "cells": { "name": "Valves" } },
+        { "id": "v1", "cells": { "name": "Gate" } },
+        { "id": "v2", "cells": { "name": "Ball" } },
+        { "id": "gc", "group": true, "cells": { "name": "Cables" } },
+        { "id": "c1", "cells": { "name": "Cable" } }
+      ],
+      "reorder": { "action": "order", "name": "rows" }
+    },
+    "cases": [
+      { "grab": "p2", "nudges": [{ "dir": "down" }], "want": ["ga", "p1", "gb", "v1", "v2", "p2", "gc", "c1"], "says": "Elbow, 3 of 3 in Valves" },
+      { "grab": "c1", "nudges": [{ "dir": "up" }], "want": ["ga", "p1", "p2", "gb", "v1", "v2", "c1", "gc"], "says": "Cable, 3 of 3 in Valves" },
+      { "grab": "p1", "reach": 2, "want": ["ga", "p2", "gb", "v1", "v2", "p1", "gc", "c1"], "says": "Pipe, 3 of 3 in Valves" },
+      { "grab": "gb", "nudges": [{ "dir": "up" }], "want": ["gb", "v1", "v2", "ga", "p1", "p2", "gc", "c1"], "says": "Valves, 1 of 3" },
+      { "grab": "gb", "nudges": [{ "dir": "down", "big": true }], "want": ["ga", "p1", "p2", "gc", "c1", "gb", "v1", "v2"], "says": "Valves, 3 of 3" },
+      { "grab": "gc", "reach": -3, "want": ["gc", "c1", "ga", "p1", "p2", "gb", "v1", "v2"], "says": "Cables, 1 of 3" }
+    ]
+  }
 }

@@ -267,3 +267,57 @@ test("a React pick cell draws its option's label; Enter, ArrowDown and Enter on 
   ok(["piece", "metre", "day", "US dollar", "Thai baht"].every((l) => text.includes(l)), text);
   deepStrictEqual(run.report.sent, [{ screen: "s", action: "set-line", block: "lines", values: { cell: { row: "valve", column: "unit", value: "m" } } }]);
 });
+
+const blocks = (f) => JSON.parse(readFileSync(new URL(`../../../fixtures/blocks/${f}.json`, import.meta.url), "utf8"));
+
+async function drawn(b) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.setContent("<div id=react></div>");
+  await page.addScriptTag({ content: reactJs() });
+  await page.evaluate((b) => {
+    window.sent = [];
+    window.R.boot(document.getElementById("react"), { type: "screen", id: "s", blocks: [b] }, { sent: (a) => (window.sent.push({ action: a.action, block: a.block, values: a.values }), true), dropped: () => {} });
+  }, b);
+  return page;
+}
+
+test("a React folded group hides its items and keeps its own figures; its named toggle sends fold; its own cell edits with the group's id", async () => {
+  const page = await drawn(blocks("table-grid"));
+  const ids = () => page.$$eval("tbody tr", (rs) => rs.map((r) => r.dataset.id));
+  const cell = (row, col) => page.locator(`tr[data-id="${row}"] > td[data-c="${col}"]`);
+  deepStrictEqual(await ids(), ["g-pipe", "p1", "p2", "g-valve", "g-lab", "l1", "l2"]);
+  deepStrictEqual(await page.$$eval(".tbfd", (bs) => bs.map((b) => [b.getAttribute("aria-label"), b.getAttribute("aria-expanded"), b.textContent])), [
+    ["Collapse Pipework", "true", "▾"],
+    ["Expand Valves", "false", "▸"],
+  ]);
+  strictEqual(await page.$eval('tr[data-id="g-valve"] > td[data-l="Final"]', (e) => e.textContent), "36,000.00");
+  strictEqual(await page.$eval('tr[data-id="g-lab"] > td[data-l="Final"]', (e) => e.textContent), "24,800.00");
+  ok(await page.$eval('tr[data-id="p2"] > td[data-c="price"]', (e) => e.classList.contains("est")));
+  await page.getByRole("button", { name: "Expand Valves" }).click();
+  await page.getByRole("button", { name: "Collapse Pipework" }).focus();
+  await page.keyboard.press("Enter");
+  strictEqual(await page.locator(".tbl .tbi").count(), 0);
+  await cell("g-pipe", "margin").click();
+  await cell("g-pipe", "margin").locator("input").fill("22");
+  await page.keyboard.press("Enter");
+  deepStrictEqual(await page.evaluate(() => window.sent), [
+    { action: "fold", block: "grid", values: { row: "g-valve", open: true } },
+    { action: "fold", block: "grid", values: { row: "g-pipe", open: false } },
+    { action: "set-cell", block: "grid", values: { cell: { row: "g-pipe", column: "margin", value: 22 } } },
+  ]);
+  await page.close();
+});
+
+test("a React toned row and estimated cell carry their marks, and hide drops the bar's count and columns menu", async () => {
+  const costs = blocks("table-costs");
+  const page = await drawn(costs);
+  ok((await page.getAttribute('tr[data-id="c200"]', "class")).split(" ").includes("tn-warn"));
+  strictEqual(await page.locator('tr[data-id="c300"] > td.est').count(), 1);
+  strictEqual(await page.locator(".tbh .tbn").count(), 0);
+  strictEqual(await page.getByRole("button", { name: "columns" }).count(), 0);
+  const shown = await drawn({ ...costs, hide: null });
+  strictEqual(await shown.locator(".tbh .tbn").textContent(), "4 rows");
+  strictEqual(await shown.getByRole("button", { name: "columns" }).count(), 1);
+  await shown.close();
+  await page.close();
+});

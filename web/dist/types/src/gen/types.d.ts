@@ -1588,6 +1588,7 @@ export type Table = {
     empty?: string | null;
     export?: ExportFormat[] | null;
     filter?: boolean | null;
+    hide?: TablePart[] | null;
     id?: string | null;
     more?: Page | null;
     reorder?: Gesture | null;
@@ -1597,12 +1598,16 @@ export type Table = {
     sort?: TableSort | null;
     title?: string | null;
 };
+export type TablePart = "count" | "columns";
 export type TableRow = {
     cells: Record<string, Cell>;
+    estimated?: string[] | null;
     fixed?: boolean | null;
+    fold?: SectionFold | null;
     group?: boolean | null;
     id: string;
     tap?: Tap | null;
+    tone?: Tone | null;
 };
 export type TableSelect = {
     actions: BulkAction[];

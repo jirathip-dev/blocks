@@ -1,0 +1,9 @@
+{
+  "kind": "table",
+  "id": "costs",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Cost by code",
+  "children": []
+}

@@ -1,5 +1,5 @@
 import Blocks
-import BlocksUI
+@testable import BlocksUI
 import Foundation
 import AppKit
 import SwiftUI
@@ -91,4 +91,131 @@ extension RenderTests {
         let plain = NSHostingView(rootView: BlocksView(.table(t), source: .core).frame(width: 1440).environment(\.look, Look(still: true)))
         XCTAssertGreaterThan(host.fittingSize.height, plain.fittingSize.height + 40, "the retry row sits under the last row")
     }
+
+    private func hosted(_ block: Block, width: CGFloat, acted: @escaping @MainActor (BlockAction) -> Void = { _ in }) -> (NSWindow, NSHostingView<AnyView>) {
+        let view = BlocksView(block, source: .core, act: { acted($0) }, acted: { acted($0); return true }).frame(width: width).environment(\.look, Look(still: true))
+        let host = NSHostingView(rootView: AnyView(view))
+        let window = TableWindow(contentRect: CGRect(origin: .zero, size: host.fittingSize), styleMask: [], backing: .buffered, defer: false)
+        window.contentView = host
+        window.setFrameOrigin(CGPoint(x: -10_000, y: -10_000))
+        window.orderFrontRegardless()
+        window.makeKey()
+        host.layout()
+        return (window, host)
+    }
+
+    private func fields(_ view: NSView) -> [NSTextField] {
+        view.subviews.flatMap { sub in (sub as? NSTextField).map { [$0] } ?? fields(sub) }
+    }
+
+    private func keys(_ host: NSView) -> [NSView] {
+        host.subviews.filter { "\(type(of: $0))".contains("KeyViewProxy") && $0.frame.width == Scale.icon && $0.frame.height == Scale.icon }
+    }
+
+    private func toggles(_ t: Blocks.Table, width: CGFloat) -> [CGRect] {
+        var plain = t
+        plain.rows = t.rows.map { var r = $0; r.fold = nil; return r }
+        let before = Set(keys(hosted(.table(plain), width: width).1).map { "\($0.frame)" })
+        return keys(hosted(.table(t), width: width).1).map(\.frame).filter { !before.contains("\($0)") }.sorted { $0.minY < $1.minY }
+    }
+
+    private func press(_ window: NSWindow, _ host: NSView, _ rect: CGRect) async throws {
+        let at = host.convert(CGPoint(x: rect.midX, y: rect.midY), to: nil)
+        for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+            let event = try XCTUnwrap(
+                NSEvent.mouseEvent(
+                    with: type, location: at, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil,
+                    eventNumber: 0, clickCount: 1, pressure: 1))
+            window.sendEvent(event)
+            for _ in 0..<10 { await Task.yield() }
+        }
+    }
+
+    private func image(_ b: Blocks.Table, width: CGFloat = 1440) throws -> Data {
+        let host = NSHostingView(rootView: BlocksView(.table(b), source: .core).frame(width: width).environment(\.look, Look(still: true)))
+        host.frame.size = host.fittingSize
+        host.layout()
+        let rep = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+        host.cacheDisplay(in: host.bounds, to: rep)
+        return try XCTUnwrap(rep.tiffRepresentation)
+    }
+
+    func testAFoldedGroupHidesItsItemsAndItsToggleIsNamedAndSendsFoldWideAndOnAPhone() async throws {
+        guard case .table(let t) = try fixture("table-grid") else { return XCTFail("table-grid is a table") }
+        let pipe = try XCTUnwrap(t.rows.first { $0.id == "g-pipe" })
+        let valve = try XCTUnwrap(t.rows.first { $0.id == "g-valve" })
+        XCTAssertEqual(t.folding(pipe)?.name, "Collapse Pipework")
+        XCTAssertEqual(t.folding(pipe)?.state, "expanded")
+        XCTAssertEqual(t.folding(valve)?.name, "Expand Valves")
+        XCTAssertEqual(t.folding(valve)?.state, "collapsed")
+        XCTAssertNil(t.folding(try XCTUnwrap(t.rows.first { $0.id == "g-lab" })), "a group with no fold has no toggle")
+        let names = fields(hosted(.table(t), width: 1440).1).compactMap(\.placeholderString)
+        XCTAssertTrue(names.contains("Item, Steel pipe 2in, sch 40"), "an open group's items are drawn")
+        XCTAssertFalse(names.contains { $0.contains("Gate valve 3in") || $0.contains("Ball valve 2in") }, "a folded group's items are not drawn")
+        var open = t
+        open.rows = t.rows.map { var r = $0; r.fold = r.fold.map { _ in SectionFold(open: true) }; return r }
+        let tall = { (b: Blocks.Table) in NSHostingView(rootView: BlocksView(.table(b), source: .core).frame(width: 390).environment(\.look, Look(still: true))).fittingSize.height }
+        XCTAssertGreaterThan(tall(open), tall(t) + 2 * 40, "on a phone the folded group's two items are not drawn")
+        for width: CGFloat in [1440, 390] {
+            let marks = toggles(t, width: width)
+            XCTAssertEqual(marks.count, 2, "a toggle on Pipework and Valves at \(width)")
+            for (at, want) in [(1, ["row": JSONValue.string("g-valve"), "open": .bool(true)]), (0, ["row": .string("g-pipe"), "open": .bool(false)])] {
+                var sent: [BlockAction] = []
+                let (window, host) = hosted(.table(t), width: width) { sent.append($0) }
+                defer { window.orderOut(nil) }
+                guard marks.indices.contains(at) else { continue }
+                try await press(window, host, marks[at])
+                for _ in 0..<20 where sent.isEmpty { await Task.yield() }
+                XCTAssertEqual(sent, [BlockAction(action: "fold", block: "grid", values: want)], "\(width)")
+            }
+        }
+    }
+
+    func testAGroupRowDrawsItsOwnFigureOverTheSubtotalAndItsEditableCellSendsTheGroupsEdit() async throws {
+        guard case .table(let t) = try fixture("table-grid") else { return XCTFail("table-grid is a table") }
+        var subtotal = t
+        subtotal.rows[0].cells["final"] = .number(24100)
+        XCTAssertNotEqual(try image(t), try image(subtotal), "Pipework's own final is drawn, not the subtotal of its items")
+        var sent: [BlockAction] = []
+        let (window, host) = hosted(.table(t), width: 1440) { sent.append($0) }
+        defer { window.orderOut(nil) }
+        let field = try XCTUnwrap(fields(host).first { $0.placeholderString == "Margin, Pipework" }, "the group's margin is a field")
+        XCTAssertEqual(field.stringValue, "20")
+        XCTAssertTrue(window.makeFirstResponder(field))
+        for _ in 0..<5 { await Task.yield() }
+        let editor = try XCTUnwrap(field.currentEditor() as? NSTextView)
+        editor.selectAll(nil)
+        editor.insertText("25", replacementRange: editor.selectedRange())
+        for _ in 0..<5 { await Task.yield() }
+        editor.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+        for _ in 0..<20 where sent.isEmpty { await Task.yield() }
+        XCTAssertEqual(
+            sent, [BlockAction(action: "set-cell", block: "grid", values: ["cell": .object(["row": .string("g-pipe"), "column": .string("margin"), "value": .number(25)])])])
+    }
+
+    func testAToneRowIsTintedAnEstimatedCellIsWarnAndHideDropsTheCountAndColumnsMenu() throws {
+        let block = try fixture("table-costs")
+        guard case .table(let t) = block else { return XCTFail("table-costs is a table") }
+        var plain = t
+        plain.rows = t.rows.map { var r = $0; r.tone = nil; r.estimated = nil; return r }
+        var toned = plain
+        toned.rows[1].tone = .warn
+        var guessed = plain
+        guessed.rows[2].estimated = ["actual"]
+        let amber = try near(Look(still: true).palette.amber)
+        let warm = { (b: Blocks.Table) in try self.pixels(BlocksView(.table(b), source: .core), width: 1440, amber) }
+        XCTAssertEqual(try warm(plain), 0, "no tone, no estimate: no warn colour")
+        XCTAssertGreaterThan(try warm(toned), 20, "the warn row's start bar")
+        XCTAssertGreaterThan(try warm(guessed), 0, "the estimated actual is drawn in warn")
+        XCTAssertGreaterThan(try warm(t), try warm(toned))
+        let hides = { (parts: [TablePart]?) in var b = t; b.hide = parts; return try self.image(b) }
+        XCTAssertEqual(try hides([.count, .columns]), try image(t))
+        XCTAssertNotEqual(try hides([.columns]), try image(t), "without hide count the rows count is drawn")
+        XCTAssertNotEqual(try hides([.count]), try image(t), "without hide columns the columns menu is drawn")
+        XCTAssertNotEqual(try hides(nil), try hides([.count]))
+    }
+}
+
+private final class TableWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
 }

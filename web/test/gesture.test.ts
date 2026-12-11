@@ -156,13 +156,14 @@ test("the one zoom: Ctrl and wheel live then settled, + and 0, and a double tap,
 
 test("table rules give fixtures/gesture/table.json the crate's cells, orders, words, steps and worked cells", async () => {
   const { grid, worked } = await import("../src/core/kind/table.ts");
-  const { block, cases, steps, worked: want } = read("table.json");
+  const { block: quote, cases, steps, worked: want, folded } = read("table.json");
   ok(cases.length >= 20);
-  for (const c of cases) {
+  for (const [block, c] of [...cases.map((c) => [quote, c]), ...folded.cases.map((c) => [folded.block, c])]) {
     const got = c.reach !== undefined ? grid.candidate(block, c.grab, c.reach) : c.nudges.reduce((from, n) => from && grid.nudge(block, c.grab, from, n), grid.start(block, c.grab));
     deepStrictEqual(got, c.want, `${JSON.stringify(c.grab)} ${JSON.stringify(c.reach ?? c.nudges)}`);
     deepStrictEqual(got && grid.says(block, c.grab, got), c.says ?? null, JSON.stringify(c.grab));
   }
+  const block = quote;
   for (const [g, w] of Object.entries(steps)) deepStrictEqual(grid.steps(block, g).map(([n]) => n), w, g);
   for (const [id, cells] of Object.entries(want)) {
     const r = worked(block, block.rows.find((x) => x.id === id));

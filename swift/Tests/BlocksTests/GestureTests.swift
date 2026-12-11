@@ -120,7 +120,9 @@ final class GestureTests: XCTestCase {
         let t = try XCTUnwrap(f["block"]).decode(Blocks.Table.self)
         let cases = f.list("cases")
         XCTAssertGreaterThanOrEqual(cases.count, 20)
-        for c in cases {
+        let folded = try XCTUnwrap(f["folded"]?["block"]).decode(Blocks.Table.self)
+        let all = cases.map { (t, $0) } + (f["folded"]?.list("cases") ?? []).map { (folded, $0) }
+        for (t, c) in all {
             let g = cell(c["grab"])
             let got: GridChange? =
                 if let r = c["reach"] {

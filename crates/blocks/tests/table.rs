@@ -1,6 +1,8 @@
+use blocks::gesture::{Rules, Word};
 use blocks::site::{self, Head, Look, Site};
 use blocks::{
-    apply, diff, samples, theme, Block, Built, Cell, Child, Column, ColumnKind, Op, Screen, Table, TableRow, Total,
+    apply, diff, samples, theme, Block, Built, Cell, CellEdit, Child, Column, ColumnKind, GridChange, GridGrab,
+    GridReach, Op, Screen, Table, TablePart, TableRow, Total,
 };
 
 fn invoices() -> Table {
@@ -256,4 +258,104 @@ fn a_pick_cell_holds_its_value_draws_its_label_takes_only_its_values_and_a_calc_
     assert_eq!(t.worked(&t.rows[3]).cells["code"], Cell::Text("6 day".into()));
     t.rows[3].cells.insert("unit".into(), Cell::Text("m".into()));
     assert_eq!(t.worked(&t.rows[3]).cells["code"], Cell::Text("6 m".into()));
+}
+
+fn sample(id: &str) -> Table {
+    let tables = samples().into_iter().filter_map(|(_, b)| match b {
+        Block::Table(t) => Some(*t),
+        _ => None,
+    });
+    tables.into_iter().find(|t| t.id.as_deref() == Some(id)).unwrap()
+}
+
+#[test]
+fn a_group_row_draws_its_own_cells_over_its_subtotal_and_a_folded_group_only_its_header() {
+    let grid = sample("grid");
+    let html = page(grid.clone(), "en");
+    let pipe = html
+        .split("data-id=\"g-pipe\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(
+        pipe.contains("aria-label=\"Collapse Pipework\" aria-expanded=\"true\""),
+        "{pipe}"
+    );
+    assert!(pipe.contains(">▾<"));
+    assert!(pipe.contains(">26,500.00</td>"), "{pipe}");
+    assert!(!pipe.contains(">24,100.00<"), "{pipe}");
+    let valve = html
+        .split("data-id=\"g-valve\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(
+        valve.contains("aria-label=\"Expand Valves\" aria-expanded=\"false\""),
+        "{valve}"
+    );
+    assert!(valve.contains("<span class=\"tbgn\">2</span>"));
+    assert!(!html.contains("data-id=\"v1\""));
+    assert!(html.contains("data-id=\"p1\"") && html.contains("data-id=\"l1\""));
+    let lab = html
+        .split("data-id=\"g-lab\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(!lab.contains("<button"), "{lab}");
+    let cell = |row: &str| GridGrab::Cell {
+        row: row.into(),
+        column: "margin".into(),
+    };
+    assert_eq!(grid.word(&cell("g-pipe")), Some(Word::Edit));
+    assert_eq!(grid.word(&cell("l2")), None);
+    let sent = grid.candidate(&cell("g-pipe"), &GridReach::Text("25".into()));
+    assert_eq!(
+        sent,
+        Some(GridChange::Cell(CellEdit {
+            row: "g-pipe".into(),
+            column: "margin".into(),
+            value: Cell::Number(25.into()),
+        }))
+    );
+}
+
+#[test]
+fn a_toned_row_an_estimated_cell_and_a_hidden_count_draw_as_designed() {
+    let costs = sample("costs");
+    let html = page(costs.clone(), "en");
+    assert!(html.contains("<tr class=\"tn tn-warn\" data-id=\"c200\">"), "{html}");
+    assert!(html.contains("<tr data-id=\"c100\">"));
+    let est = html
+        .split("data-id=\"c300\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(est.contains("class=\"end k-money p-value est\""), "{est}");
+    assert_eq!(est.matches(" est\"").count(), 1);
+    assert!(!html.contains("class=\"tbn\""));
+    assert!(page(invoices(), "en").contains("<span class=\"tbn\">5 rows</span>"));
+    assert!(!costs.shows(&TablePart::Count) && !costs.shows(&TablePart::Columns));
+    assert!(invoices().shows(&TablePart::Columns));
+    let grid = sample("grid");
+    let p2 = html_row(&page(grid, "en"), "p2");
+    assert_eq!(p2.matches(" est\"").count(), 1, "{p2}");
+}
+
+fn html_row(html: &str, id: &str) -> String {
+    let at = format!("data-id=\"{id}\"");
+    html.split(at.as_str())
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap()
+        .into()
 }

@@ -3728,7 +3728,12 @@
       "rows": [
         {
           "cells": {
+            "final": 26500,
+            "margin": 20,
             "name": "Pipework"
+          },
+          "fold": {
+            "open": true
           },
           "group": true,
           "id": "g-pipe"
@@ -3753,11 +3758,19 @@
             "price": 95,
             "qty": 24
           },
+          "estimated": [
+            "price"
+          ],
           "id": "p2"
         },
         {
           "cells": {
+            "final": 36000,
+            "margin": 15,
             "name": "Valves"
+          },
+          "fold": {
+            "open": false
           },
           "group": true,
           "id": "g-valve"
@@ -4174,6 +4187,78 @@
         }
       ],
       "title": "Costing lines",
+      "type": "table"
+    },
+    {
+      "columns": [
+        {
+          "id": "code",
+          "kind": "text",
+          "label": "Cost code"
+        },
+        {
+          "currency": "THB",
+          "id": "budget",
+          "kind": "money",
+          "label": "Budget",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "actual",
+          "kind": "money",
+          "label": "Actual",
+          "total": "sum"
+        }
+      ],
+      "fallback": {
+        "subtitle": "4 rows · total budget ฿1,830,000.00",
+        "title": "Cost by code"
+      },
+      "hide": [
+        "count",
+        "columns"
+      ],
+      "id": "costs",
+      "rows": [
+        {
+          "cells": {
+            "actual": 98500,
+            "budget": 120000,
+            "code": "100 · Site prep"
+          },
+          "id": "c100"
+        },
+        {
+          "cells": {
+            "actual": 912400,
+            "budget": 860000,
+            "code": "200 · Structure"
+          },
+          "id": "c200",
+          "tone": "warn"
+        },
+        {
+          "cells": {
+            "actual": 402000,
+            "budget": 540000,
+            "code": "300 · MEP"
+          },
+          "estimated": [
+            "actual"
+          ],
+          "id": "c300"
+        },
+        {
+          "cells": {
+            "actual": 120500,
+            "budget": 310000,
+            "code": "400 · Finishes"
+          },
+          "id": "c400"
+        }
+      ],
+      "title": "Cost by code",
       "type": "table"
     },
     {

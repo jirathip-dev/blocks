@@ -1371,6 +1371,7 @@ svg.sdi{height:var(--icon)}
 .pgl.rows .pgn{grid-row:1}.pgl.rows .pgt{grid-column:2;grid-row:1/3}.pgl.rows .pgv{grid-column:3;grid-row:1/3;text-align:right}
 .pgl.rows .pgs{grid-column:1;grid-row:2}
 }
+:scope{--tb-wash:10%}
 .tbl{position:relative;container-type:inline-size;margin:var(--seam) 0}
 .tbh{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
 .tbn{margin-right:auto;color:var(--mute);font-size:var(--fs-meta)}
@@ -1440,6 +1441,12 @@ svg.sdi{height:var(--icon)}
 .tbl tr.grp>td.nil{font-weight:400}
 .tbl tbody:has(>tr.grp)>tr:not(.grp)>.p-title{padding-inline-start:calc(var(--s3) * 2)}
 .tbl .tbgn{margin-left:var(--sep);color:var(--mute);font-size:var(--fs-meta);font-weight:400}
+.tbl .tbfd{min-width:var(--s4);min-height:var(--s4);margin:0 var(--s1) 0 0;padding:0;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer}
+.tbl .tbfd::before,.tbl .tbfd::after{content:none}
+.tbl .est{color:var(--a);font-style:italic}
+.tbl tr:is(.tn-ok,.tn-working){--t:var(--g)}.tbl tr:is(.tn-warn,.tn-needs){--t:var(--a)}.tbl tr:is(.tn-bad,.tn-fail){--t:var(--r)}.tbl tr.tn-done{--t:var(--l)}.tbl tr.tn-info{--t:var(--c)}.tbl tr.tn-accent{--t:var(--p)}.tbl tr:is(.tn-mute,.tn-idle){--t:var(--mute)}
+.tbl tbody tr.tn>td{background:color-mix(in oklab,var(--t) var(--tb-wash),var(--card))}
+.tbl tbody tr.tn>td:first-child{box-shadow:inset var(--mark) 0 0 var(--t)}
 .tbl.ed tbody tr{transition:transform calc(var(--enter) * var(--motion,1)) var(--ease),opacity calc(var(--enter) * var(--motion,1)) var(--ease)}
 .tbl tr:is(.lift,:has(>.tbg>.b-hd[data-phase=pressed])){position:relative;z-index:3}
 .tbl tr:is(.lift,:has(>.tbg>.b-hd[data-phase=pressed]))>td{background:var(--card);box-shadow:inset 0 var(--ring) var(--l),inset 0 calc(var(--ring) * -1) var(--l)}
@@ -1505,6 +1512,8 @@ svg.sdi{height:var(--icon)}
 .tbl tr.grp{align-items:center;background:var(--bg)}
 .tbl tr.grp::before,.tbl tr.grp>.p-meta{display:none}
 .tbl tr.grp>.p-value{font-weight:600}
+.tbl tbody tr.tn{background:color-mix(in oklab,var(--t) var(--tb-wash),var(--card));box-shadow:inset var(--mark) 0 0 var(--t)}
+.tbl tbody tr.tn>td,.tbl tbody tr.tn>td:first-child{background:none;box-shadow:none}
 .tbl .p-meta.k-spark:not(.nil){order:6;margin-inline-start:auto}
 .tbl .p-meta.k-spark::before,.tbl .p-meta:not(.nil)~.p-meta.k-spark::before{content:none}
 }

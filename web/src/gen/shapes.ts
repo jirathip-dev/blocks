@@ -8976,6 +8976,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "hide": {
+        "items": {
+          "$ref": "#/$defs/TablePart"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -9051,6 +9060,20 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "TablePart": {
+    "anyOf": [
+      {
+        "enum": [
+          "count",
+          "columns"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "TableRow": {
     "properties": {
       "cells": {
@@ -9059,10 +9082,29 @@ export const defs: Record<string, Shape> = {
         },
         "type": "object"
       },
+      "estimated": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "fixed": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "group": {
@@ -9078,6 +9120,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
           },
           {
             "type": "null"

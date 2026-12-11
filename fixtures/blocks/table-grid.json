@@ -65,9 +65,14 @@
     {
       "id": "g-pipe",
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework"
       },
-      "group": true
+      "group": true,
+      "fold": {
+        "open": true
+      }
     },
     {
       "id": "p1",
@@ -89,14 +94,22 @@
         "name": "Elbow 2in 90°",
         "price": 95,
         "qty": 24
-      }
+      },
+      "estimated": [
+        "price"
+      ]
     },
     {
       "id": "g-valve",
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves"
       },
-      "group": true
+      "group": true,
+      "fold": {
+        "open": false
+      }
     },
     {
       "id": "v1",

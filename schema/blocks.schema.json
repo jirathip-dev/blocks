@@ -10441,7 +10441,7 @@
     },
     "Table": {
       "additionalProperties": true,
-      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export.",
+      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export; `hide` drops the rows count or the columns menu.",
       "properties": {
         "calc": {
           "additionalProperties": {
@@ -10486,6 +10486,15 @@
         "filter": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "hide": {
+          "items": {
+            "$ref": "#/$defs/TablePart"
+          },
+          "type": [
+            "array",
             "null"
           ]
         },
@@ -10564,8 +10573,22 @@
       ],
       "type": "object"
     },
+    "TablePart": {
+      "anyOf": [
+        {
+          "enum": [
+            "count",
+            "columns"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "TableRow": {
-      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, or heads a group.",
+      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint and its estimated cells' column ids.",
       "properties": {
         "cells": {
           "additionalProperties": {
@@ -10573,10 +10596,29 @@
           },
           "type": "object"
         },
+        "estimated": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "fixed": {
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "group": {
@@ -10592,6 +10634,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
             },
             {
               "type": "null"

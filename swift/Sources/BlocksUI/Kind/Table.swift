@@ -75,6 +75,19 @@ extension Blocks.Table {
         return shown < n ? "Total of \(shown) shown" : "Total of \(n) loaded"
     }
 
+    internal static func open(_ rows: [Blocks.TableRow]) -> [(offset: Int, element: Blocks.TableRow)] {
+        var shut = false
+        return rows.enumerated().filter { _, r in
+            if r.group == true { shut = r.shut }
+            return r.group == true || !shut
+        }
+    }
+
+    internal func folding(_ r: Blocks.TableRow) -> (name: String, state: String)? {
+        guard r.group == true, let f = r.fold else { return nil }
+        return ("\(f.open ? "Collapse" : "Expand") \(name(r))", f.open ? "expanded" : "collapsed")
+    }
+
     internal func barMax(_ c: Column) -> Double {
         c.max ?? rows.compactMap { if case .number(let n) = $0.cells[c.id] { n } else { nil } }.reduce(1, Swift.max)
     }
@@ -165,7 +178,7 @@ internal struct TableBar: View {
         HStack(spacing: 10) {
             if ticks.isEmpty {
                 Text(block.title ?? "").ui(15, .bold, look)
-                Text(count(n)).ui(12, .regular, look).foregroundStyle(look.palette.mute)
+                if block.hide?.contains(.count) != true { Text(count(n)).ui(12, .regular, look).foregroundStyle(look.palette.mute) }
                 if block.reorder != nil, sort != nil || !q.isEmpty {
                     Text("\(sort != nil ? "sorted" : "filtered"), so rows stay put").ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
                     Button("as sent") { (sort, q) = (nil, "") }
@@ -208,7 +221,7 @@ internal struct TableBar: View {
             }
         }
         .fixedSize()
-        if block.columns.count > 2 {
+        if block.columns.count > 2, block.hide?.contains(.columns) != true {
             Menu(hidden.isEmpty ? "columns" : "columns · \(hidden.count) hidden") {
                 ForEach(block.columns.dropFirst(), id: \.id) { c in
                     Toggle(c.label, isOn: Binding { !hidden.contains(c.id) } set: { on in
@@ -242,6 +255,7 @@ internal struct TableCell: View {
     internal let col: Column
     internal let cell: Cell?
     internal let thai: Bool
+    internal var est = false
 
     internal var body: some View {
         let text = col.shown(cell, thai: thai, at: fixed.orNow)
@@ -263,18 +277,12 @@ internal struct TableCell: View {
                     Rectangle().fill(look.palette.line).frame(width: 48, height: 6)
                         .overlay(alignment: .leading) { Rectangle().fill(look.palette.tone(col.tone?.rawValue) ?? look.palette.link).frame(width: 48 * fill) }
                 }
-                Text(text).ui(14, .regular, look).lineLimit(1).truncationMode(.tail)
+                Text(text).ui(14, .regular, look).lineLimit(1).truncationMode(.tail).italic(est)
+                    .foregroundStyle(est ? AnyShapeStyle(look.palette.amber) : AnyShapeStyle(.foreground))
                     .frame(maxWidth: col.width.map { CGFloat($0) * 8 }, alignment: col.end ? .trailing : .leading)
             }
         }
-    }
-}
-
-internal struct SparkLine: Shape {
-    internal let points: [(x: Double, y: Double)]
-
-    internal func path(in r: CGRect) -> Path {
-        Path { p in p.addLines(points.map { CGPoint(x: r.minX + $0.x * r.width, y: r.maxY - $0.y * r.height) }) }
+        .accessibilityHint(est ? "estimate" : "")
     }
 }
 
@@ -315,7 +323,7 @@ internal struct TableGrid: View {
                 }
                 ForEach(cols, id: \.id) { c in header(c).gridColumnAlignment(c.end ? .trailing : .leading) }
             }
-            ForEach(Array(rows.enumerated()), id: \.element.id) { i, r in
+            ForEach(Blocks.Table.open(rows), id: \.element.id) { i, r in
                 GridRow {
                     if handles { GridHandle(block: block, row: r, grid: $grid) }
                     if block.select != nil {
@@ -324,13 +332,16 @@ internal struct TableGrid: View {
                         }
                     }
                     ForEach(Array(cols.enumerated()), id: \.element.id) { j, c in
-                        if r.group == true {
-                            GroupCell(block: block, col: c, first: j == 0, rows: rows, at: i, thai: thai, grid: grid)
-                        } else if j == 0, r.tap != nil, block.edit == nil {
-                            ActButton(source: Source(tap: r.tap)) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
-                        } else {
-                            GridCell(block: block, row: r, col: c, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
+                        Group {
+                            if r.group == true, j == 0 || r.cells[c.id] == nil {
+                                GroupCell(block: block, col: c, first: j == 0, rows: rows, at: i, thai: thai, grid: grid)
+                            } else if j == 0, r.tap != nil, block.edit == nil {
+                                ActButton(source: Source(tap: r.tap)) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
+                            } else {
+                                GridCell(block: block, row: r, col: c, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
+                            }
                         }
+                        .modifier(RowTone(tone: r.tone, bar: j == 0))
                     }
                 }
                 .fontWeight(r.group == true ? .semibold : nil)
@@ -390,7 +401,7 @@ internal struct TablePhone: View {
         let part = { (p: PhonePart) in cols.indices.filter { roles[$0] == p }.map { cols[$0] } }
         let items = rows.filter { $0.group != true }
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(rows.enumerated()), id: \.element.id) { i, r in
+            ForEach(Blocks.Table.open(rows), id: \.element.id) { i, r in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     if handles { GridHandle(block: block, row: r, grid: $grid) }
                     if block.select != nil, r.group != true {
@@ -399,9 +410,13 @@ internal struct TablePhone: View {
                         }
                     }
                     if r.group == true {
-                        Text(block.name(r)).ui(15, .semibold, look)
-                        Spacer(minLength: Scale.pad)
-                        if let c = part(.value).first { GroupCell(block: block, col: c, first: false, rows: rows, at: i, thai: thai, grid: grid) }
+                        RowFold(block: block, row: r)
+                        if block.edit != nil, r.fixed != true, block.columns.dropFirst().contains(where: block.editable) {
+                            Button { grid.sheet = r.id } label: { group(r, i, part) }.buttonStyle(.plain)
+                                .accessibilityLabel("Edit \(block.name(r))")
+                        } else {
+                            group(r, i, part)
+                        }
                     } else if block.edit != nil {
                         Button { grid.sheet = r.id } label: { line(r, part, more: true) }.buttonStyle(.plain)
                             .accessibilityLabel("Edit \(block.name(r))")
@@ -411,6 +426,7 @@ internal struct TablePhone: View {
                 }
                 .padding(12)
                 .background(r.group == true ? look.palette.background : .clear)
+                .modifier(RowTone(tone: r.tone, bleed: false))
                 Rectangle().fill(look.palette.line).frame(height: 1)
             }
             if let page = block.more {
@@ -428,6 +444,15 @@ internal struct TablePhone: View {
         }
     }
 
+    private func group(_ r: Blocks.TableRow, _ i: Int, _ part: (PhonePart) -> [Column]) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Token.s2) {
+            Text(block.name(r)).ui(15, .semibold, look)
+            Spacer(minLength: Scale.pad)
+            if let c = part(.value).first { GroupCell(block: block, col: c, first: false, rows: rows, at: i, thai: thai, grid: grid) }
+        }
+        .foregroundStyle(look.palette.foreground)
+    }
+
     private func line(_ r: Blocks.TableRow, _ part: (PhonePart) -> [Column], more: Bool) -> some View {
         let sparks = part(.meta).filter { $0.kind == .spark && r.cells[$0.id] != nil }
         let meta = part(.meta).filter { r.cells[$0.id] != nil && $0.kind != .spark }
@@ -437,7 +462,8 @@ internal struct TablePhone: View {
                 Text(part(.title).first.map { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow) } ?? r.id).ui(16, .regular, look)
                 Spacer(minLength: 4)
                 ForEach(part(.tag) + part(.value), id: \.id) { c in
-                    TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai).opacity(grid.waits(block, c, [r]) ? 0.5 : 1)
+                    TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai, est: r.estimated?.contains(c.id) == true)
+                        .opacity(grid.waits(block, c, [r]) ? 0.5 : 1)
                 }
                 if more { Text("›").ui(16, .bold, look).foregroundStyle(look.palette.mute) }
             }

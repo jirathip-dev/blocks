@@ -109,7 +109,12 @@
   "rows": [
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-0"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-0"
@@ -134,11 +139,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-2"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-3"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-3"
@@ -197,7 +210,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-9"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-9"
@@ -222,11 +240,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-11"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-12"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-12"
@@ -285,7 +311,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-18"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-18"
@@ -310,11 +341,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-20"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-21"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-21"
@@ -373,7 +412,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-27"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-27"
@@ -398,11 +442,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-29"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-30"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-30"
@@ -461,7 +513,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-36"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-36"
@@ -486,11 +543,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-38"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-39"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-39"
@@ -549,7 +614,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-45"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-45"
@@ -574,11 +644,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-47"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-48"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-48"
@@ -637,7 +715,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-54"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-54"
@@ -662,11 +745,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-56"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-57"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-57"
@@ -725,7 +816,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-63"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-63"
@@ -750,11 +846,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-65"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-66"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-66"
@@ -813,7 +917,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-72"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-72"
@@ -838,11 +947,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-74"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-75"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-75"
@@ -901,7 +1018,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-81"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-81"
@@ -926,11 +1048,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-83"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-84"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-84"
@@ -989,7 +1119,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-90"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-90"
@@ -1014,11 +1149,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-92"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-93"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-93"
@@ -1077,7 +1220,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-99"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-99"
@@ -1102,11 +1250,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-101"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-102"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-102"
@@ -1165,7 +1321,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-108"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-108"
@@ -1190,11 +1351,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-110"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-111"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-111"
@@ -1253,7 +1422,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-117"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-117"
@@ -1278,11 +1452,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-119"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-120"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-120"
@@ -1341,7 +1523,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-126"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-126"
@@ -1366,11 +1553,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-128"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-129"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-129"
@@ -1429,7 +1624,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-135"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-135"
@@ -1454,11 +1654,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-137"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-138"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-138"
@@ -1517,7 +1725,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-144"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-144"
@@ -1542,11 +1755,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-146"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-147"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-147"
@@ -1605,7 +1826,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-153"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-153"
@@ -1630,11 +1856,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-155"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-156"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-156"
@@ -1693,7 +1927,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-162"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-162"
@@ -1718,11 +1957,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-164"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-165"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-165"
@@ -1781,7 +2028,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-171"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-171"
@@ -1806,11 +2058,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-173"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-174"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-174"
@@ -1869,7 +2129,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-180"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-180"
@@ -1894,11 +2159,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-182"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-183"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-183"
@@ -1957,7 +2230,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-189"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-189"
@@ -1982,11 +2260,19 @@
         "price": 95,
         "qty": 24
       },
+      "estimated": [
+        "price"
+      ],
       "id": "p2-191"
     },
     {
       "cells": {
+        "final": 36000,
+        "margin": 15,
         "name": "Valves-192"
+      },
+      "fold": {
+        "open": false
       },
       "group": true,
       "id": "g-valve-192"
@@ -2045,7 +2331,12 @@
     },
     {
       "cells": {
+        "final": 26500,
+        "margin": 20,
         "name": "Pipework-198"
+      },
+      "fold": {
+        "open": true
       },
       "group": true,
       "id": "g-pipe-198"

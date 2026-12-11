@@ -1,0 +1,68 @@
+{
+  "type": "table",
+  "id": "costs",
+  "title": "Cost by code",
+  "columns": [
+    {
+      "id": "code",
+      "label": "Cost code",
+      "kind": "text"
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "kind": "money",
+      "currency": "THB",
+      "total": "sum"
+    },
+    {
+      "id": "actual",
+      "label": "Actual",
+      "kind": "money",
+      "currency": "THB",
+      "total": "sum"
+    }
+  ],
+  "rows": [
+    {
+      "id": "c100",
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      }
+    },
+    {
+      "id": "c200",
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "tone": "warn"
+    },
+    {
+      "id": "c300",
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ]
+    },
+    {
+      "id": "c400",
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      }
+    }
+  ],
+  "hide": [
+    "count",
+    "columns"
+  ]
+}

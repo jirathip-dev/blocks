@@ -4159,6 +4159,7 @@ public struct Table: Codable, Equatable, Sendable {
     public var empty: String?
     public var export: [ExportFormat]?
     public var filter: Bool?
+    public var hide: [TablePart]?
     public var id: String?
     public var more: Page?
     public var reorder: Gesture?
@@ -4168,13 +4169,14 @@ public struct Table: Codable, Equatable, Sendable {
     public var sort: TableSort?
     public var title: String?
 
-    public init(calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, id: String? = nil, more: Page? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+    public init(calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
         self.calc = calc
         self.columns = columns
         self.edit = edit
         self.empty = empty
         self.export = export
         self.filter = filter
+        self.hide = hide
         self.id = id
         self.more = more
         self.reorder = reorder
@@ -4186,19 +4188,33 @@ public struct Table: Codable, Equatable, Sendable {
     }
 }
 
+public struct TablePart: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let count = Self(rawValue: "count")
+    public static let columns = Self(rawValue: "columns")
+    public static let all: [Self] = [.count, .columns]
+}
+
 public struct TableRow: Codable, Equatable, Sendable {
     public var cells: [String: Cell]
+    public var estimated: [String]?
     public var fixed: Bool?
+    public var fold: SectionFold?
     public var group: Bool?
     public var id: String
     public var tap: Tap?
+    public var tone: Tone?
 
-    public init(cells: [String: Cell], fixed: Bool? = nil, group: Bool? = nil, id: String, tap: Tap? = nil) {
+    public init(cells: [String: Cell], estimated: [String]? = nil, fixed: Bool? = nil, fold: SectionFold? = nil, group: Bool? = nil, id: String, tap: Tap? = nil, tone: Tone? = nil) {
         self.cells = cells
+        self.estimated = estimated
         self.fixed = fixed
+        self.fold = fold
         self.group = group
         self.id = id
         self.tap = tap
+        self.tone = tone
     }
 }
 

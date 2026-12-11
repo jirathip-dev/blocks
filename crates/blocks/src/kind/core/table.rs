@@ -6,7 +6,7 @@ use serde_json::Number;
 
 use crate::expr::{eval, Expr, Lit};
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Era, Fallback, Fit, Gesture, Label, Page, Shown, Tap, Tone};
+use crate::kind::{Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone};
 
 listed! { 28: Table(Table) = "table" }
 
@@ -35,6 +35,7 @@ words!(PhonePart {
 });
 words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
+words!(TablePart { Count, Columns });
 
 /// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -80,13 +81,16 @@ wire! {
 }
 
 wire! {
-    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, or heads a group.
+    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint and its estimated cells' column ids.
     pub struct TableRow {
         id: String,
         cells: BTreeMap<String, Cell>,
         tap: Option<Tap>,
         fixed: Option<bool>,
         group: Option<bool>,
+        fold: Option<SectionFold>,
+        tone: Option<Tone>,
+        estimated: Option<Vec<String>>,
     }
 }
 
@@ -115,7 +119,7 @@ wire! {
 }
 
 kind! {
-    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export.
+    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export; `hide` drops the rows count or the columns menu.
     pub struct Table {
         id: Option<String>,
         title: Option<String>,
@@ -129,6 +133,7 @@ kind! {
         edit: Option<Gesture>,
         reorder: Option<Gesture>,
         calc: Option<BTreeMap<String, Expr>>,
+        hide: Option<Vec<TablePart>>,
         #[serde(rename = "more")]
         next: Option<Page>,
     }
@@ -485,7 +490,26 @@ impl TableRow {
     pub fn is_group(&self) -> bool {
         self.group == Some(true)
     }
+
+    /// Whether the row is a group row folded shut: only it is drawn, not its items.
+    pub fn is_shut(&self) -> bool {
+        self.is_group() && self.fold.as_ref().is_some_and(|f| !f.open)
+    }
+
+    /// Whether the cell in a column is marked an estimate.
+    pub fn is_estimated(&self, column: &str) -> bool {
+        self.estimated.iter().flatten().any(|c| c == column)
+    }
 }
+
+impl Table {
+    /// Whether the table draws `part` of its bar: not in `hide`.
+    pub fn shows(&self, part: &TablePart) -> bool {
+        !self.hide.iter().flatten().any(|p| p == part)
+    }
+}
+
+type Hidden = BTreeMap<String, Vec<String>>;
 
 fn chunks(order: &[String], head: impl Fn(&str) -> bool) -> (Vec<String>, Vec<Vec<String>>) {
     let mut prefix = vec![];
@@ -507,6 +531,28 @@ impl Table {
 
     fn head(&self, id: &str) -> bool {
         self.row(id).is_some_and(TableRow::is_group)
+    }
+
+    fn folded(&self, from: &[String], grab: &str) -> (Vec<String>, Hidden) {
+        let mut seen = vec![];
+        let mut hid = Hidden::new();
+        let mut under: Option<&String> = None;
+        for id in from {
+            if self.head(id) {
+                under = self.row(id).filter(|r| r.is_shut()).map(|_| id);
+                seen.push(id.clone());
+            } else if let Some(g) = under.filter(|_| id != grab) {
+                hid.entry(g.clone()).or_default().push(id.clone());
+            } else {
+                seen.push(id.clone());
+            }
+        }
+        (seen, hid)
+    }
+
+    fn unfolded(seen: Vec<String>, hid: &Hidden) -> Vec<String> {
+        let more = |id: &String| hid.get(id).cloned().unwrap_or_default();
+        seen.into_iter().flat_map(|id| [vec![id.clone()], more(&id)].concat()).collect()
     }
 
     fn column(&self, id: &str) -> Option<&Column> {
@@ -653,7 +699,7 @@ impl Rules for Table {
         let free = |id: &str| self.row(id).filter(|r| r.fixed != Some(true));
         match grab {
             GridGrab::Cell { row, column } => {
-                let cell = free(row).filter(|r| !r.is_group()).and(self.column(column));
+                let cell = free(row).and(self.column(column));
                 (self.edit.is_some() && cell.is_some_and(|c| self.editable(c))).then_some(Word::Edit)
             }
             GridGrab::Row(id) => (self.reorder.is_some() && free(id).is_some()).then_some(Word::Reorder),
@@ -685,7 +731,9 @@ impl Rules for Table {
             })),
             (GridChange::Order(o), GridReach::Rows(n)) => {
                 let GridGrab::Row(id) = grab else { return None };
-                self.rows_to(&o, id, *n).map(GridChange::Order)
+                let (seen, hid) = self.folded(&o, id);
+                let out = self.rows_to(&seen, id, *n)?;
+                Some(GridChange::Order(Self::unfolded(out, &hid)))
             }
             _ => None,
         }
@@ -694,7 +742,11 @@ impl Rules for Table {
     fn nudge(&self, grab: &GridGrab, from: &GridChange, by: Nudge) -> Option<GridChange> {
         self.word(grab)?;
         match (grab, from) {
-            (GridGrab::Row(id), GridChange::Order(o)) => self.nudged(o, id, by).map(GridChange::Order),
+            (GridGrab::Row(id), GridChange::Order(o)) => {
+                let (seen, hid) = self.folded(o, id);
+                let out = self.nudged(&seen, id, by)?;
+                Some(GridChange::Order(Self::unfolded(out, &hid)))
+            }
             _ => None,
         }
     }

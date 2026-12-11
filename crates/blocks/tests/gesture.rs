@@ -222,7 +222,10 @@ fn table_rules_give_each_fixture_case_its_cell_or_order_its_words_and_its_steps(
     let t: Table = serde_json::from_value(f["block"].clone()).unwrap();
     let cases: Vec<GridCase> = serde_json::from_value(f["cases"].clone()).unwrap();
     assert!(cases.len() >= 20);
-    for c in &cases {
+    let folded: Table = serde_json::from_value(f["folded"]["block"].clone()).unwrap();
+    let shut: Vec<GridCase> = serde_json::from_value(f["folded"]["cases"].clone()).unwrap();
+    let all = cases.iter().map(|c| (&t, c)).chain(shut.iter().map(|c| (&folded, c)));
+    for (t, c) in all {
         let got = match (&c.reach, &c.nudges) {
             (Some(r), _) => t.candidate(&c.grab, r),
             (None, Some(ns)) => ns

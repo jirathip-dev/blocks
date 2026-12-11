@@ -2,44 +2,16 @@ import type { Cell, Column, Table, TableRow, TableSort } from "../../gen/types.t
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
-import { atEnd as end, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../core/kind/table.ts";
+import { along, atEnd as end, cellRole as role, chunks, drawn, grid as rules, itemsOf, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
 import { edited, gestured, held, ticked } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
+import { cell, isEdit, isIds, pk, type Pos, press, shown, spark } from "../table-cell.ts";
 
-type Pos = { row: string; col: string };
 type St = { sort: TableSort | null; q: string; hidden: Set<string>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; no: string; sheet: string };
 
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const states = new Map<string, St>();
-
-const thai = () => document.documentElement.lang.startsWith("th");
-const shown = (c: Column, v: Cell | undefined) => cellText(c, v, thai());
-const pk = (p: Pos) => `${p.row}\n${p.col}`;
-const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
-const NS = "http://www.w3.org/2000/svg";
-
-function spark(x: Column, v: number[], said: string): SVGSVGElement {
-  const svg = document.createElementNS(NS, "svg");
-  const line = document.createElementNS(NS, "polyline");
-  line.setAttribute("points", sparkPoints(v));
-  svg.append(line);
-  for (const [k, a] of Object.entries({ class: `tbsp ${x.tone ?? ""}`, viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": said })) svg.setAttribute(k, a);
-  return svg;
-}
-const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
-
-function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean) {
-  const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${c.width ? " w" : ""}${blank ? " nil" : ""}`, ...kids);
-  e.dataset["l"] = c.label;
-  if (c.width) e.style.cssText = `--w:${c.width}ch`;
-  return e;
-}
-
-const press = <E extends HTMLElement>(e: E, go: () => void): E => {
-  e.onclick = go;
-  return e;
-};
 
 type View = { b: Table; c: Ctx; st: St; q: HTMLInputElement; box: HTMLElement; draw: () => void };
 type Shown = { cols: Column[]; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean };
@@ -130,12 +102,12 @@ function bar(v: View, d: Shown): HTMLElement[] {
     out.append(h("b", "tbt", `${d.sel} selected`));
     for (const a of b.select?.actions ?? []) out.append(press(btn(a.label, a.bad ? "bad" : "", undefined, a.action), () => send(v, a.action, { rows: [...st.sel] })));
     out.append(h("span", "tbn", b.more ? `of ${n} loaded` : ""));
-  } else out.append(...(b.title ? [h("b", "tbt", b.title)] : []), h("span", "tbn", count(v, d, n)));
+  } else out.append(...(b.title ? [h("b", "tbt", b.title)] : []), ...(b.hide?.includes("count") ? [] : [h("span", "tbn", count(v, d, n))]));
   if (b.reorder && !d.sel && (st.sort || st.q)) out.append(h("span", "tbn", `${st.sort ? "sorted" : "filtered"}, so rows stay put`), go(v, btn("as sent"), () => ((st.sort = null), (st.q = v.q.value = ""))));
   if (n && !d.sel) {
     if (b.filter !== false) out.append(v.q);
     out.append(sorter(v, d));
-    if (b.columns.length > 2) out.append(menu(v, "columns", st.hidden.size ? `columns · ${st.hidden.size} hidden` : "columns"));
+    if (b.columns.length > 2 && !b.hide?.includes("columns")) out.append(menu(v, "columns", st.hidden.size ? `columns · ${st.hidden.size} hidden` : "columns"));
   }
   const formats = n ? (b.export ?? []) : [];
   const [only] = formats;
@@ -143,7 +115,7 @@ function bar(v: View, d: Shown): HTMLElement[] {
   else if (formats.length) out.append(menu(v, "export", "export"));
   if (d.sel) out.append(go(v, btn("clear"), () => st.sel.clear()));
   const menus: HTMLElement[] = [];
-  if (st.menu === "columns" && !d.sel && n) {
+  if (st.menu === "columns" && !d.sel && n && !b.hide?.includes("columns")) {
     const m = el("div", "tbm");
     m.setAttribute("role", "group");
     m.setAttribute("aria-label", "Columns");
@@ -202,51 +174,83 @@ function grip(v: View, r: TableRow): HTMLElement {
   return td;
 }
 
+function fold(v: View, r: TableRow): HTMLElement[] {
+  const open = r.fold?.open;
+  if (open === undefined) return [];
+  const f = btn(open ? "▾" : "▸", "tbfd", undefined, "fold");
+  f.setAttribute("aria-label", `${open ? "Collapse" : "Expand"} ${named(v.b, r)}`);
+  f.setAttribute("aria-expanded", String(open));
+  f.onclick = (e) => (e.stopPropagation(), void v.c.act({ action: "fold", block: v.b.id, values: { row: r.id, open: !open } }, f));
+  return [f];
+}
+
 function group(v: View, d: Shown, i: number): HTMLElement {
   const r = d.rows[i] ?? { id: "", cells: {} };
   const items = itemsOf(d.rows, i);
-  const tr = h("tr", "grp", ...(d.handles ? [grip(v, r)] : []), ...(d.pick ? [el("td", "tbc")] : []));
+  const tr = h("tr", `grp ${tone(r)}`.trim(), ...(d.handles ? [grip(v, r)] : []), ...(d.pick ? [el("td", "tbc")] : []));
   tr.dataset["id"] = r.id;
   d.cols.forEach((x, j) => {
-    const sub = j > 0 && x.total && x.total !== "count" ? total(x, items) : null;
-    const td = cell("td", x, d.role[j] ?? "meta", j === 0 ? [shown(x, r.cells[x.id]), h("span", "tbgn", String(items.length))] : sub ? [sub[1]] : [], j > 0 && !sub);
+    if (j === 0 || r.cells[x.id] !== undefined) {
+      const td = own(v, d, r, x, j, waits(v, r));
+      if (j === 0) td.prepend(...fold(v, r)), td.append(h("span", "tbgn", String(items.length)));
+      return void tr.append(td);
+    }
+    const sub = x.total && x.total !== "count" ? total(x, items) : null;
+    const td = cell("td", x, d.role[j] ?? "meta", sub ? [sub[1]] : [], !sub);
     if (sub && role(v.b, x) === "app" && items.some((it) => waits(v, it))) td.classList.add("wait");
     tr.append(td);
   });
   return tr;
 }
 
+function kids(v: View, r: TableRow, x: Column, typed: boolean): (Element | string)[] {
+  const c = at(r, x.id), t = shown(x, c);
+  if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(v, r, x, c === true, typed)];
+  if (c === undefined) return [];
+  if (Array.isArray(c)) return x.kind === "spark" && c.length ? [spark(x, c, t)] : [t];
+  if (typeof c === "object") return [h("span", `tag ${c.tone ?? ""}`, t)];
+  if (x.kind !== "bar") return [t];
+  const max = x.max ?? Math.max(1, ...v.b.rows.map((r) => at(r, x.id)).filter((n) => typeof n === "number"));
+  const fill = el("i");
+  fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%`;
+  return [h("span", `tbb ${x.tone ?? ""}`, fill), t];
+}
+
+function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean): HTMLElement {
+  const { b, st } = v;
+  const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
+  const typed = k === "ed" && !r.fixed, kid = kids(v, r, x, typed);
+  const td = cell("td", x, d.role[i] ?? "meta", typed && x.kind !== "check" ? [h("span", "tbf", ...kid)] : kid, c === undefined && !typed);
+  if (x.width && c !== undefined) td.title = t;
+  if (d.ed) {
+    td.dataset["c"] = x.id;
+    td.tabIndex = st.cur && pk(st.cur) === pk(p) ? 0 : -1;
+    td.setAttribute("aria-label", [x.label, named(b, r), ...(t ? [t] : [])].join(", "));
+  }
+  if (typed && b.edit) td.dataset["act"] = b.edit.action;
+  if (k === "fx") td.setAttribute("aria-readonly", "true"), td.setAttribute("aria-description", "worked out");
+  marks(v, td, r, x, k === "app" && wait);
+  return td;
+}
+
+function marks(v: View, td: HTMLElement, r: TableRow, x: Column, wait: boolean): void {
+  const out = sent(v, r.id, x.id) !== undefined;
+  if (out) td.setAttribute("aria-busy", "true");
+  td.classList.toggle("sent", out);
+  td.classList.toggle("wait", wait);
+  td.classList.toggle("no", v.st.no === pk({ row: r.id, col: x.id }));
+  td.classList.toggle("est", r.estimated?.includes(x.id) === true);
+}
+
 function item(v: View, d: Shown, r: TableRow): HTMLElement {
   const { b, st } = v;
-  const max = (x: Column) => x.max ?? Math.max(1, ...b.rows.map((r) => at(r, x.id)).filter((n) => typeof n === "number"));
-  const tr = h("tr", [r.tap && !d.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : ""].filter(Boolean).join(" "));
+  const tr = h("tr", [r.tap && !d.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : "", tone(r)].filter(Boolean).join(" "));
   tr.dataset["id"] = r.id;
   if (r.tap && !d.ed) press(tr, () => v.c.tap(r.tap));
   if (d.handles) tr.append(grip(v, r));
   if (d.pick) tr.append(h("td", "tbc", tick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => (on ? st.sel.add(r.id) : st.sel.delete(r.id)))));
   const wait = waits(v, r);
-  d.cols.forEach((x, i) => {
-    const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
-    const fill = el("i");
-    fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%`;
-    const typed = k === "ed" && !r.fixed;
-    const kids = x.kind === "check" && (typeof c === "boolean" || typed) ? [box(v, r, x, c === true, typed)] : c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [spark(x, c, t)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, fill), t] : [t];
-    const td = cell("td", x, d.role[i] ?? "meta", typed && x.kind !== "check" ? [h("span", "tbf", ...kids)] : kids, c === undefined && !typed);
-    if (x.width && c !== undefined) td.title = t;
-    if (d.ed) {
-      td.dataset["c"] = x.id;
-      td.tabIndex = st.cur && pk(st.cur) === pk(p) ? 0 : -1;
-      td.setAttribute("aria-label", [x.label, named(b, r), ...(t ? [t] : [])].join(", "));
-    }
-    if (typed && b.edit) td.dataset["act"] = b.edit.action;
-    if (k === "fx") td.setAttribute("aria-readonly", "true");
-    if (k === "fx") td.setAttribute("aria-description", "worked out");
-    if (sent(v, r.id, x.id) !== undefined) td.setAttribute("aria-busy", "true");
-    if (sent(v, r.id, x.id) !== undefined) td.classList.add("sent");
-    if (k === "app" && wait) td.classList.add("wait");
-    if (st.no === pk(p)) td.classList.add("no");
-    tr.append(td);
-  });
+  d.cols.forEach((x, i) => tr.append(own(v, d, r, x, i, wait)));
   if (!d.ed) return tr;
   const more = go(v, Object.assign(h("button", "", "›"), { type: "button" }), () => (st.sheet = r.id));
   more.setAttribute("aria-label", `Edit ${named(b, r)}`);
@@ -257,7 +261,8 @@ function item(v: View, d: Shown, r: TableRow): HTMLElement {
 function body(v: View, d: Shown): HTMLElement {
   const { b, st } = v;
   const out = el("tbody");
-  d.rows.forEach((r, i) => out.append(r.group ? group(v, d, i) : item(v, d, r)));
+  const seen = drawn(d.rows);
+  d.rows.forEach((r, i) => seen.includes(r) && out.append(r.group ? group(v, d, i) : item(v, d, r)));
   if (!d.items.length) {
     const p = h("p", "empty", b.rows.length ? `No rows match “${st.q}”. ` : (b.empty ?? "No rows yet."));
     if (b.rows.length) p.append(go(v, btn("clear"), () => ((st.q = v.q.value = ""), v.box.dispatchEvent(new Event("unseek")))));
@@ -286,7 +291,6 @@ function foot(v: View, d: Shown): HTMLElement[] {
 }
 
 function live(v: View, r: TableRow): TableRow {
-  if (r.group) return r;
   const cells = { ...r.cells };
   for (const x of v.b.columns) {
     const s = sent(v, r.id, x.id);
@@ -294,7 +298,7 @@ function live(v: View, r: TableRow): TableRow {
   }
   const t = v.st.typed;
   if (t?.row === r.id) cells[t.col] = t.value;
-  return worked(v.b, { ...r, cells });
+  return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
 }
 
 function shows(v: View): Shown {
@@ -391,7 +395,7 @@ function open(v: View, p: Pos, o: Open = {}) {
     into.querySelector(".tbx")?.remove();
     if (o.field) return how === "blur" ? (refresh(v), open(v, p, o)) : v.draw();
     refresh(v);
-    const d = shows(v), ids = d.items.map((i) => i.id), cols = d.cols.map((i) => i.id);
+    const d = shows(v), ids = along(d.rows, p.col), cols = d.cols.map((i) => i.id);
     const [dr, dc] = ({ down: [1, 0], right: [0, 1], left: [0, -1] } satisfies Record<string, [number, number]>)[how] ?? [0, 0];
     const to = { row: ids[Math.min(ids.length - 1, ids.indexOf(p.row) + dr)] ?? p.row, col: cols[Math.max(0, Math.min(cols.length - 1, cols.indexOf(p.col) + dc))] ?? p.col };
     if (how !== "blur") cursor(v, to);
@@ -414,8 +418,7 @@ function keys(v: View, tb: HTMLElement) {
     const row = td?.parentElement?.dataset["id"];
     if (!td || !row || !td.dataset["c"]) return;
     const p = { row, col: td.dataset["c"] };
-    const m = moves[e.key];
-    const d = shows(v), ids = d.items.map((i) => i.id), cols = d.cols.map((i) => i.id);
+    const m = moves[e.key], d = shows(v), ids = along(d.rows, p.col), cols = d.cols.map((i) => i.id);
     if (m) cursor(v, { row: ids[Math.max(0, Math.min(ids.length - 1, ids.indexOf(row) + m[0]))] ?? row, col: cols[Math.max(0, Math.min(cols.length - 1, cols.indexOf(p.col) + m[1]))] ?? p.col });
     else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check"))) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, { typed: e.key });

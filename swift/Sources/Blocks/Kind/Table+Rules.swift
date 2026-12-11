@@ -141,9 +141,40 @@ extension Column {
     }
 }
 
+extension TableRow {
+    /// Whether the row is a group row folded shut: only it is drawn, not its items.
+    public var shut: Bool { group == true && fold?.open == false }
+}
+
 extension Table {
     private func row(_ id: String) -> TableRow? { rows.first { $0.id == id } }
     private func head(_ id: String) -> Bool { row(id)?.group == true }
+
+    private func folded(_ from: [String], _ g: String) -> (seen: [String], hid: [String: [String]]) {
+        var seen: [String] = []
+        var hid: [String: [String]] = [:]
+        var under: String?
+        for id in from {
+            if head(id) {
+                under = row(id).map(\.shut) == true ? id : nil
+                seen.append(id)
+            } else if let u = under, id != g {
+                hid[u, default: []].append(id)
+            } else {
+                seen.append(id)
+            }
+        }
+        return (seen, hid)
+    }
+
+    private func unfolded(_ out: [String]?, _ hid: [String: [String]]) -> [String]? {
+        out?.flatMap { [$0] + (hid[$0] ?? []) }
+    }
+
+    private func dragged(_ from: [String], _ g: String, _ n: Int) -> [String]? {
+        let (seen, hid) = folded(from, g)
+        return unfolded(rowsTo(seen, g, n), hid)
+    }
     private func column(_ id: String) -> Column? { columns.first { $0.id == id } }
 
     /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
@@ -259,7 +290,7 @@ extension Table: Rules {
         switch grab {
         case .row(let id): reorder != nil && free(id) != nil ? .reorder : nil
         case .cell(let r, let c):
-            edit != nil && free(r).map { $0.group != true } == true && column(c).map(editable) == true ? .edit : nil
+            edit != nil && free(r) != nil && column(c).map(editable) == true ? .edit : nil
         }
     }
 
@@ -273,7 +304,7 @@ extension Table: Rules {
 
     public func candidate(_ grab: GridGrab, _ reach: GridReach) -> GridChange? {
         switch (grab, start(grab), reach) {
-        case (.row(let id), .order(let o)?, .rows(let n)): rowsTo(o, id, n).map(GridChange.order)
+        case (.row(let id), .order(let o)?, .rows(let n)): dragged(o, id, n).map(GridChange.order)
         case (.cell(let r, let c), .cell?, .text(let t)):
             column(c)?.parse(t).map { .cell(CellEdit(row: r, column: c, value: $0)) }
         default: nil
@@ -282,7 +313,8 @@ extension Table: Rules {
 
     public func nudge(_ grab: GridGrab, from: GridChange, by: Nudge) -> GridChange? {
         guard word(grab) != nil, case .row(let id) = grab, case .order(let o) = from else { return nil }
-        return nudged(o, id, by).map(GridChange.order)
+        let (seen, hid) = folded(o, id)
+        return unfolded(nudged(seen, id, by), hid).map(GridChange.order)
     }
 
     public func steps(_ grab: GridGrab) -> [(String, Nudge)] {

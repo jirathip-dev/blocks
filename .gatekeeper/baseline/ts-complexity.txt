@@ -6,7 +6,6 @@ web/react/src/kinds/modal.ts: function modal: complexity over 20
 web/react/src/kinds/row.ts: function round: complexity over 20
 web/react/src/kinds/row.ts: function row: complexity over 20
 web/react/src/kinds/table.ts: function bar: complexity over 20
-web/react/src/kinds/table.ts: function: complexity over 20
 web/react/src/kinds/timeline.ts: function bar: complexity over 20
 web/shot/shot.ts: function boot: over 60 lines
 web/shot/shot.ts: function shot: complexity over 20
@@ -33,7 +32,6 @@ web/src/render/kind/media.ts: function marked: complexity over 20
 web/src/render/kind/modal.ts: function box: complexity over 20
 web/src/render/kind/row.ts: function row: complexity over 20
 web/src/render/kind/table.ts: function bar: complexity over 20
-web/src/render/kind/table.ts: function: complexity over 20
 web/src/render/kind/timeline.ts: function bar: complexity over 20
 web/src/scan/index.ts: function adjust: over 60 lines
 web/src/scan/page.ts: function corners: complexity over 20

@@ -10005,6 +10005,15 @@ var defs = {
           "null"
         ]
       },
+      "hide": {
+        "items": {
+          "$ref": "#/$defs/TablePart"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -10080,6 +10089,20 @@ var defs = {
     ],
     "type": "object"
   },
+  "TablePart": {
+    "anyOf": [
+      {
+        "enum": [
+          "count",
+          "columns"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "TableRow": {
     "properties": {
       "cells": {
@@ -10088,10 +10111,29 @@ var defs = {
         },
         "type": "object"
       },
+      "estimated": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "fixed": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "group": {
@@ -10107,6 +10149,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
           },
           {
             "type": "null"

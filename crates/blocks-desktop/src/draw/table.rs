@@ -1,14 +1,18 @@
 use std::collections::BTreeSet;
 
 use blocks::gesture::{Dir, Nudge, Rules};
-use blocks::{Cell, Column, ColumnKind, Fields, GridChange, GridGrab, GridReach, SortDir, Table, TableRow, TableSort, Tap, Total};
+use blocks::{
+    Cell, Column, ColumnKind, Fields, GridChange, GridGrab, GridReach, SortDir, Table, TablePart, TableRow, TableSort, Tap, Tone,
+    Total,
+};
 use egui::emath::Numeric;
-use egui::{ScrollArea, pos2, vec2, Align, Button, Checkbox, Grid, Key, Layout, RichText, Sense, Shape, Stroke, TextStyle, Ui, UiBuilder, WidgetInfo};
+use egui::{ScrollArea, pos2, vec2, Align, Button, Checkbox, Grid, Key, Layout, Rect, RichText, Sense, Shape, Stroke, TextStyle, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
 
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::look::Look;
 use crate::menu;
 
 pub(super) const DRAW: Option<Draw<Table>> = Some(draw);
@@ -61,11 +65,13 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
     ScrollArea::horizontal().id_salt(id.with("wide")).show(ui, |ui| {
         Grid::new(id.with("grid")).striped(true).show(ui, |ui| {
             head(b, &d, &mut st, ui, cx);
+            let mut shut = false;
             for (i, r) in d.rows.iter().enumerate() {
                 if r.is_group() {
-                    group(b, &d, i, r, ui, cx);
-                } else {
-                    item(b, &d, r, &mut st, ui, cx);
+                    shut = r.is_shut();
+                    toned(r, ui, cx, |ui, cx| group(b, &d, i, r, &mut st, ui, cx));
+                } else if !shut {
+                    toned(r, ui, cx, |ui, cx| item(b, &d, r, &mut st, ui, cx));
                 }
             }
             foot(b, &d, &st.q, ui, cx);
@@ -152,7 +158,9 @@ fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
             if let Some(t) = &b.title {
                 bidi::label(ui, RichText::new(t).strong().color(look.fg(ui)));
             }
-            bidi::label(ui, RichText::new(count(b, d, st)).color(look.mute(ui)));
+            if b.shows(&TablePart::Count) {
+                bidi::label(ui, RichText::new(count(b, d, st)).color(look.mute(ui)));
+            }
         } else {
             bulk(b, d, st, ui, cx);
         }
@@ -169,7 +177,7 @@ fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
                 let hint = bidi::text(ui, "filter");
                 bidi::edit(ui, &mut st.q, cx.on, |e| e.hint_text(hint).desired_width(160.0));
             }
-            if b.columns.len() > 2 {
+            if b.columns.len() > 2 && b.shows(&TablePart::Columns) {
                 let n = st.hidden.len();
                 let label = if n > 0 { format!("columns · {n} hidden") } else { "columns".into() };
                 if local(ui, cx, &label) {
@@ -294,7 +302,22 @@ fn aligned<R>(ui: &mut Ui, c: &Column, add: impl FnOnce(&mut Ui) -> R) -> R {
     .inner
 }
 
-fn group(b: &Table, d: &Shown<'_>, i: usize, r: &TableRow, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn toned(r: &TableRow, ui: &mut Ui, cx: &mut Cx<'_>, add: impl FnOnce(&mut Ui, &mut Cx<'_>)) {
+    let (slot, top) = (ui.painter().add(Shape::Noop), ui.cursor().top());
+    add(ui, cx);
+    if let Some(t) = &r.tone {
+        let look = cx.look;
+        let all = ui.min_rect();
+        let row = Rect::from_min_max(pos2(all.left(), top), all.right_bottom());
+        let ink = look.tone(ui, Some(t));
+        let edge = Rect::from_min_size(row.min, vec2(3.0, row.height()));
+        let tint = Shape::rect_filled(row, 0.0, look.tint(ui, ink, 0.14));
+        ui.painter().set(slot, Shape::Vec(vec![tint, Shape::rect_filled(edge, 0.0, ink)]));
+    }
+    ui.end_row();
+}
+
+fn group(b: &Table, d: &Shown<'_>, i: usize, r: &TableRow, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     if d.handles {
         grip(b, r, ui, cx);
@@ -304,16 +327,37 @@ fn group(b: &Table, d: &Shown<'_>, i: usize, r: &TableRow, ui: &mut Ui, cx: &mut
     }
     let n = d.rows.iter().skip(i + 1).take_while(|x| !x.is_group()).count();
     for (j, c) in d.cols.iter().enumerate() {
-        let text = if j == 0 {
+        if j == 0 {
             let name = r.cells.get(&c.id).map(|v| c.shown(v, false)).unwrap_or_default();
-            format!("{name}  {n}")
+            aligned(ui, c, |ui| {
+                if let Some(f) = &r.fold {
+                    fold(b, r, f.open, ui, cx);
+                }
+                bidi::label(ui, RichText::new(format!("{name}  {n}")).strong().color(look.fg(ui)));
+            });
+        } else if r.cells.contains_key(&c.id) {
+            field(b, r, c, None, st, ui, cx);
         } else {
             let sub = c.total.as_ref().filter(|t| **t != Total::Count).and_then(|_| Table::subtotal(c, &d.rows, i));
-            sub.map(|(_, v)| v).unwrap_or_default()
-        };
-        aligned(ui, c, |ui| bidi::label(ui, RichText::new(text).strong().color(look.fg(ui))));
+            let text = sub.map(|(_, v)| v).unwrap_or_default();
+            aligned(ui, c, |ui| bidi::label(ui, RichText::new(text).strong().color(look.fg(ui))));
+        }
     }
-    ui.end_row();
+}
+
+fn fold(b: &Table, r: &TableRow, open: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let name = format!("{} {}", if open { "Collapse" } else { "Expand" }, b.name(r));
+    let mark = RichText::new(if open { "▾" } else { "▸" }).color(cx.look.mute(ui));
+    let (key, on) = (format!("fold:{}", r.id), cx.act_on(Some("fold")));
+    let pressed = act::pressed(ui, cx, Some(&key), on, Some("fold"), Button::new(bidi::text(ui, mark)).frame(false));
+    ui.ctx().accesskit_node_builder(pressed.id, |n| {
+        n.set_label(name.as_str());
+        n.set_expanded(open);
+    });
+    if pressed.clicked() {
+        let values = [("row".into(), Value::from(r.id.as_str())), ("open".into(), Value::Bool(!open))];
+        act::send(cx, "fold", Fields::from_iter(values));
+    }
 }
 
 fn item(b: &Table, d: &Shown<'_>, r: &TableRow, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
@@ -335,18 +379,27 @@ fn item(b: &Table, d: &Shown<'_>, r: &TableRow, st: &mut St, ui: &mut Ui, cx: &m
         cx.rec.action(a);
     }
     for c in &d.cols {
-        let grab = GridGrab::Cell { row: r.id.clone(), column: c.id.clone() };
-        if b.edit.is_some() && b.word(&grab).is_some() && c.kind == ColumnKind::Check {
-            ticked(b, r, c, &grab, ui, cx);
-        } else if b.edit.is_some() && b.word(&grab).is_some() && c.kind == ColumnKind::Pick {
-            picked(b, r, c, &grab, ui, cx);
-        } else if b.edit.is_some() && b.word(&grab).is_some() {
-            typed(b, r, c, &grab, st, ui, cx);
-        } else {
-            tapped(ui, cx, tap, |ui, cx| aligned(ui, c, |ui| cell(b, c, r.cells.get(&c.id), ui, cx)));
-        }
+        field(b, r, c, tap, st, ui, cx);
     }
-    ui.end_row();
+}
+
+fn field(b: &Table, r: &TableRow, c: &Column, tap: Option<&Tap>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let grab = GridGrab::Cell { row: r.id.clone(), column: c.id.clone() };
+    let edits = b.edit.is_some() && b.word(&grab).is_some();
+    match c.kind {
+        ColumnKind::Check if edits => ticked(b, r, c, &grab, ui, cx),
+        ColumnKind::Pick if edits => picked(b, r, c, &grab, ui, cx),
+        _ if edits => typed(b, r, c, &grab, st, ui, cx),
+        _ => tapped(ui, cx, tap, |ui, cx| aligned(ui, c, |ui| cell(b, c, r, ui, cx))),
+    }
+}
+
+fn guessed(r: &TableRow, c: &Column, text: RichText, ui: &Ui, look: &Look) -> RichText {
+    if r.is_estimated(&c.id) {
+        text.italics().color(look.tone(ui, Some(&Tone::Warn)))
+    } else {
+        text
+    }
 }
 
 fn tapped(ui: &mut Ui, cx: &mut Cx<'_>, tap: Option<&Tap>, add: impl FnOnce(&mut Ui, &mut Cx<'_>)) {
@@ -360,16 +413,16 @@ fn tapped(ui: &mut Ui, cx: &mut Cx<'_>, tap: Option<&Tap>, add: impl FnOnce(&mut
     }
 }
 
-fn cell(b: &Table, c: &Column, v: Option<&Cell>, ui: &mut Ui, cx: &Cx<'_>) {
+fn cell(b: &Table, c: &Column, r: &TableRow, ui: &mut Ui, cx: &Cx<'_>) {
     let look = cx.look;
-    let Some(v) = v else {
+    let Some(v) = r.cells.get(&c.id) else {
         ui.allocate_space(vec2(0.0, 0.0));
         return;
     };
     let text = c.shown(v, false);
     match v {
         Cell::Label(l) => {
-            bidi::label(ui, RichText::new(text).color(look.tone(ui, l.tone.as_ref())));
+            bidi::label(ui, guessed(r, c, RichText::new(text).color(look.tone(ui, l.tone.as_ref())), ui, look));
         }
         Cell::Bool(on) if c.kind == ColumnKind::Check => {
             let (mut on, now) = (*on, *on);
@@ -381,7 +434,7 @@ fn cell(b: &Table, c: &Column, v: Option<&Cell>, ui: &mut Ui, cx: &Cx<'_>) {
             spark(&points, ui, look.tone(ui, c.tone.as_ref()));
         }
         Cell::Number(n) if c.kind == ColumnKind::Bar => {
-            bidi::label(ui, RichText::new(text).color(look.fg(ui)));
+            bidi::label(ui, guessed(r, c, RichText::new(text).color(look.fg(ui)), ui, look));
             let full = (n.as_f64().unwrap_or_default() / b.bar_max(c)).clamp(0.0, 1.0);
             let (r, painter) = ui.allocate_painter(vec2(48.0, 6.0), Sense::hover());
             painter.rect_filled(r.rect, 3.0, look.line(ui));
@@ -390,7 +443,7 @@ fn cell(b: &Table, c: &Column, v: Option<&Cell>, ui: &mut Ui, cx: &Cx<'_>) {
             painter.rect_filled(done, 3.0, look.tone(ui, c.tone.as_ref()));
         }
         _ => {
-            bidi::label(ui, RichText::new(text).color(look.fg(ui)));
+            bidi::label(ui, guessed(r, c, RichText::new(text).color(look.fg(ui)), ui, look));
         }
     }
 }
@@ -432,7 +485,7 @@ fn picked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx:
     let name = format!("{}, {}", c.label, b.name(r));
     let key = format!("{}:{}", r.id, c.id);
     let on = cx.on;
-    let label = |ui: &Ui| RichText::new(shown.as_str()).color(cx.look.fg(ui));
+    let label = |ui: &Ui| guessed(r, c, RichText::new(shown.as_str()).color(cx.look.fg(ui)), ui, cx.look);
     let picked = aligned(ui, c, |ui| {
         let button = Button::new(bidi::text(ui, label(ui))).frame(false);
         let (r, picked) = menu::options(ui, cx, &key, button, on, &all, cur);
@@ -454,7 +507,7 @@ fn typed(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, st: &mut St, ui: 
     let mine = st.typing.as_ref().is_some_and(|t| t.row == r.id && t.column == c.id);
     let Some(t) = st.typing.as_mut().filter(|_| mine) else {
         let text = r.cells.get(&c.id).map(|v| c.shown(v, false)).unwrap_or_default();
-        let label = RichText::new(text).color(cx.look.fg(ui));
+        let label = guessed(r, c, RichText::new(text).color(cx.look.fg(ui)), ui, cx.look);
         let pressed = aligned(ui, c, |ui| ui.add_enabled(cx.on, Button::new(bidi::text(ui, label)).frame(false)).clicked());
         if pressed {
             let was = match b.rows.iter().find(|x| x.id == r.id).and_then(|x| x.cells.get(&c.id)) {

@@ -76,6 +76,31 @@ export function worked(b: Table, r: TableRow): TableRow {
 }
 
 const head = (b: Table, id: string) => b.rows.some((r) => r.id === id && r.group === true);
+const shut = (r: TableRow) => r.group === true && r.fold?.open === false;
+
+function folded(b: Table, from: string[], g: string): [string[], Map<string, string[]>] {
+  const seen: string[] = [];
+  const hid = new Map<string, string[]>();
+  let under: string | null = null;
+  for (const id of from) {
+    const r = b.rows.find((x) => x.id === id);
+    if (head(b, id)) (under = r && shut(r) ? id : null), seen.push(id);
+    else if (under !== null && id !== g) hid.set(under, [...(hid.get(under) ?? []), id]);
+    else seen.push(id);
+  }
+  return [seen, hid];
+}
+
+const unfolded = (out: string[] | null, hid: Map<string, string[]>) => out && out.flatMap((id) => [id, ...(hid.get(id) ?? [])]);
+/// A row's tint classes: `tn tn-<tone>`, else none.
+export const tone = (r: TableRow) => (r.tone ? `tn tn-${r.tone}` : "");
+/// The rows a view draws: a folded group's items left out.
+export const drawn = (rows: TableRow[]) => {
+  let off = false;
+  return rows.filter((r) => (r.group ? ((off = shut(r)), true) : !off));
+};
+/// The ids of the drawn rows a cursor walks in a column: items, and group rows with a cell there.
+export const along = (rows: TableRow[], col: string) => drawn(rows).flatMap((r) => (!r.group || r.cells[col] !== undefined ? [r.id] : []));
 const row = (b: Table, id: string) => b.rows.find((r) => r.id === id);
 const column = (b: Table, id: string) => b.columns.find((c) => c.id === id);
 
@@ -165,7 +190,7 @@ export const grid: Rules<Table, GridGrab, string | number, GridChange> = {
     if (typeof g === "string") return b.reorder != null && free(b, g) ? "reorder" : null;
     const c = column(b, g.column);
     const r = free(b, g.row);
-    return b.edit != null && r && !r.group && c && editable(b, c) ? "edit" : null;
+    return b.edit != null && r && c && editable(b, c) ? "edit" : null;
   },
   start: (b, g) => {
     if (!grid.word(b, g)) return null;
@@ -175,12 +200,20 @@ export const grid: Rules<Table, GridGrab, string | number, GridChange> = {
   candidate: (b, g, reach) => {
     const s = grid.start(b, g);
     if (s === null) return null;
-    if (typeof g === "string") return Array.isArray(s) && typeof reach === "number" ? rowsTo(b, s, g, reach) : null;
+    if (typeof g === "string") {
+      if (!Array.isArray(s) || typeof reach !== "number") return null;
+      const [seen, hid] = folded(b, s, g);
+      return unfolded(rowsTo(b, seen, g, reach), hid);
+    }
     const c = column(b, g.column);
     const value = c && typeof reach === "string" ? parse(c, reach) : null;
     return value === null ? null : { row: g.row, column: g.column, value };
   },
-  nudge: (b, g, from, by) => (grid.word(b, g) && typeof g === "string" && Array.isArray(from) ? nudged(b, from, g, by) : null),
+  nudge: (b, g, from, by) => {
+    if (!grid.word(b, g) || typeof g !== "string" || !Array.isArray(from)) return null;
+    const [seen, hid] = folded(b, from, g);
+    return unfolded(nudged(b, seen, g, by), hid);
+  },
   steps: (b, g) => {
     const s = grid.start(b, g);
     return s ? STEPS.filter(([, n]) => grid.nudge(b, g, s, n) !== null) : [];

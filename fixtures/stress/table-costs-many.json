@@ -1,0 +1,1832 @@
+{
+  "columns": [
+    {
+      "id": "code",
+      "kind": "text",
+      "label": "Cost code"
+    },
+    {
+      "currency": "THB",
+      "id": "budget",
+      "kind": "money",
+      "label": "Budget",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "actual",
+      "kind": "money",
+      "label": "Actual",
+      "total": "sum"
+    }
+  ],
+  "hide": [
+    "count",
+    "columns"
+  ],
+  "id": "costs",
+  "rows": [
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-0"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-1",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-2"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-3"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-4"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-5",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-6"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-7"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-8"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-9",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-10"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-11"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-12"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-13",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-14"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-15"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-16"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-17",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-18"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-19"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-20"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-21",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-22"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-23"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-24"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-25",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-26"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-27"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-28"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-29",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-30"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-31"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-32"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-33",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-34"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-35"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-36"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-37",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-38"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-39"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-40"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-41",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-42"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-43"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-44"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-45",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-46"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-47"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-48"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-49",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-50"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-51"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-52"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-53",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-54"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-55"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-56"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-57",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-58"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-59"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-60"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-61",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-62"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-63"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-64"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-65",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-66"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-67"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-68"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-69",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-70"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-71"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-72"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-73",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-74"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-75"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-76"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-77",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-78"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-79"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-80"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-81",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-82"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-83"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-84"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-85",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-86"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-87"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-88"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-89",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-90"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-91"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-92"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-93",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-94"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-95"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-96"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-97",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-98"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-99"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-100"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-101",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-102"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-103"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-104"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-105",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-106"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-107"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-108"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-109",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-110"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-111"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-112"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-113",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-114"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-115"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-116"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-117",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-118"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-119"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-120"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-121",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-122"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-123"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-124"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-125",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-126"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-127"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-128"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-129",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-130"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-131"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-132"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-133",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-134"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-135"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-136"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-137",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-138"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-139"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-140"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-141",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-142"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-143"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-144"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-145",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-146"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-147"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-148"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-149",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-150"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-151"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-152"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-153",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-154"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-155"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-156"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-157",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-158"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-159"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-160"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-161",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-162"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-163"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-164"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-165",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-166"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-167"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-168"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-169",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-170"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-171"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-172"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-173",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-174"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-175"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-176"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-177",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-178"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-179"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-180"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-181",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-182"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-183"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-184"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-185",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-186"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-187"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-188"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-189",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-190"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-191"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-192"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-193",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-194"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-195"
+    },
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100-196"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200-197",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300-198"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400-199"
+    }
+  ],
+  "title": "Cost by code",
+  "type": "table"
+}

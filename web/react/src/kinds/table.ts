@@ -1,6 +1,6 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
 import type { Cell, Column, Tap, Table, TableRow, TableSort } from "../../../src/core/index.ts";
-import { atEnd, type CellEdit, cellRole as role, cellText, chunks, grid as rules, itemsOf, named, roles, sorted, sparkPoints, worked } from "../../../src/core/kind/table.ts";
+import { along, atEnd, type CellEdit, cellRole as role, cellText, chunks, drawn, grid as rules, itemsOf, named, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
 import { at, total, unit } from "../../../src/core/table.ts";
 import { type Driven, edited, gestured, type Held, held, ticked } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
@@ -123,19 +123,19 @@ function bar(v: View, d: Shown): ReactNode[] {
     out.push(h("b", "tbt", null, `${d.sel} selected`));
     for (const a of b.select?.actions ?? []) out.push(btn(a.label, a.bad ? "bad" : "", undefined, a.action, { onClick: () => send(v, a.action, { rows: [...st.sel] }) }));
     out.push(h("span", "tbn", null));
-  } else out.push(b.title ? h("b", "tbt", null, b.title) : null, h("span", "tbn", null, st.q ? `${d.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
+  } else out.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, st.q ? `${d.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
   if (b.reorder && !d.sel && (st.sort || st.q)) out.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn("as sent", "", undefined, undefined, go(v, () => ((st.sort = null), (st.q = "")))));
   if (n && !d.sel) {
     if (b.filter !== false) out.push(q);
     out.push(sorter(v, d));
-    if (b.columns.length > 2) out.push(menu(v, "columns", st.hidden.size ? `columns · ${st.hidden.size} hidden` : "columns"));
+    if (b.columns.length > 2 && !b.hide?.includes("columns")) out.push(menu(v, "columns", st.hidden.size ? `columns · ${st.hidden.size} hidden` : "columns"));
   }
   const formats = n ? (b.export ?? []) : [];
   if (formats.length === 1 && formats[0]) out.push(exporter(v, d, formats[0]));
   else if (formats.length) out.push(menu(v, "export", "export"));
   if (d.sel) out.push(btn("clear", "", undefined, undefined, go(v, () => st.sel.clear())));
   const menus: ReactNode[] = [];
-  if (st.menu === "columns" && !d.sel && n) {
+  if (st.menu === "columns" && !d.sel && n && !b.hide?.includes("columns")) {
     const ticks = b.columns.map((x, i) => {
       const k = tick(v, i === 0 || !st.hidden.has(x.id), `Show ${x.label}`, (on) => (on ? st.hidden.delete(x.id) : st.hidden.add(x.id)), false, "", i === 0);
       return h("label", "", null, k, x.label);
@@ -211,7 +211,7 @@ function input(v: View, r: TableRow, x: Column, field: boolean): ReactNode[] {
       if (field) return (st.fields.set(x.id, (st.fields.get(x.id) ?? 0) + 1), v.draw());
       st.open = null;
       const d = shows(v),
-        ids = d.items.map((i) => i.id),
+        ids = along(d.rows, p.col),
         cols = d.cols.map((i) => i.id);
       const [dr, dc] = ({ down: [1, 0], right: [0, 1], left: [0, -1] } satisfies Record<string, [number, number]>)[how] ?? [0, 0];
       if (how !== "blur") (st.cur = { row: fit(ids, p.row, dr), col: fit(cols, p.col, dc) }), (st.focus = true);
@@ -225,48 +225,78 @@ function input(v: View, r: TableRow, x: Column, field: boolean): ReactNode[] {
   return [box, st.bad.has(ik) ? h("span", "tbx", null, x.kind === "date" ? "not a date (2026-01-31)" : x.kind === "pick" ? "not an option" : "not a number") : null];
 }
 
+function fold(v: View, r: TableRow): ReactNode {
+  const open = r.fold?.open;
+  if (open === undefined) return null;
+  const go = (e: MouseEvent) => (e.stopPropagation(), send(v, "fold", { row: r.id, open: !open }));
+  return btn(open ? "▾" : "▸", "tbfd", undefined, "fold", { key: "fold", "aria-label": `${open ? "Collapse" : "Expand"} ${named(v.b, r)}`, "aria-expanded": String(open), onClick: go });
+}
+
 function group(v: View, d: Shown, i: number): ReactNode {
   const r = d.rows[i] ?? { id: "", cells: {} };
   const items = itemsOf(d.rows, i);
   const tds = d.cols.map((x, j) => {
-    const sub = j > 0 && x.total && x.total !== "count" ? total(x, items) : null;
+    if (j === 0) return own(v, d, r, x, j, waits(v, r), [fold(v, r)], [h("span", "tbgn", null, String(items.length))]);
+    if (r.cells[x.id] !== undefined) return own(v, d, r, x, j, waits(v, r));
+    const sub = x.total && x.total !== "count" ? total(x, items) : null;
     const wait = sub && role(v.b, x) === "app" && items.some((it) => waits(v, it));
-    return cell("td", x, d.role[j] ?? "meta", j === 0 ? [shown(x, r.cells[x.id]), h("span", "tbgn", null, String(items.length))] : sub ? [sub[1]] : [], j > 0 && !sub, { className: wait ? "wait" : undefined });
+    return cell("td", x, d.role[j] ?? "meta", sub ? [sub[1]] : [], !sub, { className: wait ? "wait" : undefined });
   });
-  return h("tr", "grp", { key: r.id, "data-id": r.id }, d.handles ? grip(v, r) : null, d.pick ? h("td", "tbc", null) : null, ...tds);
+  return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id }, d.handles ? grip(v, r) : null, d.pick ? h("td", "tbc", null) : null, ...tds);
+}
+
+function content(v: View, r: TableRow, x: Column, typed: boolean): ReactNode[] {
+  const c = at(r, x.id),
+    t = shown(x, c);
+  if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(v, r, x, c === true, typed)];
+  if (c === undefined) return [];
+  if (Array.isArray(c)) return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
+  if (typeof c === "object") return [h("span", `tag ${c.tone ?? ""}`, null, t)];
+  if (x.kind !== "bar") return [t];
+  const max = x.max ?? Math.max(1, ...v.b.rows.map((r) => at(r, x.id)).filter((n) => typeof n === "number"));
+  return [h("span", `tbb ${x.tone ?? ""}`, null, h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%` } })), t];
+}
+
+function marks(v: View, r: TableRow, x: Column, wait: boolean, out: boolean, ing: boolean): string {
+  const p = pk({ row: r.id, col: x.id });
+  return [out ? "sent" : "", wait ? "wait" : "", v.st.no === p ? "no" : "", ing ? "ing" : "", ing && v.st.bad.has(`c\n${p}`) ? "bad" : "", r.estimated?.includes(x.id) ? "est" : ""].filter(Boolean).join(" ");
+}
+
+function aria(v: View, d: Shown, r: TableRow, x: Column, typed: boolean, out: boolean) {
+  const { b } = v;
+  const c = at(r, x.id),
+    t = shown(x, c),
+    k = role(b, x),
+    p = { row: r.id, col: x.id };
+  return {
+    title: x.width && c !== undefined ? t : undefined,
+    ...(d.ed ? { "data-c": x.id, tabIndex: d.tab === pk(p) ? 0 : -1, "aria-label": [x.label, named(b, r), ...(t ? [t] : [])].join(", ") } : {}),
+    "data-act": typed && b.edit ? b.edit.action : undefined,
+    ...(k === "fx" ? { "aria-readonly": "true", "aria-description": "worked out" } : {}),
+    "aria-busy": out ? "true" : undefined,
+  };
+}
+
+function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean, lead: ReactNode[] = [], tail: ReactNode[] = []): ReactNode {
+  const { b, st } = v;
+  const c = at(r, x.id),
+    k = role(b, x),
+    p = { row: r.id, col: x.id };
+  const typed = k === "ed" && !r.fixed;
+  const kids = content(v, r, x, typed);
+  const out = sent(v, r.id, x.id) !== undefined;
+  const ing = st.open !== null && pk(st.open) === pk(p);
+  const more = marks(v, r, x, k === "app" && wait, out, ing);
+  const attrs = { className: more || undefined, ...aria(v, d, r, x, typed, out) };
+  return cell("td", x, d.role[i] ?? "meta", [...lead, ...(typed && x.kind !== "check" ? [h("span", "tbf", null, ...kids)] : kids), ...tail, ...(ing ? input(v, r, x, false) : []), picker(v, r, x, false)], c === undefined && !typed, attrs);
 }
 
 function item(v: View, d: Shown, r: TableRow): ReactNode {
   const { b, st } = v;
-  const max = (x: Column) => x.max ?? Math.max(1, ...b.rows.map((r) => at(r, x.id)).filter((n) => typeof n === "number"));
-  const cls = [r.tap && !d.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : ""].filter(Boolean).join(" ");
+  const cls = [r.tap && !d.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : "", tone(r)].filter(Boolean).join(" ");
   const tap = r.tap;
   const wait = waits(v, r);
-  const tds = d.cols.map((x, i) => {
-    const c = at(r, x.id),
-      t = shown(x, c),
-      k = role(b, x),
-      p = { row: r.id, col: x.id };
-    const fill = h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max(x))) * 100}%` } });
-    const line = (n: number[]) => h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(n) }));
-    const typed = k === "ed" && !r.fixed;
-    const kids = x.kind === "check" && (typeof c === "boolean" || typed) ? [box(v, r, x, c === true, typed)] : c === undefined ? [] : Array.isArray(c) ? (x.kind === "spark" && c.length ? [line(c)] : [t]) : typeof c === "object" ? [h("span", `tag ${c.tone ?? ""}`, null, t)] : x.kind === "bar" ? [h("span", `tbb ${x.tone ?? ""}`, null, fill), t] : [t];
-    const out = sent(v, r.id, x.id) !== undefined;
-    const ing = st.open !== null && pk(st.open) === pk(p);
-    const more = [out ? "sent" : "", k === "app" && wait ? "wait" : "", st.no === pk(p) ? "no" : "", ing ? "ing" : "", ing && st.bad.has(`c\n${pk(p)}`) ? "bad" : ""].filter(Boolean).join(" ");
-    const attrs = {
-      className: more || undefined,
-      title: x.width && c !== undefined ? t : undefined,
-      "data-c": d.ed ? x.id : undefined,
-      tabIndex: d.ed ? (d.tab === pk(p) ? 0 : -1) : undefined,
-      "aria-label": d.ed ? [x.label, named(b, r), ...(t ? [t] : [])].join(", ") : undefined,
-      "data-act": typed && b.edit ? b.edit.action : undefined,
-      "aria-readonly": k === "fx" ? "true" : undefined,
-      "aria-description": k === "fx" ? "worked out" : undefined,
-      "aria-busy": out ? "true" : undefined,
-    };
-    return cell("td", x, d.role[i] ?? "meta", [...(typed && x.kind !== "check" ? [h("span", "tbf", null, ...kids)] : kids), ...(ing ? input(v, r, x, false) : []), picker(v, r, x, false)], c === undefined && !typed, attrs);
-  });
+  const tds = d.cols.map((x, i) => own(v, d, r, x, i, wait));
   const edit = d.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named(b, r)}`, ...go(v, () => (st.sheet = r.id)) }, "›")) : null;
   const pick = d.pick ? h("td", "tbc", null, tick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => (on ? st.sel.add(r.id) : st.sel.delete(r.id)))) : null;
   return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d.ed ? () => v.tap(tap) : undefined }, d.handles ? grip(v, r) : null, pick, ...tds, edit);
@@ -274,7 +304,8 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
 
 function body(v: View, d: Shown): ReactNode {
   const { b, st } = v;
-  const rows = d.rows.map((r, i) => (r.group ? group(v, d, i) : item(v, d, r)));
+  const seen = drawn(d.rows);
+  const rows = d.rows.flatMap((r, i) => (!seen.includes(r) ? [] : r.group ? [group(v, d, i)] : [item(v, d, r)]));
   if (!d.items.length) {
     const clear = b.rows.length ? btn("clear", "", undefined, undefined, go(v, () => ((st.q = ""), v.unseek()))) : null;
     const p = h("p", "empty", null, b.rows.length ? `No rows match “${st.q}”. ` : (b.empty ?? "No rows yet."), clear);
@@ -296,7 +327,6 @@ function foot(v: View, d: Shown): ReactNode {
 }
 
 function live(v: View, r: TableRow): TableRow {
-  if (r.group) return r;
   const cells = { ...r.cells };
   for (const x of v.b.columns) {
     const s = sent(v, r.id, x.id);
@@ -304,7 +334,7 @@ function live(v: View, r: TableRow): TableRow {
   }
   const t = v.st.typed;
   if (t?.row === r.id) cells[t.col] = t.value;
-  return worked(v.b, { ...r, cells });
+  return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
 }
 
 function shows(v: View): Shown {
@@ -320,7 +350,7 @@ function shows(v: View): Shown {
   for (const s of st.sel) if (!items.some((r) => r.id === s)) st.sel.delete(s);
   const sel = st.sel.size;
   const handles = !!b.reorder && !st.sort && !st.q;
-  const cur = st.cur && items.some((r) => r.id === st.cur?.row) && cols.some((x) => x.id === st.cur?.col) ? pk(st.cur) : null;
+  const cur = st.cur && drawn(rows).some((r) => r.id === st.cur?.row) && cols.some((x) => x.id === st.cur?.col) ? pk(st.cur) : null;
   const first = items[0] && cols[0] ? pk({ row: items[0].id, col: cols[0].id }) : "";
   return { cols, role: roles(cols), rows, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles, ed: !!b.edit, tab: cur ?? first };
 }
@@ -343,7 +373,7 @@ function keys(v: View): Attrs {
     const p = { row, col: td.dataset["c"] };
     const m = moves[e.key];
     const d = shows(v),
-      ids = d.items.map((i) => i.id),
+      ids = along(d.rows, p.col),
       cols = d.cols.map((i) => i.id);
     if (m) (v.st.cur = { row: fit(ids, row, m[0]), col: fit(cols, p.col, m[1]) }), (v.st.focus = true);
     else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check"))) open(v, p);
