@@ -1892,7 +1892,7 @@
       "type": "object"
     },
     "Column": {
-      "description": "A table's column: its id, header, kind, a pick column's `options`, and how it aligns, formats, totals, sizes and shows on a phone.",
+      "description": "A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes and shows on a phone, a `facet` value filter and a `pin` to an edge.",
       "properties": {
         "align": {
           "anyOf": [
@@ -1935,6 +1935,12 @@
             }
           ]
         },
+        "facet": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "hide": {
           "type": [
             "boolean",
@@ -1969,6 +1975,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/PhonePart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Align"
             },
             {
               "type": "null"
@@ -2021,6 +2037,25 @@
         "id",
         "label",
         "kind"
+      ],
+      "type": "object"
+    },
+    "ColumnBand": {
+      "description": "A header band over the columns it names: neighbours in one band share one header cell above theirs.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "columns"
       ],
       "type": "object"
     },
@@ -10475,8 +10510,17 @@
     },
     "Table": {
       "additionalProperties": true,
-      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export; `hide` drops the rows count or the columns menu.",
+      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu.",
       "properties": {
+        "bands": {
+          "items": {
+            "$ref": "#/$defs/ColumnBand"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "calc": {
           "additionalProperties": {
             "$ref": "#/$defs/Expr"

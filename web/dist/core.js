@@ -2900,6 +2900,12 @@ var defs = {
           }
         ]
       },
+      "facet": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "hide": {
         "type": [
           "boolean",
@@ -2934,6 +2940,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/PhonePart"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "pin": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Align"
           },
           {
             "type": "null"
@@ -2985,6 +3001,24 @@ var defs = {
       "id",
       "label",
       "kind"
+    ],
+    "type": "object"
+  },
+  "ColumnBand": {
+    "properties": {
+      "columns": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "columns"
     ],
     "type": "object"
   },
@@ -9993,6 +10027,15 @@ var defs = {
   "Table": {
     "additionalProperties": true,
     "properties": {
+      "bands": {
+        "items": {
+          "$ref": "#/$defs/ColumnBand"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "calc": {
         "additionalProperties": {
           "$ref": "#/$defs/Expr"

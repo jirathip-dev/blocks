@@ -449,11 +449,13 @@ import { hooks as hooks3, share } from "./core.js";
 // react/src/act.ts
 import { createContext, useEffect, useMemo, useRef as useRef2, useState as useState2 } from "react";
 import { check, evaluate, haptic, linkable, seeks, start, view } from "./core.js";
+var memory = /* @__PURE__ */ new Map();
+var kept = { get: (k) => memory.get(k) ?? null, put: (k, v) => void (v === null ? memory.delete(k) : memory.set(k, v)) };
 var none = { hidden: /* @__PURE__ */ new Set(), disabled: /* @__PURE__ */ new Set(), says: {}, acts: /* @__PURE__ */ new Set(), values: {} };
 var Cx = createContext({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {
 }, busy: /* @__PURE__ */ new Set(), act: async () => false, tap: () => {
 }, report: () => {
-}, kinds: {}, islands: {}, seek: {} });
+}, kinds: {}, islands: {}, seek: {}, store: kept });
 var goOf = (t) => t.open != null ? { open: t.open } : t.sheet != null ? { sheet: t.sheet } : t.thread != null ? { thread: t.thread } : null;
 var top = (d2) => {
   if (!d2 || d2.open) return;
@@ -520,8 +522,8 @@ function useCx(p, screen2) {
       if (!go2 && t.action) void act3({ action: t.action, values: t.values });
     };
     const put = (k, to) => setEdits((e) => ({ ...Object.fromEntries(Object.entries(e).filter(([x]) => x !== k)), ...to === void 0 ? null : { [k]: to } }));
-    return { screen: String(screen2.id ?? ""), locale: screen2.locale ?? {}, v, state: state3, edits, put, busy: busy2, act: act3, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen2, state3) };
-  }, [key4, screen2.id, p.kinds, p.islands, p.onFile]);
+    return { screen: String(screen2.id ?? ""), locale: screen2.locale ?? {}, v, state: state3, edits, put, busy: busy2, act: act3, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen2, state3), store: p.store ?? kept };
+  }, [key4, screen2.id, p.kinds, p.islands, p.onFile, p.store]);
   const end = (ok) => {
     asking?.done(ok);
     setAsking(null);
@@ -598,7 +600,7 @@ function peek(button4, pop) {
     if (e.pointerType !== "mouse" || !hovered || to instanceof Node && (button4.contains(to) || pop.contains(to))) return;
     pop.hidePopover();
   };
-  const pin = (e) => {
+  const pin2 = (e) => {
     if (!hovered || !open2()) return;
     hovered = false;
     e.preventDefault();
@@ -609,13 +611,13 @@ function peek(button4, pop) {
   };
   button4.addEventListener("pointerenter", enter);
   button4.addEventListener("pointerleave", leave2);
-  button4.addEventListener("click", pin);
+  button4.addEventListener("click", pin2);
   pop.addEventListener("pointerleave", leave2);
   pop.addEventListener("toggle", toggled2);
   return () => {
     button4.removeEventListener("pointerenter", enter);
     button4.removeEventListener("pointerleave", leave2);
-    button4.removeEventListener("click", pin);
+    button4.removeEventListener("click", pin2);
     pop.removeEventListener("pointerleave", leave2);
     pop.removeEventListener("toggle", toggled2);
   };
@@ -1181,11 +1183,11 @@ function legend(b) {
   const [min, max] = range(b), vs = values2(b), u = b.scale?.unit;
   const under = b.scale?.min != null && vs.some((v) => v < min), over2 = b.scale?.max != null && vs.some((v) => v > max);
   const marks3 = [0, 1, 2, 3, 4, 5].filter((i) => b.edges !== "ends" || i === 0 || i === 5);
-  const edge = (i) => {
+  const edge2 = (i) => {
     if (i === 5 && over2) return "\u2265";
     return i === 0 && under ? "\u2264" : "";
   };
-  const mark4 = (i) => h("span", "", null, edge(i) + num3(min + (max - min) * i / 5));
+  const mark4 = (i) => h("span", "", null, edge2(i) + num3(min + (max - min) * i / 5));
   const ramp = h("div", "ramp", null, ...[1, 2, 3, 4, 5].map((s) => h("i", `s${s}`, null)), h("div", "rx", null, ...marks3.map(mark4)));
   const gaps = b.grid.some((r) => r.cells.length < b.columns.length || r.cells.some((c) => c.value == null));
   const nd = gaps ? h("span", "nd", null, h("i", "", null), th2(b) ? "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25" : "No data") : null;
@@ -1535,11 +1537,11 @@ function named({ b, hooks: hooks4 }) {
   const driven = { act: (a) => cx.act(a), held: keep.current };
   const item3 = (s, x) => `${s.name}
 ${x}`;
-  const kept2 = c.series.flatMap((s, si) => c.x.flatMap((x, i) => {
+  const kept3 = c.series.flatMap((s, si) => c.x.flatMap((x, i) => {
     const out2 = held(driven, { block: b, rules: chart, grab: { series: s.name, at: x }, item: item3(s, x) });
     return isMove(out2) ? [{ si, i, m: out2 }] : [];
   }))[0];
-  const drag = st.drag ?? kept2 ?? null;
+  const drag = st.drag ?? kept3 ?? null;
   const tap = (cls, attrs, x, i, ...kids3) => {
     const go2 = () => {
       const selected = toggled(c, x);
@@ -2263,7 +2265,7 @@ var upload2 = {
 function Scan({ x, c, attrs }) {
   const w = (k) => word2(c, k), label5 = x.label ?? x.name, off = !c.file;
   const [rows4, setRows] = useState10(() => scanHeld(x));
-  const live3 = useRef9(rows4), kept2 = useRef9(void 0);
+  const live3 = useRef9(rows4), kept3 = useRef9(void 0);
   const changed = (next) => {
     live3.current = next;
     setRows(next);
@@ -2272,20 +2274,20 @@ function Scan({ x, c, attrs }) {
   const go2 = (r) => c.file && send2(r, c.file, { screen: c.screen, block: c.block, field: x.name }, () => changed([...live3.current]));
   const drop2 = () => {
     live3.current.forEach((r) => r.stop?.abort());
-    kept2.current = void 0;
+    kept3.current = void 0;
     changed([]);
   };
   const open2 = async (again2) => {
-    const out2 = await (await scanner()).scan({ label: label5, max: x.max ?? 20, w, pages: again2 ? kept2.current : void 0 });
+    const out2 = await (await scanner()).scan({ label: label5, max: x.max ?? 20, w, pages: again2 ? kept3.current : void 0 });
     if (!out2) return;
     live3.current.forEach((r2) => r2.stop?.abort());
-    kept2.current = out2.pages;
+    kept3.current = out2.pages;
     const r = scanned(x, out2.pdf, out2.pages.length, out2.pages[0]?.url);
     changed([r]);
     go2(r);
   };
   const named5 = (k, name, f) => btn(w(k), "", void 0, void 0, { "aria-label": `${w(k)}: ${name}`, onClick: f }, off);
-  const list4 = rows4.map((r) => item(scanLine(r, w), r, w, drop2, go2, kept2.current ? [named5("editPages", r.name, () => open2(true))] : []));
+  const list4 = rows4.map((r) => item(scanLine(r, w), r, w, drop2, go2, kept3.current ? [named5("editPages", r.name, () => open2(true))] : []));
   const again = rows4.length ? "rescan" : "scan";
   const group3 = { role: "group", "data-field": x.name, "aria-label": label5, "aria-invalid": attrs["aria-invalid"] };
   return h("div", "fu", group3, x.error ? h("span", "fe", null, x.error) : null, list4.length ? h("ul", "fuf", null, ...list4) : null, h("div", "fub", null, named5(again, label5, () => open2(false)), h("span", "fuh", null, scanHint(x, w, !off))));
@@ -2505,7 +2507,7 @@ function inked(src, label5) {
 function signing(box3, x, o) {
   const w = o.w, label5 = x.label ?? x.name, off = !o.file, locked = x.enabled === false;
   let row6 = x.file ? { name: x.file.name ?? x.file.id, size: 0, mime: "image/png", state: "done", part: 1, id: x.file.id, src: x.file.src ?? void 0 } : void 0;
-  let kept2, editing = !row6, p, typing4 = false, alt;
+  let kept3, editing = !row6, p, typing4 = false, alt;
   const typed3 = Object.assign(el("input", "sigy"), { type: "text", autocomplete: "name" });
   typed3.setAttribute("aria-label", `${w("signName")}: ${label5}`);
   typed3.onchange = async () => {
@@ -2521,9 +2523,9 @@ function signing(box3, x, o) {
   const take = (blob, inPlace, name) => {
     if (!blob) return;
     alt = name;
-    if (row6 !== kept2) row6?.stop?.abort();
+    if (row6 !== kept3) row6?.stop?.abort();
     const r = { name: `${slug(label5, "signature")}.png`, size: blob.size, mime: "image/png", state: "uploading", part: 0, blob, src: URL.createObjectURL(blob) };
-    [row6, kept2, editing] = [r, void 0, inPlace];
+    [row6, kept3, editing] = [r, void 0, inPlace];
     if (!inPlace) p = void 0;
     changed(false);
     go2(r);
@@ -2537,7 +2539,7 @@ function signing(box3, x, o) {
   };
   const shown8 = (r) => r.src ? inked(r.src, alt ?? label5) : el("span", "fun", r.name);
   const named5 = (k, f, dim = off) => btn2(w(k), f, "", `${w(k)}: ${label5}`, dim);
-  const clear = () => (p?.clear(), typed3.value = "", row6 !== kept2 && row6?.stop?.abort(), row6 = kept2, changed(true));
+  const clear = () => (p?.clear(), typed3.value = "", row6 !== kept3 && row6?.stop?.abort(), row6 = kept3, changed(true));
   const paint = (to) => {
     const held3 = document.activeElement instanceof HTMLElement && box3.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null;
     draw3();
@@ -2550,12 +2552,12 @@ function signing(box3, x, o) {
     const status2 = row6 && (!editing || row6.state !== "done") ? [el("span", row6.state === "failed" ? "fus bad" : "fus", line5(row6))] : [];
     const retry = row6?.state === "failed" ? [named5("retry", () => row6 && go2(row6), false)] : [];
     if (row6 && !editing) {
-      const change = named5("signChange", () => wide() || typing4 ? ([kept2, editing, p] = [row6, true, void 0], paint()) : full2());
+      const change = named5("signChange", () => wide() || typing4 ? ([kept3, editing, p] = [row6, true, void 0], paint()) : full2());
       return box3.replaceChildren(...error, shown8(row6), el("div", "fub", ...status2, ...retry, change));
     }
     const at3 = p ??= pad(w, { off, open: full2, inPlace: wide, drawn: async () => take(await at3.png(), true) });
     const swap = x.typed === false || off ? [] : [named5(typing4 ? "signDraw" : "signType", () => (typing4 = !typing4, paint(typing4 ? `${w("signName")}: ${label5}` : `${w("signType")}: ${label5}`)))];
-    const back = kept2 ? [named5("cancel", () => ([row6, kept2, editing, p] = [kept2, void 0, false, void 0], paint()), false)] : [];
+    const back = kept3 ? [named5("cancel", () => ([row6, kept3, editing, p] = [kept3, void 0, false, void 0], paint()), false)] : [];
     box3.replaceChildren(...error, typing4 ? typed3 : at3.el, el("div", "fub", named5("signClear", clear), ...swap, ...back, ...status2, ...retry));
   };
   paint();
@@ -2875,9 +2877,9 @@ function place(g, b, id, at3, counts, was) {
     const value5 = String(n["value"] ?? "");
     return { ...base, name: label5, cls: "dgn timer", aria: `${label5} ${value5}, opens its setting`, timer: { value: value5 }, count: null };
   }
-  const count = counts[id] ?? 0, before2 = was[id], moved4 = before2 !== void 0 && before2 !== count, opt = g.optional.has(id);
-  const cls = `dgn ${String(n["state"] ?? "idle")}${count === 0 ? " zero" : ""}${moved4 ? " moved" : ""}${b["selected"] === id ? " picked" : ""}`;
-  const note3 = moved4 ? { cls: "", text: `was ${before2}` } : opt ? { cls: "opt", text: "optional" } : null;
+  const count = counts[id] ?? 0, before2 = was[id], moved5 = before2 !== void 0 && before2 !== count, opt = g.optional.has(id);
+  const cls = `dgn ${String(n["state"] ?? "idle")}${count === 0 ? " zero" : ""}${moved5 ? " moved" : ""}${b["selected"] === id ? " picked" : ""}`;
+  const note3 = moved5 ? { cls: "", text: `was ${before2}` } : opt ? { cls: "opt", text: "optional" } : null;
   return { ...base, name, cls, aria: `${name}, ${count} issue${count === 1 ? "" : "s"}${opt ? ", optional" : ""}`, timer: null, count: { n: String(count), note: note3 } };
 }
 function plan(g, b, m, counts, was) {
@@ -4112,9 +4114,9 @@ function clamp2(p, vw, vh) {
 function opening(b, vw, vh) {
   const s = b.size;
   const p = clamp2({ x: 0, y: 0, w: s?.w ?? TOOL.w, h: s?.tall ? vh : s?.h ?? TOOL.h }, vw, vh);
-  const edge = Math.max(0, Math.round((vw - p.w) / 2 - MIN.margin));
-  if (s?.at === "start") return { ...p, x: -edge };
-  return { ...p, x: s?.at === "end" ? edge : 0 };
+  const edge2 = Math.max(0, Math.round((vw - p.w) / 2 - MIN.margin));
+  if (s?.at === "start") return { ...p, x: -edge2 };
+  return { ...p, x: s?.at === "end" ? edge2 : 0 };
 }
 var sized2 = (f, dw, dh) => {
   const w = fit(f.at.w + dw, MIN.w, f.vw - 2 * MIN.margin);
@@ -4448,15 +4450,15 @@ function tabbed(s) {
 }
 var FOLD = { start: ["\u25C0", "\u25B6"], end: ["\u25B6", "\u25C0"] };
 function folds2(s) {
-  for (const [edge, cls] of [["start", "fs"], ["end", "fe"]]) {
-    const col = part(s, edge === "start" ? "mdq-s" : "mdq-e");
+  for (const [edge2, cls] of [["start", "fs"], ["end", "fe"]]) {
+    const col = part(s, edge2 === "start" ? "mdq-s" : "mdq-e");
     if (!col) continue;
-    const t = Object.assign(document.createElement("button"), { type: "button", className: "mdq-f", textContent: FOLD[edge][0] });
-    t.setAttribute("aria-label", `fold the ${edge} column`);
+    const t = Object.assign(document.createElement("button"), { type: "button", className: "mdq-f", textContent: FOLD[edge2][0] });
+    t.setAttribute("aria-label", `fold the ${edge2} column`);
     t.setAttribute("aria-expanded", "true");
     t.addEventListener("click", () => {
       const shut3 = s.d.classList.toggle(cls);
-      t.textContent = FOLD[edge][shut3 ? 1 : 0];
+      t.textContent = FOLD[edge2][shut3 ? 1 : 0];
       t.setAttribute("aria-expanded", String(!shut3));
     });
     col.prepend(t);
@@ -4467,14 +4469,14 @@ function folds2(s) {
 function stretcher(s, end) {
   const z = Object.assign(document.createElement("span"), { className: "mdq-z", tabIndex: 0 });
   for (const [k, v] of Object.entries({ role: "separator", "aria-orientation": "vertical", "aria-label": "resize the end column" })) z.setAttribute(k, v);
-  let kept2 = null;
+  let kept3 = null;
   const set = (c) => {
     if (c) s.d.style.setProperty("--mqe", `${c.w}px`);
     else s.d.style.removeProperty("--mqe");
     z.setAttribute("aria-valuenow", String(Math.round(end.getBoundingClientRect().width)));
   };
   const now2 = () => ({ b: s.b, at: { x: 0, y: 0, w: Math.round(end.getBoundingClientRect().width), h: 0 }, vw: innerWidth, vh: innerHeight });
-  steered(z, { rules: modal, grab: "column", now: now2, reach: (dx, dy) => ({ dx, dy }), show: (c) => set(c ?? kept2), send: (c) => (kept2 = c, set(c), true), keys: z, mark: s.d });
+  steered(z, { rules: modal, grab: "column", now: now2, reach: (dx, dy) => ({ dx, dy }), show: (c) => set(c ?? kept3), send: (c) => (kept3 = c, set(c), true), keys: z, mark: s.d });
   return z;
 }
 function drive(s, el4, grab, keys3) {
@@ -4548,12 +4550,12 @@ function framed(d2, b, o) {
   const store = o.store ?? local;
   const v = variant(b);
   const key4 = moves(b) && b.id ? `b:modal:${b.id}` : null;
-  const kept2 = read3(store, key4);
+  const kept3 = read3(store, key4);
   const start2 = v === "tool" ? opening(b, innerWidth, innerHeight) : { x: 0, y: 0, ...TOOL };
   const pill = Object.assign(document.createElement("button"), { type: "button" });
   pill.setAttribute("aria-label", `restore ${b.title}`);
   pill.append(Object.assign(document.createElement("span"), { textContent: `\u25A3 ${b.title}` }));
-  const place3 = kept2 ? { x: kept2.x, y: kept2.y, w: kept2.w, h: kept2.h } : start2;
+  const place3 = kept3 ? { x: kept3.x, y: kept3.y, w: kept3.w, h: kept3.h } : start2;
   const opener2 = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const s = {
     d: d2,
@@ -4564,7 +4566,7 @@ function framed(d2, b, o) {
     store,
     key: key4,
     place: place3,
-    min: v === "tool" && kept2?.min === true,
+    min: v === "tool" && kept3?.min === true,
     on: true,
     opener: opener2,
     pill,
@@ -4738,16 +4740,16 @@ function toggles(root, signal, open2) {
 }
 function behave(root, key4, store, asked2, sheet2, open2) {
   const q = (s) => root.querySelector(s);
-  const [panel, pin] = [q(".sdp"), q(".sdpin")];
-  if (!panel || !pin) return () => {
+  const [panel, pin2] = [q(".sdp"), q(".sdpin")];
+  if (!panel || !pin2) return () => {
   };
   const openers = Array.from(root.querySelectorAll(".sdm"));
   let menu3;
   const life = new AbortController();
   const { signal } = life;
   const on = (e, type, f) => e?.addEventListener(type, f, { signal });
-  const kept2 = store.get(key4);
-  let pinned = kept2 === null ? asked2 : kept2 === "1";
+  const kept3 = store.get(key4);
+  let pinned = kept3 === null ? asked2 : kept3 === "1";
   let shown8 = "rail";
   let timer;
   const fly = flyouts(root, signal, () => shown8 === "rail" && !pinned && matchMedia(WIDE3).matches, () => clearTimeout(timer));
@@ -4756,8 +4758,8 @@ function behave(root, key4, store, asked2, sheet2, open2) {
     fly.shut();
     shown8 = s;
     root.dataset["side"] = shown8 === "rail" && pinned ? "pinned" : shown8;
-    pin.setAttribute("aria-pressed", String(pinned));
-    pin.setAttribute("aria-label", pinned ? "unpin sidebar" : "pin sidebar");
+    pin2.setAttribute("aria-pressed", String(pinned));
+    pin2.setAttribute("aria-label", pinned ? "unpin sidebar" : "pin sidebar");
   };
   const shut3 = () => to("rail");
   const lit3 = (by) => {
@@ -4786,7 +4788,7 @@ function behave(root, key4, store, asked2, sheet2, open2) {
     },
     { capture: true, signal }
   );
-  on(pin, "click", () => {
+  on(pin2, "click", () => {
     pinned = !pinned;
     store.put(key4, pinned ? "1" : "0");
     to("rail");
@@ -4823,7 +4825,7 @@ var shelf = () => {
     return null;
   }
 };
-var kept = {
+var kept2 = {
   get: (k) => shelf()?.getItem(k) ?? null,
   put: (k, v) => {
     if (v === null) shelf()?.removeItem(k);
@@ -4868,7 +4870,7 @@ function sidebar({ b, hooks: hooks4 }) {
   const { tabs, more, here } = sideTabs(b);
   const parents = useRef20(/* @__PURE__ */ new Map());
   const show2 = useRef20((by) => setOnly(by ? parents.current.get(by.title) ?? null : void 0));
-  useLayoutEffect9(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true, show2.current) : void 0, [b]);
+  useLayoutEffect9(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept2, b.pinned === true, show2.current) : void 0, [b]);
   const open2 = only === void 0 ? null : sideSheet(b, only);
   useLayoutEffect9(() => {
     if (open2?.here) ref3.current?.querySelector(`dialog [data-id="${CSS.escape(open2.here)}"]`)?.setAttribute("aria-current", "page");
@@ -5272,10 +5274,10 @@ function screen({ b, hooks: hooks4 }) {
     return h("div", `${cls} split`, attrs, head4, ...kids2(split2[0]), h("div", "scr-cols", null, ...open2, side2[0], h("div", "scr-main", { "data-kids": "" }, ...kids2(split2[2])), side2[1]));
   }
   if (!b.focus) return h("div", cls, attrs, head4, ...kids2(bs));
-  const kept2 = bs.filter(stays);
-  const at3 = kept2.findIndex((x) => x.type === "composer");
-  const cut = at3 < 0 ? kept2.length : at3;
-  return h("div", cls, attrs, ...kids2(kept2.slice(0, cut)), h("div", "msgs", null, head4, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept2.slice(cut)));
+  const kept3 = bs.filter(stays);
+  const at3 = kept3.findIndex((x) => x.type === "composer");
+  const cut = at3 < 0 ? kept3.length : at3;
+  return h("div", cls, attrs, ...kids2(kept3.slice(0, cut)), h("div", "msgs", null, head4, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept3.slice(cut)));
 }
 
 // react/src/kinds/secret.ts
@@ -5654,9 +5656,91 @@ function roles2(cols2) {
   return r.map((x) => x ?? "meta");
 }
 var cellRole = (b, x) => b.edit && editable(b, x) ? "ed" : b.calc?.[x.id] != null ? "fx" : x.kind === "number" || x.kind === "money" ? "app" : "";
+var edge = (c) => c.pin === "start" ? 0 : c.pin === "end" ? 2 : 1;
+var layoutOf = (b) => ({ hidden: b.columns.filter((x) => x.hide).map((x) => x.id), order: [] });
+function readLayout(s) {
+  try {
+    const v = s ? JSON.parse(s) : null;
+    if (typeof v !== "object" || v === null) return null;
+    const ids3 = (k) => {
+      const x = Reflect.get(v, k);
+      return Array.isArray(x) ? x.filter((i) => typeof i === "string") : [];
+    };
+    return { hidden: ids3("hidden"), order: ids3("order") };
+  } catch {
+    return null;
+  }
+}
+function arranged(b, l) {
+  const rank = (c) => {
+    const i = l.order.indexOf(c.id);
+    return i < 0 ? Infinity : i;
+  };
+  return b.columns.map((c, i) => ({ c, k: i === 0 ? -1 : rank(c), i })).sort((x, y) => x.k - y.k || x.i - y.i).map((x) => x.c);
+}
+function laid(b, l) {
+  const first3 = b.columns[0]?.id;
+  const cols2 = arranged(b, l).filter((c) => c.id === first3 || !l.hidden.includes(c.id));
+  return cols2.map((c, i) => ({ c, i })).sort((x, y) => edge(x.c) - edge(y.c) || x.i - y.i).map((x) => x.c);
+}
+function moved4(b, l, id, by) {
+  const ids3 = arranged(b, l).map((c) => c.id);
+  const at3 = ids3.indexOf(id), to = at3 + by;
+  if (at3 > 0 && to > 0 && to < ids3.length) ids3.splice(to, 0, ...ids3.splice(at3, 1));
+  return { ...l, order: ids3 };
+}
+function banded(b, cols2) {
+  if (!b.bands?.length) return [];
+  const out2 = [];
+  for (const c of cols2) {
+    const band = b.bands.find((x) => x.columns.includes(c.id))?.label ?? null;
+    const last = out2[out2.length - 1];
+    if (last && band !== null && last[0] === band) last[1] += 1;
+    else out2.push([band, 1]);
+  }
+  return out2;
+}
+function facets(b, c) {
+  const cells = b.rows.flatMap((r) => r.group || r.cells[c.id] === void 0 ? [] : [r.cells[c.id]]).filter((v) => v !== void 0);
+  return [...new Set(cells.sort((x, y) => cmp(c, x, y)).map((v) => cellText(c, v, false)))];
+}
+function faceted(b, r, chosen) {
+  return [...chosen].every(([id, vs]) => {
+    const c = column(b, id);
+    const v = r.cells[id];
+    return !vs.size || !c || v !== void 0 && vs.has(cellText(c, v, false));
+  });
+}
 
-// react/src/kinds/table.ts
-var FORMAT = { csv: "CSV", xlsx: "Excel" };
+// react/src/columns.ts
+var pinClass = { start: " pin-s", end: " pin-e" };
+var pin = (c) => c.pin ? pinClass[c.pin] : "";
+function bands(b, cols2, handles, pick2) {
+  const runs = banded(b, cols2);
+  if (!runs.length) return null;
+  let at3 = 0;
+  const ths = runs.map(([label5, span2], i) => {
+    const run3 = cols2.slice(at3, at3 += span2);
+    const cls = `${label5 === null ? "" : "band"}${run3[0] && run3.every((c) => c.pin === run3[0]?.pin) ? pin(run3[0]) : ""}`;
+    return h("th", cls, { key: i, scope: "colgroup", colSpan: span2 }, label5 ?? "");
+  });
+  return h("tr", "tbbd", null, handles ? h("th", "tbg", null) : null, pick2 ? h("th", "tbc", null) : null, ...ths);
+}
+function columnsPanel(b, l, tick4, press2, set) {
+  const all = arranged(b, l);
+  const rows4 = all.map((x, i) => {
+    const show2 = (on) => set({ ...l, hidden: on ? l.hidden.filter((id) => id !== x.id) : [...l.hidden, x.id] });
+    const step4 = (by, t, said6) => press2(t, `Move ${x.label} ${said6}`, () => set(moved4(b, l, x.id, by)), i === 0 || i + by < 1 || i + by >= all.length);
+    return h("div", "tbmr", { key: x.id }, h("label", "", null, tick4(i === 0 || !l.hidden.includes(x.id), `Show ${x.label}`, show2, i === 0), x.label), step4(-1, "\u2191", "earlier"), step4(1, "\u2193", "later"));
+  });
+  return h("div", "tbm", { role: "group", "aria-label": "Columns" }, ...rows4);
+}
+function facetPanel(b, x, on, tick4, clear) {
+  const ticks3 = facets(b, x).map((value5) => h("label", "", { key: value5 }, tick4(on.has(value5), `${x.label} ${value5}`, (want) => void (want ? on.add(value5) : on.delete(value5))), value5));
+  return h("div", "tbm", { role: "group", "aria-label": `Filter ${x.label}` }, ...ticks3, clear);
+}
+
+// react/src/table-cell.ts
 var thai = () => document.documentElement.lang.startsWith("th");
 var shown6 = (c, v) => cellText(c, v, thai());
 var pk = (p) => `${p.row}
@@ -5664,9 +5748,24 @@ ${p.col}`;
 var isIds = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 var isEdit = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 function cell3(tag, c, part3, kids3, blank2, attrs = {}) {
-  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part3}${c.width ? " w" : ""}${blank2 ? " nil" : ""}`;
+  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part3}${c.width ? " w" : ""}${blank2 ? " nil" : ""}${pin(c)}`;
   return h(tag, cls, { "data-l": c.label, ...attrs, style: c.width ? { "--w": `${c.width}ch` } : void 0 }, ...kids3);
 }
+
+// src/pin.ts
+function stick(t) {
+  for (const tr of Array.from(t.rows)) {
+    const lay = (all, cls) => all.reduce((x, e) => {
+      if (e.classList.contains(cls)) e.style.setProperty("--at", `${x}px`);
+      return x + e.offsetWidth;
+    }, 0);
+    lay(Array.from(tr.cells), "pin-s");
+    lay(Array.from(tr.cells).reverse(), "pin-e");
+  }
+}
+
+// react/src/kinds/table.ts
+var FORMAT = { csv: "CSV", xlsx: "Excel" };
 var send4 = (v, action, values4) => void v.c.act({ action, block: v.b.id, values: values4 });
 var go = (v, f) => ({ onClick: () => (f(), v.draw()) });
 var sent2 = (v, row6, col) => {
@@ -5675,6 +5774,9 @@ var sent2 = (v, row6, col) => {
 };
 var waits3 = (v, r) => v.b.columns.some((x) => sent2(v, r.id, x.id) !== void 0);
 var sort = (v) => v.b.columns.find((x) => x.id === v.st.sort?.by);
+var layout = (st) => ({ hidden: [...st.hidden], order: st.order });
+var narrowed = (st) => !!st.q || [...st.facets.values()].some((s) => s.size > 0);
+var unfilter = (v) => (v.st.q = "", v.st.facets.clear());
 var cellAt = (v, p) => Array.from(v.box.current?.querySelectorAll("tbody td[data-c]") ?? []).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
 var fit4 = (ids3, i, by) => ids3[Math.max(0, Math.min(ids3.length - 1, ids3.indexOf(i) + by))] ?? i;
 function tick3(v, on, label5, set, mixed = false, cls = "", off = false) {
@@ -5713,7 +5815,7 @@ var every = (v, d2, cls = "") => tick3(v, d2.all, "Select all shown rows", (on) 
 var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) }, false, "as-button-label");
 function exporter(v, d2, f) {
   const label5 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
-  const values4 = () => ({ format: f, columns: d2.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, rows: [...v.st.sel] });
+  const values4 = () => ({ format: f, columns: d2.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
   return btn(label5, "", void 0, "export", { onClick: () => send4(v, "export", values4()) });
 }
 function sorter(v, d2) {
@@ -5735,10 +5837,14 @@ function bar4(v, d2) {
     out2.push(h("b", "tbt", null, `${d2.sel} selected`));
     for (const a of b.select?.actions ?? []) out2.push(btn(a.label, a.bad ? "bad" : "", void 0, a.action, { onClick: () => send4(v, a.action, { rows: [...st.sel] }) }));
     out2.push(h("span", "tbn", null));
-  } else out2.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, st.q ? `${d2.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
-  if (b.reorder && !d2.sel && (st.sort || st.q)) out2.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn("as sent", "", void 0, void 0, go(v, () => (st.sort = null, st.q = ""))));
+  } else out2.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, narrowed(st) ? `${d2.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
+  if (b.reorder && !d2.sel && (st.sort || narrowed(st))) out2.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn("as sent", "", void 0, void 0, go(v, () => (st.sort = null, unfilter(v)))));
   if (n && !d2.sel) {
     if (b.filter !== false) out2.push(q);
+    for (const x of b.columns.filter((x2) => x2.facet)) {
+      const k = st.facets.get(x.id)?.size ?? 0;
+      out2.push(menu2(v, `facet:${x.id}`, k ? `${x.label.toLowerCase()} \xB7 ${k}` : x.label.toLowerCase()));
+    }
     out2.push(sorter(v, d2));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out2.push(menu2(v, "columns", st.hidden.size ? `columns \xB7 ${st.hidden.size} hidden` : "columns"));
   }
@@ -5747,15 +5853,14 @@ function bar4(v, d2) {
   else if (formats.length) out2.push(menu2(v, "export", "export"));
   if (d2.sel) out2.push(btn("clear", "", void 0, void 0, go(v, () => st.sel.clear())));
   const menus = [];
-  if (st.menu === "columns" && !d2.sel && n && !b.hide?.includes("columns")) {
-    const ticks3 = b.columns.map((x, i) => {
-      const k = tick3(v, i === 0 || !st.hidden.has(x.id), `Show ${x.label}`, (on) => on ? st.hidden.delete(x.id) : st.hidden.add(x.id), false, "", i === 0);
-      return h("label", "", null, k, x.label);
-    });
-    menus.push(h("div", "tbm", { role: "group", "aria-label": "Columns" }, ...ticks3));
-  }
+  const tk = (on2, label5, set, off = false) => tick3(v, on2, label5, set, false, "", off);
+  const press2 = (t, label5, f2, off) => btn(t, "", void 0, void 0, { "aria-label": label5, ...go(v, f2) }, off);
+  if (st.menu === "columns" && !d2.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), tk, press2, (l) => (st.hidden = new Set(l.hidden), st.order = l.order, v.keep())));
+  const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
+  const on = f && (st.facets.get(f.id) ?? st.facets.set(f.id, /* @__PURE__ */ new Set()).get(f.id));
+  if (f && on && !d2.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn("clear", "", void 0, void 0, go(v, () => on.clear())) : null));
   const note3 = d2.sel ? `${d2.sel} selected rows` : `${d2.items.length} rows, as sorted and shown`;
-  if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", null, ...formats.map((f) => exporter(v, d2, f)), h("p", "note", null, note3)));
+  if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", null, ...formats.map((f2) => exporter(v, d2, f2)), h("p", "note", null, note3)));
   return [h("div", "tbh", null, ...out2), ...menus];
 }
 function head3(v, d2) {
@@ -5767,7 +5872,7 @@ function head3(v, d2) {
     const kids3 = x.sort === false ? label5 : [h("button", "tsh", { type: "button", ...go(v, cycle) }, ...label5)];
     return cell3("th", x, "meta", kids3, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : void 0 });
   });
-  return h("thead", "", null, h("tr", "", null, d2.handles ? h("th", "tbg", null) : null, d2.pick ? h("th", "tbc", null, every(v, d2)) : null, ...ths));
+  return h("thead", "", null, bands(v.b, d2.cols, d2.handles, d2.pick), h("tr", "", null, d2.handles ? h("th", "tbg", null) : null, d2.pick ? h("th", "tbc", null, every(v, d2)) : null, ...ths));
 }
 function slide(v, order2, g) {
   const trs = Array.from(v.box.current?.querySelectorAll("tbody>tr") ?? []);
@@ -5902,8 +6007,8 @@ function body2(v, d2) {
   const seen2 = drawn3(d2.rows);
   const rows4 = d2.rows.flatMap((r, i) => !seen2.includes(r) ? [] : r.group ? [group2(v, d2, i)] : [item2(v, d2, r)]);
   if (!d2.items.length) {
-    const clear = b.rows.length ? btn("clear", "", void 0, void 0, go(v, () => (st.q = "", v.unseek()))) : null;
-    const p = h("p", "empty", null, b.rows.length ? `No rows match \u201C${st.q}\u201D. ` : b.empty ?? "No rows yet.", clear);
+    const clear = b.rows.length ? btn("clear", "", void 0, void 0, go(v, () => (unfilter(v), v.unseek()))) : null;
+    const p = h("p", "empty", null, b.rows.length ? st.q ? `No rows match \u201C${st.q}\u201D. ` : "No rows match the filters. " : b.empty ?? "No rows yet.", clear);
     rows4.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d2.cols.length + (d2.pick ? 1 : 0) + (d2.handles ? 1 : 0) }, p)));
   }
   return h("tbody", "", d2.ed ? keys2(v) : null, ...rows4);
@@ -5931,17 +6036,17 @@ function live2(v, r) {
 }
 function shows(v) {
   const { b, st } = v;
-  const cols2 = b.columns.filter((x, i) => i === 0 || !st.hidden.has(x.id));
+  const cols2 = laid(b, layout(st));
   const words3 = st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const out2 = b.rows.map((r) => held(v.c, { block: b, rules: grid3, grab: r.id, item: r.id })).find(isIds);
   const all = (out2 ? out2.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows).map((r) => live2(v, r));
-  const hit = (r) => words3.every((w) => cols2.some((x) => shown6(x, at(r, x.id)).toLowerCase().includes(w)));
-  const kept2 = all.filter((r, i) => r.group ? itemsOf(all, i).some(hit) : hit(r));
-  const rows4 = sorted(kept2, sort(v), st.sort?.dir);
+  const hit = (r) => faceted(b, r, st.facets) && words3.every((w) => cols2.some((x) => shown6(x, at(r, x.id)).toLowerCase().includes(w)));
+  const kept3 = all.filter((r, i) => r.group ? itemsOf(all, i).some(hit) : hit(r));
+  const rows4 = sorted(kept3, sort(v), st.sort?.dir);
   const items = rows4.filter((r) => !r.group);
   for (const s of st.sel) if (!items.some((r) => r.id === s)) st.sel.delete(s);
   const sel = st.sel.size;
-  const handles = !!b.reorder && !st.sort && !st.q;
+  const handles = !!b.reorder && !st.sort && !narrowed(st);
   const cur = st.cur && drawn3(rows4).some((r) => r.id === st.cur?.row) && cols2.some((x) => x.id === st.cur?.col) ? pk(st.cur) : null;
   const first3 = items[0] && cols2[0] ? pk({ row: items[0].id, col: cols2[0].id }) : "";
   return { cols: cols2, role: roles2(cols2), rows: rows4, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles, ed: !!b.edit, tab: cur ?? first3 };
@@ -6023,12 +6128,14 @@ function state2(b, st) {
   }
   return Object.assign(st, { b, seen: now2, gen: st.gen + 1, open: null });
 }
-var init = (b) => ({
+var init = (b, l) => ({
   b: null,
   gen: 0,
   sort: b.sort ?? null,
   q: "",
-  hidden: new Set(b.columns.filter((x) => x.hide).map((x) => x.id)),
+  hidden: new Set(l.hidden),
+  order: l.order,
+  facets: /* @__PURE__ */ new Map(),
   sel: /* @__PURE__ */ new Set(),
   menu: "",
   seen: /* @__PURE__ */ new Map(),
@@ -6051,12 +6158,21 @@ function table4({ b, hooks: hooks4 }) {
   const keep = useRef25(/* @__PURE__ */ new Map());
   const wired2 = useRef25(/* @__PURE__ */ new WeakSet());
   const box3 = useRef25(null);
-  const kept2 = useRef25(null);
+  const kept3 = useRef25(null);
   const [, draw3] = useReducer3((n) => n + 1, 0);
-  const st = state2(b, kept2.current ??= init(b));
+  const k = b.id ? `b:table:${cx.screen}:${b.id}` : null;
+  const st = state2(b, kept3.current ??= init(b, (k ? readLayout(cx.store.get(k)) : null) ?? layoutOf(b)));
+  const save2 = () => k && cx.store.put(k, JSON.stringify(layout(st)));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
-  const v = { b, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), st, box: box3, wired: wired2.current, draw: draw3 };
+  const v = { b, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save2(), st, box: box3, wired: wired2.current, draw: draw3 };
+  useLayoutEffect12(() => {
+    const t2 = box3.current?.querySelector("table");
+    if (!t2 || !b.columns.some((x) => x.pin)) return;
+    const ro2 = new ResizeObserver(() => stick(t2));
+    ro2.observe(t2);
+    return () => ro2.disconnect();
+  });
   useLayoutEffect12(() => {
     if (!st.focus || !st.cur) return;
     st.focus = false;

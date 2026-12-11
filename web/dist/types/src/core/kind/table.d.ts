@@ -28,3 +28,16 @@ export declare function sorted(rows: TableRow[], c?: Column, dir?: SortDir): Tab
 export declare const itemsOf: (rows: TableRow[], i: number) => TableRow[];
 export declare function roles(cols: Column[]): string[];
 export declare const cellRole: (b: Table, x: Column) => "" | "app" | "ed" | "fx";
+export type Layout = {
+    hidden: string[];
+    order: string[];
+};
+export type Facets = Map<string, Set<string>>;
+export declare const layoutOf: (b: Table) => Layout;
+export declare function readLayout(s: string | null): Layout | null;
+export declare function arranged(b: Table, l: Layout): Column[];
+export declare function laid(b: Table, l: Layout): Column[];
+export declare function moved(b: Table, l: Layout, id: string, by: number): Layout;
+export declare function banded(b: Table, cols: Column[]): [string | null, number][];
+export declare function facets(b: Table, c: Column): string[];
+export declare function faceted(b: Table, r: TableRow, chosen: Facets): boolean;

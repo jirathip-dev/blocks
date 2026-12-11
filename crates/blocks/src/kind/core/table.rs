@@ -1,5 +1,5 @@
 use std::cmp::Ordering;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
@@ -58,7 +58,7 @@ wire! {
 }
 
 wire! {
-    /// A table's column: its id, header, kind, a pick column's `options`, and how it aligns, formats, totals, sizes and shows on a phone.
+    /// A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes and shows on a phone, a `facet` value filter and a `pin` to an edge.
     pub struct Column {
         id: String,
         label: String,
@@ -77,6 +77,16 @@ wire! {
         phone: Option<PhonePart>,
         edit: Option<bool>,
         options: Option<Vec<PickOption>>,
+        facet: Option<bool>,
+        pin: Option<Align>,
+    }
+}
+
+wire! {
+    /// A header band over the columns it names: neighbours in one band share one header cell above theirs.
+    pub struct ColumnBand {
+        label: String,
+        columns: Vec<String>,
     }
 }
 
@@ -119,7 +129,7 @@ wire! {
 }
 
 kind! {
-    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export; `hide` drops the rows count or the columns menu.
+    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu.
     pub struct Table {
         id: Option<String>,
         title: Option<String>,
@@ -133,6 +143,7 @@ kind! {
         edit: Option<Gesture>,
         reorder: Option<Gesture>,
         calc: Option<BTreeMap<String, Expr>>,
+        bands: Option<Vec<ColumnBand>>,
         hide: Option<Vec<TablePart>>,
         #[serde(rename = "more")]
         next: Option<Page>,
@@ -416,6 +427,96 @@ impl Table {
             subtitle: Some(total.map_or_else(|| count.clone(), |t| format!("{count} · {t}"))),
             tap: None,
         }
+    }
+}
+
+/// A table's column layout a view keeps in its store: the columns hidden and the order set, by id.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ColumnLayout {
+    #[serde(default)]
+    pub hidden: Vec<String>,
+    #[serde(default)]
+    pub order: Vec<String>,
+}
+
+/// The values a facet filter keeps, by column id; a column with none set keeps every row.
+pub type Facets = BTreeMap<String, BTreeSet<String>>;
+
+fn edge(c: &Column) -> u8 {
+    match c.pin {
+        Some(Align::Start) => 0,
+        Some(Align::End) => 2,
+        _ => 1,
+    }
+}
+
+impl Table {
+    /// Every column in `l`'s order: the first column first, then those `order` names, then the rest as sent.
+    pub fn arranged(&self, l: &ColumnLayout) -> Vec<&Column> {
+        let rank = |c: &Column| l.order.iter().position(|i| *i == c.id).unwrap_or(usize::MAX);
+        let mut all: Vec<(usize, &Column)> = self.columns.iter().enumerate().collect();
+        all.sort_by_key(|(i, c)| (*i != 0, rank(c)));
+        all.into_iter().map(|(_, c)| c).collect()
+    }
+
+    /// The columns a view draws: the first always and the rest unless hidden, in `l`'s order, start pins first and end pins last.
+    pub fn laid(&self, l: &ColumnLayout) -> Vec<&Column> {
+        let first = self.columns.first().map(|c| c.id.as_str());
+        let mut cols: Vec<&Column> = self.arranged(l);
+        cols.retain(|c| Some(c.id.as_str()) == first || !l.hidden.contains(&c.id));
+        cols.sort_by_key(|c| edge(c));
+        cols
+    }
+
+    /// `l` with column `id` moved `by` places in the arranged order; the first column stays first.
+    pub fn moved(&self, l: &ColumnLayout, id: &str, by: isize) -> ColumnLayout {
+        let mut ids: Vec<String> = self.arranged(l).iter().map(|c| c.id.clone()).collect();
+        let at = ids.iter().position(|i| i == id);
+        let to = at.and_then(|a| a.checked_add_signed(by)).filter(|t| *t > 0 && *t < ids.len());
+        if let (Some(a), Some(t), true) = (at, to, at != Some(0)) {
+            let it = ids.remove(a);
+            ids.insert(t, it);
+        }
+        ColumnLayout { order: ids, ..l.clone() }
+    }
+
+    /// The header bands over `cols`: each run of neighbours in one band is its label and span, a column in none spans one with no label; none without bands.
+    pub fn banded(bands: &[ColumnBand], cols: &[&Column]) -> Vec<(Option<String>, usize)> {
+        if bands.is_empty() {
+            return vec![];
+        }
+        let of = |c: &Column| bands.iter().find(|b| b.columns.contains(&c.id)).map(|b| b.label.clone());
+        let mut out: Vec<(Option<String>, usize)> = vec![];
+        for c in cols {
+            let band = of(c);
+            match out.last_mut() {
+                Some((last, n)) if band.is_some() && *last == band => *n += 1,
+                _ => out.push((band, 1)),
+            }
+        }
+        out
+    }
+
+    /// A facet column's values: each item row's cell as drawn, once, in the column's sort order.
+    pub fn facets(&self, c: &Column) -> Vec<String> {
+        let mut cells: Vec<&Cell> = self.rows.iter().filter(|r| !r.is_group()).filter_map(|r| r.cells.get(&c.id)).collect();
+        cells.sort_by(|a, b| c.order(a, b));
+        let mut out: Vec<String> = vec![];
+        for s in cells.into_iter().map(|v| c.shown(v, false)) {
+            if !out.contains(&s) {
+                out.push(s);
+            }
+        }
+        out
+    }
+
+    /// Whether a row holds, in each column `chosen` sets values for, one of them as drawn.
+    pub fn faceted(&self, r: &TableRow, chosen: &Facets) -> bool {
+        chosen.iter().filter(|(_, vs)| !vs.is_empty()).all(|(id, vs)| {
+            let c = self.column(id);
+            let v = c.and_then(|c| Some(c.shown(r.cells.get(&c.id)?, false)));
+            c.is_none() || v.is_some_and(|v| vs.contains(&v))
+        })
     }
 }
 

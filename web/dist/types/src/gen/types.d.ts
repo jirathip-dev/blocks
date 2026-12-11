@@ -282,6 +282,7 @@ export type Column = {
     digits?: number | null;
     edit?: boolean | null;
     era?: Era | null;
+    facet?: boolean | null;
     hide?: boolean | null;
     id: string;
     kind: ColumnKind;
@@ -289,11 +290,16 @@ export type Column = {
     max?: number | null;
     options?: PickOption[] | null;
     phone?: PhonePart | null;
+    pin?: Align | null;
     sort?: boolean | null;
     tone?: Tone | null;
     total?: Total | null;
     unit?: string | null;
     width?: number | null;
+};
+export type ColumnBand = {
+    columns: string[];
+    label: string;
 };
 export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
 export type Composer = {
@@ -1587,6 +1593,7 @@ export type Synced = {
     keys: KeyState[];
 };
 export type Table = {
+    bands?: ColumnBand[] | null;
     calc?: Record<string, Expr> | null;
     columns: Column[];
     edit?: Gesture | null;

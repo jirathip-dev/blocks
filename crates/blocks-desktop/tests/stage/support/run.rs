@@ -8,6 +8,7 @@ pub(crate) struct Run {
     ctx: egui::Context,
     pub(crate) stage: Stage,
     tree: Option<TreeUpdate>,
+    screen: Option<egui::Rect>,
 }
 
 pub(crate) fn fixture(name: &str) -> Value {
@@ -18,11 +19,20 @@ pub(crate) fn fixture(name: &str) -> Value {
 }
 
 pub(crate) fn run(v: Value) -> Run {
+    sized(v, None)
+}
+
+pub(crate) fn sized(v: Value, screen: Option<egui::Rect>) -> Run {
     let ctx = egui::Context::default();
     ctx.enable_accesskit();
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(v).unwrap()));
-    let mut r = Run { ctx, stage, tree: None };
+    let mut r = Run {
+        ctx,
+        stage,
+        tree: None,
+        screen,
+    };
     r.pass(vec![]);
     r.pass(vec![]);
     r
@@ -42,6 +52,7 @@ impl Run {
     pub(crate) fn pass(&mut self, events: Vec<egui::Event>) -> Vec<Event> {
         let input = egui::RawInput {
             events,
+            screen_rect: self.screen,
             ..Default::default()
         };
         let mut sent = vec![];

@@ -7521,6 +7521,308 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/table-budget.json",
+    "screen": {
+      "bands": [
+        {
+          "columns": [
+            "jan",
+            "feb",
+            "mar"
+          ],
+          "label": "Q1"
+        },
+        {
+          "columns": [
+            "apr",
+            "may",
+            "jun"
+          ],
+          "label": "Q2"
+        },
+        {
+          "columns": [
+            "jul",
+            "aug",
+            "sep"
+          ],
+          "label": "Q3"
+        },
+        {
+          "columns": [
+            "oct",
+            "nov",
+            "dec"
+          ],
+          "label": "Q4"
+        }
+      ],
+      "columns": [
+        {
+          "id": "line",
+          "kind": "text",
+          "label": "Line",
+          "pin": "start"
+        },
+        {
+          "facet": true,
+          "id": "dept",
+          "kind": "text",
+          "label": "Department"
+        },
+        {
+          "facet": true,
+          "id": "status",
+          "kind": "tone",
+          "label": "Status"
+        },
+        {
+          "currency": "THB",
+          "id": "jan",
+          "kind": "money",
+          "label": "Jan",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "feb",
+          "kind": "money",
+          "label": "Feb",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "mar",
+          "kind": "money",
+          "label": "Mar",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "apr",
+          "kind": "money",
+          "label": "Apr",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "may",
+          "kind": "money",
+          "label": "May",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "jun",
+          "kind": "money",
+          "label": "Jun",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "jul",
+          "kind": "money",
+          "label": "Jul",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "aug",
+          "kind": "money",
+          "label": "Aug",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "sep",
+          "kind": "money",
+          "label": "Sep",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "oct",
+          "kind": "money",
+          "label": "Oct",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "nov",
+          "kind": "money",
+          "label": "Nov",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "dec",
+          "kind": "money",
+          "label": "Dec",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "id": "year",
+          "kind": "money",
+          "label": "Year",
+          "pin": "end",
+          "total": "sum"
+        }
+      ],
+      "id": "budget",
+      "rows": [
+        {
+          "cells": {
+            "apr": 85003,
+            "aug": 85007,
+            "dec": 85011,
+            "dept": "Admin",
+            "feb": 85001,
+            "jan": 85000,
+            "jul": 85006,
+            "jun": 85005,
+            "line": "Office rent",
+            "mar": 85002,
+            "may": 85004,
+            "nov": 85010,
+            "oct": 85009,
+            "sep": 85008,
+            "status": {
+              "text": "on plan",
+              "tone": "ok"
+            },
+            "year": 1020066
+          },
+          "id": "rent"
+        },
+        {
+          "cells": {
+            "apr": 640003,
+            "aug": 640007,
+            "dec": 640011,
+            "dept": "People",
+            "feb": 640001,
+            "jan": 640000,
+            "jul": 640006,
+            "jun": 640005,
+            "line": "Payroll",
+            "mar": 640002,
+            "may": 640004,
+            "nov": 640010,
+            "oct": 640009,
+            "sep": 640008,
+            "status": {
+              "text": "on plan",
+              "tone": "ok"
+            },
+            "year": 7680066
+          },
+          "id": "payroll"
+        },
+        {
+          "cells": {
+            "apr": 120003,
+            "aug": 120007,
+            "dec": 120011,
+            "dept": "Engineering",
+            "feb": 120001,
+            "jan": 120000,
+            "jul": 120006,
+            "jun": 120005,
+            "line": "Cloud hosting",
+            "mar": 120002,
+            "may": 120004,
+            "nov": 120010,
+            "oct": 120009,
+            "sep": 120008,
+            "status": {
+              "text": "over",
+              "tone": "bad"
+            },
+            "year": 1440066
+          },
+          "id": "cloud"
+        },
+        {
+          "cells": {
+            "apr": 95003,
+            "aug": 95007,
+            "dec": 95011,
+            "dept": "Marketing",
+            "feb": 95001,
+            "jan": 95000,
+            "jul": 95006,
+            "jun": 95005,
+            "line": "Search ads",
+            "mar": 95002,
+            "may": 95004,
+            "nov": 95010,
+            "oct": 95009,
+            "sep": 95008,
+            "status": {
+              "text": "under",
+              "tone": "warn"
+            },
+            "year": 1140066
+          },
+          "id": "ads"
+        },
+        {
+          "cells": {
+            "apr": 40003,
+            "aug": 40007,
+            "dec": 40011,
+            "dept": "Sales",
+            "feb": 40001,
+            "jan": 40000,
+            "jul": 40006,
+            "jun": 40005,
+            "line": "Travel",
+            "mar": 40002,
+            "may": 40004,
+            "nov": 40010,
+            "oct": 40009,
+            "sep": 40008,
+            "status": {
+              "text": "over",
+              "tone": "bad"
+            },
+            "year": 480066
+          },
+          "id": "travel"
+        },
+        {
+          "cells": {
+            "apr": 60003,
+            "aug": 60007,
+            "dec": 60011,
+            "dept": "Engineering",
+            "feb": 60001,
+            "jan": 60000,
+            "jul": 60006,
+            "jun": 60005,
+            "line": "Laptops",
+            "mar": 60002,
+            "may": 60004,
+            "nov": 60010,
+            "oct": 60009,
+            "sep": 60008,
+            "status": {
+              "text": "on plan",
+              "tone": "ok"
+            },
+            "year": 720066
+          },
+          "id": "laptops"
+        }
+      ],
+      "title": "Budget 2027",
+      "type": "table"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/table-costs.json",
     "screen": {
       "columns": [
@@ -14011,6 +14313,307 @@
             }
           ],
           "title": "Cost by code",
+          "type": "table"
+        },
+        {
+          "bands": [
+            {
+              "columns": [
+                "jan",
+                "feb",
+                "mar"
+              ],
+              "label": "Q1"
+            },
+            {
+              "columns": [
+                "apr",
+                "may",
+                "jun"
+              ],
+              "label": "Q2"
+            },
+            {
+              "columns": [
+                "jul",
+                "aug",
+                "sep"
+              ],
+              "label": "Q3"
+            },
+            {
+              "columns": [
+                "oct",
+                "nov",
+                "dec"
+              ],
+              "label": "Q4"
+            }
+          ],
+          "columns": [
+            {
+              "id": "line",
+              "kind": "text",
+              "label": "Line",
+              "pin": "start"
+            },
+            {
+              "facet": true,
+              "id": "dept",
+              "kind": "text",
+              "label": "Department"
+            },
+            {
+              "facet": true,
+              "id": "status",
+              "kind": "tone",
+              "label": "Status"
+            },
+            {
+              "currency": "THB",
+              "id": "jan",
+              "kind": "money",
+              "label": "Jan",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "feb",
+              "kind": "money",
+              "label": "Feb",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "mar",
+              "kind": "money",
+              "label": "Mar",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "apr",
+              "kind": "money",
+              "label": "Apr",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "may",
+              "kind": "money",
+              "label": "May",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "jun",
+              "kind": "money",
+              "label": "Jun",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "jul",
+              "kind": "money",
+              "label": "Jul",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "aug",
+              "kind": "money",
+              "label": "Aug",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "sep",
+              "kind": "money",
+              "label": "Sep",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "oct",
+              "kind": "money",
+              "label": "Oct",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "nov",
+              "kind": "money",
+              "label": "Nov",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "dec",
+              "kind": "money",
+              "label": "Dec",
+              "total": "sum"
+            },
+            {
+              "currency": "THB",
+              "id": "year",
+              "kind": "money",
+              "label": "Year",
+              "pin": "end",
+              "total": "sum"
+            }
+          ],
+          "fallback": {
+            "subtitle": "6 rows · total jan ฿1,040,000.00",
+            "title": "Budget 2027"
+          },
+          "id": "budget",
+          "rows": [
+            {
+              "cells": {
+                "apr": 85003,
+                "aug": 85007,
+                "dec": 85011,
+                "dept": "Admin",
+                "feb": 85001,
+                "jan": 85000,
+                "jul": 85006,
+                "jun": 85005,
+                "line": "Office rent",
+                "mar": 85002,
+                "may": 85004,
+                "nov": 85010,
+                "oct": 85009,
+                "sep": 85008,
+                "status": {
+                  "text": "on plan",
+                  "tone": "ok"
+                },
+                "year": 1020066
+              },
+              "id": "rent"
+            },
+            {
+              "cells": {
+                "apr": 640003,
+                "aug": 640007,
+                "dec": 640011,
+                "dept": "People",
+                "feb": 640001,
+                "jan": 640000,
+                "jul": 640006,
+                "jun": 640005,
+                "line": "Payroll",
+                "mar": 640002,
+                "may": 640004,
+                "nov": 640010,
+                "oct": 640009,
+                "sep": 640008,
+                "status": {
+                  "text": "on plan",
+                  "tone": "ok"
+                },
+                "year": 7680066
+              },
+              "id": "payroll"
+            },
+            {
+              "cells": {
+                "apr": 120003,
+                "aug": 120007,
+                "dec": 120011,
+                "dept": "Engineering",
+                "feb": 120001,
+                "jan": 120000,
+                "jul": 120006,
+                "jun": 120005,
+                "line": "Cloud hosting",
+                "mar": 120002,
+                "may": 120004,
+                "nov": 120010,
+                "oct": 120009,
+                "sep": 120008,
+                "status": {
+                  "text": "over",
+                  "tone": "bad"
+                },
+                "year": 1440066
+              },
+              "id": "cloud"
+            },
+            {
+              "cells": {
+                "apr": 95003,
+                "aug": 95007,
+                "dec": 95011,
+                "dept": "Marketing",
+                "feb": 95001,
+                "jan": 95000,
+                "jul": 95006,
+                "jun": 95005,
+                "line": "Search ads",
+                "mar": 95002,
+                "may": 95004,
+                "nov": 95010,
+                "oct": 95009,
+                "sep": 95008,
+                "status": {
+                  "text": "under",
+                  "tone": "warn"
+                },
+                "year": 1140066
+              },
+              "id": "ads"
+            },
+            {
+              "cells": {
+                "apr": 40003,
+                "aug": 40007,
+                "dec": 40011,
+                "dept": "Sales",
+                "feb": 40001,
+                "jan": 40000,
+                "jul": 40006,
+                "jun": 40005,
+                "line": "Travel",
+                "mar": 40002,
+                "may": 40004,
+                "nov": 40010,
+                "oct": 40009,
+                "sep": 40008,
+                "status": {
+                  "text": "over",
+                  "tone": "bad"
+                },
+                "year": 480066
+              },
+              "id": "travel"
+            },
+            {
+              "cells": {
+                "apr": 60003,
+                "aug": 60007,
+                "dec": 60011,
+                "dept": "Engineering",
+                "feb": 60001,
+                "jan": 60000,
+                "jul": 60006,
+                "jun": 60005,
+                "line": "Laptops",
+                "mar": 60002,
+                "may": 60004,
+                "nov": 60010,
+                "oct": 60009,
+                "sep": 60008,
+                "status": {
+                  "text": "on plan",
+                  "tone": "ok"
+                },
+                "year": 720066
+              },
+              "id": "laptops"
+            }
+          ],
+          "title": "Budget 2027",
           "type": "table"
         },
         {

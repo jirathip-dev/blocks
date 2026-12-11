@@ -12,6 +12,11 @@ export type Post = { action: string; block?: string | null | undefined; values?:
 export type KindProps = { block: Record<string, unknown> & { type: string }; act: (a: Omit<Post, "block">) => Promise<boolean> };
 export type IslandProps = { props: Record<string, unknown>; emit: (name: string, values?: Record<string, unknown>) => void };
 export type Islands = Record<string, (p: IslandProps) => ReactNode>;
+/// Where a view keeps what a person set, such as a table's column layout, so it comes back after a remount.
+export type Store = { get(key: string): string | null; put(key: string, value: string | null): void };
+const memory = new Map<string, string>();
+const kept: Store = { get: (k) => memory.get(k) ?? null, put: (k, v) => void (v === null ? memory.delete(k) : memory.set(k, v)) };
+
 export type Ctx = {
   screen: string;
   locale: Locale;
@@ -27,6 +32,7 @@ export type Ctx = {
   islands: Islands;
   file?: OnFile | undefined;
   seek: Record<string, Seek>;
+  store: Store;
 };
 export type Props = {
   onAction: (a: Action) => Promise<boolean | void> | boolean | void;
@@ -35,11 +41,12 @@ export type Props = {
   islands?: Islands;
   onReport?: (r: Report) => void;
   onFile?: OnFile;
+  store?: Store;
 };
 
 const none: View = { hidden: new Set(), disabled: new Set(), says: {}, acts: new Set(), values: {} };
 /// What every block under a view reads: the local state's view, the busy senders and the way out.
-export const Cx = createContext<Ctx>({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {}, busy: new Set(), act: async () => false, tap: () => {}, report: () => {}, kinds: {}, islands: {}, seek: {} });
+export const Cx = createContext<Ctx>({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {}, busy: new Set(), act: async () => false, tap: () => {}, report: () => {}, kinds: {}, islands: {}, seek: {}, store: kept });
 
 const goOf = (t: Tap): Go | null => (t.open != null ? { open: t.open } : t.sheet != null ? { sheet: t.sheet } : t.thread != null ? { thread: t.thread } : null);
 
@@ -111,8 +118,8 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
     };
     const put = (k: string, to: Lit | undefined) =>
       setEdits((e) => ({ ...Object.fromEntries(Object.entries(e).filter(([x]) => x !== k)), ...(to === undefined ? null : { [k]: to }) }));
-    return { screen: String(screen.id ?? ""), locale: screen.locale ?? {}, v, state, edits, put, busy, act, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen, state) };
-  }, [key, screen.id, p.kinds, p.islands, p.onFile]);
+    return { screen: String(screen.id ?? ""), locale: screen.locale ?? {}, v, state, edits, put, busy, act, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen, state), store: p.store ?? kept };
+  }, [key, screen.id, p.kinds, p.islands, p.onFile, p.store]);
   const end = (ok: boolean) => {
     asking?.done(ok);
     setAsking(null);

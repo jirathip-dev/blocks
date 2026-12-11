@@ -29,6 +29,7 @@ fn export_sends_the_format_shown_columns_sort_filter_and_ticked_rows() {
         "columns": ["inv", "client", "status", "due", "late", "amount"],
         "sort": {"by": "due", "dir": "asc"},
         "q": "",
+        "facets": {},
         "rows": ["INV-0133"]
     });
     assert_eq!(sent(&events), [("invoices".into(), "export".into(), want)]);
@@ -95,6 +96,85 @@ fn a_pick_cell_draws_its_options_label_and_a_picked_option_sends_its_value_as_a_
     let events = r.press(" Euro");
     let cell = json!({"cell": {"row": "valve", "column": "ccy", "value": "EUR"}});
     assert_eq!(sent(&events), [("lines".into(), "set-line".into(), cell)]);
+}
+
+fn budget() -> crate::support::run::Run {
+    let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
+    crate::support::run::sized(fixture("table-budget.json"), Some(wide))
+}
+
+#[test]
+fn header_bands_name_their_quarters() {
+    let r = budget();
+    assert!(["Q1", "Q2", "Q3", "Q4"].iter().all(|q| r.has(q)));
+}
+
+#[test]
+fn a_facet_keeps_the_rows_with_a_ticked_value_and_the_filter_narrows_them_further() {
+    let mut r = budget();
+    r.press("department");
+    r.press("Department Engineering");
+    assert!(r.has("Cloud hosting") && r.has("Laptops") && !r.has("Office rent"));
+    assert!(r.has("2 of 6 rows"));
+    r.press("Filter Budget 2027");
+    r.pass(vec![egui::Event::Text("lap".into())]);
+    r.pass(vec![]);
+    assert!(r.has("Laptops") && !r.has("Cloud hosting"));
+}
+
+#[test]
+fn at_1440_a_pinned_column_stays_put_while_the_middle_scrolls_sideways() {
+    let mut v = fixture("table-budget.json");
+    for c in v["columns"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .filter(|c| c.get("pin").is_none())
+    {
+        c["label"] = json!(format!("{} spent against plan", c["label"].as_str().unwrap()));
+    }
+    let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
+    let mut r = crate::support::run::sized(v, Some(wide));
+    let x = |r: &crate::support::run::Run, name: &str| r.node(name).bounds().unwrap().x0;
+    let (line, jan, year) = (x(&r, "Office rent"), x(&r, "85,000.00"), x(&r, "1,020,066.00"));
+    let over = egui::pos2(720.0, 200.0);
+    let wheel = egui::Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Point,
+        delta: egui::vec2(-400.0, 0.0),
+        phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Unknown,
+        modifiers: egui::Modifiers::NONE,
+    };
+    r.pass(vec![egui::Event::PointerMoved(over), wheel]);
+    for _ in 0..30 {
+        r.pass(vec![egui::Event::PointerMoved(over)]);
+    }
+    assert!((x(&r, "Office rent") - line).abs() < 0.5);
+    assert!((x(&r, "1,020,066.00") - year).abs() < 0.5);
+    assert!(
+        jan - x(&r, "85,000.00") > 100.0,
+        "Jan moved {}",
+        jan - x(&r, "85,000.00")
+    );
+    assert!(year > 1200.0, "the year column sits at the right edge: {year}");
+}
+
+#[test]
+fn a_column_layout_set_before_a_remount_comes_back_after_it() {
+    let mut r = budget();
+    r.press("columns");
+    r.press("Show Department");
+    r.press("Move Status earlier");
+    r.press("columns · 1 hidden");
+    assert!(!r.has("Department"));
+    let moved =
+        json!({"type": "section", "id": "elsewhere", "header": "Elsewhere", "blocks": [fixture("table-budget.json")]});
+    r.stage.set(Some(&serde_json::from_value(moved).unwrap()));
+    r.pass(vec![]);
+    r.pass(vec![]);
+    assert!(r.has("Status") && !r.has("Department"));
+    let x = |name: &str| r.node(name).bounds().unwrap().x0;
+    assert!(x("Status") < x("85,000.00"));
 }
 
 fn painted(v: Value) -> Vec<egui::Shape> {

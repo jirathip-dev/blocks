@@ -2,7 +2,7 @@ use serde::Serialize;
 use serde_json::{Map, Number, Value};
 
 use super::fallback;
-use crate::kind::{Cell, Column, ColumnKind, PhonePart, SortDir, Table, TablePart, TableRow, Total};
+use crate::kind::{Align, Cell, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TablePart, TableRow, Total};
 use crate::site::write::{esc, W};
 
 fn word<T: Serialize>(t: &T) -> String {
@@ -16,6 +16,11 @@ fn class(c: &Column, role: &PhonePart, blank: bool) -> String {
     let side = if c.end() { "end" } else { "start" };
     let mut out = format!("{side} k-{} p-{}", word(&c.kind), word(role));
     out.push_str(if c.width.is_some() { " w" } else { "" });
+    out.push_str(match c.pin {
+        Some(Align::Start) => " pin-s",
+        Some(Align::End) => " pin-e",
+        _ => "",
+    });
     out.push_str(if blank { " nil" } else { "" });
     out
 }
@@ -111,9 +116,17 @@ fn foot(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[&TableRow]
     w.raw("</tr></tfoot>");
 }
 
+fn sent(t: &Table) -> ColumnLayout {
+    let hidden = t.columns.iter().filter(|c| c.hide == Some(true));
+    ColumnLayout {
+        hidden: hidden.map(|c| c.id.clone()).collect(),
+        order: vec![],
+    }
+}
+
 fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
     let Some(r) = rows.get(at) else { return };
-    let cols: Vec<&Column> = t.columns.iter().collect();
+    let cols: Vec<&Column> = t.laid(&sent(t));
     let roles = Table::roles(&cols);
     w.open("tr", &tr(r, "grp"), &[("data-id", &r.id)]);
     for (i, (c, role)) in cols.iter().zip(&roles).enumerate() {
@@ -142,7 +155,19 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
 }
 
 fn head(w: &mut W<'_>, t: &Table, cols: &[&Column]) {
-    w.raw("<thead><tr>");
+    w.raw("<thead>");
+    let bands = Table::banded(t.bands.as_deref().unwrap_or_default(), cols);
+    if !bands.is_empty() {
+        w.raw("<tr class=\"tbbd\">");
+        for (label, span) in &bands {
+            let span = span.to_string();
+            w.open("th", if label.is_some() { "band" } else { "" }, &[("scope", "colgroup"), ("colspan", &span)]);
+            w.text(label.as_deref().unwrap_or_default());
+            w.close("th");
+        }
+        w.raw("</tr>");
+    }
+    w.raw("<tr>");
     for c in cols {
         let on = t.sort.as_ref().filter(|s| s.by == c.id).map(|s| s.dir == SortDir::Desc);
         let style = width(c);
@@ -160,7 +185,7 @@ fn head(w: &mut W<'_>, t: &Table, cols: &[&Column]) {
     w.raw("</tr></thead><tbody>");
 }
 
-fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], roles: &[PhonePart]) {
+fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column], roles: &[PhonePart]) {
     let mut shut = false;
     for (at, r) in rows.iter().enumerate() {
         if r.is_group() {
@@ -172,7 +197,7 @@ fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], roles: &[PhonePa
             continue;
         }
         w.open("tr", &tr(r, if r.tap.is_some() { "tap" } else { "" }), &[("data-id", &r.id)]);
-        for (c, role) in t.columns.iter().zip(roles) {
+        for (c, role) in cols.iter().zip(roles) {
             cell(w, t, r, c, role);
         }
         w.close("tr");
@@ -195,11 +220,11 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     w.raw("</div><div class=\"tbw\"><table>");
     w.el("caption", "", t.title.as_deref().unwrap_or("Table"));
-    let cols: Vec<&Column> = t.columns.iter().collect();
+    let cols: Vec<&Column> = t.laid(&sent(&t));
     let roles = Table::roles(&cols);
     head(w, &t, &cols);
     let rows = t.sorted();
-    body(w, &t, b, &rows, &roles);
+    body(w, &t, b, &rows, &cols, &roles);
     let rows: Vec<&TableRow> = rows.iter().filter(|r| !r.is_group()).collect();
     if rows.is_empty() {
         let span = cols.len().to_string();

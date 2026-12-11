@@ -1,6 +1,6 @@
 # `table`
 
-A data table: typed columns, rows by id, sort, filter, totals, row select and export; `hide` drops the rows count or the columns menu.
+A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu.
 
 The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.ts`.
 
@@ -8,6 +8,7 @@ The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.
 
 | field | type | |
 |---|---|---|
+| `bands` | `ColumnBand[]` | optional |
 | `calc` | `Record<string, Expr>` | optional |
 | `columns` | `Column[]` | required |
 | `edit` | `Gesture` | optional |

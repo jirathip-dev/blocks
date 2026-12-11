@@ -1421,6 +1421,14 @@ svg.sdi{height:var(--icon)}
 .tbl tfoot :is(th,td):first-child,.tbl tfoot .tbc+*{z-index:2}
 .tbl thead th{height:var(--ctl);padding-block:0;color:var(--mute);font-size:var(--fs-meta);font-weight:400}
 .tbl thead th[aria-sort]{color:var(--fg)}
+.tbl thead .tbbd th{text-align:center}
+.tbl thead .tbbd th.band{color:var(--fg);font-weight:600;box-shadow:inset 0 calc(1px * -1) var(--edge)}
+.tbl thead .tbbd+tr th{top:var(--ctl)}
+.tbl :is(th,td).pin-s{position:sticky;left:var(--at,0);z-index:1}
+.tbl :is(th,td).pin-e{position:sticky;right:var(--at,0);z-index:1;box-shadow:inset 1px 0 var(--line)}
+.tbl thead :is(.pin-s,.pin-e),.tbl tfoot :is(.pin-s,.pin-e){z-index:3}
+.tbm .tbmr{display:flex;align-items:center;gap:var(--s1)}
+.tbm .tbmr label{flex:1}
 .tbl thead i{display:inline-block;width:1.2ch;font-style:normal;text-align:center}
 .tbu{margin-left:.5ch;color:var(--mute)}
 .tbl .tsh{height:var(--ctl);padding:0;gap:0;color:inherit;font-size:inherit;text-transform:none}
@@ -1497,6 +1505,7 @@ svg.sdi{height:var(--icon)}
 .tbl tr::before{content:"";order:4;flex-basis:100%;height:var(--s1)}
 .tbl tbody tr:last-child{border-bottom:0}
 .tbl :is(th,td),.tbl tfoot :is(th,td){display:none;position:static;padding:0;border:0;background:none}
+.tbl :is(th,td):is(.pin-s,.pin-e){position:static;box-shadow:none}
 .tbl tbody tr.tap:hover>td{background:none}
 .tbl .p-title{display:block;order:1;flex:1;min-width:0;white-space:normal}
 .tbl .p-tag{display:block;order:2}

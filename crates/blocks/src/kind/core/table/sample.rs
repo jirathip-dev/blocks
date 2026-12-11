@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use super::{Cell, Column, ColumnKind, ExportFormat, PhonePart, PickOption, Table, TablePart, TableRow, TableSelect, BulkAction, TableSort, SortDir, Total};
+use super::{Align, Cell, Column, ColumnBand, ColumnKind, ExportFormat, PhonePart, PickOption, Table, TablePart, TableRow, TableSelect, BulkAction, TableSort, SortDir, Total};
 use crate::expr::{Expr, Lit};
 use crate::kind::{Block, Era, Gesture, Label, Page, SectionFold, Tap, Tone};
 
@@ -419,6 +419,77 @@ fn lines() -> Block {
     Block::Table(Box::new(table))
 }
 
+const MONTH_IDS: [&str; 12] = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+fn budget() -> Block {
+    let money = |id: &str, label: &str| Column {
+        currency: Some("THB".into()),
+        total: Some(Total::Sum),
+        ..col(id, label, ColumnKind::Money)
+    };
+    let mut columns = vec![
+        Column {
+            pin: Some(Align::Start),
+            ..col("line", "Line", ColumnKind::Text)
+        },
+        Column {
+            facet: Some(true),
+            ..col("dept", "Department", ColumnKind::Text)
+        },
+        Column {
+            facet: Some(true),
+            ..col("status", "Status", ColumnKind::Tone)
+        },
+    ];
+    columns.extend(MONTH_IDS.iter().zip(super::MONTHS).map(|(id, label)| money(id, label)));
+    columns.push(Column {
+        pin: Some(Align::End),
+        currency: Some("THB".into()),
+        total: Some(Total::Sum),
+        ..col("year", "Year", ColumnKind::Money)
+    });
+    let quarter = |label: &str, at: usize| ColumnBand {
+        label: label.into(),
+        columns: MONTH_IDS.iter().skip(at).take(3).map(|m| (*m).to_string()).collect(),
+    };
+    let rows = budget_rows();
+    let bands = vec![quarter("Q1", 0), quarter("Q2", 3), quarter("Q3", 6), quarter("Q4", 9)];
+    let table = Table::new(columns, rows).id("budget").title("Budget 2027").bands(bands);
+    Block::Table(Box::new(table))
+}
+
+fn budget_rows() -> Vec<TableRow> {
+    let label = |text: &str, tone: Tone| {
+        Cell::Label(Label {
+            text: text.into(),
+            tone: Some(tone),
+            ..Label::default()
+        })
+    };
+    let row = |id: &str, line: &str, dept: &str, status: Cell, base: u32| {
+        let mut cells = BTreeMap::from([
+            ("line".to_string(), Cell::Text(line.into())),
+            ("dept".into(), Cell::Text(dept.into())),
+            ("status".into(), status),
+            ("year".into(), Cell::Number((base * 12 + 66).into())),
+        ]);
+        cells.extend((0u32..).zip(MONTH_IDS).map(|(i, m)| (m.to_string(), Cell::Number((base + i).into()))));
+        TableRow {
+            id: id.into(),
+            cells,
+            ..TableRow::default()
+        }
+    };
+    vec![
+        row("rent", "Office rent", "Admin", label("on plan", Tone::Ok), 85_000),
+        row("payroll", "Payroll", "People", label("on plan", Tone::Ok), 640_000),
+        row("cloud", "Cloud hosting", "Engineering", label("over", Tone::Bad), 120_000),
+        row("ads", "Search ads", "Marketing", label("under", Tone::Warn), 95_000),
+        row("travel", "Travel", "Sales", label("over", Tone::Bad), 40_000),
+        row("laptops", "Laptops", "Engineering", label("on plan", Tone::Ok), 60_000),
+    ]
+}
+
 fn costs() -> Block {
     let money = |id: &str, label: &str| Column {
         currency: Some("THB".into()),
@@ -459,5 +530,5 @@ fn costs() -> Block {
 }
 
 pub(in crate::kind::core) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged(), trend(), needs(), lines(), costs()]
+    vec![table(), grid(), paged(), trend(), needs(), lines(), costs(), budget()]
 }

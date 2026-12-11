@@ -1,0 +1,4953 @@
+{
+  "bands": [
+    {
+      "columns": [
+        "jan",
+        "feb",
+        "mar"
+      ],
+      "label": "Q1"
+    },
+    {
+      "columns": [
+        "apr",
+        "may",
+        "jun"
+      ],
+      "label": "Q2"
+    },
+    {
+      "columns": [
+        "jul",
+        "aug",
+        "sep"
+      ],
+      "label": "Q3"
+    },
+    {
+      "columns": [
+        "oct",
+        "nov",
+        "dec"
+      ],
+      "label": "Q4"
+    }
+  ],
+  "columns": [
+    {
+      "id": "line",
+      "kind": "text",
+      "label": "Line",
+      "pin": "start"
+    },
+    {
+      "facet": true,
+      "id": "dept",
+      "kind": "text",
+      "label": "Department"
+    },
+    {
+      "facet": true,
+      "id": "status",
+      "kind": "tone",
+      "label": "Status"
+    },
+    {
+      "currency": "THB",
+      "id": "jan",
+      "kind": "money",
+      "label": "Jan",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "feb",
+      "kind": "money",
+      "label": "Feb",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "mar",
+      "kind": "money",
+      "label": "Mar",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "apr",
+      "kind": "money",
+      "label": "Apr",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "may",
+      "kind": "money",
+      "label": "May",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "jun",
+      "kind": "money",
+      "label": "Jun",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "jul",
+      "kind": "money",
+      "label": "Jul",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "aug",
+      "kind": "money",
+      "label": "Aug",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "sep",
+      "kind": "money",
+      "label": "Sep",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "oct",
+      "kind": "money",
+      "label": "Oct",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "nov",
+      "kind": "money",
+      "label": "Nov",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "dec",
+      "kind": "money",
+      "label": "Dec",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "year",
+      "kind": "money",
+      "label": "Year",
+      "pin": "end",
+      "total": "sum"
+    }
+  ],
+  "id": "budget",
+  "rows": [
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-0"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-1"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-2"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-3"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-4"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-5"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-6"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-7"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-8"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-9"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-10"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-11"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-12"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-13"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-14"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-15"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-16"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-17"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-18"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-19"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-20"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-21"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-22"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-23"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-24"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-25"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-26"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-27"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-28"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-29"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-30"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-31"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-32"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-33"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-34"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-35"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-36"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-37"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-38"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-39"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-40"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-41"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-42"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-43"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-44"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-45"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-46"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-47"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-48"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-49"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-50"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-51"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-52"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-53"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-54"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-55"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-56"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-57"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-58"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-59"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-60"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-61"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-62"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-63"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-64"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-65"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-66"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-67"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-68"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-69"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-70"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-71"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-72"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-73"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-74"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-75"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-76"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-77"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-78"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-79"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-80"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-81"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-82"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-83"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-84"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-85"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-86"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-87"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-88"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-89"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-90"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-91"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-92"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-93"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-94"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-95"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-96"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-97"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-98"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-99"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-100"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-101"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-102"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-103"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-104"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-105"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-106"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-107"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-108"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-109"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-110"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-111"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-112"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-113"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-114"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-115"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-116"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-117"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-118"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-119"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-120"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-121"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-122"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-123"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-124"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-125"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-126"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-127"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-128"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-129"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-130"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-131"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-132"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-133"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-134"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-135"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-136"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-137"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-138"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-139"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-140"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-141"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-142"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-143"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-144"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-145"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-146"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-147"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-148"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-149"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-150"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-151"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-152"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-153"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-154"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-155"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-156"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-157"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-158"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-159"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-160"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-161"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-162"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-163"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-164"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-165"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-166"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-167"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-168"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-169"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-170"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-171"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-172"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-173"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-174"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-175"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-176"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-177"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-178"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-179"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-180"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-181"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-182"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-183"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-184"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-185"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-186"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-187"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-188"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-189"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-190"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-191"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-192"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-193"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud-194"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads-195"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel-196"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops-197"
+    },
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent-198"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll-199"
+    }
+  ],
+  "title": "Budget 2027",
+  "type": "table"
+}

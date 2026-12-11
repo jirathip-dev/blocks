@@ -1,0 +1,297 @@
+{
+  "bands": [
+    {
+      "columns": [
+        "jan",
+        "feb",
+        "mar"
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "columns": [
+        "apr",
+        "may",
+        "jun"
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "columns": [
+        "jul",
+        "aug",
+        "sep"
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "columns": [
+        "oct",
+        "nov",
+        "dec"
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "columns": [
+    {
+      "id": "line",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "pin": "start"
+    },
+    {
+      "facet": true,
+      "id": "dept",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "facet": true,
+      "id": "status",
+      "kind": "tone",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "currency": "THB",
+      "id": "jan",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "feb",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "mar",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "apr",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "may",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "jun",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "jul",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "aug",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "sep",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "oct",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "nov",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "dec",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "year",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "pin": "end",
+      "total": "sum"
+    }
+  ],
+  "id": "budget",
+  "rows": [
+    {
+      "cells": {
+        "apr": 85003,
+        "aug": 85007,
+        "dec": 85011,
+        "dept": "Admin",
+        "feb": 85001,
+        "jan": 85000,
+        "jul": 85006,
+        "jun": 85005,
+        "line": "Office rent",
+        "mar": 85002,
+        "may": 85004,
+        "nov": 85010,
+        "oct": 85009,
+        "sep": 85008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 1020066
+      },
+      "id": "rent"
+    },
+    {
+      "cells": {
+        "apr": 640003,
+        "aug": 640007,
+        "dec": 640011,
+        "dept": "People",
+        "feb": 640001,
+        "jan": 640000,
+        "jul": 640006,
+        "jun": 640005,
+        "line": "Payroll",
+        "mar": 640002,
+        "may": 640004,
+        "nov": 640010,
+        "oct": 640009,
+        "sep": 640008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 7680066
+      },
+      "id": "payroll"
+    },
+    {
+      "cells": {
+        "apr": 120003,
+        "aug": 120007,
+        "dec": 120011,
+        "dept": "Engineering",
+        "feb": 120001,
+        "jan": 120000,
+        "jul": 120006,
+        "jun": 120005,
+        "line": "Cloud hosting",
+        "mar": 120002,
+        "may": 120004,
+        "nov": 120010,
+        "oct": 120009,
+        "sep": 120008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 1440066
+      },
+      "id": "cloud"
+    },
+    {
+      "cells": {
+        "apr": 95003,
+        "aug": 95007,
+        "dec": 95011,
+        "dept": "Marketing",
+        "feb": 95001,
+        "jan": 95000,
+        "jul": 95006,
+        "jun": 95005,
+        "line": "Search ads",
+        "mar": 95002,
+        "may": 95004,
+        "nov": 95010,
+        "oct": 95009,
+        "sep": 95008,
+        "status": {
+          "text": "under",
+          "tone": "warn"
+        },
+        "year": 1140066
+      },
+      "id": "ads"
+    },
+    {
+      "cells": {
+        "apr": 40003,
+        "aug": 40007,
+        "dec": 40011,
+        "dept": "Sales",
+        "feb": 40001,
+        "jan": 40000,
+        "jul": 40006,
+        "jun": 40005,
+        "line": "Travel",
+        "mar": 40002,
+        "may": 40004,
+        "nov": 40010,
+        "oct": 40009,
+        "sep": 40008,
+        "status": {
+          "text": "over",
+          "tone": "bad"
+        },
+        "year": 480066
+      },
+      "id": "travel"
+    },
+    {
+      "cells": {
+        "apr": 60003,
+        "aug": 60007,
+        "dec": 60011,
+        "dept": "Engineering",
+        "feb": 60001,
+        "jan": 60000,
+        "jul": 60006,
+        "jun": 60005,
+        "line": "Laptops",
+        "mar": 60002,
+        "may": 60004,
+        "nov": 60010,
+        "oct": 60009,
+        "sep": 60008,
+        "status": {
+          "text": "on plan",
+          "tone": "ok"
+        },
+        "year": 720066
+      },
+      "id": "laptops"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

@@ -281,3 +281,80 @@ export function roles(cols: Column[]): string[] {
 
 /// What a column's cells are to a view: typed into, worked out, the app's numbers, or none of those.
 export const cellRole = (b: Table, x: Column) => (b.edit && editable(b, x) ? "ed" : b.calc?.[x.id] != null ? "fx" : x.kind === "number" || x.kind === "money" ? "app" : "");
+
+/// A table's column layout a view keeps in its store: the columns hidden and the order set, by id.
+export type Layout = { hidden: string[]; order: string[] };
+/// The values a facet filter keeps, by column id; a column with none set keeps every row.
+export type Facets = Map<string, Set<string>>;
+
+const edge = (c: Column) => (c.pin === "start" ? 0 : c.pin === "end" ? 2 : 1);
+
+/// The layout as sent, as the crate's `Table::layout`: the columns marked `hide` hidden, no order set.
+export const layoutOf = (b: Table): Layout => ({ hidden: b.columns.filter((x) => x.hide).map((x) => x.id), order: [] });
+
+/// A layout as a store keeps it, or null when it holds none.
+export function readLayout(s: string | null): Layout | null {
+  try {
+    const v: unknown = s ? JSON.parse(s) : null;
+    if (typeof v !== "object" || v === null) return null;
+    const ids = (k: string) => {
+      const x: unknown = Reflect.get(v, k);
+      return Array.isArray(x) ? x.filter((i) => typeof i === "string") : [];
+    };
+    return { hidden: ids("hidden"), order: ids("order") };
+  } catch {
+    return null;
+  }
+}
+
+/// Every column in `l`'s order, as the crate's `Table::arranged`: the first first, then those `order` names, then the rest as sent.
+export function arranged(b: Table, l: Layout): Column[] {
+  const rank = (c: Column) => {
+    const i = l.order.indexOf(c.id);
+    return i < 0 ? Infinity : i;
+  };
+  return b.columns.map((c, i) => ({ c, k: i === 0 ? -1 : rank(c), i })).sort((x, y) => x.k - y.k || x.i - y.i).map((x) => x.c);
+}
+
+/// The columns a view draws, as the crate's `Table::laid`: the first always and the rest unless hidden, start pins first and end pins last.
+export function laid(b: Table, l: Layout): Column[] {
+  const first = b.columns[0]?.id;
+  const cols = arranged(b, l).filter((c) => c.id === first || !l.hidden.includes(c.id));
+  return cols.map((c, i) => ({ c, i })).sort((x, y) => edge(x.c) - edge(y.c) || x.i - y.i).map((x) => x.c);
+}
+
+/// `l` with column `id` moved `by` places in the arranged order, as the crate's `Table::moved`; the first column stays first.
+export function moved(b: Table, l: Layout, id: string, by: number): Layout {
+  const ids = arranged(b, l).map((c) => c.id);
+  const at = ids.indexOf(id), to = at + by;
+  if (at > 0 && to > 0 && to < ids.length) ids.splice(to, 0, ...ids.splice(at, 1));
+  return { ...l, order: ids };
+}
+
+/// The header bands over `cols`, as the crate's `Table::banded`: each run of neighbours in one band is its label and span.
+export function banded(b: Table, cols: Column[]): [string | null, number][] {
+  if (!b.bands?.length) return [];
+  const out: [string | null, number][] = [];
+  for (const c of cols) {
+    const band = b.bands.find((x) => x.columns.includes(c.id))?.label ?? null;
+    const last = out[out.length - 1];
+    if (last && band !== null && last[0] === band) last[1] += 1;
+    else out.push([band, 1]);
+  }
+  return out;
+}
+
+/// A facet column's values, as the crate's `Table::facets`: each item row's cell as drawn, once, in the column's sort order.
+export function facets(b: Table, c: Column): string[] {
+  const cells = b.rows.flatMap((r) => (r.group || r.cells[c.id] === undefined ? [] : [r.cells[c.id]])).filter((v): v is Cell => v !== undefined);
+  return [...new Set(cells.sort((x, y) => cmp(c, x, y)).map((v) => cellText(c, v, false)))];
+}
+
+/// Whether a row holds, in each column `chosen` sets values for, one of them as drawn, as the crate's `Table::faceted`.
+export function faceted(b: Table, r: TableRow, chosen: Facets): boolean {
+  return [...chosen].every(([id, vs]) => {
+    const c = column(b, id);
+    const v = r.cells[id];
+    return !vs.size || !c || (v !== undefined && vs.has(cellText(c, v, false)));
+  });
+}

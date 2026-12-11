@@ -108,23 +108,28 @@ internal struct TableBlock: View {
     internal let block: Blocks.Table
     @State private var sort: TableOrder?
     @State private var q = ""
-    @State private var hidden: Set<String>
+    @State private var facets: [String: Set<String>] = [:]
     @State private var ticked: Set<String> = []
     @State private var grid = GridState()
+    @AppStorage private var stored: String
 
     internal init(block: Blocks.Table) {
         self.block = block
         _sort = State(initialValue: block.sort.map { TableOrder(by: $0.by, desc: $0.dir == .desc) })
-        _hidden = State(initialValue: Set(block.columns.filter { $0.hide == true }.map(\.id)))
+        _stored = AppStorage(wrappedValue: "", "table:\(block.id ?? "table")")
     }
 
     private var thai: Bool { locale.language.languageCode == .thai }
-    private var cols: [Column] { block.columns.enumerated().filter { $0.offset == 0 || !hidden.contains($0.element.id) }.map(\.element) }
+    private var layout: Binding<ColumnLayout> {
+        Binding { ColumnLayout.read(stored) ?? block.layout } set: { stored = $0.text }
+    }
+    private var cols: [Column] { block.laid(layout.wrappedValue) }
     private var sought: String { block.id.flatMap { behaved.seek[$0]?.q } ?? q }
+    private var narrowed: Bool { !sought.isEmpty || facets.values.contains { !$0.isEmpty } }
     private var kept: [Blocks.TableRow] {
         let words = sought.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
         let hit = { (r: Blocks.TableRow) in
-            words.allSatisfy { w in cols.contains { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow).lowercased().contains(w) } }
+            block.faceted(r, facets, at: fixed.orNow) && words.allSatisfy { w in cols.contains { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow).lowercased().contains(w) } }
         }
         let all = grid.rows(block)
         return all.enumerated().filter { i, r in r.group == true ? GridState.items(all, i).contains(where: hit) : hit(r) }.map(\.element)
@@ -135,20 +140,24 @@ internal struct TableBlock: View {
         let rows = block.sorted(kept, by: sort, at: fixed.orNow)
         let items = rows.filter { $0.group != true }
         VStack(alignment: .leading, spacing: 0) {
-            TableBar(block: block, cols: cols, shown: items.count, sort: $sort, q: $q, hidden: $hidden, ticked: $ticked, ticks: ticks, send: send)
+            TableBar(block: block, cols: cols, shown: items.count, sort: $sort, q: $q, facets: $facets, layout: layout, ticked: $ticked, ticks: ticks, send: send)
             Rectangle().fill(look.palette.line).frame(height: 1)
             if items.isEmpty {
-                EmptyText(text: block.rows.isEmpty ? block.empty ?? "No rows yet." : "No rows match “\(sought)”.")
+                EmptyText(text: block.rows.isEmpty ? block.empty ?? "No rows yet." : sought.isEmpty ? "No rows match the filters." : "No rows match “\(sought)”.")
             } else {
-                let handles = block.reorder != nil && sort == nil && q.isEmpty
+                let handles = block.reorder != nil && sort == nil && !narrowed
                 ViewThatFits(in: .horizontal) {
                     TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, ticked: $ticked, grid: $grid).frame(minWidth: 600)
+                    if cols.contains(where: { $0.pin != nil }) {
+                        PinScroll { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, ticked: $ticked, grid: $grid, pinning: p) }
+                    }
                     TablePhone(block: block, cols: cols, rows: rows, thai: thai, handles: handles, ticked: $ticked, grid: $grid)
                 }
             }
         }
         .surface(look, radius: 0)
         .onChange(of: q) { ticked.formIntersection(kept.map(\.id)) }
+        .onChange(of: facets) { ticked.formIntersection(kept.map(\.id)) }
         .onChange(of: block.rows) { grid.refused = nil }
         .modifier(PageSaid(count: block.rows.count, paging: block.more != nil))
         .sheet(isPresented: Binding { grid.sheet != nil } set: { if !$0 { grid.sheet = nil } }) {
@@ -163,12 +172,14 @@ internal struct TableBlock: View {
 
 internal struct TableBar: View {
     @Environment(\.look) private var look
+    @Environment(\.fixedNow) internal var fixed
     internal let block: Blocks.Table
     internal let cols: [Column]
     internal let shown: Int
     @Binding internal var sort: TableOrder?
     @Binding internal var q: String
-    @Binding internal var hidden: Set<String>
+    @Binding internal var facets: [String: Set<String>]
+    @Binding internal var layout: ColumnLayout
     @Binding internal var ticked: Set<String>
     internal let ticks: [String]
     internal let send: (String, [String: JSONValue]) -> Void
@@ -179,9 +190,9 @@ internal struct TableBar: View {
             if ticks.isEmpty {
                 Text(block.title ?? "").ui(15, .bold, look)
                 if block.hide?.contains(.count) != true { Text(count(n)).ui(12, .regular, look).foregroundStyle(look.palette.mute) }
-                if block.reorder != nil, sort != nil || !q.isEmpty {
+                if block.reorder != nil, sort != nil || narrowed {
                     Text("\(sort != nil ? "sorted" : "filtered"), so rows stay put").ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
-                    Button("as sent") { (sort, q) = (nil, "") }
+                    Button("as sent") { (sort, q, facets) = (nil, "", [:]) }
                 }
                 Spacer(minLength: 4)
                 if n > 0 { controls }
@@ -201,8 +212,8 @@ internal struct TableBar: View {
     }
 
     private func count(_ n: Int) -> String {
-        guard block.more != nil else { return q.isEmpty ? "\(n) row\(n == 1 ? "" : "s")" : "\(shown) of \(n) rows" }
-        return q.isEmpty ? "\(n) loaded, more below\(sort != nil ? " · sorted among these" : "")" : "\(shown) of \(n) loaded"
+        guard block.more != nil else { return !narrowed ? "\(n) row\(n == 1 ? "" : "s")" : "\(shown) of \(n) rows" }
+        return !narrowed ? "\(n) loaded, more below\(sort != nil ? " · sorted among these" : "")" : "\(shown) of \(n) loaded"
     }
 
     @ViewBuilder private var controls: some View {
@@ -213,6 +224,7 @@ internal struct TableBar: View {
                 #endif
                 .frame(maxWidth: 240)
         }
+        ForEach(block.columns.filter { $0.facet == true }, id: \.id) { c in facet(c) }
         Menu("sort") {
             Button("as sent") { sort = nil }
             ForEach(cols.filter { $0.sort != false }, id: \.id) { c in
@@ -221,16 +233,7 @@ internal struct TableBar: View {
             }
         }
         .fixedSize()
-        if block.columns.count > 2, block.hide?.contains(.columns) != true {
-            Menu(hidden.isEmpty ? "columns" : "columns · \(hidden.count) hidden") {
-                ForEach(block.columns.dropFirst(), id: \.id) { c in
-                    Toggle(c.label, isOn: Binding { !hidden.contains(c.id) } set: { on in
-                        if on { hidden.remove(c.id) } else { hidden.insert(c.id) }
-                    })
-                }
-            }
-            .fixedSize()
-        }
+        if block.columns.count > 2, block.hide?.contains(.columns) != true { columnsMenu }
     }
 
     @ViewBuilder private var exporter: some View {
@@ -238,7 +241,8 @@ internal struct TableBar: View {
         let names = ["csv": "CSV", "xlsx": "Excel"]
         let go = { (f: ExportFormat) in
             let sorted: JSONValue = sort.map { .object(["by": .string($0.by), "dir": .string($0.desc ? "desc" : "asc")]) } ?? .null
-            send("export", ["format": .string(f.rawValue), "columns": .array(cols.map { .string($0.id) }), "sort": sorted, "q": .string(q), "rows": .array(ticks.map(JSONValue.string))])
+            let chosen = facets.filter { !$0.value.isEmpty }.mapValues { JSONValue.array($0.sorted().map(JSONValue.string)) }
+            send("export", ["format": .string(f.rawValue), "columns": .array(cols.map { .string($0.id) }), "sort": sorted, "q": .string(q), "facets": .object(chosen), "rows": .array(ticks.map(JSONValue.string))])
         }
         if formats.count == 1, let f = formats.first {
             Button("export \((names[f.rawValue] ?? f.rawValue).lowercased())") { go(f) }
@@ -308,12 +312,25 @@ internal struct TableGrid: View {
     @Binding internal var sort: TableOrder?
     @Binding internal var ticked: Set<String>
     @Binding internal var grid: GridState
+    internal var pinning: Pinning?
     @FocusState private var cursor: String?
 
     private var items: [Blocks.TableRow] { rows.filter { $0.group != true } }
 
     internal var body: some View {
         Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 10) {
+            let bands = block.banded(cols)
+            if !bands.isEmpty {
+                GridRow {
+                    if handles { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
+                    if block.select != nil { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
+                    ForEach(Array(bands.enumerated()), id: \.offset) { _, band in
+                        Text(band.label ?? "").ui(Scale.meta, .semibold, look).frame(maxWidth: .infinity)
+                            .overlay(alignment: .bottom) { if band.label != nil { Rectangle().fill(look.palette.line).frame(height: 1).offset(y: Scale.gap) } }
+                            .gridCellColumns(band.span)
+                    }
+                }
+            }
             GridRow {
                 if handles { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
                 if block.select != nil {
@@ -321,7 +338,7 @@ internal struct TableGrid: View {
                         if items.allSatisfy({ ticked.contains($0.id) }) { ticked = [] } else { ticked = Set(items.map(\.id)) }
                     }
                 }
-                ForEach(cols, id: \.id) { c in header(c).gridColumnAlignment(c.end ? .trailing : .leading) }
+                ForEach(cols, id: \.id) { c in header(c).gridColumnAlignment(c.end ? .trailing : .leading).modifier(Pinned(col: c, pinning: pinning)) }
             }
             ForEach(Blocks.Table.open(rows), id: \.element.id) { i, r in
                 GridRow {
@@ -341,6 +358,7 @@ internal struct TableGrid: View {
                                 GridCell(block: block, row: r, col: c, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
                             }
                         }
+                        .modifier(Pinned(col: c, pinning: pinning))
                         .modifier(RowTone(tone: r.tone, bar: j == 0))
                     }
                 }
@@ -356,7 +374,7 @@ internal struct TableGrid: View {
                     ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
                         let t = c.total(items)
                         Text(i == 0 ? block.totalWord(items.count) : [t?.word, t?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
-                            .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1)
+                            .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1).modifier(Pinned(col: c, pinning: pinning))
                     }
                 }
             }

@@ -1871,6 +1871,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "facet": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "hide": {
         "type": [
           "boolean",
@@ -1905,6 +1911,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/PhonePart"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "pin": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Align"
           },
           {
             "type": "null"
@@ -1956,6 +1972,24 @@ export const defs: Record<string, Shape> = {
       "id",
       "label",
       "kind"
+    ],
+    "type": "object"
+  },
+  "ColumnBand": {
+    "properties": {
+      "columns": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "columns"
     ],
     "type": "object"
   },
@@ -8964,6 +8998,15 @@ export const defs: Record<string, Shape> = {
   "Table": {
     "additionalProperties": true,
     "properties": {
+      "bands": {
+        "items": {
+          "$ref": "#/$defs/ColumnBand"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "calc": {
         "additionalProperties": {
           "$ref": "#/$defs/Expr"

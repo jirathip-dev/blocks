@@ -2,13 +2,15 @@ import type { Cell, Column, Table, TableRow, TableSort } from "../../gen/types.t
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
-import { along, atEnd as end, cellRole as role, chunks, drawn, grid as rules, itemsOf, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
+import { along, atEnd as end, cellRole as role, chunks, drawn, type Facets, faceted, grid as rules, itemsOf, laid, type Layout, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
+import { bands, columnsPanel, facetPanel, keep, kept } from "../columns.ts";
+import { stick } from "../../pin.ts";
 import { edited, gestured, held, ticked } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
 import { cell, isEdit, isIds, pk, type Pos, press, shown, spark } from "../table-cell.ts";
 
-type St = { sort: TableSort | null; q: string; hidden: Set<string>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; no: string; sheet: string };
+type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; no: string; sheet: string };
 
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const states = new Map<string, St>();
@@ -24,6 +26,9 @@ const sent = (v: View, row: string, col: string) => {
 };
 const waits = (v: View, r: TableRow) => v.b.columns.some((x) => sent(v, r.id, x.id) !== undefined);
 const sort = (v: View) => v.b.columns.find((x) => x.id === v.st.sort?.by);
+const layout = (st: St): Layout => ({ hidden: [...st.hidden], order: st.order });
+const narrowed = (st: St) => !!st.q || [...st.facets.values()].some((s) => s.size > 0);
+const unfilter = (v: View) => ((v.st.q = v.q.value = ""), v.st.facets.clear());
 
 function box(v: View, r: TableRow, x: Column, on: boolean, live: boolean) {
   const i = Object.assign(el("input", "tbck"), { type: "checkbox", checked: on, disabled: !live, tabIndex: -1 });
@@ -70,7 +75,7 @@ function menu(v: View, name: string, label: string) {
 
 function exporter(v: View, d: Shown, f: string) {
   const label = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : (FORMAT[f] ?? f);
-  const values = () => ({ format: f, columns: d.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, rows: [...v.st.sel] });
+  const values = () => ({ format: f, columns: d.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
   return press(btn(label, "", undefined, "export"), () => send(v, "export", values()));
 }
 
@@ -90,8 +95,8 @@ function sorter(v: View, d: Shown) {
 }
 
 function count(v: View, d: Shown, n: number): string {
-  if (!v.b.more) return v.st.q ? `${d.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`;
-  return v.st.q ? `${d.items.length} of ${n} loaded` : `${n} loaded, more below${v.st.sort ? " · sorted among these" : ""}`;
+  if (!v.b.more) return narrowed(v.st) ? `${d.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`;
+  return narrowed(v.st) ? `${d.items.length} of ${n} loaded` : `${n} loaded, more below${v.st.sort ? " · sorted among these" : ""}`;
 }
 
 function bar(v: View, d: Shown): HTMLElement[] {
@@ -103,9 +108,10 @@ function bar(v: View, d: Shown): HTMLElement[] {
     for (const a of b.select?.actions ?? []) out.append(press(btn(a.label, a.bad ? "bad" : "", undefined, a.action), () => send(v, a.action, { rows: [...st.sel] })));
     out.append(h("span", "tbn", b.more ? `of ${n} loaded` : ""));
   } else out.append(...(b.title ? [h("b", "tbt", b.title)] : []), ...(b.hide?.includes("count") ? [] : [h("span", "tbn", count(v, d, n))]));
-  if (b.reorder && !d.sel && (st.sort || st.q)) out.append(h("span", "tbn", `${st.sort ? "sorted" : "filtered"}, so rows stay put`), go(v, btn("as sent"), () => ((st.sort = null), (st.q = v.q.value = ""))));
+  if (b.reorder && !d.sel && (st.sort || narrowed(st))) out.append(h("span", "tbn", `${st.sort ? "sorted" : "filtered"}, so rows stay put`), go(v, btn("as sent"), () => ((st.sort = null), unfilter(v))));
   if (n && !d.sel) {
     if (b.filter !== false) out.append(v.q);
+    out.append(...b.columns.filter((x) => x.facet).map((x) => menu(v, `facet:${x.id}`, `${x.label.toLowerCase()}${st.facets.get(x.id)?.size ? ` · ${st.facets.get(x.id)?.size}` : ""}`)));
     out.append(sorter(v, d));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out.append(menu(v, "columns", st.hidden.size ? `columns · ${st.hidden.size} hidden` : "columns"));
   }
@@ -115,17 +121,9 @@ function bar(v: View, d: Shown): HTMLElement[] {
   else if (formats.length) out.append(menu(v, "export", "export"));
   if (d.sel) out.append(go(v, btn("clear"), () => st.sel.clear()));
   const menus: HTMLElement[] = [];
-  if (st.menu === "columns" && !d.sel && n && !b.hide?.includes("columns")) {
-    const m = el("div", "tbm");
-    m.setAttribute("role", "group");
-    m.setAttribute("aria-label", "Columns");
-    b.columns.forEach((x, i) => {
-      const k = tick(v, i === 0 || !st.hidden.has(x.id), `Show ${x.label}`, (on) => (on ? st.hidden.delete(x.id) : st.hidden.add(x.id)));
-      k.disabled = i === 0;
-      m.append(h("label", "", k, x.label));
-    });
-    menus.push(m);
-  }
+  if (st.menu === "columns" && !d.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), (l: Layout) => ((st.hidden = new Set(l.hidden)), (st.order = l.order), keep(b, v.c, l), v.draw())));
+  const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
+  if (f && !d.sel && n) menus.push(facetPanel(b, f, st.facets.get(f.id) ?? st.facets.set(f.id, new Set()).get(f.id) ?? new Set(), v.draw));
   const note = d.sel ? `${d.sel} selected rows` : `${d.items.length} rows, as sorted and shown`;
   if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", ...formats.map((f) => exporter(v, d, f)), h("p", "note", note)));
   return [out, ...menus];
@@ -143,7 +141,7 @@ function head(v: View, d: Shown): HTMLElement {
     if (on) th.setAttribute("aria-sort", on === "asc" ? "ascending" : "descending");
     out.append(th);
   }
-  return h("thead", "", out);
+  return h("thead", "", ...bands(v.b, d.cols, [...(d.handles ? ["tbg"] : []), ...(d.pick ? ["tbc"] : [])]), out);
 }
 
 function slide(v: View, order: string[] | null, g: string) {
@@ -264,8 +262,8 @@ function body(v: View, d: Shown): HTMLElement {
   const seen = drawn(d.rows);
   d.rows.forEach((r, i) => seen.includes(r) && out.append(r.group ? group(v, d, i) : item(v, d, r)));
   if (!d.items.length) {
-    const p = h("p", "empty", b.rows.length ? `No rows match “${st.q}”. ` : (b.empty ?? "No rows yet."));
-    if (b.rows.length) p.append(go(v, btn("clear"), () => ((st.q = v.q.value = ""), v.box.dispatchEvent(new Event("unseek")))));
+    const p = h("p", "empty", b.rows.length ? (st.q ? `No rows match “${st.q}”. ` : "No rows match the filters. ") : (b.empty ?? "No rows yet."));
+    if (b.rows.length) p.append(go(v, btn("clear"), () => (unfilter(v), v.box.dispatchEvent(new Event("unseek")))));
     const td = h("td", "", p);
     td.colSpan = d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0);
     out.append(h("tr", "", td));
@@ -277,7 +275,7 @@ function foot(v: View, d: Shown): HTMLElement[] {
   if (!d.items.length || !d.cols.some((x) => x.total)) return [];
   const lead = [...(d.handles ? [el("td", "tbg")] : []), ...(d.pick ? [el("td", "tbc")] : [])];
   const n = v.b.rows.filter((r) => !r.group).length;
-  const of = v.b.more ? [h("span", "tbml", v.st.q ? `of ${d.items.length} shown` : `of ${n} loaded`)] : [];
+  const of = v.b.more ? [h("span", "tbml", narrowed(v.st) ? `of ${d.items.length} shown` : `of ${n} loaded`)] : [];
   const out = h("tr", "", ...lead, Object.assign(h("th", "p-title", "Total", ...of), { scope: "row" }));
   const wait = d.items.some((r) => waits(v, r));
   d.cols.forEach((x, i) => {
@@ -303,23 +301,24 @@ function live(v: View, r: TableRow): TableRow {
 
 function shows(v: View): Shown {
   const { b, st } = v;
-  const cols = b.columns.filter((x, i) => i === 0 || !st.hidden.has(x.id));
+  const cols = laid(b, layout(st));
   const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const out = b.rows.map((r) => held(v.c, { block: b, rules, grab: r.id, item: r.id })).find(isIds);
   const all = (out ? out.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows).map((r) => live(v, r));
-  const hit = (r: TableRow) => words.every((w) => cols.some((x) => shown(x, at(r, x.id)).toLowerCase().includes(w)));
+  const hit = (r: TableRow) => faceted(b, r, st.facets) && words.every((w) => cols.some((x) => shown(x, at(r, x.id)).toLowerCase().includes(w)));
   const kept = all.filter((r, i) => (r.group ? itemsOf(all, i).some(hit) : hit(r)));
   const rows = sorted(kept, sort(v), st.sort?.dir);
   const items = rows.filter((r) => !r.group);
   for (const s of st.sel) if (!items.some((r) => r.id === s)) st.sel.delete(s);
   const sel = st.sel.size;
-  const handles = !!b.reorder && !st.sort && !st.q;
+  const handles = !!b.reorder && !st.sort && !narrowed(st);
   return { cols, role: roles(cols), rows, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles, ed: !!b.edit };
 }
 
-function state(b: Table): St {
+function state(b: Table, c: Ctx): St {
   const id = String(b.id ?? "");
-  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: "", hidden: new Set(b.columns.filter((x) => x.hide).map((x) => x.id)), sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, no: "", sheet: "" };
+  const l = kept(b, c);
+  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: "", hidden: new Set(l.hidden), order: l.order, facets: new Map(), sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, no: "", sheet: "" };
   states.set(id, st);
   const now = new Map(b.rows.map((r) => [r.id, JSON.stringify(r)]));
   if (st.seen.size && JSON.stringify([...now]) !== JSON.stringify([...st.seen])) {
@@ -465,7 +464,7 @@ function sheet(v: View, d: Shown): HTMLElement[] {
 
 export function table(b: Table, c: Ctx): HTMLElement {
   const box = el("div", "tbl as-surface");
-  const st = state(b);
+  const st = state(b, c);
   const q = Object.assign(el("input", "tbq"), { type: "search", placeholder: "filter", value: st.q });
   q.setAttribute("aria-label", `Filter ${b.title ?? "rows"}`);
   const v: View = { b, c, st, q, box, draw: () => {} };
@@ -490,6 +489,7 @@ export function table(b: Table, c: Ctx): HTMLElement {
       if (!tb.querySelector("td[tabindex='0']") && first) first.tabIndex = 0;
     }
     box.replaceChildren(...bar(v, d), h("div", "tbw", t), ...sheet(v, d));
+    if (d.cols.some((x) => x.pin)) new ResizeObserver(() => stick(t)).observe(t);
     if (focused) q.focus();
     if (inside && st.cur) cursor(v, st.cur);
   };

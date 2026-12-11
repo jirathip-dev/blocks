@@ -697,6 +697,7 @@ public struct Column: Codable, Equatable, Sendable {
     public var digits: UInt8?
     public var edit: Bool?
     public var era: Era?
+    public var facet: Bool?
     public var hide: Bool?
     public var id: String
     public var kind: ColumnKind
@@ -704,18 +705,20 @@ public struct Column: Codable, Equatable, Sendable {
     public var max: Double?
     public var options: [PickOption]?
     public var phone: PhonePart?
+    public var pin: Align?
     public var sort: Bool?
     public var tone: Tone?
     public var total: Total?
     public var unit: String?
     public var width: Int?
 
-    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
+    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, facet: Bool? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, pin: Align? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
         self.align = align
         self.currency = currency
         self.digits = digits
         self.edit = edit
         self.era = era
+        self.facet = facet
         self.hide = hide
         self.id = id
         self.kind = kind
@@ -723,11 +726,22 @@ public struct Column: Codable, Equatable, Sendable {
         self.max = max
         self.options = options
         self.phone = phone
+        self.pin = pin
         self.sort = sort
         self.tone = tone
         self.total = total
         self.unit = unit
         self.width = width
+    }
+}
+
+public struct ColumnBand: Codable, Equatable, Sendable {
+    public var columns: [String]
+    public var label: String
+
+    public init(columns: [String], label: String) {
+        self.columns = columns
+        self.label = label
     }
 }
 
@@ -4163,6 +4177,7 @@ public struct Synced: Codable, Equatable, Sendable {
 }
 
 public struct Table: Codable, Equatable, Sendable {
+    public var bands: [ColumnBand]?
     public var calc: [String: Expr]?
     public var columns: [Column]
     public var edit: Gesture?
@@ -4179,7 +4194,8 @@ public struct Table: Codable, Equatable, Sendable {
     public var sort: TableSort?
     public var title: String?
 
-    public init(calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+        self.bands = bands
         self.calc = calc
         self.columns = columns
         self.edit = edit

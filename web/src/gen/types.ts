@@ -68,7 +68,9 @@ export type ChoiceOption = { acts?: Act[] | null; confirm?: Confirm | null; labe
 
 export type ColourField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; palette?: SeriesHue[] | null; show?: Expr | null; value?: SeriesHue | null; was?: string | null };
 
-export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
+export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; facet?: boolean | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; pin?: Align | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
+
+export type ColumnBand = { columns: string[]; label: string };
 
 export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
 
@@ -446,7 +448,7 @@ export type Sync = { close?: string[] | null; open: Have[] };
 
 export type Synced = { keys: KeyState[] };
 
-export type Table = { calc?: Record<string, Expr> | null; columns: Column[]; edit?: Gesture | null; empty?: string | null; export?: ExportFormat[] | null; filter?: boolean | null; hide?: TablePart[] | null; id?: string | null; more?: Page | null; reorder?: Gesture | null; rows: TableRow[]; select?: TableSelect | null; show?: Expr | null; sort?: TableSort | null; title?: string | null };
+export type Table = { bands?: ColumnBand[] | null; calc?: Record<string, Expr> | null; columns: Column[]; edit?: Gesture | null; empty?: string | null; export?: ExportFormat[] | null; filter?: boolean | null; hide?: TablePart[] | null; id?: string | null; more?: Page | null; reorder?: Gesture | null; rows: TableRow[]; select?: TableSelect | null; show?: Expr | null; sort?: TableSort | null; title?: string | null };
 
 export type TablePart = "count" | "columns";
 

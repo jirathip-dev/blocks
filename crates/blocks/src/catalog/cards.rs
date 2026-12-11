@@ -344,6 +344,7 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "table", about: "A data table", fields: &[
         Slot { name: "columns", ty: "Column[]", need: true, names: &["Column"], sends: false },
         Slot { name: "rows", ty: "TableRow[]", need: true, names: &["TableRow"], sends: false },
+        Slot { name: "bands", ty: "ColumnBand[]", need: false, names: &["ColumnBand"], sends: false },
         Slot { name: "calc", ty: "{}", need: false, names: &[], sends: false },
         Slot { name: "edit", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
         Slot { name: "empty", ty: "string", need: false, names: &[], sends: false },
@@ -527,7 +528,8 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "ChoiceDefault", input: "", line: "{until: string, value: string, label?: string}", names: &[] },
     Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, acts?: Act[], confirm?: Confirm, src?: string, tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
     Part { name: "ColourField", input: "colour", line: "{type: \"colour\", name: string, divider?: bool, doc?: string, error?: string, label?: string, palette?: SeriesHue[], value?: SeriesHue, was?: string}", names: &["SeriesHue"] },
-    Part { name: "Column", input: "", line: "{id: string, kind: ColumnKind, label: string, align?: \"start\"|\"end\", currency?: string, digits?: number, edit?: bool, era?: \"ce\"|\"be\", hide?: bool, max?: number, options?: PickOption[], phone?: PhonePart, sort?: bool, tone?: Tone, total?: \"sum\"|\"avg\"|\"count\", unit?: string, width?: number}", names: &["ColumnKind", "PhonePart", "PickOption", "Tone"] },
+    Part { name: "Column", input: "", line: "{id: string, kind: ColumnKind, label: string, align?: \"start\"|\"end\", currency?: string, digits?: number, edit?: bool, era?: \"ce\"|\"be\", facet?: bool, hide?: bool, max?: number, options?: PickOption[], phone?: PhonePart, pin?: \"start\"|\"end\", sort?: bool, tone?: Tone, total?: \"sum\"|\"avg\"|\"count\", unit?: string, width?: number}", names: &["ColumnKind", "PhonePart", "PickOption", "Tone"] },
+    Part { name: "ColumnBand", input: "", line: "{columns: string[], label: string}", names: &[] },
     Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"|\"check\"|\"pick\"", names: &[] },
     Part { name: "ComposerChip", input: "", line: "{all: string[], name: string, cur?: string, icon?: string}", names: &[] },
     Part { name: "Confirm", input: "", line: "{title: string, destructive?: bool, message?: string, ok?: string}", names: &[] },

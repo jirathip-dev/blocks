@@ -1,5 +1,6 @@
 import type { Cell, Column } from "../gen/types.ts";
 import { h } from "./dom.ts";
+import { pin } from "./columns.ts";
 import { atEnd as end, type CellEdit, cellText, sparkPoints } from "../core/kind/table.ts";
 
 /// A table cell's place: its row id and column id.
@@ -22,7 +23,7 @@ export function spark(x: Column, v: number[], said: string): SVGSVGElement {
 export const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 
 export function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean) {
-  const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${c.width ? " w" : ""}${blank ? " nil" : ""}`, ...kids);
+  const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${c.width ? " w" : ""}${blank ? " nil" : ""}${pin(c)}`, ...kids);
   e.dataset["l"] = c.label;
   if (c.width) e.style.cssText = `--w:${c.width}ch`;
   return e;

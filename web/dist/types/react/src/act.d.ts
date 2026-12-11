@@ -41,6 +41,10 @@ export type IslandProps = {
     emit: (name: string, values?: Record<string, unknown>) => void;
 };
 export type Islands = Record<string, (p: IslandProps) => ReactNode>;
+export type Store = {
+    get(key: string): string | null;
+    put(key: string, value: string | null): void;
+};
 export type Ctx = {
     screen: string;
     locale: Locale;
@@ -56,6 +60,7 @@ export type Ctx = {
     islands: Islands;
     file?: OnFile | undefined;
     seek: Record<string, Seek>;
+    store: Store;
 };
 export type Props = {
     onAction: (a: Action) => Promise<boolean | void> | boolean | void;
@@ -64,6 +69,7 @@ export type Props = {
     islands?: Islands;
     onReport?: (r: Report) => void;
     onFile?: OnFile;
+    store?: Store;
 };
 export declare const Cx: import("react").Context<Ctx>;
 export declare function useCx(p: Props, screen: Built): {
