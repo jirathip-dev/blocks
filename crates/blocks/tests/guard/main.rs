@@ -7,7 +7,7 @@ mod menus;
 mod message;
 mod parity;
 mod placeholder;
-mod repo;
+pub(crate) mod repo;
 #[cfg(feature = "testing")]
 mod testing;
 

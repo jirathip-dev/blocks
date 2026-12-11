@@ -48,7 +48,6 @@ function fake() {
   w.emit = (t, data) => w.src.on[t]({ data: JSON.stringify(data) });
   const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   w.settled = async () => {
-    await new Promise((r) => setTimeout(r, 0));
     await frames();
     const runs = document.getAnimations().map((a) => ({ name: a.animationName, id: a.effect.target.dataset.id, ...a.effect.getComputedTiming() }));
     document.getAnimations().forEach((a) => a.finish());

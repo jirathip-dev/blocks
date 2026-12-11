@@ -40,7 +40,7 @@ const store = { get: () => null, put() {} };
 const all = (e) => [e, ...e.children.flatMap(all)];
 const find = (e, f) => all(e).find(f);
 const byId = (e, id) => find(e, (x) => x.dataset.id === id && x.dataset.block);
-const settled = () => new Promise((r) => setTimeout(r, 5));
+const settled = () => new Promise((r) => setImmediate(r));
 const toast = (root) => find(root, (x) => x.classList.contains("tst"));
 const said = (root) => find(toast(root), (x) => x.classList.contains("tsx"))?.textContent;
 

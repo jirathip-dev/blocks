@@ -722,17 +722,25 @@ fn every_kind_has_a_stress_row_and_each_variant_is_its_file_and_valid() {
         .collect();
     names.sort();
     assert_eq!(files, names, "fixtures/stress: run `just gen`");
-    let s = schema();
-    for (name, v) in want {
-        assert_eq!(
-            read(&dir.join(format!("{name}.json"))),
-            v,
-            "fixtures/stress/{name}.json: run `just gen`"
-        );
-        valid(&s, &v).unwrap_or_else(|e| panic!("{name}: {e}"));
-        serde_json::from_value::<Block>(v.clone()).unwrap_or_else(|e| panic!("{name}: {e}"));
-        assert_eq!(Built::new(v).check(&[]), vec![], "{name}");
-    }
+    let s = &schema();
+    let dir = &dir;
+    let jobs = std::thread::available_parallelism().map_or(4, std::num::NonZeroUsize::get);
+    std::thread::scope(|sc| {
+        for chunk in want.chunks(want.len().div_ceil(jobs).max(1)) {
+            sc.spawn(move || {
+                for (name, v) in chunk {
+                    assert_eq!(
+                        read(&dir.join(format!("{name}.json"))),
+                        *v,
+                        "fixtures/stress/{name}.json: run `just gen`"
+                    );
+                    valid(s, v).unwrap_or_else(|e| panic!("{name}: {e}"));
+                    serde_json::from_value::<Block>(v.clone()).unwrap_or_else(|e| panic!("{name}: {e}"));
+                    assert_eq!(Built::new(v.clone()).check(&[]), vec![], "{name}");
+                }
+            });
+        }
+    });
 }
 
 #[test]

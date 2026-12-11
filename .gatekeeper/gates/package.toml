@@ -4,7 +4,7 @@ budget_secs = 300
 setup = ["rust", "node"]
 run = """
 set -e
-npm --prefix web ci --no-audit --no-fund
+sh scripts/web-install.sh
 sh scripts/publish.test.sh
 sh scripts/release.test.sh
 sh scripts/history-scrub.test.sh

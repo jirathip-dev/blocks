@@ -36,7 +36,7 @@ document.getElementById = (id) => (id === "blocks-screen" ? data : null);
 document.querySelector = (s) => (s === "main" ? main : null);
 
 const { adopt } = await import("../src/shell.ts");
-const tick = () => new Promise((r) => setTimeout(r, 5));
+const tick = () => new Promise((r) => setImmediate(r));
 const all = (e) => [e, ...e.children.flatMap(all)];
 const button = (id) => all(main).find((x) => x.dataset.id === id && x.dataset.block);
 

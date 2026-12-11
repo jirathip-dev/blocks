@@ -1,16 +1,11 @@
-#[path = "site/anchor.rs"]
 mod anchor;
-#[path = "site/composer.rs"]
 mod composer;
-#[path = "site/field.rs"]
 mod field;
-#[path = "site/live.rs"]
 mod live;
 
 use blocks::site::{self, Head, Live, Look, Site};
 use blocks::theme::{self, Style};
 use blocks::{Action, Block, Built, Button, Row, Screen};
-#[path = "site/sidebar.rs"]
 mod sidebar;
 
 fn look() -> Look {

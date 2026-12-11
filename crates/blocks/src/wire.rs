@@ -361,6 +361,19 @@ fn form_text(s: &str) -> Result<String, Broken> {
 }
 
 impl MediaType {
+    fn negotiate(v: u8) -> Result<Self, Outdated> {
+        if v == 0 || v.saturating_add(1) < SCHEMA_VERSION {
+            Err(Outdated::App)
+        } else if v > SCHEMA_VERSION.saturating_add(1) {
+            Err(Outdated::Server)
+        } else {
+            Ok(Self {
+                format: Format::Json,
+                v: v.min(SCHEMA_VERSION),
+            })
+        }
+    }
+
     /// The media type to answer an `Accept` value with; `application/json`, `*/*` or nothing reads as JSON, v current.
     pub fn pick(offered: &str) -> Result<Self, Outdated> {
         let mut err = None;
@@ -374,15 +387,9 @@ impl MediaType {
                 .find_map(|p| p.strip_prefix("v="))
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(SCHEMA_VERSION);
-            if v == 0 || v.saturating_add(1) < SCHEMA_VERSION {
-                err = Some(Outdated::App);
-            } else if v > SCHEMA_VERSION.saturating_add(1) {
-                err = Some(Outdated::Server);
-            } else {
-                return Ok(Self {
-                    format: Format::Json,
-                    v: v.min(SCHEMA_VERSION),
-                });
+            match Self::negotiate(v) {
+                Ok(mt) => return Ok(mt),
+                Err(e) => err = Some(e),
             }
         }
         err.map_or(
@@ -431,6 +438,29 @@ impl fmt::Display for MediaType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.format {
             Format::Json => write!(f, "application/vnd.blocks+json;v={}", self.v),
+        }
+    }
+}
+
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    #[kani::proof]
+    #[kani::unwind(2)]
+    fn media_type_pick_version_window() {
+        let v: u8 = kani::any();
+        let picked = MediaType::negotiate(v);
+        if v == 0 || v.saturating_add(1) < SCHEMA_VERSION {
+            assert_eq!(picked, Err(Outdated::App));
+        } else if v > SCHEMA_VERSION.saturating_add(1) {
+            assert_eq!(picked, Err(Outdated::Server));
+        } else {
+            let mt = picked.unwrap();
+            assert_eq!(mt.format, Format::Json);
+            assert_eq!(mt.v, v.min(SCHEMA_VERSION));
+            assert!(mt.v <= SCHEMA_VERSION);
+            assert!(mt.v.saturating_add(1) >= SCHEMA_VERSION);
         }
     }
 }

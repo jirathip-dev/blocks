@@ -4,5 +4,11 @@ when = "nightly"
 budget_secs = 900
 leg = "web"
 setup = ["rust", "node"]
-paths = ["crates/**", "web/**", "fixtures/**", ".gatekeeper/gates/pages.toml"]
-run = 'cargo run -q --locked -p blocks-site -- _site && npm --prefix web ci --no-audit --no-fund && cd web && SITE="$OLDPWD/_site" SHOTS="$OLDPWD/shots" node --no-warnings --test test/pages/showcase.test.ts'
+paths = ["crates/**", "site/**", "web/**", "fixtures/**", "scripts/web-install.sh", ".gatekeeper/gates/pages.toml"]
+run = """
+set -e
+cargo run -q --locked -p blocks-site -- _site
+sh scripts/web-install.sh
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+SITE="$PWD/_site" SHOTS="$PWD/shots" node --no-warnings --test web/test/pages/showcase.test.ts
+"""

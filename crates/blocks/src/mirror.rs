@@ -152,3 +152,31 @@ impl Held {
         Took::Patched
     }
 }
+
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    #[kani::proof]
+    #[kani::unwind(4)]
+    fn hello_version_window() {
+        let client_v: u8 = kani::any();
+        let server_v: u8 = kani::any();
+        let mut m = Mirror::new(client_v);
+        let res = m.hello(&Hello {
+            v: server_v,
+            sid: String::new(),
+            epoch: String::new(),
+            keys: 1,
+        });
+        if server_v > client_v {
+            assert_eq!(res, Err(Outdated::App));
+            assert!(m.have().is_empty());
+        } else if server_v.saturating_add(1) < client_v {
+            assert_eq!(res, Err(Outdated::Server));
+            assert!(m.have().is_empty());
+        } else {
+            assert_eq!(res, Ok(()));
+        }
+    }
+}

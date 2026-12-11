@@ -16,7 +16,6 @@ web/react/src/kinds/row.ts: eslint(no-nested-ternary): Do not nest ternary expre
 web/react/src/kinds/table.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/react/src/kinds/table.ts: eslint(no-unused-expressions): Expected expression to be used
 web/react/src/kinds/timeline.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
-web/react/test/frame.test.ts: eslint(no-unused-vars): Identifier 'readFileSync' is imported but never used.
 web/react/test/markup.test.ts: eslint(no-unused-vars): Parameter 'screen' is declared but never used. Unused parameters should start with a '_'.
 web/shot/gesture.ts: eslint(no-unused-expressions): Expected expression to be used
 web/shot/look.ts: eslint(no-nested-ternary): Do not nest ternary expressions.

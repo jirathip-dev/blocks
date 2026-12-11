@@ -1,10 +1,8 @@
 about = "a stream's memory stays flat over 200,000 frames and 400 reconnects (crates/blocks/tests/soak.rs, release)"
 fix = "drop what the stream keeps per frame or per reconnect; its memory must not grow with its length"
-when = "nightly"
 budget_secs = 600
+when = "nightly"
 needs = ["quiet-host"]
 setup = ["rust"]
 paths = ["crates/blocks/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/soak.toml"]
-run = """
-cargo test --release --locked -p blocks --test soak -- --ignored --nocapture
-"""
+run = "{tool:cargo-nextest} nextest run --release --locked -p blocks --test soak --run-ignored only --no-capture"

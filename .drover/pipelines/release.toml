@@ -1,6 +1,6 @@
-# Was release.yml. Each merge into main checks the release version/tag rule (scripts/release.sh).
-# Then on the owner's approval, the tag step tags v<SCHEMA_VERSION>.<n> in the forge; the mirror
-# push carries the tag to GitLab, whose release job publishes it to npm and crates.io (docs/consume.md).
+# Release tagging on main: scripts/release.sh validates the version and names the tag; the approved step tags
+# v<SCHEMA_VERSION>.<n> in the forge and pushes to the GitLab mirror, whose release job publishes to npm and crates.io.
+# Code checks (compat, desktop, egui-demo, scan perf) live in .gatekeeper/gates/ (when = "nightly").
 on = ["merge"]
 branch = ["main"]
 

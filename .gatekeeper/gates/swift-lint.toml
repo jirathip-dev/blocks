@@ -3,7 +3,7 @@ fix = "use a scheme or style token, never a raw colour or size; never grow ci/to
 budget_secs = 120
 leg = "apple"
 setup = ["node"]
-paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", "web/lint.mjs", "ci/tokens/**", "ci/lint-fixtures/swift/**", "scripts/lint-fixtures.sh", ".gatekeeper/gates/swift-lint.toml"]
+paths = ["Package.swift", "swift/**", "web/lint.mjs", "ci/tokens/**", "ci/lint-fixtures/swift/**", "scripts/lint-fixtures.sh", ".gatekeeper/gates/swift-lint.toml"]
 run = """
 if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-lint: CI's apple leg runs it"; exit 0; fi
 set -e

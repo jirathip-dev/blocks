@@ -24,7 +24,7 @@ test("a screen title keeps its case in the markup and the look sets it: lowercas
     const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() };
     document.getElementById("html").replaceChildren(window.H.render(b, ctx));
     window.R.boot(document.getElementById("react"), b, { sent: () => true, dropped: () => {} });
-    await new Promise((t) => setTimeout(t));
+    await new Promise((t) => requestAnimationFrame(t));
   }, sheet);
   const titles = (look) =>
     p.evaluate((l) => {

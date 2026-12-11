@@ -19,13 +19,35 @@ release:
 
 pages:
   rules:
-    - if: $CI_COMMIT_BRANCH == "staging"
+    - if: $CI_COMMIT_BRANCH == "staging" && $CI_PIPELINE_SOURCE != "schedule"
   image: node:24
   script:
     - curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
     - export PATH="$HOME/.cargo/bin:$PATH"
     - rustup toolchain install
     - cargo run -q --locked -p blocks-site -- _site
-    - npm --prefix web ci --no-audit --no-fund
+    - sh scripts/web-install.sh
     - out=$(npm --prefix web run -s pages:project 2>&1) || { echo "$out"; echo "$out" | grep -qi "already exists"; }
     - npm --prefix web run -s pages:deploy
+
+.nightly:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == "staging"
+  image: node:24
+  variables:
+    GATEKEEPER_HOST: ci
+    GIT_DEPTH: 0
+  before_script:
+    - curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+    - export PATH="$HOME/.cargo/bin:$PATH"
+    - rustup toolchain install
+
+nightly-local:
+  extends: .nightly
+  script:
+    - ./.gatekeeper/run check --nightly --all --leg local
+
+nightly-web:
+  extends: .nightly
+  script:
+    - ./.gatekeeper/run check --nightly --all --leg web

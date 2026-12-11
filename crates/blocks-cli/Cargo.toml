@@ -11,6 +11,11 @@ keywords = ["ui", "lint", "cli", "fixtures", "blocks"]
 categories = ["command-line-utilities", "development-tools"]
 readme = "README.md"
 include = ["src/**", "templates/**", "README.md", "LICENSE"]
+autotests = false
+
+[[test]]
+name = "all"
+path = "tests/all.rs"
 
 [dependencies]
 blocks.workspace = true

@@ -3,13 +3,9 @@ use std::path::{Path, PathBuf};
 use blocks::Built;
 use serde_json::{json, Value};
 
-#[path = "check/choice.rs"]
 mod choice;
-#[path = "check/extensions.rs"]
 mod extensions;
-#[path = "check/gauge.rs"]
 mod gauge;
-#[path = "check/nav.rs"]
 mod nav;
 
 fn root() -> PathBuf {

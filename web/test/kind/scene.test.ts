@@ -4,8 +4,10 @@ import { ctx, part, render } from "../kit.ts";
 
 const lanes = (e) => part(e, "scl").children.map((li) => li.children[0]);
 
-test("a scene draws its label, then one chip per lane with its state, title and the set fields of stage, tool and age", () => {
-  const since = new Date(Date.now() - 14 * 60000).toISOString();
+test("a scene draws its label, then one chip per lane with its state, title and the set fields of stage, tool and age", (t) => {
+  const now = Date.UTC(2026, 0, 1, 12, 0, 0);
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const since = new Date(now - 14 * 60000).toISOString();
   const e = render(
     {
       type: "scene",

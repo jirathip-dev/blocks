@@ -63,7 +63,7 @@ const done = { type: "screen", id: "done", title: "Done", blocks: [{ type: "row"
 const all = (e) => [e, ...e.children.flatMap(all)];
 const find = (e, f) => all(e).find(f);
 const byId = (e, id) => find(e, (x) => x.dataset.id === id && x.dataset.block);
-const tick = () => new Promise((r) => setTimeout(r, 5));
+const tick = () => new Promise((r) => setImmediate(r));
 const url = (source, path) => `http://app.test/${source}${path}`;
 
 function fresh() {
@@ -140,11 +140,16 @@ test("an action posts to its source; its answer's ops patch the screen, its toas
   byId(root, "go").onclick();
   await tick();
   deepStrictEqual([text("tsx"), text("tsn")], ["back", "+1"]);
-  find(shown(), (x) => x.getAttribute("aria-label") === "dismiss").onclick();
-  strictEqual(shown(), undefined);
-  await new Promise((r) => setTimeout(r, 200));
-  deepStrictEqual([text("tsx"), shown().getAttribute("role"), shown().className], ["action failed: 500", "alert", "tst bad"]);
-  strictEqual(find(shown(), (x) => x.classList.contains("tsk")), undefined);
+  mock.timers.enable({ apis: ["setTimeout"] });
+  try {
+    find(shown(), (x) => x.getAttribute("aria-label") === "dismiss").onclick();
+    strictEqual(shown(), undefined);
+    mock.timers.tick(200);
+    deepStrictEqual([text("tsx"), shown().getAttribute("role"), shown().className], ["action failed: 500", "alert", "tst bad"]);
+    strictEqual(find(shown(), (x) => x.classList.contains("tsk")), undefined);
+  } finally {
+    mock.timers.reset();
+  }
   shell.close();
   strictEqual(find(root, (x) => x.classList.contains("tsts")), undefined);
 });

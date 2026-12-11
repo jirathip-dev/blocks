@@ -4,5 +4,10 @@ when = "nightly"
 budget_secs = 600
 leg = "web"
 setup = ["node"]
-paths = ["web/**", "fixtures/scan/**", ".gatekeeper/gates/scan-perf.toml"]
-run = "npm --prefix web ci --no-audit --no-fund && cd web && BLOCKS_SCAN_BUDGET_MS=400 GATEKEEPER_HOST=ci node --no-warnings --test --test-name-pattern='shutter to corrected image' test/scan.test.ts"
+paths = ["web/**", "fixtures/scan/**", "scripts/web-install.sh", ".gatekeeper/gates/scan-perf.toml"]
+run = """
+set -e
+sh scripts/web-install.sh
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+BLOCKS_SCAN_BUDGET_MS=400 GATEKEEPER_HOST=ci node --no-warnings --test --test-name-pattern='shutter to corrected image' web/test/scan.test.ts
+"""

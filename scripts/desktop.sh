@@ -1,7 +1,8 @@
 #!/bin/sh
 set -eu
-cargo test --locked -p blocks-desktop -p blocks-desk
-cargo test --locked -p blocks --test protocol --test behave
+nextest="${NEXTEST:-cargo}"
+"$nextest" nextest run --locked -p blocks-desktop -p blocks-desk
+"$nextest" nextest run --locked -p blocks --test protocol --test behave
 cargo build --locked -p blocks-desk
 desk="${CARGO_TARGET_DIR:-target}/debug/blocks-desk"
 t=crates/blocks-desk/tests/thai
@@ -14,8 +15,7 @@ for size in 390x844 1440x900; do
   "$desk" --screen "$t/screen.json" --font "$t/NotoSansThai-Regular.ttf" --size "$size" --check --out "shots/desktop/$size/thai"
   test -s "shots/desktop/$size/thai/screen.png"
 done
-perf="cargo test --release --locked -p blocks-desk --test perf"
-$perf --no-run
+"$nextest" nextest run --release --locked -p blocks-desk --test perf --no-run
 cpus=$(getconf _NPROCESSORS_ONLN)
 tries=0
 while [ "$tries" -lt 30 ]; do
@@ -25,4 +25,4 @@ while [ "$tries" -lt 30 ]; do
   tries=$((tries + 1))
   sleep 10
 done
-$perf -- --ignored --nocapture --test-threads=1
+"$nextest" nextest run --release --locked -p blocks-desk --test perf --run-ignored only -j 1 --no-capture

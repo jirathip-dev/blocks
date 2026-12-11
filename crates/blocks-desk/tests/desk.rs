@@ -39,22 +39,29 @@ fn every(n: &Node, f: &mut impl FnMut(&Node)) {
 
 #[test]
 fn every_fixture_passes_the_check_at_390_and_1440_with_a_sized_tree() {
-    for (name, block) in screens() {
-        for (w, h) in [(390, 844), (1440, 900)] {
-            let mut run = Desk::new(block.clone())
-                .size(w, h)
-                .run(&steps(json!([{"shot": {"name": "s"}}])));
-            run.check(&Want::default());
-            assert!(run.faults.is_empty(), "{name} at {w}: {:#?}", run.faults);
-            assert_eq!(run.report.shots, ["s"]);
-            let size = [u32::from(w).to_be_bytes(), u32::from(h).to_be_bytes()].concat();
-            assert_eq!(run.shots[0].png[12..24], [b"IHDR".as_slice(), &size].concat(), "{name}");
-            every(&run.shots[0].tree, &mut |n| {
-                let sized = n.rect.is_some_and(|[_, _, w, h]| w > 0.0 && h > 0.0);
-                assert_eq!(sized, n.drawn != Drawn::Hidden, "{name}: {n:?}");
+    let all = screens();
+    let step = &steps(json!([{"shot": {"name": "s"}}]));
+    let n = std::thread::available_parallelism().map_or(4, std::num::NonZeroUsize::get);
+    std::thread::scope(|s| {
+        for chunk in all.chunks(all.len().div_ceil(n).max(1)) {
+            s.spawn(move || {
+                for (name, block) in chunk {
+                    for (w, h) in [(390, 844), (1440, 900)] {
+                        let mut run = Desk::new(block.clone()).size(w, h).run(step);
+                        run.check(&Want::default());
+                        assert!(run.faults.is_empty(), "{name} at {w}: {:#?}", run.faults);
+                        assert_eq!(run.report.shots, ["s"]);
+                        let sz = [u32::from(w).to_be_bytes(), u32::from(h).to_be_bytes()].concat();
+                        assert_eq!(run.shots[0].png[12..24], [b"IHDR".as_slice(), &sz].concat(), "{name}");
+                        every(&run.shots[0].tree, &mut |n| {
+                            let ok = n.rect.is_some_and(|[_, _, w, h]| w > 0.0 && h > 0.0);
+                            assert_eq!(ok, n.drawn != Drawn::Hidden, "{name}: {n:?}");
+                        });
+                    }
+                }
             });
         }
-    }
+    });
 }
 
 #[test]
@@ -449,5 +456,4 @@ fn a_composer_sends_what_was_typed_with_its_values_and_queues_while_a_turn_works
     assert_eq!(busy.action, "enqueue");
 }
 
-#[path = "desk/terminal.rs"]
 mod terminal;
