@@ -23,7 +23,6 @@ web/src/core/kind/diagram.ts: function chart: over 60 lines
 web/src/core/kind/import.ts: function view: complexity over 20
 web/src/gesture.ts: function gestured: over 60 lines
 web/src/lazy/import.ts: function fileLine: complexity over 20
-web/src/modal.ts: function framed: complexity over 20
 web/src/patch.ts: function one: complexity over 20
 web/src/play/index.ts: function connectedCallback: over 60 lines
 web/src/render/kind/card.ts: function card: complexity over 20

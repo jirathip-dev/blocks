@@ -1,0 +1,12 @@
+{
+  "blocks": [],
+  "id": "calc",
+  "size": {
+    "at": "end",
+    "tall": true,
+    "w": 600
+  },
+  "title": "Loan",
+  "type": "modal",
+  "variant": "tool"
+}

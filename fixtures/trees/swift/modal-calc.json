@@ -1,0 +1,38 @@
+{
+  "kind": "modal",
+  "id": "calc",
+  "variant": "tool",
+  "drawn": "native",
+  "role": "dialog",
+  "name": "Loan",
+  "children": [
+    {
+      "kind": "text",
+      "id": "calc-inputs",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "calc-inputs",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "calc-results",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Results",
+      "children": [
+        {
+          "kind": "text",
+          "id": "calc-total",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "calc-total",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

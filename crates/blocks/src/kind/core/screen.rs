@@ -184,7 +184,7 @@ fn crumbs() -> Block {
     Block::Screen(Box::new(screen))
 }
 
-fn act(label: &str, action: &str) -> Act {
+pub(super) fn act(label: &str, action: &str) -> Act {
     Act {
         label: label.into(),
         action: Some(action.into()),

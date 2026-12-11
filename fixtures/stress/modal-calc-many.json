@@ -1,0 +1,1813 @@
+{
+  "blocks": [
+    {
+      "id": "calc-inputs-0",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-1",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-1",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-2",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-3",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-3",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-4",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-5",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-5",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-6",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-7",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-7",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-8",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-9",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-9",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-10",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-11",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-11",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-12",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-13",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-13",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-14",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-15",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-15",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-16",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-17",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-17",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-18",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-19",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-19",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-20",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-21",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-21",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-22",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-23",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-23",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-24",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-25",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-25",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-26",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-27",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-27",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-28",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-29",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-29",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-30",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-31",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-31",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-32",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-33",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-33",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-34",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-35",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-35",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-36",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-37",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-37",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-38",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-39",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-39",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-40",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-41",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-41",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-42",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-43",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-43",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-44",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-45",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-45",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-46",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-47",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-47",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-48",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-49",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-49",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-50",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-51",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-51",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-52",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-53",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-53",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-54",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-55",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-55",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-56",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-57",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-57",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-58",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-59",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-59",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-60",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-61",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-61",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-62",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-63",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-63",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-64",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-65",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-65",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-66",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-67",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-67",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-68",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-69",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-69",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-70",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-71",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-71",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-72",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-73",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-73",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-74",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-75",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-75",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-76",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-77",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-77",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-78",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-79",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-79",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-80",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-81",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-81",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-82",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-83",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-83",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-84",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-85",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-85",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-86",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-87",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-87",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-88",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-89",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-89",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-90",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-91",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-91",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-92",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-93",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-93",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-94",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-95",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-95",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-96",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-97",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-97",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-98",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-99",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-99",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-100",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-101",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-101",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-102",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-103",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-103",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-104",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-105",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-105",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-106",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-107",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-107",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-108",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-109",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-109",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-110",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-111",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-111",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-112",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-113",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-113",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-114",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-115",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-115",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-116",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-117",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-117",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-118",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-119",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-119",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-120",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-121",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-121",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-122",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-123",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-123",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-124",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-125",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-125",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-126",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-127",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-127",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-128",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-129",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-129",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-130",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-131",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-131",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-132",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-133",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-133",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-134",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-135",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-135",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-136",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-137",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-137",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-138",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-139",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-139",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-140",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-141",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-141",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-142",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-143",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-143",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-144",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-145",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-145",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-146",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-147",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-147",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-148",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-149",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-149",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-150",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-151",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-151",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-152",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-153",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-153",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-154",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-155",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-155",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-156",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-157",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-157",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-158",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-159",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-159",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-160",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-161",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-161",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-162",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-163",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-163",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-164",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-165",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-165",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-166",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-167",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-167",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-168",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-169",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-169",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-170",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-171",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-171",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-172",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-173",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-173",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-174",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-175",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-175",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-176",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-177",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-177",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-178",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-179",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-179",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-180",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-181",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-181",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-182",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-183",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-183",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-184",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-185",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-185",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-186",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-187",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-187",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-188",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-189",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-189",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-190",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-191",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-191",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-192",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-193",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-193",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-194",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-195",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-195",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-196",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-197",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-197",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "calc-inputs-198",
+      "markdown": "Amount, rate, years",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total-199",
+          "markdown": "Total 1,200",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results-199",
+      "side": true,
+      "type": "section"
+    }
+  ],
+  "id": "calc",
+  "size": {
+    "at": "end",
+    "tall": true,
+    "w": 600
+  },
+  "title": "Loan",
+  "type": "modal",
+  "variant": "tool"
+}

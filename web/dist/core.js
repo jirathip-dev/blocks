@@ -7,8 +7,8 @@ var __export = (target, all) => {
 // src/gen/hooks.ts
 var hooks = {
   screen: { variant: null, parts: ["title", "badge", "actions"] },
-  modal: { variant: "variant", parts: ["title"] },
-  sheet: { variant: "variant", parts: ["title"] },
+  modal: { variant: "variant", parts: ["title", "actions"] },
+  sheet: { variant: "variant", parts: ["title", "actions"] },
   section: { variant: null, parts: [] },
   list: { variant: null, parts: [] },
   row: { variant: "style", parts: ["title", "subtitle", "badge", "value", "figure", "actions"] },
@@ -6242,6 +6242,15 @@ var defs = {
   "Modal": {
     "additionalProperties": true,
     "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -6292,16 +6301,62 @@ var defs = {
           "null"
         ]
       },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "ok": {
         "type": [
           "string",
           "null"
         ]
       },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalPhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "size": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalSize"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tab": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalTab"
           },
           {
             "type": "null"
@@ -6328,13 +6383,105 @@ var defs = {
     ],
     "type": "object"
   },
+  "ModalEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "full",
+          "sheet"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalSize": {
+    "properties": {
+      "at": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalEdge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "h": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tall": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "w": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ModalTab": {
+    "properties": {
+      "flag": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "ModalVariant": {
     "anyOf": [
       {
         "enum": [
           "dialog",
           "alert",
-          "tool"
+          "tool",
+          "side",
+          "full"
         ],
         "type": "string"
       },
@@ -11366,10 +11513,10 @@ var Walk = class {
       const top = shallow(v);
       this.sends(sentOnce(top), at2, inner);
       this.core(kind, v, top);
-      const own2 = kind === "screen" && v["focus"] !== true;
+      const own2 = kind === "screen" && v["focus"] !== true || kind === "modal" || kind === "sheet";
       for (const [p, c] of placed(v)) {
         if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own2 && p.startsWith("blocks/")))
-          this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's own block" });
+          this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's or a modal's own block" });
         this.block(c, `${at2}/${p}`, inner);
       }
     } else if (!this.app.includes(kind)) this.out.push({ fault: "unknown", kind });

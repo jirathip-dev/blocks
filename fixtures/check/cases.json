@@ -883,12 +883,12 @@
       {
         "fault": "shape",
         "kind": "section",
-        "why": "side is set on a section that is not a non-focus screen's own block"
+        "why": "side is set on a section that is not a non-focus screen's or a modal's own block"
       },
       {
         "fault": "shape",
         "kind": "section",
-        "why": "side is set on a section that is not a non-focus screen's own block"
+        "why": "side is set on a section that is not a non-focus screen's or a modal's own block"
       }
     ],
     "name": "side",
@@ -920,6 +920,18 @@
               "id": "e",
               "side": true,
               "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "blocks": [],
+                  "id": "g",
+                  "side": true,
+                  "type": "section"
+                }
+              ],
+              "id": "f",
+              "type": "section"
             }
           ],
           "id": "d",
@@ -937,7 +949,7 @@
       {
         "fault": "shape",
         "kind": "section",
-        "why": "side is set on a section that is not a non-focus screen's own block"
+        "why": "side is set on a section that is not a non-focus screen's or a modal's own block"
       }
     ],
     "name": "side-focus",
@@ -3651,6 +3663,69 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/modal-bill.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "bill-note",
+          "markdown": "3 jobs ready",
+          "type": "text"
+        }
+      ],
+      "id": "bill",
+      "phone": "sheet",
+      "size": {
+        "w": 360
+      },
+      "tab": {
+        "flag": "1 overdue",
+        "label": "To bill 3",
+        "tone": "accent"
+      },
+      "title": "To bill",
+      "type": "modal",
+      "variant": "side"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/modal-calc.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "calc-inputs",
+          "markdown": "Amount, rate, years",
+          "type": "text"
+        },
+        {
+          "blocks": [
+            {
+              "id": "calc-total",
+              "markdown": "Total 1,200",
+              "type": "text"
+            }
+          ],
+          "header": "Results",
+          "id": "calc-results",
+          "side": true,
+          "type": "section"
+        }
+      ],
+      "id": "calc",
+      "size": {
+        "at": "end",
+        "tall": true,
+        "w": 600
+      },
+      "title": "Loan",
+      "type": "modal",
+      "variant": "tool"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/modal-delete-items.json",
     "screen": {
       "blocks": [
@@ -3673,6 +3748,55 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/modal-invoice.json",
+    "screen": {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "invoice-fields",
+              "markdown": "Client, date",
+              "type": "text"
+            }
+          ],
+          "header": "Details",
+          "id": "invoice-form",
+          "side": true,
+          "type": "section"
+        },
+        {
+          "id": "invoice-pages",
+          "markdown": "The invoice as printed",
+          "type": "text"
+        },
+        {
+          "blocks": [
+            {
+              "id": "invoice-rows",
+              "markdown": "2 lines",
+              "type": "text"
+            }
+          ],
+          "header": "Lines",
+          "id": "invoice-lines",
+          "side": true,
+          "type": "section"
+        }
+      ],
+      "cancel": "cancel",
+      "done": {
+        "action": "send-invoice",
+        "label": "send"
+      },
+      "id": "invoice",
+      "title": "Invoice 12",
+      "type": "modal",
+      "variant": "full"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/modal-layers.json",
     "screen": {
       "blocks": [
@@ -3686,6 +3810,56 @@
       "title": "Layers",
       "type": "modal",
       "variant": "tool"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/modal-workers.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "edit-crew",
+          "label": "Edit crew"
+        }
+      ],
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "crew-rows",
+              "markdown": "Ann, Bo, Cy",
+              "type": "text"
+            }
+          ],
+          "header": "Crew",
+          "id": "crew-list",
+          "side": true,
+          "type": "section"
+        },
+        {
+          "id": "crew-detail",
+          "markdown": "Ann · 42 an hour",
+          "type": "text"
+        }
+      ],
+      "cancel": "close",
+      "done": {
+        "action": "save-crew",
+        "label": "save"
+      },
+      "id": "workers",
+      "meta": "Job 14 · 3 workers",
+      "size": {
+        "w": 720
+      },
+      "status": {
+        "text": "2 unsaved",
+        "tone": "warn"
+      },
+      "title": "Workers & rates",
+      "type": "modal",
+      "variant": "side"
     }
   },
   {
@@ -8617,7 +8791,7 @@
       {
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/48"
+          "/blocks/52"
         ],
         "fault": "twice",
         "id": "say"
@@ -8626,7 +8800,7 @@
         "action": "say",
         "at": [
           "/blocks/5/blocks/2",
-          "/blocks/48"
+          "/blocks/52"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -8634,7 +8808,7 @@
       {
         "at": [
           "/blocks/6",
-          "/blocks/59"
+          "/blocks/63"
         ],
         "fault": "twice",
         "id": "bar"
@@ -8642,7 +8816,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/60"
+          "/blocks/64"
         ],
         "fault": "twice",
         "id": "side"
@@ -8650,7 +8824,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/67"
+          "/blocks/71"
         ],
         "fault": "twice",
         "id": "lines"
@@ -9561,6 +9735,172 @@
           },
           "id": "layers",
           "title": "Layers",
+          "type": "modal",
+          "variant": "tool"
+        },
+        {
+          "actions": [
+            {
+              "action": "edit-crew",
+              "label": "Edit crew"
+            }
+          ],
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "crew-rows",
+                  "markdown": "Ann, Bo, Cy",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Crew"
+              },
+              "header": "Crew",
+              "id": "crew-list",
+              "side": true,
+              "type": "section"
+            },
+            {
+              "id": "crew-detail",
+              "markdown": "Ann · 42 an hour",
+              "type": "text"
+            }
+          ],
+          "cancel": "close",
+          "done": {
+            "action": "save-crew",
+            "label": "save"
+          },
+          "fallback": {
+            "title": "Workers & rates"
+          },
+          "id": "workers",
+          "meta": "Job 14 · 3 workers",
+          "size": {
+            "w": 720
+          },
+          "status": {
+            "text": "2 unsaved",
+            "tone": "warn"
+          },
+          "title": "Workers & rates",
+          "type": "modal",
+          "variant": "side"
+        },
+        {
+          "blocks": [
+            {
+              "id": "bill-note",
+              "markdown": "3 jobs ready",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "To bill"
+          },
+          "id": "bill",
+          "phone": "sheet",
+          "size": {
+            "w": 360
+          },
+          "tab": {
+            "flag": "1 overdue",
+            "label": "To bill 3",
+            "tone": "accent"
+          },
+          "title": "To bill",
+          "type": "modal",
+          "variant": "side"
+        },
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "invoice-fields",
+                  "markdown": "Client, date",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Details"
+              },
+              "header": "Details",
+              "id": "invoice-form",
+              "side": true,
+              "type": "section"
+            },
+            {
+              "id": "invoice-pages",
+              "markdown": "The invoice as printed",
+              "type": "text"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "invoice-rows",
+                  "markdown": "2 lines",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Lines"
+              },
+              "header": "Lines",
+              "id": "invoice-lines",
+              "side": true,
+              "type": "section"
+            }
+          ],
+          "cancel": "cancel",
+          "done": {
+            "action": "send-invoice",
+            "label": "send"
+          },
+          "fallback": {
+            "title": "Invoice 12"
+          },
+          "id": "invoice",
+          "title": "Invoice 12",
+          "type": "modal",
+          "variant": "full"
+        },
+        {
+          "blocks": [
+            {
+              "id": "calc-inputs",
+              "markdown": "Amount, rate, years",
+              "type": "text"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "calc-total",
+                  "markdown": "Total 1,200",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Results"
+              },
+              "header": "Results",
+              "id": "calc-results",
+              "side": true,
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "Loan"
+          },
+          "id": "calc",
+          "size": {
+            "at": "end",
+            "tall": true,
+            "w": 600
+          },
+          "title": "Loan",
           "type": "modal",
           "variant": "tool"
         },

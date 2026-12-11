@@ -159,7 +159,10 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                     {"type": "section", "id": "b", "side": true, "blocks": []}
                 ]},
                 {"type": "section", "id": "c", "side": false, "blocks": []},
-                {"type": "sheet", "id": "d", "title": "D", "blocks": [{"type": "section", "id": "e", "side": true, "blocks": []}]}
+                {"type": "sheet", "id": "d", "title": "D", "blocks": [
+                    {"type": "section", "id": "e", "side": true, "blocks": []},
+                    {"type": "section", "id": "f", "blocks": [{"type": "section", "id": "g", "side": true, "blocks": []}]}
+                ]}
             ]}),
             vec![],
         ),
@@ -253,7 +256,7 @@ fn a_search_aimed_at_no_list_or_table_is_an_aim_fault() {
 }
 
 #[test]
-fn side_counts_only_on_a_non_focus_screens_own_section() {
+fn side_counts_only_on_a_non_focus_screens_or_a_modals_own_section() {
     let sides = |name: &str| {
         let (_, screen, _) = faulty().into_iter().find(|(n, ..)| *n == name).unwrap();
         let faults = serde_json::to_value(Built::new(screen).check(&[])).unwrap();

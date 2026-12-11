@@ -10,7 +10,6 @@ crates/blocks/src/kind/core/glance.rs: fn turn: over 60 lines
 crates/blocks/src/layout.rs: fn node: over 60 lines
 crates/blocks/src/model/mod.rs: fn read: over 60 lines
 crates/blocks/src/site/kind/lines.rs: fn draw: over 60 lines
-crates/blocks/src/site/kind/modal.rs: fn draw: over 60 lines
 crates/blocks/tests/check.rs: fn faulty: over 60 lines
 crates/blocks/tests/fixtures.rs: fn check: over 60 lines
 crates/blocks/tests/sim.rs: fn run: over 60 lines

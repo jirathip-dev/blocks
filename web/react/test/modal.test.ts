@@ -29,7 +29,7 @@ window.draw = async (adapter, b) => {
 window.sent = [];
 </script>`;
 
-async function open(adapter, b, width = 1440, height = 900, ctx) {
+async function open(adapter, b, width = 1440, height = 900, ctx, ready = "dialog.md[open]") {
   const c = ctx ?? (await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" }));
   const page = await c.newPage();
   await page.route("**/*", (r) => {
@@ -42,7 +42,7 @@ async function open(adapter, b, width = 1440, height = 900, ctx) {
   await page.goto(BASE);
   await page.waitForFunction(() => typeof window.draw === "function");
   await page.evaluate(([a, x]) => window.draw(a, x), [adapter, b]);
-  await page.waitForFunction(() => document.querySelector("dialog.md")?.open === true);
+  await page.waitForFunction((s) => document.querySelector(s), ready);
   return { page, ctx: c, close: () => c.close() };
 }
 
@@ -177,3 +177,129 @@ test("react: the main button sends the done action with the fields inside, then 
   strictEqual(sent[0].values.name, "Launch");
   await close();
 });
+
+const crew = fixture("modal-workers");
+const bill = fixture("modal-bill");
+const invoice = fixture("modal-invoice");
+const calc = fixture("modal-calc");
+const rect = (page, sel) => page.evaluate((s) => JSON.parse(JSON.stringify(document.querySelector(s).getBoundingClientRect())), sel);
+const isOpen = (page) => page.evaluate(() => document.querySelector("dialog.md").open);
+
+const opened = (adapter, b, width = 1440, height = 900, ctx) => open(adapter, b, width, height, ctx, "dialog.md[data-live]");
+
+for (const adapter of ["react", "html"]) {
+  test(`${adapter}: a side drawer is a full-height trailing panel of its width at 1440 with header actions, a meta line and a footer status that stays while the body scrolls; full screen at 390`, async () => {
+    const tall = { ...crew, blocks: [...crew.blocks, ...rows(80)] };
+    const { page, close } = await open(adapter, tall);
+    deepStrictEqual(await box(page).then((r) => [r.x, r.y, r.width, r.height]), [1440 - 720, 0, 720, 900]);
+    strictEqual(await page.textContent("dialog.md .mdu"), "Job 14 · 3 workers");
+    strictEqual(await page.getByRole("button", { name: "Edit crew" }).count(), 1);
+    strictEqual(await page.textContent("dialog.md .mdf .sbl.warn"), "2 unsaved");
+    ok(await page.evaluate(() => document.querySelector("dialog.md .mdb").scrollHeight > document.querySelector("dialog.md .mdb").clientHeight), "the body scrolls");
+    near((await rect(page, "dialog.md .mdf")).bottom, 900, "the footer is pinned at the bottom");
+    strictEqual(await page.locator("dialog.md .mdg, dialog.md .mdk").count(), 0);
+    const list = await rect(page, "dialog.md .mdq-s");
+    const detail = await rect(page, "dialog.md .mdq-m");
+    ok(list.right <= detail.left && list.width < detail.width, "the list column at the drawer's start, the detail beside it");
+    await page.click("dialog.md .mda");
+    deepStrictEqual(
+      await page.evaluate(() => window.sent.map((a) => [a.action, a.block])),
+      [["edit-crew", "workers"]],
+    );
+    await page.keyboard.press("Escape");
+    strictEqual(await isOpen(page), false);
+    await close();
+    const phone = await open(adapter, crew, 390, 844);
+    deepStrictEqual(await box(phone.page).then((r) => [r.x, r.y, r.width, r.height]), [0, 0, 390, 844]);
+    const [l, d] = [await rect(phone.page, "dialog.md .mdq-s"), await rect(phone.page, "dialog.md .mdq-m")];
+    ok(l.bottom <= d.top, "the list first, then the detail");
+    await phone.close();
+  });
+
+  test(`${adapter}: an edge tab opens its closed drawer, the app keeps it open across a reload, and at 390 the tab is a bottom pill opening a sheet up to 78vh`, async () => {
+    const { page, ctx, close } = await opened(adapter, bill);
+    strictEqual(await isOpen(page), false);
+    const tab = page.getByRole("button", { name: "To bill 3 1 overdue" });
+    const t = await rect(page, "button.mdtab");
+    near(t.right, 1440, "at the trailing edge");
+    ok(await page.evaluate(() => document.querySelector("button.mdtab").classList.contains("accent")));
+    await tab.click();
+    strictEqual(await isOpen(page), true);
+    strictEqual(await tab.isVisible(), false);
+    strictEqual(await page.evaluate(() => localStorage.getItem("b:modal:bill:open")), "1");
+    await page.close();
+    const again = await opened(adapter, bill, 1440, 900, ctx);
+    strictEqual(await isOpen(again.page), true, "kept open");
+    await again.page.keyboard.press("Escape");
+    strictEqual(await isOpen(again.page), false);
+    strictEqual(await again.page.evaluate(() => document.activeElement?.className), "mdtab accent");
+    strictEqual(await again.page.evaluate(() => localStorage.getItem("b:modal:bill:open")), null);
+    await close();
+    const phone = await opened(adapter, bill, 390, 844);
+    const pill = await rect(phone.page, "button.mdtab");
+    near(pill.x + pill.width / 2, 195, "a pill at the bottom centre");
+    ok(pill.bottom > 844 - 64, "at the bottom");
+    await phone.page.click("button.mdtab");
+    const s = await box(phone.page);
+    deepStrictEqual([s.x, s.width, s.bottom], [0, 390, 844]);
+    ok(s.height <= 844 * 0.78 + 1, `${s.height} up to 78vh`);
+    strictEqual(await phone.page.locator("dialog.md .mdk").count(), 1, "a grab handle");
+    await drag(phone.page, "dialog.md .mdk", 0, 200);
+    strictEqual(await isOpen(phone.page), false);
+    await phone.close();
+  });
+
+  test(`${adapter}: a full modal lays its start, main and end columns side by side with the footer under the start column; they fold, the end one resizes, and at 390 they stack`, async () => {
+    const { page, close } = await open(adapter, invoice);
+    const r = await box(page);
+    deepStrictEqual([r.x, r.y, r.width, r.height], [16, 16, 1440 - 32, 900 - 32]);
+    const [s, m, e, f] = await Promise.all([".mdq-s", ".mdq-m", ".mdq-e", ".mdf"].map((c) => rect(page, `dialog.md ${c}`)));
+    near(s.width, 310, "start column");
+    near(e.width, 500, "end column");
+    ok(s.right <= m.left && m.right <= e.left, "side by side");
+    near(f.x, s.x, "the footer under the start column");
+    near(f.width, s.width, "as wide as it");
+    near(f.bottom, r.bottom - 1, "pinned at the bottom");
+    await page.getByRole("button", { name: "fold the start column" }).click();
+    near((await rect(page, "dialog.md .mdq-s")).width, 44, "folds to a strip");
+    strictEqual(await page.getAttribute("dialog.md .mdq-s .mdq-f", "aria-expanded"), "false");
+    await page.getByRole("button", { name: "fold the start column" }).click();
+    near((await rect(page, "dialog.md .mdq-s")).width, 310, "and back");
+    await page.focus("dialog.md .mdq-z");
+    await page.keyboard.press("ArrowLeft");
+    near((await rect(page, "dialog.md .mdq-e")).width, 516, "an arrow widens the end column 16");
+    await drag(page, "dialog.md .mdq-z", -100, 0);
+    near((await rect(page, "dialog.md .mdq-e")).width, 616, "a drag on its edge widens it");
+    await close();
+    const phone = await open(adapter, invoice, 390, 844);
+    const [ps, pm, pe] = await Promise.all([".mdq-s", ".mdq-m", ".mdq-e"].map((c) => rect(phone.page, `dialog.md ${c}`)));
+    ok(ps.bottom <= pm.top && pm.bottom <= pe.top, "stacked");
+    deepStrictEqual(await box(phone.page).then((b) => [b.x, b.y, b.width, b.height]), [0, 0, 390, 844]);
+    const x = await rect(phone.page, "dialog.md .mdx");
+    ok(x.top >= 0 && x.bottom <= 844, "the close control stays on screen");
+    await phone.close();
+  });
+
+  test(`${adapter}: a tool window opens at its size at its edge until it is resized, its inputs beside its results, stacked in a narrow window`, async () => {
+    const { page, close } = await open(adapter, calc);
+    const r = await box(page);
+    deepStrictEqual([r.width, r.height, r.right, r.y], [600, 900 - 32, 1440 - 16, 16]);
+    const [m, e] = [await rect(page, "dialog.md .mdq-m"), await rect(page, "dialog.md .mdq-e")];
+    ok(m.right <= e.left && Math.abs(m.top - e.top) <= 1, "side by side");
+    await drag(page, "dialog.md .mdz", -100, -100);
+    const k = JSON.parse(await kept(page, "calc"));
+    deepStrictEqual([k.w, k.h], [500, 768]);
+    await close();
+    const narrow = await open(adapter, { ...calc, size: { w: 360 } });
+    const [nm, ne] = [await rect(narrow.page, "dialog.md .mdq-m"), await rect(narrow.page, "dialog.md .mdq-e")];
+    ok(nm.bottom <= ne.top, "stacked in a narrow window");
+    near((await box(narrow.page)).x + 180, 720, "no edge: centred");
+    await narrow.close();
+  });
+
+  test(`${adapter}: a variant this client does not know is drawn as a dialog`, async () => {
+    const { page, close } = await open(adapter, { ...dialog, variant: "drawer" });
+    ok(await page.evaluate(() => document.querySelector("dialog.md").classList.contains("dlg")));
+    await close();
+  });
+}

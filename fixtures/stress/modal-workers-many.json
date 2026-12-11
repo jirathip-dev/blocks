@@ -1,0 +1,1827 @@
+{
+  "actions": [
+    {
+      "action": "edit-crew",
+      "label": "Edit crew"
+    }
+  ],
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-0",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-0",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-1",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-2",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-2",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-3",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-4",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-4",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-5",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-6",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-6",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-7",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-8",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-8",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-9",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-10",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-10",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-11",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-12",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-12",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-13",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-14",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-14",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-15",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-16",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-16",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-17",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-18",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-18",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-19",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-20",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-20",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-21",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-22",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-22",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-23",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-24",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-24",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-25",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-26",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-26",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-27",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-28",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-28",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-29",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-30",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-30",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-31",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-32",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-32",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-33",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-34",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-34",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-35",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-36",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-36",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-37",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-38",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-38",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-39",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-40",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-40",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-41",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-42",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-42",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-43",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-44",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-44",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-45",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-46",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-46",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-47",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-48",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-48",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-49",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-50",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-50",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-51",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-52",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-52",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-53",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-54",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-54",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-55",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-56",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-56",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-57",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-58",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-58",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-59",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-60",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-60",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-61",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-62",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-62",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-63",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-64",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-64",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-65",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-66",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-66",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-67",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-68",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-68",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-69",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-70",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-70",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-71",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-72",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-72",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-73",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-74",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-74",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-75",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-76",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-76",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-77",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-78",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-78",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-79",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-80",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-80",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-81",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-82",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-82",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-83",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-84",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-84",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-85",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-86",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-86",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-87",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-88",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-88",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-89",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-90",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-90",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-91",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-92",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-92",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-93",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-94",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-94",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-95",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-96",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-96",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-97",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-98",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-98",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-99",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-100",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-100",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-101",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-102",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-102",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-103",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-104",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-104",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-105",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-106",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-106",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-107",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-108",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-108",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-109",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-110",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-110",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-111",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-112",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-112",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-113",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-114",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-114",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-115",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-116",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-116",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-117",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-118",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-118",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-119",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-120",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-120",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-121",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-122",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-122",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-123",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-124",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-124",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-125",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-126",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-126",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-127",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-128",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-128",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-129",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-130",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-130",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-131",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-132",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-132",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-133",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-134",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-134",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-135",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-136",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-136",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-137",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-138",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-138",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-139",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-140",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-140",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-141",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-142",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-142",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-143",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-144",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-144",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-145",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-146",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-146",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-147",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-148",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-148",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-149",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-150",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-150",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-151",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-152",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-152",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-153",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-154",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-154",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-155",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-156",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-156",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-157",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-158",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-158",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-159",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-160",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-160",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-161",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-162",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-162",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-163",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-164",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-164",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-165",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-166",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-166",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-167",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-168",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-168",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-169",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-170",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-170",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-171",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-172",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-172",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-173",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-174",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-174",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-175",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-176",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-176",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-177",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-178",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-178",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-179",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-180",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-180",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-181",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-182",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-182",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-183",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-184",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-184",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-185",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-186",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-186",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-187",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-188",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-188",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-189",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-190",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-190",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-191",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-192",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-192",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-193",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-194",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-194",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-195",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-196",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-196",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-197",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-rows-198",
+          "markdown": "Ann, Bo, Cy",
+          "type": "text"
+        }
+      ],
+      "header": "Crew",
+      "id": "crew-list-198",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "crew-detail-199",
+      "markdown": "Ann · 42 an hour",
+      "type": "text"
+    }
+  ],
+  "cancel": "close",
+  "done": {
+    "action": "save-crew",
+    "label": "save"
+  },
+  "id": "workers",
+  "meta": "Job 14 · 3 workers",
+  "size": {
+    "w": 720
+  },
+  "status": {
+    "text": "2 unsaved",
+    "tone": "warn"
+  },
+  "title": "Workers & rates",
+  "type": "modal",
+  "variant": "side"
+}

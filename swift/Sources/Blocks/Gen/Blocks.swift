@@ -2149,6 +2149,7 @@ public struct Message: Codable, Equatable, Sendable {
 }
 
 public struct Modal: Codable, Equatable, Sendable {
+    public var actions: [Act]?
     public var blocks: [Block]
     public var cancel: String?
     public var destructive: Bool?
@@ -2156,12 +2157,18 @@ public struct Modal: Codable, Equatable, Sendable {
     public var id: String?
     public var locale: Locale?
     public var message: String?
+    public var meta: String?
     public var ok: String?
+    public var phone: ModalPhone?
     public var show: Expr?
+    public var size: ModalSize?
+    public var status: Label?
+    public var tab: ModalTab?
     public var title: String
     public var variant: ModalVariant?
 
-    public init(blocks: [Block], cancel: String? = nil, destructive: Bool? = nil, done: Submit? = nil, id: String? = nil, locale: Locale? = nil, message: String? = nil, ok: String? = nil, show: Expr? = nil, title: String, variant: ModalVariant? = nil) {
+    public init(actions: [Act]? = nil, blocks: [Block], cancel: String? = nil, destructive: Bool? = nil, done: Submit? = nil, id: String? = nil, locale: Locale? = nil, message: String? = nil, meta: String? = nil, ok: String? = nil, phone: ModalPhone? = nil, show: Expr? = nil, size: ModalSize? = nil, status: Label? = nil, tab: ModalTab? = nil, title: String, variant: ModalVariant? = nil) {
+        self.actions = actions
         self.blocks = blocks
         self.cancel = cancel
         self.destructive = destructive
@@ -2169,10 +2176,57 @@ public struct Modal: Codable, Equatable, Sendable {
         self.id = id
         self.locale = locale
         self.message = message
+        self.meta = meta
         self.ok = ok
+        self.phone = phone
         self.show = show
+        self.size = size
+        self.status = status
+        self.tab = tab
         self.title = title
         self.variant = variant
+    }
+}
+
+public struct ModalEdge: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let start = Self(rawValue: "start")
+    public static let end = Self(rawValue: "end")
+    public static let all: [Self] = [.start, .end]
+}
+
+public struct ModalPhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let full = Self(rawValue: "full")
+    public static let sheet = Self(rawValue: "sheet")
+    public static let all: [Self] = [.full, .sheet]
+}
+
+public struct ModalSize: Codable, Equatable, Sendable {
+    public var at: ModalEdge?
+    public var h: UInt32?
+    public var tall: Bool?
+    public var w: UInt32?
+
+    public init(at: ModalEdge? = nil, h: UInt32? = nil, tall: Bool? = nil, w: UInt32? = nil) {
+        self.at = at
+        self.h = h
+        self.tall = tall
+        self.w = w
+    }
+}
+
+public struct ModalTab: Codable, Equatable, Sendable {
+    public var flag: String?
+    public var label: String
+    public var tone: Tone?
+
+    public init(flag: String? = nil, label: String, tone: Tone? = nil) {
+        self.flag = flag
+        self.label = label
+        self.tone = tone
     }
 }
 
@@ -2182,7 +2236,9 @@ public struct ModalVariant: RawRepresentable, Hashable, Codable, Equatable, Send
     public static let dialog = Self(rawValue: "dialog")
     public static let alert = Self(rawValue: "alert")
     public static let tool = Self(rawValue: "tool")
-    public static let all: [Self] = [.dialog, .alert, .tool]
+    public static let side = Self(rawValue: "side")
+    public static let full = Self(rawValue: "full")
+    public static let all: [Self] = [.dialog, .alert, .tool, .side, .full]
 }
 
 public enum More: Codable, Equatable, Sendable {

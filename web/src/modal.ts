@@ -1,4 +1,4 @@
-import { clamp, type Framed, gone, modal as rules, type ModalGrab, type Place, variant } from "./core/kind/modal.ts";
+import { clamp, type Framed, gone, moves, opening, modal as rules, type ModalGrab, type Place, tabOf, TOOL, variant } from "./core/kind/modal.ts";
 import type { Modal } from "./gen/types.ts";
 import { steered } from "./gesture.ts";
 
@@ -7,7 +7,6 @@ export type Kept = { get(key: string): string | null; put(key: string, value: st
 /// What a modal sends when its main button is pressed: the done action with the values of the fields inside it.
 export type Done = (a: { action: string; block?: string | null | undefined; values: Record<string, unknown> }) => Promise<boolean>;
 
-const TOOL = { w: 360, h: 440 };
 const PHONE = "(max-width: 600px)";
 
 const local: Kept = {
@@ -67,7 +66,7 @@ const tray = () => {
   return pills;
 };
 
-type Live = { d: HTMLDialogElement; b: Modal; v: ReturnType<typeof variant>; store: Kept; key: string | null; place: Place; min: boolean; on: boolean; opener: HTMLElement | null; pill: HTMLButtonElement; stop: () => void };
+type Live = { d: HTMLDialogElement; b: Modal; v: ReturnType<typeof variant>; store: Kept; key: string | null; place: Place; min: boolean; on: boolean; opener: HTMLElement | null; pill: HTMLButtonElement; tab: HTMLButtonElement | null; stop: () => void };
 
 const part = (s: Live, cls: string) => s.d.querySelector<HTMLElement>(`.${cls}`);
 
@@ -96,7 +95,7 @@ function fit(s: Live) {
   if (phone()) {
     const body = part(s, "mdb");
     s.d.style.removeProperty("--sy");
-    s.d.classList.toggle("full", s.v !== "alert" && !!body && body.scrollHeight > body.clientHeight);
+    s.d.classList.toggle("full", moves(s.b) && !!body && body.scrollHeight > body.clientHeight);
     return draw(s, { ...s.place, x: 0, y: 0 });
   }
   const f = framing(s);
@@ -118,8 +117,79 @@ function close(s: Live) {
   s.pill.remove();
   if (pills && !pills.childElementCount) pills.remove();
   if (s.d.open) s.d.close();
+  if (s.tab) return shut(s, s.tab);
   s.stop();
   if (s.opener?.isConnected) s.opener.focus();
+}
+
+const opened = (s: Live) => (s.b.id ? `b:modal:${s.b.id}:open` : null);
+
+function shut(s: Live, tab: HTMLButtonElement, focus = true) {
+  tab.hidden = false;
+  const k = opened(s);
+  if (k) s.store.put(k, null);
+  if (focus) tab.focus();
+}
+
+function show(s: Live) {
+  if (s.tab) s.tab.hidden = true;
+  const k = opened(s);
+  if (s.tab && k) s.store.put(k, "1");
+  if (!s.d.open) {
+    try {
+      if (s.v === "tool") s.d.show();
+      else s.d.showModal();
+    } catch {
+      s.d.setAttribute("open", "");
+    }
+  }
+  fit(s);
+}
+
+function tabbed(s: Live): HTMLButtonElement | null {
+  const t = tabOf(s.b);
+  if (!t) return null;
+  const x = Object.assign(document.createElement("button"), { type: "button", className: t.cls });
+  x.setAttribute("aria-haspopup", "dialog");
+  x.append(Object.assign(document.createElement("span"), { textContent: t.label }));
+  if (t.flag) x.append(Object.assign(document.createElement("span"), { className: "mdtab-f", textContent: t.flag }));
+  x.addEventListener("click", () => (show(s), first(s)?.focus()));
+  document.body.append(x);
+  return x;
+}
+
+const FOLD = { start: ["◀", "▶"], end: ["▶", "◀"] } as const;
+
+function folds(s: Live) {
+  for (const [edge, cls] of [["start", "fs"], ["end", "fe"]] as const) {
+    const col = part(s, edge === "start" ? "mdq-s" : "mdq-e");
+    if (!col) continue;
+    const t = Object.assign(document.createElement("button"), { type: "button", className: "mdq-f", textContent: FOLD[edge][0] });
+    t.setAttribute("aria-label", `fold the ${edge} column`);
+    t.setAttribute("aria-expanded", "true");
+    t.addEventListener("click", () => {
+      const shut = s.d.classList.toggle(cls);
+      t.textContent = FOLD[edge][shut ? 1 : 0];
+      t.setAttribute("aria-expanded", String(!shut));
+    });
+    col.prepend(t);
+  }
+  const end = part(s, "mdq-e");
+  if (end) end.prepend(stretcher(s, end));
+}
+
+function stretcher(s: Live, end: HTMLElement): HTMLElement {
+  const z = Object.assign(document.createElement("span"), { className: "mdq-z", tabIndex: 0 });
+  for (const [k, v] of Object.entries({ role: "separator", "aria-orientation": "vertical", "aria-label": "resize the end column" })) z.setAttribute(k, v);
+  let kept: Place | null = null;
+  const set = (c: Place | null) => {
+    if (c) s.d.style.setProperty("--mqe", `${c.w}px`);
+    else s.d.style.removeProperty("--mqe");
+    z.setAttribute("aria-valuenow", String(Math.round(end.getBoundingClientRect().width)));
+  };
+  const now = (): Framed => ({ b: s.b, at: { x: 0, y: 0, w: Math.round(end.getBoundingClientRect().width), h: 0 }, vw: innerWidth, vh: innerHeight });
+  steered(z, { rules, grab: "column", now, reach: (dx, dy) => ({ dx, dy }), show: (c) => set(c ?? kept), send: (c) => ((kept = c), set(c), true), keys: z, mark: s.d });
+  return z;
 }
 
 function drive(s: Live, el: HTMLElement | null, grab: ModalGrab, keys: HTMLElement | null) {
@@ -187,42 +257,41 @@ const away = (s: Live) => (e: KeyboardEvent) => {
 function first(s: Live): HTMLElement | null {
   if (s.v === "alert") return (s.b.destructive ? part(s, "mdc") : null) ?? part(s, "mdo");
   if (s.v === "tool") return part(s, "mdt");
-  return part(s, "mdb")?.querySelector<HTMLElement>("input, select, textarea") ?? part(s, "mdo") ?? part(s, "mdt");
+  return part(s, "mdb")?.querySelector<HTMLElement>("input, select, textarea") ?? part(s, "mdo") ?? (moves(s.b) ? part(s, "mdt") : part(s, "mdx"));
 }
 
 /// Brings a drawn modal to life once it is on the page: opens it, keeps and clamps its place, drives its drags, folds a tool window to a pill, traps focus; returns what stops it.
 export function framed(d: HTMLDialogElement, b: Modal, o: { done: Done; store?: Kept | undefined }): () => void {
   const store = o.store ?? local;
   const v = variant(b);
-  const key = v !== "alert" && b.id ? `b:modal:${b.id}` : null;
+  const key = moves(b) && b.id ? `b:modal:${b.id}` : null;
   const kept = read(store, key);
+  const start = v === "tool" ? opening(b, innerWidth, innerHeight) : { x: 0, y: 0, ...TOOL };
   const pill = Object.assign(document.createElement("button"), { type: "button" });
   pill.setAttribute("aria-label", `restore ${b.title}`);
   pill.append(Object.assign(document.createElement("span"), { textContent: `▣ ${b.title}` }));
-  const place = { x: kept?.x ?? 0, y: kept?.y ?? 0, w: kept?.w ?? TOOL.w, h: kept?.h ?? TOOL.h };
+  const place = kept ? { x: kept.x, y: kept.y, w: kept.w, h: kept.h } : start;
   const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  const s: Live = { d, b, v, store, key, place, min: v === "tool" && kept?.min === true, on: true, opener, pill, stop: () => {} };
+  const s: Live = { d, b, v, store, key, place, min: v === "tool" && kept?.min === true, on: true, opener, pill, tab: null, stop: () => {} };
   const resize = () => fit(s);
   const f6 = away(s);
   s.stop = () => {
     s.on = false;
     removeEventListener("resize", resize);
     document.removeEventListener("keydown", f6);
+    s.tab?.remove();
   };
   wire(s, o.done);
   keys(s);
   addEventListener("resize", resize);
   if (v === "tool") document.addEventListener("keydown", f6);
   d.dataset["live"] = "";
-  if (!d.open) {
-    try {
-      if (v === "tool") d.show();
-      else d.showModal();
-    } catch {
-      d.setAttribute("open", "");
-    }
-  }
-  fit(s);
+  if (v === "side" && b.size?.w) d.style.setProperty("--dw", `${b.size.w}px`);
+  if (v === "full") folds(s);
+  s.tab = tabbed(s);
+  const k = opened(s);
+  if (s.tab && !(k && store.get(k))) return (shut(s, s.tab, false), s.stop);
+  show(s);
   if (s.min) fold(s, true);
   else first(s)?.focus();
   return s.stop;

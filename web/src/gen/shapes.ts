@@ -5221,6 +5221,15 @@ export const defs: Record<string, Shape> = {
   "Modal": {
     "additionalProperties": true,
     "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -5271,16 +5280,62 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "ok": {
         "type": [
           "string",
           "null"
         ]
       },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalPhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "size": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalSize"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tab": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalTab"
           },
           {
             "type": "null"
@@ -5307,13 +5362,105 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "ModalEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "full",
+          "sheet"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalSize": {
+    "properties": {
+      "at": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalEdge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "h": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tall": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "w": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ModalTab": {
+    "properties": {
+      "flag": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "ModalVariant": {
     "anyOf": [
       {
         "enum": [
           "dialog",
           "alert",
-          "tool"
+          "tool",
+          "side",
+          "full"
         ],
         "type": "string"
       },

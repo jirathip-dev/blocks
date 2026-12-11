@@ -831,6 +831,7 @@ export type Message = {
     time?: string | null;
 };
 export type Modal = {
+    actions?: Act[] | null;
     blocks: Block[];
     cancel?: string | null;
     destructive?: boolean | null;
@@ -838,12 +839,30 @@ export type Modal = {
     id?: string | null;
     locale?: Locale | null;
     message?: string | null;
+    meta?: string | null;
     ok?: string | null;
+    phone?: ModalPhone | null;
     show?: Expr | null;
+    size?: ModalSize | null;
+    status?: Label | null;
+    tab?: ModalTab | null;
     title: string;
     variant?: ModalVariant | null;
 };
-export type ModalVariant = "dialog" | "alert" | "tool";
+export type ModalEdge = "start" | "end";
+export type ModalPhone = "full" | "sheet";
+export type ModalSize = {
+    at?: ModalEdge | null;
+    h?: number | null;
+    tall?: boolean | null;
+    w?: number | null;
+};
+export type ModalTab = {
+    flag?: string | null;
+    label: string;
+    tone?: Tone | null;
+};
+export type ModalVariant = "dialog" | "alert" | "tool" | "side" | "full";
 export type More = string | Page;
 export type Named = {
     chart: ChartKind;

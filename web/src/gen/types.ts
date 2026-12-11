@@ -240,9 +240,17 @@ export type Media = { alt: string; caption?: string | null; draw?: Gesture | nul
 
 export type Message = { activity?: Activity | null; avatar?: string | null; blocks?: Block[] | null; files?: Attachment[] | null; id?: string | null; name: string; role: Role; show?: Expr | null; time?: string | null };
 
-export type Modal = { blocks: Block[]; cancel?: string | null; destructive?: boolean | null; done?: Submit | null; id?: string | null; locale?: Locale | null; message?: string | null; ok?: string | null; show?: Expr | null; title: string; variant?: ModalVariant | null };
+export type Modal = { actions?: Act[] | null; blocks: Block[]; cancel?: string | null; destructive?: boolean | null; done?: Submit | null; id?: string | null; locale?: Locale | null; message?: string | null; meta?: string | null; ok?: string | null; phone?: ModalPhone | null; show?: Expr | null; size?: ModalSize | null; status?: Label | null; tab?: ModalTab | null; title: string; variant?: ModalVariant | null };
 
-export type ModalVariant = "dialog" | "alert" | "tool";
+export type ModalEdge = "start" | "end";
+
+export type ModalPhone = "full" | "sheet";
+
+export type ModalSize = { at?: ModalEdge | null; h?: number | null; tall?: boolean | null; w?: number | null };
+
+export type ModalTab = { flag?: string | null; label: string; tone?: Tone | null };
+
+export type ModalVariant = "dialog" | "alert" | "tool" | "side" | "full";
 
 export type More = string | Page;
 

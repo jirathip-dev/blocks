@@ -1,0 +1,45 @@
+{
+  "type": "modal",
+  "id": "workers",
+  "title": "Workers & rates",
+  "variant": "side",
+  "cancel": "close",
+  "done": {
+    "label": "save",
+    "action": "save-crew"
+  },
+  "blocks": [
+    {
+      "type": "section",
+      "id": "crew-list",
+      "header": "Crew",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "crew-rows",
+          "markdown": "Ann, Bo, Cy"
+        }
+      ],
+      "side": true
+    },
+    {
+      "type": "text",
+      "id": "crew-detail",
+      "markdown": "Ann · 42 an hour"
+    }
+  ],
+  "meta": "Job 14 · 3 workers",
+  "actions": [
+    {
+      "label": "Edit crew",
+      "action": "edit-crew"
+    }
+  ],
+  "status": {
+    "text": "2 unsaved",
+    "tone": "warn"
+  },
+  "size": {
+    "w": 720
+  }
+}

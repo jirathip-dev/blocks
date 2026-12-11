@@ -1,0 +1,16 @@
+{
+  "blocks": [],
+  "id": "bill",
+  "phone": "sheet",
+  "size": {
+    "w": 360
+  },
+  "tab": {
+    "flag": "1 overdue",
+    "label": "To bill 3",
+    "tone": "accent"
+  },
+  "title": "To bill",
+  "type": "modal",
+  "variant": "side"
+}

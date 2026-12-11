@@ -18,7 +18,7 @@ internal struct SheetBlock: View {
                     DoneButton(done: done, values: block.blocks.fieldValues.merging(values) { $1 })
                 }
             }
-            BlockStack(blocks: block.blocks, spacing: 14).environment(\.form, $values)
+            ModalColumns(blocks: block.blocks, spacing: 14).environment(\.form, $values)
                 .environment(\.onSurface, true)
         }
     }

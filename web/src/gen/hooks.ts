@@ -4,8 +4,8 @@ export type Hook = { variant: string | null; parts: readonly string[] };
 
 export const hooks: Record<Kind, Hook> = {
     screen: { variant: null, parts: ["title", "badge", "actions"] },
-    modal: { variant: "variant", parts: ["title"] },
-    sheet: { variant: "variant", parts: ["title"] },
+    modal: { variant: "variant", parts: ["title", "actions"] },
+    sheet: { variant: "variant", parts: ["title", "actions"] },
     section: { variant: null, parts: [] },
     list: { variant: null, parts: [] },
     row: { variant: "style", parts: ["title", "subtitle", "badge", "value", "figure", "actions"] },

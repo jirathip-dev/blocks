@@ -5637,8 +5637,17 @@
     },
     "Modal": {
       "additionalProperties": true,
-      "description": "A box over a screen: a dialog dragged by its header, a fixed confirm or alert, or a tool window that resizes and folds to a pill.",
+      "description": "A box over a screen: a dialog dragged by its header, a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: \"sheet\"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed.",
       "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
@@ -5689,16 +5698,62 @@
             "null"
           ]
         },
+        "meta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "ok": {
           "type": [
             "string",
             "null"
           ]
         },
+        "phone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalPhone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "show": {
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalSize"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tab": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalTab"
             },
             {
               "type": "null"
@@ -5725,13 +5780,109 @@
       ],
       "type": "object"
     },
+    "ModalEdge": {
+      "anyOf": [
+        {
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ModalPhone": {
+      "anyOf": [
+        {
+          "enum": [
+            "full",
+            "sheet"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ModalSize": {
+      "description": "How big a modal opens: `w` and `h` px (`tall` the viewport's height), a tool window at its `at` edge; the person's own move or resize wins.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalEdge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "h": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tall": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "w": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ModalTab": {
+      "description": "An edge tab that opens a closed modal: a toned strip at the screen's trailing edge, a pill at the bottom centre on a phone; `flag` is a chip beside its label.",
+      "properties": {
+        "flag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
     "ModalVariant": {
       "anyOf": [
         {
           "enum": [
             "dialog",
             "alert",
-            "tool"
+            "tool",
+            "side",
+            "full"
           ],
           "type": "string"
         },

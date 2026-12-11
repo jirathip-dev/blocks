@@ -1,6 +1,6 @@
 # `modal`
 
-A box over a screen: a dialog dragged by its header, a fixed confirm or alert, or a tool window that resizes and folds to a pill.
+A box over a screen: a dialog dragged by its header, a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: "sheet"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed.
 
 The Rust type `Modal`; in TS, `modal(fields: Modal)` from `web/src/gen/builders.ts`.
 
@@ -8,6 +8,7 @@ The Rust type `Modal`; in TS, `modal(fields: Modal)` from `web/src/gen/builders.
 
 | field | type | |
 |---|---|---|
+| `actions` | `Act[]` | optional |
 | `blocks` | `Block[]` | required |
 | `cancel` | `string` | optional |
 | `destructive` | `boolean` | optional |
@@ -15,8 +16,13 @@ The Rust type `Modal`; in TS, `modal(fields: Modal)` from `web/src/gen/builders.
 | `id` | `string` | optional |
 | `locale` | `Locale` | optional |
 | `message` | `string` | optional |
+| `meta` | `string` | optional |
 | `ok` | `string` | optional |
+| `phone` | `ModalPhone` | optional |
 | `show` | `Expr` | optional |
+| `size` | `ModalSize` | optional |
+| `status` | `Label` | optional |
+| `tab` | `ModalTab` | optional |
 | `title` | `string` | required |
 | `variant` | `ModalVariant` | optional |
 

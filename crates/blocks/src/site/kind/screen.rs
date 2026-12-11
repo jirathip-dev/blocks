@@ -68,14 +68,18 @@ fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value]) {
         }
     }
     if let Some(st) = b.get("status").filter(|s| s.is_object()) {
-        let cls = get(st, "tone").map_or_else(|| "sbl".to_owned(), |t| format!("sbl {t}"));
-        w.open("span", &cls, &[]);
-        w.el("i", "sbd", "");
-        match st.get("text") {
-            Some(Value::String(t)) => w.text(t),
-            t => ticked(w, "span", "", t),
-        }
-        w.close("span");
+        status(w, st);
     }
     w.close("p");
+}
+
+pub(super) fn status(w: &mut W<'_>, st: &Value) {
+    let cls = get(st, "tone").map_or_else(|| "sbl".to_owned(), |t| format!("sbl {t}"));
+    w.open("span", &cls, &[]);
+    w.el("i", "sbd", "");
+    match st.get("text") {
+        Some(Value::String(t)) => w.text(t),
+        t => ticked(w, "span", "", t),
+    }
+    w.close("span");
 }
