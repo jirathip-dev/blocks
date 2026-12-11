@@ -21,6 +21,7 @@ mod shelf;
 mod site;
 mod site_chart;
 mod site_config;
+mod site_drawer;
 mod site_editor;
 mod site_haptic;
 mod site_island;

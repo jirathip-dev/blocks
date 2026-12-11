@@ -892,6 +892,7 @@ export type Nav = {
     groups: NavGroup[];
     id?: string | null;
     label: string;
+    phone?: NavPhone | null;
     pinned?: boolean | null;
     show?: Expr | null;
     variant?: NavVariant | null;
@@ -922,6 +923,7 @@ export type NavLink = {
     image?: string | null;
     label: string;
 };
+export type NavPhone = "tabs" | "drawer";
 export type NavVariant = "side" | "bar";
 export type Node = {
     coat?: string | null;
@@ -1346,12 +1348,13 @@ export type Section = {
     blocks: Block[];
     column?: SectionColumn | null;
     columns?: boolean | null;
+    drawer?: string | null;
     fold?: SectionFold | null;
     footer?: string | null;
     header?: string | null;
     id?: string | null;
     show?: Expr | null;
-    side?: boolean | null;
+    side?: SectionSide | null;
     stretch?: Gesture | null;
 };
 export type SectionColumn = {
@@ -1360,9 +1363,11 @@ export type SectionColumn = {
     min?: number | null;
     width?: number | null;
 };
+export type SectionEdge = "end" | "start";
 export type SectionFold = {
     open: boolean;
 };
+export type SectionSide = boolean | SectionEdge;
 export type Seen = {
     at: string;
     detail: string;

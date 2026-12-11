@@ -343,16 +343,24 @@ var named2 = (b, t) => String(names.map((k) => b[k]).find((v) => typeof v === "s
 var isLit = (v) => v === null || ["boolean", "number", "string"].includes(typeof v);
 var isExpr = (v) => v !== void 0 && !Array.isArray(v);
 var str = (b, k) => typeof b[k] === "string" && b[k] !== "" ? String(b[k]) : null;
-var aside = (x) => x["type"] === "section" && x["side"] === true;
+var edge = (x) => x["type"] !== "section" ? null : x["side"] === true || x["side"] === "end" ? "end" : x["side"] === "start" ? "start" : null;
 function columns(b) {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
-  const side = all.filter(aside);
-  const rest = all.filter((x) => !aside(x));
-  const rail = (x) => x["type"] === "sidebar";
+  const rest = all.filter((x) => !edge(x));
+  const rail = (x) => x["type"] === "sidebar" || x["type"] === "nav" && x["variant"] !== "bar";
   const main = rest.filter((x) => !rail(x));
-  return side.length && main.length ? [rest.filter(rail), main, side] : null;
+  const [start2, end] = ["start", "end"].map((e) => all.filter((x) => edge(x) === e));
+  return (start2?.length || end?.length) && main.length ? [rest.filter(rail), start2 ?? [], main, end ?? []] : null;
 }
+function sideColumn(bs, start2, screen2) {
+  const shut = (x) => isBlk(x["fold"]) && x["fold"]["open"] === false;
+  const rail = bs.length > 0 && bs.every(shut);
+  const cls = ["scr-side", ...start2 ? ["start"] : [], ...rail ? ["rail"] : []].join(" ");
+  const drawer = bs.map((x) => str(x, "drawer")).find((d) => d !== null) ?? null;
+  return { cls, id: `scr-${screen2}-${start2 ? "start" : "end"}`, drawer, label: bs.map((x) => String(x["header"] ?? "")).join(", ") };
+}
+var navDrawer = (b) => (b["type"] === "nav" || b["type"] === "sidebar") && b["variant"] !== "bar" && b["phone"] === "drawer";
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn2 === "hidden") return [];
@@ -6676,6 +6684,16 @@ var defs = {
       "label": {
         "type": "string"
       },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavPhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "pinned": {
         "type": [
           "boolean",
@@ -6853,6 +6871,20 @@ var defs = {
       "href"
     ],
     "type": "object"
+  },
+  "NavPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "tabs",
+          "drawer"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "NavVariant": {
     "anyOf": [
@@ -8947,6 +8979,12 @@ var defs = {
           "null"
         ]
       },
+      "drawer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {
@@ -8986,9 +9024,13 @@ var defs = {
         ]
       },
       "side": {
-        "type": [
-          "boolean",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionSide"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "stretch": {
@@ -9040,6 +9082,20 @@ var defs = {
     },
     "type": "object"
   },
+  "SectionEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "end",
+          "start"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "SectionFold": {
     "properties": {
       "open": {
@@ -9050,6 +9106,16 @@ var defs = {
       "open"
     ],
     "type": "object"
+  },
+  "SectionSide": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/SectionEdge"
+      }
+    ]
   },
   "Series": {
     "properties": {
@@ -12055,6 +12121,7 @@ export {
   named2 as named,
   names,
   nav,
+  navDrawer,
   nonce,
   pages,
   pick,
@@ -12088,6 +12155,7 @@ export {
   settledGlyph,
   share,
   sheet,
+  sideColumn,
   sideCount,
   sideIcon,
   sideSheet,

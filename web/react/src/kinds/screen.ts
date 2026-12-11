@@ -1,15 +1,14 @@
 import { useContext } from "react";
-import { type Act, type Block, columns, haptic, type Screen } from "../../../src/core/index.ts";
-import { Cx } from "../act.ts";
+import { type Act, type Block, columns, haptic, type Nav, navDrawer, type Screen, sideColumn } from "../../../src/core/index.ts";
+import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
-import { menu } from "../menu.ts";
+import { asDrawer, drawerOpener, menu } from "../menu.ts";
 
 const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type === "composer";
 
-export function screen({ b, hooks }: V<Screen>) {
-  const cx = useContext(Cx);
+function top(b: Screen, cx: Ctx) {
   const go = (m: Act) => () => (m.tap ? (haptic(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic }));
   const button = (a: Act, cls: string, part = "") => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a), part);
   const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { part: "as-button-label" }) : button(a, "b-screen__actions", "as-button-label")));
@@ -19,26 +18,24 @@ export function screen({ b, hooks }: V<Screen>) {
   const aside = b.aside ? h("span", "sba", null, b.aside) : null;
   const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked(b.status.text, cx)) : null;
   const title = h("span", "tw b-screen__title as-screen-label", null, b.title ?? "");
-  const head = b.title || back || acts.length ? h("p", "tabh", null, back, mark, ...trail, title, aside, ...acts, status) : null;
+  const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
+  const ham = nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
+  return b.title || back || acts.length || nav ? h("p", "tabh", null, ham, back, mark, ...trail, title, aside, ...acts, status) : null;
+}
+
+export function screen({ b, hooks }: V<Screen>) {
+  const head = top(b, useContext(Cx));
   const attrs = { ...hooks, "data-id": String(b.id) };
   const bs = b.blocks ?? [];
   const split = columns(b);
   const cls = b.narrow ? "scr narrow" : "scr";
-  if (split)
-    return h(
-      "div",
-      `${cls} split`,
-      attrs,
-      head,
-      ...kids(split[0]),
-      h(
-        "div",
-        "scr-cols",
-        null,
-        h("div", "scr-main", { "data-kids": "" }, ...kids(split[1])),
-        h("aside", "scr-side", { "aria-label": split[2].map((x) => String(x["header"] ?? "")).join(", ") }, ...kids(split[2])),
-      ),
-    );
+  if (split) {
+    const at = String(b.id ?? "screen");
+    const cols = ([[split[1], true], [split[3], false]] as const).map(([bs, start]) => (bs.length ? { bs, k: sideColumn(bs, start, at) } : null));
+    const open = cols.map((c) => (c && c.k.drawer !== null ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null));
+    const side = cols.map((c) => (c ? h("aside", c.k.cls, { "aria-label": c.k.label, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids(c.bs)) : null));
+    return h("div", `${cls} split`, attrs, head, ...kids(split[0]), h("div", "scr-cols", null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, ...kids(split[2])), side[1]));
+  }
   if (!b.focus) return h("div", cls, attrs, head, ...kids(bs));
   const kept = bs.filter(stays);
   const at = kept.findIndex((x) => x.type === "composer");

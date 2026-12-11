@@ -3917,6 +3917,79 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/nav-drawer.json",
+    "screen": {
+      "brand": {
+        "href": "#home",
+        "icon": "◈",
+        "label": "Workspace"
+      },
+      "empty": "No pages yet",
+      "footer": [
+        {
+          "href": "#settings",
+          "icon": "⚙",
+          "label": "Settings"
+        }
+      ],
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+              "label": "Home"
+            },
+            {
+              "badge": {
+                "count": 12
+              },
+              "current": true,
+              "href": "#inbox",
+              "icon": "✉",
+              "label": "Inbox"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "children": [
+                {
+                  "href": "#spring",
+                  "label": "Spring launch"
+                },
+                {
+                  "href": "#archive",
+                  "label": "Archive"
+                }
+              ],
+              "icon": "◆",
+              "label": "Projects",
+              "open": true
+            },
+            {
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              },
+              "href": "#alerts",
+              "icon": "⚑",
+              "label": "Alerts"
+            }
+          ],
+          "title": "Work"
+        }
+      ],
+      "id": "drawer",
+      "label": "main",
+      "phone": "drawer",
+      "type": "nav"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/nav.json",
     "screen": {
       "brand": {
@@ -6109,6 +6182,286 @@
         "archivable": false
       },
       "title": "Packs",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-projects-rail.json",
+    "screen": {
+      "blocks": [
+        {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "pf-nav",
+          "label": "main",
+          "phone": "drawer",
+          "type": "nav"
+        },
+        {
+          "blocks": [
+            {
+              "id": "pf-list",
+              "rows": [
+                {
+                  "button": {
+                    "action": "open",
+                    "label": "Open"
+                  },
+                  "id": "pf-1",
+                  "title": "Harbour Road resurfacing, phase two",
+                  "type": "row",
+                  "value": "12 May"
+                },
+                {
+                  "button": {
+                    "action": "open",
+                    "label": "Open"
+                  },
+                  "id": "pf-2",
+                  "title": "Dock Street lighting",
+                  "type": "row",
+                  "value": "3 Jun"
+                },
+                {
+                  "button": {
+                    "action": "open",
+                    "label": "Open"
+                  },
+                  "id": "pf-3",
+                  "title": "Depot roof",
+                  "type": "row",
+                  "value": "28 Jun"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "drawer": "☰ 3 projects",
+          "fold": {
+            "open": false
+          },
+          "header": "Projects",
+          "id": "pf-projects",
+          "side": "start",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "pf-note",
+              "markdown": "Costs for **Harbour Road resurfacing, phase two**.",
+              "type": "text"
+            }
+          ],
+          "header": "Costing",
+          "id": "pf-main",
+          "type": "section"
+        }
+      ],
+      "id": "projects-rail",
+      "title": "Service costing",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-projects.json",
+    "screen": {
+      "blocks": [
+        {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "pr-nav",
+          "label": "main",
+          "phone": "drawer",
+          "type": "nav"
+        },
+        {
+          "blocks": [
+            {
+              "id": "pr-list",
+              "rows": [
+                {
+                  "button": {
+                    "action": "open",
+                    "label": "Open"
+                  },
+                  "id": "pr-1",
+                  "title": "Harbour Road resurfacing, phase two",
+                  "type": "row",
+                  "value": "12 May"
+                },
+                {
+                  "button": {
+                    "action": "open",
+                    "label": "Open"
+                  },
+                  "id": "pr-2",
+                  "title": "Dock Street lighting",
+                  "type": "row",
+                  "value": "3 Jun"
+                },
+                {
+                  "button": {
+                    "action": "open",
+                    "label": "Open"
+                  },
+                  "id": "pr-3",
+                  "title": "Depot roof",
+                  "type": "row",
+                  "value": "28 Jun"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "drawer": "☰ 3 projects",
+          "fold": {
+            "open": true
+          },
+          "header": "Projects",
+          "id": "pr-projects",
+          "side": "start",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "pr-note",
+              "markdown": "Costs for **Harbour Road resurfacing, phase two**.",
+              "type": "text"
+            }
+          ],
+          "header": "Costing",
+          "id": "pr-main",
+          "type": "section"
+        }
+      ],
+      "id": "projects",
+      "title": "Service costing",
       "type": "screen"
     }
   },
@@ -8783,15 +9136,15 @@
       {
         "at": [
           "/blocks/0/blocks/0",
-          "/blocks/5/blocks/1"
+          "/blocks/7/blocks/1"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/5/blocks/2",
-          "/blocks/52"
+          "/blocks/7/blocks/2",
+          "/blocks/54"
         ],
         "fault": "twice",
         "id": "say"
@@ -8799,16 +9152,16 @@
       {
         "action": "say",
         "at": [
-          "/blocks/5/blocks/2",
-          "/blocks/52"
+          "/blocks/7/blocks/2",
+          "/blocks/54"
         ],
         "block": "say",
         "fault": "act-twice"
       },
       {
         "at": [
-          "/blocks/6",
-          "/blocks/63"
+          "/blocks/8",
+          "/blocks/65"
         ],
         "fault": "twice",
         "id": "bar"
@@ -8816,7 +9169,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/64"
+          "/blocks/67"
         ],
         "fault": "twice",
         "id": "side"
@@ -8824,7 +9177,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/71"
+          "/blocks/74"
         ],
         "fault": "twice",
         "id": "lines"
@@ -9217,6 +9570,306 @@
           },
           "id": "rail",
           "title": "Run 15 · Dock St",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "brand": {
+                "href": "#home",
+                "icon": "◈",
+                "label": "Workspace"
+              },
+              "empty": "No pages yet",
+              "fallback": {
+                "title": "main"
+              },
+              "footer": [
+                {
+                  "href": "#settings",
+                  "icon": "⚙",
+                  "label": "Settings"
+                }
+              ],
+              "groups": [
+                {
+                  "links": [
+                    {
+                      "href": "#home",
+                      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                      "label": "Home"
+                    },
+                    {
+                      "badge": {
+                        "count": 12
+                      },
+                      "current": true,
+                      "href": "#inbox",
+                      "icon": "✉",
+                      "label": "Inbox"
+                    }
+                  ]
+                },
+                {
+                  "links": [
+                    {
+                      "children": [
+                        {
+                          "href": "#spring",
+                          "label": "Spring launch"
+                        },
+                        {
+                          "href": "#archive",
+                          "label": "Archive"
+                        }
+                      ],
+                      "icon": "◆",
+                      "label": "Projects",
+                      "open": true
+                    },
+                    {
+                      "badge": {
+                        "count": 3,
+                        "tone": "bad"
+                      },
+                      "href": "#alerts",
+                      "icon": "⚑",
+                      "label": "Alerts"
+                    }
+                  ],
+                  "title": "Work"
+                }
+              ],
+              "id": "pr-nav",
+              "label": "main",
+              "phone": "drawer",
+              "type": "nav"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "pr-list",
+                  "rows": [
+                    {
+                      "button": {
+                        "action": "open",
+                        "label": "Open"
+                      },
+                      "id": "pr-1",
+                      "title": "Harbour Road resurfacing, phase two",
+                      "type": "row",
+                      "value": "12 May"
+                    },
+                    {
+                      "button": {
+                        "action": "open",
+                        "label": "Open"
+                      },
+                      "id": "pr-2",
+                      "title": "Dock Street lighting",
+                      "type": "row",
+                      "value": "3 Jun"
+                    },
+                    {
+                      "button": {
+                        "action": "open",
+                        "label": "Open"
+                      },
+                      "id": "pr-3",
+                      "title": "Depot roof",
+                      "type": "row",
+                      "value": "28 Jun"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "drawer": "☰ 3 projects",
+              "fallback": {
+                "title": "Projects"
+              },
+              "fold": {
+                "open": true
+              },
+              "header": "Projects",
+              "id": "pr-projects",
+              "side": "start",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "pr-note",
+                  "markdown": "Costs for **Harbour Road resurfacing, phase two**.",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Costing"
+              },
+              "header": "Costing",
+              "id": "pr-main",
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "Service costing"
+          },
+          "id": "projects",
+          "title": "Service costing",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "brand": {
+                "href": "#home",
+                "icon": "◈",
+                "label": "Workspace"
+              },
+              "empty": "No pages yet",
+              "fallback": {
+                "title": "main"
+              },
+              "footer": [
+                {
+                  "href": "#settings",
+                  "icon": "⚙",
+                  "label": "Settings"
+                }
+              ],
+              "groups": [
+                {
+                  "links": [
+                    {
+                      "href": "#home",
+                      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                      "label": "Home"
+                    },
+                    {
+                      "badge": {
+                        "count": 12
+                      },
+                      "current": true,
+                      "href": "#inbox",
+                      "icon": "✉",
+                      "label": "Inbox"
+                    }
+                  ]
+                },
+                {
+                  "links": [
+                    {
+                      "children": [
+                        {
+                          "href": "#spring",
+                          "label": "Spring launch"
+                        },
+                        {
+                          "href": "#archive",
+                          "label": "Archive"
+                        }
+                      ],
+                      "icon": "◆",
+                      "label": "Projects",
+                      "open": true
+                    },
+                    {
+                      "badge": {
+                        "count": 3,
+                        "tone": "bad"
+                      },
+                      "href": "#alerts",
+                      "icon": "⚑",
+                      "label": "Alerts"
+                    }
+                  ],
+                  "title": "Work"
+                }
+              ],
+              "id": "pf-nav",
+              "label": "main",
+              "phone": "drawer",
+              "type": "nav"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "pf-list",
+                  "rows": [
+                    {
+                      "button": {
+                        "action": "open",
+                        "label": "Open"
+                      },
+                      "id": "pf-1",
+                      "title": "Harbour Road resurfacing, phase two",
+                      "type": "row",
+                      "value": "12 May"
+                    },
+                    {
+                      "button": {
+                        "action": "open",
+                        "label": "Open"
+                      },
+                      "id": "pf-2",
+                      "title": "Dock Street lighting",
+                      "type": "row",
+                      "value": "3 Jun"
+                    },
+                    {
+                      "button": {
+                        "action": "open",
+                        "label": "Open"
+                      },
+                      "id": "pf-3",
+                      "title": "Depot roof",
+                      "type": "row",
+                      "value": "28 Jun"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "drawer": "☰ 3 projects",
+              "fallback": {
+                "title": "Projects"
+              },
+              "fold": {
+                "open": false
+              },
+              "header": "Projects",
+              "id": "pf-projects",
+              "side": "start",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "pf-note",
+                  "markdown": "Costs for **Harbour Road resurfacing, phase two**.",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Costing"
+              },
+              "header": "Costing",
+              "id": "pf-main",
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "Service costing"
+          },
+          "id": "projects-rail",
+          "title": "Service costing",
           "type": "screen"
         },
         {
@@ -11479,6 +12132,77 @@
           "label": "site",
           "type": "nav",
           "variant": "bar"
+        },
+        {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "fallback": {
+            "title": "main"
+          },
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "drawer",
+          "label": "main",
+          "phone": "drawer",
+          "type": "nav"
         },
         {
           "brand": {

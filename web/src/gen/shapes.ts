@@ -5655,6 +5655,16 @@ export const defs: Record<string, Shape> = {
       "label": {
         "type": "string"
       },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavPhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "pinned": {
         "type": [
           "boolean",
@@ -5832,6 +5842,20 @@ export const defs: Record<string, Shape> = {
       "href"
     ],
     "type": "object"
+  },
+  "NavPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "tabs",
+          "drawer"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "NavVariant": {
     "anyOf": [
@@ -7926,6 +7950,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "drawer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {
@@ -7965,9 +7995,13 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "side": {
-        "type": [
-          "boolean",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionSide"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "stretch": {
@@ -8019,6 +8053,20 @@ export const defs: Record<string, Shape> = {
     },
     "type": "object"
   },
+  "SectionEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "end",
+          "start"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "SectionFold": {
     "properties": {
       "open": {
@@ -8029,6 +8077,16 @@ export const defs: Record<string, Shape> = {
       "open"
     ],
     "type": "object"
+  },
+  "SectionSide": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/SectionEdge"
+      }
+    ]
   },
   "Series": {
     "properties": {

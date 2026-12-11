@@ -1,16 +1,18 @@
-import { columns } from "../../core/tree.ts";
-import type { Act, Screen } from "../../gen/types.ts";
+import { type Blk, columns, navDrawer, sideColumn } from "../../core/tree.ts";
+import type { Act, Block, Nav, Screen } from "../../gen/types.ts";
 import { haptic, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
-import { menu } from "../menu.ts";
+import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { ticked } from "../text.ts";
 
-export function screen(b: Screen, c: Ctx): HTMLElement {
-  const s = el("div", "scr");
-  s.dataset["id"] = String(b.id);
-  if (b.narrow) s.classList.add("narrow");
+function navOpener(b: Screen): HTMLElement | null {
+  const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
+  return nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
+}
+
+function bar(b: Screen, c: Ctx): HTMLElement[] {
   const title = el("span", "tw b-screen__title as-screen-label");
   title.append(c.theme.word(`tab-${b.id}`, b.title ?? ""));
   const head = el("p", "tabh");
@@ -19,6 +21,8 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
     x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
     return offable(x, a);
   };
+  const ham = navOpener(b);
+  if (ham) head.append(ham);
   if (b.back) head.append(button({ label: `‹ ${b.back}`, action: "back" }, "b-back"));
   if (b.mark) head.append(h("span", "sbm", b.mark));
   for (const t of b.trail ?? []) {
@@ -30,23 +34,43 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   if (b.aside) head.append(h("span", "sba", b.aside));
   for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { part: "as-button-label" }) : [labelled(button(a, "b-screen__actions"))]));
   if (b.status) head.append(h("span", `sbl ${b.status.tone ?? ""}`.trim(), el("i", "sbd"), ticked(b.status.text)));
-  const bar = b.title || b.back || b.actions?.length ? [head] : [];
+  return b.title || b.back || b.actions?.length || ham ? [head] : [];
+}
+
+function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx): HTMLElement {
+  const main = el("div", "scr-main");
+  main.dataset["kids"] = "";
+  main.append(...kids(mains, c));
+  const opens: HTMLElement[] = [];
+  const side = (bs: Blk[], at: boolean): HTMLElement[] => {
+    if (!bs.length) return [];
+    const k = sideColumn(bs, at, String(b.id ?? "screen"));
+    const col = el("aside", k.cls);
+    col.setAttribute("aria-label", k.label);
+    col.append(...kids(bs, c));
+    if (k.drawer === null) return [col];
+    opens.push(drawerOpener("scr-open", k.id, null, k.drawer));
+    return [asDrawer(col, k.id)];
+  };
+  const box = el("div", "scr-cols");
+  const [left, right] = [side(start, true), side(end, false)];
+  box.append(...opens, ...left, main, ...right);
+  return box;
+}
+
+export function screen(b: Screen, c: Ctx): HTMLElement {
+  const s = el("div", "scr");
+  s.dataset["id"] = String(b.id);
+  if (b.narrow) s.classList.add("narrow");
+  const head = bar(b, c);
   const split = columns(b);
   if (split) {
-    const [rails, mains, side] = split;
-    const main = el("div", "scr-main");
-    main.dataset["kids"] = "";
-    main.append(...kids(mains, c));
-    const col = el("aside", "scr-side");
-    col.setAttribute("aria-label", side.map((x) => String(x["header"] ?? "")).join(", "));
-    col.append(...kids(side, c));
-    const cols = el("div", "scr-cols");
-    cols.append(main, col);
+    const [rails, start, mains, end] = split;
     s.classList.add("split");
-    s.append(...bar, ...kids(rails, c), cols);
+    s.append(...head, ...kids(rails, c), cols(b, [start, mains, end], c));
     return s;
   }
-  s.append(...bar, ...kids(b.blocks, c));
+  s.append(...head, ...kids(b.blocks, c));
   if (b.focus) {
     const m = el("div", "msgs");
     m.append(...Array.from(s.children).filter((e) => !e.matches(".row.sticky, .cmp")));

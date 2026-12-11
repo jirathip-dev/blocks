@@ -6,6 +6,7 @@ import { kids } from "../block.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
 import { svgIcon } from "../icon.ts";
+import { asDrawer } from "../menu.ts";
 
 const shelf = (): Storage | null => {
   try {
@@ -95,16 +96,17 @@ export function sidebar({ b, hooks }: V<Nav>) {
         ]
       : [],
   );
+  const phone = b.phone === "drawer";
   const foot = b.footer?.length ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l) => h("li", "", null, link(l, false))))) : null;
   return h(
     "div",
     "sd",
-    { ...hooks, ref },
-    h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "•••"))) : null),
+    { ...hooks, ref, "data-phone": phone ? "drawer" : undefined },
+    phone ? null : h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "•••"))) : null),
     h(
       "div",
       "sdp",
-      { id },
+      { id, ...asDrawer(phone) },
       h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button("sdpin", "pin sidebar", "pin", "unpin")),
       h("div", "sdg", null, ...(groups.length ? groups : [h("p", "empty", null, b.empty ?? "No pages yet")])),
       foot,

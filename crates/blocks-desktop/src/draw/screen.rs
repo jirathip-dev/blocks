@@ -1,4 +1,4 @@
-use blocks::{Block, Screen};
+use blocks::{Block, Screen, SectionEdge, SectionSide};
 use egui::{Align, Layout, RichText, Ui};
 
 use crate::bidi;
@@ -40,32 +40,51 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
             });
         }
     }
-    let aside = |x: &&Block| matches!(x, Block::Section(s) if s.side == Some(true));
-    let (side, main): (Vec<&Block>, Vec<&Block>) = all.iter().partition(aside);
-    if b.focus == Some(true) || side.is_empty() || main.is_empty() {
+    columns(b, all, ui, cx);
+}
+
+fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+    let edge = |x: &Block| match x {
+        Block::Section(s) => match s.side {
+            Some(SectionSide::Flag(true) | SectionSide::Edge(SectionEdge::End)) => Some(false),
+            Some(SectionSide::Edge(SectionEdge::Start)) => Some(true),
+            _ => None,
+        },
+        _ => None,
+    };
+    let pick = |at: Option<bool>| all.iter().filter(|x| edge(x) == at).cloned().collect::<Vec<Block>>();
+    let (start, rest, end) = (pick(Some(true)), pick(None), pick(Some(false)));
+    let rail = |x: &Block| match x {
+        Block::Sidebar(_) => true,
+        Block::Nav(n) => !n.bar(),
+        _ => false,
+    };
+    let (rails, main): (Vec<Block>, Vec<Block>) = rest.into_iter().partition(rail);
+    if b.focus == Some(true) || (start.is_empty() && end.is_empty()) || main.is_empty() {
         return cx.blocks(ui, all);
     }
-    let main_owned: Vec<Block> = main.into_iter().cloned().collect();
-    let side_owned: Vec<Block> = side.into_iter().cloned().collect();
+    cx.blocks(ui, &rails);
     let avail = ui.available_width();
     if avail >= WIDE {
         let gap = ui.spacing().item_spacing.x * 2.0;
-        let main_w = ((avail - gap) * 0.68).max(240.0).floor();
-        let side_w = (avail - gap - main_w).max(180.0).floor();
+        let sides = [&start, &end].iter().filter(|c| !c.is_empty()).count();
+        let main_w = ((avail - gap) * if sides > 1 { 0.5 } else { 0.68 }).max(240.0).floor();
+        let side_w = ((avail - gap - main_w) / if sides > 1 { 2.0 } else { 1.0 }).max(180.0).floor();
         ui.horizontal_top(|ui| {
-            ui.vertical(|ui| {
-                ui.set_width(main_w);
-                cx.blocks(ui, &main_owned);
-            });
-            ui.add_space(gap);
-            ui.vertical(|ui| {
-                ui.set_width(side_w);
-                cx.blocks(ui, &side_owned);
-            });
+            let cols = [(&start, side_w), (&main, main_w), (&end, side_w)];
+            for (i, (col, w)) in cols.into_iter().filter(|(c, _)| !c.is_empty()).enumerate() {
+                if i > 0 {
+                    ui.add_space(gap);
+                }
+                ui.vertical(|ui| {
+                    ui.set_width(w);
+                    cx.blocks(ui, col);
+                });
+            }
         });
         return;
     }
-    let read: Vec<Block> = main_owned.into_iter().chain(side_owned).collect();
+    let read: Vec<Block> = [start, main, end].concat();
     cx.blocks(ui, &read);
 }
 

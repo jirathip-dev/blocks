@@ -1,0 +1,85 @@
+{
+  "kind": "screen",
+  "id": "projects",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Service costing",
+  "children": [
+    {
+      "kind": "nav",
+      "id": "pr-nav",
+      "variant": null,
+      "drawn": "native",
+      "role": "navigation",
+      "name": "main",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "pr-projects",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Projects",
+      "children": [
+        {
+          "kind": "list",
+          "id": "pr-list",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "pr-list",
+          "children": [
+            {
+              "kind": "row",
+              "id": "pr-1",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Harbour Road resurfacing, phase two",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "pr-2",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Dock Street lighting",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "pr-3",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Depot roof",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "pr-main",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Costing",
+      "children": [
+        {
+          "kind": "text",
+          "id": "pr-note",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "pr-note",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

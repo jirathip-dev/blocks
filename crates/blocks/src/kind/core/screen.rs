@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 
 use crate::expr::{Expr, Lit, State};
 use crate::kind::{
-    Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, Label, List, Locale, Pending, Row, SearchField,
-    Section, Shown, Stat, Submit, Tap, Text, Tone, Toned,
+    Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, Label, List, Locale, NavPhone, Pending, Row,
+    SearchField, Section, SectionEdge, SectionFold, Shown, Stat, Submit, Tap, Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
@@ -46,7 +46,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), taps(), menus(), bar(), crumbs()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -110,6 +110,37 @@ fn rail() -> Block {
         Block::Section(Box::new(Section::new(vec![Block::Stat(Box::new(stops))]).id("rail-trip").header("Trip summary").side(true))),
     ];
     Block::Screen(Box::new(Screen::new().id("rail").title("Run 15 · Dock St").blocks(blocks)))
+}
+
+fn projects(open: bool) -> Block {
+    let open_one = |label: &str| Act {
+        label: label.into(),
+        action: Some("open".into()),
+        ..Act::default()
+    };
+    let row = |id: &str, title: &str, due: &str| {
+        Block::Row(Box::new(Row::new(title).id(id).value(Shown::Text(due.into())).button(open_one("Open"))))
+    };
+    let at = if open { "pr" } else { "pf" };
+    let list = vec![
+        row(&format!("{at}-1"), "Harbour Road resurfacing, phase two", "12 May"),
+        row(&format!("{at}-2"), "Dock Street lighting", "3 Jun"),
+        row(&format!("{at}-3"), "Depot roof", "28 Jun"),
+    ];
+    let side = Section::new(vec![Block::List(Box::new(List::new(list).id(format!("{at}-list"))))])
+        .id(format!("{at}-projects"))
+        .header("Projects")
+        .side(SectionEdge::Start)
+        .fold(SectionFold { open })
+        .drawer("☰ 3 projects");
+    let note = Text::new().id(format!("{at}-note")).markdown("Costs for **Harbour Road resurfacing, phase two**.");
+    let blocks = vec![
+        Block::Nav(Box::new(super::nav::side().id(format!("{at}-nav")).phone(NavPhone::Drawer))),
+        Block::Section(Box::new(side)),
+        Block::Section(Box::new(Section::new(vec![Block::Text(Box::new(note))]).id(format!("{at}-main")).header("Costing"))),
+    ];
+    let id = if open { "projects" } else { "projects-rail" };
+    Block::Screen(Box::new(Screen::new().id(id).title("Service costing").blocks(blocks)))
 }
 
 fn taps() -> Block {

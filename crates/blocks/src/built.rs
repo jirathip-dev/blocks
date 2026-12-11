@@ -247,7 +247,8 @@ impl Walk<'_> {
         let modal = k == "modal" || k == "sheet";
         let own = (modal || (k == "screen" && o.get("focus") != Some(&Value::Bool(true)))) && p.starts_with("blocks/");
         let cols = k == "section" && o.get("columns") == Some(&Value::Bool(true));
-        let why = if section && c.get("side") == Some(&Value::Bool(true)) && !own {
+        let side = c.get("side").is_some_and(|s| s == true || s == "start" || s == "end");
+        let why = if section && side && !own {
             "side is set on a section that is not a non-focus screen's or a modal's own block"
         } else if section && !cols && c.get("column").is_some_and(Value::is_object) {
             "column is set on a section that is not a columns section's own block"

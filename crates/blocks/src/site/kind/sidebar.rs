@@ -124,12 +124,39 @@ fn tab_bar(w: &mut W<'_>, b: &Value, id: &str) {
     w.close("ul");
 }
 
+fn panel(b: &Value) -> String {
+    format!("sd-{}", b.get("id").filter(|v| !v.is_null()).map_or_else(|| "side".into(), |v| shown(Some(v))))
+}
+
+pub(super) fn opener_of(w: &mut W<'_>, blocks: &[Value]) {
+    let Some(b) = blocks.iter().find(|b| drawer(b)) else {
+        return;
+    };
+    let id = panel(b);
+    let name = get(b, "label").unwrap_or("Menu");
+    let at = [("type", "button"), ("popovertarget", id.as_str()), ("aria-label", name), ("aria-haspopup", "dialog")];
+    w.open("button", "sdo", &at);
+    w.text("\u{2630}");
+    w.close("button");
+}
+
+pub(super) fn drawer(b: &Value) -> bool {
+    ["nav", "sidebar"].contains(&get(b, "type").unwrap_or_default()) && get(b, "variant") != Some("bar") && get(b, "phone") == Some("drawer")
+}
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let id = format!("sd-{}", b.get("id").filter(|v| !v.is_null()).map_or_else(|| "side".into(), |v| shown(Some(v))));
+    let id = panel(b);
     let groups = list(b, "groups");
-    w.open_block("div", "sd", b, &[("data-side", if on(b, "pinned") { "pinned" } else { "rail" })]);
-    tab_bar(w, b, &id);
-    w.open("div", "sdp", &[("id", &id)]);
+    let phone = drawer(b);
+    let mut at = vec![("data-side", if on(b, "pinned") { "pinned" } else { "rail" })];
+    at.extend(phone.then_some(("data-phone", "drawer")));
+    w.open_block("div", "sd", b, &at);
+    if !phone {
+        tab_bar(w, b, &id);
+    }
+    let mut at = vec![("id", id.as_str())];
+    at.extend(phone.then_some(("popover", "")));
+    w.open("div", "sdp", &at);
     w.open("div", "sdh", &[]);
     if let Some(brand) = b.get("brand").filter(|l| l.is_object()) {
         side_link(w, brand, "sdk sdb", false);

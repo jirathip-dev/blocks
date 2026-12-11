@@ -345,8 +345,21 @@ fn field(f: &Value, types: &[&str], hide: &BTreeSet<String>) -> FieldNode {
 
 pub(crate) struct Columns<'a> {
     pub(crate) rails: Vec<&'a Value>,
+    pub(crate) start: Vec<&'a Value>,
     pub(crate) main: Vec<&'a Value>,
     pub(crate) side: Vec<&'a Value>,
+}
+
+fn edge(b: &Value) -> Option<bool> {
+    if text_of(b, "type") != Some("section") {
+        return None;
+    }
+    match b.get("side")? {
+        Value::Bool(true) => Some(false),
+        Value::String(s) if s == "start" => Some(true),
+        Value::String(s) if s == "end" => Some(false),
+        _ => None,
+    }
 }
 
 pub(crate) fn columns(v: &Value) -> Option<Columns<'_>> {
@@ -354,11 +367,22 @@ pub(crate) fn columns(v: &Value) -> Option<Columns<'_>> {
         return None;
     }
     let all = v.get("blocks")?.as_array()?;
-    let aside = |b: &&Value| text_of(b, "type") == Some("section") && b.get("side") == Some(&Value::Bool(true));
-    let (side, rest): (Vec<&Value>, Vec<&Value>) = all.iter().partition(aside);
-    let (rails, main): (Vec<&Value>, Vec<&Value>) =
-        rest.into_iter().partition(|b| text_of(b, "type") == Some("sidebar"));
-    (!side.is_empty() && !main.is_empty()).then_some(Columns { rails, main, side })
+    let start = all.iter().filter(|b| edge(b) == Some(true)).collect::<Vec<_>>();
+    let side = all.iter().filter(|b| edge(b) == Some(false)).collect::<Vec<_>>();
+    let rest = all.iter().filter(|b| edge(b).is_none());
+    let rail = |b: &&Value| match text_of(b, "type") {
+        Some("sidebar") => true,
+        Some("nav") => text_of(b, "variant") != Some("bar"),
+        _ => false,
+    };
+    let (rails, main): (Vec<&Value>, Vec<&Value>) = rest.partition(rail);
+    let split = !start.is_empty() || !side.is_empty();
+    (split && !main.is_empty()).then_some(Columns {
+        rails,
+        start,
+        main,
+        side,
+    })
 }
 
 fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<String>) -> Node {
@@ -380,9 +404,10 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
     };
     let under: Vec<&Value> = match (drawn, v.as_object()) {
         (Drawn::Native, Some(_)) if shut(v) => vec![],
-        (Drawn::Native, Some(o)) => {
-            columns(v).map_or_else(|| children(o).collect(), |c| [c.rails, c.main, c.side].concat())
-        }
+        (Drawn::Native, Some(o)) => columns(v).map_or_else(
+            || children(o).collect(),
+            |c| [c.rails, c.start, c.main, c.side].concat(),
+        ),
         (Drawn::Fallback, _) => v
             .get("blocks")
             .and_then(Value::as_array)

@@ -1,17 +1,43 @@
+use serde::{Deserialize, Serialize};
+
 use crate::gesture::{Dir, Nudge, Rules, Word};
 use crate::kind::sample::text;
 use crate::kind::{Block, Fit, Gesture, SectionColumn, SectionFold};
 
 listed! { 2: Section(Section) = "section" }
 
+words!(SectionEdge { End, Start });
+
+/// Which side a side section sits on: `true` or "end" the end (right) side, "start" the start (left) side.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum SectionSide {
+    Flag(bool),
+    Edge(SectionEdge),
+}
+
+impl From<bool> for SectionSide {
+    fn from(b: bool) -> Self {
+        Self::Flag(b)
+    }
+}
+
+impl From<SectionEdge> for SectionSide {
+    fn from(e: SectionEdge) -> Self {
+        Self::Edge(e)
+    }
+}
+
 kind! {
-    /// A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side.
+    /// A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens.
     pub struct Section {
         id: Option<String>,
         header: Option<String>,
         footer: Option<String>,
         blocks: Vec<Block>,
-        side: Option<bool>,
+        side: Option<SectionSide>,
+        drawer: Option<String>,
         fold: Option<SectionFold>,
         columns: Option<bool>,
         column: Option<SectionColumn>,
@@ -79,6 +105,10 @@ fn panes() -> Vec<Block> {
 impl Section {
     fn unfit(&self) -> Option<String> {
         let bare = self.header.as_deref().is_none_or(str::is_empty);
+        let sided = matches!(self.side, Some(SectionSide::Flag(true) | SectionSide::Edge(SectionEdge::Start | SectionEdge::End)));
+        if self.drawer.is_some() && !sided {
+            return Some("drawer is set on a section that is not a side section".into());
+        }
         if self.fold.is_some() && bare {
             return Some("fold is set on a section with no header to tap".into());
         }

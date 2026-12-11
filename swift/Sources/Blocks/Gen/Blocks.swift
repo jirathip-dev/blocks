@@ -2310,17 +2310,19 @@ public struct Nav: Codable, Equatable, Sendable {
     public var groups: [NavGroup]
     public var id: String?
     public var label: String
+    public var phone: NavPhone?
     public var pinned: Bool?
     public var show: Expr?
     public var variant: NavVariant?
 
-    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavLink]? = nil, groups: [NavGroup], id: String? = nil, label: String, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
+    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavLink]? = nil, groups: [NavGroup], id: String? = nil, label: String, phone: NavPhone? = nil, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
         self.brand = brand
         self.empty = empty
         self.footer = footer
         self.groups = groups
         self.id = id
         self.label = label
+        self.phone = phone
         self.pinned = pinned
         self.show = show
         self.variant = variant
@@ -2385,6 +2387,14 @@ public struct NavLink: Codable, Equatable, Sendable {
         self.image = image
         self.label = label
     }
+}
+
+public struct NavPhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let tabs = Self(rawValue: "tabs")
+    public static let drawer = Self(rawValue: "drawer")
+    public static let all: [Self] = [.tabs, .drawer]
 }
 
 public struct NavVariant: RawRepresentable, Hashable, Codable, Equatable, Sendable {
@@ -3491,18 +3501,20 @@ public struct Section: Codable, Equatable, Sendable {
     public var blocks: [Block]
     public var column: SectionColumn?
     public var columns: Bool?
+    public var drawer: String?
     public var fold: SectionFold?
     public var footer: String?
     public var header: String?
     public var id: String?
     public var show: Expr?
-    public var side: Bool?
+    public var side: SectionSide?
     public var stretch: Gesture?
 
-    public init(blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: Bool? = nil, stretch: Gesture? = nil) {
+    public init(blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
         self.blocks = blocks
         self.column = column
         self.columns = columns
+        self.drawer = drawer
         self.fold = fold
         self.footer = footer
         self.header = header
@@ -3527,11 +3539,35 @@ public struct SectionColumn: Codable, Equatable, Sendable {
     }
 }
 
+public struct SectionEdge: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let end = Self(rawValue: "end")
+    public static let start = Self(rawValue: "start")
+    public static let all: [Self] = [.end, .start]
+}
+
 public struct SectionFold: Codable, Equatable, Sendable {
     public var open: Bool
 
     public init(open: Bool) {
         self.open = open
+    }
+}
+
+public enum SectionSide: Codable, Equatable, Sendable {
+    case bool(Bool)
+    case sectionEdge(SectionEdge)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? SectionEdge(from: decoder) { self = .sectionEdge(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no SectionSide")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .bool(let v): try v.encode(to: encoder)
+        case .sectionEdge(let v): try v.encode(to: encoder)
+        }
     }
 }
 

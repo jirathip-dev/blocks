@@ -3,6 +3,7 @@ import type { NavBadge, Nav, NavItem, NavLink } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
+import { asDrawer } from "../menu.ts";
 import { behave } from "../../sidebar.ts";
 import { sheet } from "./sheet.ts";
 import { svgIcon } from "../icon.ts";
@@ -86,8 +87,13 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   });
   panel.append(h("div", "sdh", ...brand, button("sdpin", "pin sidebar", "pin", "unpin")), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
   if (b.footer?.length) panel.append(h("div", "sdf", h("ul", "", ...b.footer.map((l) => h("li", "", link(l, false))))));
+  const phone = b.phone === "drawer";
+  if (phone) {
+    root.dataset["phone"] = "drawer";
+    asDrawer(panel);
+  }
   const bar = h("ul", "sdtb", ...tabs.map((l) => h("li", "", tab(l))), ...(more ? [h("li", "", opener(here ? "sdk sdm in" : "sdk sdm", "More", hidden(h("i", "sdi", "•••"))))] : []));
-  root.append(bar, panel);
+  root.append(...(phone ? [] : [bar]), panel);
   behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, show, c.open);
   return root;
 }

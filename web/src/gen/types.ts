@@ -258,7 +258,7 @@ export type Named = { chart: ChartKind; currency?: string | null; empty?: string
 
 export type NamedTool = { icon?: string | null; kind: MarkKind; label?: string | null };
 
-export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavLink[] | null; groups: NavGroup[]; id?: string | null; label: string; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
+export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavLink[] | null; groups: NavGroup[]; id?: string | null; label: string; phone?: NavPhone | null; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
 
 export type NavBadge = { count: number; tone?: Tone | null };
 
@@ -267,6 +267,8 @@ export type NavGroup = { links: NavItem[]; title?: string | null };
 export type NavItem = { badge?: NavBadge | null; children?: NavLink[] | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; open?: boolean | null };
 
 export type NavLink = { badge?: NavBadge | null; current?: boolean | null; href: string; icon?: string | null; image?: string | null; label: string };
+
+export type NavPhone = "tabs" | "drawer";
 
 export type NavVariant = "side" | "bar";
 
@@ -362,11 +364,15 @@ export type Secret = { action: string; id?: string | null; label?: string | null
 
 export type SecretField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
 
-export type Section = { blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; fold?: SectionFold | null; footer?: string | null; header?: string | null; id?: string | null; show?: Expr | null; side?: boolean | null; stretch?: Gesture | null };
+export type Section = { blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; footer?: string | null; header?: string | null; id?: string | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 
 export type SectionColumn = { fill?: number | null; max?: number | null; min?: number | null; width?: number | null };
 
+export type SectionEdge = "end" | "start";
+
 export type SectionFold = { open: boolean };
+
+export type SectionSide = boolean | SectionEdge;
 
 export type Seen = { at: string; detail: string; file?: string | null; line?: number | null; rule: string; run?: string | null; shot?: string | null };
 

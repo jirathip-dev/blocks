@@ -54,34 +54,47 @@ internal struct ScreenBlock: View {
     @ViewBuilder private var stack: some View {
         let all = block.blocks ?? []
         let gap = look.tiles.map { $0.dotGap * 2 } ?? 14
-        let side = block.focus == true ? [] : all.filter(Self.aside)
-        let rest = all.filter { !Self.aside($0) }
+        let side = block.focus == true ? [] : all.filter { Self.aside($0) != nil }
+        let rest = all.filter { Self.aside($0) == nil }
         let mains = rest.filter { !Self.rail($0) }
         if side.isEmpty || mains.isEmpty {
             BlockStack(blocks: all, spacing: gap)
         } else {
             let main = BlockStack(blocks: mains, spacing: gap)
-            let column = BlockStack(blocks: side, spacing: gap)
+            let start = side.filter { Self.aside($0) == true }
+            let end = side.filter { Self.aside($0) == false }
             BlockStack(blocks: rest.filter(Self.rail), spacing: gap)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: gap) {
+                    if !start.isEmpty { BlockStack(blocks: start, spacing: gap).frame(width: Token.s4 * 20, alignment: .leading) }
                     main.frame(minWidth: Token.s4 * 23, idealWidth: Token.s4 * 23, maxWidth: .infinity, alignment: .leading)
-                    column.frame(width: Token.s4 * 20, alignment: .leading)
+                    if !end.isEmpty { BlockStack(blocks: end, spacing: gap).frame(width: Token.s4 * 20, alignment: .leading) }
                 }
                 VStack(alignment: .leading, spacing: gap) {
+                    if !start.isEmpty { BlockStack(blocks: start, spacing: gap) }
                     main
-                    column
+                    if !end.isEmpty { BlockStack(blocks: end, spacing: gap) }
                 }
             }
         }
     }
 
     private static func rail(_ block: Block) -> Bool {
-        if case .sidebar = block { true } else { false }
+        switch block {
+        case .sidebar: true
+        case .nav(let n): n.variant != .bar
+        default: false
+        }
     }
 
-    private static func aside(_ block: Block) -> Bool {
-        if case .section(let s) = block { s.side == true } else { false }
+    private static func aside(_ block: Block) -> Bool? {
+        guard case .section(let s) = block else { return nil }
+        switch s.side {
+        case .bool(true): return false
+        case .sectionEdge(let e) where e == .start: return true
+        case .sectionEdge(let e) where e == .end: return false
+        default: return nil
+        }
     }
 }
 

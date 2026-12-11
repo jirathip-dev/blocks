@@ -1,6 +1,6 @@
 # `section`
 
-A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side.
+A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens.
 
 The Rust type `Section`; in TS, `section(fields: Section)` from `web/src/gen/builders.ts`.
 
@@ -11,12 +11,13 @@ The Rust type `Section`; in TS, `section(fields: Section)` from `web/src/gen/bui
 | `blocks` | `Block[]` | required |
 | `column` | `SectionColumn` | optional |
 | `columns` | `boolean` | optional |
+| `drawer` | `string` | optional |
 | `fold` | `SectionFold` | optional |
 | `footer` | `string` | optional |
 | `header` | `string` | optional |
 | `id` | `string` | optional |
 | `show` | `Expr` | optional |
-| `side` | `boolean` | optional |
+| `side` | `SectionSide` | optional |
 | `stretch` | `Gesture` | optional |
 
 ## A sample

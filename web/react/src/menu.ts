@@ -54,3 +54,10 @@ export function options(name: string, said: string, all: PickOption[], now: unkn
   const items = all.map((o) => h("button", "mni", { key: o.value, type: "button", role: "menuitemradio", "data-value": o.value, "aria-checked": String(o.value === now), onClick: () => pick(o.value) }, h("span", "", null, o.label)));
   return h("span", "mnu as-surface", { key: "pick", id: popoverId("t", name), ref: wire, popover: "auto", role: "menu", "aria-label": said }, ...items);
 }
+
+/// The attributes that make a panel a drawer with the id `id` when `on`, opened by `drawerOpener`.
+export const asDrawer = (on: boolean, id?: string) => (on ? { id, popover: "auto" } : {});
+
+/// The button with the classes `cls` and `kids`, named `name` when given, that opens the drawer `id`.
+export const drawerOpener = (cls: string, id: string, name: string | null, ...kids: ReactNode[]) =>
+  h("button", cls, { type: "button", popoverTarget: id, "aria-label": name ?? undefined, "aria-haspopup": "dialog" }, ...kids);

@@ -6039,7 +6039,7 @@
     },
     "Nav": {
       "additionalProperties": true,
-      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
+      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, on a phone a bottom tab bar, or with `phone` \"drawer\" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
       "properties": {
         "brand": {
           "anyOf": [
@@ -6080,6 +6080,16 @@
         },
         "label": {
           "type": "string"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavPhone"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "pinned": {
           "type": [
@@ -6263,6 +6273,20 @@
         "href"
       ],
       "type": "object"
+    },
+    "NavPhone": {
+      "anyOf": [
+        {
+          "enum": [
+            "tabs",
+            "drawer"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "NavVariant": {
       "anyOf": [
@@ -8926,7 +8950,7 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side.",
+      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens.",
       "properties": {
         "blocks": {
           "items": {
@@ -8947,6 +8971,12 @@
         "columns": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "drawer": {
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -8989,9 +9019,13 @@
           ]
         },
         "side": {
-          "type": [
-            "boolean",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionSide"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "stretch": {
@@ -9048,6 +9082,20 @@
       },
       "type": "object"
     },
+    "SectionEdge": {
+      "anyOf": [
+        {
+          "enum": [
+            "end",
+            "start"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "SectionFold": {
       "description": "A section that folds: whether the screen draws it open; a tap on its header sends `fold` with the other state.",
       "properties": {
@@ -9059,6 +9107,17 @@
         "open"
       ],
       "type": "object"
+    },
+    "SectionSide": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/SectionEdge"
+        }
+      ],
+      "description": "Which side a side section sits on: `true` or \"end\" the end (right) side, \"start\" the start (left) side."
     },
     "Seen": {
       "description": "What a rule or a probe measured, with no severity and no fix: only `guard::finding` makes a `Finding`.",

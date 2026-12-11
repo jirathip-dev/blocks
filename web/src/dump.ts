@@ -4,7 +4,7 @@ const under = (e: Element, top: Element | null): HTMLElement[] =>
   Array.from(e.querySelectorAll<HTMLElement>("[data-block]")).filter((c) => (c.parentElement?.closest("[data-block]") ?? null) === top);
 
 const drawn = (e: HTMLElement): TreeDrawn =>
-  e.closest("[hidden]") || getComputedStyle(e).display === "none" ? "hidden" : e.dataset["fallback"] === undefined ? "native" : "fallback";
+  e.closest("[hidden]") || !e.checkVisibility({ visibilityProperty: true }) ? "hidden" : e.dataset["fallback"] === undefined ? "native" : "fallback";
 
 const node = (e: HTMLElement): TreeNode => {
   const r = e.getBoundingClientRect();

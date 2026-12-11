@@ -17,20 +17,25 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.open_block("div", cls, b, &[]);
     let back = get(b, "back").filter(|t| !t.is_empty());
     let acts = list(b, "actions");
-    if get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() {
+    let ham = list(b, "blocks").iter().any(super::sidebar::drawer);
+    if get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() || ham {
         bar(w, b, back, acts);
     }
-    if let Some(Columns { rails, main, side }) = split {
-        let [rails, main, side] = [rails, main, side].map(|bs| bs.into_iter().cloned().collect::<Vec<Value>>());
-        let names: Vec<&str> = side.iter().map(|x| get(x, "header").unwrap_or_default()).collect();
+    if let Some(Columns { rails, start, main, side }) = split {
+        let [rails, start, main, side] = [rails, start, main, side].map(|bs| bs.into_iter().cloned().collect::<Vec<Value>>());
+        let at = get(b, "id").unwrap_or("screen");
+        let sides = [(start, true), (side, false)].map(|(bs, start)| Column::new(bs, start, at));
         kids(w, &rails);
         w.open("div", "scr-cols", &[]);
+        for c in &sides {
+            c.opener(w);
+        }
+        let [start, side] = sides;
+        start.draw(w);
         w.open("div", "scr-main", &[("data-kids", "")]);
         kids(w, &main);
         w.close("div");
-        w.open("aside", "scr-side", &[("aria-label", &names.join(", "))]);
-        kids(w, &side);
-        w.close("aside");
+        side.draw(w);
         w.close("div");
     } else {
         kids(w, list(b, "blocks"));
@@ -38,8 +43,55 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.close("div");
 }
 
+struct Column {
+    blocks: Vec<Value>,
+    cls: &'static str,
+    id: String,
+    drawer: Option<String>,
+}
+
+impl Column {
+    fn new(blocks: Vec<Value>, start: bool, screen: &str) -> Self {
+        let shut = |x: &Value| x.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false));
+        let rail = !blocks.is_empty() && blocks.iter().all(shut);
+        let cls = match (start, rail) {
+            (true, true) => "scr-side start rail",
+            (true, false) => "scr-side start",
+            (false, true) => "scr-side rail",
+            (false, false) => "scr-side",
+        };
+        let drawer = blocks.iter().find_map(|x| get(x, "drawer").filter(|d| !d.is_empty())).map(str::to_owned);
+        let id = format!("scr-{screen}-{}", if start { "start" } else { "end" });
+        Self { blocks, cls, id, drawer }
+    }
+
+    fn opener(&self, w: &mut W<'_>) {
+        if let Some(label) = &self.drawer {
+            w.open("button", "scr-open", &[("type", "button"), ("popovertarget", &self.id), ("aria-haspopup", "dialog")]);
+            w.text(label);
+            w.close("button");
+        }
+    }
+
+    fn draw(&self, w: &mut W<'_>) {
+        if self.blocks.is_empty() {
+            return;
+        }
+        let names: Vec<&str> = self.blocks.iter().map(|x| get(x, "header").unwrap_or_default()).collect();
+        let label = names.join(", ");
+        let mut at = vec![("aria-label", label.as_str())];
+        if self.drawer.is_some() {
+            at.extend([("id", self.id.as_str()), ("popover", "")]);
+        }
+        w.open("aside", self.cls, &at);
+        kids(w, &self.blocks);
+        w.close("aside");
+    }
+}
+
 fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value]) {
     w.open("p", "tabh", &[]);
+    super::sidebar::opener_of(w, list(b, "blocks"));
     if let Some(back) = back {
         let act = Map::from_iter([("label".into(), format!("‹ {back}").into()), ("action".into(), "back".into())]);
         w.act(&Value::Object(act), "b-back", None, &[]);

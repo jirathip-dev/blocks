@@ -62,3 +62,19 @@ export function options(name: string, said: string, all: PickOption[], now: unkn
   pop.showPopover();
   focus();
 }
+
+/// Makes `panel` a drawer with the id `id` (kept when empty), opened by `drawerOpener`.
+export function asDrawer(panel: HTMLElement, id = ""): HTMLElement {
+  if (id) panel.id = id;
+  panel.setAttribute("popover", "");
+  return panel;
+}
+
+/// The button with the classes `cls` and `kids`, named `name` when given, that opens the drawer `id`.
+export function drawerOpener(cls: string, id: string, name: string | null, ...kids: (Node | string)[]): HTMLButtonElement {
+  const o = Object.assign(h("button", cls, ...kids), { type: "button" as const });
+  o.setAttribute("popovertarget", id);
+  if (name !== null) o.setAttribute("aria-label", name);
+  o.setAttribute("aria-haspopup", "dialog");
+  return o;
+}

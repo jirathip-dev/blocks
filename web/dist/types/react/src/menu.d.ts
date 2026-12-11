@@ -14,4 +14,11 @@ type P = {
 };
 export declare const menu: (name: string, label: string, acts: Act[], cls: string, on?: On) => import("react").FunctionComponentElement<P> | null;
 export declare function options(name: string, said: string, all: PickOption[], now: unknown, pick: (value: string) => void, closed: () => void, beside: boolean): ReactNode;
+export declare const asDrawer: (on: boolean, id?: string) => {
+    id: string | undefined;
+    popover: string;
+} | {};
+export declare const drawerOpener: (cls: string, id: string, name: string | null, ...kids: ReactNode[]) => import("react").ReactElement<{
+    className: string | undefined;
+}, string | import("react").JSXElementConstructor<any>>;
 export {};

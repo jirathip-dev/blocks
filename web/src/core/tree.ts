@@ -13,18 +13,30 @@ const isExpr = (v: unknown) => v !== undefined && !Array.isArray(v);
 
 const str = (b: Blk, k: string) => (typeof b[k] === "string" && b[k] !== "" ? String(b[k]) : null);
 
-const aside = (x: Blk) => x["type"] === "section" && x["side"] === true;
+const edge = (x: Blk) => (x["type"] !== "section" ? null : x["side"] === true || x["side"] === "end" ? "end" : x["side"] === "start" ? "start" : null);
 
-/// A screen's sidebars, kept out of both columns, then its main and side blocks when its side sections split it in two, each in source order, as the crate's `tree::columns`.
-export function columns(b: Blk): [Blk[], Blk[], Blk[]] | null {
+/// A screen's sidebars, kept out of the columns, then its start-side, main and end-side blocks when its side sections split it, each in source order, as the crate's `tree::columns`.
+export function columns(b: Blk): [Blk[], Blk[], Blk[], Blk[]] | null {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
-  const side = all.filter(aside);
-  const rest = all.filter((x) => !aside(x));
-  const rail = (x: Blk) => x["type"] === "sidebar";
+  const rest = all.filter((x) => !edge(x));
+  const rail = (x: Blk) => x["type"] === "sidebar" || (x["type"] === "nav" && x["variant"] !== "bar");
   const main = rest.filter((x) => !rail(x));
-  return side.length && main.length ? [rest.filter(rail), main, side] : null;
+  const [start, end] = (["start", "end"] as const).map((e) => all.filter((x) => edge(x) === e));
+  return (start?.length || end?.length) && main.length ? [rest.filter(rail), start ?? [], main, end ?? []] : null;
 }
+
+/// A side column as drawn: its classes (`start`, and `rail` when every section in it is folded shut), the id its drawer opens by and the drawer button's label from its first section with `drawer`.
+export function sideColumn(bs: Blk[], start: boolean, screen: string): { cls: string; id: string; drawer: string | null; label: string } {
+  const shut = (x: Blk) => isBlk(x["fold"]) && x["fold"]["open"] === false;
+  const rail = bs.length > 0 && bs.every(shut);
+  const cls = ["scr-side", ...(start ? ["start"] : []), ...(rail ? ["rail"] : [])].join(" ");
+  const drawer = bs.map((x) => str(x, "drawer")).find((d) => d !== null) ?? null;
+  return { cls, id: `scr-${screen}-${start ? "start" : "end"}`, drawer, label: bs.map((x) => String(x["header"] ?? "")).join(", ") };
+}
+
+/// Whether `b` is a side nav drawn as a drawer on a phone, opened by a ☰ in its screen's top bar.
+export const navDrawer = (b: Blk) => (b["type"] === "nav" || b["type"] === "sidebar") && b["variant"] !== "bar" && b["phone"] === "drawer";
 
 function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
