@@ -252,10 +252,12 @@ export type ChoiceDefault = {
     value: string;
 };
 export type ChoiceOption = {
+    acts?: Act[] | null;
     confirm?: Confirm | null;
     label: string;
     src?: string | null;
     tap?: Tap | null;
+    tone?: Tone | null;
     value: string;
     values?: Record<string, unknown> | null;
 };

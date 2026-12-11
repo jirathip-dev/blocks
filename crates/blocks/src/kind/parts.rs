@@ -455,7 +455,7 @@ wire! {
 }
 
 wire! {
-    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.
+    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label.
     pub struct ChoiceOption {
         value: String,
         label: String,
@@ -463,6 +463,8 @@ wire! {
         values: Option<Fields>,
         confirm: Option<Confirm>,
         tap: Option<Tap>,
+        tone: Option<Tone>,
+        acts: Option<Vec<Act>>,
     }
 }
 

@@ -513,7 +513,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "CardKind", input: "", line: "\"ask\"|\"run\"|\"secret\"|\"config\"|\"proposal\"", names: &[] },
     Part { name: "ChartKind", input: "", line: "\"bar\"|\"stacked\"|\"line\"|\"combo\"|\"donut\"", names: &[] },
     Part { name: "ChoiceDefault", input: "", line: "{until: string, value: string, label?: string}", names: &[] },
-    Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, confirm?: Confirm, src?: string, tap?: Tap, values?: {}}", names: &["Confirm", "Tap"] },
+    Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, acts?: Act[], confirm?: Confirm, src?: string, tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
     Part { name: "ColourField", input: "colour", line: "{type: \"colour\", name: string, divider?: bool, doc?: string, error?: string, label?: string, palette?: SeriesHue[], value?: SeriesHue, was?: string}", names: &["SeriesHue"] },
     Part { name: "Column", input: "", line: "{id: string, kind: ColumnKind, label: string, align?: \"start\"|\"end\", currency?: string, digits?: number, edit?: bool, era?: \"ce\"|\"be\", hide?: bool, max?: number, options?: PickOption[], phone?: PhonePart, sort?: bool, tone?: Tone, total?: \"sum\"|\"avg\"|\"count\", unit?: string, width?: number}", names: &["ColumnKind", "PhonePart", "PickOption", "Tone"] },
     Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"|\"check\"|\"pick\"", names: &[] },

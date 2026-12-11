@@ -638,18 +638,22 @@ public struct ChoiceDefault: Codable, Equatable, Sendable {
 }
 
 public struct ChoiceOption: Codable, Equatable, Sendable {
+    public var acts: [Act]?
     public var confirm: Confirm?
     public var label: String
     public var src: String?
     public var tap: Tap?
+    public var tone: Tone?
     public var value: String
     public var values: [String: JSONValue]?
 
-    public init(confirm: Confirm? = nil, label: String, src: String? = nil, tap: Tap? = nil, value: String, values: [String: JSONValue]? = nil) {
+    public init(acts: [Act]? = nil, confirm: Confirm? = nil, label: String, src: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
+        self.acts = acts
         self.confirm = confirm
         self.label = label
         self.src = src
         self.tap = tap
+        self.tone = tone
         self.value = value
         self.values = values
     }

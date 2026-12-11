@@ -1,0 +1,12 @@
+{
+  "action": "filter",
+  "id": "phases",
+  "multi": true,
+  "name": "phase",
+  "options": [],
+  "selected": [
+    "quoted",
+    "job"
+  ],
+  "type": "choice"
+}

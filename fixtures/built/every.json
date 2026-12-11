@@ -1795,6 +1795,169 @@
       "type": "choice"
     },
     {
+      "action": "filter",
+      "fallback": {
+        "title": "phase"
+      },
+      "id": "phases",
+      "multi": true,
+      "name": "phase",
+      "options": [
+        {
+          "label": "Prospect",
+          "tone": "info",
+          "value": "prospect"
+        },
+        {
+          "label": "Budgetary",
+          "tone": "warn",
+          "value": "budgetary"
+        },
+        {
+          "label": "Quoted",
+          "tone": "accent",
+          "value": "quoted"
+        },
+        {
+          "label": "Job",
+          "tone": "ok",
+          "value": "job"
+        },
+        {
+          "label": "Lost",
+          "tone": "bad",
+          "value": "lost"
+        },
+        {
+          "label": "Finished",
+          "tone": "mute",
+          "value": "finished"
+        }
+      ],
+      "selected": [
+        "quoted",
+        "job"
+      ],
+      "type": "choice"
+    },
+    {
+      "action": "open-option",
+      "fallback": {
+        "title": "option"
+      },
+      "id": "tabs",
+      "name": "option",
+      "options": [
+        {
+          "acts": [
+            {
+              "action": "mark-final",
+              "icon": "☆",
+              "label": "Mark final",
+              "values": {
+                "option": "a"
+              }
+            },
+            {
+              "action": "copy-option",
+              "icon": "⧉",
+              "label": "Copy",
+              "values": {
+                "option": "a"
+              }
+            },
+            {
+              "action": "delete-option",
+              "confirm": {
+                "destructive": true,
+                "ok": "Delete",
+                "title": "Delete Option A?"
+              },
+              "icon": "×",
+              "label": "Delete",
+              "values": {
+                "option": "a"
+              }
+            }
+          ],
+          "label": "Option A",
+          "value": "a"
+        },
+        {
+          "acts": [
+            {
+              "action": "unmark-final",
+              "icon": "★",
+              "label": "Final",
+              "values": {
+                "option": "b"
+              }
+            },
+            {
+              "action": "copy-option",
+              "icon": "⧉",
+              "label": "Copy",
+              "values": {
+                "option": "b"
+              }
+            },
+            {
+              "action": "delete-option",
+              "confirm": {
+                "destructive": true,
+                "ok": "Delete",
+                "title": "Delete Option B?"
+              },
+              "icon": "×",
+              "label": "Delete",
+              "values": {
+                "option": "b"
+              }
+            }
+          ],
+          "label": "Option B",
+          "value": "b"
+        },
+        {
+          "acts": [
+            {
+              "action": "mark-final",
+              "icon": "☆",
+              "label": "Mark final",
+              "values": {
+                "option": "c"
+              }
+            },
+            {
+              "action": "copy-option",
+              "icon": "⧉",
+              "label": "Copy",
+              "values": {
+                "option": "c"
+              }
+            },
+            {
+              "action": "delete-option",
+              "confirm": {
+                "destructive": true,
+                "ok": "Delete",
+                "title": "Delete Option C?"
+              },
+              "icon": "×",
+              "label": "Delete",
+              "values": {
+                "option": "c"
+              }
+            }
+          ],
+          "label": "Option C",
+          "value": "c"
+        }
+      ],
+      "selected": "a",
+      "type": "choice"
+    },
+    {
       "action": "sign-up",
       "fallback": {
         "title": "form"

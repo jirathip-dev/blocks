@@ -1662,6 +1662,15 @@ export const defs: Record<string, Shape> = {
   },
   "ChoiceOption": {
     "properties": {
+      "acts": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "confirm": {
         "anyOf": [
           {
@@ -1685,6 +1694,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
           },
           {
             "type": "null"

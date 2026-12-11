@@ -22,3 +22,19 @@ extension RenderTests {
         XCTAssertGreaterThan(moved, left * 2, "the mark moves with the screen's selected")
     }
 }
+
+extension RenderTests {
+    func testAToneFillsAPickedChipAndRingsAnUnpickedOneAndAnUntonedChipDrawsNoTone() throws {
+        let palette = Look(still: true).palette
+        let phases = BlocksView(try fixture("choice-phases"), source: .core)
+        let (green, red) = (try pixels(phases, width: 1440, try near(palette.green)), try pixels(phases, width: 1440, try near(palette.red)))
+        XCTAssertGreaterThan(red, 0, "Lost, not picked, is ringed in its tone")
+        XCTAssertGreaterThan(green, red * 3, "Job, picked, is filled in its tone")
+        XCTAssertEqual(try pixels(BlocksView(try fixture("choice-chips"), source: .core), width: 1440, try near(palette.green)), 0)
+    }
+
+    func testATabWithActsIsA44PointTargetRowAndAPlainChipRowIsNot() throws {
+        XCTAssertGreaterThanOrEqual(height(BlocksView(try fixture("choice-tabs"), source: .core)), 44)
+        XCTAssertLessThan(height(BlocksView(try fixture("choice-chips"), source: .core)), 44)
+    }
+}

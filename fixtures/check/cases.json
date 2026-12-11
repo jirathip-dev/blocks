@@ -971,6 +971,63 @@
     "app": [],
     "faults": [
       {
+        "action": "copy",
+        "at": [
+          "/blocks/0/options/0/acts/0",
+          "/blocks/0/options/0/acts/1"
+        ],
+        "block": "t/a",
+        "fault": "act-twice"
+      }
+    ],
+    "name": "option-acts",
+    "screen": {
+      "blocks": [
+        {
+          "action": "open",
+          "id": "t",
+          "name": "tab",
+          "options": [
+            {
+              "acts": [
+                {
+                  "action": "copy",
+                  "label": "Copy"
+                },
+                {
+                  "action": "copy",
+                  "label": "Again"
+                }
+              ],
+              "label": "A",
+              "value": "a"
+            },
+            {
+              "acts": [
+                {
+                  "action": "copy",
+                  "label": "Copy"
+                },
+                {
+                  "action": "open",
+                  "label": "Open"
+                }
+              ],
+              "label": "B",
+              "value": "b"
+            }
+          ],
+          "type": "choice"
+        }
+      ],
+      "id": "s",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [
+      {
         "fault": "shape",
         "kind": "",
         "why": "a block that is no object"
@@ -2076,6 +2133,54 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-phases.json",
+    "screen": {
+      "action": "filter",
+      "id": "phases",
+      "multi": true,
+      "name": "phase",
+      "options": [
+        {
+          "label": "Prospect",
+          "tone": "info",
+          "value": "prospect"
+        },
+        {
+          "label": "Budgetary",
+          "tone": "warn",
+          "value": "budgetary"
+        },
+        {
+          "label": "Quoted",
+          "tone": "accent",
+          "value": "quoted"
+        },
+        {
+          "label": "Job",
+          "tone": "ok",
+          "value": "job"
+        },
+        {
+          "label": "Lost",
+          "tone": "bad",
+          "value": "lost"
+        },
+        {
+          "label": "Finished",
+          "tone": "mute",
+          "value": "finished"
+        }
+      ],
+      "selected": [
+        "quoted",
+        "job"
+      ],
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice-picked.json",
     "screen": {
       "action": "pick",
@@ -2096,6 +2201,125 @@
         "reopen": "change",
         "text": "You picked #1268"
       },
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/choice-tabs.json",
+    "screen": {
+      "action": "open-option",
+      "id": "tabs",
+      "name": "option",
+      "options": [
+        {
+          "acts": [
+            {
+              "action": "mark-final",
+              "icon": "☆",
+              "label": "Mark final",
+              "values": {
+                "option": "a"
+              }
+            },
+            {
+              "action": "copy-option",
+              "icon": "⧉",
+              "label": "Copy",
+              "values": {
+                "option": "a"
+              }
+            },
+            {
+              "action": "delete-option",
+              "confirm": {
+                "destructive": true,
+                "ok": "Delete",
+                "title": "Delete Option A?"
+              },
+              "icon": "×",
+              "label": "Delete",
+              "values": {
+                "option": "a"
+              }
+            }
+          ],
+          "label": "Option A",
+          "value": "a"
+        },
+        {
+          "acts": [
+            {
+              "action": "unmark-final",
+              "icon": "★",
+              "label": "Final",
+              "values": {
+                "option": "b"
+              }
+            },
+            {
+              "action": "copy-option",
+              "icon": "⧉",
+              "label": "Copy",
+              "values": {
+                "option": "b"
+              }
+            },
+            {
+              "action": "delete-option",
+              "confirm": {
+                "destructive": true,
+                "ok": "Delete",
+                "title": "Delete Option B?"
+              },
+              "icon": "×",
+              "label": "Delete",
+              "values": {
+                "option": "b"
+              }
+            }
+          ],
+          "label": "Option B",
+          "value": "b"
+        },
+        {
+          "acts": [
+            {
+              "action": "mark-final",
+              "icon": "☆",
+              "label": "Mark final",
+              "values": {
+                "option": "c"
+              }
+            },
+            {
+              "action": "copy-option",
+              "icon": "⧉",
+              "label": "Copy",
+              "values": {
+                "option": "c"
+              }
+            },
+            {
+              "action": "delete-option",
+              "confirm": {
+                "destructive": true,
+                "ok": "Delete",
+                "title": "Delete Option C?"
+              },
+              "icon": "×",
+              "label": "Delete",
+              "values": {
+                "option": "c"
+              }
+            }
+          ],
+          "label": "Option C",
+          "value": "c"
+        }
+      ],
+      "selected": "a",
       "type": "choice"
     }
   },
@@ -9144,7 +9368,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/54"
+          "/blocks/56"
         ],
         "fault": "twice",
         "id": "say"
@@ -9153,7 +9377,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/54"
+          "/blocks/56"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -9161,7 +9385,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/65"
+          "/blocks/67"
         ],
         "fault": "twice",
         "id": "bar"
@@ -9169,7 +9393,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/67"
+          "/blocks/69"
         ],
         "fault": "twice",
         "id": "side"
@@ -9177,7 +9401,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/74"
+          "/blocks/76"
         ],
         "fault": "twice",
         "id": "lines"
@@ -10990,6 +11214,169 @@
             "lint",
             "test"
           ],
+          "type": "choice"
+        },
+        {
+          "action": "filter",
+          "fallback": {
+            "title": "phase"
+          },
+          "id": "phases",
+          "multi": true,
+          "name": "phase",
+          "options": [
+            {
+              "label": "Prospect",
+              "tone": "info",
+              "value": "prospect"
+            },
+            {
+              "label": "Budgetary",
+              "tone": "warn",
+              "value": "budgetary"
+            },
+            {
+              "label": "Quoted",
+              "tone": "accent",
+              "value": "quoted"
+            },
+            {
+              "label": "Job",
+              "tone": "ok",
+              "value": "job"
+            },
+            {
+              "label": "Lost",
+              "tone": "bad",
+              "value": "lost"
+            },
+            {
+              "label": "Finished",
+              "tone": "mute",
+              "value": "finished"
+            }
+          ],
+          "selected": [
+            "quoted",
+            "job"
+          ],
+          "type": "choice"
+        },
+        {
+          "action": "open-option",
+          "fallback": {
+            "title": "option"
+          },
+          "id": "tabs",
+          "name": "option",
+          "options": [
+            {
+              "acts": [
+                {
+                  "action": "mark-final",
+                  "icon": "☆",
+                  "label": "Mark final",
+                  "values": {
+                    "option": "a"
+                  }
+                },
+                {
+                  "action": "copy-option",
+                  "icon": "⧉",
+                  "label": "Copy",
+                  "values": {
+                    "option": "a"
+                  }
+                },
+                {
+                  "action": "delete-option",
+                  "confirm": {
+                    "destructive": true,
+                    "ok": "Delete",
+                    "title": "Delete Option A?"
+                  },
+                  "icon": "×",
+                  "label": "Delete",
+                  "values": {
+                    "option": "a"
+                  }
+                }
+              ],
+              "label": "Option A",
+              "value": "a"
+            },
+            {
+              "acts": [
+                {
+                  "action": "unmark-final",
+                  "icon": "★",
+                  "label": "Final",
+                  "values": {
+                    "option": "b"
+                  }
+                },
+                {
+                  "action": "copy-option",
+                  "icon": "⧉",
+                  "label": "Copy",
+                  "values": {
+                    "option": "b"
+                  }
+                },
+                {
+                  "action": "delete-option",
+                  "confirm": {
+                    "destructive": true,
+                    "ok": "Delete",
+                    "title": "Delete Option B?"
+                  },
+                  "icon": "×",
+                  "label": "Delete",
+                  "values": {
+                    "option": "b"
+                  }
+                }
+              ],
+              "label": "Option B",
+              "value": "b"
+            },
+            {
+              "acts": [
+                {
+                  "action": "mark-final",
+                  "icon": "☆",
+                  "label": "Mark final",
+                  "values": {
+                    "option": "c"
+                  }
+                },
+                {
+                  "action": "copy-option",
+                  "icon": "⧉",
+                  "label": "Copy",
+                  "values": {
+                    "option": "c"
+                  }
+                },
+                {
+                  "action": "delete-option",
+                  "confirm": {
+                    "destructive": true,
+                    "ok": "Delete",
+                    "title": "Delete Option C?"
+                  },
+                  "icon": "×",
+                  "label": "Delete",
+                  "values": {
+                    "option": "c"
+                  }
+                }
+              ],
+              "label": "Option C",
+              "value": "c"
+            }
+          ],
+          "selected": "a",
           "type": "choice"
         },
         {

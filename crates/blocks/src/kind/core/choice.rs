@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Block, ChoiceDefault, ChoiceOption, Fields, Fit, Other, Settled, Tap};
+use crate::kind::{Act, Block, ChoiceDefault, ChoiceOption, Confirm, Fields, Fit, Other, Settled, Tap, Tone};
 
 listed! { 6: Choice(Choice) = "choice" }
 
@@ -58,7 +58,15 @@ impl Choice {
         if multi && self.name.is_none() {
             return Some("`multi` with no `name`".into());
         }
-        (multi && (self.other.is_some() || self.default.is_some())).then(|| "`multi` with `other` or `default`".into())
+        if multi && (self.other.is_some() || self.default.is_some()) {
+            return Some("`multi` with `other` or `default`".into());
+        }
+        if self.options.iter().any(|o| o.acts.as_ref().is_some_and(|a| a.len() > 3)) {
+            return Some("an option with more than 3 `acts`".into());
+        }
+        let chips = self.name.is_some() && !self.tiled();
+        let extra = |o: &ChoiceOption| o.tone.is_some() || o.acts.is_some();
+        (!chips && self.options.iter().any(extra)).then(|| "an option's `tone` or `acts` outside chips (a `name` and no `src`)".into())
     }
 }
 
@@ -125,7 +133,68 @@ pub(super) fn sample() -> Vec<Block> {
     ]
     .into_iter()
     .chain(chips())
+    .chain([phases(), tabs()])
     .collect()
+}
+
+fn phases() -> Block {
+    let phase = |v: &str, tone: Tone| ChoiceOption {
+        value: v.to_lowercase(),
+        label: v.into(),
+        tone: Some(tone),
+        ..ChoiceOption::default()
+    };
+    let all = vec![
+        phase("Prospect", Tone::Info),
+        phase("Budgetary", Tone::Warn),
+        phase("Quoted", Tone::Accent),
+        phase("Job", Tone::Ok),
+        phase("Lost", Tone::Bad),
+        phase("Finished", Tone::Mute),
+    ];
+    Block::Choice(Box::new(
+        Choice::new(all)
+            .id("phases")
+            .name("phase")
+            .multi(true)
+            .action("filter")
+            .selected(vec!["quoted".to_string(), "job".to_string()]),
+    ))
+}
+
+fn tabs() -> Block {
+    let act = |label: &str, icon: &str, action: &str, v: &str| Act {
+        label: label.into(),
+        icon: Some(icon.into()),
+        action: Some(action.into()),
+        values: Some(Fields::from_iter([("option".into(), v.into())])),
+        ..Act::default()
+    };
+    let tab = |v: &str, label: &str, last: bool| {
+        let delete = Act {
+            confirm: Some(Confirm {
+                title: format!("Delete {label}?"),
+                ok: Some("Delete".into()),
+                destructive: Some(true),
+                ..Confirm::default()
+            }),
+            ..act("Delete", "×", "delete-option", v)
+        };
+        let star = if last { act("Final", "★", "unmark-final", v) } else { act("Mark final", "☆", "mark-final", v) };
+        ChoiceOption {
+            value: v.into(),
+            label: label.into(),
+            acts: Some(vec![star, act("Copy", "⧉", "copy-option", v), delete]),
+            ..ChoiceOption::default()
+        }
+    };
+    Block::Choice(Box::new(
+        Choice::new(vec![tab("a", "Option A", false), tab("b", "Option B", true), tab("c", "Option C", false)])
+            .id("tabs")
+            .name("option")
+            .action("open-option")
+            .selected("a"),
+    ))
 }
 
 fn chips() -> [Block; 2] {

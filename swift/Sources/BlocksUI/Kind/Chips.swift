@@ -11,26 +11,51 @@ internal struct ChipsBlock: View {
         let selected = picked ?? block.picks
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
-                ForEach(block.options.map(\.value), id: \.self) { value in
-                    Button {
-                        pick(value, from: selected)
-                    } label: {
-                        chip(value, selected: selected.contains(value))
+                ForEach(block.options, id: \.value) { option in
+                    HStack(spacing: 0) {
+                        Button {
+                            pick(option.value, from: selected)
+                        } label: {
+                            chip(option, selected: selected.contains(option.value))
+                        }
+                        .buttonStyle(.plain)
+                        ForEach(Array((option.acts ?? []).enumerated()), id: \.offset) { _, item in
+                            ActButton(source: Source(item)) { glyph(item) }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(item.label)
+                        }
                     }
-                    .buttonStyle(.plain)
+                    .background(fill(option, selected: selected.contains(option.value)), in: look.pill)
+                    .overlay {
+                        if option.tone != nil, !selected.contains(option.value) {
+                            look.pill.stroke(tint(option), lineWidth: 1)
+                        }
+                    }
                 }
             }
         }
         .scrollIndicators(.hidden)
     }
 
-    private func chip(_ value: String, selected: Bool) -> some View {
-        let label = block.options.first { $0.value == value }?.label ?? value
-        return Text(label).ui(13, .semibold, look).foregroundStyle(
+    private func tint(_ option: ChoiceOption) -> Color {
+        ChartModel.colour(option.tone, 0, look.palette)
+    }
+
+    private func fill(_ option: ChoiceOption, selected: Bool) -> Color {
+        selected ? tint(option) : look.palette.edge.opacity(0.35)
+    }
+
+    private func chip(_ option: ChoiceOption, selected: Bool) -> some View {
+        Text(option.label).ui(13, .semibold, look).foregroundStyle(
             selected ? look.palette.background : look.palette.foreground
         )
         .padding(.horizontal, 12).frame(height: 30)
-        .background(selected ? look.palette.lead : look.palette.edge.opacity(0.35), in: look.pill)
+    }
+
+    private func glyph(_ item: Act) -> some View {
+        let icon = item.icon.flatMap { $0.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" } ? nil : $0 }
+        return Text(icon ?? item.label).ui(13, .regular, look).foregroundStyle(look.palette.mute)
+            .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
     }
 
     private func pick(_ value: String, from selected: [String]) {

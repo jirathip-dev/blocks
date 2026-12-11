@@ -1,0 +1,8 @@
+{
+  "action": "open-option",
+  "id": "tabs",
+  "name": "option",
+  "options": [],
+  "selected": "a",
+  "type": "choice"
+}

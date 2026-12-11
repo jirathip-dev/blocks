@@ -272,8 +272,7 @@ impl Walk<'_> {
                 });
                 self.out.extend(bad.collect::<Vec<_>>());
                 if let Some(a) = o.get("action").and_then(Value::as_str) {
-                    let key = (scope.to_string(), a.to_string());
-                    if let Some(first) = self.acts.insert(key, at.into()) {
+                    if let Some(first) = self.acts.insert((scope.to_string(), a.to_string()), at.into()) {
                         self.out.push(Fault::ActTwice {
                             block: scope.into(),
                             action: a.into(),
@@ -281,9 +280,10 @@ impl Walk<'_> {
                         });
                     }
                 }
+                let own = o.get("value").and_then(Value::as_str).map(|v| format!("{scope}/{v}"));
                 for (k, x) in o.iter().filter(|(k, _)| *k != "fallback") {
                     if let Some(p) = inner(x, k) {
-                        self.sends(x, &p, scope);
+                        self.sends(x, &p, own.as_deref().filter(|_| k == "acts").unwrap_or(scope));
                     }
                 }
             }

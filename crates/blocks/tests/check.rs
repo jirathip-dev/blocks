@@ -171,6 +171,16 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
             json!({"type": "screen", "id": "s", "focus": true, "blocks": [{"type": "section", "id": "a", "side": true, "blocks": []}]}),
             vec![],
         ),
+        (
+            "option-acts",
+            json!({"type": "screen", "id": "s", "blocks": [
+                {"type": "choice", "id": "t", "name": "tab", "action": "open", "options": [
+                    {"value": "a", "label": "A", "acts": [{"label": "Copy", "action": "copy"}, {"label": "Again", "action": "copy"}]},
+                    {"value": "b", "label": "B", "acts": [{"label": "Copy", "action": "copy"}, {"label": "Open", "action": "open"}]}
+                ]}
+            ]}),
+            vec![],
+        ),
         ("no-object", json!("screen"), vec![]),
     ]
 }

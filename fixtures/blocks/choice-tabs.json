@@ -1,0 +1,114 @@
+{
+  "type": "choice",
+  "id": "tabs",
+  "name": "option",
+  "action": "open-option",
+  "selected": "a",
+  "options": [
+    {
+      "value": "a",
+      "label": "Option A",
+      "acts": [
+        {
+          "label": "Mark final",
+          "icon": "☆",
+          "action": "mark-final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "label": "Copy",
+          "icon": "⧉",
+          "action": "copy-option",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "label": "Delete",
+          "icon": "×",
+          "action": "delete-option",
+          "values": {
+            "option": "a"
+          },
+          "confirm": {
+            "title": "Delete Option A?",
+            "ok": "Delete",
+            "destructive": true
+          }
+        }
+      ]
+    },
+    {
+      "value": "b",
+      "label": "Option B",
+      "acts": [
+        {
+          "label": "Final",
+          "icon": "★",
+          "action": "unmark-final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "label": "Copy",
+          "icon": "⧉",
+          "action": "copy-option",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "label": "Delete",
+          "icon": "×",
+          "action": "delete-option",
+          "values": {
+            "option": "b"
+          },
+          "confirm": {
+            "title": "Delete Option B?",
+            "ok": "Delete",
+            "destructive": true
+          }
+        }
+      ]
+    },
+    {
+      "value": "c",
+      "label": "Option C",
+      "acts": [
+        {
+          "label": "Mark final",
+          "icon": "☆",
+          "action": "mark-final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "label": "Copy",
+          "icon": "⧉",
+          "action": "copy-option",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "label": "Delete",
+          "icon": "×",
+          "action": "delete-option",
+          "values": {
+            "option": "c"
+          },
+          "confirm": {
+            "title": "Delete Option C?",
+            "ok": "Delete",
+            "destructive": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -60,6 +60,11 @@ pressed, and a value that names no option marks none. The app owns it: no render
 app's next screen does (`diff` sends it as a `merge`). A client with no picture decoder (the desktop) draws the
 tiles' labels. An option with a `tap` runs that tap instead (a `url` opens, an `action` sends its own `values`): a
 grid of such tiles with no `selected` is a launcher (`fixtures/blocks/choice-apps.json`).
+A chip (a choice with a `name` and no pictures) may carry a `tone`: its picked fill and its unpicked outline take
+that tone's colour, so filter chips keep a colour key (`fixtures/blocks/choice-phases.json`). It may carry up to three
+`acts` drawn after its label (an icon, else the label, each named by its label): a tap on one runs that act, with its
+`confirm`, and never picks the chip (`fixtures/blocks/choice-tabs.json`). `Built::check` checks an option's acts' actions
+per option, and refuses `tone` or `acts` outside chips and more than three acts.
 
 A `section` with `fold` folds: its header is a button that says whether it is expanded, and `fold.open` says whether
 the screen draws it open; a shut one draws its header alone. A tap on the header sends the action `fold` with `block`

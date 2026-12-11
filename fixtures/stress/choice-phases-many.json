@@ -1,0 +1,1013 @@
+{
+  "action": "filter",
+  "id": "phases",
+  "multi": true,
+  "name": "phase",
+  "options": [
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-0"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-1"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-2"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-3"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-4"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-5"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-6"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-7"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-8"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-9"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-10"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-11"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-12"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-13"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-14"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-15"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-16"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-17"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-18"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-19"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-20"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-21"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-22"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-23"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-24"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-25"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-26"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-27"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-28"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-29"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-30"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-31"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-32"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-33"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-34"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-35"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-36"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-37"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-38"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-39"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-40"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-41"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-42"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-43"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-44"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-45"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-46"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-47"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-48"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-49"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-50"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-51"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-52"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-53"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-54"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-55"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-56"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-57"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-58"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-59"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-60"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-61"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-62"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-63"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-64"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-65"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-66"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-67"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-68"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-69"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-70"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-71"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-72"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-73"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-74"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-75"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-76"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-77"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-78"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-79"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-80"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-81"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-82"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-83"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-84"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-85"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-86"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-87"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-88"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-89"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-90"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-91"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-92"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-93"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-94"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-95"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-96"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-97"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-98"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-99"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-100"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-101"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-102"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-103"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-104"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-105"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-106"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-107"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-108"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-109"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-110"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-111"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-112"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-113"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-114"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-115"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-116"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-117"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-118"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-119"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-120"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-121"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-122"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-123"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-124"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-125"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-126"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-127"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-128"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-129"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-130"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-131"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-132"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-133"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-134"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-135"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-136"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-137"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-138"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-139"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-140"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-141"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-142"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-143"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-144"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-145"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-146"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-147"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-148"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-149"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-150"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-151"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-152"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-153"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-154"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-155"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-156"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-157"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-158"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-159"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-160"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-161"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-162"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-163"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-164"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-165"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-166"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-167"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-168"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-169"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-170"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-171"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-172"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-173"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-174"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-175"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-176"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-177"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-178"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-179"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-180"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-181"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-182"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-183"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-184"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-185"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-186"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-187"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-188"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-189"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-190"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-191"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-192"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-193"
+    },
+    {
+      "label": "Quoted",
+      "tone": "accent",
+      "value": "quoted-194"
+    },
+    {
+      "label": "Job",
+      "tone": "ok",
+      "value": "job-195"
+    },
+    {
+      "label": "Lost",
+      "tone": "bad",
+      "value": "lost-196"
+    },
+    {
+      "label": "Finished",
+      "tone": "mute",
+      "value": "finished-197"
+    },
+    {
+      "label": "Prospect",
+      "tone": "info",
+      "value": "prospect-198"
+    },
+    {
+      "label": "Budgetary",
+      "tone": "warn",
+      "value": "budgetary-199"
+    }
+  ],
+  "selected": [
+    "quoted",
+    "job"
+  ],
+  "type": "choice"
+}

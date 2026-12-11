@@ -179,9 +179,15 @@ summary.stl:hover .sto{text-decoration:underline}
 .chl .chq-d{font-style:normal;color:var(--mute)}
 .chart:has(.chq:focus-visible:is([data-phase=pressed],[data-phase=previewing])) .chg::after{content:"↑ ↓ one step · Shift ten steps · Enter drop · Esc cancel";grid-column:2;margin-top:var(--s2);font-size:var(--fs-meta);color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s4);margin:var(--s4) 0;padding:0 var(--s1)}
-.chips button.on{background:var(--l);color:var(--bg)}
+.chips button.on{background:var(--t,var(--l));color:var(--bg)}
 .chips button>span::before{content:"✓\a0"/"";visibility:hidden}
 .chips button[aria-pressed=true]>span::before{visibility:visible}
+.chips :is(.ok,.working){--t:var(--g)}.chips :is(.warn,.needs){--t:var(--a)}.chips :is(.bad,.fail){--t:var(--r)}.chips .done{--t:var(--l)}.chips .info{--t:var(--c)}.chips .accent{--t:var(--p)}.chips :is(.mute,.idle){--t:var(--mute)}
+.chips button:not(.on):is(.ok,.working,.warn,.needs,.bad,.fail,.done,.info,.accent,.mute,.idle){color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
+.chips .tab{display:inline-flex;align-items:center;gap:var(--s1)}
+.chips button.ia{min-width:var(--hit);padding:0;color:var(--mute)}
+.chips button.ia::before,.chips button.ia::after{content:none}
+@media (max-width:599px){.chips .tab>button{--ctl:var(--hit)}}
 :is(button,a).pick{display:flex;box-sizing:border-box;width:100%;height:auto;min-height:var(--ctl);padding:calc((var(--ctl) - 1.35em) / 2) 1ch;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.35;text-transform:none}
 :is(button,a).pick::after{inset:calc(-1 * var(--s1)) calc(-1 * var(--s2));align-items:flex-start;padding-top:calc(var(--s1) + (var(--ctl) - 1.35em) / 2)}
 :is(button,a).pick::before{top:calc((var(--ctl) - 1.35em) / 2)}

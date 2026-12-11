@@ -35,3 +35,26 @@ fn a_launcher_tile_with_a_tap_url_opens_it_and_one_without_sends_the_choice_acti
     assert_eq!((block.as_str(), action.as_str()), ("apps", "open-app"));
     assert_eq!(values["choice"], "people");
 }
+
+#[test]
+fn a_tabs_act_sends_its_own_action_and_never_picks_the_tab_while_the_tab_still_picks() {
+    use crate::support::run::{fixture, run, sent};
+    let mut r = run(serde_json::json!({"type": "screen", "id": "s", "blocks": [fixture("choice-tabs.json")]}));
+    for name in ["Option B", "Mark final", "Final", "Copy", "Delete"] {
+        assert!(r.has(name), "{name}");
+    }
+    let acted = sent(&r.press("Delete"));
+    assert_eq!(
+        acted,
+        vec![(
+            "tabs".into(),
+            "delete-option".into(),
+            serde_json::json!({"option": "a"})
+        )]
+    );
+    let picked = sent(&r.press("Option C"));
+    assert_eq!(
+        picked,
+        vec![("tabs".into(), "open-option".into(), serde_json::json!({"option": "c"}))]
+    );
+}

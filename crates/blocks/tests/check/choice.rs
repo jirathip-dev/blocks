@@ -1,4 +1,4 @@
-use blocks::{Block, Built, Choice, ChoiceDefault, ChoiceOption, Fault, MediaType, Other, Screen};
+use blocks::{Act, Block, Built, Choice, ChoiceDefault, ChoiceOption, Fault, MediaType, Other, Screen, Tone};
 use serde_json::{json, Value};
 
 fn opts() -> Vec<ChoiceOption> {
@@ -69,4 +69,50 @@ fn a_named_choice_goes_one_version_behind_as_chips_with_its_pick_as_a_list_and_o
     let kept: Value = serde_json::from_slice(&m.write(&Block::Choice(Box::new(plain))).unwrap()).unwrap();
     assert_eq!(kept["type"], "choice");
     assert_eq!(kept["selected"], "low");
+}
+
+#[test]
+fn an_option_takes_a_tone_and_at_most_three_acts_only_as_a_chip() {
+    let act = |a: &str| Act {
+        label: a.into(),
+        action: Some(a.into()),
+        ..Act::default()
+    };
+    let with = |tone: Option<Tone>, n: usize| {
+        vec![ChoiceOption {
+            tone,
+            acts: (n > 0).then(|| ["a", "b", "c", "d"].into_iter().take(n).map(act).collect()),
+            ..opts().remove(0)
+        }]
+    };
+    let cases = [
+        (Choice::new(with(Some(Tone::Ok), 3)).name("n"), None),
+        (
+            Choice::new(with(None, 4)).name("n"),
+            Some("an option with more than 3 `acts`"),
+        ),
+        (
+            Choice::new(with(Some(Tone::Ok), 0)).action("a"),
+            Some("an option's `tone` or `acts` outside chips (a `name` and no `src`)"),
+        ),
+        (
+            Choice::new(vec![ChoiceOption {
+                src: Some("/p.png".into()),
+                ..with(None, 1).remove(0)
+            }])
+            .name("n"),
+            Some("an option's `tone` or `acts` outside chips (a `name` and no `src`)"),
+        ),
+    ];
+    for (c, says) in cases {
+        assert_eq!(why(c).as_deref(), says);
+    }
+}
+
+#[test]
+fn each_option_is_its_own_scope_for_its_acts_actions() {
+    let (_, screen, _) = super::faulty().into_iter().find(|(n, ..)| *n == "option-acts").unwrap();
+    let faults = serde_json::to_value(Built::new(screen).check(&[])).unwrap();
+    let want = json!([{"fault": "act-twice", "block": "t/a", "action": "copy", "at": ["/blocks/0/options/0/acts/0", "/blocks/0/options/0/acts/1"]}]);
+    assert_eq!(faults, want);
 }

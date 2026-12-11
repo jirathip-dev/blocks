@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "tabs",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "option",
+  "children": []
+}

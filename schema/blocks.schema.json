@@ -1721,8 +1721,17 @@
       "type": "object"
     },
     "ChoiceOption": {
-      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.",
+      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label.",
       "properties": {
+        "acts": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "confirm": {
           "anyOf": [
             {
@@ -1746,6 +1755,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
             },
             {
               "type": "null"

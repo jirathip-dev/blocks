@@ -2691,6 +2691,15 @@ var defs = {
   },
   "ChoiceOption": {
     "properties": {
+      "acts": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "confirm": {
         "anyOf": [
           {
@@ -2714,6 +2723,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
           },
           {
             "type": "null"
@@ -11601,7 +11620,8 @@ var Walk = class {
       this.acts.set(key, at2);
       if (first !== void 0) this.out.push({ fault: "act-twice", block: scope, action, at: [first, at2] });
     }
-    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, scope);
+    const value2 = str2(v["value"]);
+    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, k === "acts" && value2 !== void 0 ? `${scope}/${value2}` : scope);
   }
   core(kind, o, top) {
     const def = defs[kinds[kind] ?? ""];

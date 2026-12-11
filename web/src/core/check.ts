@@ -145,7 +145,8 @@ class Walk {
       this.acts.set(key, at);
       if (first !== undefined) this.out.push({ fault: "act-twice", block: scope, action, at: [first, at] });
     }
-    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at}/${k}`, scope);
+    const value = str(v["value"]);
+    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at}/${k}`, k === "acts" && value !== undefined ? `${scope}/${value}` : scope);
   }
 
   core(kind: string, o: Obj, top: Obj) {

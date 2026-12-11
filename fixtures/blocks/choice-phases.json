@@ -1,0 +1,43 @@
+{
+  "type": "choice",
+  "id": "phases",
+  "name": "phase",
+  "multi": true,
+  "action": "filter",
+  "selected": [
+    "quoted",
+    "job"
+  ],
+  "options": [
+    {
+      "value": "prospect",
+      "label": "Prospect",
+      "tone": "info"
+    },
+    {
+      "value": "budgetary",
+      "label": "Budgetary",
+      "tone": "warn"
+    },
+    {
+      "value": "quoted",
+      "label": "Quoted",
+      "tone": "accent"
+    },
+    {
+      "value": "job",
+      "label": "Job",
+      "tone": "ok"
+    },
+    {
+      "value": "lost",
+      "label": "Lost",
+      "tone": "bad"
+    },
+    {
+      "value": "finished",
+      "label": "Finished",
+      "tone": "mute"
+    }
+  ]
+}

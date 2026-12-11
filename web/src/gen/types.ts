@@ -64,7 +64,7 @@ export type Choice = { action?: string | null; default?: ChoiceDefault | null; i
 
 export type ChoiceDefault = { label?: string | null; until: string; value: string };
 
-export type ChoiceOption = { confirm?: Confirm | null; label: string; src?: string | null; tap?: Tap | null; value: string; values?: Record<string, unknown> | null };
+export type ChoiceOption = { acts?: Act[] | null; confirm?: Confirm | null; label: string; src?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
 
 export type ColourField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; palette?: SeriesHue[] | null; show?: Expr | null; value?: SeriesHue | null; was?: string | null };
 
