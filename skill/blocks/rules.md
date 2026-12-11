@@ -3168,6 +3168,9 @@ Incorrect:
   "type": "screen"
 }
 ```
+```css
+.b-button{min-width:0;min-height:0;height:28px}
+```
 
 Correct:
 
