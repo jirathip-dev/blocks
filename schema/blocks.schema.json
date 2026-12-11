@@ -387,6 +387,20 @@
       ],
       "type": "object"
     },
+    "BarSeries": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SeriesColour"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "One categorical colour for a bar, or several stacked into bands when the bar belongs to multiple groups."
+    },
     "Block": {
       "anyOf": [
         {
@@ -8768,6 +8782,44 @@
       ],
       "type": "object"
     },
+    "SeriesColour": {
+      "anyOf": [
+        {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/SeriesHue"
+        }
+      ],
+      "description": "A categorical series colour: a palette index (modulo twelve) or one of the twelve named hues."
+    },
+    "SeriesHue": {
+      "anyOf": [
+        {
+          "enum": [
+            "blue",
+            "teal",
+            "green",
+            "olive",
+            "amber",
+            "orange",
+            "red",
+            "rose",
+            "purple",
+            "indigo",
+            "brown",
+            "slate"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "SeriesMark": {
       "anyOf": [
         {
@@ -10795,7 +10847,7 @@
       "type": "object"
     },
     "TimeBar": {
-      "description": "A bar from `start` to `end`, both ISO days and both drawn; `fixed` takes no gesture.",
+      "description": "A bar from `start` to `end`, both ISO days and both drawn; `series` colours it categorically and `fixed` takes no gesture.",
       "properties": {
         "end": {
           "type": "string"
@@ -10822,6 +10874,16 @@
           "type": [
             "integer",
             "null"
+          ]
+        },
+        "series": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BarSeries"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "start": {

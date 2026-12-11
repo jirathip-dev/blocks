@@ -51,3 +51,61 @@ test("a month label shows its full name, the short name with the year, the short
     for (const m of got) deepStrictEqual([m.clipped, m.shown], [false, m.longest], `${w} ${px}`);
   }
 });
+
+test("categorical series bars draw distinct colours in light and dark modes and stack multi-group bands", async () => {
+  const probe = async (scheme) => {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 600 }, colorScheme: scheme });
+    await page.route("**/*", (r) => {
+      const p = r.request().url().slice(BASE.length);
+      if (p === "") return r.fulfill({ body: "<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><body><main id=root></main>", contentType: "text/html" });
+      if (p === "blocks.js" || p === "core.js" || p === "blocks.css") return r.fulfill({ body: readFileSync(at(`../dist/${p}`)), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
+      return r.fulfill({ status: 404 });
+    });
+    await page.goto(BASE);
+    const res = await page.evaluate(async (mode) => {
+      const [B, C] = await Promise.all([import(new URL("blocks.js", location.href).href), import(new URL("core.js", location.href).href)]);
+      const style = document.createElement("style");
+      style.textContent = C.css(C.defaultPair[mode]);
+      document.head.append(style);
+      const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} } };
+      const block = {
+        type: "timeline",
+        id: "t",
+        from: "2026-12-01",
+        to: "2026-12-10",
+        tracks: [
+          { id: "r0", title: "By index", bars: [{ id: "b0", start: "2026-12-01", end: "2026-12-03", label: "Zero", series: 0 }, { id: "b1", start: "2026-12-04", end: "2026-12-06", label: "Wrap", series: 12 }] },
+          { id: "r1", title: "By name", bars: [{ id: "b2", start: "2026-12-01", end: "2026-12-04", label: "Rose", series: "rose", tone: "bad" }, { id: "b3", start: "2026-12-05", end: "2026-12-08", label: "Fallback", series: "mystery", tone: "ok" }] },
+          { id: "r2", title: "Stacked", bars: [{ id: "b4", start: "2026-12-01", end: "2026-12-08", label: "Multi", series: ["blue", 4, "purple"] }] },
+        ],
+      };
+      document.getElementById("root").append(B.render(block, ctx));
+      return [...document.querySelectorAll(".tmb")].map((el) => {
+        const cs = getComputedStyle(el);
+        const bands = [...el.querySelectorAll(".tmbg>i")].map((i) => {
+          const s = getComputedStyle(i);
+          return { border: s.borderLeftColor, bg: s.backgroundColor, h: i.getBoundingClientRect().height };
+        });
+        return { cls: el.className, border: cs.borderTopColor, bg: cs.backgroundColor, bands };
+      });
+    }, scheme);
+    await page.close();
+    return res;
+  };
+  const [light, dark] = [await probe("light"), await probe("dark")];
+  for (const bars of [light, dark]) {
+    deepStrictEqual(bars[0].cls, "tmb cat");
+    deepStrictEqual(bars[0].border, bars[1].border);
+    deepStrictEqual(bars[0].bg, bars[1].bg);
+    deepStrictEqual(bars[2].cls, "tmb cat");
+    deepStrictEqual(bars[2].border === bars[0].border, false);
+    deepStrictEqual(bars[3].cls, "tmb ok");
+    deepStrictEqual(bars[4].cls, "tmb cats");
+    deepStrictEqual(bars[4].bands.length, 3);
+    deepStrictEqual(new Set(bars[4].bands.map((b) => b.border)).size, 3);
+    for (const band of bars[4].bands) deepStrictEqual(band.h > 4, true);
+  }
+  deepStrictEqual(light[0].border === dark[0].border, false);
+  deepStrictEqual(light[2].border === dark[2].border, false);
+  deepStrictEqual(light[4].bands[1].border === dark[4].bands[1].border, false);
+});

@@ -60,6 +60,7 @@ export type Bar = {
     tone?: Tone | null;
     value: number;
 };
+export type BarSeries = SeriesColour | SeriesColour[];
 export type Block = ({
     type: "screen";
 } & Screen) | ({
@@ -1330,6 +1331,8 @@ export type Series = {
     tone?: Tone | null;
     values: number[];
 };
+export type SeriesColour = number | SeriesHue;
+export type SeriesHue = "blue" | "teal" | "green" | "olive" | "amber" | "orange" | "red" | "rose" | "purple" | "indigo" | "brown" | "slate";
 export type SeriesMark = "bar" | "line";
 export type SetState = {
     key: string;
@@ -1665,6 +1668,7 @@ export type TimeBar = {
     id: string;
     label?: string | null;
     progress?: number | null;
+    series?: BarSeries | null;
     start: string;
     tap?: Tap | null;
     tone?: Tone | null;

@@ -97,6 +97,9 @@ export type Scale = Axes & {
     labels?: Record<string, Label>;
 };
 export declare const termColours: readonly string[];
+export declare const seriesNames: readonly string[];
+export declare const seriesLight: readonly string[];
+export declare const seriesDark: readonly string[];
 export type IconMark = {
     line: [number, number][];
 } | {

@@ -27,14 +27,13 @@ mod icon;
 mod pack;
 mod pinned;
 mod scheme;
+mod series;
 mod style;
 
 pub use brand::{Brand, Family, Fonts, FontsOver, Name, Over, ThemeError, ThemeFormat, ThemeVariant};
 pub use code::{CodeError, LookCode, SchemeName};
 pub use finish::{At, Axis, Finish, LabelCase, LabelRole, On, Rule, Variant};
-pub use gate::{gate, Miss};
-pub use pack::{check_pack, Theme};
-pub use pinned::{resolve, Pinned};
+pub use gate::{gate, gate_series, Miss};
 pub use scheme::{default, Hex, Mode, PerMode, Scheme, Tokens, DEFAULT_STYLE};
 pub use style::{Affix, Easing, Format, Scale, Style, StyleLabel};
-pub use {axis::*, css::css, icon::*};
+pub use {axis::*, css::css, icon::*, pack::check_pack, pack::Theme, pinned::resolve, pinned::Pinned, series::*};

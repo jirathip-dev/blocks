@@ -1,6 +1,6 @@
 import { type ReactNode, type RefObject, useContext, useLayoutEffect, useRef, useState } from "react";
 import type { DaySpan, Gesture, Tap, TimeBar, Timeline, TimeRow } from "../../../src/core/index.ts";
-import { type BarGrab, barName, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../../src/core/kind/timeline.ts";
+import { type BarGrab, barName, barSeries, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../../src/core/kind/timeline.ts";
 import { type Driven, gestured, type Held, held } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
 import type { V } from "../draw.ts";
@@ -54,7 +54,9 @@ function shown(ghost: HTMLElement, tag: HTMLElement, home: { o: number; d: numbe
 function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, wires: Wire[]): ReactNode[] {
   const [s, e] = [day(x.start) ?? 0, day(x.end) ?? 0];
   const home = clip(s, e, ax);
-  const cls = ["tmb", x.tone, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
+  const cats = barSeries(x.series);
+  const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
+  const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
   const [w, ghost, tag, body] = [ref(), ref(), ref(), ref()];
   const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;
   const grips: ReactNode[] = [];
@@ -100,8 +102,10 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, wires: W
       if (ax.z > 1) g.addEventListener("pointerdown", (p) => p.stopImmediatePropagation(), { capture: true });
     }
   });
-  const kids = [x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own), ...grips];
-  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars({ ...home, y, gap }) }, ...kids), h("span", "tmtag", { ref: tag, ...vars({ o: home.o, y }) })];
+  const bg = cats.length > 1 ? h("div", "tmbg", { "aria-hidden": "true" }, ...cats.map((k) => h("i", "", vars({ k: `var(--cat-${k})` })))) : null;
+  const kids = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own), ...grips];
+  const style: Record<string, number | string> = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
+  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...kids), h("span", "tmtag", { ref: tag, ...vars({ o: home.o, y }) })];
 }
 
 function draw(b: Timeline, r: TimeRow, ax: Axis, gesture: Gesture, wires: Wire[]): ReactNode[] {

@@ -214,25 +214,61 @@ internal struct TimelineBlock: View {
         }
     }
 
+    private func seriesColor(_ c: SeriesColour) -> Color? {
+        switch c {
+        case .int(let i): return look.palette.series(Int(i))
+        case .seriesHue(let h): return SeriesHue.all.firstIndex(of: h).map(look.palette.series)
+        }
+    }
+
+    private func seriesColors(_ x: TimeBar) -> [Color] {
+        switch x.series {
+        case .seriesColour(let c): return seriesColor(c).map { [$0] } ?? []
+        case .list(let cs): return cs.compactMap(seriesColor)
+        case nil: return []
+        }
+    }
+
+    @ViewBuilder
+    private func barFill(_ x: TimeBar, _ cats: [Color]) -> some View {
+        if cats.count > 1 {
+            VStack(spacing: 0) {
+                ForEach(Array(cats.enumerated()), id: \.offset) { _, c in
+                    ZStack(alignment: .leading) {
+                        look.palette.card.overlay(c.opacity(Token.wash))
+                        Rectangle().fill(c).frame(width: Token.rule)
+                    }
+                }
+            }
+        } else if let c = cats.first {
+            look.palette.card.overlay(c.opacity(Token.wash))
+            Rectangle().fill(c).frame(width: Token.rule)
+        } else {
+            Rectangle().fill(look.palette.card)
+            Rectangle().fill(tone(x)).frame(width: Token.rule)
+        }
+    }
+
     private func bar(_ x: TimeBar, _ y: CGFloat, _ ax: Axis) -> some View {
         let (s, e) = (dayNumber(held[x.id]?.start ?? x.start) ?? ax.f, dayNumber(held[x.id]?.end ?? x.end) ?? ax.f)
         let (a, b) = (max(s, ax.f), min(e, ax.t))
         let name =
             "\(x.label ?? "Bar"), \(dayWords(x.start, x.end))\(x.progress.map { ", \($0) % done" } ?? "")\(x.fixed == true ? ", fixed" : "")"
         let fixed = x.fixed == true
+        let cats = seriesColors(x)
+        let accent = cats.count == 1 ? cats[0] : look.palette.lead
         let grips = !fixed && block.stretch != nil && ax.level == 1
         return ZStack(alignment: .leading) {
-            Rectangle().fill(look.palette.card)
-            Rectangle().fill(tone(x)).frame(width: 3)
+            barFill(x, cats)
             if let p = x.progress {
-                Rectangle().fill(fixed ? look.palette.mute : look.palette.lead).frame(height: 2)
+                Rectangle().fill(fixed ? look.palette.mute : accent).frame(height: 2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .scaleEffect(x: CGFloat(p) / 100, anchor: .leading)
             }
             Text(x.label ?? "").ui(13, .regular, look).lineLimit(1).truncationMode(.tail).padding(.leading, 11)
                 .padding(.trailing, 8).foregroundStyle(fixed ? look.palette.mute : look.palette.foreground)
         }
-        .overlay(Rectangle().strokeBorder(fixed ? look.palette.edge : look.palette.lead, lineWidth: 1))
+        .overlay(Rectangle().strokeBorder(fixed ? look.palette.edge : accent, lineWidth: 1))
         .frame(width: max(ax.day, CGFloat(b - a + 1) * ax.day), height: 28)
         .modifier(Grabbed(block: block, grab: .bar(x.id, .body), gesture: block.move, label: name, day: ax.day) { held[x.id] = $0 })
         .overlay(alignment: .leading) { if grips && s >= ax.f { grip(x, .start, ax) } }

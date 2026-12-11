@@ -91,11 +91,20 @@ fn bar(w: &mut W<'_>, x: &TimeBar, y: i64, gap: i64, f: i64, t: i64) {
         return;
     };
     let (o, d) = (s.max(f) - f, e.min(t) - s.max(f) + 1);
-    let tone = x.tone.as_ref().and_then(|v| serde_json::to_value(v).ok());
+    let cats = x.series.as_ref().map_or_else(Vec::new, crate::kind::BarSeries::indices);
+    let tone = cats
+        .is_empty()
+        .then(|| x.tone.as_ref().and_then(|v| serde_json::to_value(v).ok()))
+        .flatten();
     let out = d <= 1 && gap >= 2 && x.label.is_some();
+    let kind = match cats.as_slice() {
+        [] => tone.as_ref().and_then(Value::as_str),
+        [_] => Some("cat"),
+        _ => Some("cats"),
+    };
     let cls: Vec<&str> = [
         Some("tmb"),
-        tone.as_ref().and_then(Value::as_str),
+        kind,
         (x.fixed == Some(true)).then_some("fix"),
         (s < f).then_some("cs"),
         (e > t).then_some("ce"),
@@ -104,8 +113,20 @@ fn bar(w: &mut W<'_>, x: &TimeBar, y: i64, gap: i64, f: i64, t: i64) {
     .into_iter()
     .flatten()
     .collect();
-    let style = format!("--o:{o};--d:{d};--y:{y};--gap:{gap}");
+    let extra = match cats.as_slice() {
+        [k] => format!(";--k:var(--cat-{k})"),
+        _ => String::new(),
+    };
+    let style = format!("--o:{o};--d:{d};--y:{y};--gap:{gap}{extra}");
     w.open("div", &cls.join(" "), &[("style", &style)]);
+    if cats.len() > 1 {
+        w.open("div", "tmbg", &[("aria-hidden", "true")]);
+        for k in &cats {
+            w.open("i", "", &[("style", &format!("--k:var(--cat-{k})"))]);
+            w.close("i");
+        }
+        w.close("div");
+    }
     if let Some(p) = x.progress {
         w.open("i", "tmp", &[("style", &format!("--p:{}", f64::from(p) / 100.0))]);
         w.close("i");

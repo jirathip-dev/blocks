@@ -60,11 +60,7 @@ extension Palette {
 
 extension Color {
     internal static func hex(_ value: UInt32) -> Color {
-        Color(
-            red: Double((value >> 16) & 0xff) / 255,
-            green: Double((value >> 8) & 0xff) / 255,
-            blue: Double(value & 0xff) / 255
-        )
+        Color(red: Double((value >> 16) & 0xff) / 255, green: Double((value >> 8) & 0xff) / 255, blue: Double(value & 0xff) / 255)
     }
 
     internal static func hex(_ token: String) -> Color? {
@@ -124,6 +120,11 @@ extension Palette {
         default: nil
         }
     }
+
+    internal func series(_ index: Int) -> Color {
+        let hexes = dark ? blocksSeriesDark : blocksSeriesLight
+        return Color.hex(hexes[((index % hexes.count) + hexes.count) % hexes.count]) ?? lead
+    }
 }
 
 internal enum Token {
@@ -133,5 +134,6 @@ internal enum Token {
     internal static let fs: CGFloat = 13
     internal static let meta: CGFloat = 12
     internal static let rule: CGFloat = 3
+    internal static let wash: Double = 0.16
     internal static let paper = Color.white
 }

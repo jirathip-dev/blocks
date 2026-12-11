@@ -378,7 +378,6 @@ swift/Sources/BlocksUI/Kind/Timeline.swift spacing: 2
 swift/Sources/BlocksUI/Kind/Timeline.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Timeline.swift width: 2
 swift/Sources/BlocksUI/Kind/Timeline.swift width: 22
-swift/Sources/BlocksUI/Kind/Timeline.swift width: 3
 swift/Sources/BlocksUI/Kind/Timeline.swift y: 8
 swift/Sources/BlocksUI/Kind/Timeline.swift y: 8
 swift/Sources/BlocksUI/Kind/Toast.swift .padding(.leading, 12

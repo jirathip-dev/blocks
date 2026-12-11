@@ -165,6 +165,22 @@ public struct Bar: Codable, Equatable, Sendable {
     }
 }
 
+public enum BarSeries: Codable, Equatable, Sendable {
+    case seriesColour(SeriesColour)
+    case list([SeriesColour])
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? SeriesColour(from: decoder) { self = .seriesColour(v) } else if let v = try? [SeriesColour](from: decoder) { self = .list(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no BarSeries")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .seriesColour(let v): try v.encode(to: encoder)
+        case .list(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
 public enum Block: Codable, Equatable, Sendable {
     case screen(Screen)
     case modal(Modal)
@@ -3432,6 +3448,40 @@ public struct Series: Codable, Equatable, Sendable {
     }
 }
 
+public enum SeriesColour: Codable, Equatable, Sendable {
+    case int(UInt8)
+    case seriesHue(SeriesHue)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? UInt8(from: decoder) { self = .int(v) } else if let v = try? SeriesHue(from: decoder) { self = .seriesHue(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no SeriesColour")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .int(let v): try v.encode(to: encoder)
+        case .seriesHue(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public struct SeriesHue: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let blue = Self(rawValue: "blue")
+    public static let teal = Self(rawValue: "teal")
+    public static let green = Self(rawValue: "green")
+    public static let olive = Self(rawValue: "olive")
+    public static let amber = Self(rawValue: "amber")
+    public static let orange = Self(rawValue: "orange")
+    public static let red = Self(rawValue: "red")
+    public static let rose = Self(rawValue: "rose")
+    public static let purple = Self(rawValue: "purple")
+    public static let indigo = Self(rawValue: "indigo")
+    public static let brown = Self(rawValue: "brown")
+    public static let slate = Self(rawValue: "slate")
+    public static let all: [Self] = [.blue, .teal, .green, .olive, .amber, .orange, .red, .rose, .purple, .indigo, .brown, .slate]
+}
+
 public struct SeriesMark: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -4293,16 +4343,18 @@ public struct TimeBar: Codable, Equatable, Sendable {
     public var id: String
     public var label: String?
     public var progress: UInt8?
+    public var series: BarSeries?
     public var start: String
     public var tap: Tap?
     public var tone: Tone?
 
-    public init(end: String, fixed: Bool? = nil, id: String, label: String? = nil, progress: UInt8? = nil, start: String, tap: Tap? = nil, tone: Tone? = nil) {
+    public init(end: String, fixed: Bool? = nil, id: String, label: String? = nil, progress: UInt8? = nil, series: BarSeries? = nil, start: String, tap: Tap? = nil, tone: Tone? = nil) {
         self.end = end
         self.fixed = fixed
         self.id = id
         self.label = label
         self.progress = progress
+        self.series = series
         self.start = start
         self.tap = tap
         self.tone = tone

@@ -376,6 +376,19 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "BarSeries": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/SeriesColour"
+      },
+      {
+        "items": {
+          "$ref": "#/$defs/SeriesColour"
+        },
+        "type": "array"
+      }
+    ]
+  },
   "Block": {
     "anyOf": [
       {
@@ -7697,6 +7710,42 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "SeriesColour": {
+    "anyOf": [
+      {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      {
+        "$ref": "#/$defs/SeriesHue"
+      }
+    ]
+  },
+  "SeriesHue": {
+    "anyOf": [
+      {
+        "enum": [
+          "blue",
+          "teal",
+          "green",
+          "olive",
+          "amber",
+          "orange",
+          "red",
+          "rose",
+          "purple",
+          "indigo",
+          "brown",
+          "slate"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "SeriesMark": {
     "anyOf": [
       {
@@ -9145,6 +9194,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "integer",
           "null"
+        ]
+      },
+      "series": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BarSeries"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "start": {

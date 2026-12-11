@@ -1,4 +1,4 @@
-import { type BarGrab, barName, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../core/kind/timeline.ts";
+import { type BarGrab, barName, barSeries, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../core/kind/timeline.ts";
 import type { DaySpan, Gesture, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
 import type { Ctx } from "../ctx.ts";
@@ -10,7 +10,7 @@ const WD = "SMTWTFS";
 
 type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; lane: () => number };
 
-const vars = (e: HTMLElement, v: Record<string, number>) => {
+const vars = (e: HTMLElement, v: Record<string, number | string>) => {
   e.style.cssText += Object.entries(v)
     .map(([k, n]) => `--${k}:${n};`)
     .join("");
@@ -53,16 +53,30 @@ function shown(ghost: HTMLElement, tag: HTMLElement, home: { o: number; d: numbe
   tag.style.transform = to ? `translateX(${(to.o - home.o) * px}px)` : "";
 }
 
+function barWrap(x: TimeBar, s: number, e: number, home: { o: number; d: number }, y: number, gap: number, ax: Axis): HTMLElement {
+  const cats = barSeries(x.series);
+  const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
+  const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
+  const style: Record<string, number | string> = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
+  const w = vars(el("div", cls.filter(Boolean).join(" ")), style);
+  if (cats.length > 1) {
+    const bg = el("div", "tmbg");
+    bg.setAttribute("aria-hidden", "true");
+    for (const k of cats) bg.append(vars(el("i"), { k: `var(--cat-${k})` }));
+    w.append(bg);
+  }
+  if (x.progress != null) w.append(vars(el("i", "tmp"), { p: x.progress / 100 }));
+  return w;
+}
+
 function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, c: Ctx, lane: HTMLElement) {
   const [s, e] = [day(x.start) ?? 0, day(x.end) ?? 0];
   const home = clip(s, e, ax);
-  const cls = ["tmb", x.tone, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
-  const w = vars(el("div", cls.filter(Boolean).join(" ")), { ...home, y, gap });
+  const w = barWrap(x, s, e, home, y, gap, ax);
   const ghost = vars(el("div", "tmgh"), { ...home, y });
   const tag = vars(el("span", "tmtag"), { o: home.o, y });
   const body = el("div", "tmbb");
   body.setAttribute("aria-label", barName(x));
-  if (x.progress != null) w.append(vars(el("i", "tmp"), { p: x.progress / 100 }));
   w.append(h("span", "tmbx", x.label ?? ""), body);
   lane.append(ghost, w, tag);
   const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;

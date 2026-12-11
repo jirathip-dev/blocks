@@ -26,6 +26,8 @@ export type Band = { blocks?: Block[] | null; header?: string | null; id: string
 
 export type Bar = { label: string; sub?: string | null; tone?: Tone | null; value: number };
 
+export type BarSeries = SeriesColour | SeriesColour[];
+
 export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
@@ -358,6 +360,10 @@ export type Seen = { at: string; detail: string; file?: string | null; line?: nu
 
 export type Series = { as?: SeriesMark | null; dash?: boolean | null; fixed?: boolean | null; name: string; step?: number | null; tone?: Tone | null; values: number[] };
 
+export type SeriesColour = number | SeriesHue;
+
+export type SeriesHue = "blue" | "teal" | "green" | "olive" | "amber" | "orange" | "red" | "rose" | "purple" | "indigo" | "brown" | "slate";
+
 export type SeriesMark = "bar" | "line";
 
 export type SetState = { key: string; to: Expr };
@@ -452,7 +458,7 @@ export type Tile = { label: string; spark?: number[] | null; tone?: Tone | null;
 
 export type Time = { label?: string | null; since?: string | null; until?: string | null };
 
-export type TimeBar = { end: string; fixed?: boolean | null; id: string; label?: string | null; progress?: number | null; start: string; tap?: Tap | null; tone?: Tone | null };
+export type TimeBar = { end: string; fixed?: boolean | null; id: string; label?: string | null; progress?: number | null; series?: BarSeries | null; start: string; tap?: Tap | null; tone?: Tone | null };
 
 export type TimeRow = { bars: TimeBar[]; id: string; subtitle?: string | null; tap?: Tap | null; title: string };
 

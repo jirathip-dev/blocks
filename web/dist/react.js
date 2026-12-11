@@ -19,7 +19,7 @@ function step(p, e, start2) {
 var MAX_DEPTH = 6;
 var kids = (n) => Object.values(n.slots ?? {}).flat();
 var height = (n) => 1 + Math.max(0, ...kids(n).map(height));
-var move = (id, into, slot, before2) => ({ edit: "move", id, into, slot, before: before2 });
+var move = (id, into, slot2, before2) => ({ edit: "move", id, into, slot: slot2, before: before2 });
 function path(n, id) {
   if (n.id === id) return [n.id];
   for (const k of kids(n)) {
@@ -29,9 +29,9 @@ function path(n, id) {
   return null;
 }
 function stay(n, grabbed) {
-  for (const [slot, list4] of Object.entries(n.slots ?? {})) {
+  for (const [slot2, list4] of Object.entries(n.slots ?? {})) {
     const i = list4.findIndex((k) => k.id === grabbed);
-    if (i >= 0) return move(grabbed, n.id, slot, list4[i + 1]?.id ?? null);
+    if (i >= 0) return move(grabbed, n.id, slot2, list4[i + 1]?.id ?? null);
   }
   for (const k of kids(n)) {
     const s = stay(k, grabbed);
@@ -48,14 +48,14 @@ function places(tree, slots, grabbed) {
   const walk = (host, d2) => {
     if (host.type === "screen") return;
     const fits2 = d2 + h3 <= MAX_DEPTH;
-    for (const slot of [...slots[host.type] ?? []].sort()) {
-      for (const k of host.slots?.[slot] ?? []) {
+    for (const slot2 of [...slots[host.type] ?? []].sort()) {
+      for (const k of host.slots?.[slot2] ?? []) {
         if (k.id === grabbed) continue;
-        if (fits2) out2.push(move(grabbed, host.id, slot, k.id));
+        if (fits2) out2.push(move(grabbed, host.id, slot2, k.id));
         if (fits2 && !above.includes(k.id) && depth + height(k) <= MAX_DEPTH + 1) out2.push({ edit: "swap", a: grabbed, b: k.id });
         walk(k, d2 + 1);
       }
-      if (fits2) out2.push(move(grabbed, host.id, slot, null));
+      if (fits2) out2.push(move(grabbed, host.id, slot2, null));
     }
   };
   walk(tree, 1);
@@ -370,8 +370,8 @@ function wire(list4, tree, size, o, refuse, done) {
     return got === true;
   };
   const ctx = { act: () => out2 ? deliver(out2) : Promise.resolve(false) };
-  const end = (host, slot) => {
-    const kids3 = nodes2.find(([n]) => n.id === host)?.[0].slots?.[slot] ?? [];
+  const end = (host, slot2) => {
+    const kids3 = nodes2.find(([n]) => n.id === host)?.[0].slots?.[slot2] ?? [];
     const last = kids3[kids3.length - 1];
     const deep = last ? read(last) : [];
     return rows3.get(deep[deep.length - 1]?.[0].id ?? host);
@@ -5333,6 +5333,7 @@ import { useContext as useContext33, useEffect as useEffect7, useLayoutEffect as
 
 // src/gen/schemes.ts
 var termColours = ["--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "--mute", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "#000000", "#00005f", "#000087", "#0000af", "#0000d7", "#0000ff", "#005f00", "#005f5f", "#005f87", "#005faf", "#005fd7", "#005fff", "#008700", "#00875f", "#008787", "#0087af", "#0087d7", "#0087ff", "#00af00", "#00af5f", "#00af87", "#00afaf", "#00afd7", "#00afff", "#00d700", "#00d75f", "#00d787", "#00d7af", "#00d7d7", "#00d7ff", "#00ff00", "#00ff5f", "#00ff87", "#00ffaf", "#00ffd7", "#00ffff", "#5f0000", "#5f005f", "#5f0087", "#5f00af", "#5f00d7", "#5f00ff", "#5f5f00", "#5f5f5f", "#5f5f87", "#5f5faf", "#5f5fd7", "#5f5fff", "#5f8700", "#5f875f", "#5f8787", "#5f87af", "#5f87d7", "#5f87ff", "#5faf00", "#5faf5f", "#5faf87", "#5fafaf", "#5fafd7", "#5fafff", "#5fd700", "#5fd75f", "#5fd787", "#5fd7af", "#5fd7d7", "#5fd7ff", "#5fff00", "#5fff5f", "#5fff87", "#5fffaf", "#5fffd7", "#5fffff", "#870000", "#87005f", "#870087", "#8700af", "#8700d7", "#8700ff", "#875f00", "#875f5f", "#875f87", "#875faf", "#875fd7", "#875fff", "#878700", "#87875f", "#878787", "#8787af", "#8787d7", "#8787ff", "#87af00", "#87af5f", "#87af87", "#87afaf", "#87afd7", "#87afff", "#87d700", "#87d75f", "#87d787", "#87d7af", "#87d7d7", "#87d7ff", "#87ff00", "#87ff5f", "#87ff87", "#87ffaf", "#87ffd7", "#87ffff", "#af0000", "#af005f", "#af0087", "#af00af", "#af00d7", "#af00ff", "#af5f00", "#af5f5f", "#af5f87", "#af5faf", "#af5fd7", "#af5fff", "#af8700", "#af875f", "#af8787", "#af87af", "#af87d7", "#af87ff", "#afaf00", "#afaf5f", "#afaf87", "#afafaf", "#afafd7", "#afafff", "#afd700", "#afd75f", "#afd787", "#afd7af", "#afd7d7", "#afd7ff", "#afff00", "#afff5f", "#afff87", "#afffaf", "#afffd7", "#afffff", "#d70000", "#d7005f", "#d70087", "#d700af", "#d700d7", "#d700ff", "#d75f00", "#d75f5f", "#d75f87", "#d75faf", "#d75fd7", "#d75fff", "#d78700", "#d7875f", "#d78787", "#d787af", "#d787d7", "#d787ff", "#d7af00", "#d7af5f", "#d7af87", "#d7afaf", "#d7afd7", "#d7afff", "#d7d700", "#d7d75f", "#d7d787", "#d7d7af", "#d7d7d7", "#d7d7ff", "#d7ff00", "#d7ff5f", "#d7ff87", "#d7ffaf", "#d7ffd7", "#d7ffff", "#ff0000", "#ff005f", "#ff0087", "#ff00af", "#ff00d7", "#ff00ff", "#ff5f00", "#ff5f5f", "#ff5f87", "#ff5faf", "#ff5fd7", "#ff5fff", "#ff8700", "#ff875f", "#ff8787", "#ff87af", "#ff87d7", "#ff87ff", "#ffaf00", "#ffaf5f", "#ffaf87", "#ffafaf", "#ffafd7", "#ffafff", "#ffd700", "#ffd75f", "#ffd787", "#ffd7af", "#ffd7d7", "#ffd7ff", "#ffff00", "#ffff5f", "#ffff87", "#ffffaf", "#ffffd7", "#ffffff", "#080808", "#121212", "#1c1c1c", "#262626", "#303030", "#3a3a3a", "#444444", "#4e4e4e", "#585858", "#626262", "#6c6c6c", "#767676", "#808080", "#8a8a8a", "#949494", "#9e9e9e", "#a8a8a8", "#b2b2b2", "#bcbcbc", "#c6c6c6", "#d0d0d0", "#dadada", "#e4e4e4", "#eeeeee"];
+var seriesNames = ["blue", "teal", "green", "olive", "amber", "orange", "red", "rose", "purple", "indigo", "brown", "slate"];
 
 // src/core/kind/terminal.ts
 var MOST2 = 500;
@@ -5677,6 +5678,12 @@ function lanes(bars2) {
   return { of: of2, n: Math.max(1, ends2.length) };
 }
 var barName = (x) => `${x.label ?? "Bar"}, ${words2(x.start, x.end)}${x.progress != null ? `, ${x.progress} % done` : ""}${x.fixed ? ", fixed" : ""}`;
+var slot = (c) => {
+  if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
+  const i = seriesNames.indexOf(c);
+  return i < 0 ? null : i;
+};
+var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
 
 // react/src/kinds/timeline.ts
 var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -5718,7 +5725,9 @@ function shown6(ghost, tag, home, to, px2, text5) {
 function bar5(b, x, y, gap, ax, wires) {
   const [s, e] = [day(x.start) ?? 0, day(x.end) ?? 0];
   const home = clip(s, e, ax);
-  const cls = ["tmb", x.tone, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
+  const cats = barSeries(x.series);
+  const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
+  const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
   const [w, ghost, tag, body2] = [ref2(), ref2(), ref2(), ref2()];
   const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;
   const grips = [];
@@ -5762,8 +5771,10 @@ function bar5(b, x, y, gap, ax, wires) {
       if (ax.z > 1) g.addEventListener("pointerdown", (p) => p.stopImmediatePropagation(), { capture: true });
     }
   });
-  const kids3 = [x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own3), ...grips];
-  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars({ ...home, y, gap }) }, ...kids3), h("span", "tmtag", { ref: tag, ...vars({ o: home.o, y }) })];
+  const bg = cats.length > 1 ? h("div", "tmbg", { "aria-hidden": "true" }, ...cats.map((k) => h("i", "", vars({ k: `var(--cat-${k})` })))) : null;
+  const kids3 = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own3), ...grips];
+  const style = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
+  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...kids3), h("span", "tmtag", { ref: tag, ...vars({ o: home.o, y }) })];
 }
 function draw2(b, r, ax, gesture, wires) {
   const [hit, ghost, tag] = [ref2(), ref2(), ref2()];
