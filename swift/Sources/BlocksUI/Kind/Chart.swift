@@ -15,8 +15,9 @@ internal struct ChartModel {
     internal let chart: Blocks.Named
     internal let scale: (lo: Double, hi: Double)
     internal let preview: PointMove?
+    internal var over: Int?
 
-    internal init(chart: Blocks.Named, preview: PointMove? = nil) {
+    internal init(chart: Blocks.Named, preview: PointMove? = nil, over: Int? = nil) {
         var c = chart
         if let p = preview, let si = c.series.firstIndex(where: { $0.name == p.series }), let i = c.x.firstIndex(of: p.at),
             c.series[si].values.indices.contains(i)
@@ -24,13 +25,22 @@ internal struct ChartModel {
             c.series[si].values[i] = p.y
             c.selected = p.at
         }
-        (self.chart, scale, self.preview) = (c, chart.axis, preview)
+        (self.chart, scale, self.preview, self.over) = (c, chart.axis, preview, over)
     }
 
     internal var thai: Bool { chart.lang == "th" }
     internal var empty: Bool { chart.x.isEmpty || chart.series.allSatisfy(\.values.isEmpty) }
     internal var picked: Int? { empty ? nil : chart.x.firstIndex { $0 == chart.selected } }
-    internal var readout: Int? { empty ? nil : picked ?? max(0, chart.x.count - 1) }
+    internal var readout: Int? { empty ? nil : over ?? picked ?? max(0, chart.x.count - 1) }
+
+    internal func toggled(_ x: String) -> String? { chart.selected == x ? nil : x }
+
+    internal static func slice(_ at: CGPoint, in side: CGFloat, starts: [Double]) -> Int? {
+        let (dx, dy) = (at.x - side / 2, at.y - side / 2), r = (dx * dx + dy * dy).squareRoot()
+        guard r > side / 2 - Token.s4 * 1.25, r < side / 2 + Token.s2 else { return nil }
+        let turn = (atan2(dx, -dy) / (2 * .pi) + 1).truncatingRemainder(dividingBy: 1)
+        return starts.lastIndex { $0 <= turn }
+    }
 
     internal var yTicks: [(Double, Double)] {
         let (lo, hi) = scale
@@ -124,15 +134,16 @@ internal struct ChartBlock: View {
 private struct NamedChart: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
-    @State private var picked: String?
+    @State private var picked: String??
     @State private var width: CGFloat = 390
     @State private var preview: PointMove?
+    @State private var over: Int?
     let block: Blocks.Named
 
     private var model: ChartModel {
         var c = block
         c.selected = picked ?? block.selected
-        return ChartModel(chart: c, preview: preview)
+        return ChartModel(chart: c, preview: preview, over: over)
     }
 
     var body: some View {
@@ -140,8 +151,8 @@ private struct NamedChart: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(block.title).ui(13, .semibold, look).foregroundStyle(look.palette.foreground)
                 .fixedSize(horizontal: false, vertical: true)
-            if block.chart == .donut { ChartDonut(model: m, pick: pick) } else {
-                ChartPlot(model: m, width: width, pick: pick, points: ChartPoints(block: block, model: m) { preview = $0 })
+            if block.chart == .donut { ChartDonut(model: m, pick: pick) { over = $0 } } else {
+                ChartPlot(model: m, width: width, pick: pick, hover: { over = $0 }, points: ChartPoints(block: block, model: m) { preview = $0 })
             }
             ChartTable(model: m)
         }
@@ -149,9 +160,10 @@ private struct NamedChart: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 
-    private func pick(_ x: String) {
-        picked = x
-        guard let tap = block.tap, let action = tap.action, tap.url == nil, tap.open == nil, tap.sheet == nil else { return }
+    private func pick(_ tapped: String) {
+        let now = model.toggled(tapped)
+        picked = .some(now)
+        guard let x = now, let tap = block.tap, let action = tap.action, tap.url == nil, tap.open == nil, tap.sheet == nil else { return }
         act(BlockAction(action: action, values: (tap.values ?? [:]).merging(["x": .string(x)]) { $1 }))
     }
 }
@@ -194,6 +206,7 @@ private struct ChartPlot: View {
     let model: ChartModel
     let width: CGFloat
     let pick: (String) -> Void
+    let hover: (Int?) -> Void
     let points: ChartPoints
 
     var body: some View {
@@ -219,7 +232,7 @@ private struct ChartPlot: View {
                 }
                 .ui(11, .regular, look).foregroundStyle(look.palette.mute).frame(width: 44, height: height)
                 VStack(spacing: 4) {
-                    marks.frame(height: height).overlay { columns }.overlay { points }
+                    marks.frame(height: height).overlay { columns }.overlay { points }.overlay { float }
                     HStack(spacing: 0) {
                         ForEach(Array(c.x.enumerated()), id: \.offset) { i, x in
                             Text(" ").frame(maxWidth: .infinity).overlay {
@@ -239,14 +252,49 @@ private struct ChartPlot: View {
         if model.empty {
             Text(c.empty ?? "No data yet").ui(13, .regular, look).foregroundStyle(look.palette.mute)
         } else {
-            HStack(spacing: 0) {
-                ForEach(Array(c.x.enumerated()), id: \.offset) { i, x in
-                    let vals = c.series.map { "\($0.name) \(model.value(model.at($0, i)))" }.joined(separator: ", ")
-                    Color.clear.contentShape(Rectangle()).onTapGesture { pick(x) }
-                        .accessibilityElement().accessibilityLabel("\(model.label(x, long: true)): \(vals)")
-                        .accessibilityAddTraits(model.picked == i ? [.isButton, .isSelected] : .isButton)
+            GeometryReader { geo in
+                HStack(spacing: 0) {
+                    ForEach(Array(c.x.enumerated()), id: \.offset) { i, x in
+                        let vals = c.series.map { "\($0.name) \(model.value(model.at($0, i)))" }.joined(separator: ", ")
+                        Color.clear.contentShape(Rectangle()).onTapGesture { pick(x) }
+                            .accessibilityElement().accessibilityLabel("\(model.label(x, long: true)): \(vals)")
+                            .accessibilityAddTraits(model.picked == i ? [.isButton, .isSelected] : .isButton)
+                    }
                 }
+                #if !os(watchOS)
+                    .onContinuousHover { phase in
+                        guard case .active(let at) = phase, geo.size.width > 0 else { return hover(nil) }
+                        hover(min(c.x.count - 1, max(0, Int(at.x / geo.size.width * CGFloat(c.x.count)))))
+                    }
+                #endif
             }
+        }
+    }
+
+    @ViewBuilder private var float: some View {
+        let c = model.chart, n = c.x.count
+        if let i = model.over, c.series.count > 1, c.x.indices.contains(i) {
+            GeometryReader { geo in
+                let col = geo.size.width / CGFloat(max(n, 1)), before = Double(i) < Double(n) / 2
+                VStack(alignment: .leading, spacing: Token.s2 / 2) {
+                    Text(model.label(c.x[i], long: true)).fontWeight(.semibold).foregroundStyle(look.palette.foreground)
+                    ForEach(Array(c.series.enumerated()), id: \.offset) { si, s in
+                        HStack(spacing: Token.s2 / 2) {
+                            Rectangle().fill(ChartModel.colour(s.tone, si, look.palette)).frame(width: Token.s2, height: model.chart.isLine(s) ? 2 : Token.s2)
+                            Text(s.name)
+                            Spacer(minLength: Token.s2)
+                            Text(model.value(model.at(s, i))).fontWeight(.semibold).foregroundStyle(look.palette.foreground)
+                        }
+                    }
+                }
+                .ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
+                .padding(.horizontal, Token.s2).padding(.vertical, Token.s2 / 2)
+                .background(look.palette.card, in: RoundedRectangle(cornerRadius: look.radius(Token.s2)))
+                .overlay { RoundedRectangle(cornerRadius: look.radius(Token.s2)).stroke(look.palette.edge, lineWidth: 1) }
+                .padding(before ? .leading : .trailing, (before ? CGFloat(i + 1) : CGFloat(n - i)) * col + Token.s2 / 2)
+                .frame(width: geo.size.width, alignment: before ? .topLeading : .topTrailing)
+            }
+            .allowsHitTesting(false).accessibilityHidden(true)
         }
     }
 
@@ -343,24 +391,33 @@ private struct ChartDonut: View {
     @Environment(\.look) private var look
     let model: ChartModel
     let pick: (String) -> Void
+    let hover: (Int?) -> Void
 
     var body: some View {
         let parts = model.slices, total = parts.map(\.value).reduce(0, +), p = look.palette
         let share = { (v: Double) in total > 0 ? v / total : 0 }
         let sel = parts.first { $0.name == model.chart.selected }
+        let shown = model.over.flatMap { parts.indices.contains($0) ? parts[$0] : nil } ?? sel
         let starts = parts.indices.map { i in parts.prefix(i).map { share($0.value) }.reduce(0, +) }
         VStack(alignment: .leading, spacing: 12) {
             ZStack {
                 ForEach(Array(parts.enumerated()), id: \.offset) { i, s in
                     Circle().trim(from: starts[i], to: max(starts[i], starts[i] + share(s.value) - 0.008))
-                        .stroke(ChartModel.colour(s.tone, i, p), lineWidth: sel == s ? 18 : 14).rotationEffect(.degrees(-90))
+                        .stroke(ChartModel.colour(s.tone, i, p), lineWidth: sel == s || model.over == i ? 18 : 14).rotationEffect(.degrees(-90))
                 }
                 VStack(spacing: 2) {
-                    Text(model.value(sel?.value ?? total)).ui(17, .semibold, look).foregroundStyle(p.foreground)
-                    Text(sel?.name ?? (model.thai ? "รวม" : "Total")).ui(11, .regular, look).foregroundStyle(p.mute)
+                    Text(model.value(shown?.value ?? total)).ui(17, .semibold, look).foregroundStyle(p.foreground)
+                    Text(shown?.name ?? (model.thai ? "รวม" : "Total")).ui(11, .regular, look).foregroundStyle(p.mute)
                 }
             }
-            .frame(width: 150, height: 150).padding(8).frame(maxWidth: .infinity)
+            .frame(width: 150, height: 150)
+            #if !os(watchOS)
+                .onContinuousHover { phase in
+                    guard case .active(let at) = phase else { return hover(nil) }
+                    hover(ChartModel.slice(at, in: 150, starts: starts))
+                }
+            #endif
+            .padding(8).frame(maxWidth: .infinity)
             ForEach(Array(parts.enumerated()), id: \.offset) { i, s in
                 let pct = "\(Int((share(s.value) * 100).rounded()))%"
                 Button { pick(s.name) } label: {
@@ -375,6 +432,11 @@ private struct ChartDonut: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain).accessibilityLabel("\(s.name): \(model.value(s.value)), \(pct)")
+                #if !os(watchOS)
+                    .onHover { inside in
+                        if inside { hover(i) } else if model.over == i { hover(nil) }
+                    }
+                #endif
             }
         }
     }

@@ -194,5 +194,6 @@ export function install() {
     createTextNode: (t) => new Text(t),
     createDocumentFragment: () => new Frag(),
     querySelectorAll: () => [],
+    addEventListener: () => {},
   };
 }

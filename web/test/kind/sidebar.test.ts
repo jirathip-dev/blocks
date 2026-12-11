@@ -84,6 +84,37 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 
+  test(`${adapter}: at 1440 a group in the closed rail flies out beside it on hover and on click with no backdrop, and Escape or a click outside closes it`, async () => {
+    const page = await open(1440, adapter);
+    const group = page.locator(".sdp button.sdk[aria-controls]").first();
+    const id = await group.getAttribute("aria-controls");
+    const flown = () => page.$eval(`#${id}`, (e) => e.matches(":popover-open"));
+    const at = await group.boundingBox();
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+    ok(await flown(), "hover flies it out at once");
+    await page.clock.runFor(400);
+    deepStrictEqual([await state(page), await flown(), await group.getAttribute("aria-expanded")], ["rail", true, "true"], "the rail stays closed under it");
+    const fly = await page.locator(`#${id}`).boundingBox();
+    ok(Math.abs(fly.y - at.y) < 2 && fly.x >= at.x + at.width && fly.x - (at.x + at.width) < 12, `beside its group: ${JSON.stringify({ fly, at })}`);
+    deepStrictEqual(await page.$$eval(`#${id} .sdl`, (ls) => ls.map((l) => [l.textContent, l.getBoundingClientRect().width > 8])), [["Spring launch", true], ["Archive", true]]);
+    deepStrictEqual(await page.$eval(`#${id}`, (e) => [getComputedStyle(e, "::backdrop").backgroundColor, document.querySelectorAll("dialog[open]").length]), ["rgba(0, 0, 0, 0)", 0], "no dimmed backdrop");
+    await page.keyboard.press("Escape");
+    strictEqual(await flown(), false, "Escape closes it");
+    await page.mouse.move(900, 300);
+    await page.clock.runFor(400);
+    await group.click();
+    await page.mouse.move(900, 300);
+    await page.clock.runFor(400);
+    ok(await flown(), "a click holds it open after the pointer leaves");
+    await page.mouse.click(900, 300);
+    strictEqual(await flown(), false, "a click outside closes it");
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+    await page.mouse.move(900, 300);
+    await page.clock.runFor(400);
+    strictEqual(await flown(), false, "a hover alone closes after the pointer leaves");
+    await page.close();
+  });
+
   test(`${adapter}: pin pushes the page aside, is remembered across a reload, and unpin goes back to the rail`, async () => {
     const page = await open(1440, adapter);
     await page.mouse.move(30, 300);

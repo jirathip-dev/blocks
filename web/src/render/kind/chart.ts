@@ -1,5 +1,5 @@
-import { at, axis, chart as rules, guides, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, slices, stepOf, th, tint, trace, value, yTicks } from "../../core/kind/chart.ts";
-import type { Chart, Named, PointMove, Tone } from "../../gen/types.ts";
+import { at, axis, chart as rules, guides, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, slices, stepOf, th, tint, toggled, trace, value, yTicks } from "../../core/kind/chart.ts";
+import type { Chart, Named, PointMove, Series, Tone } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
 import { sends } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
@@ -36,17 +36,32 @@ function tapBtn(c: Named, cls: string, attrs: string): string {
   return `<button class="${cls}"${attrs} type="button"${typeof a === "string" && a ? ` data-action="${esc(a)}"` : ""}>`;
 }
 
+const key = (c: Named, s: Series, si: number) => `<i class="chk${isLine(c, s) ? " chkl" : ""}${s.dash === true ? " chkd" : ""}" style="${colour(s.tone, si)}"></i>`;
+
 function legend(c: Named, i: number | null): string {
   let out = `<div class="chl">`;
   const x = i === null ? undefined : c.x[i];
   if (x !== undefined) out += tag("span", "chx", label(c, x, true));
   c.series.forEach((s, si) => {
-    const cls = `chk${isLine(c, s) ? " chkl" : ""}${s.dash === true ? " chkd" : ""}`;
-    out += `<span><i class="${cls}" style="${colour(s.tone, si)}"></i>${esc(s.name)}`;
+    out += `<span>${key(c, s, si)}${esc(s.name)}`;
     if (i !== null) out += tag("b", "", value(at(s, i), c));
     out += "</span>";
   });
   return out + "</div>";
+}
+
+function tip(c: Named, i: number): string {
+  const x = c.x[i], n = c.x.length, before = i < n / 2;
+  if (x === undefined || c.series.length < 2) return "";
+  let out = `<div class="chtip" aria-hidden="true" style="${before ? `left:${num(((i + 1) / n) * 100)}` : `right:${num(((n - i) / n) * 100)}`}%">${tag("b", "", label(c, x, true))}`;
+  c.series.forEach((s, si) => (out += `<span>${key(c, s, si)}${esc(s.name)}${tag("b", "", value(at(s, i), c))}</span>`));
+  return out + "</div>";
+}
+
+function centre(c: Named, i: number | null): string {
+  const parts = slices(c);
+  const p = (i === null ? undefined : parts[i]) ?? parts.find((p) => p.name === c.selected);
+  return `<div class="mid">${tag("b", "", value(p ? p.v : parts.reduce((a, p) => a + p.v, 0), c))}${tag("span", "", p ? p.name : th(c) ? "รวม" : "Total")}</div>`;
 }
 
 function table(c: Named, head: string[], rows: string[][]): string {
@@ -108,7 +123,7 @@ function donut(c: Named): string {
     ring += `<circle cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="${num(Math.max(0, len - 0.8))} ${num(100 - len + 0.8)}" stroke-dashoffset="${num(-off)}"${sel === p ? ` class="sel"` : ""} style="${colour(p.tone, i)}"/>`;
     off += len;
   });
-  let out = `<div class="chn"><div class="ring">${ring}</svg><div class="mid">${tag("b", "", value(sel ? sel.v : total, c))}${tag("span", "", sel ? sel.name : th(c) ? "รวม" : "Total")}</div></div><div class="rows">`;
+  let out = `<div class="chn"><div class="ring">${ring}</svg>${centre(c, null)}</div><div class="rows">`;
   parts.forEach((p, i) => {
     const aria = `${p.name}: ${value(p.v, c)}, ${pct(share(p.v))}`;
     out += `${tapBtn(c, sel === p ? "chr sel" : "chr", ` aria-label="${esc(aria)}"`)}<i class="chk" style="${colour(p.tone, i)}"></i>${tag("span", "nm", p.name)}${tag("b", "", value(p.v, c))}${tag("i", "pc", pct(share(p.v)))}</button>`;
@@ -135,17 +150,29 @@ function named(b: Named, ctx: Ctx): HTMLElement {
     root.querySelectorAll<HTMLButtonElement>(".chc,.chr").forEach((e, i) => {
       const x = keys()[i] ?? "";
       e.onclick = () => {
-        now = { ...now, selected: x };
+        now = { ...now, selected: toggled(now, x) };
         draw();
         const a = sends(b.tap);
-        if (typeof a === "string" && a) void ctx.act({ action: a, block: b.id, values: { ...b.tap?.values, x } });
+        if (now.selected !== null && typeof a === "string" && a) void ctx.act({ action: a, block: b.id, values: { ...b.tap?.values, x } });
       };
-      if (now.chart === "donut") return;
-      const read = (at: number | null) => root.querySelector(".chl")?.replaceWith(...nodes(legend(now, readout(now, at))));
-      e.onmouseenter = () => read(i);
-      e.onmouseleave = () => read(null);
+      e.onmouseenter = e.onfocus = () => over(i);
+      e.onmouseleave = e.onblur = () => over(null);
+    });
+    root.querySelectorAll<SVGElement>(".ring circle").forEach((e, i) => {
+      e.onmouseenter = () => over(i);
+      e.onmouseleave = () => over(null);
     });
     if (now.move) points(root, now, ctx, now.move);
+  };
+  const over = (i: number | null) => {
+    if (now.chart === "donut") {
+      root.querySelector(".mid")?.replaceWith(...nodes(centre(now, i)));
+      root.querySelectorAll(".ring circle").forEach((e, k) => e.classList.toggle("on", k === i));
+      return;
+    }
+    root.querySelector(".chl")?.replaceWith(...nodes(legend(now, readout(now, i))));
+    root.querySelector(".chtip")?.remove();
+    if (i !== null) root.querySelector(".chp")?.append(...nodes(tip(now, i)));
   };
   draw();
   rove(root);

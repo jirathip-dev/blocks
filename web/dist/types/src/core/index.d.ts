@@ -18,6 +18,7 @@ export { type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "./kind/si
 export { diffFolds, diffHead, diffMark, diffNumbers } from "./kind/diff.ts";
 export { built, type Built } from "./built.ts";
 export { share } from "./share.ts";
+export { apple, pressed } from "./keys.ts";
 export { haptic } from "./haptic.ts";
 export { settledGlyph } from "./settled.ts";
 export { nonce } from "./nonce.ts";

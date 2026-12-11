@@ -194,6 +194,8 @@ export const isEmpty = (c: Named) => c.x.length === 0 || c.series.every((s) => !
 export const pickOf = (c: Named) => (isEmpty(c) || c.x.indexOf(c.selected ?? "") < 0 ? null : c.x.indexOf(c.selected ?? ""));
 /// The x the legend reads: the hovered one, else the selected, else the last.
 export const readout = (c: Named, hover: number | null) => (isEmpty(c) ? null : (hover ?? pickOf(c) ?? Math.max(0, c.x.length - 1)));
+/// What a tap on `x` leaves selected: `x`, or nothing when `x` was already the selection.
+export const toggled = (c: Named, x: string): string | null => (c.selected === x ? null : x);
 
 /// A donut's slices, biggest first, the rest past four folded into one.
 export function slices(c: Named): Slice[] {

@@ -12109,6 +12109,15 @@ function share(prev, next) {
   return same ? prev : next;
 }
 
+// src/core/keys.ts
+var apple = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+function pressed(key, e, mac) {
+  const mod = key.startsWith("mod+");
+  const k = mod ? key.slice(4) : key;
+  const held2 = mac ? e.metaKey : e.ctrlKey;
+  return e.key.toLowerCase() === k.toLowerCase() && held2 === mod && !e.altKey && (mac ? !e.ctrlKey : !e.metaKey);
+}
+
 // src/core/haptic.ts
 var PATTERNS2 = /* @__PURE__ */ new Map([
   ["light", [10]],
@@ -12300,6 +12309,7 @@ export {
   actionOf,
   actions,
   along,
+  apple,
   apply,
   boxplot,
   built,
@@ -12382,6 +12392,7 @@ export {
   pick,
   picked,
   plot,
+  pressed,
   prose,
   reads,
   refused,

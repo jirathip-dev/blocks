@@ -29,6 +29,7 @@ export declare const at: (s: Series, i: number) => number | undefined;
 export declare const isEmpty: (c: Named) => boolean;
 export declare const pickOf: (c: Named) => number | null;
 export declare const readout: (c: Named, hover: number | null) => number | null;
+export declare const toggled: (c: Named, x: string) => string | null;
 export declare function slices(c: Named): Slice[];
 export declare const H = 180;
 export type Bar = {

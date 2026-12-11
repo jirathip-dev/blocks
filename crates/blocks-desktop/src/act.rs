@@ -114,8 +114,17 @@ pub(crate) fn run(ui: &Ui, cx: &mut Cx<'_>, a: &Act) {
     }
 }
 
-pub(crate) fn whole(ui: &mut Ui, cx: &mut Cx<'_>, t: Option<&Tap>, name: &str, add: impl FnOnce(&mut Ui, &mut Cx<'_>)) {
-    let Some(t) = t else { return add(ui, cx) };
+pub(crate) fn whole(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    t: Option<&Tap>,
+    name: &str,
+    add: impl FnOnce(&mut Ui, &mut Cx<'_>),
+) -> bool {
+    let Some(t) = t else {
+        add(ui, cx);
+        return false;
+    };
     let sense = if cx.on { Sense::click() } else { Sense::hover() };
     let bg_slot = ui.painter().add(egui::Shape::Noop);
     let r = ui
@@ -145,6 +154,7 @@ pub(crate) fn whole(ui: &mut Ui, cx: &mut Cx<'_>, t: Option<&Tap>, name: &str, a
         );
     }
     tapped(ui, cx, t, &r);
+    cx.on && r.clicked()
 }
 
 pub(crate) fn send(cx: &mut Cx<'_>, action: &str, values: Fields) {

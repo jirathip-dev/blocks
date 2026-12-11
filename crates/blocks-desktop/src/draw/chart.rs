@@ -5,8 +5,8 @@ use blocks::{Chart, ChartKind, Named, Fields, PointGrab, PointMove, PointReach, 
 use egui::accesskit::Role;
 use egui::emath::Numeric;
 use egui::{
-    pos2, vec2, Align, CollapsingHeader, Color32, Grid, Id, Layout, Pos2, Rect, Response, RichText, Sense, Shape,
-    Stroke, StrokeKind, TextWrapMode, Ui, UiBuilder, WidgetInfo,
+    pos2, vec2, Align, Align2, Area as Float, CollapsingHeader, Color32, Grid, Id, Layout, Order, Pos2, Rect, Response,
+    RichText, Sense, Shape, Stroke, StrokeKind, TextWrapMode, Ui, UiBuilder, WidgetInfo,
 };
 use serde_json::{Number, Value};
 
@@ -73,10 +73,35 @@ fn draw(c: &Chart, ui: &mut Ui, cx: &mut Cx<'_>) {
     });
 }
 
-fn tap_at(t: &Tap, x: &str) -> Tap {
+fn tap_at(t: &Tap, x: &str, sel: Option<&str>) -> Tap {
     let mut t = t.clone();
+    if sel == Some(x) {
+        t.action = None;
+    }
     t.values.get_or_insert_default().insert("x".into(), x.into());
     t
+}
+
+fn selected(b: &Named, ui: &Ui, id: Id) -> Option<String> {
+    ui.data(|d| d.get_temp::<(Option<String>, Option<String>)>(id.with("pick")))
+        .filter(|(from, _)| *from == b.selected)
+        .map_or_else(|| b.selected.clone(), |(_, to)| to)
+}
+
+fn choose(b: &Named, ui: &Ui, id: Id, x: &str, sel: Option<&str>) {
+    let to = (sel != Some(x)).then(|| x.to_owned());
+    ui.data_mut(|d| d.insert_temp(id.with("pick"), (b.selected.clone(), to)));
+}
+
+fn over(ui: &Ui, id: Id) -> Option<usize> {
+    ui.data(|d| d.get_temp::<Option<usize>>(id.with("over"))).flatten()
+}
+
+fn hover(ui: &Ui, id: Id, at: Option<usize>) {
+    if over(ui, id) != at {
+        ui.data_mut(|d| d.insert_temp(id.with("over"), at));
+        ui.ctx().request_repaint();
+    }
 }
 
 fn put(ui: &mut Ui, r: Rect, layout: Layout, fit: TextWrapMode, text: RichText) -> Response {
@@ -186,11 +211,13 @@ fn plot(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let n = b.x.len();
     let empty = n == 0 || b.series.iter().all(|s| s.values.is_empty());
-    let picked = b
-        .selected
+    let id = ui.scope_id().with("chart");
+    let sel = selected(b, ui, id);
+    let picked = sel
         .as_ref()
         .and_then(|s| b.x.iter().position(|x| x == s))
         .filter(|_| !empty);
+    let hovered = over(ui, id).filter(|i| *i < n && !empty);
     let width = ui.available_width();
     let h = if width < NARROW { H_NARROW } else { H };
     let held = b
@@ -198,7 +225,12 @@ fn plot(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>) {
         .as_ref()
         .and_then(|_| grabbed(b, ui, ui.scope_id().with("points"), h));
     let c = moved(b, held.as_ref());
-    let readout = held.as_ref().map(|h| h.at).or(picked).or_else(|| n.checked_sub(1));
+    let readout = held
+        .as_ref()
+        .map(|h| h.at)
+        .or(hovered)
+        .or(picked)
+        .or_else(|| n.checked_sub(1));
     legend(&c, ui, look, readout.filter(|_| !empty), held.as_ref());
     let (lo, hi) = b.axis();
     let gap = ui.spacing().item_spacing.x;
@@ -220,7 +252,11 @@ fn plot(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>) {
         let middle = Layout::centered_and_justified(egui::Direction::TopDown);
         put(ui, p, middle, TextWrapMode::Wrap, RichText::new(said).color(look.mute(ui)));
     } else {
-        columns(b, ui, cx, picked, &a);
+        let now = columns(b, ui, cx, (id, sel.as_deref(), picked), &a);
+        hover(ui, id, now);
+        if let Some(i) = hovered.filter(|_| held.is_none()) {
+            float(b, ui, look, &a, (id, i));
+        }
     }
     if let Some(g) = &b.moves {
         points(b, &c, ui, cx, held.as_ref(), (g.action.as_str(), g.name.as_str()), &a);
@@ -371,13 +407,37 @@ fn xlabels(b: &Named, ui: &mut Ui, look: &Look, picked: Option<usize>, a: &Area)
     }
 }
 
-fn columns(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, picked: Option<usize>, a: &Area) {
+fn float(b: &Named, ui: &Ui, look: &Look, a: &Area, (id, i): (Id, usize)) {
+    let Some(x) = b.x.get(i).filter(|_| b.series.len() > 1) else { return };
+    let (col, gap) = (a.col(i), ui.spacing().item_spacing.x / 2.0);
+    let (spot, pivot) = if 2 * i < b.x.len() {
+        (pos2(col.right() + gap, a.p.top()), Align2::LEFT_TOP)
+    } else {
+        (pos2(col.left() - gap, a.p.top()), Align2::RIGHT_TOP)
+    };
+    let area = Float::new(id.with("float")).order(Order::Tooltip).fixed_pos(spot).pivot(pivot);
+    area.interactable(false).show(ui.ctx(), |ui| {
+        look.surface(ui, None).show(ui, |ui| {
+            bidi::label(ui, RichText::new(label(b, x, true)).small().strong().color(look.fg(ui)));
+            for (si, s) in b.series.iter().enumerate() {
+                ui.horizontal(|ui| {
+                    key(ui, look.series(ui, s.tone.as_ref(), si), b.is_line(s), s.dash == Some(true));
+                    bidi::label(ui, RichText::new(&s.name).small().color(look.mute(ui)));
+                    bidi::label(ui, RichText::new(value(b, at(s, i))).small().strong().color(look.fg(ui)));
+                });
+            }
+        });
+    });
+}
+
+fn columns(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, (id, sel, picked): (Id, Option<&str>, Option<usize>), a: &Area) -> Option<usize> {
     let look = cx.look;
     let sense = if b.tap.is_some() && cx.on {
         Sense::click()
     } else {
         Sense::hover()
     };
+    let mut now = None;
     for (i, x) in b.x.iter().enumerate() {
         let vals: Vec<String> = b
             .series
@@ -388,6 +448,7 @@ fn columns(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, picked: Option<usize>, a: &A
         let r = ui.interact(a.col(i), ui.scope_id().with(("column", i)), sense);
         r.widget_info(|| WidgetInfo::selected(Role::Button, cx.on, picked == Some(i), &name));
         if r.hovered() {
+            now = Some(i);
             ui.painter()
                 .vline(r.rect.center().x, r.rect.y_range(), Stroke::new(1.0, look.edge(ui)));
         }
@@ -396,8 +457,12 @@ fn columns(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, picked: Option<usize>, a: &A
             let author = format!("action:{a}");
             ui.ctx().accesskit_node_builder(r.id, |n| n.set_author_id(author));
         }
-        act::tapped(ui, cx, &tap_at(t, x), &r);
+        act::tapped(ui, cx, &tap_at(t, x, sel), &r);
+        if cx.on && r.clicked() {
+            choose(b, ui, id, x, sel);
+        }
     }
+    now
 }
 
 struct Point<'a> {
@@ -472,7 +537,7 @@ fn point(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, pt: &Point<'_>, a: &Area) {
         }
     } else if r.clicked() {
         if let Some(t) = &b.tap {
-            act::tap(ui, cx, &tap_at(t, x));
+            act::tap(ui, cx, &tap_at(t, x, None));
         }
     }
 }
@@ -497,7 +562,9 @@ struct Ring {
     parts: Vec<(String, f64, Option<Tone>)>,
     total: f64,
     sel: Option<usize>,
+    over: Option<usize>,
     side: f32,
+    id: Id,
 }
 
 impl Ring {
@@ -513,21 +580,27 @@ impl Ring {
 fn donut(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>) {
     let parts = b.slices();
     let narrow = ui.available_width() < NARROW;
+    let id = ui.scope_id().with("chart");
+    let sel = selected(b, ui, id);
     let d = Ring {
         total: parts.iter().map(|p| p.1).sum(),
-        sel: parts.iter().position(|p| b.selected.as_ref() == Some(&p.0)),
+        sel: parts.iter().position(|p| sel.as_ref() == Some(&p.0)),
+        over: over(ui, id).filter(|i| *i < parts.len()),
         side: if narrow { RING_NARROW } else { RING },
         parts,
+        id,
     };
+    let (mut on_ring, mut on_row) = (None, None);
     if narrow {
-        ui.vertical_centered(|ui| ring(b, ui, cx.look, &d));
-        ui.vertical(|ui| slices(b, ui, cx, &d));
+        ui.vertical_centered(|ui| on_ring = ring(b, ui, cx.look, &d));
+        ui.vertical(|ui| on_row = slices(b, ui, cx, &d));
     } else {
         ui.horizontal(|ui| {
-            ring(b, ui, cx.look, &d);
-            ui.vertical(|ui| slices(b, ui, cx, &d));
+            on_ring = ring(b, ui, cx.look, &d);
+            ui.vertical(|ui| on_row = slices(b, ui, cx, &d));
         });
     }
+    hover(ui, id, on_ring.or(on_row));
     let head = ["", b.series.first().map_or("", |s| s.name.as_str()), "%"].map(String::from);
     let cells: Vec<Vec<String>> = d
         .parts
@@ -537,8 +610,8 @@ fn donut(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>) {
     table(b, ui, cx.look, &head, &cells);
 }
 
-fn ring(b: &Named, ui: &mut Ui, look: &Look, d: &Ring) {
-    let (r, _) = ui.allocate_exact_size(vec2(d.side, d.side), Sense::hover());
+fn ring(b: &Named, ui: &mut Ui, look: &Look, d: &Ring) -> Option<usize> {
+    let (r, seen) = ui.allocate_exact_size(vec2(d.side, d.side), Sense::hover());
     let (c, radius) = (r.center(), d.side * 0.4);
     let mut off = 0.0;
     for (i, (_, v, tone)) in d.parts.iter().enumerate() {
@@ -552,14 +625,15 @@ fn ring(b: &Named, ui: &mut Ui, look: &Look, d: &Ring) {
         let pts: Vec<Pos2> = (0..=steps)
             .map(|k| arc(sweep * f64::from(f(k)) / f64::from(f(steps))))
             .collect();
-        let width = d.side * if d.sel == Some(i) { 0.18 } else { 0.14 };
+        let width = d.side * if d.sel == Some(i) || d.over == Some(i) { 0.18 } else { 0.14 };
         ui.painter()
             .add(Shape::line(pts, Stroke::new(width, look.series(ui, tone.as_ref(), i))));
         off += len;
     }
     let total_said = if thai(b) { "รวม" } else { "Total" };
     let (big, small) = d
-        .sel
+        .over
+        .or(d.sel)
         .and_then(|i| d.parts.get(i))
         .map_or((d.total, total_said), |p| (p.1, p.0.as_str()));
     let mut mid = ui.new_child(
@@ -569,30 +643,48 @@ fn ring(b: &Named, ui: &mut Ui, look: &Look, d: &Ring) {
     );
     bidi::label(&mut mid, RichText::new(value(b, Some(big))).strong().color(look.fg(ui)));
     bidi::label(&mut mid, RichText::new(small).small().color(look.mute(ui)));
+    let at = seen.hover_pos()? - c;
+    if (at.length() - radius).abs() > d.side * 0.1 {
+        return None;
+    }
+    let turn = (f64::from(at.x.atan2(-at.y)) / std::f64::consts::TAU).rem_euclid(1.0) * 100.0;
+    let mut start = 0.0;
+    d.parts.iter().position(|p| {
+        start += d.share(p.1);
+        turn < start
+    })
 }
 
-fn slices(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, d: &Ring) {
+fn slices(b: &Named, ui: &mut Ui, cx: &mut Cx<'_>, d: &Ring) -> Option<usize> {
     let look = cx.look;
+    let sel = d.sel.and_then(|i| d.parts.get(i)).map(|p| p.0.as_str());
+    let mut now = None;
     for (i, (name, v, tone)) in d.parts.iter().enumerate() {
         let p = pct(d.share(*v));
         let aria = format!("{name}: {}, {p}", value(b, Some(*v)));
-        let t = b.tap.as_ref().map(|t| tap_at(t, name));
-        let r = ui
-            .scope(|ui| {
-                act::whole(ui, cx, t.as_ref(), &aria, |ui, _| {
-                    ui.horizontal(|ui| {
-                        ui.add_space(MARK);
-                        key(ui, look.series(ui, tone.as_ref(), i), false, false);
-                        bidi::label(ui, RichText::new(name).color(look.fg(ui)));
-                        bidi::label(ui, RichText::new(value(b, Some(*v))).strong().color(look.fg(ui)));
-                        bidi::label(ui, RichText::new(&p).small().color(look.mute(ui)));
-                    });
+        let t = b.tap.as_ref().map(|t| tap_at(t, name, sel));
+        let s = ui.scope(|ui| {
+            act::whole(ui, cx, t.as_ref(), &aria, |ui, _| {
+                ui.horizontal(|ui| {
+                    ui.add_space(MARK);
+                    key(ui, look.series(ui, tone.as_ref(), i), false, false);
+                    bidi::label(ui, RichText::new(name).color(look.fg(ui)));
+                    bidi::label(ui, RichText::new(value(b, Some(*v))).strong().color(look.fg(ui)));
+                    bidi::label(ui, RichText::new(&p).small().color(look.mute(ui)));
                 });
             })
-            .response;
+        });
+        let r = s.response;
+        if s.inner {
+            choose(b, ui, d.id, name, sel);
+        }
+        if r.contains_pointer() {
+            now = Some(i);
+        }
         if d.sel == Some(i) {
             let edge = Rect::from_min_size(r.rect.min, vec2(MARK, r.rect.height()));
             ui.painter().rect_filled(edge, 0.0, look.lead(ui));
         }
     }
+    now
 }

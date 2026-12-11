@@ -46,6 +46,10 @@ svg.sdi{height:var(--icon)}
 .sd[data-side=rail] .sdsub{display:none}
 .sd[data-side=rail] .sdk .tag{position:absolute;top:var(--s1);left:calc(var(--s3) + var(--icon) - var(--s2));padding:0 calc(var(--s1) / 2);line-height:1.2}
 .sd[data-side=rail] .sdk.in{background:var(--bg);font-weight:600;box-shadow:inset var(--mark) 0 var(--l)}
+.sd[data-side] .sdsub:popover-open{display:block;inset:auto;margin:0 0 0 var(--s1);padding:var(--s1);min-width:calc(var(--hit) * 4);border:1px solid var(--edge);border-radius:var(--radius);background:var(--card);color:var(--fg)}
+.sd[data-side] .sdsub:popover-open .sdk{padding:0 var(--s3)}
+.sd[data-side] .sdsub:popover-open .sdl{position:static;width:auto;height:auto;clip-path:none}
+.sd[data-side] .sdsub:popover-open .sdk .tag{position:static;padding:0 var(--s1)}
 .sdo{display:none}
 }
 .sd[data-side=open] .sdp{border-right-color:var(--l)}

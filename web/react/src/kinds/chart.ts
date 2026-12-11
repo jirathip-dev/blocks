@@ -1,6 +1,6 @@
 import { createElement, type KeyboardEvent, type PointerEvent as Down, type ReactNode, useContext, useRef, useState } from "react";
 import type { Chart, Named, PointMove, Series, Tone } from "../../../src/core/index.ts";
-import { at, axis, chart as rules, guides, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, type Slice, slices, stepOf, th, tint, trace, value, yTicks } from "../../../src/core/kind/chart.ts";
+import { at, axis, chart as rules, guides, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, type Slice, slices, stepOf, th, tint, toggled, trace, value, yTicks } from "../../../src/core/kind/chart.ts";
 import { type Driven, gestured, type Held, held } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
 import { sends, type V } from "../draw.ts";
@@ -31,15 +31,23 @@ function svg(c: Named, lo: number, hi: number) {
   return h("svg", "", { viewBox: `0 0 ${w} ${num(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...grid.map((y) => line("grid", y)), ...bars, line("base", base), ...paths);
 }
 
+const key = (c: Named, s: Series, si: number) => h("i", `chk${isLine(c, s) ? " chkl" : ""}${s.dash === true ? " chkd" : ""}`, { style: colour(s.tone, si) });
+
 function legend(c: Named, i: number | null, drag: { si: number; b: string; em: string | null } | null) {
   const x = i === null ? undefined : c.x[i];
   const item = (s: Series, si: number) => {
-    const cls = `chk${isLine(c, s) ? " chkl" : ""}${s.dash === true ? " chkd" : ""}`;
     const own = drag?.si === si ? drag : null;
     const b = i !== null ? h("b", "", null, own ? own.b : value(at(s, i), c)) : null;
-    return h("span", "", null, h("i", cls, { style: colour(s.tone, si) }), s.name, b, own?.em ? h("em", "chq-d", null, own.em) : null);
+    return h("span", "", null, key(c, s, si), s.name, b, own?.em ? h("em", "chq-d", null, own.em) : null);
   };
   return h("div", "chl", null, x !== undefined ? h("span", "chx", null, label(c, x, true)) : null, ...c.series.map(item));
+}
+
+function float(c: Named, i: number) {
+  const x = c.x[i], n = c.x.length, before = i < n / 2;
+  if (x === undefined || c.series.length < 2) return null;
+  const rows = c.series.map((s, si) => h("span", "", null, key(c, s, si), s.name, h("b", "", null, value(at(s, i), c))));
+  return h("div", "chtip", { "aria-hidden": "true", style: before ? { left: pc(((i + 1) / n) * 100) } : { right: pc(((n - i) / n) * 100) } }, h("b", "", null, label(c, x, true)), ...rows);
 }
 
 function table(c: Named, head: string[], rows: string[][]) {
@@ -48,9 +56,9 @@ function table(c: Named, head: string[], rows: string[][]) {
 }
 
 
-type Draw = { c: Named; over: number | null; drag: Drag | null; tap: (cls: string, attrs: Record<string, unknown>, x: string, i: number, ...kids: ReactNode[]) => ReactNode; point: (si: number, i: number) => Record<string, unknown> };
+type Draw = { c: Named; over: number | null; hover: (i: number | null) => void; drag: Drag | null; tap: (cls: string, attrs: Record<string, unknown>, x: string, i: number, ...kids: ReactNode[]) => ReactNode; point: (si: number, i: number) => Record<string, unknown> };
 
-function donut({ c, tap }: Draw) {
+function donut({ c, over, hover, tap }: Draw) {
   const parts = slices(c);
   const total = parts.reduce((a, p) => a + p.v, 0);
   const share = (v: number) => (total > 0 ? (v / total) * 100 : 0);
@@ -58,12 +66,13 @@ function donut({ c, tap }: Draw) {
   let off = 0;
   const arcs = parts.map((p, i) => {
     const len = share(p.v);
-    const arc = h("circle", sel === p ? "sel" : "", { cx: "50", cy: "50", r: "40", pathLength: "100", strokeDasharray: `${num(Math.max(0, len - 0.8))} ${num(100 - len + 0.8)}`, strokeDashoffset: num(-off), style: colour(p.tone, i) });
+    const arc = h("circle", [sel === p ? "sel" : "", sel !== p && over === i ? "on" : ""].join(""), { onMouseEnter: () => hover(i), onMouseLeave: () => hover(null), cx: "50", cy: "50", r: "40", pathLength: "100", strokeDasharray: `${num(Math.max(0, len - 0.8))} ${num(100 - len + 0.8)}`, strokeDashoffset: num(-off), style: colour(p.tone, i) });
     off += len;
     return arc;
   });
   const sum = th(c) ? "รวม" : "Total";
-  const mid = h("div", "mid", null, h("b", "", null, value(sel ? sel.v : total, c)), h("span", "", null, sel ? sel.name : sum));
+  const shown = (over === null ? undefined : parts[over]) ?? sel;
+  const mid = h("div", "mid", null, h("b", "", null, value(shown ? shown.v : total, c)), h("span", "", null, shown ? shown.name : sum));
   const ring = h("div", "ring", null, h("svg", "", { viewBox: "0 0 100 100", "aria-hidden": "true" }, ...arcs), mid);
   const row = (p: Slice, i: number) =>
     tap(sel === p ? "chr sel" : "chr", { "aria-label": `${p.name}: ${value(p.v, c)}, ${pct(share(p.v))}` }, p.name, i, h("i", "chk", { style: colour(p.tone, i) }), h("span", "nm", null, p.name), h("b", "", null, value(p.v, c)), h("i", "pc", null, pct(share(p.v))));
@@ -107,7 +116,7 @@ function bars({ c, over, drag, tap, point }: Draw) {
   );
   const wide = Math.max(1, Math.ceil(n / 12)), phone = Math.max(1, Math.ceil(n / 6));
   const xs = c.x.map((x, i) => h("span", [i % wide === 0 ? "w" : "", i % phone === 0 ? "p" : "", picked === i ? "sel" : ""].filter(Boolean).join(" "), { style: { left: pc(((i + 0.5) / n) * 100) } }, label(c, x, false)));
-  const plot = h("div", "chp", null, picked !== null ? h("i", "chb", { style: band(picked) }) : null, svg(shownC, lo, hi), ...dots, ...cols, ...points);
+  const plot = h("div", "chp", null, picked !== null ? h("i", "chb", { style: band(picked) }) : null, svg(shownC, lo, hi), ...dots, ...cols, ...points, over !== null && !drag ? float(c, over) : null);
   const rows = c.x.map((x, i) => [label(c, x, true), ...c.series.map((s) => value(at(s, i), c))]);
   return [lg, h("div", "chg", null, h("div", "chy", null, ...ys, tip), plot, h("div", "chx2", null, ...xs)), table(c, ["", ...c.series.map((s) => s.name)], rows)];
 }
@@ -131,12 +140,13 @@ function named({ b, hooks }: V<Named>) {
   const drag = st.drag ?? kept ?? null;
   const tap = (cls: string, attrs: Record<string, unknown>, x: string, i: number, ...kids: ReactNode[]) => {
     const go = () => {
-      set({ selected: x });
+      const selected = toggled(c, x);
+      set({ selected });
       const a = sends(b.tap);
-      if (a) void cx.act({ action: a, block: b.id, values: { ...b.tap?.values, x } });
+      if (a && selected !== null) void cx.act({ action: a, block: b.id, values: { ...b.tap?.values, x } });
     };
-    const hover = c.chart === "donut" ? {} : { onMouseEnter: () => set({ over: i }), onMouseLeave: () => set({ over: null }) };
-    return h("button", cls, { ...attrs, type: "button", "data-action": sends(b.tap), onClick: go, ...hover }, ...kids);
+    const on = () => set({ over: i }), off = () => set({ over: null });
+    return h("button", cls, { ...attrs, type: "button", "data-action": sends(b.tap), onClick: go, onMouseEnter: on, onMouseLeave: off, onFocus: on, onBlur: off }, ...kids);
   };
   const point = (si: number, i: number) => {
     const s = c.series[si], x = c.x[i], move = b.move;
@@ -159,7 +169,7 @@ function named({ b, hooks }: V<Named>) {
     };
     return { ref, tabIndex: first ? 0 : -1, onPointerDown: () => (dragged.current = false), onClick: click };
   };
-  const d: Draw = { c, over: st.over, drag, tap, point };
+  const d: Draw = { c, over: st.over, hover: (over) => set({ over }), drag, tap, point };
   const body = c.chart === "donut" ? donut(d) : bars(d);
   return h("div", "card chart as-surface", { ...hooks, ref: root, onPointerDownCapture: rove, onKeyDown: roam }, h("div", "cht", null, c.title), ...body);
 }

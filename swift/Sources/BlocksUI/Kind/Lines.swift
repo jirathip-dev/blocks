@@ -137,7 +137,7 @@ internal struct LinesBlock: View {
         .accessibilityElement(children: .contain).accessibilityLabel("line \(n)")
     }
 
-    private func tone(_ mine: [RowError], _ c: Field) -> RowTone? {
+    private func tone(_ mine: [RowError], _ c: Field) -> Blocks.RowTone? {
         let on = mine.filter { $0.name == c.kind.name }
         return on.contains { $0.tone != .warn } ? .bad : on.isEmpty ? nil : .warn
     }
@@ -198,7 +198,7 @@ internal struct LinesBlock: View {
         return rows.filter { !gone.contains($0.id) }
     }
 
-    private func cell(_ row: LineItem, _ c: Field, _ n: Int, mark: RowTone?) -> some View {
+    private func cell(_ row: LineItem, _ c: Field, _ n: Int, mark: Blocks.RowTone?) -> some View {
         let palette = look.palette
         let name = "\(c.kind.label ?? c.kind.name), line \(n)"
         let key = "\(row.id)/\(c.kind.name)"
@@ -229,7 +229,7 @@ internal struct LinesBlock: View {
         .frame(maxWidth: .infinity, alignment: number(c) ? .trailing : .leading)
     }
 
-    private func edge(_ mark: RowTone?) -> Color {
+    private func edge(_ mark: Blocks.RowTone?) -> Color {
         mark == .warn ? look.palette.amber : mark == nil ? look.palette.edge : look.palette.red
     }
 

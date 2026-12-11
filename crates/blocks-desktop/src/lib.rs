@@ -8,6 +8,7 @@ mod fallback;
 mod island;
 mod look;
 mod menu;
+mod palette;
 mod picture;
 mod stage;
 mod text;
@@ -19,6 +20,7 @@ pub use draw::kinds;
 pub use drawn::{Drawn, Hit};
 pub use island::{Clash, Extensions, Island, Out, Styled};
 pub use look::Look;
+pub use palette::Palette;
 pub use picture::Pictures;
 pub use stage::{Kit, Stage};
 

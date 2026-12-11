@@ -10,6 +10,7 @@ mod media;
 mod message;
 mod modal;
 mod nav;
+mod palette;
 mod pictures;
 mod row;
 mod section;

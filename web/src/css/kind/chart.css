@@ -20,6 +20,10 @@
 .chc::after,.chc::before,.chr::before,.chr::after{content:none}
 .chc:hover::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--edge)}
 .chc:focus-visible{outline:2px solid var(--l);outline-offset:-2px}
+.chtip{position:absolute;top:0;z-index:3;display:flex;flex-direction:column;gap:var(--s1);margin:0 var(--s1);padding:var(--s1) var(--s2);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);font-size:var(--fs-meta);color:var(--mute);white-space:nowrap;pointer-events:none}
+.chtip b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.chtip span{display:flex;align-items:center;gap:var(--s1)}
+.chtip span b{margin-left:auto;padding-left:var(--s3)}
 .chd{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--k);box-shadow:0 0 0 2px var(--card);pointer-events:none}
 .chx2{position:relative;height:18px;font-size:var(--fs-meta);color:var(--mute);grid-column:2}
 .chx2 span{position:absolute;top:var(--s1);transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -32,8 +36,8 @@
 .chn .ring{position:relative;width:180px;height:180px}
 .chn svg{width:100%;height:100%;transform:rotate(-90deg)}
 .chn circle{fill:none;stroke-width:14;stroke:var(--k)}
-.chn circle.sel{stroke-width:18}
-.chn .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-meta);color:var(--mute)}
+.chn circle.sel,.chn circle.on{stroke-width:18}
+.chn .mid{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-meta);color:var(--mute)}
 .chn .mid b{font-size:17px;color:var(--fg);font-weight:650;font-variant-numeric:tabular-nums}
 .chn .rows{display:flex;flex-direction:column;min-width:0}
 .chn .chr{text-transform:none;height:auto;display:flex;align-items:center;gap:var(--s2);min-height:32px;padding:0 var(--s1);border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;font:inherit;color:var(--fg);text-align:left;width:100%}

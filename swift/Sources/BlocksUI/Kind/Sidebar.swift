@@ -36,6 +36,7 @@ internal struct SidebarBlock: View {
     @Environment(\.open) private var open
     @Environment(\.openURL) private var openURL
     @AppStorage private var stored: String?
+    @State private var flying: String?
     internal let block: Nav
 
     internal init(block: Nav) {
@@ -122,7 +123,9 @@ internal struct SidebarBlock: View {
                     Text(t).ui(Token.meta, .regular, look).foregroundStyle(look.palette.mute).padding(.horizontal, Token.s2)
                 }
                 ForEach(Array(group.links.enumerated()), id: \.offset) { _, item in
-                    if !skip.contains(Entry(item).key) { row(Entry(item), labels: labels) }
+                    if !skip.contains(Entry(item).key) {
+                        if !labels, let kids = item.children, !kids.isEmpty { flyout(Entry(item), kids) } else { row(Entry(item), labels: labels) }
+                    }
                     if labels, let kids = item.children, item.open == true || kids.contains(where: { $0.current == true }) {
                         ForEach(Array(kids.enumerated()), id: \.offset) { _, kid in
                             row(Entry(kid), labels: true, icon: false).padding(.leading, Scale.icon)
@@ -137,8 +140,29 @@ internal struct SidebarBlock: View {
         .padding(.vertical, Token.s2)
     }
 
-    private func row(_ e: Entry, labels: Bool, icon shows: Bool = true) -> some View {
-        let line = HStack(spacing: Token.s2) {
+    @ViewBuilder private func flyout(_ e: Entry, _ kids: [NavLink]) -> some View {
+        #if os(watchOS)
+            row(e, labels: false)
+        #else
+            let shown = Binding { flying == e.key } set: { if !$0, flying == e.key { flying = nil } }
+            Button { flying = flying == e.key ? nil : e.key } label: { line(e, labels: false).contentShape(.rect) }
+                .buttonStyle(.plain).help(e.label).accessibilityLabel(e.said)
+                .accessibilityAddTraits(e.inner ? [.isButton, .isSelected] : .isButton)
+                .onHover { if $0 { flying = e.key } }
+                .popover(isPresented: shown, arrowEdge: .trailing) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(kids.enumerated()), id: \.offset) { _, kid in
+                            row(Entry(kid), labels: true, icon: false) { flying = nil }
+                        }
+                    }
+                    .padding(.vertical, Token.s2).frame(minWidth: Scale.side, alignment: .leading)
+                    .presentationCompactAdaptation(.popover)
+                }
+        #endif
+    }
+
+    private func line(_ e: Entry, labels: Bool, icon shows: Bool = true) -> some View {
+        HStack(spacing: Token.s2) {
             if shows { icon(e) }
             if labels {
                 Text(e.label).ui(Token.fs, e.current ? .semibold : .regular, look).lineLimit(1)
@@ -152,12 +176,16 @@ internal struct SidebarBlock: View {
         .foregroundStyle(e.current ? look.palette.foreground : look.palette.lead)
         .padding(.horizontal, Token.s2).frame(minHeight: 44)
         .background(e.current ? look.palette.background : .clear)
-        return Button {
+    }
+
+    private func row(_ e: Entry, labels: Bool, icon shows: Bool = true, then: @escaping () -> Void = {}) -> some View {
+        Button {
+            then()
             if let href = e.href, linkable(href), let url = URL(string: href) {
                 Follows.follow(url, open: open, openURL: openURL)
             }
         } label: {
-            line.contentShape(.rect)
+            line(e, labels: labels, icon: shows).contentShape(.rect)
         }
         .buttonStyle(.plain).help(e.label).accessibilityLabel(e.said)
         .accessibilityAddTraits(e.current ? [.isLink, .isSelected] : .isLink)

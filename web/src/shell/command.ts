@@ -1,18 +1,8 @@
+import { apple, pressed, said } from "../core/keys.ts";
 import { btn, el, h } from "../render/dom.ts";
 
 /// The command bar's drawing: its dialog, a fresh top-bar button each call, and what opens, closes and redraws it.
 export type Commands = ReturnType<typeof commands>;
-
-const apple = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-
-function pressed(key: string, e: KeyboardEvent, mac: boolean): boolean {
-  const mod = key.startsWith("mod+");
-  const k = mod ? key.slice(4) : key;
-  const held = mac ? e.metaKey : e.ctrlKey;
-  return e.key.toLowerCase() === k.toLowerCase() && held === mod && !e.altKey && (mac ? !e.ctrlKey : !e.metaKey);
-}
-
-const said = (key: string, mac: boolean) => (key.startsWith("mod+") ? `${mac ? "⌘" : "Ctrl "}${key.slice(4).toUpperCase()}` : key.toUpperCase());
 
 type Opts = { label: string; key: string; body: HTMLElement; read: (q: string) => void; stop: () => void };
 type Bar = { o: Opts; d: HTMLDialogElement; typed: string; at: number; last: HTMLInputElement | null; opener: HTMLElement | null; wait?: ReturnType<typeof setTimeout> | undefined; fresh: boolean };
