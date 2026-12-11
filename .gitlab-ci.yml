@@ -33,14 +33,36 @@ pages:
 .nightly:
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == "staging"
-  image: node:24
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "staging"
+  image: node:24-bookworm
   variables:
     GATEKEEPER_HOST: ci
     GIT_DEPTH: 0
+    CARGO_HOME: "$CI_PROJECT_DIR/.cache/cargo"
+    XDG_CACHE_HOME: "$CI_PROJECT_DIR/.cache/xdg"
+    PLAYWRIGHT_BROWSERS_PATH: "$CI_PROJECT_DIR/.cache/playwright"
+  cache:
+    key: "nightly-$CI_JOB_NAME-$CI_COMMIT_REF_SLUG"
+    paths:
+      - .cache/cargo/bin
+      - .cache/cargo/registry/index
+      - .cache/cargo/registry/cache
+      - .cache/cargo/git/db
+      - .cache/xdg/gatekeeper
+      - .cache/playwright
+      - web/node_modules
   before_script:
-    - curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
-    - export PATH="$HOME/.cargo/bin:$PATH"
+    - export PATH="$CARGO_HOME/bin:$HOME/.cargo/bin:$PATH"
+    - |
+      if ! command -v rustup >/dev/null 2>&1; then
+        curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+      fi
     - rustup toolchain install
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - target/gatekeeper/
 
 nightly-local:
   extends: .nightly
@@ -50,4 +72,6 @@ nightly-local:
 nightly-web:
   extends: .nightly
   script:
+    - sh scripts/web-install.sh
+    - npx --prefix web playwright install --with-deps chromium webkit
     - ./.gatekeeper/run check --nightly --all --leg web
