@@ -12,6 +12,7 @@ export declare function decimals(x: number): number;
 export declare function fixed(v: number, d: number): string;
 export declare const isLine: (c: Named, s: Series) => boolean;
 export declare function axis(c: Named): [number, number];
+export declare function yTicks(lo: number, hi: number): [number, number][];
 export declare function stepOf(c: Named, s: Series): number;
 export declare function shown(c: Named, s: Series, v: number): string;
 export declare const chart: Rules<Named, PointGrab, PointReach, PointMove>;
@@ -37,6 +38,10 @@ export type Bar = {
     height: number;
     tone: Tone | null | undefined;
     si: number;
+};
+export declare function guides(lo: number, hi: number): {
+    grid: number[];
+    base: number;
 };
 export declare function rects(c: Named, lo: number, hi: number): Bar[];
 export declare function trace(c: Named, s: Series, lo: number, hi: number): string;

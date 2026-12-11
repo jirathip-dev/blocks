@@ -3251,6 +3251,52 @@
       ]
     },
     {
+      "chart": "combo",
+      "currency": "THB",
+      "fallback": {
+        "title": "Monthly cash flow"
+      },
+      "format": "money",
+      "id": "cash",
+      "selected": "2026-04",
+      "series": [
+        {
+          "name": "Revenue",
+          "values": [
+            820000,
+            740000,
+            620000,
+            680000,
+            880000,
+            940000
+          ]
+        },
+        {
+          "as": "line",
+          "name": "Balance",
+          "tone": "bad",
+          "values": [
+            250000,
+            80000,
+            -180000,
+            -320000,
+            -140000,
+            120000
+          ]
+        }
+      ],
+      "title": "Monthly cash flow",
+      "type": "chart",
+      "x": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ]
+    },
+    {
       "chart": "plot",
       "fallback": {
         "subtitle": "Force 0 kg",

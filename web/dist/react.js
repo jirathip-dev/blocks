@@ -762,25 +762,50 @@ function fixed(v, d2) {
   return d2 > 0 ? `${out2}.${String(n - whole * p).padStart(d2, "0")}` : out2;
 }
 var isLine = (c, s) => c.chart === "line" || c.chart === "combo" && s.as === "line";
-function axis2(c) {
+function lineAxis(c) {
   const all = c.series.flatMap((s) => s.values);
-  if (c.chart === "line") {
-    if (!all.length) return [0, 1];
-    const lo = Math.min(...all), hi = Math.max(...all);
-    const step4 = nice(hi > lo ? (hi - lo) / 2 : Math.max(Math.abs(hi), 1) / 2);
-    const low = Math.floor(lo / step4) * step4;
-    let top2 = Math.max(Math.ceil(hi / step4) * step4, low + step4);
-    if (Math.round((top2 - low) / step4) % 2 === 1) top2 += step4;
-    return [low, top2];
-  }
-  let max = 0;
+  if (!all.length) return [0, 1];
+  const lo = Math.min(...all), hi = Math.max(...all);
+  const step4 = nice(hi > lo ? (hi - lo) / 2 : Math.max(Math.abs(hi), 1) / 2);
+  const low = Math.floor(lo / step4) * step4;
+  let top2 = Math.max(Math.ceil(hi / step4) * step4, low + step4);
+  if (Math.round((top2 - low) / step4) % 2 === 1) top2 += step4;
+  return [low, top2];
+}
+function axis2(c) {
+  if (c.chart === "line") return lineAxis(c);
+  let min = 0, max = 0;
   for (let i = 0; i < c.x.length; i++) {
     const at3 = (line5) => c.series.filter((s) => isLine(c, s) === line5).flatMap((s) => s.values[i] === void 0 ? [] : [s.values[i] ?? 0]);
-    const bars2 = at3(false);
-    const bar6 = c.chart !== "bar" ? bars2.reduce((a, v) => a + v, 0) : Math.max(0, ...bars2);
-    max = Math.max(max, bar6, ...at3(true));
+    const bars2 = at3(false), lines2 = at3(true);
+    const bMax = c.chart !== "bar" ? bars2.filter((v) => v > 0).reduce((a, v) => a + v, 0) : Math.max(0, ...bars2);
+    const bMin = c.chart !== "bar" ? bars2.filter((v) => v < 0).reduce((a, v) => a + v, 0) : Math.min(0, ...bars2);
+    max = Math.max(max, bMax, ...lines2);
+    min = Math.min(min, bMin, ...lines2);
   }
-  return [0, nice(max * 1.04)];
+  if (min >= 0) return [0, nice(max * 1.04)];
+  const loRaw = min * 1.04, hiRaw = max * 1.04;
+  const step4 = nice((hiRaw - loRaw) / 4);
+  let lo = Math.floor(loRaw / step4) * step4;
+  let hi = Math.ceil(hiRaw / step4) * step4;
+  if (Math.round((hi - lo) / step4) % 2 === 1) {
+    if (max > 0) hi += step4;
+    else lo -= step4;
+  }
+  return [lo, hi];
+}
+function yTicks(lo, hi) {
+  const rawMid = (lo + hi) / 2;
+  const mid = Math.abs(rawMid) < 1e-12 ? 0 : rawMid;
+  const out2 = [[0, lo], [0.5, mid], [1, hi]];
+  if (lo < 0 && hi > 0) {
+    const z = -lo / (hi - lo);
+    if (Math.abs(z - 0.5) > 0.05) {
+      out2.push([z, 0]);
+      out2.sort((a, b) => a[0] - b[0]);
+    }
+  }
+  return out2;
 }
 function stepOf(c, s) {
   if (s.step != null && s.step > 0) return s.step;
@@ -881,26 +906,40 @@ function slices(c) {
 var H = 180;
 var num2 = (x) => String(Math.round(x * 100) / 100 + 0);
 var tall = (v, lo, hi) => H - (v - lo) / (hi - lo) * H;
+function guides(lo, hi) {
+  const hasZero = lo < 0 && hi >= 0;
+  const base = hasZero ? tall(0, lo, hi) : H;
+  const grid4 = (hasZero ? [0, 0.5, 1] : [0.5, 1]).map((t) => H - t * H).filter((y) => Math.abs(y - base) > 0.01);
+  return { grid: grid4, base };
+}
 function rects(c, lo, hi) {
   const n = c.x.length, gap = n > 16 ? 1.5 : 2.5, out2 = [];
   const bars2 = c.series.map((s, i) => [s, i]).filter(([s]) => !isLine(c, s));
   const rect = (x, width, top2, bottom, s, si) => out2.push({ x, width, y: top2, height: Math.max(0, bottom - top2), tone: s.tone, si });
+  const zero = tall(Math.max(0, lo), lo, hi);
   for (let i = 0; i < n; i++) {
     const left = i * 10 + gap;
     if (c.chart === "bar") {
       const each = (10 - 2 * gap) / Math.max(1, bars2.length), thin = bars2.length > 1 ? 0.4 : 0;
       bars2.forEach(([s, si], j) => {
         const v = at2(s, i);
-        if (v !== void 0) rect(left + j * each, Math.max(0.2, each - thin), tall(Math.max(v, lo), lo, hi), H, s, si);
+        if (v === void 0) return;
+        const atV = tall(Math.min(Math.max(v, lo), hi), lo, hi);
+        rect(left + j * each, Math.max(0.2, each - thin), Math.min(atV, zero), Math.max(atV, zero), s, si);
       });
       continue;
     }
-    let base = 0;
+    let pos = 0, neg = 0;
     for (const [s, si] of bars2) {
       const v = at2(s, i);
-      if (v === void 0 || v <= 0) continue;
-      rect(left, 10 - 2 * gap, tall(base + v, lo, hi), tall(base, lo, hi) - (base > 0 ? 2 : 0), s, si);
-      base += v;
+      if (v === void 0) continue;
+      if (v > 0) {
+        rect(left, 10 - 2 * gap, tall(pos + v, lo, hi), tall(pos, lo, hi) - (pos > 0 ? 2 : 0), s, si);
+        pos += v;
+      } else if (v < 0) {
+        rect(left, 10 - 2 * gap, tall(neg, lo, hi) + (neg < 0 ? 2 : 0), tall(neg + v, lo, hi), s, si);
+        neg += v;
+      }
     }
   }
   return out2;
@@ -1233,10 +1272,11 @@ var isMove = (v) => typeof v === "object" && v !== null && "y" in v && typeof v.
 var withY = (c, si, i, y) => ({ ...c, series: c.series.map((o, k) => k === si ? { ...o, values: o.values.map((v, j) => j === i ? y : v) } : o) });
 function svg(c, lo, hi) {
   const n = c.x.length, w = num5(n * 10);
+  const { grid: grid4, base } = guides(lo, hi);
   const line5 = (cls, at3) => h("line", cls, { x1: "0", x2: w, y1: num5(at3), y2: num5(at3) });
   const bars2 = rects(c, lo, hi).map((r) => h("rect", "s", { x: num5(r.x), width: num5(r.width), y: num5(r.y), height: num5(r.height), style: colour2(r.tone, r.si) }));
   const paths = c.series.flatMap((s, si) => isLine(c, s) ? [h("path", `s${s.dash === true ? " dash" : ""}`, { d: trace(c, s, lo, hi), style: colour2(s.tone, si) })] : []);
-  return h("svg", "", { viewBox: `0 0 ${w} ${num5(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, line5("grid", H - 0.5 * H), line5("grid", 0), ...bars2, line5("base", H), ...paths);
+  return h("svg", "", { viewBox: `0 0 ${w} ${num5(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...grid4.map((y) => line5("grid", y)), ...bars2, line5("base", base), ...paths);
 }
 function legend2(c, i, drag) {
   const x = i === null ? void 0 : c.x[i];
@@ -1280,7 +1320,7 @@ function bars({ c, over: over2, drag, tap, point: point2 }) {
   const shownC = drag ? withY(c, drag.si, drag.i, drag.m.y) : c;
   const delta = moving ? `${moving.m.y - moving.start > 0 ? "+" : "\u2212"}${shown(c, moving.s, Math.abs(moving.m.y - moving.start))} from ${shown(c, moving.s, moving.start)}` : null;
   const lg = legend2(shownC, drag ? drag.i : readout2(c, over2), moving ? { si: moving.si, b: shown(c, moving.s, moving.m.y), em: delta } : null);
-  const ys = [0, 0.5, 1].map((t) => h("span", "", { style: { top: pc2(100 - t * 100) } }, empty3 ? "" : value2(lo + (hi - lo) * t, c)));
+  const ys = yTicks(lo, hi).map(([t, v]) => h("span", "", { style: { top: pc2(100 - t * 100) } }, empty3 ? "" : value2(v, c)));
   const tip = moving ? h("span", "chq-t", { style: { top: pc2(top(moving.m.y, lo, hi)) } }, shown(c, moving.s, moving.m.y)) : null;
   const band = (i) => ({ left: pc2(i / n * 100), width: pc2(100 / n) });
   const dots3 = c.series.flatMap((s2, si) => {

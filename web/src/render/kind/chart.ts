@@ -1,4 +1,4 @@
-import { at, axis, chart as rules, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, slices, stepOf, th, tint, trace, value } from "../../core/kind/chart.ts";
+import { at, axis, chart as rules, guides, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, slices, stepOf, th, tint, trace, value, yTicks } from "../../core/kind/chart.ts";
 import type { Chart, Named, PointMove, Tone } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
 import { sends } from "../act.ts";
@@ -14,11 +14,12 @@ export const colour = (tone: Tone | null | undefined, i: number) => `--k:${tint(
 
 function svg(c: Named, lo: number, hi: number): string {
   const n = c.x.length, w = num(n * 10);
+  const { grid, base } = guides(lo, hi);
   let out = `<svg viewBox="0 0 ${w} ${num(H)}" preserveAspectRatio="none" aria-hidden="true">`;
-  for (const t of [0.5, 1]) out += `<line class="grid" x1="0" x2="${w}" y1="${num(H - t * H)}" y2="${num(H - t * H)}"/>`;
+  for (const y of grid) out += `<line class="grid" x1="0" x2="${w}" y1="${num(y)}" y2="${num(y)}"/>`;
   for (const r of rects(c, lo, hi))
     out += `<rect class="s" x="${num(r.x)}" width="${num(r.width)}" y="${num(r.y)}" height="${num(r.height)}" style="${colour(r.tone, r.si)}"/>`;
-  out += `<line class="base" x1="0" x2="${w}" y1="${num(H)}" y2="${num(H)}"/>`;
+  out += `<line class="base" x1="0" x2="${w}" y1="${num(base)}" y2="${num(base)}"/>`;
   c.series.forEach((s, si) => {
     if (!isLine(c, s)) return;
     out += `<path class="s${s.dash === true ? " dash" : ""}" d="${trace(c, s, lo, hi)}" style="${colour(s.tone, si)}"/>`;
@@ -59,7 +60,7 @@ function bars(c: Named): string {
   const [lo, hi] = axis(c);
   let out = legend(c, readout(c, null));
   out += `<div class="chg"><div class="chy">`;
-  for (const t of [0, 0.5, 1]) out += tag("span", "", empty ? "" : value(lo + (hi - lo) * t, c), ` style="top:${num(100 - t * 100)}%"`);
+  for (const [t, v] of yTicks(lo, hi)) out += tag("span", "", empty ? "" : value(v, c), ` style="top:${num(100 - t * 100)}%"`);
   out += `</div><div class="chp">`;
   const band = (i: number) => `left:${num((i / n) * 100)}%;width:${num(100 / n)}%`;
   if (picked !== null) out += `<i class="chb" style="${band(picked)}"></i>`;

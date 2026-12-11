@@ -12,7 +12,7 @@ const web = fileURLToPath(new URL("../../", import.meta.url));
 const html = buildSync({ stdin: { contents: 'export { render } from "./src/render/block.ts"; export { plain } from "./src/theme.ts";', resolveDir: web, loader: "ts" }, bundle: true, format: "iife", globalName: "H", write: false, logLevel: "silent" }).outputFiles[0].text;
 const css = readFileSync(new URL("../../dist/blocks.css", import.meta.url), "utf8");
 const fixture = (k) => JSON.parse(readFileSync(new URL(`../../../fixtures/blocks/${k}.json`, import.meta.url), "utf8"));
-const KINDS = ["chart", "chart-targets", "chart-box", "chart-heat", "chart-plot", "heat", "heat-rides", "boxplot", "plot", "plot-target", "lines", "toast"];
+const KINDS = ["chart", "chart-targets", "chart-cash", "chart-box", "chart-heat", "chart-plot", "heat", "heat-rides", "boxplot", "plot", "plot-target", "lines", "toast"];
 
 let browser;
 before(async () => (browser = await webkit.launch()));

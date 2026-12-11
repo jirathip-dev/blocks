@@ -1,6 +1,6 @@
 import { createElement, type KeyboardEvent, type PointerEvent as Down, type ReactNode, useContext, useRef, useState } from "react";
 import type { Chart, Named, PointMove, Series, Tone } from "../../../src/core/index.ts";
-import { at, axis, chart as rules, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, type Slice, slices, stepOf, th, tint, trace, value } from "../../../src/core/kind/chart.ts";
+import { at, axis, chart as rules, guides, H, isEmpty, isLine, label, pickOf, type PointGrab, readout, rects, shown, type Slice, slices, stepOf, th, tint, trace, value, yTicks } from "../../../src/core/kind/chart.ts";
 import { type Driven, gestured, type Held, held } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
 import { sends, type V } from "../draw.ts";
@@ -24,10 +24,11 @@ const withY = (c: Named, si: number, i: number, y: number): Named => ({ ...c, se
 
 function svg(c: Named, lo: number, hi: number) {
   const n = c.x.length, w = num(n * 10);
+  const { grid, base } = guides(lo, hi);
   const line = (cls: string, at: number) => h("line", cls, { x1: "0", x2: w, y1: num(at), y2: num(at) });
   const bars = rects(c, lo, hi).map((r) => h("rect", "s", { x: num(r.x), width: num(r.width), y: num(r.y), height: num(r.height), style: colour(r.tone, r.si) }));
   const paths = c.series.flatMap((s, si) => (isLine(c, s) ? [h("path", `s${s.dash === true ? " dash" : ""}`, { d: trace(c, s, lo, hi), style: colour(s.tone, si) })] : []));
-  return h("svg", "", { viewBox: `0 0 ${w} ${num(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, line("grid", H - 0.5 * H), line("grid", 0), ...bars, line("base", H), ...paths);
+  return h("svg", "", { viewBox: `0 0 ${w} ${num(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...grid.map((y) => line("grid", y)), ...bars, line("base", base), ...paths);
 }
 
 function legend(c: Named, i: number | null, drag: { si: number; b: string; em: string | null } | null) {
@@ -79,7 +80,7 @@ function bars({ c, over, drag, tap, point }: Draw) {
   const shownC = drag ? withY(c, drag.si, drag.i, drag.m.y) : c;
   const delta = moving ? `${moving.m.y - moving.start > 0 ? "+" : "−"}${shown(c, moving.s, Math.abs(moving.m.y - moving.start))} from ${shown(c, moving.s, moving.start)}` : null;
   const lg = legend(shownC, drag ? drag.i : readout(c, over), moving ? { si: moving.si, b: shown(c, moving.s, moving.m.y), em: delta } : null);
-  const ys = [0, 0.5, 1].map((t) => h("span", "", { style: { top: pc(100 - t * 100) } }, empty ? "" : value(lo + (hi - lo) * t, c)));
+  const ys = yTicks(lo, hi).map(([t, v]) => h("span", "", { style: { top: pc(100 - t * 100) } }, empty ? "" : value(v, c)));
   const tip = moving ? h("span", "chq-t", { style: { top: pc(top(moving.m.y, lo, hi)) } }, shown(c, moving.s, moving.m.y)) : null;
   const band = (i: number) => ({ left: pc((i / n) * 100), width: pc(100 / n) });
   const dots = c.series.flatMap((s, si) => {

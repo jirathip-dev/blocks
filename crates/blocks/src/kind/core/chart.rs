@@ -182,38 +182,79 @@ impl Named {
         self.chart == ChartKind::Line || (self.chart == ChartKind::Combo && s.mark == Some(SeriesMark::Line))
     }
 
-    /// The value axis, bottom and top: a line's spans its values, the others start at zero.
+    fn line_axis(&self) -> (f64, f64) {
+        let all = self.series.iter().flat_map(|s| s.values.iter().filter_map(Number::as_f64));
+        let (lo, hi) = all.fold((f64::MAX, f64::MIN), |(l, h), v| (l.min(v), h.max(v)));
+        if lo > hi {
+            return (0.0, 1.0);
+        }
+        let step = nice(if hi > lo {
+            (hi - lo) / 2.0
+        } else {
+            hi.abs().max(1.0) / 2.0
+        });
+        let lo = (lo / step).floor() * step;
+        let mut top = ((hi / step).ceil() * step).max(lo + step);
+        if ((top - lo) / step).round() % 2.0 > 0.5 {
+            top += step;
+        }
+        (lo, top)
+    }
+
+    /// The value axis, bottom and top: a line's spans its values, the others include zero and any negative values.
     #[must_use]
     pub fn axis(&self) -> (f64, f64) {
-        let at = |s: &Series, i: usize| s.values.get(i).and_then(Number::as_f64);
         if self.chart == ChartKind::Line {
-            let all = self.series.iter().flat_map(|s| s.values.iter().filter_map(Number::as_f64));
-            let (lo, hi) = all.fold((f64::MAX, f64::MIN), |(l, h), v| (l.min(v), h.max(v)));
-            if lo > hi {
-                return (0.0, 1.0);
-            }
-            let step = nice(if hi > lo {
-                (hi - lo) / 2.0
-            } else {
-                hi.abs().max(1.0) / 2.0
-            });
-            let lo = (lo / step).floor() * step;
-            let mut top = ((hi / step).ceil() * step).max(lo + step);
-            if ((top - lo) / step).round() % 2.0 > 0.5 {
-                top += step;
-            }
-            return (lo, top);
+            return self.line_axis();
         }
+        let at = |s: &Series, i: usize| s.values.get(i).and_then(Number::as_f64);
         let stacked = self.chart != ChartKind::Bar;
-        let max = (0..self.x.len())
-            .map(|i| {
-                let bars = self.series.iter().filter(|s| !self.is_line(s)).filter_map(|s| at(s, i));
-                let lines = self.series.iter().filter(|s| self.is_line(s)).filter_map(|s| at(s, i));
-                let bar = if stacked { bars.sum() } else { bars.fold(0.0, f64::max) };
-                lines.fold(bar, f64::max)
-            })
-            .fold(0.0, f64::max);
-        (0.0, nice(max * 1.04))
+        let (min, max) = (0..self.x.len()).fold((0.0_f64, 0.0_f64), |(lo, hi), i| {
+            let bars = self.series.iter().filter(|s| !self.is_line(s)).filter_map(|s| at(s, i));
+            let (b_min, b_max) = if stacked {
+                bars.fold((0.0_f64, 0.0_f64), |(n, p), v| if v < 0.0 { (n + v, p) } else { (n, p + v) })
+            } else {
+                bars.fold((0.0_f64, 0.0_f64), |(n, p), v| (n.min(v), p.max(v)))
+            };
+            let (l_min, l_max) = self
+                .series
+                .iter()
+                .filter(|s| self.is_line(s))
+                .filter_map(|s| at(s, i))
+                .fold((b_min, b_max), |(n, p), v| (n.min(v), p.max(v)));
+            (lo.min(l_min), hi.max(l_max))
+        });
+        if min >= 0.0 {
+            return (0.0, nice(max * 1.04));
+        }
+        let (lo_raw, hi_raw) = (min * 1.04, max * 1.04);
+        let step = nice((hi_raw - lo_raw) / 4.0);
+        let mut lo = (lo_raw / step).floor() * step;
+        let mut hi = (hi_raw / step).ceil() * step;
+        if ((hi - lo) / step).round() % 2.0 > 0.5 {
+            if max > 0.0 {
+                hi += step;
+            } else {
+                lo -= step;
+            }
+        }
+        (lo, hi)
+    }
+
+    /// The y-axis ticks as `(fraction, value)` pairs from bottom to top, including zero when the axis crosses it.
+    #[must_use]
+    pub fn y_ticks(lo: f64, hi: f64) -> Vec<(f64, f64)> {
+        let mid = lo.midpoint(hi);
+        let mid = if mid.abs() < 1e-12 { 0.0 } else { mid };
+        let mut out = vec![(0.0, lo), (0.5, mid), (1.0, hi)];
+        if lo < 0.0 && hi > 0.0 {
+            let z = -lo / (hi - lo);
+            if (z - 0.5).abs() > 0.05 {
+                out.push((z, 0.0));
+                out.sort_by(|a, b| a.0.total_cmp(&b.0));
+            }
+        }
+        out
     }
 
     fn point(&self, grab: &PointGrab) -> Option<(&Series, f64)> {
@@ -454,13 +495,44 @@ fn plan() -> Named {
     })
 }
 
+fn cash() -> Named {
+    let months = ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"];
+    let series = |name: &str, values: [i32; 6]| Series {
+        name: name.into(),
+        values: values.map(|v| (v * 10_000).into()).to_vec(),
+        ..Series::default()
+    };
+    let balance = Series {
+        tone: Some(Tone::Bad),
+        mark: Some(SeriesMark::Line),
+        ..series("Balance", [25, 8, -18, -32, -14, 12])
+    };
+    Named::new(
+        "Monthly cash flow",
+        ChartKind::Combo,
+        months.map(String::from).to_vec(),
+        vec![series("Revenue", [82, 74, 62, 68, 88, 94]), balance],
+    )
+    .id("cash")
+    .format(ChartFormat::Money)
+    .currency("THB")
+    .selected("2026-04")
+}
+
 pub(super) fn sample() -> Vec<Block> {
     let plot = super::plot::hang().id("plot");
     let boxes = super::boxplot::hands().id("box");
     let heat = super::heat::load().id("heat");
-    [chart().into(), plan().into(), Chart::from(plot), boxes.into(), heat.into()]
-        .map(|c| Block::Chart(Box::new(c)))
-        .to_vec()
+    [
+        chart().into(),
+        plan().into(),
+        cash().into(),
+        Chart::from(plot),
+        boxes.into(),
+        heat.into(),
+    ]
+    .map(|c| Block::Chart(Box::new(c)))
+    .to_vec()
 }
 
 impl Fit for Named {

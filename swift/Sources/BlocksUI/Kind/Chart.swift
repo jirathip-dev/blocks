@@ -32,6 +32,21 @@ internal struct ChartModel {
     internal var picked: Int? { empty ? nil : chart.x.firstIndex { $0 == chart.selected } }
     internal var readout: Int? { empty ? nil : picked ?? max(0, chart.x.count - 1) }
 
+    internal var yTicks: [(Double, Double)] {
+        let (lo, hi) = scale
+        let rawMid = (lo + hi) / 2
+        let mid = abs(rawMid) < 1e-12 ? 0 : rawMid
+        var out: [(Double, Double)] = [(0, lo), (0.5, mid), (1, hi)]
+        if lo < 0 && hi > 0 {
+            let z = -lo / (hi - lo)
+            if abs(z - 0.5) > 0.05 {
+                out.append((z, 0))
+                out.sort { $0.0 < $1.0 }
+            }
+        }
+        return out
+    }
+
     internal func at(_ s: Series, _ i: Int) -> Double? { s.values.indices.contains(i) ? s.values[i] : nil }
 
     private static func group(_ v: Double, tenths: Bool) -> String {
@@ -182,19 +197,25 @@ private struct ChartPlot: View {
     let points: ChartPoints
 
     var body: some View {
-        let c = model.chart, n = c.x.count, (lo, hi) = model.scale
+        let c = model.chart, n = c.x.count
         let height: CGFloat = width < 520 ? 150 : 180
         let every = max(1, Int((Double(n) / (width < 700 ? 6 : 12)).rounded(.up)))
         let span = max(0, width - 76) / CGFloat(max(n, 1)) * CGFloat(every)
         VStack(alignment: .leading, spacing: 4) {
             ChartLegend(model: model)
             HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .trailing) {
-                    Text(model.empty ? "" : model.value(hi))
-                    Spacer()
-                    Text(model.empty ? "" : model.value((lo + hi) / 2))
-                    Spacer()
-                    Text(model.empty ? "" : model.value(lo))
+                GeometryReader { geo in
+                    if !model.empty {
+                        ForEach(Array(model.yTicks.enumerated()), id: \.offset) { _, tick in
+                            if tick.0 >= 1 || tick.0 <= 0 {
+                                Text(model.value(tick.1)).lineLimit(1)
+                                    .frame(width: geo.size.width, height: geo.size.height, alignment: tick.0 >= 1 ? .topTrailing : .bottomTrailing)
+                            } else {
+                                Text(model.value(tick.1)).lineLimit(1).frame(width: geo.size.width, alignment: .trailing)
+                                    .position(x: geo.size.width / 2, y: geo.size.height * (1 - tick.0))
+                            }
+                        }
+                    }
                 }
                 .ui(11, .regular, look).foregroundStyle(look.palette.mute).frame(width: 44, height: height)
                 VStack(spacing: 4) {
@@ -235,31 +256,41 @@ private struct ChartPlot: View {
             let c = model.chart, n = CGFloat(max(c.x.count, 1)), (lo, hi) = model.scale
             let col = size.width / n
             let y = { (v: Double) in size.height * (1 - CGFloat((v - lo) / (hi - lo))) }
+            let hasZero = lo < 0 && hi >= 0
+            let zeroFrac = hasZero ? -lo / (hi - lo) : 0.0
+            let baseY = hasZero ? y(0) : size.height
             if let i = model.picked {
                 ctx.fill(Path(CGRect(x: CGFloat(i) * col, y: 0, width: col, height: size.height)), with: .color(p.line))
             }
-            for t in [0.5, 1.0] {
-                ctx.stroke(Path { $0.addLines([CGPoint(x: 0, y: size.height * (1 - t)), CGPoint(x: size.width, y: size.height * (1 - t))]) }, with: .color(p.line))
+            for t in (hasZero ? [0.0, 0.5, 1.0] : [0.5, 1.0]) where !hasZero || abs(t - zeroFrac) > 0.001 {
+                let gy = size.height * (1 - t)
+                ctx.stroke(Path { $0.addLines([CGPoint(x: 0, y: gy), CGPoint(x: size.width, y: gy)]) }, with: .color(p.line))
             }
             let gap = col * (c.x.count > 16 ? 0.15 : 0.25)
             let bars = c.series.enumerated().filter { !model.chart.isLine($0.1) }
+            let zero = y(max(lo, 0))
             for i in c.x.indices {
-                var base = 0.0
+                var pos = 0.0, neg = 0.0
                 for (k, (si, s)) in bars.enumerated() {
                     guard let v = model.at(s, i) else { continue }
                     let colour = GraphicsContext.Shading.color(ChartModel.colour(s.tone, si, p))
                     if c.chart == .bar {
                         let each = (col - 2 * gap) / CGFloat(bars.count)
-                        let top = y(max(v, lo))
-                        ctx.fill(Path(CGRect(x: CGFloat(i) * col + gap + CGFloat(k) * each, y: top, width: max(each - (bars.count > 1 ? 1 : 0), 1), height: size.height - top)), with: colour)
+                        let at = y(v)
+                        let top = min(at, zero), bottom = max(at, zero)
+                        ctx.fill(Path(CGRect(x: CGFloat(i) * col + gap + CGFloat(k) * each, y: top, width: max(each - (bars.count > 1 ? 1 : 0), 1), height: max(0, bottom - top))), with: colour)
                     } else if v > 0 {
-                        let top = y(base + v), bottom = y(base) - (base > 0 ? 2 : 0)
+                        let top = y(pos + v), bottom = y(pos) - (pos > 0 ? 2 : 0)
                         ctx.fill(Path(CGRect(x: CGFloat(i) * col + gap, y: top, width: col - 2 * gap, height: max(0, bottom - top))), with: colour)
-                        base += v
+                        pos += v
+                    } else if v < 0 {
+                        let top = y(neg) + (neg < 0 ? 2 : 0), bottom = y(neg + v)
+                        ctx.fill(Path(CGRect(x: CGFloat(i) * col + gap, y: top, width: col - 2 * gap, height: max(0, bottom - top))), with: colour)
+                        neg += v
                     }
                 }
             }
-            ctx.stroke(Path { $0.addLines([CGPoint(x: 0, y: size.height), CGPoint(x: size.width, y: size.height)]) }, with: .color(p.edge))
+            ctx.stroke(Path { $0.addLines([CGPoint(x: 0, y: baseY), CGPoint(x: size.width, y: baseY)]) }, with: .color(p.edge))
             for (si, s) in c.series.enumerated() where model.chart.isLine(s) {
                 let pts = c.x.indices.compactMap { i in model.at(s, i).map { CGPoint(x: (CGFloat(i) + 0.5) * col, y: y($0)) } }
                 let colour = ChartModel.colour(s.tone, si, p)

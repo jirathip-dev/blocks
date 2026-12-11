@@ -232,13 +232,18 @@ fn paint(c: &Named, ui: &Ui, look: &Look, a: &Area, picked: Option<usize>) {
     if let Some(i) = picked {
         ui.painter().rect_filled(a.col(i), 0.0, look.line(ui));
     }
-    for t in [0.5, 1.0] {
-        ui.painter()
-            .hline(a.p.x_range(), a.p.bottom() - t * a.h, Stroke::new(1.0, look.line(ui)));
+    let has_zero = a.lo < 0.0 && a.hi >= 0.0;
+    let base_y = if has_zero { a.y(0.0) } else { a.p.bottom() };
+    for t in [0.0_f32, 0.5, 1.0] {
+        let gy = a.p.bottom() - t * a.h;
+        if (has_zero || t > 0.0) && (gy - base_y).abs() > 0.5 {
+            ui.painter()
+                .hline(a.p.x_range(), gy, Stroke::new(1.0, look.line(ui)));
+        }
     }
     bars(c, ui, look, a);
     ui.painter()
-        .hline(a.p.x_range(), a.p.bottom(), Stroke::new(1.0, look.edge(ui)));
+        .hline(a.p.x_range(), base_y, Stroke::new(1.0, look.edge(ui)));
     lines(c, ui, look, a);
     for (si, s) in c.series.iter().enumerate().filter(|(_, s)| c.is_line(s)) {
         let Some((i, v)) = picked.and_then(|i| Some((i, at(s, i)?))) else { continue };
@@ -250,12 +255,8 @@ fn paint(c: &Named, ui: &Ui, look: &Look, a: &Area, picked: Option<usize>) {
 }
 
 fn ticks(b: &Named, ui: &mut Ui, look: &Look, a: &Area, empty: bool) {
-    for t in [0.0, 0.5, 1.0] {
-        let text = if empty {
-            String::new()
-        } else {
-            value(b, Some(a.lo + (a.hi - a.lo) * t))
-        };
+    for (t, v) in Named::y_ticks(a.lo, a.hi) {
+        let text = if empty { String::new() } else { value(b, Some(v)) };
         let at_y = a.p.bottom() - f32::from_f64(t) * a.h;
         let left = a.all.left();
         let r = Rect::from_x_y_ranges(left..=left + TICKS, at_y - a.h / 2.0..=at_y + a.h / 2.0);
@@ -290,6 +291,7 @@ fn bars(c: &Named, ui: &Ui, look: &Look, a: &Area) {
         let r = Rect::from_min_max(pos2(x, top), pos2(x + w, bottom.max(top)));
         ui.painter().rect_filled(r, 0.0, k);
     };
+    let zero = a.y(a.lo.max(0.0));
     for i in 0..n {
         let left = a.p.left() + (f(i) * 10.0 + gap) * u;
         if c.chart == ChartKind::Bar {
@@ -298,17 +300,24 @@ fn bars(c: &Named, ui: &Ui, look: &Look, a: &Area) {
             for (j, (si, s)) in bars.iter().enumerate() {
                 let Some(v) = at(s, i) else { continue };
                 let k = look.series(ui, s.tone.as_ref(), *si);
-                fill(left + f(j) * each * u, (each - thin).max(0.2) * u, a.y(v.max(a.lo)), a.p.bottom(), k);
+                let at_v = a.y(v.clamp(a.lo, a.hi));
+                fill(left + f(j) * each * u, (each - thin).max(0.2) * u, at_v.min(zero), at_v.max(zero), k);
             }
             continue;
         }
-        let mut base = 0.0;
+        let (mut pos, mut neg) = (0.0, 0.0);
         for (si, s) in &bars {
-            let Some(v) = at(s, i).filter(|v| *v > 0.0) else { continue };
-            let cut = if base > 0.0 { 2.0 * a.h / H } else { 0.0 };
+            let Some(v) = at(s, i) else { continue };
             let k = look.series(ui, s.tone.as_ref(), *si);
-            fill(left, (10.0 - 2.0 * gap) * u, a.y(base + v), a.y(base) - cut, k);
-            base += v;
+            if v > 0.0 {
+                let cut = if pos > 0.0 { 2.0 * a.h / H } else { 0.0 };
+                fill(left, (10.0 - 2.0 * gap) * u, a.y(pos + v), a.y(pos) - cut, k);
+                pos += v;
+            } else if v < 0.0 {
+                let cut = if neg < 0.0 { 2.0 * a.h / H } else { 0.0 };
+                fill(left, (10.0 - 2.0 * gap) * u, a.y(neg) + cut, a.y(neg + v), k);
+                neg += v;
+            }
         }
     }
 }

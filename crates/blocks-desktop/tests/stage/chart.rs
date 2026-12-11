@@ -62,3 +62,27 @@ fn a_drag_up_on_a_target_point_previews_then_sends_its_move_in_whole_steps_and_a
             .unwrap();
     assert_eq!(sent, [("targets".to_owned(), "plan.target".to_owned(), values)]);
 }
+
+#[test]
+fn a_combo_chart_with_a_negative_line_draws_negative_and_zero_y_ticks() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    let block = serde_json::json!({
+        "type": "chart", "id": "cash", "title": "Monthly cash flow", "chart": "combo",
+        "x": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"],
+        "format": "money", "currency": "THB", "selected": "2026-01",
+        "series": [
+            {"name": "Revenue", "values": [820_000, 740_000, 620_000, 680_000, 880_000, 940_000]},
+            {"name": "Balance", "as": "line", "tone": "bad", "values": [250_000, 80_000, -180_000, -320_000, -140_000, 120_000]}
+        ]
+    });
+    stage.set(Some(&serde_json::from_value(block).unwrap()));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let said = labels(&update);
+    assert!(
+        said.iter().any(|l| l.starts_with("-฿")),
+        "expected negative y tick: {said:?}"
+    );
+    assert!(said.iter().any(|l| l == "฿0"), "expected zero y tick: {said:?}");
+}
