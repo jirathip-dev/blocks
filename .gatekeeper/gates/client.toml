@@ -1,5 +1,6 @@
 about = "the client-built example: demo/client's tests, its wasm under the size ceiling, and its page drawn in WebKit from local code with no request beyond its own files"
 fix = "fix the example or the shell the test names; a wasm over the ceiling means a typed parse or a dependency got in: docs/client-built.md"
+when = "nightly"
 budget_secs = 900
 leg = "web"
 setup = ["rust", "node"]

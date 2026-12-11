@@ -1,0 +1,7 @@
+about = "the desktop renderer tests, blocks-desk --check on fixtures/blocks, fixtures/stress and the Thai sample at 390 and 1440, plus release perf budgets (scripts/desktop.sh)"
+fix = "fix the desktop test, snapshot or perf regression scripts/desktop.sh names"
+when = "nightly"
+budget_secs = 1800
+setup = ["rust"]
+paths = ["crates/**", "fixtures/**", "scripts/desktop.sh", "Cargo.*", ".gatekeeper/gates/desktop.toml"]
+run = "sh scripts/desktop.sh"

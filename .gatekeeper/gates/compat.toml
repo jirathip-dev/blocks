@@ -1,0 +1,7 @@
+about = "the last release tag of this SCHEMA_VERSION and of the one before run their crate and TS protocol tests on today's fixtures/protocol (scripts/compat.sh)"
+fix = "keep wire types backwards-compatible with docs/schema.md's versioning rule, or bump SCHEMA_VERSION"
+when = "nightly"
+budget_secs = 900
+setup = ["rust", "node"]
+paths = ["crates/**", "web/**", "fixtures/protocol/**", "scripts/compat.sh", ".gatekeeper/gates/compat.toml"]
+run = 'sh scripts/compat.sh "$PWD/target/compat"'

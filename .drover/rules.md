@@ -13,7 +13,7 @@
 - don't hand text or a label to egui in blocks-desktop except through bidi and words (enforced by: CI arch-check, the `ui.label(`, `ui.heading(`, `hyperlink_to(` and `TextEdit::` bans; CI desktop, `blocks-desk --check`'s order fault, the right-to-left sample's test over `kinds()` and the Thai sample's test over the kinds that wrap text)
 - don't hand-edit a generated file (the schema, its sample, the TS and Swift types): rerun `just gen` (enforced by: gatekeeper core/arch `generated`, local/gen in CI)
 - don't build a screen with two blocks sharing an id, or a block with two actions sharing an id (enforced by: Built::check, CI test over the fixtures)
-- don't change the wire types against docs/schema.md's versioning rule (enforced by: the compat pipeline at each PR head, .drover/pipelines/compat.toml; it skips a version with no tag)
+- don't change the wire types against docs/schema.md's versioning rule (enforced by: the nightly compat gate, .gatekeeper/gates/compat.toml; it skips a version with no tag)
 - don't push with a failing test, a sim seed that fails or a perf budget overrun (enforced by: CI test, CI perf in release)
 - don't let a stream's memory grow with its length (enforced by: CI soak)
 - don't run CI on a self-hosted runner (enforced by: none)

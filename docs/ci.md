@@ -23,9 +23,10 @@ the repo's toolchains are needed: Rust, node 24 and WebKit for the web gates. `.
 ## Outside the gate runner
 
 - `just swift`: the Swift package on a macOS host.
-- The fleet tool's pipelines in `.drover/pipelines/`: `compat` (the last release against today's fixtures, each PR
-  head), `bench`, `desktop`, `egui-demo` and `pages` (each merge into staging; the GitLab mirror's CI publishes the
-  site), `sim` and `guard` (nightly) and `release` (each merge into main; see `docs/consume.md`).
+- The fleet tool's pipelines in `.drover/pipelines/`: `release` (each merge into main; see `docs/consume.md`) plus
+  scheduled nightly ops (`sim`, `guard`). Heavy code verification (`compat`, `bench-build`, `desktop`, `egui-demo`,
+  `pages`, `scan-perf`, `perf`, `soak`, `client`, `react`, `swift-*`) lives in `.gatekeeper/gates/` with
+  `when = "nightly"`.
 - `.gitlab-ci.yml`: the mirror's jobs, `pages` on staging and `release` on a tag (publishing to npm and crates.io).
 
 What each gate costs: [gates-timing.md](gates-timing.md).

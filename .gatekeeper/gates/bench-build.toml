@@ -1,0 +1,7 @@
+about = "bench/ builds cleanly (its two servers, React bundle and runner)"
+fix = "fix the build error in bench/ the log names"
+when = "nightly"
+budget_secs = 1800
+setup = ["rust", "node"]
+paths = ["bench/**", "crates/**", "Cargo.*", ".gatekeeper/gates/bench-build.toml"]
+run = "cd bench && cargo build --locked && cd .. && npm --prefix bench ci --no-audit --no-fund && npm --prefix bench run build && node --check bench/run.js"

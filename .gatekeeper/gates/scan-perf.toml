@@ -1,0 +1,8 @@
+about = "the shutter-to-corrected-image scan performance budget (400ms)"
+fix = "find what regressed scan latency in web/ and bring it back under BLOCKS_SCAN_BUDGET_MS=400"
+when = "nightly"
+budget_secs = 600
+leg = "web"
+setup = ["node"]
+paths = ["web/**", "fixtures/scan/**", ".gatekeeper/gates/scan-perf.toml"]
+run = "npm --prefix web ci --no-audit --no-fund && cd web && BLOCKS_SCAN_BUDGET_MS=400 GATEKEEPER_HOST=ci node --no-warnings --test --test-name-pattern='shutter to corrected image' test/scan.test.ts"

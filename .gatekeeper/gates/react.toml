@@ -1,5 +1,6 @@
 about = "the React adapter's contract: fixtures/trees/react and fixtures/ids through blocks-shot --adapter react --check at 390 and 1440, then the frame's cases in WebKit"
 fix = "fix the adapter or the tree the test names; rerun just gen when a generated tree is behind"
+when = "nightly"
 budget_secs = 600
 leg = "web"
 setup = ["node"]

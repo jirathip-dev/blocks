@@ -1,5 +1,6 @@
 about = "demo/egui builds and tests against its own Cargo.lock with --locked, so a workspace version bump cannot leave the demo's lockfile stale for the release's egui-demo step"
 fix = "run cargo update --workspace --manifest-path demo/egui/Cargo.toml and commit demo/egui/Cargo.lock"
+when = "nightly"
 budget_secs = 900
 leg = "apple"
 setup = ["rust"]

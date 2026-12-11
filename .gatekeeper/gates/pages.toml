@@ -1,0 +1,8 @@
+about = "builds the showcase site (blocks-site) and verifies it in WebKit (PNG, tree, links and look sheet)"
+fix = "fix the showcase site build or test failure the log names"
+when = "nightly"
+budget_secs = 900
+leg = "web"
+setup = ["rust", "node"]
+paths = ["crates/**", "web/**", "fixtures/**", ".gatekeeper/gates/pages.toml"]
+run = 'cargo run -q --locked -p blocks-site -- _site && npm --prefix web ci --no-audit --no-fund && cd web && SITE="$OLDPWD/_site" SHOTS="$OLDPWD/shots" node --no-warnings --test test/pages/showcase.test.ts'
