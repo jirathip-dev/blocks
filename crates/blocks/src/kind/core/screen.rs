@@ -2,14 +2,14 @@ use std::collections::BTreeMap;
 
 use crate::expr::{Expr, Lit, State};
 use crate::kind::{
-    Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, Label, List, Locale, NavPhone, Pending, Row,
+    Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, Label, List, Locale, Message, NavPhone, Pending, Role, Row,
     SearchField, Section, SectionEdge, SectionFold, Shown, Stat, Submit, Tap, Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -24,6 +24,7 @@ kind! {
         blocks: Option<Vec<Block>>,
         back: Option<String>,
         narrow: Option<bool>,
+        at: Option<String>,
         done: Option<Submit>,
         refresh: Option<bool>,
         pending: Option<Pending>,
@@ -46,7 +47,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), opened()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -213,6 +214,29 @@ fn crumbs() -> Block {
         .actions(vec![act("Report", "report")])
         .blocks(vec![Block::List(Box::new(List::new(rows.collect::<Vec<_>>()).id("runs")))]);
     Block::Screen(Box::new(screen))
+}
+
+fn opened() -> Block {
+    let said = [
+        "Can the header stay readable while older replies scroll under it?",
+        "Yes: the bar keeps its own ground, so text never runs behind the title.",
+        "How does the top edge read when an older reply slides under the header?",
+        "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+        "And on a phone in landscape?",
+        "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+        "Does it change under Reduce Motion?",
+        "No: the mask is still, only scrolling moves the text under it.",
+        "Ship it then.",
+        "Shipping in the next build.",
+    ];
+    let blocks = said.iter().enumerate().map(|(i, t)| {
+        let (role, name) = if i % 2 == 0 { (Role::Owner, "You") } else { (Role::Agent, "Pip") };
+        let id = format!("at-m{}", i + 1);
+        let text = Block::Text(Box::new(Text::new().id(format!("{id}-t")).markdown(*t)));
+        Block::Message(Box::new(Message::new(role, name).id(id).time(format!("14:{}", 20 + i)).blocks(vec![text])))
+    });
+    let screen = Screen::new().id("message-at").title("Pip").back("Chats").narrow(true).focus(true).at("at-m4");
+    Block::Screen(Box::new(screen.blocks(blocks.collect::<Vec<_>>())))
 }
 
 pub(super) fn act(label: &str, action: &str) -> Act {

@@ -60,7 +60,14 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
 pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool) {
     let role = word(get(b, "role").unwrap_or_default());
     let name = get(b, "name").unwrap_or_default();
-    w.open_block("article", if cont { "msg cont" } else { "msg" }, b, &[]);
+    let lit = w.at.is_some() && get(b, "id") == w.at.as_deref();
+    let cls = match (cont, lit) {
+        (true, true) => "msg cont lit",
+        (true, false) => "msg cont",
+        (false, true) => "msg lit",
+        (false, false) => "msg",
+    };
+    w.open_block("article", cls, b, &[]);
     if role != "system" {
         if let Some(src) = link(b, "avatar") {
             w.open("img", "mav b-message__avatar", &[("src", src), ("alt", ""), ("aria-hidden", "true")]);

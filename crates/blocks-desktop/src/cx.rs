@@ -110,6 +110,12 @@ pub(crate) struct Ground<'a> {
     pub(crate) fresh: &'a BTreeSet<String>,
 }
 
+pub(crate) struct Lit {
+    pub(crate) at: String,
+    pub(crate) k: f32,
+    pub(crate) first: bool,
+}
+
 pub(crate) struct Cx<'a> {
     pub(crate) look: &'a Look,
     pub(crate) art: &'a dyn Art,
@@ -124,6 +130,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) follows: bool,
     pub(crate) column: Option<Align>,
     pub(crate) lane: bool,
+    pub(crate) lit: Option<Lit>,
     local: &'a Local,
     plan: &'a [Node],
     next: usize,
@@ -172,6 +179,7 @@ impl<'a> Cx<'a> {
             follows: false,
             column: None,
             lane: false,
+            lit: None,
             local: g.local,
             plan,
             next: 0,

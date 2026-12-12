@@ -1,0 +1,1 @@
+{"screens":["screens"],"harness":[["node","--no-warnings","/Users/jkmacmini/.local/share/drover/work/blocks/issue-932/web/shot/cli.ts"]],"theme":"default","handlers":["back","call","send","dictate","open-message"]}

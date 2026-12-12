@@ -1,10 +1,11 @@
-import { useContext } from "react";
+import { useContext, useLayoutEffect, useRef } from "react";
 import { type Act, type Block, columns, haptic, type Nav, navDrawer, type Screen, sideColumn } from "../../../src/core/index.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
+import { openAt } from "../../../src/opened.ts";
 
 const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type === "composer";
 
@@ -25,7 +26,10 @@ function top(b: Screen, cx: Ctx) {
 
 export function screen({ b, hooks }: V<Screen>) {
   const head = top(b, useContext(Cx));
-  const attrs = { ...hooks, "data-id": String(b.id) };
+  const root = useRef<HTMLDivElement>(null);
+  const opens = b.at;
+  useLayoutEffect(() => void (root.current && opens && openAt(root.current, opens)), []);
+  const attrs = { ...hooks, "data-id": String(b.id), ref: root };
   const bs = b.blocks ?? [];
   const split = columns(b);
   const cls = b.narrow ? "scr narrow" : "scr";

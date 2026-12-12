@@ -8,10 +8,13 @@ internal struct MessageBlock: View {
     internal let block: Blocks.Message
 
     @Environment(\.arrived) private var arrived
+    @Environment(\.litMessage) private var lit
 
     internal var body: some View {
         Group { if block.role == .system { system } else { spoken } }
+            .background(lit != nil && lit == block.id ? look.palette.edge : .clear)
             .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false))
+            .id(block.id)
     }
 
     private var system: some View {
@@ -246,6 +249,30 @@ internal struct MessagesArrive: ViewModifier {
     }
 }
 
+/// A screen's `at`: scrolled a quarter of the view down on first draw, then lit for 2 s and faded, or turned off at once under Reduce Motion.
+internal struct OpensAt: ViewModifier {
+    private static let held: Double = 2
+    private static let quarter: CGFloat = 0.25
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var lit = true
+    let at: String?
+
+    func body(content: Content) -> some View {
+        ScrollViewReader { proxy in
+            content.environment(\.litMessage, lit ? at : nil)
+                .onAppear { if let at { proxy.scrollTo(at, anchor: UnitPoint(x: 0, y: Self.quarter)) } }
+                .task {
+                    guard at != nil else { return }
+                    try? await Task.sleep(for: .seconds(Self.held))
+                    let fade = reduce || look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion)
+                    withAnimation(fade) { lit = false }
+                }
+        }
+    }
+}
+
 extension EnvironmentValues {
     @Entry internal var arrived: Set<String> = []
+    @Entry internal var litMessage: String?
 }

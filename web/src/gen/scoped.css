@@ -975,6 +975,10 @@ dialog.mfv[open],.mfv:popover-open{display:flex;flex-direction:column;align-item
 .msg.b-late{animation-name:msg-in}
 @keyframes msg-in{from{opacity:0;transform:translateY(var(--rise))}}
 @media (prefers-reduced-motion:reduce){.msg.b-late{animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease) backwards!important}}
+.msg.lit{position:relative;isolation:isolate}
+.msg.lit::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--edge);animation:msg-lit calc(var(--enter) * var(--motion,1)) var(--ease) 2s both}
+@keyframes msg-lit{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.msg.lit::before{animation:msg-lit 0s var(--ease) 2s both!important}}
 :scope{--md-side:480px;--md-sheet:78vh;--md-start:310px;--md-end:500px;--md-list:240px;--md-w:560px;--md-alert:400px;--md-alert-phone:320px;--md-tool-w:360px;--md-tool-h:440px;--md-min-w:280px;--md-min-h:200px;--md-grip:36px;--md-bar:4px;--md-edge:6px;--md-half:50%;--md-mid:-50%;--md-lift:0 4px 12px rgb(0 0 0 / .18)}
 .md{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;max-width:100%;margin:0;padding:0;background:var(--bg);border:1px solid var(--l);border-radius:var(--radius);color:var(--fg)}
 .md[hidden],dialog.md:not([open]){display:none}

@@ -443,7 +443,7 @@ function Arrange(p) {
 }
 
 // react/src/view.ts
-import { createElement as createElement30, useMemo as useMemo3, useRef as useRef31, useSyncExternalStore } from "react";
+import { createElement as createElement30, useMemo as useMemo3, useRef as useRef32, useSyncExternalStore } from "react";
 import { hooks as hooks3, share } from "./core.js";
 
 // react/src/act.ts
@@ -5412,8 +5412,30 @@ function scene({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/screen.ts
-import { useContext as useContext29 } from "react";
+import { useContext as useContext29, useLayoutEffect as useLayoutEffect11, useRef as useRef25 } from "react";
 import { columns, haptic as haptic8, navDrawer, sideColumn } from "./core.js";
+
+// src/opened.ts
+function openAt(s, at3) {
+  const m = Array.from(s.querySelectorAll(".msg")).find((e) => e.dataset["id"] === at3);
+  if (!m) return;
+  m.classList.add("lit");
+  land(s);
+}
+function land(s) {
+  globalThis.requestAnimationFrame?.(() => {
+    const m = s.querySelector(".msg.lit");
+    if (!m?.isConnected) return;
+    const view2 = scroller(m);
+    const page = view2 === document.scrollingElement || view2 === document.documentElement;
+    const top4 = page ? 0 : view2.getBoundingClientRect().top;
+    const bar6 = s.querySelector(".tabh")?.getBoundingClientRect().height ?? 0;
+    const room = (page ? innerHeight : view2.clientHeight) - bar6;
+    view2.scrollTop += m.getBoundingClientRect().top - top4 - bar6 - (m.offsetHeight > room ? 0 : room / 4);
+  });
+}
+
+// react/src/kinds/screen.ts
 var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer";
 function top3(b, cx) {
   const go2 = (m) => () => m.tap ? (haptic8(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic });
@@ -5431,7 +5453,10 @@ function top3(b, cx) {
 }
 function screen({ b, hooks: hooks4 }) {
   const head4 = top3(b, useContext29(Cx));
-  const attrs = { ...hooks4, "data-id": String(b.id) };
+  const root = useRef25(null);
+  const opens2 = b.at;
+  useLayoutEffect11(() => void (root.current && opens2 && openAt(root.current, opens2)), []);
+  const attrs = { ...hooks4, "data-id": String(b.id), ref: root };
   const bs = b.blocks ?? [];
   const split2 = columns(b);
   const cls = b.narrow ? "scr narrow" : "scr";
@@ -5450,12 +5475,12 @@ function screen({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/secret.ts
-import { useContext as useContext30, useRef as useRef25, useState as useState22 } from "react";
+import { useContext as useContext30, useRef as useRef26, useState as useState22 } from "react";
 function secret2({ b, hooks: hooks4 }) {
   const cx = useContext30(Cx);
   const [v, setV] = useState22("");
   const [sending, setSending] = useState22(false);
-  const field4 = useRef25(null);
+  const field4 = useRef26(null);
   const send5 = () => {
     if (!v) return field4.current?.focus();
     setSending(true);
@@ -5474,7 +5499,7 @@ function secret2({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/section.ts
-import { useContext as useContext31, useLayoutEffect as useLayoutEffect11, useRef as useRef26 } from "react";
+import { useContext as useContext31, useLayoutEffect as useLayoutEffect12, useRef as useRef27 } from "react";
 
 // src/core/kind/section.ts
 var STEP2 = 16;
@@ -5639,18 +5664,18 @@ function section2({ b, hooks: hooks4 }) {
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;
   const open2 = b.fold?.open ?? null;
-  const ref3 = useRef26(null);
-  const act3 = useRef26(cx.act);
+  const ref3 = useRef27(null);
+  const act3 = useRef27(cx.act);
   act3.current = cx.act;
-  useLayoutEffect11(() => {
+  useLayoutEffect12(() => {
     const s = ref3.current;
     if (!s || !b.stretch || open2 === false) return;
     const before2 = new Set(s.children);
     grip(s, b, { act: (a) => act3.current({ action: a.action, block: a.block ?? void 0, values: a.values }) });
     return () => Array.from(s.children).forEach((n) => before2.has(n) || n.remove());
   }, [b, open2]);
-  const lanes3 = useRef26(null);
-  useLayoutEffect11(() => {
+  const lanes3 = useRef27(null);
+  useLayoutEffect12(() => {
     const row6 = lanes3.current;
     const g = b.move;
     if (!row6 || !g) return;
@@ -5689,7 +5714,7 @@ function stat({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/table.ts
-import { useContext as useContext33, useLayoutEffect as useLayoutEffect12, useReducer as useReducer3, useRef as useRef27 } from "react";
+import { useContext as useContext33, useLayoutEffect as useLayoutEffect13, useReducer as useReducer3, useRef as useRef28 } from "react";
 
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
@@ -6431,12 +6456,12 @@ var init = (b, l) => ({
 });
 function table4({ b, hooks: hooks4 }) {
   const cx = useContext33(Cx);
-  const live3 = useRef27(cx);
+  const live3 = useRef28(cx);
   live3.current = cx;
-  const keep = useRef27(/* @__PURE__ */ new Map());
-  const wired2 = useRef27(/* @__PURE__ */ new WeakSet());
-  const box3 = useRef27(null);
-  const kept4 = useRef27(null);
+  const keep = useRef28(/* @__PURE__ */ new Map());
+  const wired2 = useRef28(/* @__PURE__ */ new WeakSet());
+  const box3 = useRef28(null);
+  const kept4 = useRef28(null);
   const [, draw3] = useReducer3((n) => n + 1, 0);
   const k = b.id ? `b:table:${cx.screen}:${b.id}` : null;
   const st = state2(b, kept4.current ??= init(b, (k ? readLayout(cx.store.get(k)) : null) ?? layoutOf(b)));
@@ -6444,14 +6469,14 @@ function table4({ b, hooks: hooks4 }) {
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
   const v = { b, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save2(), st, box: box3, wired: wired2.current, draw: draw3 };
-  useLayoutEffect12(() => {
+  useLayoutEffect13(() => {
     const t2 = box3.current?.querySelector("table");
     if (!t2 || !b.columns.some((x) => x.pin)) return;
     const ro2 = new ResizeObserver(() => stick(t2));
     ro2.observe(t2);
     return () => ro2.disconnect();
   });
-  useLayoutEffect12(() => {
+  useLayoutEffect13(() => {
     if (!st.focus || !st.cur) return;
     st.focus = false;
     cellAt(v, st.cur)?.focus();
@@ -6463,7 +6488,7 @@ function table4({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/terminal.ts
-import { useContext as useContext34, useEffect as useEffect8, useLayoutEffect as useLayoutEffect13, useRef as useRef28 } from "react";
+import { useContext as useContext34, useEffect as useEffect8, useLayoutEffect as useLayoutEffect14, useRef as useRef29 } from "react";
 
 // src/core/kind/terminal.ts
 var MOST2 = 500;
@@ -6555,10 +6580,10 @@ var row4 = (r, i) => h("div", "txr", { key: i }, ...r.runs.map(run2));
 var same5 = (a, b) => a?.cols === b?.cols && a?.rows === b?.rows;
 function terminal({ b, hooks: hooks4 }) {
   const cx = useContext34(Cx);
-  const view2 = useRef28(null);
-  const grid4 = useRef28(null);
-  const box3 = useRef28(null);
-  const live3 = useRef28({ b, cx, box: outbox(), due: false, following: true, end: 0, settle: 0 });
+  const view2 = useRef29(null);
+  const grid4 = useRef29(null);
+  const box3 = useRef29(null);
+  const live3 = useRef29({ b, cx, box: outbox(), due: false, following: true, end: 0, settle: 0 });
   live3.current.b = b;
   live3.current.cx = cx;
   const send5 = (events) => {
@@ -6598,7 +6623,7 @@ function terminal({ b, hooks: hooks4 }) {
   return h("div", b.input ? "term" : "term ro", hooks4, scroller2, b.input ? typing4(b, box3, push, refit) : h("div", "txo", null, "Read only"));
 }
 function useFollow(view2, live3, refit) {
-  useLayoutEffect13(() => {
+  useLayoutEffect14(() => {
     const v = view2.current;
     if (v) v.scrollTop = live3.current.following ? v.scrollHeight : v.scrollHeight - live3.current.end;
   });
@@ -6677,7 +6702,7 @@ function text4({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/timeline.ts
-import { useContext as useContext36, useLayoutEffect as useLayoutEffect14, useRef as useRef29, useState as useState23 } from "react";
+import { useContext as useContext36, useLayoutEffect as useLayoutEffect15, useRef as useRef30, useState as useState23 } from "react";
 var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var STEPS6 = [48, 32, 24, 16, 8, 4];
 var WD = "SMTWTFS";
@@ -6835,11 +6860,11 @@ function rove2(root) {
 }
 function timeline2({ b, hooks: hooks4 }) {
   const cx = useContext36(Cx);
-  const live3 = useRef29(cx);
+  const live3 = useRef30(cx);
   live3.current = cx;
-  const keep = useRef29(/* @__PURE__ */ new Map());
-  const done = useRef29(/* @__PURE__ */ new WeakSet());
-  const [root, wrap, grid4] = [useRef29(null), useRef29(null), useRef29(null)];
+  const keep = useRef30(/* @__PURE__ */ new Map());
+  const done = useRef30(/* @__PURE__ */ new WeakSet());
+  const [root, wrap, grid4] = [useRef30(null), useRef30(null), useRef30(null)];
   const [px2, setPx] = useState23(null);
   const [f, t] = [day(b.from), day(b.to)];
   const on = b.move != null || b.stretch != null || b.draw != null;
@@ -6847,8 +6872,8 @@ function timeline2({ b, hooks: hooks4 }) {
   const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid4.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
   const k = JSON.stringify([b, px2]);
   const wires = [];
-  useLayoutEffect14(() => root.current ? rove2(root.current) : void 0, []);
-  useLayoutEffect14(() => {
+  useLayoutEffect15(() => root.current ? rove2(root.current) : void 0, []);
+  useLayoutEffect15(() => {
     if (done.current.has(wires)) return;
     done.current.add(wires);
     const c = { act: (a) => live3.current.act(a), tap: (x) => live3.current.tap(x), held: keep.current };
@@ -6938,9 +6963,9 @@ function web({ b, hooks: hooks4 }) {
 var views3 = { boxplot, button, card, chart: chart2, chips, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list: list2, media: media2, message, modal: modal2, nav, pages, plot: plot2, prose, row: row2, run, scene, screen, secret: secret2, section: section2, sheet: modal2, sidebar, stat, steps: steps2, table: table4, terminal, text: text4, timeline: timeline2, toast, tool, web };
 
 // react/src/island.ts
-import { createElement as createElement27, Suspense, useContext as useContext38, useLayoutEffect as useLayoutEffect15, useState as useState26 } from "react";
+import { createElement as createElement27, Suspense, useContext as useContext38, useLayoutEffect as useLayoutEffect16, useState as useState26 } from "react";
 function Mark({ on }) {
-  useLayoutEffect15(() => {
+  useLayoutEffect16(() => {
     on(true);
     return () => on(false);
   }, [on]);
@@ -7032,7 +7057,7 @@ var Block = memo(function Block2({ b, cont = false }) {
 });
 
 // react/src/command.ts
-import { createElement as createElement29, Fragment as Fragment5, useEffect as useEffect10, useLayoutEffect as useLayoutEffect16, useRef as useRef30, useState as useState27 } from "react";
+import { createElement as createElement29, Fragment as Fragment5, useEffect as useEffect10, useLayoutEffect as useLayoutEffect17, useRef as useRef31, useState as useState27 } from "react";
 import { apple, pressed as pressed2 } from "./core.js";
 var rows3 = (d2) => Array.from(d2.querySelectorAll(".mdb .row.tap"));
 var field3 = (d2) => d2.querySelector('.mdb input[type="search"]');
@@ -7055,8 +7080,8 @@ function mark3(d2, at3) {
   if (d2.open) on.scrollIntoView({ block: "nearest" });
 }
 function Palette({ p, c }) {
-  const box3 = useRef30(null);
-  const back = useRef30(null);
+  const box3 = useRef31(null);
+  const back = useRef31(null);
   const [at3, setAt] = useState27(0);
   const { cx, ask } = useCx(p, c.screen);
   const key4 = c.key ?? "mod+k";
@@ -7082,7 +7107,7 @@ function Palette({ p, c }) {
     return () => removeEventListener("keydown", down, true);
   }, [key4]);
   useEffect10(() => setAt(0), [c.screen]);
-  useLayoutEffect16(() => {
+  useLayoutEffect17(() => {
     if (box3.current) mark3(box3.current, Math.max(0, Math.min(at3, rows3(box3.current).length - 1)));
   });
   const keys3 = (e) => {
@@ -7112,7 +7137,7 @@ var watch = (on) => {
   return () => m.removeEventListener("change", on);
 };
 function BlocksView(p) {
-  const last = useRef31(void 0);
+  const last = useRef32(void 0);
   const screen2 = useMemo3(() => last.current = share(last.current, p.screen), [p.screen]);
   const { cx, ask } = useCx(p, screen2);
   const dark = useSyncExternalStore(watch, () => matchMedia(DARK).matches, () => false);

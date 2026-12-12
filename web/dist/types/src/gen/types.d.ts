@@ -1327,6 +1327,7 @@ export type SceneRow = {
 export type Screen = {
     actions?: Act[] | null;
     aside?: string | null;
+    at?: string | null;
     back?: string | null;
     badge?: number | null;
     blocks?: Block[] | null;

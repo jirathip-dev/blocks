@@ -38,3 +38,24 @@ fn a_working_message_draws_its_phrase_still_in_a_polite_status_read_with_its_spe
     let row = r#"<p class="mact" role="status" aria-live="polite" aria-atomic="true"><span class="b-sr">Scout: Reading both files</span><span class="maw"><span class="map" title="Reading both files" aria-hidden="true">Reading both files</span></span></p></div></article>"#;
     assert!(html.contains(row), "{html}");
 }
+
+#[test]
+fn a_screen_at_a_message_lights_only_that_message_and_an_unknown_or_unset_at_lights_none() {
+    let said = |id: &str, name: &str| serde_json::json!({"type": "message", "id": id, "role": "agent", "name": name, "blocks": []});
+    let screen = |at: Option<&str>| {
+        let mut s = serde_json::json!({"type": "screen", "id": "chat", "blocks": [said("m1", "Pip"), said("m2", "Pip"), said("m3", "You")]});
+        if let Some(at) = at {
+            s["at"] = at.into();
+        }
+        site::fragment(&Built::new(s), "/act")
+    };
+    let lit = |html: &str| html.matches(" lit ").count();
+    let html = screen(Some("m2"));
+    assert_eq!(lit(&html), 1, "{html}");
+    assert!(
+        html.contains(r#"<article class="msg cont lit b b-message" data-block="message" data-id="m2""#),
+        "{html}"
+    );
+    assert_eq!(lit(&screen(Some("nope"))), 0);
+    assert_eq!(lit(&screen(None)), 0);
+}

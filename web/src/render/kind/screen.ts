@@ -6,6 +6,7 @@ import type { Ctx } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { ticked } from "../text.ts";
+import { openAt } from "../../opened.ts";
 
 function navOpener(b: Screen): HTMLElement | null {
   const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
@@ -68,7 +69,7 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
     const [rails, start, mains, end] = split;
     s.classList.add("split");
     s.append(...head, ...kids(rails, c), cols(b, [start, mains, end], c));
-    return s;
+    return opened(s, b);
   }
   s.append(...head, ...kids(b.blocks, c));
   if (b.focus) {
@@ -76,5 +77,12 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
     m.append(...Array.from(s.children).filter((e) => !e.matches(".row.sticky, .cmp")));
     s.insertBefore(m, s.querySelector(":scope > .cmp"));
   }
+  return opened(s, b);
+}
+
+const drawn = (b: Screen) => Array.from(document.querySelectorAll<HTMLElement>(".scr")).some((x) => x.dataset["id"] === String(b.id));
+
+function opened(s: HTMLElement, b: Screen): HTMLElement {
+  if (b.at && !drawn(b)) openAt(s, b.at);
   return s;
 }

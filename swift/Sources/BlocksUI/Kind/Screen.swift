@@ -28,6 +28,7 @@ internal struct ScreenBlock: View {
         .modifier(Grounded())
         .modifier(BuildsUp())
         .modifier(MessagesArrive(screen: block))
+        .modifier(OpensAt(at: block.at))
     }
 
     private var heading: some View {

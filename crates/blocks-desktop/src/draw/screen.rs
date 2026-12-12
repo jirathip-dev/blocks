@@ -10,6 +10,7 @@ pub(super) const DRAW: Option<Draw<Screen>> = Some(draw);
 const WIDE: f32 = 760.0;
 
 fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
+    cx.lit = b.at.as_deref().map(|at| super::message::opened(at, ui, cx));
     let acts = b.actions.as_deref().unwrap_or_default();
     let all = b.blocks.as_deref().unwrap_or_default();
     if all.is_empty() && (!acts.is_empty() || b.status.is_some()) {

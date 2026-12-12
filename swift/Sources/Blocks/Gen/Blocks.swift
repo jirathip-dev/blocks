@@ -3480,6 +3480,7 @@ public struct SceneRow: Codable, Equatable, Sendable {
 public struct Screen: Codable, Equatable, Sendable {
     public var actions: [Act]?
     public var aside: String?
+    public var at: String?
     public var back: String?
     public var badge: UInt64?
     public var blocks: [Block]?
@@ -3504,9 +3505,10 @@ public struct Screen: Codable, Equatable, Sendable {
     public var trail: [String]?
     public var url: String?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil) {
         self.actions = actions
         self.aside = aside
+        self.at = at
         self.back = back
         self.badge = badge
         self.blocks = blocks

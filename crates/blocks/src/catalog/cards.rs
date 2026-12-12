@@ -5,6 +5,7 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "screen", about: "A whole screen", fields: &[
         Slot { name: "actions", ty: "Act[]", need: false, names: &["Act"], sends: true },
         Slot { name: "aside", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "at", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "back", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "badge", ty: "number", need: false, names: &[], sends: false },
         Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },

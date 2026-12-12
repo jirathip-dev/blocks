@@ -42,3 +42,7 @@
 .msg.b-late{animation-name:msg-in}
 @keyframes msg-in{from{opacity:0;transform:translateY(var(--rise))}}
 @media (prefers-reduced-motion:reduce){.msg.b-late{animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease) backwards!important}}
+.msg.lit{position:relative;isolation:isolate}
+.msg.lit::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--edge);animation:msg-lit calc(var(--enter) * var(--motion,1)) var(--ease) 2s both}
+@keyframes msg-lit{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.msg.lit::before{animation:msg-lit 0s var(--ease) 2s both!important}}

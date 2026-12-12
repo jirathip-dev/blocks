@@ -16,6 +16,7 @@ import { decode } from "../core/code.ts";
 import { haptic } from "../core/haptic.ts";
 import { peek } from "../menu.ts";
 import { toasts } from "../toasts.ts";
+import { land } from "../opened.ts";
 
 const drawn = (b: Blk): [string, string][] =>
   [...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []), ...["blocks", "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k].filter(isBlk).flatMap(drawn) : []))];
@@ -82,6 +83,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   if (!data || !root) return false;
   let model: Block = JSON.parse(data.textContent ?? "null");
   if (!fits(model, root)) return false;
+  land(root);
   const screen = String(obj(model)["id"] ?? "");
   for (const b of root.querySelectorAll<HTMLElement>(".pvo")) if (b.nextElementSibling instanceof HTMLElement) peek(b, b.nextElementSibling);
   const theme = o.theme ?? plain;

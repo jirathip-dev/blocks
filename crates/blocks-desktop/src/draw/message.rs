@@ -10,7 +10,7 @@ use egui::{
 
 use crate::act;
 use crate::bidi;
-use crate::cx::{Cx, Draw};
+use crate::cx::{Cx, Draw, Lit};
 use crate::look::{FACE, TAP};
 use crate::picture::{Crop, Fit, Frame as PictureFrame, Have, Size};
 use crate::text::{clock, unix};
@@ -19,10 +19,58 @@ const ENTER: f64 = 0.16;
 const RISE: f32 = 8.0;
 const SETTLED: f64 = 1.0;
 const SLOW: f64 = 10.0;
+const LIT: f64 = 2.0;
+const LANDS: f32 = 0.25;
 
 pub(super) const DRAW: Option<Draw<Message>> = Some(draw);
 
+pub(super) fn opened(at: &str, ui: &Ui, cx: &Cx<'_>) -> Lit {
+    let t = ui.input(|i| i.time);
+    let id = egui::Id::unique(("open-at", at));
+    let (since, first) = ui.data_mut(|d| {
+        if let Some(s) = d.get_temp::<f64>(id) {
+            (s, false)
+        } else {
+            d.insert_temp(id, t);
+            (t, true)
+        }
+    });
+    let took = if cx.look.still { 0.0 } else { ENTER * cx.look.style.as_ref().map_or(1.0, |s| f64::from(s.motion)) };
+    let gone = t - since - LIT;
+    let k = if gone < 0.0 {
+        ui.ctx().request_repaint_after(Duration::from_secs_f64(-gone));
+        1.0
+    } else if gone < took {
+        ui.ctx().request_repaint();
+        1.0 - gone / took
+    } else {
+        0.0
+    };
+    Lit { at: at.to_owned(), k: f32::from_f64(k), first }
+}
+
 fn draw(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let lit = cx.lit.as_ref().filter(|l| b.id.as_deref() == Some(l.at.as_str())).map(|l| (l.k, l.first));
+    let Some((k, first)) = lit else {
+        return came(b, ui, cx);
+    };
+    let fill = cx.look.edge(ui).gamma_multiply(k);
+    let r = Frame::new()
+        .fill(fill)
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            came(b, ui, cx);
+        })
+        .response
+        .rect;
+    if first {
+        let room = ui.clip_rect().height();
+        let lead = if r.height() > room { 0.0 } else { room * LANDS };
+        ui.scroll_to_rect(r.with_min_y(r.top() - lead), Some(Align::Min));
+    }
+}
+
+fn came(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     let k = arrived(b, ui, cx);
     if k >= 1.0 {
         return said(b, ui, cx);

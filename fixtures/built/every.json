@@ -1138,6 +1138,190 @@
       "type": "screen"
     },
     {
+      "at": "at-m4",
+      "back": "Chats",
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "at-m1-t",
+              "markdown": "Can the header stay readable while older replies scroll under it?",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "You"
+          },
+          "id": "at-m1",
+          "name": "You",
+          "role": "owner",
+          "time": "14:20",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m2-t",
+              "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "at-m2",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:21",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m3-t",
+              "markdown": "How does the top edge read when an older reply slides under the header?",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "You"
+          },
+          "id": "at-m3",
+          "name": "You",
+          "role": "owner",
+          "time": "14:22",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m4-t",
+              "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "at-m4",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:23",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m5-t",
+              "markdown": "And on a phone in landscape?",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "You"
+          },
+          "id": "at-m5",
+          "name": "You",
+          "role": "owner",
+          "time": "14:24",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m6-t",
+              "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "at-m6",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:25",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m7-t",
+              "markdown": "Does it change under Reduce Motion?",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "You"
+          },
+          "id": "at-m7",
+          "name": "You",
+          "role": "owner",
+          "time": "14:26",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m8-t",
+              "markdown": "No: the mask is still, only scrolling moves the text under it.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "at-m8",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:27",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m9-t",
+              "markdown": "Ship it then.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "You"
+          },
+          "id": "at-m9",
+          "name": "You",
+          "role": "owner",
+          "time": "14:28",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "at-m10-t",
+              "markdown": "Shipping in the next build.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "at-m10",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:29",
+          "type": "message"
+        }
+      ],
+      "fallback": {
+        "title": "Pip"
+      },
+      "focus": true,
+      "id": "message-at",
+      "narrow": true,
+      "title": "Pip",
+      "type": "screen"
+    },
+    {
       "blocks": [
         {
           "id": "modal-note",
