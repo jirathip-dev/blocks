@@ -20,6 +20,7 @@ internal struct SheetBlock: View {
             ModalColumns(blocks: block.blocks, spacing: 14).environment(\.form, $values)
                 .environment(\.onSurface, true)
         }
+        .floating(look, pad: Token.s4)
         .interactiveDismissDisabled(block.busy == true || (block.unsaved != nil && !values.isEmpty))
     }
 }

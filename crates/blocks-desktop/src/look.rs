@@ -2,7 +2,7 @@ use blocks::theme::{default, LabelCase, LabelRole, Mode, PerMode, Scheme, Style,
 use blocks::Tone;
 use egui::emath::Numeric;
 use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};
-use egui::{vec2, Color32, CornerRadius, CursorIcon, FontFamily, Frame, Margin, Stroke, TextStyle, Ui};
+use egui::{vec2, Color32, CornerRadius, CursorIcon, FontFamily, Frame, Margin, Shadow, Stroke, TextStyle, Ui};
 
 pub(crate) const TAP: f32 = 44.0;
 pub(crate) const FACE: f32 = 28.0;
@@ -13,8 +13,9 @@ const S2: f32 = 8.0;
 pub(crate) const S4: f32 = 16.0;
 const RADIUS: f32 = 12.0;
 const TITLE: f32 = 1.7;
+const GLASS_FILL: u8 = 214;
 
-/// The look a stage draws with: the scheme pair, a mode or the OS's, the app's style, its faces first to last, and motion off when `still`.
+/// The look a stage draws with: the scheme pair, a mode or the OS's, the app's style, its faces first to last, motion off when `still`, and glass drawn opaque when `opaque`: the app passes its OS's reduce transparency, since egui reports none.
 #[derive(Clone, Debug)]
 pub struct Look {
     pub schemes: PerMode<Scheme>,
@@ -22,6 +23,7 @@ pub struct Look {
     pub style: Option<Style>,
     pub faces: Vec<FontData>,
     pub still: bool,
+    pub opaque: bool,
 }
 
 impl Default for Look {
@@ -32,6 +34,7 @@ impl Default for Look {
             style: None,
             faces: vec![],
             still: false,
+            opaque: false,
         }
     }
 }
@@ -150,7 +153,10 @@ impl Look {
         v.panel_fill = bg;
         v.window_fill = card;
         v.window_stroke = Stroke::new(1.0, edge);
-        v.window_shadow = egui::Shadow::NONE;
+        v.window_shadow = Shadow::NONE;
+        if let Some((fill, stroke, shadow)) = self.glass(dark, card, fg, edge) {
+            (v.window_fill, v.window_stroke, v.window_shadow) = (fill, stroke, shadow);
+        }
         v.faint_bg_color = card;
         v.extreme_bg_color = bg;
         v.code_bg_color = mix(card, fg, 0.06);
@@ -220,6 +226,37 @@ impl Look {
             .stroke((width, edge))
             .corner_radius(self.radius())
             .inner_margin(Margin::symmetric(12, 10))
+    }
+
+    fn glass(&self, dark: bool, card: Color32, fg: Color32, edge: Color32) -> Option<(Color32, Stroke, Shadow)> {
+        if self.style.as_ref().is_none_or(|s| s.surface != Surface::Glass) {
+            return None;
+        }
+        if self.opaque {
+            return Some((card, Stroke::new(1.0, edge), Shadow::NONE));
+        }
+        let (rim, lift) = if dark { (0.16, 92) } else { (0.12, 22) };
+        let shadow = Shadow {
+            offset: [0, 6],
+            blur: 20,
+            spread: 0,
+            color: Color32::from_black_alpha(lift),
+        };
+        let fill = Color32::from_rgba_unmultiplied(card.r(), card.g(), card.b(), GLASS_FILL);
+        Some((fill, Stroke::new(1.0, fg.gamma_multiply(rim)), shadow))
+    }
+
+    pub(crate) fn floating(&self, ui: &Ui) -> Option<Frame> {
+        let dark = self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark);
+        let (fill, stroke, shadow) = self.glass(dark, self.card(ui), self.fg(ui), self.edge(ui))?;
+        Some(
+            Frame::group(ui.style())
+                .fill(fill)
+                .stroke(stroke)
+                .shadow(shadow)
+                .corner_radius(CornerRadius::from(TAP / 2.0))
+                .inner_margin(Margin::symmetric(12, 10)),
+        )
     }
 
     pub(crate) fn shade(&self, ui: &Ui, shade: &str) -> Color32 {

@@ -145,7 +145,11 @@ fn clean_neutral_pill_is_clean_neutral_with_pill_buttons_on_glass() {
     let css = pill.css();
     assert!(css.contains("button,a.btn{border-radius:999px}"), "{css}");
     assert!(css.contains("background:var(--l);color:var(--bg)"), "{css}");
-    assert!(!neutral.css().contains("999px"), "{}", neutral.css());
+    assert!(
+        !neutral.css().contains("button,a.btn{border-radius:999px}"),
+        "{}",
+        neutral.css()
+    );
 }
 
 #[test]

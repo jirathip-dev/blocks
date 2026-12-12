@@ -145,7 +145,7 @@ export function composer({ b, hooks }: V<Composer>) {
   const [caret] = barSeries(b.caret);
   const row = h(
     "div",
-    "cr",
+    b.look === "pill" ? "cr cpr as-surface" : "cr",
     { key: "cr" },
     btn("+", "", undefined, undefined, { "aria-label": "attach", onClick: () => pick.current?.click() }, !cx.file),
     h("input", "", { ref: pick, type: "file", multiple: true, hidden: true, onChange: took }),

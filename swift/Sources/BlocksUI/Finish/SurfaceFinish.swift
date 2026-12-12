@@ -3,12 +3,20 @@ import SwiftUI
 
 extension View {
     internal func surface(
-        _ look: Look, radius: CGFloat = 22, interactive: Bool = false, stripe: Color? = nil, wash: Color? = nil
+        _ look: Look, radius: CGFloat = 22, interactive: Bool = false, floating: Bool = false, stripe: Color? = nil,
+        wash: Color? = nil
     ) -> some View {
-        finished(.ground(.surface, radius: Surfaced.corner(look, radius), tint: wash ?? stripe)) {
-            $0.modifier(Surfaced(look: look, radius: radius, interactive: interactive, stripe: stripe, wash: wash))
+        finished(.ground(.surface, radius: Surfaced.corner(look, radius, floating: floating), tint: wash ?? stripe)) {
+            $0.modifier(
+                Surfaced(
+                    look: look, radius: radius, interactive: interactive, floating: floating, stripe: stripe, wash: wash))
         }
         .modifier(Settled(look: look, still: interactive))
+    }
+
+    /// Floating chrome (a pill, a tab bar, a sheet) in glass when the look's surface is glass; else the view as it is.
+    @ViewBuilder internal func floating(_ look: Look, radius: CGFloat = 22, pad: CGFloat = 0) -> some View {
+        if look.style.surface == .glass { padding(pad).surface(look, radius: radius, floating: true) } else { self }
     }
 }
 
@@ -22,14 +30,20 @@ private struct Settled: ViewModifier {
 }
 
 internal struct Surfaced: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var opaque
     internal let look: Look
     internal let radius: CGFloat
     internal let interactive: Bool
+    internal var floating = false
     internal let stripe: Color?
     internal let wash: Color?
 
-    internal static func corner(_ look: Look, _ radius: CGFloat) -> CGFloat {
-        if let tiles = look.tiles { return tiles.radius }
+    internal static func tiled(_ look: Look, floating: Bool) -> Tiles? {
+        floating && look.style.surface == .glass ? nil : look.tiles
+    }
+
+    internal static func corner(_ look: Look, _ radius: CGFloat, floating: Bool = false) -> CGFloat {
+        if let tiles = tiled(look, floating: floating) { return tiles.radius }
         switch look.style.surface {
         case .dashed: return 0
         case .solid: return radius * 0.6
@@ -40,7 +54,7 @@ internal struct Surfaced: ViewModifier {
     internal func body(content: Content) -> some View {
         let palette = look.palette
         Group {
-            if let tiles = look.tiles {
+            if let tiles = Self.tiled(look, floating: floating) {
                 content
                     .background((wash ?? .clear).opacity(0.08), in: .rect(cornerRadius: tiles.radius))
                     .background(palette.card, in: .rect(cornerRadius: tiles.radius))
@@ -68,6 +82,11 @@ internal struct Surfaced: ViewModifier {
                 .background((wash ?? .clear).opacity(0.08), in: .rect(cornerRadius: radius * 0.6))
                 .background(palette.card, in: .rect(cornerRadius: radius * 0.6))
                 .overlay(RoundedRectangle(cornerRadius: radius * 0.6).strokeBorder(wash ?? palette.edge, lineWidth: 1.5))
+        case .glass where opaque || look.opaque:
+            content
+                .background((wash ?? .clear).opacity(0.08), in: .rect(cornerRadius: radius))
+                .background(palette.card, in: .rect(cornerRadius: radius))
+                .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(wash ?? palette.edge, lineWidth: 1))
         case _ where look.still:
             content
                 .background((wash ?? .clear).opacity(0.08), in: .rect(cornerRadius: radius))

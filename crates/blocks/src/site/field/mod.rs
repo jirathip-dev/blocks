@@ -41,7 +41,7 @@ fn note(w: &W<'_>, x: &Value) -> (&'static str, String) {
     }
 }
 
-pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)]) {
+pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)], solo: &str) {
     let name = shown(x.get("name"));
     let kind = get(x, "type").unwrap_or_default();
     let plain: View = plain::view;
@@ -54,7 +54,7 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)]) {
         return;
     }
     let row = format!(
-        "fd{tg}{}{}{}",
+        "fd{tg}{}{}{}{solo}",
         if error.is_some() { " err" } else { "" },
         if on(x, "open") { " open" } else { "" },
         if on(x, "divider") { " dv" } else { "" },

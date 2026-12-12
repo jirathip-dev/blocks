@@ -210,7 +210,8 @@ fn a_variant_with_style_axes_writes_their_rules_into_tokens_css_and_its_style_in
     let themes = Themes::new("axes");
     let app = App::bumped("axes", &themes, "acme", Some("app"));
     let css = app.read("web/tokens.css");
-    assert!(css.ends_with("--dot:transparent}button::before,a.btn::before{content:none}button::after,a.btn::after{content:\"\"}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}.as-title-label{text-transform:none}.as-button-label{text-transform:none}\n"), "{css}");
+    assert!(css.contains("--dot:transparent}:root{--glass-tint:"), "{css}");
+    assert!(css.ends_with(".mdf>.mdo:not(.bad){color:var(--bg);background:var(--l);font-weight:600}button::before,a.btn::before{content:none}button::after,a.btn::after{content:\"\"}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}.as-title-label{text-transform:none}.as-button-label{text-transform:none}\n"), "{css}");
     let json: Value = serde_json::from_str(&app.read("apple/theme.json")).unwrap();
     assert_eq!(
         (

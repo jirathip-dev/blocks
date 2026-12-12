@@ -82,9 +82,7 @@ internal struct SidebarBlock: View {
                 }
             }
         }
-        .padding(Scale.pad).background(look.palette.card, in: look.tabShape)
-        .overlay { if look.framed { look.tabShape.stroke(look.palette.edge, lineWidth: 1) } }
-        .shadow(color: look.palette.foreground.opacity(0.12), radius: Scale.gap)
+        .padding(Scale.pad).modifier(TabBarGround(look: look))
         .padding(Token.s2)
     }
 

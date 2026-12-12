@@ -10,7 +10,7 @@ const FIVE: [(&str, &str); 5] = [
     ("paper", "11hioq~BQAA.paper"),
     ("terminal", "10lspy~BAMvLyAAEAJbIAIgXQ.terminal"),
     ("playful", "108bd0.playful"),
-    ("clean", "1dcscw0~DAAADwAAEgAAHgAA.clean"),
+    ("clean", "1dcqgni~DAAADwAAEgAAHgAA.clean"),
 ];
 const ALL_ROLES: &str =
     "11u0yw~AAFbAAQD4oC5A-KAuggBWwPigLoJA-KAuQANAVsD4oC6EQPigLkD4oC6EgFbABYD4oC5A-KAuhoBWwPigLobA-KAuQAfAVsD4oC6.swag-1";

@@ -1984,7 +1984,7 @@ function composer({ b, hooks: hooks4 }) {
   const [caret2] = barSeries(b.caret);
   const row6 = h(
     "div",
-    "cr",
+    b.look === "pill" ? "cr cpr as-surface" : "cr",
     { key: "cr" },
     btn("+", "", void 0, void 0, { "aria-label": "attach", onClick: () => pick2.current?.click() }, !cx.file),
     h("input", "", { ref: pick2, type: "file", multiple: true, hidden: true, onChange: took }),

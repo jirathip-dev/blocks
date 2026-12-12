@@ -130,7 +130,7 @@ internal struct ComposerBlock: View {
             #endif
         }
         .animation(ease, value: go.calls)
-        .padding(Scale.pad).surface(look, radius: 44)
+        .padding(Scale.pad).surface(look, radius: 44, floating: true)
         .overlay(alignment: .topLeading) {
             if open, let items = block.add?.menu, !items.isEmpty {
                 menu(items).alignmentGuide(.top) { $0[.bottom] + Scale.gap }.transition(motion.grow)

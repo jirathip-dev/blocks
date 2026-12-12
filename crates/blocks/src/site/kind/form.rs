@@ -28,8 +28,10 @@ pub(super) fn form_of(w: &mut W<'_>, b: &Value, cls: &str, bar: bool) {
     w.multipart = false;
     let owner = f.clone().unwrap_or_default();
     let tie: &[(&str, &str)] = if f.is_some() { &[("form", &owner)] } else { &[] };
-    for x in list(b, "fields").iter().filter(|x| x.is_object()) {
-        crate::site::field::field(w, x, tie);
+    let all = list(b, "fields");
+    let solo = if !bar && submit.is_none() && all.len() == 1 { " solo" } else { "" };
+    for x in all.iter().filter(|x| x.is_object()) {
+        crate::site::field::field(w, x, tie, solo);
     }
     if let (Some(s), Some(f)) = (submit, f) {
         let beside = b.get("beside").filter(|a| a.is_object());

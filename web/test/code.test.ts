@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { decode, encode } from "../src/core/code.ts";
 
 const looks = JSON.parse(readFileSync(new URL("../../site/looks.json", import.meta.url), "utf8"));
-const FIVE = { default: "101yx6", paper: "11hioq~BQAA.paper", terminal: "10lspy~BAMvLyAAEAJbIAIgXQ.terminal", playful: "108bd0.playful", clean: "1dcscw0~DAAADwAAEgAAHgAA.clean" };
+const FIVE = { default: "101yx6", paper: "11hioq~BQAA.paper", terminal: "10lspy~BAMvLyAAEAJbIAIgXQ.terminal", playful: "108bd0.playful", clean: "1dcqgni~DAAADwAAEgAAHgAA.clean" };
 const OFF = { page: "dots", current: "bar", frames: "line", corners: "one", sizes: "fit" };
 const ALL_ROLES = "11u0yw~AAFbAAQD4oC5A-KAuggBWwPigLoJA-KAuQANAVsD4oC6EQPigLkD4oC6EgFbABYD4oC5A-KAuhoBWwPigLobA-KAuQAfAVsD4oC6.swag-1";
 const plain = decode("101yx6").style;

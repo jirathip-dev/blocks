@@ -77,7 +77,36 @@ fn html(root: &Path) -> std::io::Result<Files> {
         };
         out.push((format!("fixtures/site/{file}"), site::page(&screen, &s) + "\n"));
     }
+    out.push(("fixtures/site/glass.html".into(), glass(root)?));
     Ok(out)
+}
+
+fn glass(root: &Path) -> std::io::Result<String> {
+    let looks: Value = serde_json::from_str(&std::fs::read_to_string(root.join("site/looks.json"))?)?;
+    let part = |key: &str| looks.pointer(&format!("/clean/{key}")).cloned().unwrap_or_default();
+    let look = site::Look {
+        schemes: serde_json::from_value(part("schemes"))?,
+        style: serde_json::from_value(part("style"))?,
+    };
+    let screen = Built::new(serde_json::from_str(&std::fs::read_to_string(
+        root.join("fixtures/screens/glass.json"),
+    )?)?);
+    let head = site::Head {
+        title: "Glass",
+        description: "Clean's glass over a scrolled chat",
+        canonical: "https://blocks.test/glass",
+        image: None,
+        icon: None,
+        lang: "en",
+    };
+    let s = site::Site {
+        head,
+        look: &look,
+        css: &["/blocks.css"],
+        action: "/act",
+        live: None,
+    };
+    Ok(site::page(&screen, &s) + "\n")
 }
 
 fn site_screen() -> Screen {

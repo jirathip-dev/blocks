@@ -290,7 +290,7 @@
       "motion": 1,
       "easing": "standard",
       "figures": "tabular",
-      "surface": "solid",
+      "surface": "glass",
       "fills": "tint",
       "marks": "symbols",
       "sections": "quiet",

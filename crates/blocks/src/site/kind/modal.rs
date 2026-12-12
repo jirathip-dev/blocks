@@ -24,7 +24,11 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         v => v,
     };
     w.open_block("dialog", &format!("md {cls}"), b, &at);
-    head(w, b, v, sheet);
+    let shut = format!("{}-x", get(b, "id").unwrap_or("modal"));
+    w.open("form", "", &[("method", "dialog"), ("id", &shut)]);
+    w.close("form");
+    let shut = Go::Post(shut, String::new());
+    head(w, b, v, sheet, &shut);
     w.open("div", "mdb", &[]);
     if let Some(m) = message {
         w.open("p", "mdm", &[("id", &mid)]);
@@ -33,7 +37,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     body(w, b, v);
     w.close("div");
-    foot(w, b, v);
+    foot(w, b, v, &shut);
     if v == "tool" {
         let slider = [
             ("role", "slider"),
@@ -75,7 +79,7 @@ fn body(w: &mut W<'_>, b: &Value, v: &str) {
     w.close("div");
 }
 
-fn head(w: &mut W<'_>, b: &Value, v: &str, sheet: bool) {
+fn head(w: &mut W<'_>, b: &Value, v: &str, sheet: bool, shut: &Go) {
     let moves = v == "dialog" || v == "tool";
     let title = shown(b.get("title"));
     if v == "alert" {
@@ -106,12 +110,12 @@ fn head(w: &mut W<'_>, b: &Value, v: &str, sheet: bool) {
         if v == "tool" {
             w.btn("–", "mdn", &Go::Stay, &[("aria-label", "minimise")], None);
         }
-        w.btn("×", "mdx", &Go::Stay, &[("aria-label", "close")], None);
+        w.btn("×", "mdx", shut, &[("aria-label", "close")], None);
     }
     w.close("header");
 }
 
-fn foot(w: &mut W<'_>, b: &Value, v: &str) {
+fn foot(w: &mut W<'_>, b: &Value, v: &str, shut: &Go) {
     let done = b.get("done").filter(|d| d.is_object());
     let ok = get(b, "ok")
         .or_else(|| done.and_then(|d| get(d, "label")))
@@ -124,7 +128,7 @@ fn foot(w: &mut W<'_>, b: &Value, v: &str) {
             super::screen::status(w, st);
         }
         if let Some(c) = cancel {
-            w.btn(c, "mdc", &Go::Stay, &[], None);
+            w.btn(c, "mdc", shut, &[], None);
         }
         if let Some(ok) = ok {
             let action = done.and_then(|d| get(d, "action")).unwrap_or_default();

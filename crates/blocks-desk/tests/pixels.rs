@@ -223,3 +223,76 @@ fn an_svg_icon_source_falls_back_to_the_glyph() {
     let svg = side_px(sidebar(Some(&format!("data:image/svg+xml;base64,{FIXTURE_PNG}")), "✉"));
     assert_eq!(svg, side_px(sidebar(None, "✉")));
 }
+
+fn clean_dark(surface: &str, opaque: bool) -> (Look, [u8; 3], [u8; 3]) {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/looks.json");
+    let file: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let mut style = file["clean"]["style"].clone();
+    style["surface"] = json!(surface);
+    let hex = |k: &str| {
+        let h = file["clean"]["schemes"]["dark"]["tokens"][k]
+            .as_str()
+            .unwrap()
+            .to_owned();
+        [1, 3, 5].map(|i| u8::from_str_radix(&h[i..i + 2], 16).unwrap())
+    };
+    let look = Look {
+        schemes: serde_json::from_value(file["clean"]["schemes"].clone()).unwrap(),
+        mode: Some(Mode::Dark),
+        style: Some(serde_json::from_value(style).unwrap()),
+        still: true,
+        opaque,
+        ..Look::default()
+    };
+    (look, hex("--card"), hex("--fg"))
+}
+
+fn grounds(look: Look, width: u16) -> Vec<[u8; 3]> {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/screens/glass.json");
+    let screen: Block = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let s = shot(Desk::new(screen).kit(Kit::new(look)).size(width, 4000));
+    let (w, _, px) = decode(&s.png);
+    ["ask-pill", "appearance-sheet"]
+        .iter()
+        .map(|id| {
+            let [x, y, _, h] = find(&s.tree, id).rect.unwrap();
+            let [r, g, b, _] = px[usize::from_f64(y + h / 2.0) * w + usize::from_f64(x + 4.0)];
+            [r, g, b]
+        })
+        .collect()
+}
+
+fn contrast(a: [u8; 3], b: [u8; 3]) -> f64 {
+    let lum = |c: [u8; 3]| {
+        let l = c.map(|v| {
+            let v = f64::from(v) / 255.0;
+            if v <= 0.039_28 {
+                v / 12.92
+            } else {
+                ((v + 0.055) / 1.055).powf(2.4)
+            }
+        });
+        0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]
+    };
+    let (x, y) = (lum(a), lum(b));
+    (x.max(y) + 0.05) / (x.min(y) + 0.05)
+}
+
+#[test]
+fn clean_darks_pill_and_sheet_wear_the_translucent_glass_at_390_and_1440_and_go_opaque_with_reduced_transparency() {
+    for width in [390, 1440] {
+        let (look, card, fg) = clean_dark("glass", false);
+        for got in grounds(look, width) {
+            assert_ne!(got, card, "{width}: glass draws the opaque card");
+            assert!(contrast(got, fg) >= 4.5, "{width}: {got:?}");
+        }
+        for (surface, opaque) in [("glass", true), ("solid", false)] {
+            let (look, card, _) = clean_dark(surface, opaque);
+            let got = grounds(look, width);
+            assert_eq!(got[0], card, "{width} {surface} opaque={opaque}: the pill");
+            if opaque {
+                assert_eq!(got[1], card, "{width}: the sheet with reduced transparency");
+            }
+        }
+    }
+}

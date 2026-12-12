@@ -1,0 +1,286 @@
+{
+  "type": "screen",
+  "id": "glass-sheet",
+  "title": "Ask",
+  "narrow": true,
+  "actions": [
+    {
+      "label": "New",
+      "action": "new-thread"
+    },
+    {
+      "label": "More",
+      "menu": [
+        {
+          "label": "Appearance",
+          "action": "open-appearance"
+        },
+        {
+          "label": "History",
+          "action": "open-history"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "side-nav",
+      "label": "Main navigation",
+      "brand": {
+        "label": "Blocks",
+        "href": "#ask",
+        "icon": "◈"
+      },
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Ask",
+              "href": "#ask",
+              "icon": "✦",
+              "current": true
+            },
+            {
+              "label": "Explore",
+              "href": "#explore",
+              "icon": "◎"
+            },
+            {
+              "label": "Files",
+              "href": "#files",
+              "icon": "◫"
+            },
+            {
+              "label": "Alerts",
+              "href": "#alerts",
+              "icon": "⚑",
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "find-form",
+      "action": "find",
+      "fields": [
+        {
+          "type": "search",
+          "name": "q",
+          "label": "Search",
+          "placeholder": "Search threads, charts and files",
+          "filters": "recent-files"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "msg-1",
+      "role": "agent",
+      "name": "Nova",
+      "time": "18:10",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "msg-1-t",
+          "markdown": "Q4 launch telemetry is live across four edge regions — peak traffic reached **14.8k req/s** with vibrant color telemetry flowing."
+        },
+        {
+          "type": "card",
+          "id": "launch-banner",
+          "title": "Edge traffic surge · Q4 release",
+          "subtitle": "Tokyo, London, New York and São Paulo clusters running Clean glass telemetry.",
+          "badges": [
+            { "text": "Tokyo · 4.9k/s", "tone": "info" },
+            { "text": "London · 4.2k/s", "tone": "ok" },
+            { "text": "New York · 3.8k/s", "tone": "accent" },
+            { "text": "São Paulo · 1.9k/s", "tone": "done" }
+          ]
+        },
+        {
+          "type": "chart",
+          "id": "traffic-bars",
+          "title": "Requests by region",
+          "chart": "combo",
+          "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          "series": [
+            { "name": "Tokyo", "values": [38, 44, 52, 49, 58, 62], "tone": "info" },
+            { "name": "London", "values": [31, 36, 45, 42, 48, 51], "tone": "ok" },
+            { "name": "New York", "values": [24, 29, 39, 44, 41, 47], "tone": "warn" },
+            { "name": "São Paulo", "values": [16, 22, 34, 28, 31, 36], "tone": "accent" },
+            { "name": "Peak", "values": [42, 48, 59, 55, 61, 66], "tone": "bad", "as": "line" }
+          ],
+          "selected": "Wed"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "msg-2",
+      "role": "owner",
+      "name": "You",
+      "time": "18:12",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "msg-2-t",
+          "markdown": "Show the shader rollout heat map, palette badges, and the surface contrast patch."
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "msg-3",
+      "role": "agent",
+      "name": "Nova",
+      "time": "18:13",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "msg-3-t",
+          "markdown": "Tokyo and London stayed green through the rollout; São Paulo spiked briefly before auto-rollback."
+        },
+        {
+          "type": "stat",
+          "id": "rollout-stats",
+          "items": [
+            { "label": "Uptime", "value": "99.94", "unit": "%", "tone": "ok", "spark": [92, 95, 97, 96, 99, 100, 100] },
+            { "label": "Blur p95", "value": 11, "unit": "ms", "tone": "warn", "spark": [8, 9, 12, 14, 13, 11, 11] },
+            { "label": "Alerts", "value": 3, "tone": "bad", "spark": [0, 1, 0, 2, 4, 3, 3] }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "region-mix",
+          "title": "Palette & region mix",
+          "tone": "warn",
+          "subtitle": "High-chroma cluster pills drifting behind floating glass buttons, pills and sheets.",
+          "badges": [
+            { "text": "blur 20 px", "tone": "info" },
+            { "text": "saturate 160%", "tone": "accent" },
+            { "text": "contrast 11.4:1", "tone": "ok" },
+            { "text": "clean glass", "tone": "done" },
+            { "text": "rollback", "tone": "bad" }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart": "heat",
+          "id": "burst-heat",
+          "title": "Shader frame time by cluster",
+          "columns": ["18:00", "18:04", "18:08", "18:12", "18:16", "18:20"],
+          "grid": [
+            { "name": "Tokyo", "cells": [{ "value": 12 }, { "value": 24 }, { "value": 38 }, { "value": 52 }, { "value": 28 }, { "value": 18 }] },
+            { "name": "London", "cells": [{ "value": 18 }, { "value": 42 }, { "value": 64 }, { "value": 48 }, { "value": 32 }, { "value": 22 }] },
+            { "name": "NYC", "cells": [{ "value": 26 }, { "value": 54 }, { "value": 78 }, { "value": 86 }, { "value": 44 }, { "value": 30 }] },
+            { "name": "São Paulo", "cells": [{ "value": 34 }, { "value": 68 }, { "value": 92 }, { "value": 74 }, { "value": 50 }, { "value": 24 }] }
+          ],
+          "scale": { "unit": "ms" },
+          "tone": "warn",
+          "selected": { "row": "São Paulo", "column": "18:08" }
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "msg-4",
+      "role": "agent",
+      "name": "Atlas",
+      "time": "18:15",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "recent-files",
+          "rows": [
+            { "type": "row", "id": "r-1", "key": "#924", "title": "Liquid Glass surface", "subtitle": "working", "value": "2m", "figure": { "state": "working" }, "tap": { "action": "open-924" } },
+            { "type": "row", "id": "r-2", "key": "#907", "title": "Composer pill morph", "subtitle": "needs review", "value": "14m", "figure": { "state": "needs" }, "tap": { "action": "open-907" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "msg-5",
+      "role": "agent",
+      "name": "Nova",
+      "time": "18:17",
+      "blocks": [
+        {
+          "type": "chart",
+          "id": "renderer-bars",
+          "title": "Frame budget by renderer",
+          "chart": "combo",
+          "x": ["Web", "React", "Site", "Swift", "egui"],
+          "series": [
+            { "name": "Blur", "values": [42, 46, 34, 58, 28], "tone": "info" },
+            { "name": "Tint", "values": [36, 38, 30, 50, 44], "tone": "ok" },
+            { "name": "Edge", "values": [28, 31, 26, 40, 35], "tone": "warn" },
+            { "name": "Shadow", "values": [22, 25, 20, 34, 29], "tone": "accent" },
+            { "name": "Budget", "values": [60, 60, 60, 60, 60], "tone": "ok", "as": "line" }
+          ],
+          "selected": "Swift"
+        }
+      ]
+    },
+    {
+      "type": "composer",
+      "id": "ask-pill",
+      "action": "say",
+      "placeholder": "Ask anything",
+      "acts": {
+        "call": "call",
+        "mic": "dictate"
+      },
+      "look": "pill",
+      "add": {
+        "label": "More",
+        "menu": [
+          { "label": "Photo", "action": "photo" },
+          { "label": "File", "action": "file" }
+        ]
+      }
+    },
+    {
+      "type": "modal",
+      "id": "appearance-sheet",
+      "title": "Appearance",
+      "cancel": "Cancel",
+      "done": {
+        "label": "Apply",
+        "action": "apply-appearance"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "id": "sheet-intro",
+          "markdown": "Clean defaults to **Liquid Glass** — 20 px blur, 78 % smoked tint and a 1 px light rim over scrolled content."
+        },
+        {
+          "type": "choice",
+          "id": "surface-choice",
+          "name": "surface",
+          "action": "pick-surface",
+          "selected": "glass",
+          "options": [
+            { "value": "glass", "label": "Liquid Glass" },
+            { "value": "solid", "label": "Solid" }
+          ]
+        },
+        {
+          "type": "list",
+          "id": "sheet-specs",
+          "rows": [
+            { "type": "row", "id": "sp-1", "title": "Backdrop blur", "value": "20 px · 160%" },
+            { "type": "row", "id": "sp-2", "title": "Dark text contrast", "value": "11.4:1" },
+            { "type": "row", "id": "sp-3", "title": "Reduced transparency", "value": "Opaque card" }
+          ]
+        }
+      ]
+    }
+  ]
+}

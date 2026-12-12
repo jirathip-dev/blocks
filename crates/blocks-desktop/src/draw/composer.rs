@@ -281,7 +281,8 @@ fn took(cx: &Cx<'_>) -> f32 {
 fn pill(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
     let queue = act(b, "queue").filter(|_| b.working.is_some() || d.edit.is_some());
     let action = queue.unwrap_or(&b.action);
-    cx.look.surface(ui, None).show(ui, |ui| {
+    let frame = cx.look.floating(ui).unwrap_or_else(|| cx.look.surface(ui, None));
+    frame.show(ui, |ui| {
         ui.horizontal(|ui| {
             plus(b, ui, cx);
             let mic = act(b, "mic");
