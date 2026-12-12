@@ -37,7 +37,9 @@
     "config": [
       "surface"
     ],
-    "diagram": [],
+    "diagram": [
+      "picked-label"
+    ],
     "diff": [],
     "editor": [],
     "face": [],

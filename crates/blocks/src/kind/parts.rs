@@ -538,8 +538,12 @@ wire! {
         limit: Option<String>,
         label: Option<String>,
         value: Option<String>,
+        look: Option<NodeLook>,
+        chips: Option<Vec<String>>,
     }
 }
+
+words!(NodeLook { Ghost, Dim });
 
 wire! {
     /// A folded card's main action.

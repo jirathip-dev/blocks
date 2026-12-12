@@ -27,3 +27,16 @@
 .dgn.timer{flex-direction:row;justify-content:flex-start;align-items:center;gap:var(--s1);border:1px dashed var(--link);background:transparent;color:var(--link)}
 .dgn.timer .dgv{font-weight:600}
 .dgn.timer>span{display:flex;flex-direction:column;min-width:0}
+.dgf{width:fit-content;margin:0 auto var(--s1);padding:0 var(--s2);border:1px solid var(--r);border-radius:var(--radius);color:var(--r);font-size:var(--fs-meta);font-weight:600}
+.dge.bad{stroke:var(--r);stroke-opacity:1}
+.dgh.bad{fill:var(--r)}
+.dgm.layers .dgn{--mk:var(--mute);gap:var(--s1);box-shadow:inset var(--mark) 0 0 var(--mk)}
+.dgm.layers .dgl{color:var(--fg)}
+.dgm.layers .dgn.working,.dgm.layers .dgn.ok,.dgm.layers .dgn.merged{--mk:var(--g)}
+.dgm.layers .dgn.needs,.dgm.layers .dgn.warn{--mk:var(--a)}
+.dgm.layers .dgn.fail,.dgm.layers .dgn.bad{--mk:var(--r)}
+.dgm.layers .dgn.done{--mk:var(--l)}
+.dgn.ghost{border-style:dashed;background:transparent}
+.dgn.dim{opacity:.5}
+.dgn .dgk{display:flex;gap:var(--s1);overflow:hidden}
+.dgn .dgk small{padding:0 var(--s1);border-radius:var(--radius);background:var(--edge);color:var(--mute);font-size:var(--fs-meta)}

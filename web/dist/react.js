@@ -45,15 +45,15 @@ function places(tree, slots, grabbed) {
   if (!at3 || !g) return [];
   const [h4, depth, above] = [height(g), at3.length, at3.slice(0, -1)];
   const out2 = [];
-  const walk = (host, d2) => {
+  const walk = (host, d3) => {
     if (host.type === "screen") return;
-    const fits2 = d2 + h4 <= MAX_DEPTH;
+    const fits2 = d3 + h4 <= MAX_DEPTH;
     for (const slot2 of [...slots[host.type] ?? []].sort()) {
       for (const k of host.slots?.[slot2] ?? []) {
         if (k.id === grabbed) continue;
         if (fits2) out2.push(move(grabbed, host.id, slot2, k.id));
         if (fits2 && !above.includes(k.id) && depth + height(k) <= MAX_DEPTH + 1) out2.push({ edit: "swap", a: grabbed, b: k.id });
-        walk(k, d2 + 1);
+        walk(k, d3 + 1);
       }
       if (fits2) out2.push(move(grabbed, host.id, slot2, null));
     }
@@ -459,15 +459,15 @@ var Cx = createContext({ screen: "", locale: {}, v: none, state: {}, edits: {}, 
 var has = (s, k) => Object.prototype.hasOwnProperty.call(s, k);
 var drop = (s, k) => Object.fromEntries(Object.entries(s ?? {}).filter(([x]) => x !== k));
 var goOf = (t) => t.open != null ? { open: t.open } : t.sheet != null ? { sheet: t.sheet } : t.thread != null ? { thread: t.thread } : null;
-var top = (d2) => {
-  if (!d2 || d2.open) return;
+var top = (d3) => {
+  if (!d3 || d3.open) return;
   const back = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   try {
-    d2.showModal();
+    d3.showModal();
   } catch {
-    d2.setAttribute("open", "");
+    d3.setAttribute("open", "");
   }
-  d2.querySelector(".bar button:last-child")?.focus();
+  d3.querySelector(".bar button:last-child")?.focus();
   return () => {
     if (back?.isConnected) back.focus();
   };
@@ -761,8 +761,8 @@ function day(s) {
 }
 var iso = (n) => new Date(n * MS).toISOString().slice(0, 10);
 var parts = (n) => {
-  const d2 = new Date(n * MS);
-  return { date: d2.getUTCDate(), month: d2.getUTCMonth(), year: d2.getUTCFullYear(), weekday: d2.getUTCDay() };
+  const d3 = new Date(n * MS);
+  return { date: d3.getUTCDate(), month: d3.getUTCMonth(), year: d3.getUTCFullYear(), weekday: d3.getUTCDay() };
 };
 var short = (n) => `${parts(n).date} ${MONTHS[parts(n).month] ?? ""}`;
 function words(start2, end) {
@@ -786,7 +786,7 @@ var bar = (t, id) => {
 };
 function firstFree(t, r) {
   const at3 = range(t);
-  for (let d2 = at3?.f ?? 0; at3 && d2 <= at3.z; d2++) if (!r.bars.some((b) => covers(b, d2, d2))) return d2;
+  for (let d3 = at3?.f ?? 0; at3 && d3 <= at3.z; d3++) if (!r.bars.some((b) => covers(b, d3, d3))) return d3;
   return null;
 }
 var span = (a, b, id) => ({ ...id, start: iso(a), end: iso(b) });
@@ -830,8 +830,8 @@ var timeline = {
       return x ? { id: x.id, start: x.start, end: x.end } : null;
     }
     const r = track(t, g.row);
-    const d2 = r ? firstFree(t, r) : null;
-    return d2 === null ? null : { start: iso(d2), end: iso(d2) };
+    const d3 = r ? firstFree(t, r) : null;
+    return d3 === null ? null : { start: iso(d3), end: iso(d3) };
   },
   candidate: (t, g, r) => {
     const s = timeline.start(t, g);
@@ -1219,11 +1219,11 @@ import { useContext as useContext2, useState as useState4 } from "react";
 // src/core/kind/boxplot.ts
 var TONES = { ok: "--g", warn: "--a", bad: "--r", info: "--c", accent: "--p", mute: "--mute" };
 var close = (v) => Math.abs(v - Math.round(v)) < 1e-6;
-var decimals = (v) => [0, 1].find((d2) => close(v * 10 ** d2)) ?? 2;
+var decimals = (v) => [0, 1].find((d3) => close(v * 10 ** d3)) ?? 2;
 var colour = (tone3) => `var(${TONES[tone3 ?? ""] ?? "--l"})`;
 var values = (x) => [x.min, x.q1, x.median, x.q3, x.max, ...x.outliers ?? []];
 function places2(p) {
-  return p.boxes.reduce((d2, x) => Math.max(d2, ...values(x).map(decimals)), 0);
+  return p.boxes.reduce((d3, x) => Math.max(d3, ...values(x).map(decimals)), 0);
 }
 function axis(p) {
   const all = p.boxes.flatMap((x) => [x.min, x.max, ...x.outliers ?? []]);
@@ -1237,12 +1237,12 @@ function axis(p) {
   return [bottom, top4, step4];
 }
 function says(p, x) {
-  const d2 = places2(p), s = (v) => v.toFixed(d2), u = p.unit ? ` ${p.unit}` : "", o = x.outliers ?? [];
+  const d3 = places2(p), s = (v) => v.toFixed(d3), u = p.unit ? ` ${p.unit}` : "", o = x.outliers ?? [];
   const more = o.length ? `, ${o.length} outlier${o.length > 1 ? "s" : ""}: ${o.map(s).join(", ")}` : "";
   return `${x.name}: median ${s(x.median)}${u}, quartiles ${s(x.q1)} to ${s(x.q3)}, range ${s(x.min)} to ${s(x.max)}${more}`;
 }
 function readings(p, x) {
-  const d2 = places2(p), s = (v) => v.toFixed(d2), u = p.unit ? ` ${p.unit}` : "", o = x.outliers ?? [];
+  const d3 = places2(p), s = (v) => v.toFixed(d3), u = p.unit ? ` ${p.unit}` : "", o = x.outliers ?? [];
   const items = [["median", s(x.median) + u], ["Q1\u2013Q3", `${s(x.q1)} \u2013 ${s(x.q3)}`], ["min\u2013max", `${s(x.min)} \u2013 ${s(x.max)}`]];
   if (o.length) items.push(["outliers", o.map(s).join(", ")]);
   return items;
@@ -1253,7 +1253,7 @@ function ticks([lo, hi, step4]) {
   return out2;
 }
 function grid(p) {
-  const d2 = places2(p), s = (v) => v.toFixed(d2);
+  const d3 = places2(p), s = (v) => v.toFixed(d3);
   return [["", "Min", "Q1", "Median", "Q3", "Max", "Outliers"], ...p.boxes.map((x) => [x.name, ...[x.min, x.q1, x.median, x.q3, x.max].map(s), (x.outliers ?? []).map(s).join(", ") || "\u2014"])];
 }
 
@@ -1292,9 +1292,9 @@ function plot(p, at3, ax, pick2) {
   return [ya, pl, xa];
 }
 function table(p) {
-  const [head5 = [], ...rows4] = grid(p);
+  const [head6 = [], ...rows4] = grid(p);
   const row6 = (t, cells) => h("tr", "", null, ...cells.map((c) => h(t, "", null, c)));
-  return h("details", "", null, h("summary", "", null, "Table"), h("div", "tw", null, h("table", "", null, h("tbody", "", null, row6("th", head5), ...rows4.map((r) => row6("td", r))))));
+  return h("details", "", null, h("summary", "", null, "Table"), h("div", "tw", null, h("table", "", null, h("tbody", "", null, row6("th", head6), ...rows4.map((r) => row6("td", r))))));
 }
 function boxplot({ b, hooks: hooks4 }) {
   const cx = useContext2(Cx);
@@ -1345,7 +1345,7 @@ function card({ b, hooks: hooks4 }) {
   const avs = avatars2.length ? h("div", "b-card__avatars", null, ...avatars2.map((a) => h("span", "b-card__avatar", null, a))) : null;
   const badge4 = b.badge ? [" ", badge("b-card__badge", b.badge, cx)] : [];
   const meta = b.meta ? [" ", h("span", "m", null, ticked2(b.meta, cx))] : [];
-  const head5 = b.title || b.badge || b.dot || avatars2.length ? h("div", "ch", null, dot, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta, avs) : null;
+  const head6 = b.title || b.badge || b.dot || avatars2.length ? h("div", "ch", null, dot, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta, avs) : null;
   const pills2 = badges.length ? h("div", "b-card__badges", null, ...badges.map((l) => badge("b-card__badge", l, cx))) : null;
   const buttons = b.buttons ?? [];
   const bar6 = buttons.length ? h("div", "bar b-card__actions", null, ...kids2(buttons)) : null;
@@ -1353,7 +1353,7 @@ function card({ b, hooks: hooks4 }) {
   const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), null, ticked2(s.text, cx)) : null;
   const headed = Boolean(b.title || b.badge || b.dot || avatars2.length || badges.length || b.subtitle);
   const rule = b.divider && headed && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
-  return h("div", cls, attrs, line5, head5, pills2, sub, rule, ...kids2(b.blocks), bar6);
+  return h("div", cls, attrs, line5, head6, pills2, sub, rule, ...kids2(b.blocks), bar6);
 }
 
 // react/src/kinds/chart.ts
@@ -1363,7 +1363,7 @@ import { createElement as createElement4, useContext as useContext6, useRef as u
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
 var at = (r, id) => r.cells[id];
 var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
-var grouped = (v, d2, fixed3) => v.toLocaleString("en-US", { minimumFractionDigits: fixed3 ? d2 : 0, maximumFractionDigits: d2 });
+var grouped = (v, d3, fixed3) => v.toLocaleString("en-US", { minimumFractionDigits: fixed3 ? d3 : 0, maximumFractionDigits: d3 });
 var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
 function total(c, rows4) {
   const cells = rows4.map((r) => at(r, c.id)).filter((v) => v !== void 0);
@@ -1383,18 +1383,18 @@ function nice(v) {
   return p * ([1, 2, 2.5, 5].find((m) => v / p <= m) ?? 10);
 }
 function decimals2(x) {
-  for (let d2 = 0; d2 < 6; d2++) {
-    const v = x * Math.pow(10, d2);
-    if (Math.abs(v - round(v)) < 1e-6) return d2;
+  for (let d3 = 0; d3 < 6; d3++) {
+    const v = x * Math.pow(10, d3);
+    if (Math.abs(v - round(v)) < 1e-6) return d3;
   }
   return 6;
 }
-function fixed(v, d2) {
-  const p = Math.pow(10, d2);
+function fixed(v, d3) {
+  const p = Math.pow(10, d3);
   const n = round(v * p);
   const whole = Math.floor(n / p);
   const out2 = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  return d2 > 0 ? `${out2}.${String(n - whole * p).padStart(d2, "0")}` : out2;
+  return d3 > 0 ? `${out2}.${String(n - whole * p).padStart(d3, "0")}` : out2;
 }
 var isLine = (c, s) => c.chart === "line" || c.chart === "combo" && s.as === "line";
 function lineAxis(c) {
@@ -1707,17 +1707,17 @@ function heat({ b, hooks: hooks4 }) {
     next.focus();
     e.preventDefault();
   };
-  const head5 = h("tr", "", null, h("td", "", null), ...b.columns.map((c) => h("th", "", { key: c, scope: "col" }, c)));
+  const head6 = h("tr", "", null, h("td", "", null), ...b.columns.map((c) => h("th", "", { key: c, scope: "col" }, c)));
   const body3 = b.grid.map((row6, ri) => h("tr", "", { key: row6.name }, h("th", "", { scope: "row" }, row6.name), ...b.columns.map((col, ci) => cell4(row6, ri, col, ci))));
-  const table5 = h("table", "", null, h("thead", "", null, head5), h("tbody", "", null, ...body3));
+  const table5 = h("table", "", null, h("thead", "", null, head6), h("tbody", "", null, ...body3));
   return h("div", `card heat as-surface${tone3}`, { ...hooks4, onKeyDown: keys3 }, title, o, h("div", "hmw", null, table5), legend(b));
 }
 
 // src/core/kind/plot.ts
 var TIME_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200];
 var step3 = (span2, most, time) => time ? TIME_STEPS.find((s) => span2 / s <= most) ?? 3600 * Math.ceil(span2 / most / 3600) : nice(span2 / most);
-function signed(v, d2) {
-  const s = fixed(Math.abs(v), d2);
+function signed(v, d3) {
+  const s = fixed(Math.abs(v), d3);
   return v < 0 && /[1-9]/.test(s) ? `-${s}` : s;
 }
 function clock2(v, hours) {
@@ -1837,14 +1837,14 @@ function drawn2(p) {
 var px = (f) => String(Math.floor(f * 1e4 + 0.5) + 0);
 var axisLabel = (a) => [a?.label ?? "", a?.unit ? `(${a.unit})` : ""].filter(Boolean).join(" ");
 var empty = (p) => p.series.every((s) => !s.x.length);
-var frame = (d2) => ({ xf: (v) => (v - d2.x[0]) / (d2.x[1] - d2.x[0]), yf: (v) => 1 - (v - d2.y[0]) / (d2.y[1] - d2.y[0]) });
+var frame = (d3) => ({ xf: (v) => (v - d3.x[0]) / (d3.x[1] - d3.x[0]), yf: (v) => 1 - (v - d3.y[0]) / (d3.y[1] - d3.y[0]) });
 function edgeOf(at3) {
   if (at3 < 1e-3) return "lo";
   if (at3 > 0.999) return "hi";
   return at3 < 0.04 || at3 > 0.96 ? "near" : "";
 }
-function path2(p, d2, f, i) {
-  const [s, line5] = [p.series[i], d2.lines[i] ?? []];
+function path2(p, d3, f, i) {
+  const [s, line5] = [p.series[i], d3.lines[i] ?? []];
   let out2 = "";
   for (const j of line5) out2 += `${out2 ? "L" : "M"}${px(f.xf(s?.x[j] ?? 0))} ${px(f.yf(s?.y[j] ?? 0))}`;
   return out2;
@@ -1854,9 +1854,9 @@ function path2(p, d2, f, i) {
 var num5 = (x) => String(Math.floor(x * 100 + 0.5) / 100 + 0);
 var pc = (f) => `${num5(f * 100)}%`;
 var across = (cls, y) => h("line", cls, { x1: "0", x2: "10000", y1: y, y2: y });
-function grid2(d2, f) {
-  const ys = d2.yTicks.map((t) => across(Math.abs(t.at - d2.y[0]) < 1e-9 ? "base" : "grid", px(f.yf(t.at))));
-  const xs = d2.xTicks.map((t) => f.xf(t.at)).filter((at3) => at3 > 1e-3 && at3 < 0.999).map((at3) => h("line", "grid", { x1: px(at3), x2: px(at3), y1: "0", y2: "10000" }));
+function grid2(d3, f) {
+  const ys = d3.yTicks.map((t) => across(Math.abs(t.at - d3.y[0]) < 1e-9 ? "base" : "grid", px(f.yf(t.at))));
+  const xs = d3.xTicks.map((t) => f.xf(t.at)).filter((at3) => at3 > 1e-3 && at3 < 0.999).map((at3) => h("line", "grid", { x1: px(at3), x2: px(at3), y1: "0", y2: "10000" }));
   return [...ys, ...xs];
 }
 function marks(p, f) {
@@ -1871,18 +1871,18 @@ var dots = (p, f) => p.series.flatMap((s, i) => {
   return [h("i", "pld", { style: { left: pc(f.xf(x)), top: pc(f.yf(y)), ...colour2(s.tone, i) } })];
 });
 function plot2({ b, hooks: hooks4 }) {
-  const d2 = drawn2(b);
-  const f = frame(d2);
-  const key4 = (s, i) => h("span", "", null, h("i", "plk", { style: colour2(s.tone, i) }), s.name, d2.last[i] ? h("b", "", null, d2.last[i]) : null);
-  const band = d2.band !== null ? h("span", "", null, h("i", "plk band", null), "Target", h("b", "", null, d2.band)) : null;
+  const d3 = drawn2(b);
+  const f = frame(d3);
+  const key4 = (s, i) => h("span", "", null, h("i", "plk", { style: colour2(s.tone, i) }), s.name, d3.last[i] ? h("b", "", null, d3.last[i]) : null);
+  const band = d3.band !== null ? h("span", "", null, h("i", "plk band", null), "Target", h("b", "", null, d3.band)) : null;
   const peak2 = b.peak ? h("span", "", null, h("i", "plk peak", null), h("b", "", null, b.peak.label)) : null;
-  const ys = d2.yTicks.map((t) => h("span", "", { style: { top: pc(f.yf(t.at)) } }, t.text));
-  const xs = d2.xTicks.map((t) => {
+  const ys = d3.yTicks.map((t) => h("span", "", { style: { top: pc(f.yf(t.at)) } }, t.text));
+  const xs = d3.xTicks.map((t) => {
     const at3 = f.xf(t.at);
     return h("span", [edgeOf(at3), t.odd ? "odd" : ""].filter(Boolean).join(" "), { style: { left: pc(at3) } }, t.text);
   });
-  const paths = b.series.map((s, i) => h("path", "s", { d: path2(b, d2, f, i), style: colour2(s.tone, i) }));
-  const svg2 = h("svg", "", { viewBox: "0 0 10000 10000", preserveAspectRatio: "none", "aria-hidden": "true" }, h("g", "plgr", null, ...grid2(d2, f)), ...marks(b, f), ...paths);
+  const paths = b.series.map((s, i) => h("path", "s", { d: path2(b, d3, f, i), style: colour2(s.tone, i) }));
+  const svg2 = h("svg", "", { viewBox: "0 0 10000 10000", preserveAspectRatio: "none", "aria-hidden": "true" }, h("g", "plgr", null, ...grid2(d3, f)), ...marks(b, f), ...paths);
   const none2 = empty(b) ? h("div", "ple", null, h("span", "", null, b.empty ?? "No data yet")) : null;
   const xl = axisLabel(b.x);
   const g = h(
@@ -1930,9 +1930,9 @@ function float(c, i) {
   const rows4 = c.series.map((s, si) => h("span", "", null, key2(c, s, si), s.name, h("b", "", null, value4(at2(s, i), c))));
   return h("div", "chtip", { "aria-hidden": "true", style: before2 ? { left: pc2((i + 1) / n * 100) } : { right: pc2((n - i) / n * 100) } }, h("b", "", null, label(c, x, true)), ...rows4);
 }
-function table2(c, head5, rows4) {
+function table2(c, head6, rows4) {
   const tr = (r, t) => h("tr", "", null, ...r.map((x) => h(t, "", null, x)));
-  return h("details", "", null, h("summary", "", null, th(c) ? "\u0E15\u0E32\u0E23\u0E32\u0E07" : "Table"), h("div", "tw", null, h("table", "", null, h("tbody", "", null, tr(head5, "th"), ...rows4.map((r) => tr(r, "td"))))));
+  return h("details", "", null, h("summary", "", null, th(c) ? "\u0E15\u0E32\u0E23\u0E32\u0E07" : "Table"), h("div", "tw", null, h("table", "", null, h("tbody", "", null, tr(head6, "th"), ...rows4.map((r) => tr(r, "td"))))));
 }
 function donut({ c, over: over2, hover, tap }) {
   const parts2 = slices(c);
@@ -2041,8 +2041,8 @@ ${x}`;
     };
     return { ref: ref3, tabIndex: first3 ? 0 : -1, onPointerDown: () => dragged.current = false, onClick: click };
   };
-  const d2 = { c, over: st.over, hover: (over2) => set({ over: over2 }), drag, tap, point: point2 };
-  const body3 = c.chart === "donut" ? donut(d2) : bars(d2);
+  const d3 = { c, over: st.over, hover: (over2) => set({ over: over2 }), drag, tap, point: point2 };
+  const body3 = c.chart === "donut" ? donut(d3) : bars(d3);
   return h("div", "card chart as-surface", { ...hooks4, ref: root, onPointerDownCapture: rove, onKeyDown: roam }, h("div", "cht", null, c.title), ...body3);
 }
 var chq = (t) => t instanceof HTMLElement && t.classList.contains("chq") ? t : null;
@@ -2155,8 +2155,8 @@ function choice({ b, hooks: hooks4 }) {
   const draft = `draft:${cx.screen}:${String(b.id)}:other`;
   const input4 = h("input", "", { name: "other", value: v, placeholder: other?.placeholder ?? "other\u2026", autoComplete: "off", "data-draft": draft, onChange: (e) => setV(e.target.value) });
   const form2 = other ? h("form", "other", { onSubmit: submit }, input4, btn("send", "", void 0, b.action, { type: "submit" })) : null;
-  const d2 = b.default;
-  return h("div", tiled ? "choice as-surface tiles" : "choice as-surface", hooks4, ...settled(b.settled, [...picks, d2 ? h("p", "m", null, ticked2({ until: d2.until, label: d2.label }, cx)) : null, form2]));
+  const d3 = b.default;
+  return h("div", tiled ? "choice as-surface tiles" : "choice as-surface", hooks4, ...settled(b.settled, [...picks, d3 ? h("p", "m", null, ticked2({ until: d3.until, label: d3.label }, cx)) : null, form2]));
 }
 var pic = (src) => src && linkable3(src) ? h("img", "pic", { src, alt: "", "aria-hidden": "true", loading: "lazy" }) : h("span", "pic", { "aria-hidden": "true" });
 
@@ -2570,13 +2570,13 @@ import { createElement as createElement11, useRef as useRef10, useState as useSt
 import { accepts, fill as fill2, held as held2, hint, ids, pick, picked as picked2, send, status, waits } from "./core.js";
 function item(line5, r, w, drop3, again, more = []) {
   const hide = { "aria-hidden": "true" };
-  const head5 = r.src && r.state !== "refused" ? h("img", "fut", { ...hide, src: r.src, alt: "" }) : h("span", "fux", hide, r.state === "refused" ? "!" : (r.name.split(".").pop() ?? "").slice(0, 4));
+  const head6 = r.src && r.state !== "refused" ? h("img", "fut", { ...hide, src: r.src, alt: "" }) : h("span", "fux", hide, r.state === "refused" ? "!" : (r.name.split(".").pop() ?? "").slice(0, 4));
   const p = Math.round(r.part * 100);
   const bar6 = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(p), "aria-label": r.name, style: { "--v": p } };
   const b = (k, f, cls = "") => btn(w(k), cls, void 0, void 0, { "aria-label": `${w(k)} ${r.name}`, onClick: f });
   const acts2 = r.state === "failed" ? [b("retry", () => again(r)), ...more, b("remove", () => drop3(r), "bad")] : [...more, b(r.state === "refused" ? "dismiss" : "remove", () => drop3(r))];
   const m = h("span", "fum", null, h("span", "fun", null, r.name), r.state === "uploading" ? h("span", "pgt", bar6, h("b", "", null)) : null, h("span", "fus", null, line5));
-  return h("li", `fui ${r.state}`, { key: r.id ?? `${r.name}~${r.size}`, "aria-label": `${r.name}, ${line5}` }, head5, m, h("span", "fua", null, ...acts2));
+  return h("li", `fui ${r.state}`, { key: r.id ?? `${r.name}~${r.size}`, "aria-label": `${r.name}, ${line5}` }, head6, m, h("span", "fua", null, ...acts2));
 }
 function Upload({ x: field4, c, attrs }) {
   const photo = field4.style === "photo";
@@ -2865,8 +2865,8 @@ function sign(label5, w) {
     const ok = btn2(w("signDone"), async () => close3(await p.png() ?? void 0), "primary", "", true);
     const clear = btn2(w("signClear"), () => (p.clear(), ok.disabled = clear.disabled = true), "", "", true);
     const p = pad(w, { off: false, drawn: () => ok.disabled = clear.disabled = false });
-    const head5 = el("div", "sign", btn2(w("cancel"), () => close3()), el("span", "tw", label5));
-    dlg.append(el("div", "sigw", head5, el("p", "sigt", w("sideways")), p.el, el("div", "sigb", clear, ok)));
+    const head6 = el("div", "sign", btn2(w("cancel"), () => close3()), el("span", "tw", label5));
+    dlg.append(el("div", "sigw", head6, el("p", "sigt", w("sideways")), p.el, el("div", "sigb", clear, ok)));
     dlg.addEventListener("cancel", (e) => (e.preventDefault(), close3()));
     document.body.append(dlg);
     dlg.showModal();
@@ -2985,8 +2985,8 @@ var tick = {
     const on = c.value !== false;
     const box4 = createElement16("input", { type: "checkbox", checked: on, "aria-label": label5, onChange: (e) => c.put(e.target.checked ? x.value ?? "" : false) });
     const amount = input(x, { ...c, value: on ? c.value : x.value ?? null }, { ...attrs, "aria-label": label5, "data-off": on ? void 0 : "", disabled: attrs["disabled"] ?? (on ? void 0 : true) }, false, x.placeholder ?? "");
-    const head5 = h("span", "fl", null, h("span", "fk", null, label5), x.sub ? h("span", "fu", null, x.sub) : null);
-    return createElement16(Fragment2, null, box4, head5, h("span", "ta", null, amount, c.note));
+    const head6 = h("span", "fl", null, h("span", "fk", null, label5), x.sub ? h("span", "fu", null, x.sub) : null);
+    return createElement16(Fragment2, null, box4, head6, h("span", "ta", null, amount, c.note));
   },
   held: tickHeld
 };
@@ -3021,8 +3021,8 @@ function field(x, key4, cx, held5, shown8) {
   const c = controlCx(x, key4, cx, held5);
   const control = v.draw(x, { ...c, note: h("span", cls, null, say2) }, attrs);
   const l = `fd${v.row ?? ""}${held5.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
-  const head5 = v.whole ? null : h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say2));
-  return h(v.group?.(x) || v.whole ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head5, control, said8 ? h("span", "fe", null, said8) : null);
+  const head6 = v.whole ? null : h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say2));
+  return h(v.group?.(x) || v.whole ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head6, control, said8 ? h("span", "fe", null, said8) : null);
 }
 var holding = (fields2, cx, form2) => fields2.some((x) => viewOf(x).held?.(x, cx.held(x.name, form2)) === true);
 function values3(fields2, sent3, cx, form2) {
@@ -3161,17 +3161,129 @@ function config({ b, hooks: hooks4 }) {
 // react/src/kinds/diagram.ts
 import { createElement as createElement18, useContext as useContext13, useMemo as useMemo2 } from "react";
 
-// src/core/kind/diagram.ts
-var WIDE2 = { cls: "wide", widths: [156, 176, 140], gap: 40, gutter: 18, height: 54, rowGap: 22 };
-var PHONE = { cls: "phone", widths: [108, 100, 78], gap: 22, gutter: 12, height: 46, rowGap: 20 };
-var TOP = 34;
-var seen = /* @__PURE__ */ new Map();
-var same4 = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+// src/core/kind/layers.ts
+var WIDE2 = { cls: "wide layers", width: 168, height: 54, gap: 28, rowGap: 40, gutter: 18 };
+var PHONE = { cls: "phone layers", width: 100, height: 50, gap: 12, rowGap: 32, gutter: 12 };
+var TOP = 28;
+var LIFT = 28;
+var LOOP = 14;
 var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var obj = (v) => isObj(v) ? v : {};
+var words3 = (v) => Array.isArray(v) ? v.map(String) : [];
+function read3(b) {
+  const raw = b["nodes"];
+  const list4 = Array.isArray(raw) ? raw.map(obj).filter((n) => typeof n["id"] === "string") : Object.keys(obj(raw)).sort().map((k) => ({ ...obj(obj(raw)[k]), id: k }));
+  const nodes2 = /* @__PURE__ */ new Map();
+  for (const n of list4) if (!nodes2.has(String(n["id"]))) nodes2.set(String(n["id"]), n);
+  const links = [];
+  for (const e of Array.isArray(b["edges"]) ? b["edges"].map(obj) : []) {
+    const from = String(e["from"]), to2 = String(e["to"]);
+    if (nodes2.has(from) && nodes2.has(to2) && !links.some((l) => l.from === from && l.to === to2)) links.push({ from, to: to2, cycle: false });
+  }
+  const reaches = (a, z) => {
+    const seen3 = /* @__PURE__ */ new Set(), todo = [a];
+    for (let n = todo.pop(); n !== void 0; n = todo.pop())
+      for (const l of links)
+        if (l.from === n && !seen3.has(l.to)) {
+          if (l.to === z) return true;
+          seen3.add(l.to);
+          todo.push(l.to);
+        }
+    return false;
+  };
+  for (const l of links) l.cycle = l.from === l.to || reaches(l.to, l.from);
+  return { ids: [...nodes2.keys()], nodes: nodes2, links };
+}
+function layer(ids3, links) {
+  const at3 = (id) => ids3.indexOf(id);
+  const down = links.filter((l) => !l.cycle || at3(l.from) < at3(l.to));
+  const depth = new Map(ids3.map((id) => [id, 0]));
+  for (let i = 0; i < ids3.length; i += 1) for (const l of down) depth.set(l.to, Math.max(depth.get(l.to) ?? 0, (depth.get(l.from) ?? 0) + 1));
+  const rows4 = Array.from({ length: Math.max(0, ...depth.values()) + 1 }, (_, i) => ids3.filter((id) => depth.get(id) === i));
+  const pos = (id) => {
+    const row6 = rows4[depth.get(id) ?? 0] ?? [];
+    return row6.indexOf(id) - (row6.length - 1) / 2;
+  };
+  for (let pass = 0; pass < 4; pass += 1) {
+    const up = pass % 2 === 1;
+    const order2 = rows4.map((_, i) => i).filter((i) => up ? i < rows4.length - 1 : i > 0);
+    for (const i of up ? order2.reverse() : order2) {
+      const row6 = rows4[i] ?? [];
+      const key4 = (id) => {
+        const near = down.filter((l) => up ? l.from === id : l.to === id).map((l) => pos(up ? l.to : l.from));
+        return near.length ? near.reduce((s, x) => s + x, 0) / near.length : pos(id);
+      };
+      const keyed2 = row6.map((id, n) => ({ id, n, k: key4(id) }));
+      keyed2.sort((a, z) => a.k - z.k || a.n - z.n);
+      rows4[i] = keyed2.map((x) => x.id);
+    }
+  }
+  return { rows: rows4, depth };
+}
+var d = (pts) => `M${pts.map((p) => p.join(" ")).join("L")}`;
+var curve = (s, c1, c2, e) => `M${s.join(" ")}C${[c1, c2, e].map((p) => p.join(" ")).join(" ")}`;
+var head = (tip, back, cls) => {
+  const a = Math.atan2(tip[1] - back[1], tip[0] - back[0]);
+  return { d: d([-0.45, 0, 0.45].map((t) => t ? [tip[0] - 8 * Math.cos(a + t), tip[1] - 8 * Math.sin(a + t)] : tip)), cls };
+};
+function plan(g, b, m) {
+  const { rows: rows4, depth } = layer(g.ids, g.links);
+  const span2 = (n) => n * m.width + Math.max(0, n - 1) * m.gap;
+  const width = Math.max(0, ...rows4.map((r) => span2(r.length))) + 2 * m.gutter;
+  const box4 = /* @__PURE__ */ new Map();
+  rows4.forEach(
+    (row6, i) => row6.forEach((id, n) => {
+      const x = (width - span2(row6.length)) / 2 + n * (m.width + m.gap), y = TOP + i * (m.height + m.rowGap);
+      box4.set(id, { x, y, w: m.width, h: m.height, mx: x + m.width / 2, my: y + m.height / 2 });
+    })
+  );
+  const looped = new Set(g.links.filter((l) => l.cycle).flatMap((l) => [l.from, l.to]));
+  const paths = [];
+  for (const l of g.links) {
+    const f = box4.get(l.from), t = box4.get(l.to);
+    if (!f || !t) continue;
+    const cls = l.cycle ? "dge bad" : "dge";
+    const fx = f.mx, tx = t.mx, below = (depth.get(l.to) ?? 0) > (depth.get(l.from) ?? 0);
+    let pts;
+    if (l.from === l.to) {
+      const r = f.x + f.w;
+      pts = [[r, f.my - 8], [r + LOOP, f.my - 8], [r + LOOP, f.my + 8], [r, f.my + 8]];
+    } else if (below) {
+      const mid = (f.y + f.h + t.y) / 2;
+      pts = [[fx, f.y + f.h], [fx, mid], [tx, mid], [tx, t.y]];
+    } else {
+      const sx = fx + f.w / 4, ex = tx + t.w / 4, same6 = depth.get(l.to) === depth.get(l.from), ey = same6 ? t.y : t.y + t.h;
+      pts = [[sx, f.y], [sx, f.y - LIFT], [ex, same6 ? ey - LIFT : ey + LIFT], [ex, ey]];
+    }
+    paths.push({ d: curve(...pts), cls }, head(pts[3], pts[2], cls === "dge" ? "dgh" : "dgh bad"));
+  }
+  const places4 = g.ids.map((id) => {
+    const n = g.nodes.get(id) ?? {}, look = n["look"], chips3 = words3(n["chips"]);
+    const name = String(n["label"] ?? id), ghost = look === "ghost", dim = look === "dim", cyc = looped.has(id);
+    const cls = `dgn ${String(n["state"] ?? "idle")}${ghost ? " ghost" : ""}${dim ? " dim" : ""}${cyc ? " cyc" : ""}${b["selected"] === id ? " picked" : ""}`;
+    const aria2 = [name, ...chips3, ...ghost ? ["outside the filter"] : [], ...dim ? ["done"] : [], ...cyc ? ["in a cycle"] : []].join(", ");
+    const at3 = box4.get(id) ?? { x: 0, y: 0, w: 0, h: 0, mx: 0, my: 0 };
+    return { id, cls, at: at3, name, title: name, aria: aria2, tap: n["tap"], timer: null, count: null, chips: chips3 };
+  });
+  const height2 = TOP + rows4.length * (m.height + m.rowGap) - m.rowGap + 12;
+  return { cls: m.cls, width, height: height2, dot: null, flag: looped.size ? "Cycle" : null, paths, places: places4 };
+}
+function layers(b) {
+  const g = read3(b);
+  return g.ids.length ? [WIDE2, PHONE].map((m) => plan(g, b, m)) : [];
+}
+
+// src/core/kind/diagram.ts
+var WIDE3 = { cls: "wide", widths: [156, 176, 140], gap: 40, gutter: 18, height: 54, rowGap: 22 };
+var PHONE2 = { cls: "phone", widths: [108, 100, 78], gap: 22, gutter: 12, height: 46, rowGap: 20 };
+var TOP2 = 34;
+var seen = /* @__PURE__ */ new Map();
+var same4 = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+var isObj2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var obj2 = (v) => isObj2(v) ? v : {};
 var node = (b, id) => {
   const nodes2 = b["nodes"];
-  return obj(Array.isArray(nodes2) ? nodes2.find((n) => obj(n)["id"] === id) : obj(nodes2)[id]);
+  return obj2(Array.isArray(nodes2) ? nodes2.find((n) => obj2(n)["id"] === id) : obj2(nodes2)[id]);
 };
 function chart3(source) {
   const order2 = [], spine = [], parsed2 = [], edges = [];
@@ -3236,10 +3348,10 @@ function chart3(source) {
   }
   return { order: order2, names: names3, spine, row: row6, side: side2, optional, edges, rows: Math.max(-1, ...row6.values()) + 1 };
 }
-var d = (pts) => `M${pts.map((p) => p.join(" ")).join("L")}`;
-var head = (tip, back) => {
+var d2 = (pts) => `M${pts.map((p) => p.join(" ")).join("L")}`;
+var head2 = (tip, back) => {
   const a = Math.atan2(tip[1] - back[1], tip[0] - back[0]);
-  return { d: d([-0.45, 0, 0.45].map((t) => t ? [tip[0] - 8 * Math.cos(a + t), tip[1] - 8 * Math.sin(a + t)] : tip)), cls: "dgh" };
+  return { d: d2([-0.45, 0, 0.45].map((t) => t ? [tip[0] - 8 * Math.cos(a + t), tip[1] - 8 * Math.sin(a + t)] : tip)), cls: "dgh" };
 };
 function route(f, t, s, m) {
   const down = t.my > f.my;
@@ -3255,7 +3367,7 @@ function route(f, t, s, m) {
 function place(g, b, id, at3, counts, was) {
   const n = node(b, id);
   const name = g.names.get(id) ?? id, label5 = String(n["label"] ?? name), tap = n["tap"];
-  const base = { id, at: at3, title: label5, tap };
+  const base = { id, at: at3, title: label5, tap, chips: [] };
   if (n["limit"] != null) {
     const value5 = String(n["value"] ?? "");
     return { ...base, name: label5, cls: "dgn timer", aria: `${label5} ${value5}, opens its setting`, timer: { value: value5 }, count: null };
@@ -3265,7 +3377,7 @@ function place(g, b, id, at3, counts, was) {
   const note3 = moved6 ? { cls: "", text: `was ${before2}` } : opt ? { cls: "opt", text: "optional" } : null;
   return { ...base, name, cls, aria: `${name}, ${count} issue${count === 1 ? "" : "s"}${opt ? ", optional" : ""}`, timer: null, count: { n: String(count), note: note3 } };
 }
-function plan(g, b, m, counts, was) {
+function plan2(g, b, m, counts, was) {
   const centre2 = /* @__PURE__ */ new Map(), used = new Set(g.side.values());
   let left = m.gutter;
   for (const s of [-1, 0, 1].filter((s2) => used.has(s2))) {
@@ -3274,39 +3386,44 @@ function plan(g, b, m, counts, was) {
     left += w + m.gap;
   }
   const box4 = (id) => {
-    const s = g.side.get(id) ?? 0, w = m.widths[s + 1] ?? 0, y = TOP + (g.row.get(id) ?? 0) * (m.height + m.rowGap), mx = centre2.get(s) ?? 0;
+    const s = g.side.get(id) ?? 0, w = m.widths[s + 1] ?? 0, y = TOP2 + (g.row.get(id) ?? 0) * (m.height + m.rowGap), mx = centre2.get(s) ?? 0;
     return { x: mx - w / 2, y, w, h: m.height, mx, my: y + m.height / 2 };
   };
   const limited = (id) => node(b, id)["limit"] != null;
   const paths = [];
   const first3 = g.spine[0] === void 0 ? null : box4(g.spine[0]);
-  if (first3) paths.push({ d: d([[first3.mx, 16], [first3.mx, first3.y]]), cls: "dge" });
+  if (first3) paths.push({ d: d2([[first3.mx, 16], [first3.mx, first3.y]]), cls: "dge" });
   for (const e of g.edges) {
     const pts = route(box4(e.from), box4(e.into), g.side.get(e.from) ?? 0, m);
-    paths.push({ d: d(pts), cls: limited(e.from) || limited(e.into) ? "dge timer" : "dge" });
+    paths.push({ d: d2(pts), cls: limited(e.from) || limited(e.into) ? "dge timer" : "dge" });
     const [tip, back] = [pts[pts.length - 1], pts[pts.length - 2]];
-    if (tip && back) paths.push(head(tip, back));
+    if (tip && back) paths.push(head2(tip, back));
     const [start2, after] = pts;
-    if (e.both && start2 && after) paths.push(head(start2, after));
+    if (e.both && start2 && after) paths.push(head2(start2, after));
   }
-  const height2 = TOP + g.rows * (m.height + m.rowGap) - m.rowGap + 12;
-  return { cls: m.cls, width: left - m.gap + m.gutter, height: height2, dot: first3 ? { cx: first3.mx, cy: 10 } : null, paths, places: g.order.map((id) => place(g, b, id, box4(id), counts, was)) };
+  const height2 = TOP2 + g.rows * (m.height + m.rowGap) - m.rowGap + 12;
+  return { cls: m.cls, width: left - m.gap + m.gutter, height: height2, dot: first3 ? { cx: first3.mx, cy: 10 } : null, flag: null, paths, places: g.order.map((id) => place(g, b, id, box4(id), counts, was)) };
 }
 function diagrams(b) {
+  const want = b;
+  if (want.layout === "layers") return layers(b);
   const g = chart3(String(b["source"] ?? ""));
   if (!g.order.length) return [];
-  const counts = Object.fromEntries(Object.entries(obj(b["counts"])).map(([k, v]) => [k, Number(v)]));
+  const counts = Object.fromEntries(Object.entries(obj2(b["counts"])).map(([k, v]) => [k, Number(v)]));
   const key4 = String(b["id"] ?? ""), prev = seen.get(key4);
   const was = !prev ? {} : same4(prev.counts, counts) ? prev.was : prev.counts;
   seen.set(key4, { counts, was });
-  return [WIDE2, PHONE].map((m) => plan(g, b, m, counts, was));
+  return [WIDE3, PHONE2].map((m) => plan2(g, b, m, counts, was));
 }
 
 // react/src/kinds/diagram.ts
 var isTap = (v) => typeof v === "object" && v !== null;
 function state(p, cx) {
   const note3 = p.count?.note;
-  const body3 = p.timer ? [h("span", "", { "aria-hidden": "true" }, "\u29D7"), h("span", "", null, h("span", "dgl", null, p.name), h("span", "dgv", null, p.timer.value))] : [h("span", p.cls.split(" ").includes("picked") ? "dgl as-picked-label" : "dgl", null, p.name), h("span", "dgc", null, p.count?.n ?? "", note3 ? h("small", note3.cls, null, note3.text) : null)];
+  const label5 = h("span", p.cls.split(" ").includes("picked") ? "dgl as-picked-label" : "dgl", null, p.name);
+  const chips3 = p.chips.length ? h("span", "dgk", null, ...p.chips.map((t, i) => h("small", "", { key: i }, t))) : null;
+  const counted3 = p.count ? [label5, h("span", "dgc", null, p.count.n, note3 ? h("small", note3.cls, null, note3.text) : null)] : [label5, chips3];
+  const body3 = p.timer ? [h("span", "", { "aria-hidden": "true" }, "\u29D7"), h("span", "", null, h("span", "dgl", null, p.name), h("span", "dgv", null, p.timer.value))] : counted3;
   const tap = p.tap;
   const own4 = { key: p.id, "aria-label": p.aria, title: p.title, style: { left: p.at.x, top: p.at.y, width: p.at.w, height: p.at.h } };
   return h("div", `${p.cls}${tap ? " tap" : ""}`, { ...own4, ...isTap(tap) ? press(() => cx.tap(tap)) : null }, ...body3);
@@ -3319,7 +3436,8 @@ function map(p, cx) {
 function diagram({ b, hooks: hooks4 }) {
   const cx = useContext13(Cx);
   const plans = useMemo2(() => diagrams(b), [b]);
-  return plans.length ? h("div", "dg", hooks4, ...plans.map((p) => map(p, cx))) : createElement18(Fallen, { b });
+  const flag2 = plans[0]?.flag;
+  return plans.length ? h("div", "dg", hooks4, flag2 ? h("div", "dgf", { key: "flag" }, flag2) : null, ...plans.map((p) => map(p, cx))) : createElement18(Fallen, { b });
 }
 
 // react/src/kinds/diff.ts
@@ -3550,10 +3668,10 @@ var media = {
   candidate: (b, g, r) => {
     const s = media.start(b, g);
     if (!s) return null;
-    const d2 = [r.to[0] - r.from[0], r.to[1] - r.from[1]];
-    if ("body" in g) return moved2(s, d2);
-    if ("start" in g) return stretched(s, false, d2);
-    if ("end" in g) return stretched(s, true, d2);
+    const d3 = [r.to[0] - r.from[0], r.to[1] - r.from[1]];
+    if ("body" in g) return moved2(s, d3);
+    if ("start" in g) return stretched(s, false, d3);
+    if ("end" in g) return stretched(s, true, d3);
     if ("remove" in g) return { id: g.remove };
     return r.from.every((v) => v >= 0 && v <= 1) ? drawn3(g.draw, r.from, r.to) : null;
   },
@@ -3561,8 +3679,8 @@ var media = {
     const s = media.start(b, g);
     if (!s) return null;
     const k = by.big ? 0.1 : 0.01;
-    const d2 = by.dir === "left" ? [-k, 0] : by.dir === "right" ? [k, 0] : by.dir === "up" ? [0, -k] : [0, k];
-    const next = "draw" in g && JSON.stringify(from) === JSON.stringify(s) ? keyed(g.draw) : "body" in g || "draw" in g ? moved2(from, d2) : "start" in g ? stretched(from, false, d2) : "end" in g ? stretched(from, true, d2) : { id: g.remove };
+    const d3 = by.dir === "left" ? [-k, 0] : by.dir === "right" ? [k, 0] : by.dir === "up" ? [0, -k] : [0, k];
+    const next = "draw" in g && JSON.stringify(from) === JSON.stringify(s) ? keyed(g.draw) : "body" in g || "draw" in g ? moved2(from, d3) : "start" in g ? stretched(from, false, d3) : "end" in g ? stretched(from, true, d3) : { id: g.remove };
     return next && JSON.stringify(next) !== JSON.stringify(from) ? next : null;
   },
   steps: (b, g) => {
@@ -3576,8 +3694,8 @@ var media = {
       const e = ends(s);
       if (!e?.[1]) return [];
       const [[ax, ay], [tx, ty]] = [e[0], e[1]];
-      const d2 = toward("end" in g ? [tx - ax, ty - ay] : [ax - tx, ay - ty]);
-      ways = [["Longer", d2], ["Shorter", BACK[d2]]];
+      const d3 = toward("end" in g ? [tx - ax, ty - ay] : [ax - tx, ay - ty]);
+      ways = [["Longer", d3], ["Shorter", BACK[d3]]];
     }
     return ways.map(([n, dir]) => [n, { dir }]).filter(([, n]) => media.nudge(b, g, s, n) !== null);
   },
@@ -3614,7 +3732,7 @@ function full(from) {
   const set = Array.from(root.querySelectorAll(".mfo")).filter((e) => shown3.has(e));
   if (!set.includes(from)) set.push(from);
   let at3 = set.indexOf(from);
-  const d2 = el2("dialog", "mfv");
+  const d3 = el2("dialog", "mfv");
   const img = el2("img", "mfi");
   const cap = el2("p", "mfc");
   const x = button2("mfx", "\u2715", "Close");
@@ -3628,34 +3746,34 @@ function full(from) {
     Object.assign(img, { src: m.src, alt: m.alt });
     cap.textContent = m.caption ?? "";
     cap.hidden = !m.caption;
-    d2.setAttribute("aria-label", m.alt);
+    d3.setAttribute("aria-label", m.alt);
     prev.disabled = at3 === 0;
     next.disabled = at3 === set.length - 1;
   };
-  d2.append(img, cap, x, ...set.length > 1 ? [prev, next] : []);
-  x.onclick = () => d2.close();
+  d3.append(img, cap, x, ...set.length > 1 ? [prev, next] : []);
+  x.onclick = () => d3.close();
   prev.onclick = () => go2(at3 - 1);
   next.onclick = () => go2(at3 + 1);
-  d2.addEventListener("keydown", (e) => {
+  d3.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") go2(at3 - 1);
     else if (e.key === "ArrowRight") go2(at3 + 1);
   });
   let y = null;
-  d2.addEventListener("pointerdown", (e) => y = e.pointerType === "mouse" ? null : e.clientY);
-  d2.addEventListener("pointerup", (e) => {
-    if (y !== null && e.clientY - y > SWIPE) d2.close();
+  d3.addEventListener("pointerdown", (e) => y = e.pointerType === "mouse" ? null : e.clientY);
+  d3.addEventListener("pointerup", (e) => {
+    if (y !== null && e.clientY - y > SWIPE) d3.close();
     y = null;
   });
-  d2.addEventListener("close", () => {
-    d2.remove();
+  d3.addEventListener("close", () => {
+    d3.remove();
     const back = set[at3];
     if (back instanceof HTMLElement) back.focus();
   });
   go2(at3);
-  document.body.append(d2);
-  d2.showModal();
+  document.body.append(d3);
+  d3.showModal();
   x.focus();
-  return d2;
+  return d3;
 }
 
 // react/src/kinds/media.ts
@@ -3766,11 +3884,11 @@ function marked(o, c, z) {
     const g = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => media.word(b, x));
     const h0 = g ? held(c, { block: b, rules: media, grab: g, item: m.id }) : void 0;
     const mine = shown8?.item === m.id;
-    const d2 = mine ? shown8.c : isChange(h0) ? h0 : null;
+    const d3 = mine ? shown8.c : isChange(h0) ? h0 : null;
     const gr = ref();
-    paint(merged(m, d2), !mine && isChange(h0) ? " sent" : "", gr);
+    paint(merged(m, d3), !mine && isChange(h0) ? " sent" : "", gr);
     if (mine) late.push(painted(b, m, " ghost").art);
-    if (!m.fixed) stops(o, { m, d: d2, gr, sel: m.id === sel?.id, top: top4 });
+    if (!m.fixed) stops(o, { m, d: d3, gr, sel: m.id === sel?.id, top: top4 });
   }
   if (isChange(out2) && out2.kind) paint({ id: "", kind: out2.kind, at: out2.at ?? [], to: out2.to ?? null, text: out2.text ?? null }, " sent");
   if (shown8?.item === "draw" && shown8.kind && shown8.c.at) paint(merged({ id: "", kind: shown8.kind, at: [] }, shown8.c), " new");
@@ -3788,15 +3906,15 @@ function marked(o, c, z) {
 function over(m) {
   const ps = places3(m);
   const [xs, ys] = [ps.map((p) => p[0]), ps.map((p) => p[1])];
-  const [l, t, r, d2] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-  return { left: pc3((l + r) / 2), top: pc3((t + d2) / 2), width: `calc(${pc3(r - l)} + 12px)`, height: `calc(${pc3(d2 - t)} + 12px)` };
+  const [l, t, r, d3] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  return { left: pc3((l + r) / 2), top: pc3((t + d3) / 2), width: `calc(${pc3(r - l)} + 12px)`, height: `calc(${pc3(d3 - t)} + 12px)` };
 }
 function stops(o, s) {
   const { b, k, v } = o;
   const { m } = s;
   const name = named2(b, m.id) ?? m.id;
   const at3 = merged(m, s.d);
-  const follow = (d2) => o.show(d2 && { k, item: m.id, c: d2 });
+  const follow = (d3) => o.show(d3 && { k, item: m.id, c: d3 });
   const stop = ref();
   const pick2 = (e) => {
     if (!idle(e)) return;
@@ -3849,7 +3967,7 @@ function bar2(o, t) {
       o.again();
     };
     if (draw3) {
-      const show2 = (d2) => o.show(d2 && { k, item: "draw", kind, c: d2 });
+      const show2 = (d3) => o.show(d3 && { k, item: "draw", kind, c: d3 });
       const grab = { draw: { ...t.pen(kind), at: [0.5, 0.5] } };
       o.wires.push((c) => {
         const el4 = r.current;
@@ -3893,7 +4011,7 @@ function surface(o, s) {
     o.wires.push((c) => {
       const el4 = r.current;
       if (!el4) return;
-      const show2 = (d2) => o.show(d2 && { k, item: "draw", kind: s.tool, c: d2 });
+      const show2 = (d3) => o.show(d3 && { k, item: "draw", kind: s.tool, c: d3 });
       const run3 = gestured(el4, c, { block: b, gesture: draw3, rules: media, grab: { draw: s.pen }, item: "draw", reach: o.reach, show: show2 });
       el4.addEventListener("click", (e) => {
         if (!idle(el4)) return;
@@ -4027,9 +4145,9 @@ function minor(v, scale) {
   return m[1] === "-" ? -n : n;
 }
 function money2(m, scale) {
-  const d2 = String(Math.abs(m)).padStart(scale + 1, "0");
-  const int = d2.slice(0, d2.length - scale).replace(/\B(?=(\d{3})+$)/g, ",");
-  return `${m < 0 ? "-" : ""}${int}${scale ? "." + d2.slice(d2.length - scale) : ""}`;
+  const d3 = String(Math.abs(m)).padStart(scale + 1, "0");
+  const int = d3.slice(0, d3.length - scale).replace(/\B(?=(\d{3})+$)/g, ",");
+  return `${m < 0 ? "-" : ""}${int}${scale ? "." + d3.slice(d3.length - scale) : ""}`;
 }
 var lit2 = (v) => {
   const t = typeof v === "string" ? v.replace(/[,\s]/g, "") : "";
@@ -4182,8 +4300,8 @@ function lines({ b, hooks: hooks4 }) {
   const key4 = `${cx.screen}:${String(b.id)}`;
   const base = JSON.stringify(b.items);
   const was = drafts.get(key4);
-  const d2 = was?.base === base ? was : { base, rows: b.items.map((r) => ({ ...r, values: { ...r.values } })), gen: 0, open: new Set(b.items.filter((r) => r.open).map((r) => r.id)) };
-  drafts.set(key4, d2);
+  const d3 = was?.base === base ? was : { base, rows: b.items.map((r) => ({ ...r, values: { ...r.values } })), gen: 0, open: new Set(b.items.filter((r) => r.open).map((r) => r.id)) };
+  drafts.set(key4, d3);
   useLayoutEffect6(() => {
     const f = focus.current;
     focus.current = null;
@@ -4198,29 +4316,29 @@ function lines({ b, hooks: hooks4 }) {
     timers.set(key4, setTimeout(() => void cx.act({ action: a, block: b.id, values: { [b.name]: rows2(k) } }), 400));
   };
   const change = (then) => {
-    d2.gen += 1;
+    d3.gen += 1;
     focus.current = then;
     redraw();
     check2();
   };
-  const k = { b, cx, d: d2, scale: b.scale ?? 2, sums: new Set(b.sum ?? []), key: key4, redraw, check: check2, change };
+  const k = { b, cx, d: d3, scale: b.scale ?? 2, sums: new Set(b.sum ?? []), key: key4, redraw, check: check2, change };
   const add = () => {
-    let n = d2.rows.length + 1;
-    while (d2.rows.some((r) => r.id === `new-${n}`)) n++;
-    d2.rows.push({ id: `new-${n}`, values: {} });
+    let n = d3.rows.length + 1;
+    while (d3.rows.some((r) => r.id === `new-${n}`)) n++;
+    d3.rows.push({ id: `new-${n}`, values: {} });
     change((e) => [...e.querySelectorAll(".lqr")].pop()?.querySelector("input, select"));
   };
-  const head5 = h("div", "lqh", { "aria-hidden": "true" }, h("span", "", null), ...b.columns.map((x) => h("span", num7(k, x) ? "num" : "", null, label3(x))), tools(k) ? h("span", "", null) : null);
+  const head6 = h("div", "lqh", { "aria-hidden": "true" }, h("span", "", null), ...b.columns.map((x) => h("span", num7(k, x) ? "num" : "", null, label3(x))), tools(k) ? h("span", "", null) : null);
   const width = (x) => {
     if (k.sums.has(x.name)) return "14ch";
     if (num7(k, x)) return "10ch";
     return x.type === "picker" ? "minmax(0,1.4fr)" : "minmax(0,2fr)";
   };
-  const cols2 = ["3ch", ...b.columns.map(width), ...tools(k) ? [d2.rows.some((r) => folds(k, r) || r.menu?.length) ? "auto" : "32px"] : []];
-  const adder = fixed2(k) ? null : h("div", "lqa", null, btn(b.add ?? "", "", void 0, void 0, { onClick: add }, b.max != null && d2.rows.length >= b.max));
+  const cols2 = ["3ch", ...b.columns.map(width), ...tools(k) ? [d3.rows.some((r) => folds(k, r) || r.menu?.length) ? "auto" : "32px"] : []];
+  const adder = fixed2(k) ? null : h("div", "lqa", null, btn(b.add ?? "", "", void 0, void 0, { onClick: add }, b.max != null && d3.rows.length >= b.max));
   const loose = errors(k).filter((e) => e.row == null && e.message).map((e, j) => h("p", e.tone === "warn" ? "lqe warn" : "lqe", { key: `e${j}` }, e.message));
-  const empty3 = d2.rows.length ? null : h("p", "empty", null, b.empty ?? "no lines yet");
-  return h("div", "lq", { ...hooks4, ref: root, style: { "--lq-cols": cols2.join(" ") } }, head5, empty3, ...d2.rows.flatMap((r, i) => line3(k, r, i)), ...loose, adder, foot(k), saved);
+  const empty3 = d3.rows.length ? null : h("p", "empty", null, b.empty ?? "no lines yet");
+  return h("div", "lq", { ...hooks4, ref: root, style: { "--lq-cols": cols2.join(" ") } }, head6, empty3, ...d3.rows.flatMap((r, i) => line3(k, r, i)), ...loose, adder, foot(k), saved);
 }
 
 // react/src/kinds/list.ts
@@ -4280,14 +4398,14 @@ function list2({ b, hooks: hooks4 }) {
     const drawn5 = () => Array.from(l.children).filter((e) => e instanceof HTMLElement);
     const at3 = (id) => drawn5().find((e) => e.dataset["id"] === id);
     const show2 = (order2) => {
-      const d2 = drawn5();
-      const gap = d2.length > 1 && d2[0] && d2[1] ? d2[1].offsetTop - d2[0].offsetTop - d2[0].offsetHeight : 0;
-      let y = d2[0]?.offsetTop ?? 0;
+      const d3 = drawn5();
+      const gap = d3.length > 1 && d3[0] && d3[1] ? d3[1].offsetTop - d3[0].offsetTop - d3[0].offsetHeight : 0;
+      let y = d3[0]?.offsetTop ?? 0;
       for (const e of (order2 ?? []).flatMap((id) => at3(id) ?? [])) {
         e.style.transform = `translateY(${y - e.offsetTop}px)`;
         y += e.offsetHeight + gap;
       }
-      if (!order2) d2.forEach((e) => e.style.transform = "");
+      if (!order2) d3.forEach((e) => e.style.transform = "");
     };
     const c = { act: (a) => act3.current({ action: g.action, block: b.id, values: rec3(a.values) ? a.values : null }) };
     const added = [];
@@ -4358,9 +4476,9 @@ var NS = "http://www.w3.org/2000/svg";
 var icon = (cls, paths) => {
   const s = document.createElementNS(NS, "svg");
   for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", class: cls, "aria-hidden": "true" })) s.setAttribute(k, v);
-  for (const d2 of paths) {
+  for (const d3 of paths) {
     const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", d2);
+    p.setAttribute("d", d3);
     s.append(p);
   }
   return s;
@@ -4381,11 +4499,11 @@ var STEPS4 = {
   End: (_, n) => n - 1
 };
 function grid3(name, all, pick2) {
-  const head5 = h2("p", "rxgh", name);
-  head5.id = `rxg-${name.replace(/\W+/g, "-")}-${Math.random().toString(36).slice(2, 8)}`;
+  const head6 = h2("p", "rxgh", name);
+  head6.id = `rxg-${name.replace(/\W+/g, "-")}-${Math.random().toString(36).slice(2, 8)}`;
   const g = h2("div", "rxg");
   g.setAttribute("role", "grid");
-  g.setAttribute("aria-labelledby", head5.id);
+  g.setAttribute("aria-labelledby", head6.id);
   const cells = all.map(([e], i) => {
     const x = emojiButton(e, "rxk", false);
     x.tabIndex = i === 0 ? 0 : -1;
@@ -4413,7 +4531,7 @@ function grid3(name, all, pick2) {
     for (const x of cells) x.tabIndex = x === to2 ? 0 : -1;
     to2?.focus();
   });
-  return [head5, g];
+  return [head6, g];
 }
 function picker2(home, opener2, r) {
   if (home.querySelector(":scope > .rxp")) return;
@@ -4544,7 +4662,7 @@ function face2(b, arriving2) {
   if (b.avatar != null && linkable5(b.avatar)) return h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true", "data-arriving": arriving2 });
   return h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName2(null, b.name), "data-arriving": arriving2 }, initial2(b.name));
 }
-function head2(b) {
+function head3(b) {
   const group3 = b.look === "group";
   if (b.activity?.shimmer || group3 && b.role === "owner") return null;
   return h("div", "mh", null, h("span", "mn b-message__name", null, b.name), group3 ? null : h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
@@ -4556,7 +4674,7 @@ function chip(r, was, live3, send5) {
   const k = { key: r.emoji, "aria-label": reactionName(r) };
   return live3 ? h("button", `rxc${r.mine ? " mine" : ""}${moved6}`, { ...k, type: "button", "aria-pressed": String(!!r.mine), onClick: () => send5(r.emoji, !r.mine) }, pill) : h("span", `rxc${r.mine ? " mine" : ""}`, { ...k, role: "img" }, pill);
 }
-var smiley = () => h("svg", "rxi", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...SMILEY.map((d2) => h("path", "", { key: d2, d: d2 })));
+var smiley = () => h("svg", "rxi", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...SMILEY.map((d3) => h("path", "", { key: d3, d: d3 })));
 function Said({ b, hooks: hooks4 }) {
   const cx = useContext22(Cx);
   const key4 = `${cx.screen}:${String(b.id)}`;
@@ -4597,7 +4715,7 @@ function Said({ b, hooks: hooks4 }) {
   const rx = b.role !== "system" && (b.reactions || b.react) ? h("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list4.length ? void 0 : true }, ...list4.map((r) => chip(r, was, live3, send5)), list4.length ? plus : null) : null;
   const more = b.role === "system" ? null : menu("menu", "\u22EF", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction\u2026", go: () => open2(opener2()) } : void 0 });
   const merged2 = { ...hooks4, ref: ref3, style, className: [hooks4.className, cls].filter(Boolean).join(" ") };
-  return h("article", "", merged2, face2(b, arriving2), head2(b), h("div", "mb", null, ...kids2(b.blocks), box2(b.files ?? [], (f) => cx.tap(f.tap)), b.activity ? createElement22(Doing, { name: b.name, a: b.activity }) : null), rx, more);
+  return h("article", "", merged2, face2(b, arriving2), head3(b), h("div", "mb", null, ...kids2(b.blocks), box2(b.files ?? [], (f) => cx.tap(f.tap)), b.activity ? createElement22(Doing, { name: b.name, a: b.activity }) : null), rx, more);
 }
 function message({ b, hooks: hooks4 }) {
   return b.role === "system" && !b.activity ? createElement22(Divider, { b, hooks: hooks4 }) : createElement22(Said, { b, hooks: hooks4 });
@@ -4670,13 +4788,13 @@ var SIZES = [
 ];
 var BY = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 var toward2 = (n) => {
-  const d2 = n.big ? BIG : STEP;
+  const d3 = n.big ? BIG : STEP;
   const [x, y] = BY[n.dir];
-  return { dx: x * d2, dy: y * d2 };
+  return { dx: x * d3, dy: y * d3 };
 };
-var said6 = (d2, less, more) => {
-  if (d2 === 0) return "";
-  return d2 < 0 ? less : more;
+var said6 = (d3, less, more) => {
+  if (d3 === 0) return "";
+  return d3 < 0 ? less : more;
 };
 var modal = {
   word: (f, g) => {
@@ -4800,7 +4918,7 @@ var btn3 = (label5, cls = "", url2, action) => {
 };
 
 // src/modal.ts
-var PHONE2 = "(max-width: 600px)";
+var PHONE3 = "(max-width: 600px)";
 var local = {
   get: (k) => {
     try {
@@ -4820,7 +4938,7 @@ var local = {
   }
 };
 var num8 = (v, or2) => typeof v === "number" && Number.isFinite(v) ? v : or2;
-function read3(store, key4) {
+function read4(store, key4) {
   const s = key4 ? store.get(key4) : null;
   if (!s) return null;
   try {
@@ -4832,39 +4950,39 @@ function read3(store, key4) {
     return null;
   }
 }
-var focusable = (d2) => Array.from(d2.querySelectorAll("button, input, select, textarea, a[href], [tabindex]")).filter((e) => e.tabIndex >= 0 && !e.closest("[hidden]"));
-var phone = () => typeof matchMedia === "function" && matchMedia(PHONE2).matches;
+var focusable = (d3) => Array.from(d3.querySelectorAll("button, input, select, textarea, a[href], [tabindex]")).filter((e) => e.tabIndex >= 0 && !e.closest("[hidden]"));
+var phone = () => typeof matchMedia === "function" && matchMedia(PHONE3).matches;
 var onButton = (e) => e.target instanceof Element && e.target.closest("button") !== null;
-function fields(d2) {
+function fields(d3) {
   const out2 = {};
-  for (const i of d2.querySelectorAll("input[name], select[name], textarea[name]")) {
+  for (const i of d3.querySelectorAll("input[name], select[name], textarea[name]")) {
     if (i instanceof HTMLInputElement && i.type === "checkbox") out2[i.name] = i.checked;
     else out2[i.name] = i.value;
   }
   return out2;
 }
 function asked(c, host) {
-  const d2 = h3("dialog", "b-confirm as-surface", h3("p", "", h3("b", "", c.title)), ...c.message ? [h3("p", "m", c.message)] : []);
-  d2.setAttribute("role", "alertdialog");
-  d2.setAttribute("aria-label", c.title);
+  const d3 = h3("dialog", "b-confirm as-surface", h3("p", "", h3("b", "", c.title)), ...c.message ? [h3("p", "m", c.message)] : []);
+  d3.setAttribute("role", "alertdialog");
+  d3.setAttribute("aria-label", c.title);
   const no = btn3("cancel");
   const yes = btn3(c.ok ?? "ok", c.destructive ? "bad" : "");
-  d2.append(h3("div", "bar", no, yes));
+  d3.append(h3("div", "bar", no, yes));
   const back = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   return new Promise((done) => {
     const end = (v) => {
-      d2.remove();
+      d3.remove();
       if (back?.isConnected) back.focus();
       done(v);
     };
     no.onclick = () => end(false);
     yes.onclick = () => end(true);
-    d2.addEventListener("cancel", (e) => (e.preventDefault(), end(false)));
-    host.append(d2);
+    d3.addEventListener("cancel", (e) => (e.preventDefault(), end(false)));
+    host.append(d3);
     try {
-      d2.showModal();
+      d3.showModal();
     } catch {
-      d2.setAttribute("open", "");
+      d3.setAttribute("open", "");
     }
     yes.focus();
   });
@@ -4934,9 +5052,9 @@ async function dismiss(s) {
   if (a) void s.done({ action: a, block: s.b.id, values: {} });
   close2(s);
 }
-var outside = (d2, e) => {
-  const r = d2.getBoundingClientRect();
-  return e.target === d2 && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+var outside = (d3, e) => {
+  const r = d3.getBoundingClientRect();
+  return e.target === d3 && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
 };
 function away(s) {
   if (s.v === "tool" || s.v === "alert") return;
@@ -5023,14 +5141,14 @@ function drive(s, el4, grab, keys3) {
   steered(el4, { rules: modal, grab, now: () => framing(s), reach: (dx, dy) => ({ dx, dy }), show: show2, send: send5, tap: handle ? () => void dismiss(s) : void 0, keys: keys3, mark: s.d, skip: (e) => phone() !== handle || grab === "head" && onButton(e) });
 }
 function wire2(s) {
-  const head5 = part(s, "mdh");
-  drive(s, head5, "head", part(s, "mdt"));
+  const head6 = part(s, "mdh");
+  drive(s, head6, "head", part(s, "mdt"));
   drive(s, part(s, "mdk"), "handle", null);
   drive(s, part(s, "mdz"), "corner", part(s, "mdz"));
   drive(s, part(s, "mde"), "edge", null);
   part(s, "mdn")?.addEventListener("click", () => fold(s, true));
   s.pill.addEventListener("click", () => fold(s, false));
-  head5?.addEventListener("dblclick", (e) => {
+  head6?.addEventListener("dblclick", (e) => {
     if (s.v === "alert" || onButton(e)) return;
     s.place = { ...s.place, x: 0, y: 0 };
     if (s.v === "tool") save(s);
@@ -5074,11 +5192,11 @@ function first2(s) {
   if (s.v === "tool") return part(s, "mdt");
   return part(s, "mdb")?.querySelector("input, select, textarea") ?? part(s, "mdo") ?? (moves(s.b) ? part(s, "mdt") : part(s, "mdx"));
 }
-function framed(d2, b, o) {
+function framed(d3, b, o) {
   const store = o.store ?? local;
   const v = variant(b);
   const key4 = moves(b) && b.id ? `b:modal:${b.id}` : null;
-  const kept4 = read3(store, key4);
+  const kept4 = read4(store, key4);
   const start2 = v === "tool" ? opening(b, innerWidth, innerHeight) : { x: 0, y: 0, ...TOOL };
   const pill = Object.assign(document.createElement("button"), { type: "button" });
   pill.setAttribute("aria-label", `restore ${b.title}`);
@@ -5086,7 +5204,7 @@ function framed(d2, b, o) {
   const place3 = kept4 ? { x: kept4.x, y: kept4.y, w: kept4.w, h: kept4.h } : start2;
   const opener2 = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const s = {
-    d: d2,
+    d: d3,
     get b() {
       return o.now?.() ?? b;
     },
@@ -5117,8 +5235,8 @@ function framed(d2, b, o) {
   keys(s);
   addEventListener("resize", resize);
   if (v === "tool") document.addEventListener("keydown", f6);
-  d2.dataset["live"] = "";
-  if (v === "side" && b.size?.w) d2.style.setProperty("--dw", `${b.size.w}px`);
+  d3.dataset["live"] = "";
+  if (v === "side" && b.size?.w) d3.style.setProperty("--dw", `${b.size.w}px`);
   if (v === "full") folds2(s);
   s.tab = tabbed(s);
   const k = opened2(s);
@@ -5139,14 +5257,14 @@ function body(b) {
 }
 function modal2({ b, hooks: hooks4 }) {
   const cx = useContext23(Cx);
-  const d2 = useRef22(null);
+  const d3 = useRef22(null);
   const send5 = useRef22(cx.act);
   send5.current = cx.act;
   const now2 = useRef22(b);
   now2.current = b;
   const v = variant(b);
   useLayoutEffect8(() => {
-    const e = d2.current;
+    const e = d3.current;
     return e ? framed(e, now2.current, { done: (a) => send5.current(a), now: () => now2.current }) : void 0;
   }, [b.id, v, moves(b)]);
   const mid = `${b.id ?? "modal"}-m`;
@@ -5158,7 +5276,7 @@ function modal2({ b, hooks: hooks4 }) {
     const url2 = urlOf(tap);
     return act(a, "mda", cx, url2, url2 ? void 0 : go2);
   });
-  const head5 = v === "alert" ? h("header", "mdh", null, h("span", "mdt", null, b.title)) : h(
+  const head6 = v === "alert" ? h("header", "mdh", null, h("span", "mdt", null, b.title)) : h(
     "header",
     "mdh",
     null,
@@ -5174,9 +5292,9 @@ function modal2({ b, hooks: hooks4 }) {
   return h(
     "dialog",
     boxed(b),
-    { ...hooks4, ...own4, "aria-busy": b.busy ? "true" : void 0, ref: d2 },
+    { ...hooks4, ...own4, "aria-busy": b.busy ? "true" : void 0, ref: d3 },
     swipes(b) ? h("div", "mdk", { role: "button", tabIndex: 0, "aria-label": "close" }) : null,
-    head5,
+    head6,
     h("div", "mdb", null, b.message ? h("p", "mdm", { id: mid }, b.message) : null, ...body(b)),
     foot3,
     v === "tool" ? h("span", "mdz", { role: "slider", tabIndex: 0, "aria-label": "resize", "aria-valuemin": "280", "aria-valuenow": "360", "aria-valuetext": "360 by 440" }) : null,
@@ -5195,7 +5313,7 @@ import { linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs } from 
 // src/sidebar.ts
 var HOVER_IN = 150;
 var HOVER_OUT = 300;
-var WIDE3 = "(min-width: 600px)";
+var WIDE4 = "(min-width: 600px)";
 function flyouts(root, signal, rail, hold) {
   let at3 = null;
   let wait;
@@ -5280,7 +5398,7 @@ function behave(root, key4, store, asked2, sheet2, open2) {
   let pinned = kept4 === null ? asked2 : kept4 === "1";
   let shown8 = "rail";
   let timer;
-  const fly = flyouts(root, signal, () => shown8 === "rail" && !pinned && matchMedia(WIDE3).matches, () => clearTimeout(timer));
+  const fly = flyouts(root, signal, () => shown8 === "rail" && !pinned && matchMedia(WIDE4).matches, () => clearTimeout(timer));
   const to2 = (s) => {
     clearTimeout(timer);
     fly.shut();
@@ -5326,8 +5444,8 @@ function behave(root, key4, store, asked2, sheet2, open2) {
   on(panel, "pointerleave", hover("rail", HOVER_OUT));
   on(panel, "focusout", hover("rail", HOVER_OUT));
   on(root, "click", (e) => {
-    const d2 = e.target instanceof Element ? e.target.closest("dialog") : null;
-    if (d2 && e.target instanceof Element && (e.target === d2 || e.target.closest(".row"))) d2.close();
+    const d3 = e.target instanceof Element ? e.target.closest("dialog") : null;
+    if (d3 && e.target instanceof Element && (e.target === d3 || e.target.closest(".row"))) d3.close();
   });
   on(root, "keydown", (e) => {
     if (e.key === "Escape" && shown8 !== "rail") {
@@ -5567,8 +5685,8 @@ function pages({ b, hooks: hooks4 }) {
   if (b.file && linkable9(b.file)) bar6.push(...n ? [h("i", "", null)] : [], btn("pdf", "", b.file, void 0, { "aria-label": `download ${title} as PDF` }));
   const sheet2 = (p, i) => h("figure", "dc", { style: { "--pw": p.width / wide, "--a": `${p.width} / ${p.height}` } }, h("img", "", { loading: "lazy", alt: `Page ${i + 1} of ${n}. ${p.alt}`, width: p.width, height: p.height, src: linkable9(p.src) ? p.src : "" }));
   const body3 = n ? h("div", "dcw", { role: "region", "aria-label": `${title}, ${n} pages`, tabIndex: 0 }, h("div", "dck", null, ...b.pages.map(sheet2))) : h("div", "dce", null, "No pages yet");
-  const head5 = h("div", "dch", null, h("b", "dct", null, title), h("span", "dcc", null, n ? null : "no pages"), bar6.length ? h("div", "dcb", null, ...bar6) : null);
-  return h("section", "dcs", { ...hooks4, ref: root }, createElement25(Fragment4, { key: JSON.stringify(b) }, head5, b.note ? h("p", "dcn", null, b.note) : null, body3));
+  const head6 = h("div", "dch", null, h("b", "dct", null, title), h("span", "dcc", null, n ? null : "no pages"), bar6.length ? h("div", "dcb", null, ...bar6) : null);
+  return h("section", "dcs", { ...hooks4, ref: root }, createElement25(Fragment4, { key: JSON.stringify(b) }, head6, b.note ? h("p", "dcn", null, b.note) : null, body3));
 }
 
 // react/src/kinds/prose.ts
@@ -5682,11 +5800,11 @@ function held4(r, open2) {
 import { useContext as useContext25, useEffect as useEffect9, useRef as useRef25 } from "react";
 function Peek({ b, from, done }) {
   const cx = useContext25(Cx);
-  const d2 = useRef25(null);
+  const d3 = useRef25(null);
   const m = useRef25(null);
   useEffect9(() => {
-    d2.current?.showModal();
-    d2.current?.querySelector(".pkp,[role=menuitem]")?.focus();
+    d3.current?.showModal();
+    d3.current?.querySelector(".pkp,[role=menuitem]")?.focus();
   }, []);
   useEffect9(() => {
     const x = m.current;
@@ -5695,21 +5813,21 @@ function Peek({ b, from, done }) {
     x.addEventListener("keydown", f);
     return () => x.removeEventListener("keydown", f);
   }, []);
-  const close3 = () => d2.current?.close();
+  const close3 = () => d3.current?.close();
   const go2 = () => {
     close3();
     if (b.tap) from()?.click();
   };
   const title = b.title ?? "";
   const fig = b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}:peek`, cx.locale.lang === "th") : null;
-  const head5 = h("div", "pkh", null, fig, h("span", "pkt", null, title), b.value != null ? h("span", "pkv", null, ticked2(b.value, cx)) : null);
+  const head6 = h("div", "pkh", null, fig, h("span", "pkt", null, title), b.value != null ? h("span", "pkv", null, ticked2(b.value, cx)) : null);
   const keys3 = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go2());
-  const card2 = h("div", "pkp as-surface", { tabIndex: 0, role: "button", "aria-label": `Open ${title}`.trim(), onClick: go2, onKeyDown: keys3 }, head5, h("div", "pkb", null, ...kids2(b.peek)));
+  const card2 = h("div", "pkp as-surface", { tabIndex: 0, role: "button", "aria-label": `Open ${title}`.trim(), onClick: go2, onKeyDown: keys3 }, head6, h("div", "pkb", null, ...kids2(b.peek)));
   const picked3 = (e) => e.target instanceof Element && e.target.closest("[role=menuitem]") && close3();
   const menu3 = b.menu?.length ? h("div", "mnu pkm as-surface", { ref: m, role: "menu", "aria-label": title, onClickCapture: picked3 }, ...entries(b.menu, cx, b.id)) : null;
   const stop = (e) => e.stopPropagation();
   const own4 = {
-    ref: d2,
+    ref: d3,
     "aria-label": title,
     onClose: () => (done(), from()?.focus()),
     onClick: (e) => (stop(e), e.target === e.currentTarget && close3()),
@@ -5776,19 +5894,19 @@ function steps2({ b, hooks: hooks4 }) {
 function marked2(l, cx) {
   return typeof l.text === "string" && l.hits?.length ? hitRuns(l.text, l.hits).map((r) => r.hit ? h("b", "", null, r.text) : r.text) : [ticked2(l.text, cx)];
 }
-function round3(d2, now2, cx) {
-  const tap = now2 ? null : d2.tap ?? null;
+function round3(d3, now2, cx) {
+  const tap = now2 ? null : d3.tap ?? null;
   const url2 = urlOf(tap);
-  const parts2 = [h("span", "rdn", null, d2.name), h("span", "rdu", null, d2.summary ?? ""), d2.since ? h("span", "rdt", null, ticked2({ since: d2.since }, cx)) : null, tap ? h("span", "rc", null, "\u203A") : null];
+  const parts2 = [h("span", "rdn", null, d3.name), h("span", "rdu", null, d3.summary ?? ""), d3.since ? h("span", "rdt", null, ticked2({ since: d3.since }, cx)) : null, tap ? h("span", "rc", null, "\u203A") : null];
   const pressed3 = tap && { "data-action": sends2(tap), ...press(() => cx.tap(tap)) };
   const l = url2 ? h("a", "rdl tap", out(url2), ...parts2) : h("div", tap ? "rdl tap" : "rdl", pressed3 || null, ...parts2);
-  const links = d2.links ?? [];
-  const lines2 = d2.lane?.lines ?? [];
-  const line5 = (t, i) => d2.state === "working" && i === lines2.length - 1 ? h("div", "live", null, `\u258D ${t}`) : h("div", "", null, t);
-  const lane2 = d2.lane ? [h("div", "rdh", null, [d2.lane.name, d2.lane.harness, d2.lane.model, d2.lane.host].filter(Boolean).join(" \xB7 ")), h("div", "rdo", null, ...lines2.map(line5))] : [];
+  const links = d3.links ?? [];
+  const lines2 = d3.lane?.lines ?? [];
+  const line5 = (t, i) => d3.state === "working" && i === lines2.length - 1 ? h("div", "live", null, `\u258D ${t}`) : h("div", "", null, t);
+  const lane2 = d3.lane ? [h("div", "rdh", null, [d3.lane.name, d3.lane.harness, d3.lane.model, d3.lane.host].filter(Boolean).join(" \xB7 ")), h("div", "rdo", null, ...lines2.map(line5))] : [];
   const link3 = links.map((k) => btn(k.label, "", urlOf(k.tap), sends2(k.tap), { onClick: urlOf(k.tap) ? void 0 : () => cx.tap(k.tap) }));
-  const body3 = now2 && (d2.lane || d2.blocks?.length || links.length) ? h("div", "rdb", null, ...lane2, ...kids2(d2.blocks), links.length ? h("div", "rdk", null, ...link3) : null) : null;
-  return h("li", `rd ${d2.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d2.state }), h("div", "rdx", null, l, body3));
+  const body3 = now2 && (d3.lane || d3.blocks?.length || links.length) ? h("div", "rdb", null, ...lane2, ...kids2(d3.blocks), links.length ? h("div", "rdk", null, ...link3) : null) : null;
+  return h("li", `rd ${d3.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d3.state }), h("div", "rdx", null, l, body3));
 }
 function trail(b, cx) {
   const more = menu("menu", "\u22EF", b.menu ?? [], "", { block: b.id, said: `More ${b.title ?? ""}`.trim() });
@@ -5830,7 +5948,7 @@ function row2({ b, hooks: hooks4 }) {
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0 };
   if (last) {
     const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open2), ...press(toggle2) }, ...parts2, h("span", "rc", null, "\u203A"));
-    return h("div", `rr${open2 ? " open" : ""}`, hooks4, r, open2 ? h("ol", "rds", null, ...rounds.map((d2) => round3(d2, d2 === last, cx))) : null);
+    return h("div", `rr${open2 ? " open" : ""}`, hooks4, r, open2 ? h("ol", "rds", null, ...rounds.map((d3) => round3(d3, d3 === last, cx))) : null);
   }
   const url2 = urlOf(b.tap);
   const swipe = b.swipe ?? [];
@@ -5915,7 +6033,7 @@ function top3(b, cx) {
   return b.bar !== false && (b.title || back || acts2.length || nav2) ? h("p", "tabh", null, ham, back, mark4, ...trail2, faces, title, aside2, ...acts2, status2) : null;
 }
 function screen({ b, hooks: hooks4 }) {
-  const head5 = top3(b, useContext30(Cx));
+  const head6 = top3(b, useContext30(Cx));
   const root = useRef27(null);
   const opens2 = b.at;
   useLayoutEffect11(() => void (root.current && opens2 && openAt(root.current, opens2)), []);
@@ -5928,13 +6046,13 @@ function screen({ b, hooks: hooks4 }) {
     const cols2 = [[split2[1], true], [split2[3], false]].map(([bs2, start2]) => bs2.length ? { bs: bs2, k: sideColumn(bs2, start2, at4) } : null);
     const open2 = cols2.map((c) => c && c.k.drawer !== null ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null);
     const side2 = cols2.map((c) => c ? h("aside", c.k.cls, { "aria-label": c.k.label, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids2(c.bs)) : null);
-    return h("div", `${cls} split`, attrs, head5, ...kids2(split2[0]), h("div", "scr-cols", null, ...open2, side2[0], h("div", "scr-main", { "data-kids": "" }, ...kids2(split2[2])), side2[1]));
+    return h("div", `${cls} split`, attrs, head6, ...kids2(split2[0]), h("div", "scr-cols", null, ...open2, side2[0], h("div", "scr-main", { "data-kids": "" }, ...kids2(split2[2])), side2[1]));
   }
-  if (!b.focus) return h("div", cls, attrs, head5, ...kids2(bs));
+  if (!b.focus) return h("div", cls, attrs, head6, ...kids2(bs));
   const kept4 = bs.filter(stays);
   const at3 = kept4.findIndex((x) => x.type === "composer");
   const cut = at3 < 0 ? kept4.length : at3;
-  return h("div", cls, attrs, ...kids2(kept4.slice(0, cut)), h("div", "msgs", null, head5, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept4.slice(cut)));
+  return h("div", cls, attrs, ...kids2(kept4.slice(0, cut)), h("div", "msgs", null, head6, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept4.slice(cut)));
 }
 
 // react/src/kinds/secret.ts
@@ -6146,19 +6264,19 @@ function section2({ b, hooks: hooks4 }) {
   }, [b]);
   const flip2 = () => void cx.act({ action: "fold", block: b.id, values: { open: !open2 } });
   const said8 = open2 === null ? b.header : btn(b.header, "sf", void 0, "fold", { "aria-expanded": String(open2), onClick: flip2 }, false, "as-header-label");
-  const head5 = b.header ? h("h3", `sh ${open2 === null ? "as-header-label " : ""}${SH[k] ?? ""}`, null, said8) : null;
+  const head6 = b.header ? h("h3", `sh ${open2 === null ? "as-header-label " : ""}${SH[k] ?? ""}`, null, said8) : null;
   const col = b.column;
   const at3 = col ? { ...hooks4, style: colStyle(col) } : hooks4;
   const cls = secClass(b);
-  if (open2 === false) return h("section", cls, { ...at3, ref: ref3 }, head5);
+  if (open2 === false) return h("section", cls, { ...at3, ref: ref3 }, head6);
   if (b.move) {
     const row6 = laid(b, {}).map(
       (l) => h("div", "lane", { key: l.id, "data-lane": l.id, "data-block": "section", "data-id": l.id, role: "region", "aria-label": l.header }, h("h4", "lh", null, h("span", "", null, l.header), h("span", "ln", { "aria-label": counted2(l.cards.length) }, String(l.cards.length))), h("div", "lc", l.list ? { "data-block": "list", "data-id": l.list, role: "group", "aria-label": l.list } : null, ...l.cards.length ? kids2(l.cards) : [h("p", "empty", null, l.empty)]))
     );
-    return h("section", cls, { ...at3, ref: ref3 }, head5, h("div", "lanes", { ref: lanes3 }, ...row6));
+    return h("section", cls, { ...at3, ref: ref3 }, head6, h("div", "lanes", { ref: lanes3 }, ...row6));
   }
   const body3 = b.columns ? [h("div", "cols", null, ...kids2(b.blocks))] : kids2(b.blocks);
-  return h("section", cls, { ...at3, ref: ref3 }, head5, ...body3, b.footer ? h("p", "m foot", null, b.footer) : null);
+  return h("section", cls, { ...at3, ref: ref3 }, head6, ...body3, b.footer ? h("p", "m foot", null, b.footer) : null);
 }
 
 // react/src/kinds/stat.ts
@@ -6199,9 +6317,9 @@ function shown5(c, v, thai2 = false) {
   return c.kind === "date" ? dated(v, c.era === "be", thai2) : v;
 }
 function dated(v, be, thai2) {
-  const d2 = /^(\d+)-(\d+)-(\d+)$/.exec(v);
-  const month = d2 && (be && thai2 ? THAI : MON)[Number(d2[2]) - 1];
-  return d2 && month ? `${Number(d2[3])} ${month} ${Number(d2[1]) + (be ? 543 : 0)}` : v;
+  const d3 = /^(\d+)-(\d+)-(\d+)$/.exec(v);
+  const month = d3 && (be && thai2 ? THAI : MON)[Number(d3[2]) - 1];
+  return d3 && month ? `${Number(d3[3])} ${month} ${Number(d3[1]) + (be ? 543 : 0)}` : v;
 }
 function parse(c, text5) {
   if (c.kind === "number" || c.kind === "money") {
@@ -6231,7 +6349,7 @@ function worked(b, r) {
   }
   return { ...r, cells };
 }
-var head3 = (b, id) => b.rows.some((r) => r.id === id && r.group === true);
+var head4 = (b, id) => b.rows.some((r) => r.id === id && r.group === true);
 var shut2 = (r) => r.group === true && r.fold?.open === false;
 function folded(b, from, g) {
   const seen3 = [];
@@ -6239,7 +6357,7 @@ function folded(b, from, g) {
   let under = null;
   for (const id of from) {
     const r = b.rows.find((x) => x.id === id);
-    if (head3(b, id)) under = r && shut2(r) ? id : null, seen3.push(id);
+    if (head4(b, id)) under = r && shut2(r) ? id : null, seen3.push(id);
     else if (under !== null && id !== g) hid.set(under, [...hid.get(under) ?? [], id]);
     else seen3.push(id);
   }
@@ -6268,13 +6386,13 @@ function chunks(order2, isHead) {
 function itemTo(b, from, g, to2) {
   const rest = from.filter((i) => i !== g);
   const at3 = Math.min(to2, rest.length);
-  const first3 = rest.findIndex((i) => head3(b, i));
+  const first3 = rest.findIndex((i) => head4(b, i));
   if (first3 >= 0 && at3 <= first3) return null;
   rest.splice(at3, 0, g);
   return rest;
 }
 function groupTo(b, from, g, to2) {
-  const [prefix, all] = chunks(from, (i) => head3(b, i));
+  const [prefix, all] = chunks(from, (i) => head4(b, i));
   const at3 = all.findIndex((c) => c[0] === g);
   if (at3 < 0) return null;
   const [it = []] = all.splice(at3, 1);
@@ -6285,11 +6403,11 @@ function rowsTo(b, from, g, n) {
   const at3 = from.indexOf(g);
   if (at3 < 0) return null;
   const t = Math.max(0, at3 + n);
-  if (!head3(b, g)) return itemTo(b, from, g, t);
-  const [prefix, all] = chunks(from, (i) => head3(b, i));
+  if (!head4(b, g)) return itemTo(b, from, g, t);
+  const [prefix, all] = chunks(from, (i) => head4(b, i));
   let start2 = prefix.length;
   let best = [Infinity, 0];
-  const pick2 = (d2, j) => d2 < best[0] || d2 === best[0] && j < best[1] ? [d2, j] : best;
+  const pick2 = (d3, j) => d3 < best[0] || d3 === best[0] && j < best[1] ? [d3, j] : best;
   all.filter((c) => c[0] !== g).forEach((c, j) => {
     best = pick2(Math.abs(start2 - t), j);
     start2 += c.length;
@@ -6301,23 +6419,23 @@ function nudged(b, from, g, by) {
   if (by.dir === "left" || by.dir === "right") return null;
   const up = by.dir === "up";
   let out2;
-  if (head3(b, g)) {
-    const [, all] = chunks(from, (i) => head3(b, i));
+  if (head4(b, g)) {
+    const [, all] = chunks(from, (i) => head4(b, i));
     const at3 = all.findIndex((c) => c[0] === g);
     if (at3 < 0 || up && !by.big && at3 === 0) return null;
     out2 = groupTo(b, from, g, up ? by.big ? 0 : at3 - 1 : by.big ? all.length - 1 : at3 + 1);
   } else {
     const at3 = from.indexOf(g);
     if (at3 < 0 || up && !by.big && at3 === 0) return null;
-    out2 = itemTo(b, from, g, up ? by.big ? from.findIndex((i) => head3(b, i)) + 1 : at3 - 1 : by.big ? from.length : at3 + 1);
+    out2 = itemTo(b, from, g, up ? by.big ? from.findIndex((i) => head4(b, i)) + 1 : at3 - 1 : by.big ? from.length : at3 + 1);
   }
   return out2 && out2.join("\n") !== from.join("\n") ? out2 : null;
 }
 function place2(b, g, order2) {
   const r = row3(b, g);
   const name = r ? named3(b, r) : g;
-  const [, all] = chunks(order2, (i) => head3(b, i));
-  if (head3(b, g)) return `${name}, ${all.findIndex((c) => c[0] === g) + 1} of ${all.length}`;
+  const [, all] = chunks(order2, (i) => head4(b, i));
+  if (head4(b, g)) return `${name}, ${all.findIndex((c) => c[0] === g) + 1} of ${all.length}`;
   const mine = all.find((c) => c.includes(g));
   const hr = mine?.[0] === void 0 ? void 0 : row3(b, mine[0]);
   return mine && hr ? `${name}, ${mine.indexOf(g)} of ${mine.length - 1} in ${named3(b, hr)}` : `${name}, ${order2.indexOf(g) + 1} of ${order2.length}`;
@@ -6563,16 +6681,16 @@ ${pk(p)}`;
   const closed = () => st.pick === k && (st.pick = "", v.draw());
   return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named3(b, r)}`, x.options ?? [], r.cells[x.id], pick2, closed, field4);
 }
-var every = (v, d2, cls = "") => tick3(v, d2.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d2.items.map((r) => r.id) : []), d2.sel > 0 && !d2.all, cls);
+var every = (v, d3, cls = "") => tick3(v, d3.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d3.items.map((r) => r.id) : []), d3.sel > 0 && !d3.all, cls);
 var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go(v, () => v.st.menu = v.st.menu === name ? "" : name) }, false, "as-button-label");
-function exporter(v, d2, f) {
+function exporter(v, d3, f) {
   const label5 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
-  const values4 = () => ({ format: f, columns: d2.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
+  const values4 = () => ({ format: f, columns: d3.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
   return btn(label5, "", void 0, "export", { onClick: () => send4(v, "export", values4()) });
 }
-function sorter(v, d2) {
+function sorter(v, d3) {
   const opts = [h("option", "", { value: "" }, "sort: as sent")];
-  for (const x of d2.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts.push(h("option", "", { value: `${x.id}:${dir}` }, `sort: ${x.label.toLowerCase()} ${dir === "asc" ? "\u2191" : "\u2193"}`));
+  for (const x of d3.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts.push(h("option", "", { value: `${x.id}:${dir}` }, `sort: ${x.label.toLowerCase()} ${dir === "asc" ? "\u2191" : "\u2193"}`));
   const change = (e) => {
     const [by, dir] = e.target.value.split(":");
     v.st.sort = by && (dir === "asc" || dir === "desc") ? { by, dir } : null;
@@ -6580,43 +6698,43 @@ function sorter(v, d2) {
   };
   return h("select", "tbs", { "aria-label": "Sort", value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
 }
-function bar4(v, d2) {
+function bar4(v, d3) {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length;
   const q = h("input", "tbq", { key: "q", type: "search", placeholder: "filter", value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e) => (st.q = e.target.value, v.draw()) });
   const out2 = [];
-  if (d2.pick) out2.push(every(v, d2, "tbk"));
-  if (d2.sel) {
-    out2.push(h("b", "tbt", null, `${d2.sel} selected`));
+  if (d3.pick) out2.push(every(v, d3, "tbk"));
+  if (d3.sel) {
+    out2.push(h("b", "tbt", null, `${d3.sel} selected`));
     for (const a of b.select?.actions ?? []) out2.push(btn(a.label, a.bad ? "bad" : "", void 0, a.action, { onClick: () => send4(v, a.action, { rows: [...st.sel] }) }));
     out2.push(h("span", "tbn", null));
-  } else out2.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, narrowed(st) ? `${d2.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
-  if (b.reorder && !d2.sel && (st.sort || narrowed(st))) out2.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn("as sent", "", void 0, void 0, go(v, () => (st.sort = null, unfilter(v)))));
-  if (n && !d2.sel) {
+  } else out2.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, narrowed(st) ? `${d3.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
+  if (b.reorder && !d3.sel && (st.sort || narrowed(st))) out2.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn("as sent", "", void 0, void 0, go(v, () => (st.sort = null, unfilter(v)))));
+  if (n && !d3.sel) {
     if (b.filter !== false) out2.push(q);
     for (const x of b.columns.filter((x2) => x2.facet)) {
       const k = st.facets.get(x.id)?.size ?? 0;
       out2.push(menu2(v, `facet:${x.id}`, k ? `${x.label.toLowerCase()} \xB7 ${k}` : x.label.toLowerCase()));
     }
-    out2.push(sorter(v, d2));
+    out2.push(sorter(v, d3));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out2.push(menu2(v, "columns", st.hidden.size ? `columns \xB7 ${st.hidden.size} hidden` : "columns"));
   }
   const formats = n ? b.export ?? [] : [];
-  if (formats.length === 1 && formats[0]) out2.push(exporter(v, d2, formats[0]));
+  if (formats.length === 1 && formats[0]) out2.push(exporter(v, d3, formats[0]));
   else if (formats.length) out2.push(menu2(v, "export", "export"));
-  if (d2.sel) out2.push(btn("clear", "", void 0, void 0, go(v, () => st.sel.clear())));
+  if (d3.sel) out2.push(btn("clear", "", void 0, void 0, go(v, () => st.sel.clear())));
   const menus = [];
   const tk = (on2, label5, set, off = false) => tick3(v, on2, label5, set, false, "", off);
   const press2 = (t, label5, f2, off) => btn(t, "", void 0, void 0, { "aria-label": label5, ...go(v, f2) }, off);
-  if (st.menu === "columns" && !d2.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), tk, press2, (l) => (st.hidden = new Set(l.hidden), st.order = l.order, v.keep())));
+  if (st.menu === "columns" && !d3.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), tk, press2, (l) => (st.hidden = new Set(l.hidden), st.order = l.order, v.keep())));
   const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
   const on = f && (st.facets.get(f.id) ?? st.facets.set(f.id, /* @__PURE__ */ new Set()).get(f.id));
-  if (f && on && !d2.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn("clear", "", void 0, void 0, go(v, () => on.clear())) : null));
-  const note3 = d2.sel ? `${d2.sel} selected rows` : `${d2.items.length} rows, as sorted and shown`;
-  if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", null, ...formats.map((f2) => exporter(v, d2, f2)), h("p", "note", null, note3)));
+  if (f && on && !d3.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn("clear", "", void 0, void 0, go(v, () => on.clear())) : null));
+  const note3 = d3.sel ? `${d3.sel} selected rows` : `${d3.items.length} rows, as sorted and shown`;
+  if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", null, ...formats.map((f2) => exporter(v, d3, f2)), h("p", "note", null, note3)));
   return [h("div", "tbh", null, ...out2), ...menus];
 }
-function head4(v, d2) {
-  const ths = d2.cols.map((x) => {
+function head5(v, d3) {
+  const ths = d3.cols.map((x) => {
     const on = v.st.sort?.by === x.id ? v.st.sort.dir : null;
     const u = unit(x);
     const label5 = [h("span", "", null, x.label), u ? h("span", "tbu", null, u) : null, h("i", "", null, on === "asc" ? "\u2191" : on === "desc" ? "\u2193" : "")];
@@ -6624,7 +6742,7 @@ function head4(v, d2) {
     const kids3 = x.sort === false ? label5 : [h("button", "tsh", { type: "button", ...go(v, cycle) }, ...label5)];
     return cell3("th", x, "meta", kids3, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : void 0 });
   });
-  return h("thead", "", null, bands(v.b, d2.cols, d2.handles, d2.pick), h("tr", "", null, d2.handles ? h("th", "tbg", null) : null, d2.pick ? h("th", "tbc", null, every(v, d2)) : null, ...ths));
+  return h("thead", "", null, bands(v.b, d3.cols, d3.handles, d3.pick), h("tr", "", null, d3.handles ? h("th", "tbg", null) : null, d3.pick ? h("th", "tbc", null, every(v, d3)) : null, ...ths));
 }
 function slide(v, order2, g) {
   const trs = Array.from(v.box.current?.querySelectorAll("tbody>tr") ?? []);
@@ -6676,7 +6794,7 @@ ${pk(p)}`;
       st.bad.delete(ik);
       if (field4) return st.fields.set(x.id, (st.fields.get(x.id) ?? 0) + 1), v.draw();
       st.open = null;
-      const d2 = shows(v), ids3 = along2(d2.rows, p.col), cols2 = d2.cols.map((i) => i.id);
+      const d3 = shows(v), ids3 = along2(d3.rows, p.col), cols2 = d3.cols.map((i) => i.id);
       const [dr, dc] = { down: [1, 0], right: [0, 1], left: [0, -1] }[how] ?? [0, 0];
       if (how !== "blur") st.cur = { row: fit4(ids3, p.row, dr), col: fit4(cols2, p.col, dc) }, st.focus = true;
       v.draw();
@@ -6695,17 +6813,17 @@ function fold2(v, r) {
   const go2 = (e) => (e.stopPropagation(), send4(v, "fold", { row: r.id, open: !open2 }));
   return btn(open2 ? "\u25BE" : "\u25B8", "tbfd", void 0, "fold", { key: "fold", "aria-label": `${open2 ? "Collapse" : "Expand"} ${named3(v.b, r)}`, "aria-expanded": String(open2), onClick: go2 });
 }
-function group2(v, d2, i) {
-  const r = d2.rows[i] ?? { id: "", cells: {} };
-  const items = itemsOf(d2.rows, i);
-  const tds = d2.cols.map((x, j) => {
-    if (j === 0) return own2(v, d2, r, x, j, waits3(v, r), [fold2(v, r)], [h("span", "tbgn", null, String(items.length))]);
-    if (r.cells[x.id] !== void 0) return own2(v, d2, r, x, j, waits3(v, r));
+function group2(v, d3, i) {
+  const r = d3.rows[i] ?? { id: "", cells: {} };
+  const items = itemsOf(d3.rows, i);
+  const tds = d3.cols.map((x, j) => {
+    if (j === 0) return own2(v, d3, r, x, j, waits3(v, r), [fold2(v, r)], [h("span", "tbgn", null, String(items.length))]);
+    if (r.cells[x.id] !== void 0) return own2(v, d3, r, x, j, waits3(v, r));
     const sub = x.total && x.total !== "count" ? total(x, items) : null;
     const wait = sub && cellRole(v.b, x) === "app" && items.some((it) => waits3(v, it));
-    return cell3("td", x, d2.role[j] ?? "meta", sub ? [sub[1]] : [], !sub, { className: wait ? "wait" : void 0 });
+    return cell3("td", x, d3.role[j] ?? "meta", sub ? [sub[1]] : [], !sub, { className: wait ? "wait" : void 0 });
   });
-  return h("tr", `grp ${tone2(r)}`.trim(), { key: r.id, "data-id": r.id }, d2.handles ? grip2(v, r) : null, d2.pick ? h("td", "tbc", null) : null, ...tds);
+  return h("tr", `grp ${tone2(r)}`.trim(), { key: r.id, "data-id": r.id }, d3.handles ? grip2(v, r) : null, d3.pick ? h("td", "tbc", null) : null, ...tds);
 }
 function content(v, r, x, typed3) {
   const c = at(r, x.id), t = shown6(x, c);
@@ -6722,18 +6840,18 @@ function marks2(v, r, x, wait, out2, ing) {
   return [out2 ? "sent" : "", wait ? "wait" : "", v.st.no === p ? "no" : "", ing ? "ing" : "", ing && v.st.bad.has(`c
 ${p}`) ? "bad" : "", r.estimated?.includes(x.id) ? "est" : ""].filter(Boolean).join(" ");
 }
-function aria(v, d2, r, x, typed3, out2) {
+function aria(v, d3, r, x, typed3, out2) {
   const { b } = v;
   const c = at(r, x.id), t = shown6(x, c), k = cellRole(b, x), p = { row: r.id, col: x.id };
   return {
     title: x.width && c !== void 0 ? t : void 0,
-    ...d2.ed ? { "data-c": x.id, tabIndex: d2.tab === pk(p) ? 0 : -1, "aria-label": [x.label, named3(b, r), ...t ? [t] : []].join(", ") } : {},
+    ...d3.ed ? { "data-c": x.id, tabIndex: d3.tab === pk(p) ? 0 : -1, "aria-label": [x.label, named3(b, r), ...t ? [t] : []].join(", ") } : {},
     "data-act": typed3 && b.edit ? b.edit.action : void 0,
     ...k === "fx" ? { "aria-readonly": "true", "aria-description": "worked out" } : {},
     "aria-busy": out2 ? "true" : void 0
   };
 }
-function own2(v, d2, r, x, i, wait, lead = [], tail2 = []) {
+function own2(v, d3, r, x, i, wait, lead = [], tail2 = []) {
   const { b, st } = v;
   const c = at(r, x.id), k = cellRole(b, x), p = { row: r.id, col: x.id };
   const typed3 = k === "ed" && !r.fixed;
@@ -6741,40 +6859,40 @@ function own2(v, d2, r, x, i, wait, lead = [], tail2 = []) {
   const out2 = sent2(v, r.id, x.id) !== void 0;
   const ing = st.open !== null && pk(st.open) === pk(p);
   const more = marks2(v, r, x, k === "app" && wait, out2, ing);
-  const attrs = { className: more || void 0, ...aria(v, d2, r, x, typed3, out2) };
-  return cell3("td", x, d2.role[i] ?? "meta", [...lead, ...typed3 && x.kind !== "check" ? [h("span", "tbf", null, ...kids3)] : kids3, ...tail2, ...ing ? input3(v, r, x, false) : [], picker3(v, r, x, false)], c === void 0 && !typed3, attrs);
+  const attrs = { className: more || void 0, ...aria(v, d3, r, x, typed3, out2) };
+  return cell3("td", x, d3.role[i] ?? "meta", [...lead, ...typed3 && x.kind !== "check" ? [h("span", "tbf", null, ...kids3)] : kids3, ...tail2, ...ing ? input3(v, r, x, false) : [], picker3(v, r, x, false)], c === void 0 && !typed3, attrs);
 }
-function item2(v, d2, r) {
+function item2(v, d3, r) {
   const { b, st } = v;
-  const cls = [r.tap && !d2.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : "", tone2(r)].filter(Boolean).join(" ");
+  const cls = [r.tap && !d3.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : "", tone2(r)].filter(Boolean).join(" ");
   const tap = r.tap;
   const wait = waits3(v, r);
-  const tds = d2.cols.map((x, i) => own2(v, d2, r, x, i, wait));
-  const edit2 = d2.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named3(b, r)}`, ...go(v, () => st.sheet = r.id) }, "\u203A")) : null;
-  const pick2 = d2.pick ? h("td", "tbc", null, tick3(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
-  return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d2.ed ? () => v.tap(tap) : void 0 }, d2.handles ? grip2(v, r) : null, pick2, ...tds, edit2);
+  const tds = d3.cols.map((x, i) => own2(v, d3, r, x, i, wait));
+  const edit2 = d3.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named3(b, r)}`, ...go(v, () => st.sheet = r.id) }, "\u203A")) : null;
+  const pick2 = d3.pick ? h("td", "tbc", null, tick3(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
+  return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d3.ed ? () => v.tap(tap) : void 0 }, d3.handles ? grip2(v, r) : null, pick2, ...tds, edit2);
 }
-function body2(v, d2) {
+function body2(v, d3) {
   const { b, st } = v;
-  const seen3 = drawn4(d2.rows);
-  const rows4 = d2.rows.flatMap((r, i) => !seen3.includes(r) ? [] : r.group ? [group2(v, d2, i)] : [item2(v, d2, r)]);
-  if (!d2.items.length) {
+  const seen3 = drawn4(d3.rows);
+  const rows4 = d3.rows.flatMap((r, i) => !seen3.includes(r) ? [] : r.group ? [group2(v, d3, i)] : [item2(v, d3, r)]);
+  if (!d3.items.length) {
     const clear = b.rows.length ? btn("clear", "", void 0, void 0, go(v, () => (unfilter(v), v.unseek()))) : null;
     const p = h("p", "empty", null, b.rows.length ? st.q ? `No rows match \u201C${st.q}\u201D. ` : "No rows match the filters. " : b.empty ?? "No rows yet.", clear);
-    rows4.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d2.cols.length + (d2.pick ? 1 : 0) + (d2.handles ? 1 : 0) }, p)));
+    rows4.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d3.cols.length + (d3.pick ? 1 : 0) + (d3.handles ? 1 : 0) }, p)));
   }
-  return h("tbody", "", d2.ed ? keys2(v) : null, ...rows4);
+  return h("tbody", "", d3.ed ? keys2(v) : null, ...rows4);
 }
-function foot2(v, d2) {
-  if (!d2.items.length || !d2.cols.some((x) => x.total)) return null;
-  const wait = d2.items.some((r) => waits3(v, r));
-  const tds = d2.cols.slice(1).map((x, j) => {
+function foot2(v, d3) {
+  if (!d3.items.length || !d3.cols.some((x) => x.total)) return null;
+  const wait = d3.items.some((r) => waits3(v, r));
+  const tds = d3.cols.slice(1).map((x, j) => {
     const i = j + 1;
-    const t = total(x, d2.items);
-    const part3 = d2.role[i] === "title" ? "meta" : d2.role[i] ?? "meta";
+    const t = total(x, d3.items);
+    const part3 = d3.role[i] === "title" ? "meta" : d3.role[i] ?? "meta";
     return cell3("td", x, part3, t ? [...t[0] ? [h("span", "agg", null, t[0]), " "] : [], t[1]] : [], !t, { className: t && wait && cellRole(v.b, x) === "app" ? "wait" : void 0 });
   });
-  return h("tfoot", "", null, h("tr", "", null, d2.handles ? h("td", "tbg", null) : null, d2.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, "Total"), ...tds));
+  return h("tfoot", "", null, h("tr", "", null, d3.handles ? h("td", "tbg", null) : null, d3.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, "Total"), ...tds));
 }
 function live2(v, r) {
   const cells = { ...r.cells };
@@ -6789,10 +6907,10 @@ function live2(v, r) {
 function shows(v) {
   const { b, st } = v;
   const cols2 = laid2(b, layout(st));
-  const words3 = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const words4 = st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const out2 = b.rows.map((r) => held(v.c, { block: b, rules: grid4, grab: r.id, item: r.id })).find(isIds);
   const all = (out2 ? out2.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows).map((r) => live2(v, r));
-  const hit = (r) => faceted(b, r, st.facets) && words3.every((w) => cols2.some((x) => shown6(x, at(r, x.id)).toLowerCase().includes(w)));
+  const hit = (r) => faceted(b, r, st.facets) && words4.every((w) => cols2.some((x) => shown6(x, at(r, x.id)).toLowerCase().includes(w)));
   const kept4 = all.filter((r, i) => r.group ? itemsOf(all, i).some(hit) : hit(r));
   const rows4 = sorted(kept4, sort(v), st.sort?.dir);
   const items = rows4.filter((r) => !r.group);
@@ -6820,7 +6938,7 @@ function keys2(v) {
     if (!td || !row6 || !td.dataset["c"]) return;
     const p = { row: row6, col: td.dataset["c"] };
     const m = moves3[e.key];
-    const d2 = shows(v), ids3 = along2(d2.rows, p.col), cols2 = d2.cols.map((i) => i.id);
+    const d3 = shows(v), ids3 = along2(d3.rows, p.col), cols2 = d3.cols.map((i) => i.id);
     if (m) v.st.cur = { row: fit4(ids3, row6, m[0]), col: fit4(cols2, p.col, m[1]) }, v.st.focus = true;
     else if (e.key === "Enter" || e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check")) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, e.key);
@@ -6846,12 +6964,12 @@ function field2(v, r, x, typed3, ing) {
 ${pk({ row: r.id, col: x.id })}`, v.draw());
   return [h("button", "", { key: "pick", type: "button", onClick: choose }, h("span", "", null, shown6(x, at(r, x.id)))), picker3(v, r, x, true)];
 }
-function sheet(v, d2) {
+function sheet(v, d3) {
   const { b, st } = v;
-  const r = d2.items.find((i) => i.id === st.sheet);
+  const r = d3.items.find((i) => i.id === st.sheet);
   if (!r) return null;
-  const g = [...d2.rows].reverse().find((x, i, all) => x.group && all.indexOf(r) < i);
-  const mine = g ? itemsOf(d2.rows, d2.rows.indexOf(g)) : [];
+  const g = [...d3.rows].reverse().find((x, i, all) => x.group && all.indexOf(r) < i);
+  const mine = g ? itemsOf(d3.rows, d3.rows.indexOf(g)) : [];
   const where = g ? h("span", "shp", null, `${named3(b, g)} \xB7 ${mine.indexOf(r) + 1} of ${mine.length}`) : null;
   const tap = r.tap;
   const top4 = h("div", "b-sheet__head", null, h("b", "b-sheet__title", null, named3(b, r), where), tap ? btn("open", "", void 0, void 0, { onClick: () => v.tap(tap) }) : null, btn("done", "", void 0, void 0, go(v, () => st.sheet = "")));
@@ -6930,10 +7048,10 @@ function table4({ b, hooks: hooks4 }) {
     st.focus = false;
     cellAt(v, st.cur)?.focus();
   });
-  const d2 = shows(v);
-  const t = h("table", "", d2.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head4(v, d2), body2(v, d2), foot2(v, d2));
-  const cls = ["tbl as-surface", d2.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
-  return h("div", cls, { ...hooks4, ref: box4 }, ...bar4(v, d2), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d2));
+  const d3 = shows(v);
+  const t = h("table", "", d3.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head5(v, d3), body2(v, d3), foot2(v, d3));
+  const cls = ["tbl as-surface", d3.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
+  return h("div", cls, { ...hooks4, ref: box4 }, ...bar4(v, d3), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d3));
 }
 
 // react/src/kinds/terminal.ts
@@ -7167,17 +7285,17 @@ var isSpan = (v) => typeof v === "object" && v !== null && "start" in v && "end"
 function axis3(x, off) {
   const mo = [];
   const dy = [];
-  for (let d2 = x.f; d2 <= x.t; ) {
-    const { month, year } = parts(d2);
+  for (let d3 = x.f; d3 <= x.t; ) {
+    const { month, year } = parts(d3);
     let k = 0;
-    while (d2 + k <= x.t && parts(d2 + k).month === month) k++;
+    while (d3 + k <= x.t && parts(d3 + k).month === month) k++;
     mo.push(h("span", "", vars({ k }), label4(month, year)));
-    d2 += k;
+    d3 += k;
   }
-  for (let d2 = x.f; d2 <= x.t; d2++) {
-    const { date: date2, weekday } = parts(d2);
-    const kids3 = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d2 === x.f) ? [h("b", "", null, String(date2))] : [];
-    dy.push(h("span", off.has(d2) ? "off" : "", null, ...kids3));
+  for (let d3 = x.f; d3 <= x.t; d3++) {
+    const { date: date2, weekday } = parts(d3);
+    const kids3 = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d3 === x.f) ? [h("b", "", null, String(date2))] : [];
+    dy.push(h("span", off.has(d3) ? "off" : "", null, ...kids3));
   }
   return h("div", "tmhd", null, h("div", "tmc", null), h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
 }
@@ -7270,9 +7388,9 @@ function draw2(b, r, ax, gesture, wires) {
 function track2(b, r, ax, off, wires) {
   const L = lanes(r.bars);
   const marks3 = [];
-  for (let d2 = ax.f; d2 <= ax.t; d2++) {
-    if (off.has(d2)) marks3.push(h("div", "tmo", vars({ o: d2 - ax.f })));
-    else if (ax.z > 1 && parts(d2).weekday === 1) marks3.push(h("div", "tmk", vars({ o: d2 - ax.f })));
+  for (let d3 = ax.f; d3 <= ax.t; d3++) {
+    if (off.has(d3)) marks3.push(h("div", "tmo", vars({ o: d3 - ax.f })));
+    else if (ax.z > 1 && parts(d3).weekday === 1) marks3.push(h("div", "tmk", vars({ o: d3 - ax.f })));
   }
   const drawn5 = b.draw && ax.live ? draw2(b, r, ax, b.draw, wires) : [];
   const bars2 = r.bars.flatMap((x) => {
@@ -7330,11 +7448,11 @@ function timeline2({ b, hooks: hooks4 }) {
     const first3 = root.current?.querySelector("[data-grab]");
     if (first3) first3.tabIndex = 0;
   }, [k]);
-  const head5 = h("div", "tmh", null, h("span", "tmt", null, b.title ?? ""), on && z > 1 ? h("span", "tmq", null, "zoom in to drag") : null, ax ? zooms(ax, px2, setPx, wrap, grid5) : null);
-  if (!ax) return h("div", `tm z${z}`, { ...hooks4, ref: root }, head5, h("div", "tme", null, b.empty ?? "Nothing scheduled"));
-  const off = new Set((b.off ?? []).flatMap((d2) => day(d2) ?? []));
+  const head6 = h("div", "tmh", null, h("span", "tmt", null, b.title ?? ""), on && z > 1 ? h("span", "tmq", null, "zoom in to drag") : null, ax ? zooms(ax, px2, setPx, wrap, grid5) : null);
+  if (!ax) return h("div", `tm z${z}`, { ...hooks4, ref: root }, head6, h("div", "tme", null, b.empty ?? "Nothing scheduled"));
+  const off = new Set((b.off ?? []).flatMap((d3) => day(d3) ?? []));
   const body3 = h("div", "tmg", { ref: grid5 }, axis3(ax, off), ...b.tracks.map((r) => track2(b, r, ax, off, wires)));
-  return h("div", `tm z${z}`, { ...hooks4, ref: root }, head5, h("div", "tmw", { key: k, ref: wrap, style: { "--n": ax.n, ...px2 === null ? null : { "--day": `${px2}px` } } }, body3));
+  return h("div", `tm z${z}`, { ...hooks4, ref: root }, head6, h("div", "tmw", { key: k, ref: wrap, style: { "--n": ax.n, ...px2 === null ? null : { "--day": `${px2}px` } } }, body3));
 }
 function zooms(ax, px2, set, wrap, grid5) {
   const fit6 = () => Math.min(48, Math.max(24, ((wrap.current?.clientWidth ?? 0) - (grid5.current?.querySelector(".tml")?.offsetWidth ?? 200)) / ax.n));
@@ -7493,9 +7611,9 @@ function tool({ b, hooks: hooks4 }) {
   const attrs = { ...hooks4, ...b.state === "running" ? { "aria-busy": "true" } : null };
   const parts2 = [h("i", "tog", { key: "g", "aria-hidden": "true" }, glyph(b.state)), h("span", "ton b-tool__name", { key: "n" }, b.name), h("span", "tos b-tool__summary", { key: "s" }, b.summary ?? "")];
   if (b.body == null && b.blocks == null) return h("div", "tol", attrs, ...settled(b.settled, [h("div", "toh", null, ...parts2)]));
-  const head5 = h("button", "toh", { type: "button", "aria-label": b.name, "aria-expanded": String(open2), onClick: () => setOpen((o) => !o) }, ...parts2, h("span", "toc", { key: "c" }, "\u203A"));
+  const head6 = h("button", "toh", { type: "button", "aria-label": b.name, "aria-expanded": String(open2), onClick: () => setOpen((o) => !o) }, ...parts2, h("span", "toc", { key: "c" }, "\u203A"));
   const body3 = b.body != null ? h("pre", "tob b-tool__body", { key: "b" }, b.body) : null;
-  return h("div", "tol has", attrs, ...settled(b.settled, [head5, open2 ? h("div", "tov", { key: "v" }, body3, ...kids2(b.blocks)) : null]));
+  return h("div", "tol has", attrs, ...settled(b.settled, [head6, open2 ? h("div", "tov", { key: "v" }, body3, ...kids2(b.blocks)) : null]));
 }
 
 // react/src/kinds/web.ts
@@ -7616,14 +7734,14 @@ var Block = memo(function Block2({ b, cont = false, ahead = false }) {
 // react/src/command.ts
 import { createElement as createElement32, Fragment as Fragment5, useEffect as useEffect14, useLayoutEffect as useLayoutEffect17, useRef as useRef34, useState as useState29 } from "react";
 import { apple as apple2, pressed as pressed2 } from "./core.js";
-var rows3 = (d2) => Array.from(d2.querySelectorAll(".mdb .row.tap"));
-var field3 = (d2) => d2.querySelector('.mdb input[type="search"]');
+var rows3 = (d3) => Array.from(d3.querySelectorAll(".mdb .row.tap"));
+var field3 = (d3) => d3.querySelector('.mdb input[type="search"]');
 var moves2 = /* @__PURE__ */ new Map([
   ["ArrowDown", 1],
   ["ArrowUp", -1]
 ]);
-function mark3(d2, at3) {
-  const all = rows3(d2), f = field3(d2);
+function mark3(d3, at3) {
+  const all = rows3(d3), f = field3(d3);
   all.forEach((r, i) => {
     r.id ||= `b-cmd-${i}`;
     r.setAttribute("role", "option");
@@ -7634,7 +7752,7 @@ function mark3(d2, at3) {
   const on = all[at3];
   if (!on) return f?.removeAttribute("aria-activedescendant");
   f?.setAttribute("aria-activedescendant", on.id);
-  if (d2.open) on.scrollIntoView({ block: "nearest" });
+  if (d3.open) on.scrollIntoView({ block: "nearest" });
 }
 function Palette({ p, c }) {
   const box4 = useRef34(null);
@@ -7644,21 +7762,21 @@ function Palette({ p, c }) {
   const key4 = c.key ?? "mod+k";
   const label5 = c.label ?? c.screen.title ?? "Search";
   const close3 = () => {
-    const d2 = box4.current;
-    if (!d2?.open) return;
-    d2.close();
+    const d3 = box4.current;
+    if (!d3?.open) return;
+    d3.close();
     if (back.current?.isConnected) back.current.focus();
   };
   useEffect14(() => {
     const down = (e) => {
-      const d2 = box4.current;
-      if (!d2 || !pressed2(key4, e, apple2())) return;
+      const d3 = box4.current;
+      if (!d3 || !pressed2(key4, e, apple2())) return;
       e.preventDefault();
-      if (d2.open) return close3();
+      if (d3.open) return close3();
       back.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setAt(0);
-      d2.showModal();
-      (field3(d2) ?? rows3(d2)[0])?.focus();
+      d3.showModal();
+      (field3(d3) ?? rows3(d3)[0])?.focus();
     };
     addEventListener("keydown", down, true);
     return () => removeEventListener("keydown", down, true);
@@ -7668,8 +7786,8 @@ function Palette({ p, c }) {
     if (box4.current) mark3(box4.current, Math.max(0, Math.min(at3, rows3(box4.current).length - 1)));
   });
   const keys3 = (e) => {
-    const d2 = e.currentTarget, by = moves2.get(e.key), all = rows3(d2);
-    if (by === void 0 && !(e.key === "Enter" && e.target === field3(d2))) return;
+    const d3 = e.currentTarget, by = moves2.get(e.key), all = rows3(d3);
+    if (by === void 0 && !(e.key === "Enter" && e.target === field3(d3))) return;
     e.preventDefault();
     e.stopPropagation();
     if (by !== void 0) setAt((a) => Math.max(0, Math.min(a + by, all.length - 1)));
@@ -7678,10 +7796,10 @@ function Palette({ p, c }) {
   const clicked = (e) => {
     if (e.target === e.currentTarget || e.target instanceof Element && e.target.closest(".row.tap")) close3();
   };
-  const head5 = h("header", "mdh", null, h("span", "mdt", null, label5), btn("\xD7", "mdx", void 0, void 0, { "aria-label": "close", onClick: close3 }));
+  const head6 = h("header", "mdh", null, h("span", "mdt", null, label5), btn("\xD7", "mdx", void 0, void 0, { "aria-label": "close", onClick: close3 }));
   const body3 = h("div", "mdb", { id: "b-cmd-rows", role: "listbox", "aria-label": label5 }, createElement32(Cx.Provider, { value: cx }, ...kids2(c.screen.blocks)));
   const cancel = (e) => (e.preventDefault(), close3());
-  const dialog = h("dialog", "md dlg b-cmd", { ref: box4, "aria-label": label5, "aria-modal": "true", onCancel: cancel, onClick: clicked, onKeyDownCapture: keys3 }, head5, body3, h("footer", "b-cmd__keys", null, "\u2191 \u2193 move \xB7 Enter runs \xB7 Esc closes"));
+  const dialog = h("dialog", "md dlg b-cmd", { ref: box4, "aria-label": label5, "aria-modal": "true", onCancel: cancel, onClick: clicked, onKeyDownCapture: keys3 }, head6, body3, h("footer", "b-cmd__keys", null, "\u2191 \u2193 move \xB7 Enter runs \xB7 Esc closes"));
   return createElement32(Fragment5, null, dialog, ask);
 }
 

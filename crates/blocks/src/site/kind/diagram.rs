@@ -5,6 +5,8 @@ use serde_json::Value;
 use super::fallback;
 use crate::site::write::{get, shown, W};
 
+mod layers;
+
 struct Edge {
     from: String,
     into: String,
@@ -427,6 +429,12 @@ fn node(w: &mut W<'_>, g: &Chart, b: &Value, id: &String, p: Box, counts: &HashM
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
+    if get(b, "layout") == Some("layers") {
+        if !layers::draw(w, b) {
+            fallback(w, b);
+        }
+        return;
+    }
     let g = chart(&shown(b.get("source")));
     if g.order.is_empty() {
         return fallback(w, b);

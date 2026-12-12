@@ -371,13 +371,20 @@ export type DaySpan = {
 };
 export type Diagram = {
     counts?: Record<string, number> | null;
+    edges?: DiagramEdge[] | null;
     id?: string | null;
+    layout?: DiagramLayout | null;
     nodes?: Nodes | null;
     selected?: string | null;
     show?: Expr | null;
     source: string;
     title?: string | null;
 };
+export type DiagramEdge = {
+    from: string;
+    to: string;
+};
+export type DiagramLayout = "states" | "layers";
 export type Diff = {
     added?: number | null;
     file: string;
@@ -977,14 +984,17 @@ export type NavLink = {
 export type NavPhone = "tabs" | "drawer";
 export type NavVariant = "side" | "bar";
 export type Node = {
+    chips?: string[] | null;
     coat?: string | null;
     id?: string | null;
     label?: string | null;
     limit?: string | null;
+    look?: NodeLook | null;
     state?: Tone | null;
     tap?: Tap | null;
     value?: string | null;
 };
+export type NodeLook = "ghost" | "dim";
 export type Nodes = Node[] | Record<string, Node>;
 export type OldFrame = {
     ops: Op[];

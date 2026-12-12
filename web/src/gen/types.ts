@@ -92,7 +92,11 @@ export type DateField = { checks?: Check[] | null; divider?: boolean | null; doc
 
 export type DaySpan = { end: string; id?: string | null; row?: string | null; start: string };
 
-export type Diagram = { counts?: Record<string, number> | null; id?: string | null; nodes?: Nodes | null; selected?: string | null; show?: Expr | null; source: string; title?: string | null };
+export type Diagram = { counts?: Record<string, number> | null; edges?: DiagramEdge[] | null; id?: string | null; layout?: DiagramLayout | null; nodes?: Nodes | null; selected?: string | null; show?: Expr | null; source: string; title?: string | null };
+
+export type DiagramEdge = { from: string; to: string };
+
+export type DiagramLayout = "states" | "layers";
 
 export type Diff = { added?: number | null; file: string; folded?: boolean | null; from?: string | null; hunks: Hunk[]; id?: string | null; removed?: number | null; show?: Expr | null; status?: DiffStatus | null; summary?: string | null; trimmed?: DiffTrim | null };
 
@@ -282,7 +286,9 @@ export type NavPhone = "tabs" | "drawer";
 
 export type NavVariant = "side" | "bar";
 
-export type Node = { coat?: string | null; id?: string | null; label?: string | null; limit?: string | null; state?: Tone | null; tap?: Tap | null; value?: string | null };
+export type Node = { chips?: string[] | null; coat?: string | null; id?: string | null; label?: string | null; limit?: string | null; look?: NodeLook | null; state?: Tone | null; tap?: Tap | null; value?: string | null };
+
+export type NodeLook = "ghost" | "dim";
 
 export type Nodes = Node[] | Record<string, Node>;
 

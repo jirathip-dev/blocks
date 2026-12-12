@@ -2421,10 +2421,29 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "edges": {
+        "items": {
+          "$ref": "#/$defs/DiagramEdge"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiagramLayout"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "nodes": {
@@ -2467,6 +2486,35 @@ export const defs: Record<string, Shape> = {
       "source"
     ],
     "type": "object"
+  },
+  "DiagramEdge": {
+    "properties": {
+      "from": {
+        "type": "string"
+      },
+      "to": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "from",
+      "to"
+    ],
+    "type": "object"
+  },
+  "DiagramLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "states",
+          "layers"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Diff": {
     "additionalProperties": true,
@@ -6258,6 +6306,15 @@ export const defs: Record<string, Shape> = {
   },
   "Node": {
     "properties": {
+      "chips": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
@@ -6280,6 +6337,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NodeLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "state": {
@@ -6310,6 +6377,20 @@ export const defs: Record<string, Shape> = {
       }
     },
     "type": "object"
+  },
+  "NodeLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "ghost",
+          "dim"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Nodes": {
     "anyOf": [

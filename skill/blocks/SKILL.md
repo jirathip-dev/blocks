@@ -28,7 +28,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`diff`](kinds/diff.md): A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.
 - [`editor`](kinds/editor.md): A text editor and its errors.
 - [`scene`](kinds/scene.md): Lanes at work.
-- [`diagram`](kinds/diagram.md): A diagram from its source, with counts and its nodes.
+- [`diagram`](kinds/diagram.md): A diagram: a state chart from its source, with counts and its nodes; with `layout: layers`, a graph of its nodes and `edges` in layers top to bottom, each cycle's edges marked.
 - [`composer`](kinds/composer.md): A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: "pill"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu. `caret` tints the field's text caret a categorical series colour, as a thread's avatar is; left out, the caret keeps the theme's.
 - [`lines`](kinds/lines.md): Repeating rows of fields with add and remove, running totals and a balance check; `autosave` sends the rows once after the edits settle and shows their save state; `detail` fields fold out under a row behind its chevron, edited into its values.
 - [`hero`](kinds/hero.md): A page's opening: a title, a line, a picture and its actions.

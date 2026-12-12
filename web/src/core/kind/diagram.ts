@@ -1,3 +1,5 @@
+import { layers } from "./layers.ts";
+
 type Blk = Record<string, unknown>;
 type Edge = { from: string; into: string; both: boolean };
 type Pt = [number, number];
@@ -5,10 +7,10 @@ type Box = { x: number; y: number; w: number; h: number; mx: number; my: number 
 type Metrics = { cls: string; widths: [number, number, number]; gap: number; gutter: number; height: number; rowGap: number };
 type Counts = Record<string, number>;
 type Chart = ReturnType<typeof chart>;
-/// One state's box: where it sits, its classes, name and tap, then a timer's value or a count with its note.
-export type Place = { id: string; cls: string; at: Box; name: string; title: string; aria: string; tap: unknown; timer: { value: string } | null; count: { n: string; note: { cls: string; text: string } | null } | null };
-/// A diagram at one size: its box, the start dot, each path with its class, and each state's place.
-export type Plan = { cls: string; width: number; height: number; dot: { cx: number; cy: number } | null; paths: { d: string; cls: string }[]; places: Place[] };
+/// One node's box: where it sits, its classes, name and tap, then a timer's value, a count with its note, or a chip line.
+export type Place = { id: string; cls: string; at: Box; name: string; title: string; aria: string; tap: unknown; timer: { value: string } | null; count: { n: string; note: { cls: string; text: string } | null } | null; chips: string[] };
+/// A diagram at one size: its box, the start dot, a cycle's flag, each path with its class, and each node's place.
+export type Plan = { cls: string; width: number; height: number; dot: { cx: number; cy: number } | null; flag: string | null; paths: { d: string; cls: string }[]; places: Place[] };
 
 const WIDE: Metrics = { cls: "wide", widths: [156, 176, 140], gap: 40, gutter: 18, height: 54, rowGap: 22 };
 const PHONE: Metrics = { cls: "phone", widths: [108, 100, 78], gap: 22, gutter: 12, height: 46, rowGap: 20 };
@@ -107,7 +109,7 @@ function route(f: Box, t: Box, s: number, m: Metrics): Pt[] {
 function place(g: Chart, b: Blk, id: string, at: Box, counts: Counts, was: Counts): Place {
   const n = node(b, id);
   const name = g.names.get(id) ?? id, label = String(n["label"] ?? name), tap = n["tap"];
-  const base = { id, at, title: label, tap };
+  const base = { id, at, title: label, tap, chips: [] };
   if (n["limit"] != null) {
     const value = String(n["value"] ?? "");
     return { ...base, name: label, cls: "dgn timer", aria: `${label} ${value}, opens its setting`, timer: { value }, count: null };
@@ -143,11 +145,13 @@ function plan(g: Chart, b: Blk, m: Metrics, counts: Counts, was: Counts): Plan {
     if (e.both && start && after) paths.push(head(start, after));
   }
   const height = TOP + g.rows * (m.height + m.rowGap) - m.rowGap + 12;
-  return { cls: m.cls, width: left - m.gap + m.gutter, height, dot: first ? { cx: first.mx, cy: 10 } : null, paths, places: g.order.map((id) => place(g, b, id, box(id), counts, was)) };
+  return { cls: m.cls, width: left - m.gap + m.gutter, height, dot: first ? { cx: first.mx, cy: 10 } : null, flag: null, paths, places: g.order.map((id) => place(g, b, id, box(id), counts, was)) };
 }
 
-/// A diagram's wide and phone plans, counts compared with the last ones drawn for its id; none when its source names no state.
+/// A diagram's wide and phone plans, counts compared with the last ones drawn for its id; none when it has no state or node.
 export function diagrams(b: Blk): Plan[] {
+  const want: { layout?: unknown } = b;
+  if (want.layout === "layers") return layers(b);
   const g = chart(String(b["source"] ?? ""));
   if (!g.order.length) return [];
   const counts: Counts = Object.fromEntries(Object.entries(obj(b["counts"])).map(([k, v]) => [k, Number(v)]));

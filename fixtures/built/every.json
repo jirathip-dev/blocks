@@ -3347,6 +3347,79 @@
       "type": "diagram"
     },
     {
+      "edges": [
+        {
+          "from": "w",
+          "to": "l"
+        },
+        {
+          "from": "l",
+          "to": "r"
+        },
+        {
+          "from": "l",
+          "to": "s"
+        },
+        {
+          "from": "r",
+          "to": "g"
+        },
+        {
+          "from": "s",
+          "to": "g"
+        },
+        {
+          "from": "g",
+          "to": "s"
+        }
+      ],
+      "fallback": {
+        "title": "Blocked by"
+      },
+      "id": "deps",
+      "layout": "layers",
+      "nodes": [
+        {
+          "id": "w",
+          "label": "#101 wire",
+          "look": "dim",
+          "state": "done"
+        },
+        {
+          "chips": [
+            "impl"
+          ],
+          "id": "l",
+          "label": "#102 layout",
+          "state": "working"
+        },
+        {
+          "chips": [
+            "review",
+            "2 rounds"
+          ],
+          "id": "r",
+          "label": "#103 web",
+          "state": "needs"
+        },
+        {
+          "id": "s",
+          "label": "#104 swift",
+          "state": "idle"
+        },
+        {
+          "id": "g",
+          "label": "#105 desk",
+          "look": "ghost",
+          "state": "warn"
+        }
+      ],
+      "selected": "l",
+      "source": "",
+      "title": "Blocked by",
+      "type": "diagram"
+    },
+    {
       "action": "say",
       "fallback": {
         "title": "composer"

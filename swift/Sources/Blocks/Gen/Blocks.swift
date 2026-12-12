@@ -922,22 +922,44 @@ public struct DaySpan: Codable, Equatable, Sendable {
 
 public struct Diagram: Codable, Equatable, Sendable {
     public var counts: [String: Double]?
+    public var edges: [DiagramEdge]?
     public var id: String?
+    public var layout: DiagramLayout?
     public var nodes: Nodes?
     public var selected: String?
     public var show: Expr?
     public var source: String
     public var title: String?
 
-    public init(counts: [String: Double]? = nil, id: String? = nil, nodes: Nodes? = nil, selected: String? = nil, show: Expr? = nil, source: String, title: String? = nil) {
+    public init(counts: [String: Double]? = nil, edges: [DiagramEdge]? = nil, id: String? = nil, layout: DiagramLayout? = nil, nodes: Nodes? = nil, selected: String? = nil, show: Expr? = nil, source: String, title: String? = nil) {
         self.counts = counts
+        self.edges = edges
         self.id = id
+        self.layout = layout
         self.nodes = nodes
         self.selected = selected
         self.show = show
         self.source = source
         self.title = title
     }
+}
+
+public struct DiagramEdge: Codable, Equatable, Sendable {
+    public var from: String
+    public var to: String
+
+    public init(from: String, to: String) {
+        self.from = from
+        self.to = to
+    }
+}
+
+public struct DiagramLayout: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let states = Self(rawValue: "states")
+    public static let layers = Self(rawValue: "layers")
+    public static let all: [Self] = [.states, .layers]
 }
 
 public struct Diff: Codable, Equatable, Sendable {
@@ -2525,23 +2547,35 @@ public struct NavVariant: RawRepresentable, Hashable, Codable, Equatable, Sendab
 }
 
 public struct Node: Codable, Equatable, Sendable {
+    public var chips: [String]?
     public var coat: String?
     public var id: String?
     public var label: String?
     public var limit: String?
+    public var look: NodeLook?
     public var state: Tone?
     public var tap: Tap?
     public var value: String?
 
-    public init(coat: String? = nil, id: String? = nil, label: String? = nil, limit: String? = nil, state: Tone? = nil, tap: Tap? = nil, value: String? = nil) {
+    public init(chips: [String]? = nil, coat: String? = nil, id: String? = nil, label: String? = nil, limit: String? = nil, look: NodeLook? = nil, state: Tone? = nil, tap: Tap? = nil, value: String? = nil) {
+        self.chips = chips
         self.coat = coat
         self.id = id
         self.label = label
         self.limit = limit
+        self.look = look
         self.state = state
         self.tap = tap
         self.value = value
     }
+}
+
+public struct NodeLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let ghost = Self(rawValue: "ghost")
+    public static let dim = Self(rawValue: "dim")
+    public static let all: [Self] = [.ghost, .dim]
 }
 
 public enum Nodes: Codable, Equatable, Sendable {

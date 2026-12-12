@@ -2511,7 +2511,7 @@
     },
     "Diagram": {
       "additionalProperties": true,
-      "description": "A diagram from its source, with counts and its nodes.",
+      "description": "A diagram: a state chart from its source, with counts and its nodes; with `layout: layers`, a graph of its nodes and `edges` in layers top to bottom, each cycle's edges marked.",
       "properties": {
         "counts": {
           "additionalProperties": {
@@ -2522,10 +2522,29 @@
             "null"
           ]
         },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/DiagramEdge"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "id": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiagramLayout"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "nodes": {
@@ -2568,6 +2587,36 @@
         "source"
       ],
       "type": "object"
+    },
+    "DiagramEdge": {
+      "description": "A link of a layered diagram: `from` is drawn a layer above `to`, the node it blocks.",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "DiagramLayout": {
+      "anyOf": [
+        {
+          "enum": [
+            "states",
+            "layers"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Diff": {
       "additionalProperties": true,
@@ -6696,6 +6745,15 @@
     "Node": {
       "description": "A node of a diagram.",
       "properties": {
+        "chips": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "coat": {
           "type": [
             "string",
@@ -6718,6 +6776,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeLook"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "state": {
@@ -6748,6 +6816,20 @@
         }
       },
       "type": "object"
+    },
+    "NodeLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "ghost",
+            "dim"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Nodes": {
       "anyOf": [

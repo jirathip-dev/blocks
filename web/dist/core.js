@@ -3561,10 +3561,29 @@ var defs = {
           "null"
         ]
       },
+      "edges": {
+        "items": {
+          "$ref": "#/$defs/DiagramEdge"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiagramLayout"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "nodes": {
@@ -3607,6 +3626,35 @@ var defs = {
       "source"
     ],
     "type": "object"
+  },
+  "DiagramEdge": {
+    "properties": {
+      "from": {
+        "type": "string"
+      },
+      "to": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "from",
+      "to"
+    ],
+    "type": "object"
+  },
+  "DiagramLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "states",
+          "layers"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Diff": {
     "additionalProperties": true,
@@ -7398,6 +7446,15 @@ var defs = {
   },
   "Node": {
     "properties": {
+      "chips": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
@@ -7420,6 +7477,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NodeLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "state": {
@@ -7450,6 +7517,20 @@ var defs = {
       }
     },
     "type": "object"
+  },
+  "NodeLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "ghost",
+          "dim"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Nodes": {
     "anyOf": [

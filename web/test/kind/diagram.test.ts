@@ -1,6 +1,6 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
 import { test } from "node:test";
-import { ctx, part, render } from "../kit.ts";
+import { all, ctx, part, render } from "../kit.ts";
 
 const flow = (counts) => ({
   type: "diagram",
@@ -89,4 +89,59 @@ test("a diagram whose source has no state draws its fallback", () => {
   const e = render({ type: "diagram", id: "x", source: "graph TD; a-->b", fallback: { title: "Flow" } }, ctx());
   ok(e.hasAttribute("data-fallback"));
   strictEqual(part(e, "b-row__title")?.textContent, "Flow");
+});
+
+const graph = (nodes, edges, more = {}) => ({ type: "diagram", id: "deps", source: "", layout: "layers", nodes, edges, ...more });
+const at = (n) => n.style.cssText.match(/left:([\d.]+)px;top:([\d.]+)px/).slice(1).map(Number);
+
+test("a layered diagram puts each blocker a layer above what it blocks, by the longest path, with no dot and no count", () => {
+  const nodes = [{ id: "a", label: "A", state: "done" }, { id: "b", label: "B" }, { id: "c", label: "C", state: "working", chips: ["impl", "2 rounds"] }];
+  const e = render(graph(nodes, [{ from: "a", to: "b" }, { from: "b", to: "c" }, { from: "a", to: "c" }, { from: "a", to: "nope" }]), ctx());
+  ok(!e.hasAttribute("data-fallback"));
+  const [wide, phone] = maps(e);
+  deepStrictEqual([wide.className, phone.className], ["dgm wide layers", "dgm phone layers"]);
+  const n = boxes(wide);
+  deepStrictEqual([at(n.A)[1], at(n.B)[1], at(n.C)[1]], [28, 122, 216]);
+  strictEqual(n.C.className, "dgn working");
+  strictEqual(n.C.textContent, "Cimpl2 rounds");
+  strictEqual(n.C.getAttribute("aria-label"), "C, impl, 2 rounds");
+  const svg = wide.children[0];
+  deepStrictEqual(svg.children.map((x) => x.tagName), ["PATH", "PATH", "PATH", "PATH", "PATH", "PATH"]);
+  ok(!e.children.some((x) => x.classList.contains("dgf")));
+  ok(!all(e).some((x) => x.classList.contains("dgc")));
+});
+
+test("a layered diagram orders each layer to cut crossings", () => {
+  const nodes = ["a", "b", "c", "d"].map((id) => ({ id, label: id }));
+  const n = boxes(maps(render(graph(nodes, [{ from: "a", to: "d" }, { from: "b", to: "c" }]), ctx()))[0]);
+  ok(at(n.a)[0] < at(n.b)[0]);
+  ok(at(n.d)[0] < at(n.c)[0], `${at(n.d)} ${at(n.c)}`);
+});
+
+test("a layered diagram draws a cycle's edges in the bad tone with a flag, a ghost and a dim node, and taps a node", () => {
+  const taps = [];
+  const nodes = [
+    { id: "a", label: "A", look: "dim" },
+    { id: "b", label: "B", tap: { open: "b" } },
+    { id: "c", label: "C", look: "ghost" },
+  ];
+  const e = render(graph(nodes, [{ from: "a", to: "b" }, { from: "b", to: "c" }, { from: "c", to: "b" }], { selected: "b" }), ctx({ tap: (t) => taps.push(t) }));
+  strictEqual(e.children[0].className, "dgf");
+  strictEqual(e.children[0].textContent, "Cycle");
+  const [wide] = maps(e);
+  const n = boxes(wide);
+  deepStrictEqual([n.A.className, n.B.className, n.C.className], ["dgn idle dim", "dgn idle cyc picked tap", "dgn idle ghost cyc"]);
+  deepStrictEqual([n.A.getAttribute("aria-label"), n.C.getAttribute("aria-label")], ["A, done", "C, outside the filter, in a cycle"]);
+  deepStrictEqual([at(n.B)[1], at(n.C)[1]], [122, 216]);
+  const cls = wide.children[0].children.map((p) => p.getAttribute("class"));
+  deepStrictEqual(cls, ["dge", "dgh", "dge bad", "dgh bad", "dge bad", "dgh bad"]);
+  n.B.onclick();
+  deepStrictEqual(taps, [{ open: "b" }]);
+});
+
+test("a layered diagram is as wide as its widest layer, and one with no node draws its fallback", () => {
+  const nodes = ["r", "a", "b", "c", "d"].map((id) => ({ id, label: id }));
+  const [, phone] = maps(render(graph(nodes, ["a", "b", "c", "d"].map((to) => ({ from: "r", to }))), ctx()));
+  strictEqual(phone.style.cssText.split(";")[0], "width:460px");
+  ok(render(graph([], [], { fallback: { title: "Graph" } }), ctx()).hasAttribute("data-fallback"));
 });

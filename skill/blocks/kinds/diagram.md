@@ -1,6 +1,6 @@
 # `diagram`
 
-A diagram from its source, with counts and its nodes.
+A diagram: a state chart from its source, with counts and its nodes; with `layout: layers`, a graph of its nodes and `edges` in layers top to bottom, each cycle's edges marked.
 
 The Rust type `Diagram`; in TS, `diagram(fields: Diagram)` from `web/src/gen/builders.ts`.
 
@@ -9,7 +9,9 @@ The Rust type `Diagram`; in TS, `diagram(fields: Diagram)` from `web/src/gen/bui
 | field | type | |
 |---|---|---|
 | `counts` | `Record<string, number>` | optional |
+| `edges` | `DiagramEdge[]` | optional |
 | `id` | `string` | optional |
+| `layout` | `DiagramLayout` | optional |
 | `nodes` | `Nodes` | optional |
 | `selected` | `string` | optional |
 | `show` | `Expr` | optional |
