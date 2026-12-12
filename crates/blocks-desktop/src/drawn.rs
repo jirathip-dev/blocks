@@ -65,6 +65,16 @@ impl Rec {
         self.did.push(d);
     }
 
+    pub(crate) fn mark(&self) -> usize {
+        self.did.len()
+    }
+
+    pub(crate) fn took(&mut self, mark: usize) -> bool {
+        let new = self.did.len() > mark;
+        self.did.truncate(mark);
+        new
+    }
+
     pub(crate) fn tap(&mut self, key: &str, r: Rect, live: bool) {
         self.spot(key, r, live).tap.get_or_insert(spot(r));
     }

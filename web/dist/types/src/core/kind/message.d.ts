@@ -1,4 +1,10 @@
+import type { Reaction, SeriesColour } from "../../gen/types.ts";
 export declare const glyph: (state: string) => string;
 export declare const roleWord: (role: string) => string;
 export declare const ext: (name: string) => [string, string];
 export declare const initial: (name: string) => string;
+export declare const hue: (name: string, color?: SeriesColour | null) => number;
+export declare function counted(n: number): string;
+export declare const reactionName: (r: Reaction) => string;
+export declare const shownReactions: (rs: Reaction[] | null | undefined) => Reaction[];
+export declare function reacted(rs: Reaction[], emoji: string, on: boolean): Reaction[];

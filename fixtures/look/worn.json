@@ -79,7 +79,10 @@
     "media": [
       "button"
     ],
-    "message": [],
+    "message": [
+      "button",
+      "surface"
+    ],
     "modal": [
       "button"
     ],
@@ -142,6 +145,9 @@
     "text": [],
     "timeline": [],
     "toast": [
+      "button"
+    ],
+    "tokens": [
       "button"
     ],
     "tool": [],

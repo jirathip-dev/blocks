@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-use blocks::Built;
+use blocks::{Built, Fault};
 use serde_json::{json, Value};
 
 mod choice;
@@ -316,5 +316,35 @@ fn a_column_counts_only_in_a_columns_section_and_a_stretch_needs_an_id_and_a_wid
             {"fault": "shape", "kind": "section", "why": "stretch is set on a section with no column width to start from"},
             {"fault": "shape", "kind": "section", "why": "a column from 900 px up to 280 px"},
         ])
+    );
+}
+
+#[test]
+fn a_message_with_one_emoji_twice_and_a_token_bar_with_one_id_twice_or_a_non_row_are_shape_faults() {
+    let faults = |b: Value| Built::new(json!({"type": "screen", "id": "s", "blocks": [b]})).check(&[]);
+    let shape = |kind: &str, why: &str| {
+        vec![Fault::Shape {
+            kind: kind.into(),
+            why: why.into(),
+        }]
+    };
+    let chip = |emoji: &str| json!({"emoji": emoji, "count": 1});
+    let message = |reactions: Value| json!({"type": "message", "id": "m", "role": "agent", "name": "Mira", "reactions": reactions});
+    assert_eq!(faults(message(json!([chip("👍"), chip("🎉")]))), vec![]);
+    assert_eq!(
+        faults(message(json!([chip("👍"), chip("👍")]))),
+        shape("message", "two reactions with the emoji 👍")
+    );
+    let token = |id: &str| json!({"id": id, "name": id});
+    let bar = |tokens: Value, rows: Value| json!({"type": "tokens", "id": "to", "label": "To:", "action": "to", "tokens": tokens, "rows": rows});
+    assert_eq!(faults(bar(json!([token("a"), token("b")]), json!([row("k")]))), vec![]);
+    assert_eq!(
+        faults(bar(json!([token("a"), token("a")]), json!([]))),
+        shape("tokens", "two tokens with the id a")
+    );
+    let text = json!({"type": "text", "id": "t", "markdown": "x"});
+    assert_eq!(
+        faults(bar(json!([]), json!([text]))),
+        shape("tokens", "a block other than a `row` in `rows`")
     );
 }

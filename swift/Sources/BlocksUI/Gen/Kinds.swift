@@ -34,10 +34,12 @@ extension Block {
         case .lines(let b): Source(action: b.action)
         case .chart(let b): Source(tap: b.tap)
         case .import(let b): Source(action: b.action)
+        case .message(let b): Source(tap: b.tap)
         case .boxplot(let b): Source(tap: b.tap)
         case .heat(let b): Source(tap: b.tap)
         case .glance(let b): Source(tap: b.tap)
         case .keyrow(let b): Source(action: b.action)
+        case .tokens(let b): Source(action: b.action)
         default: Source()
         }
     }
@@ -83,6 +85,7 @@ extension Block {
         case .gauge(let b): [b.title]
         case .terminal(let b): [b.title]
         case .face(let b): [b.name]
+        case .tokens(let b): [b.label, b.placeholder]
         default: []
         }
     }
@@ -138,6 +141,7 @@ internal struct KindView: View {
         case .text(let block): TextBlock(block: block)
         case .timeline(let block): TimelineBlock(block: block)
         case .toast(let block): ToastBlock(block: block)
+        case .tokens(let block): TokensBlock(block: block)
         case .tool(let block): ToolBlock(block: block)
         case .appBlock(let block): AppBlockView(block: block)
         #if !os(watchOS)

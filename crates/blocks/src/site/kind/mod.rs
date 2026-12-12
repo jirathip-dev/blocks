@@ -26,12 +26,17 @@ pub(crate) fn kids(w: &mut W<'_>, bs: &[Value]) {
 }
 
 fn kids_of(w: &mut W<'_>, bs: &[Value], listed: bool) {
+    let said = |a: Option<&Value>, b: &Value| {
+        let same = |k: &str| a.and_then(|a| get(a, k)) == get(b, k);
+        get(b, "type") == Some("message") && same("type") && same("role") && same("name")
+    };
+    let all: Vec<&Value> = bs.iter().filter(|b| b.is_object()).collect();
     let mut was: Option<&Value> = None;
-    for b in bs.iter().filter(|b| b.is_object()) {
+    for (i, b) in all.iter().enumerate() {
         w.listed = listed;
-        let same = |k: &str| was.and_then(|a| get(a, k)) == get(b, k);
-        if get(b, "type") == Some("message") && same("type") && same("role") && same("name") {
-            message::said(w, b, true);
+        if get(b, "type") == Some("message") {
+            let next = all.get(i + 1).copied();
+            message::said(w, b, said(was, b), !next.is_some_and(|n| said(Some(b), n)));
         } else {
             block(w, b);
         }

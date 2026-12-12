@@ -1,10 +1,12 @@
-import { createElement, useContext, useEffect, useState } from "react";
+import { createElement, useContext, useEffect, useRef, useState } from "react";
 import { clock, secs } from "../../../src/core/clock.ts";
-import { type Activity, type Attachment, ext, faceName, initial, linkable, type Message, roleWord } from "../../../src/core/index.ts";
+import { type Activity, type Attachment, counted, ext, faceName, hue, initial, linkable, type Message, type Reaction, reacted, reactionName, roleWord, shownReactions } from "../../../src/core/index.ts";
+import { held, picker } from "../../../src/picker.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { out, sends, urlOf, type V } from "../draw.ts";
+import { btn, out, sends, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { menu } from "../menu.ts";
 
 const image = (f: Attachment) => f.src != null && linkable(f.src);
 
@@ -22,30 +24,126 @@ function Doing({ name, a }: { name: string; a: Activity }) {
   const s = secs(a.since);
   return h(
     "p",
-    "mact",
-    { role: "status", "aria-live": "polite", "aria-atomic": "true" },
+    a.shimmer ? "mact msh" : "mact",
+    { role: "status", "aria-live": "polite", "aria-atomic": "true", title: a.shimmer ? a.phrase : undefined },
     h("span", "b-sr", null, said === a.phrase ? `${name}: ${a.phrase}` : ""),
-    h("span", "maw", null, h("span", "map", { title: a.phrase, "aria-hidden": "true" }, a.phrase)),
-    h("span", "mat", { "aria-hidden": "true" }, s >= 10 ? `· ${clock(s)}` : ""),
+    h("span", "maw", null, h("span", "map", { title: a.phrase, "aria-hidden": "true" }, a.phrase), a.shimmer ? h("span", "msw", { "aria-hidden": "true", "data-p": a.phrase }) : null),
+    h("span", "mat", { "aria-hidden": "true" }, s >= 10 && !a.shimmer ? `· ${clock(s)}` : ""),
   );
 }
 
-export function message({ b, hooks }: V<Message>) {
+const SMILEY = ["M14.5 3.3A9 9 0 1 0 20.7 9.5", "M8.5 14.5a4.5 4.5 0 0 0 7 0", "M9 9.5h.01", "M15 9.5h.01", "M19 2v6", "M16 5h6"];
+
+const seen = new Map<string, Map<string, number>>();
+
+function Divider({ b, hooks }: V<Message>) {
   const cx = useContext(Cx);
-  const file = (f: Attachment, n: number) => {
-    const url = urlOf(f.tap);
-    const [x, rest] = ext(f.name);
-    const shown = image(f) ? [h("img", "", { key: "i", src: f.src, alt: f.name, loading: "lazy" })] : [h("span", "mfx", { key: "x" }, x), h("span", "mfn", { key: "n" }, rest)];
-    const attrs = { key: n, title: f.name, "aria-label": f.name };
-    const cls = image(f) ? "" : "mff";
-    if (url) return h("a", cls, { ...attrs, ...out(url) }, ...shown);
-    return h("button", cls, { ...attrs, type: "button", "data-action": sends(f.tap), onClick: () => cx.tap(f.tap) }, ...shown);
-  };
-  const face =
-    b.role === "system" ? null : b.avatar != null && linkable(b.avatar) ? h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true" }) : h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName(null, b.name) }, initial(b.name));
-  const files = b.files ?? [];
+  const ref = useRef<HTMLElement>(null);
+  const tap = b.tap;
+  const url = urlOf(tap);
+  useEffect(() => {
+    const m = ref.current;
+    const more = m?.querySelector<HTMLElement>(":scope > .dvm");
+    const pop = more?.nextElementSibling;
+    if (m && more && pop instanceof HTMLElement) held(m, () => pop.showPopover({ source: more }));
+  }, []);
+  const line = (k: string) => h("span", "dvl", { key: k, "aria-hidden": "true" });
+  const mid = tap ? btn(`${b.name} ›`, "dvt tap", url, sends(tap), { "aria-label": b.name, onClick: url ? undefined : () => cx.tap(tap) }) : h("span", "dvt", null, b.name);
+  return h(
+    "article",
+    "msg dv",
+    { ...hooks, ref },
+    line("a"),
+    mid,
+    line("b"),
+    menu("menu", "⋯", b.menu ?? [], "dvm", { block: b.id, said: `More: ${b.name}`, bare: true }),
+    b.blocks?.length ? h("div", "mb", null, ...kids(b.blocks)) : null,
+  );
+}
+
+function file(f: Attachment, n: number, tap: (f: Attachment) => void) {
+  const url = urlOf(f.tap);
+  const [x, rest] = ext(f.name);
+  const shown = image(f) ? [h("img", "", { key: "i", src: f.src, alt: f.name, loading: "lazy" })] : [h("span", "mfx", { key: "x" }, x), h("span", "mfn", { key: "n" }, rest)];
+  const attrs = { key: n, title: f.name, "aria-label": f.name };
+  const cls = image(f) ? "" : "mff";
+  if (url) return h("a", cls, { ...attrs, ...out(url) }, ...shown);
+  return h("button", cls, { ...attrs, type: "button", "data-action": sends(f.tap), onClick: () => tap(f) }, ...shown);
+}
+
+function box(files: Attachment[], tap: (f: Attachment) => void) {
+  if (!files.length) return null;
   const images = files.filter(image);
-  const box = files.length ? h("div", "mf b-message__files", null, images.length ? h("div", "mfi", null, ...images.map(file)) : null, ...files.filter((f) => !image(f)).map(file)) : null;
-  const head = h("div", "mh", null, h("span", "mn b-message__name", null, b.name), h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
-  return h("article", "msg", hooks, face, head, h("div", "mb", null, ...kids(b.blocks), box, b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null));
+  const one = (f: Attachment, n: number) => file(f, n, tap);
+  return h("div", "mf b-message__files", null, images.length ? h("div", "mfi", null, ...images.map(one)) : null, ...files.filter((f) => !image(f)).map(one));
+}
+
+function face(b: Message) {
+  const group = b.look === "group";
+  if (b.role === "system" || (group && b.role === "owner")) return null;
+  if (group) return h("span", "gav", { "aria-hidden": "true" }, initial(b.name));
+  if (b.avatar != null && linkable(b.avatar)) return h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true" });
+  return h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName(null, b.name) }, initial(b.name));
+}
+
+function head(b: Message) {
+  const group = b.look === "group";
+  if (b.activity?.shimmer || (group && b.role === "owner")) return null;
+  return h("div", "mh", null, h("span", "mn b-message__name", null, b.name), group ? null : h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
+}
+
+function chip(r: Reaction, was: Map<string, number> | undefined, live: boolean, send: (emoji: string, on: boolean) => void) {
+  const before = was?.get(r.emoji);
+  const moved = was == null ? "" : before == null ? " pop" : r.count > before ? " up" : "";
+  const pill = h("span", "rxpill", null, r.mine ? h("span", "rxm", { "aria-hidden": "true" }, "✓") : null, h("span", "rxe", null, r.emoji), h("span", "rxn", null, counted(r.count)));
+  const k = { key: r.emoji, "aria-label": reactionName(r) };
+  return live ? h("button", `rxc${r.mine ? " mine" : ""}${moved}`, { ...k, type: "button", "aria-pressed": String(!!r.mine), onClick: () => send(r.emoji, !r.mine) }, pill) : h("span", `rxc${r.mine ? " mine" : ""}`, { ...k, role: "img" }, pill);
+}
+
+const smiley = () => h("svg", "rxi", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...SMILEY.map((d) => h("path", "", { key: d, d })));
+
+function Said({ b, hooks }: V<Message>) {
+  const cx = useContext(Cx);
+  const key = `${cx.screen}:${String(b.id)}`;
+  const ref = useRef<HTMLElement>(null);
+  const add = useRef<HTMLButtonElement>(null);
+  const [list, setList] = useState<Reaction[]>(() => shownReactions(b.reactions));
+  useEffect(() => setList(shownReactions(b.reactions)), [b.reactions]);
+  const was = seen.get(key);
+  useEffect(() => void seen.set(key, new Map(list.map((r) => [r.emoji, r.count]))), [key, list]);
+  const action = b.react ?? null;
+  const send = (emoji: string, on: boolean) => {
+    if (!action) return;
+    const before = list;
+    setList(reacted(list, emoji, on));
+    void cx.act({ action, block: b.id, values: { emoji, on } }).then((ok) => ok || setList(before));
+  };
+  const opener = () => {
+    const m = ref.current;
+    return (add.current?.isConnected && list.length ? add.current : m?.querySelector<HTMLElement>(":scope > .mmo")) ?? m;
+  };
+  const open = (o: HTMLElement | null | undefined) => {
+    const m = ref.current;
+    if (m && o) picker(m, o, { mine: (e) => list.some((r) => r.emoji === e && !!r.mine), pick: (e) => send(e, true) });
+  };
+  const openRef = useRef(open);
+  openRef.current = open;
+  useEffect(() => {
+    const body = ref.current?.querySelector<HTMLElement>(":scope > .mb");
+    if (body && action) held(body, () => openRef.current(opener()));
+  }, []);
+  const group = b.look === "group";
+  const shimmer = !!b.activity?.shimmer;
+  const cls = ["msg", group ? "grp" : "", shimmer ? "shimmer" : ""].filter(Boolean).join(" ");
+  const style = group ? { "--who": `var(--cat-${hue(b.name, b.color)})` } : undefined;
+  const live = action != null;
+  const plus = live ? h("button", "rxc rxa", { key: "add", ref: add, type: "button", "aria-label": "Add reaction", "aria-haspopup": "dialog", "aria-expanded": "false", onClick: () => open(add.current) }, h("span", "rxpill", null, smiley())) : null;
+  const rx = b.role !== "system" && (b.reactions || b.react) ? h("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list.length ? undefined : true }, ...list.map((r) => chip(r, was, live, send)), list.length ? plus : null) : null;
+  const more = b.role === "system" ? null : menu("menu", "⋯", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction…", go: () => open(opener()) } : undefined });
+  const merged = { ...hooks, ref, style, className: [hooks.className, cls].filter(Boolean).join(" ") };
+  return h("article", "", merged, face(b), head(b), h("div", "mb", null, ...kids(b.blocks), box(b.files ?? [], (f) => cx.tap(f.tap)), b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null), rx, more);
+}
+
+export function message({ b, hooks }: V<Message>) {
+  return b.role === "system" && !b.activity ? createElement(Divider, { b, hooks }) : createElement(Said, { b, hooks });
 }

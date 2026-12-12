@@ -47,6 +47,7 @@ kinds! {
     terminal { Terminal(Terminal) = "terminal" }
     face { Face(Face) = "face" }
     keyrow { Keyrow(Keyrow) = "keyrow" }
+    tokens { Tokens(Tokens) = "tokens" }
 }
 
 olds! {
@@ -59,4 +60,4 @@ olds! {
     steps { Steps = "steps" . "bars" => "a `section` of rows, each with its `bar`", 4 }
 }
 
-fit! { Screen, Modal, List, Row, Card, Form, Secret, Run, Button, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Message, Tool, Heat, Glance, Face, Keyrow }
+fit! { Screen, Modal, List, Row, Card, Form, Secret, Run, Button, Stat, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Tool, Heat, Glance, Face, Keyrow }

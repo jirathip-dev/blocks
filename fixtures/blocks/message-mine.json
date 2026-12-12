@@ -1,0 +1,24 @@
+{
+  "type": "message",
+  "id": "mine",
+  "role": "owner",
+  "name": "Me",
+  "time": "09:12",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "mine-t",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Checking 390 now."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "look": "group"
+}

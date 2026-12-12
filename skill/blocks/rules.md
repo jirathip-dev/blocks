@@ -24,7 +24,7 @@ Guard version 15. A new error fails `blocks check`; a warning never fails.
 | `lint/depth` | error | 1 | blocks nested deeper than 6 | Flatten it: open the inner part as a sheet or a screen of its own with `tap.open`. |
 | `lint/destructive-unconfirmed` | error | 1 | a destructive button or act sends an action with no confirm | Add a `confirm` whose title names what is lost. |
 | `render/dropped` | warn | 2 | an island sent an event its `events` does not name | Name the event in the island's `events`, or stop sending it. |
-| `lint/empty-state` | error | 1 | a list with no rows, a section with no blocks or a message with no blocks and no files, and no visible text, prose, hero or card beside it | Add a `text` beside it that says what will appear here. |
+| `lint/empty-state` | error | 1 | a list with no rows, a section with no blocks or a message with no blocks, no files and no activity that is no system divider, and no visible text, prose, hero or card beside it | Add a `text` beside it that says what will appear here. |
 | `explore/error-screen` | error | 1 | an answer is an error, its ops do not apply, or the screen they give has a fault | Answer with ops that apply to the screen as it is; `Built::check` the result. |
 | `lint/fault` | error | 1 | Built::check returns a fault | Build the block with its typed constructor; `Built::check` must return nothing. |
 | `css/fixed-width` | error | 2 | a `width` or `min-width` over 390 px | Use `max-width`, or a width in `%`. |
@@ -36,7 +36,7 @@ Guard version 15. A new error fails `blocks check`; a warning never fails.
 | `lint/icon-unknown` | warn | 15 | a nav link's `icon` written as a name the built-in line icons lack, drawn as its text instead | Write a built-in icon name, as the finding lists, or a one-character glyph. |
 | `lint/island-unsized` | warn | 1 | an island with no size | Reserve its box with `size`, so the page does not jump when it loads. |
 | `lint/label-empty` | error | 1 | a blank button, act, chip, option or field label, row title, or message, tool or attachment name | Give it a label of one to three words. |
-| `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
+| `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, a system message's divider label over 80, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
 | `lint/label-twice` | error | 1 | two buttons or acts in one group with one label and different actions | Rename one so that each says what it does. |
 | `lint/level-blocks` | warn | 1 | more than 12 blocks in one level, rows not counted | Group them into sections, or split the screen. |
 | `lint/menu-nested` | error | 9 | a menu entry with a menu of its own | List its entries in the one menu, or open a sheet with `tap.sheet`. |

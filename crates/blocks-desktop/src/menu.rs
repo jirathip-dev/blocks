@@ -15,6 +15,7 @@ use crate::text::shown;
 
 pub(crate) const MORE: &str = "…";
 const GAP: f32 = 4.0;
+const PANE: f32 = 340.0;
 const TALL: f32 = 0.6;
 const ITEM_H: f32 = 28.0;
 const CHECK_W: f32 = 18.0;
@@ -66,9 +67,9 @@ fn icon_label_button<'a>(ui: &Ui, cx: &Cx<'_>, a: &'a Act) -> Button<'a> {
     }
 }
 
-fn more(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], show: bool) {
+fn more<'a>(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &'a [Act], show: bool) -> Option<&'a Act> {
     if list.is_empty() {
-        return;
+        return None;
     }
     let said = format!("{} {title}", cx.art.word("more").unwrap_or("More"));
     let ink = if show {
@@ -80,39 +81,54 @@ fn more(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], show: bool) {
     let b = Button::new(bidi::text(ui, text))
         .frame(false)
         .min_size(vec2(14.0, 16.0));
-    acts(ui, cx, "menu", b, Some(&said), list);
+    acts_at(ui, cx, "menu", b, Some(&said), list, &BELOW).1
 }
 
 pub(crate) fn beside(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], add: impl FnOnce(&mut Ui, &mut Cx<'_>)) {
+    if let Some(a) = beside_picked(ui, cx, title, list, add) {
+        act::run(ui, cx, a);
+    }
+}
+
+pub(crate) fn beside_picked<'a>(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    title: &str,
+    list: &'a [Act],
+    add: impl FnOnce(&mut Ui, &mut Cx<'_>),
+) -> Option<&'a Act> {
     if list.is_empty() {
-        return add(ui, cx);
+        add(ui, cx);
+        return None;
     }
     let id = ui.scope_id().with("row-hover");
     let was_hovered: bool = ui.data(|d| d.get_temp(id)).unwrap_or(false);
     let inner = ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
         let prev_gap = ui.spacing().item_spacing.x;
         ui.spacing_mut().item_spacing.x = 2.0;
-        more(ui, cx, title, list, was_hovered);
+        let picked = more(ui, cx, title, list, was_hovered);
         ui.spacing_mut().item_spacing.x = prev_gap;
-        ui.with_layout(Layout::top_down(Align::Min), |ui| add(ui, cx)).response
+        let r = ui.with_layout(Layout::top_down(Align::Min), |ui| add(ui, cx)).response;
+        (r, picked)
     });
+    let (content, mut picked) = inner.inner;
     let hovered = ui.rect_contains_pointer(inner.response.rect);
     if hovered != was_hovered {
         ui.data_mut(|d| d.insert_temp(id, hovered));
         ui.ctx().request_repaint();
     }
-    let mut picked: Option<&Act> = None;
-    inner.inner.context_menu(|ui| {
-        picked = list_entries(ui, cx, "ctx", list);
+    content.context_menu(|ui| {
+        picked = list_entries(ui, cx, "ctx", list).or(picked);
     });
-    if let Some(a) = picked {
-        act::run(ui, cx, a);
-    }
+    picked
 }
 
 pub(crate) fn acts(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said: Option<&str>, list: &[Act]) {
-    if !list.is_empty() {
-        acts_at(ui, cx, name, b, said, list, &BELOW);
+    if list.is_empty() {
+        return;
+    }
+    if let Some(a) = acts_at(ui, cx, name, b, said, list, &BELOW).1 {
+        act::run(ui, cx, a);
     }
 }
 
@@ -125,7 +141,10 @@ pub(crate) fn grows(
     list: &[Act],
     took: f32,
 ) -> (Response, f32) {
-    let r = acts_at(ui, cx, name, b, None, list, &ABOVE);
+    let (r, picked) = acts_at(ui, cx, name, b, None, list, &ABOVE);
+    if let Some(a) = picked {
+        act::run(ui, cx, a);
+    }
     let pop = Popup::default_response_id(&r);
     let open = Popup::is_id_open(ui.ctx(), pop);
     ui.ctx()
@@ -139,15 +158,15 @@ pub(crate) fn grows(
     (r, k)
 }
 
-fn acts_at(
+fn acts_at<'a>(
     ui: &mut Ui,
     cx: &mut Cx<'_>,
     name: &str,
     b: Button<'_>,
     said: Option<&str>,
-    list: &[Act],
+    list: &'a [Act],
     at: &[RectAlign],
-) -> Response {
+) -> (Response, Option<&'a Act>) {
     for a in list.iter().filter_map(act::sends) {
         cx.rec.action(a);
     }
@@ -156,10 +175,7 @@ fn acts_at(
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(s));
     }
     let picked = popup(ui, cx, &r, at, |ui, cx| list_entries(ui, cx, name, list));
-    if let Some(a) = picked.flatten() {
-        act::run(ui, cx, a);
-    }
-    r
+    (r, picked.flatten())
 }
 
 pub(crate) fn options<'a>(
@@ -307,6 +323,29 @@ fn list_entries<'a>(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, list: &'a [Act]) -
         }
     }
     picked
+}
+
+pub(crate) fn pane<R>(
+    ui: &Ui,
+    cx: &Cx<'_>,
+    r: &Response,
+    open: bool,
+    name: &str,
+    add: impl FnOnce(&mut Ui) -> R,
+) -> Option<R> {
+    let wide = (ui.ctx().content_rect().width() - 2.0 * cx.look.margin()).clamp(0.0, PANE);
+    Popup::from_response(r)
+        .open_memory(open.then_some(SetOpenCommand::Bool(true)))
+        .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
+        .align(RectAlign::BOTTOM_START)
+        .align_alternatives(&ABOVE)
+        .gap(GAP)
+        .accessible_name(name)
+        .show(|ui| {
+            ui.set_width(wide);
+            add(ui)
+        })
+        .map(|r| r.inner)
 }
 
 pub(crate) fn peek(p: &Popover, text: &str, r: &Response, ui: &Ui, cx: &Cx<'_>) {

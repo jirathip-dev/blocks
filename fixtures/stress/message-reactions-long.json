@@ -1,0 +1,51 @@
+{
+  "blocks": [
+    {
+      "id": "reactions-t",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    }
+  ],
+  "color": 7,
+  "id": "reactions",
+  "look": "group",
+  "menu": [
+    {
+      "action": "reply",
+      "label": "Reply"
+    },
+    {
+      "action": "copy",
+      "label": "Copy"
+    }
+  ],
+  "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "react": "react",
+  "reactions": [
+    {
+      "count": 3,
+      "emoji": "👍",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉"
+    },
+    {
+      "count": 1,
+      "emoji": "👀"
+    }
+  ],
+  "role": "agent",
+  "time": "09:12",
+  "type": "message"
+}

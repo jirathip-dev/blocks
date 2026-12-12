@@ -1,0 +1,25 @@
+{
+  "type": "message",
+  "id": "group",
+  "role": "agent",
+  "name": "Mira",
+  "time": "09:12",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "group-t",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Morning! Clean tokens are up on staging."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "look": "group",
+  "color": 7
+}

@@ -1,11 +1,11 @@
 use std::time::Duration;
 
-use blocks::{Activity, Attachment, Message, Role};
+use blocks::{Activity, Attachment, Message, MessageLook, Role};
 use egui::accesskit;
 use egui::emath::{Numeric, TSTransform};
 use egui::{
-    vec2, Align, Align2, Button, CornerRadius, Frame, Label, Layout, Margin, RichText, Sense, Stroke, TextStyle,
-    TextWrapMode, Ui,
+    pos2, vec2, Align, Align2, Button, Color32, CornerRadius, Frame, Label, Layout, Margin, Rect, RichText, Sense,
+    Stroke, TextStyle, TextWrapMode, Ui, UiBuilder,
 };
 
 use crate::act;
@@ -14,6 +14,12 @@ use crate::cx::{Cx, Draw, Lit};
 use crate::look::{FACE, TAP};
 use crate::picture::{Crop, Fit, Frame as PictureFrame, Have, Size};
 use crate::text::{clock, unix};
+
+mod emoji;
+mod line;
+mod react;
+
+use line::{LEAD, PAD, SMALL_FACE};
 
 const ENTER: f64 = 0.16;
 const RISE: f32 = 8.0;
@@ -98,6 +104,11 @@ fn arrived(b: &Message, ui: &Ui, cx: &Cx<'_>) -> f32 {
 
 fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.role == Role::System {
+        match &b.activity {
+            Some(a) if a.shimmer == Some(true) => return line::shimmer(b, a, ui, cx),
+            None => return line::divider(b, ui, cx),
+            Some(_) => {}
+        }
         ui.separator();
         ui.visuals_mut().override_text_color = Some(cx.look.mute(ui));
         ui.vertical(|ui| {
@@ -110,10 +121,29 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
         ui.separator();
         return;
     }
-    if b.role == Role::Owner {
-        draw_owner(b, ui, cx);
+    let group = b.look == Some(MessageLook::Group);
+    let mine = b.role == Role::Owner;
+    let open = react::with_menu(b, ui, cx, |ui, cx| match (mine, group) {
+        (true, _) => draw_owner(b, ui, cx, group),
+        (false, true) => draw_group(b, ui, cx),
+        (false, false) => draw_agent(b, ui, cx),
+    });
+    let any = b.reactions.as_ref().is_some_and(|r| r.iter().any(|r| r.count > 0));
+    if !any && b.react.is_none() {
+        ui.add_space(if mine { 6.0 } else { 4.0 });
         return;
     }
+    let mut at = ui.available_rect_before_wrap();
+    at.min.x += match (mine, group) {
+        (true, _) => 0.0,
+        (false, true) => LEAD,
+        (false, false) => FACE + ui.spacing().item_spacing.x,
+    };
+    ui.scope_builder(UiBuilder::new().max_rect(at), |ui| react::chips(b, ui, cx, mine, open));
+    ui.add_space(if mine { 6.0 } else { 4.0 });
+}
+
+fn draw_agent(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.name.is_empty() {
         ui.vertical(|ui| {
             ui.set_width(ui.available_width());
@@ -123,7 +153,6 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
                 doing(&b.name, a, ui, cx);
             }
         });
-        ui.add_space(6.0);
         return;
     }
     ui.horizontal_top(|ui| {
@@ -139,43 +168,119 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
         });
     });
-    ui.add_space(4.0);
 }
 
-fn draw_owner(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let look = cx.look;
-    let max_w = (ui.available_width() * 0.78).max(160.0).floor();
-    let r = if look.radius() == CornerRadius::ZERO {
-        CornerRadius::ZERO
+fn corners(cx: &Cx<'_>, end: bool) -> CornerRadius {
+    let r = cx.look.radius().nw;
+    let (big, small) = (r.saturating_add(r / 2), r / 2);
+    let top = if cx.follows { small } else { big };
+    let bottom = if cx.leads { small } else { big };
+    if end {
+        CornerRadius {
+            nw: big,
+            ne: top,
+            sw: big,
+            se: bottom,
+        }
     } else {
-        CornerRadius::same(12)
+        CornerRadius {
+            nw: top,
+            ne: big,
+            sw: bottom,
+            se: big,
+        }
+    }
+}
+
+fn draw_group(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    let hue = look.cat(ui, b.hue());
+    let left = ui.cursor().left();
+    if cx.follows {
+        ui.add_space(2.0 - ui.spacing().item_spacing.y);
+    } else {
+        ui.horizontal(|ui| {
+            ui.add_space(LEAD + PAD - ui.spacing().item_spacing.x);
+            named(b, ui, cx, hue);
+        });
+    }
+    let fill = look.card(ui);
+    let rect = ui
+        .horizontal_top(|ui| {
+            ui.add_space(LEAD - ui.spacing().item_spacing.x);
+            bubble(b, ui, cx, (fill, corners(cx, false)), false)
+        })
+        .inner;
+    if !cx.leads {
+        let at = Rect::from_min_size(pos2(left, rect.bottom() - SMALL_FACE), vec2(SMALL_FACE, SMALL_FACE));
+        let initial: String = b.name.chars().take(1).flat_map(char::to_uppercase).collect();
+        let font = TextStyle::Small.resolve(ui.style());
+        ui.painter().circle_filled(at.center(), SMALL_FACE / 2.0, hue);
+        ui.painter()
+            .text(at.center(), Align2::CENTER_CENTER, initial, font, look.bg(ui));
+    }
+}
+
+fn named(b: &Message, ui: &mut Ui, cx: &Cx<'_>, hue: Color32) {
+    let look = cx.look;
+    let time = b.time.as_deref().filter(|t| !t.is_empty()).map(|t| {
+        bidi::text(ui, RichText::new(t).small().color(look.mute(ui))).into_galley(
+            ui,
+            Some(TextWrapMode::Extend),
+            f32::INFINITY,
+            TextStyle::Small,
+        )
+    });
+    let gap = ui.spacing().item_spacing.x;
+    let room = ui.available_width() - time.as_ref().map_or(0.0, |g| g.size().x + gap);
+    let name = bidi::text(ui, RichText::new(&b.name).small().strong().color(hue));
+    let name = name.into_galley(ui, Some(TextWrapMode::Truncate), room.max(0.0), TextStyle::Small);
+    ui.add(Label::new(name));
+    if let Some(g) = time {
+        ui.add(Label::new(g));
+    }
+}
+
+fn draw_owner(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, group: bool) {
+    let look = cx.look;
+    let style = if group {
+        (look.edge(ui), corners(cx, true))
+    } else if look.radius() == CornerRadius::ZERO {
+        (look.card(ui), CornerRadius::ZERO)
+    } else {
+        (look.card(ui), CornerRadius::same(12))
     };
+    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+        bubble(b, ui, cx, style, !group);
+    });
+}
+
+fn bubble(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, (fill, r): (Color32, CornerRadius), named: bool) -> Rect {
+    let max_w = (ui.available_width() * 0.78).max(160.0).floor();
     let said = serde_json::to_string(&b.blocks).unwrap_or_default();
     let snug = ui.scope_id().with(("snug", said));
     let width = ui.data(|d| d.get_temp::<f32>(snug)).map_or(max_w, |w| w.min(max_w));
     let mut took = width;
-    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-        Frame::new()
-            .fill(look.card(ui))
-            .corner_radius(r)
-            .inner_margin(Margin::symmetric(14, 10))
-            .show(ui, |ui| {
-                ui.set_width(width);
-                let inner = ui.with_layout(Layout::top_down(Align::Min), |ui| {
-                    if !cx.follows && !b.name.is_empty() {
-                        head(b, ui, cx);
-                    }
-                    cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
-                    files(b.files.as_deref().unwrap_or_default(), ui, cx);
-                });
-                took = inner.response.rect.width().ceil() + 1.0;
+    let shown = Frame::new()
+        .fill(fill)
+        .corner_radius(r)
+        .inner_margin(Margin::symmetric(14, 10))
+        .show(ui, |ui| {
+            ui.set_width(width);
+            let inner = ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                if named && !cx.follows && !b.name.is_empty() {
+                    head(b, ui, cx);
+                }
+                cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+                files(b.files.as_deref().unwrap_or_default(), ui, cx);
             });
-    });
+            took = inner.response.rect.width().ceil() + 1.0;
+        });
     if (took - width).abs() > 0.5 && took < max_w {
         ui.data_mut(|d| d.insert_temp(snug, took));
         ui.ctx().request_repaint();
     }
-    ui.add_space(6.0);
+    shown.response.rect
 }
 
 fn face(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
@@ -288,7 +393,7 @@ fn swap_for(phrase: &str, t: f64, ui: &Ui) -> Swap {
     swap
 }
 
-fn announce(ui: &Ui, id: egui::Id, said: String) {
+pub(super) fn announce(ui: &Ui, id: egui::Id, said: String) {
     ui.ctx().accesskit_node_builder(id, |n| {
         n.set_role(accesskit::Role::Status);
         n.set_live(accesskit::Live::Polite);

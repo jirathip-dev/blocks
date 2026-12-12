@@ -43,6 +43,7 @@ kinds! {
     "text" => text,
     "timeline" => timeline,
     "toast" => toast,
+    "tokens" => tokens,
     "tool" => tool,
     "web" => web,
 }

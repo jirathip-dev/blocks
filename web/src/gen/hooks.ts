@@ -40,7 +40,7 @@ export const hooks: Record<Kind, Hook> = {
     pages: { variant: null, parts: ["title"] },
     timeline: { variant: null, parts: ["title"] },
     import: { variant: null, parts: ["title"] },
-    message: { variant: "role", parts: [] },
+    message: { variant: "role", parts: ["actions"] },
     tool: { variant: "state", parts: [] },
     boxplot: { variant: null, parts: ["title"] },
     heat: { variant: null, parts: ["title"] },
@@ -50,13 +50,14 @@ export const hooks: Record<Kind, Hook> = {
     terminal: { variant: null, parts: ["title"] },
     face: { variant: null, parts: [] },
     keyrow: { variant: null, parts: [] },
+    tokens: { variant: null, parts: [] },
 };
 
 export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar" };
 
 export const names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"] as const;
 
-export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
+export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 
 export const walked = ["blocks", "rows", "buttons", "rounds", "lanes"] as const;
 

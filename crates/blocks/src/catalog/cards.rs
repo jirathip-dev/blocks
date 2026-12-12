@@ -438,7 +438,13 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "activity", ty: "Activity", need: false, names: &["Activity"], sends: false },
         Slot { name: "avatar", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },
+        Slot { name: "color", ty: "SeriesColour", need: false, names: &["SeriesColour"], sends: false },
         Slot { name: "files", ty: "Attachment[]", need: false, names: &["Attachment"], sends: false },
+        Slot { name: "look", ty: "\"default\"|\"group\"", need: false, names: &[], sends: false },
+        Slot { name: "menu", ty: "Act[]", need: false, names: &["Act"], sends: true },
+        Slot { name: "react", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "reactions", ty: "Reaction[]", need: false, names: &["Reaction"], sends: false },
+        Slot { name: "tap", ty: "Tap", need: false, names: &["Tap"], sends: true },
         Slot { name: "time", ty: "string", need: false, names: &[], sends: false },
     ] },
     Card { kind: "tool", about: "One tool call", fields: &[
@@ -517,17 +523,28 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "keyrow", about: "Terminal keys over the on-screen keyboard", fields: &[
         Slot { name: "action", ty: "string", need: true, names: &[], sends: true },
     ] },
+    Card { kind: "tokens", about: "A To", fields: &[
+        Slot { name: "action", ty: "string", need: true, names: &[], sends: true },
+        Slot { name: "label", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "rows", ty: "Block[]", need: true, names: &[], sends: false },
+        Slot { name: "tokens", ty: "BarToken[]", need: true, names: &["BarToken"], sends: false },
+        Slot { name: "empty", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "filter", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "placeholder", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "query", ty: "string", need: false, names: &[], sends: false },
+    ] },
 ];
 
 #[rustfmt::skip]
 pub(crate) static PARTS: &[Part] = &[
     Part { name: "Act", input: "", line: "{label: string, action?: string, confirm?: Confirm, haptic?: \"light\"|\"success\"|\"warning\"|\"heavy\", icon?: string, menu?: Act[], tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
-    Part { name: "Activity", input: "", line: "{phrase: string, since: string}", names: &[] },
+    Part { name: "Activity", input: "", line: "{phrase: string, since: string, shimmer?: bool}", names: &[] },
     Part { name: "Attachment", input: "", line: "{name: string, tap: Tap, src?: string}", names: &["Tap"] },
     Part { name: "Autosave", input: "", line: "{action: string, state?: \"saved\"|\"dirty\"|\"saving\"|\"conflict\", version?: string, wait?: number}", names: &[] },
     Part { name: "Band", input: "", line: "{id: string, type: string, blocks?: Block[], header?: string, rows?: SceneRow[]}", names: &["SceneRow"] },
     Part { name: "Bar", input: "", line: "{label: string, value: number, sub?: string, tone?: Tone}", names: &["Tone"] },
     Part { name: "BarSeries", input: "", line: "SeriesColour | SeriesColour[]", names: &["SeriesColour"] },
+    Part { name: "BarToken", input: "", line: "{id: string, name: string, avatar?: string, color?: SeriesColour}", names: &["SeriesColour"] },
     Part { name: "BulkAction", input: "", line: "{action: string, label: string, bad?: bool}", names: &[] },
     Part { name: "CardKind", input: "", line: "\"ask\"|\"run\"|\"secret\"|\"config\"|\"proposal\"", names: &[] },
     Part { name: "ChartKind", input: "", line: "\"bar\"|\"stacked\"|\"line\"|\"combo\"|\"donut\"", names: &[] },
@@ -600,6 +617,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "PlotBox", input: "", line: "{max: number, median: number, min: number, name: string, q1: number, q3: number, outliers?: number[], tone?: Tone}", names: &["Tone"] },
     Part { name: "Popover", input: "", line: "{items: Label[], title?: string}", names: &["Label"] },
     Part { name: "Queued", input: "", line: "{q: number, text: string}", names: &[] },
+    Part { name: "Reaction", input: "", line: "{count: number, emoji: string, mine?: bool}", names: &[] },
     Part { name: "Removal", input: "", line: "{action: string, name: string, confirm?: Confirm, kinds?: MarkKind[]}", names: &["Confirm", "MarkKind"] },
     Part { name: "Round", input: "", line: "{id: string, name: string, state: LaneState, blocks?: Block[], lane?: RoundLane, links?: Link[], since?: string, summary?: string, tap?: Tap}", names: &["LaneState", "Link", "RoundLane", "Tap"] },
     Part { name: "RoundLane", input: "", line: "{harness?: string, host?: string, lines?: string[], model?: string, name?: string}", names: &[] },

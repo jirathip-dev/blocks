@@ -21,6 +21,7 @@ mod support;
 mod table;
 mod text;
 mod toast;
+mod tokens;
 
 use blocks::behave::{start, view};
 use blocks::theme::Theme;

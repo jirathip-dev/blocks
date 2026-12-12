@@ -1,0 +1,9 @@
+{
+  "kind": "message",
+  "id": "day",
+  "variant": "system",
+  "drawn": "native",
+  "role": "article",
+  "name": "Yesterday",
+  "children": []
+}

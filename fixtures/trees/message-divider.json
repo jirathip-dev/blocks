@@ -1,0 +1,9 @@
+{
+  "kind": "message",
+  "id": "divider",
+  "variant": "system",
+  "drawn": "native",
+  "role": "article",
+  "name": "Fresh start · earlier summarized",
+  "children": []
+}

@@ -4051,6 +4051,174 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/message-day.json",
+    "screen": {
+      "id": "day",
+      "name": "Yesterday",
+      "role": "system",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/message-divider.json",
+    "screen": {
+      "id": "divider",
+      "menu": [
+        {
+          "action": "summary",
+          "label": "Open summary"
+        },
+        {
+          "action": "forget",
+          "label": "Forget this",
+          "tone": "bad"
+        }
+      ],
+      "name": "Fresh start · earlier summarized",
+      "role": "system",
+      "tap": {
+        "action": "open-summary"
+      },
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/message-group.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "group-t",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Morning! Clean tokens are up on staging."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "color": 7,
+      "id": "group",
+      "look": "group",
+      "name": "Mira",
+      "role": "agent",
+      "time": "09:12",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/message-mine.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "mine-t",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Checking 390 now."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "mine",
+      "look": "group",
+      "name": "Me",
+      "role": "owner",
+      "time": "09:12",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/message-reactions.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "reactions-t",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Can someone check 390 px before standup?"
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "color": 7,
+      "id": "reactions",
+      "look": "group",
+      "menu": [
+        {
+          "action": "reply",
+          "label": "Reply"
+        },
+        {
+          "action": "copy",
+          "label": "Copy"
+        }
+      ],
+      "name": "Mira",
+      "react": "react",
+      "reactions": [
+        {
+          "count": 3,
+          "emoji": "👍",
+          "mine": true
+        },
+        {
+          "count": 2,
+          "emoji": "🎉"
+        },
+        {
+          "count": 1,
+          "emoji": "👀"
+        }
+      ],
+      "role": "agent",
+      "time": "09:12",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/message-working.json",
+    "screen": {
+      "activity": {
+        "phrase": "Mira and Scout are working…",
+        "shimmer": true,
+        "since": "2026-01-01T09:00:00Z"
+      },
+      "id": "working",
+      "look": "group",
+      "name": "Mira and Scout",
+      "role": "system",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/message.json",
     "screen": {
       "avatar": "media/sample.svg",
@@ -10132,6 +10300,57 @@
           ]
         }
       }
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/tokens.json",
+    "screen": {
+      "action": "to",
+      "id": "to",
+      "label": "To:",
+      "query": "ki",
+      "rows": [
+        {
+          "id": "kit",
+          "subtitle": "agent · builds and rebases",
+          "tap": {
+            "action": "pick"
+          },
+          "title": "Kit",
+          "type": "row"
+        },
+        {
+          "id": "kira",
+          "subtitle": "agent · reviews designs",
+          "tap": {
+            "action": "pick"
+          },
+          "title": "Kira",
+          "type": "row"
+        },
+        {
+          "id": "kiko",
+          "subtitle": "owner · kiko@studio",
+          "tap": {
+            "action": "pick"
+          },
+          "title": "Kiko",
+          "type": "row"
+        }
+      ],
+      "tokens": [
+        {
+          "id": "mira",
+          "name": "Mira"
+        },
+        {
+          "id": "scout",
+          "name": "Scout"
+        }
+      ],
+      "type": "tokens"
     }
   },
   {
@@ -16430,6 +16649,165 @@
           "type": "message"
         },
         {
+          "blocks": [
+            {
+              "id": "reactions-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Can someone check 390 px before standup?"
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "color": 7,
+          "fallback": {
+            "title": "Mira"
+          },
+          "id": "reactions",
+          "look": "group",
+          "menu": [
+            {
+              "action": "reply",
+              "label": "Reply"
+            },
+            {
+              "action": "copy",
+              "label": "Copy"
+            }
+          ],
+          "name": "Mira",
+          "react": "react",
+          "reactions": [
+            {
+              "count": 3,
+              "emoji": "👍",
+              "mine": true
+            },
+            {
+              "count": 2,
+              "emoji": "🎉"
+            },
+            {
+              "count": 1,
+              "emoji": "👀"
+            }
+          ],
+          "role": "agent",
+          "time": "09:12",
+          "type": "message"
+        },
+        {
+          "fallback": {
+            "title": "Yesterday"
+          },
+          "id": "day",
+          "name": "Yesterday",
+          "role": "system",
+          "type": "message"
+        },
+        {
+          "fallback": {
+            "tap": {
+              "action": "open-summary"
+            },
+            "title": "Fresh start · earlier summarized"
+          },
+          "id": "divider",
+          "menu": [
+            {
+              "action": "summary",
+              "label": "Open summary"
+            },
+            {
+              "action": "forget",
+              "label": "Forget this",
+              "tone": "bad"
+            }
+          ],
+          "name": "Fresh start · earlier summarized",
+          "role": "system",
+          "tap": {
+            "action": "open-summary"
+          },
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "group-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Morning! Clean tokens are up on staging."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "color": 7,
+          "fallback": {
+            "title": "Mira"
+          },
+          "id": "group",
+          "look": "group",
+          "name": "Mira",
+          "role": "agent",
+          "time": "09:12",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "mine-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Checking 390 now."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Me"
+          },
+          "id": "mine",
+          "look": "group",
+          "name": "Me",
+          "role": "owner",
+          "time": "09:12",
+          "type": "message"
+        },
+        {
+          "activity": {
+            "phrase": "Mira and Scout are working…",
+            "shimmer": true,
+            "since": "2026-01-01T09:00:00Z"
+          },
+          "fallback": {
+            "title": "Mira and Scout"
+          },
+          "id": "working",
+          "look": "group",
+          "name": "Mira and Scout",
+          "role": "system",
+          "type": "message"
+        },
+        {
           "fallback": {
             "title": "Test"
           },
@@ -19485,6 +19863,55 @@
           },
           "id": "keys",
           "type": "keyrow"
+        },
+        {
+          "action": "to",
+          "fallback": {
+            "title": "To:"
+          },
+          "id": "to",
+          "label": "To:",
+          "query": "ki",
+          "rows": [
+            {
+              "id": "kit",
+              "subtitle": "agent · builds and rebases",
+              "tap": {
+                "action": "pick"
+              },
+              "title": "Kit",
+              "type": "row"
+            },
+            {
+              "id": "kira",
+              "subtitle": "agent · reviews designs",
+              "tap": {
+                "action": "pick"
+              },
+              "title": "Kira",
+              "type": "row"
+            },
+            {
+              "id": "kiko",
+              "subtitle": "owner · kiko@studio",
+              "tap": {
+                "action": "pick"
+              },
+              "title": "Kiko",
+              "type": "row"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "mira",
+              "name": "Mira"
+            },
+            {
+              "id": "scout",
+              "name": "Scout"
+            }
+          ],
+          "type": "tokens"
         }
       ],
       "fallback": {

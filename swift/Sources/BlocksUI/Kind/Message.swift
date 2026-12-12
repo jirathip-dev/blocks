@@ -10,26 +10,56 @@ internal struct MessageBlock: View {
     @Environment(\.arrived) private var arrived
     @Environment(\.litMessage) private var lit
 
+    @State private var picking = false
+    @State private var pending: Source?
+    private let fire = Fire()
+
     internal var body: some View {
-        Group { if block.role == .system { system } else { spoken } }
-            .background(lit != nil && lit == block.id ? look.palette.edge : .clear)
-            .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false))
-            .id(block.id)
+        Group {
+            if block.role == .system {
+                if let activity = block.activity { Shimmer(activity: activity) } else { Divided(block: block) }
+            } else if block.look == .group {
+                menued(Grouped(block: block) { bubble } chips: { reactions })
+            } else {
+                menued(spoken)
+            }
+        }
+        .background(lit != nil && lit == block.id ? look.palette.edge : .clear)
+        .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false))
+        .id(block.id)
     }
 
-    private var system: some View {
-        let edge = Rectangle().fill(look.palette.line).frame(height: 1)
-        return VStack(alignment: .leading, spacing: Scale.pad) {
-            HStack(alignment: .firstTextBaseline, spacing: Scale.gap) {
-                Text(block.name).ui(Scale.meta, .bold, look).lineLimit(1)
-                if let time = block.time, !time.isEmpty { Text(time).ui(Scale.meta, .regular, look).fixedSize() }
-            }
-            BlockStack(blocks: block.blocks ?? [], spacing: Scale.pad)
+    @ViewBuilder private var reactions: some View {
+        if block.react != nil || !(block.reactions ?? []).isEmpty { Reactions(picking: $picking, block: block) }
+    }
+
+    private var bubble: some View {
+        VStack(alignment: .leading, spacing: Scale.gap) {
+            BlockStack(blocks: block.blocks ?? [])
             files
+            if let activity = block.activity { Doing(name: block.name, activity: activity) }
         }
-        .foregroundStyle(look.palette.mute).padding(.vertical, Token.s2)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .top) { edge }.overlay(alignment: .bottom) { edge }
+    }
+
+    @ViewBuilder private func menued(_ content: some View) -> some View {
+        let menu = block.menu ?? []
+        let react = block.react != nil
+        if menu.isEmpty, !react {
+            content
+        } else {
+            content
+                #if !os(watchOS)
+                    .contextMenu {
+                        if react { Button("Add reaction…") { picking = true } }
+                        MenuItems(acts: menu) { item in
+                            let source = Source(item)
+                            if source.confirm == nil { fire(source) } else { pending = source }
+                        }
+                    }
+                #endif
+                .accessibilityActions { if react { Button("Add reaction") { picking = true } } }
+                .modifier(Confirming(pending: $pending) { fire($0) })
+        }
     }
 
     private var spoken: some View {
@@ -46,6 +76,7 @@ internal struct MessageBlock: View {
                 if let activity = block.activity {
                     Doing(name: block.name, activity: activity).transition(.opacity)
                 }
+                reactions
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .animation(

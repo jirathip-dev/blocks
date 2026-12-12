@@ -88,6 +88,7 @@ switch! {
     Import => import,
     Timeline => timeline,
     Message => message,
+    Tokens => tokens,
     Tool => tool,
     Sidebar => sidebar,
     Terminal => terminal,

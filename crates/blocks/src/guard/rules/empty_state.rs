@@ -5,7 +5,7 @@ pub(super) const RULE: Rule = Rule {
     id: "lint/empty-state",
     severity: Severity::Error,
     since: 1,
-    what: "a list with no rows, a section with no blocks or a message with no blocks and no files, and no visible text, prose, hero or card beside it",
+    what: "a list with no rows, a section with no blocks or a message with no blocks, no files and no activity that is no system divider, and no visible text, prose, hero or card beside it",
     fix: "Add a `text` beside it that says what will appear here.",
 };
 
@@ -17,7 +17,10 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
             b.o.get("files")
                 .and_then(|f| f.as_array())
                 .is_some_and(|f| !f.is_empty());
-        let empty = matches!(b.kind, "list" | "section" | "message") && b.kids.is_empty() && !files;
+        let said_itself = b.kind == "message"
+            && (b.o.get("role").and_then(serde_json::Value::as_str) == Some("system")
+                || b.o.get("activity").is_some_and(serde_json::Value::is_object));
+        let empty = matches!(b.kind, "list" | "section" | "message") && b.kids.is_empty() && !files && !said_itself;
         let said = || {
             let mut beside = cx.parent(b).into_iter().flat_map(|p| cx.kids(p));
             beside.any(|s| !s.hidden && SAYS.contains(&s.kind))

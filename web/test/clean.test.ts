@@ -49,17 +49,19 @@ async function measure(style, scheme) {
     }
     const body = [root, ...root.querySelectorAll(".rt")].map((e) => [parseFloat(getComputedStyle(e).fontSize), name(e)]);
     const font = getComputedStyle(document.documentElement).fontFamily;
-    return { small: [...small].sort(), low: [...low].sort(), body: body.filter(([f]) => f < 15).map(([f, n]) => `${n} ${f}`), font, inter: [...document.fonts].some((f) => f.family === "Inter" && f.status === "loaded") };
+    const cut = [...root.querySelectorAll(".msg.dv>.dvt, .msg.dv>.dvt>span")].filter((e) => e.scrollWidth > e.clientWidth).map((e) => `${e.closest("[data-block]")?.dataset.id ?? "?"} ${e.textContent} ${e.scrollWidth}>${e.clientWidth}`);
+    return { cut, small: [...small].sort(), low: [...low].sort(), body: body.filter(([f]) => f < 15).map(([f, n]) => `${n} ${f}`), font, inter: [...document.fonts].some((f) => f.family === "Inter" && f.status === "loaded") };
   }, blocks);
   await page.close();
   return out;
 }
 
-test("the clean look on a phone: text at least 13 px, body text at least 15 px and every tap target at least 44 px tall, light and dark, in Inter", async () => {
+test("the clean look on a phone: text at least 13 px, body text at least 15 px and every tap target at least 44 px tall, divider labels uncut, light and dark, in Inter", async () => {
   for (const scheme of ["light", "dark"]) {
     const got = await measure(clean.style, scheme);
     deepStrictEqual({ small: got.small, low: got.low }, { small: [], low: [] }, scheme);
     deepStrictEqual(got.body, [], scheme);
+    deepStrictEqual(got.cut, [], scheme);
     ok(got.font.startsWith("Inter,") && got.inter, `${scheme}: ${got.font}`);
   }
 });

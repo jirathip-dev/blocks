@@ -381,11 +381,11 @@ fn every_golden_parses_with_no_fault() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-const KINDS: [&str; 47] = [
+const KINDS: [&str; 48] = [
     "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
     "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "prose",
     "hero", "media", "nav", "island", "lines", "steps", "table", "chart", "toast", "pages", "timeline", "import",
-    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal", "gauge", "face", "keyrow",
+    "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal", "gauge", "face", "keyrow", "tokens",
 ];
 
 #[test]
@@ -618,7 +618,7 @@ fn stretch(v: &mut Value, keys: &[&str]) {
 fn mark(v: &mut Value, n: usize) {
     match v {
         Value::Object(o) => o.iter_mut().for_each(|(k, x)| match x {
-            Value::String(s) if ["id", "name", "value"].contains(&k.as_str()) => s.push_str(&format!("-{n}")),
+            Value::String(s) if ["id", "name", "value", "emoji"].contains(&k.as_str()) => s.push_str(&format!("-{n}")),
             _ => mark(x, n),
         }),
         Value::Array(a) => a.iter_mut().for_each(|x| mark(x, n)),

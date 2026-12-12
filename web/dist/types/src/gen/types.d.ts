@@ -28,6 +28,7 @@ export type Action = {
 };
 export type Activity = {
     phrase: string;
+    shimmer?: boolean | null;
     since: string;
 };
 export type Align = "start" | "end";
@@ -68,6 +69,12 @@ export type Bar = {
     value: number;
 };
 export type BarSeries = SeriesColour | SeriesColour[];
+export type BarToken = {
+    avatar?: string | null;
+    color?: SeriesColour | null;
+    id: string;
+    name: string;
+};
 export type Block = ({
     type: "screen";
 } & Screen) | ({
@@ -162,7 +169,9 @@ export type Block = ({
     type: "face";
 } & Face) | ({
     type: "keyrow";
-} & Keyrow) | (AppBlock & {
+} & Keyrow) | ({
+    type: "tokens";
+} & Tokens) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -848,13 +857,20 @@ export type Message = {
     activity?: Activity | null;
     avatar?: string | null;
     blocks?: Block[] | null;
+    color?: SeriesColour | null;
     files?: Attachment[] | null;
     id?: string | null;
+    look?: MessageLook | null;
+    menu?: Act[] | null;
     name: string;
+    react?: string | null;
+    reactions?: Reaction[] | null;
     role: Role;
     show?: Expr | null;
+    tap?: Tap | null;
     time?: string | null;
 };
+export type MessageLook = "default" | "group";
 export type Modal = {
     actions?: Act[] | null;
     blocks: Block[];
@@ -1197,6 +1213,11 @@ export type Popover = {
 export type Queued = {
     q: number;
     text: string;
+};
+export type Reaction = {
+    count: number;
+    emoji: string;
+    mine?: boolean | null;
 };
 export type Removal = {
     action: string;
@@ -1846,6 +1867,18 @@ export type ToggleField = {
     was?: string | null;
 };
 export type ToggleLook = "switch" | "check";
+export type Tokens = {
+    action: string;
+    empty?: string | null;
+    filter?: string | null;
+    id?: string | null;
+    label: string;
+    placeholder?: string | null;
+    query?: string | null;
+    rows: Block[];
+    show?: Expr | null;
+    tokens: BarToken[];
+};
 export type Tone = "ok" | "warn" | "bad" | "info" | "mute" | "accent" | "working" | "needs" | "done" | "fail" | "idle";
 export type Toned = string | Label;
 export type Tool = {
@@ -1922,4 +1955,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens";

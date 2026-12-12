@@ -1,0 +1,266 @@
+[
+  {
+    "type": "message",
+    "id": "reactions",
+    "role": "agent",
+    "name": "Mira",
+    "time": "09:12",
+    "blocks": [
+      {
+        "type": "text",
+        "id": "reactions-t",
+        "parts": [
+          {
+            "part": "para",
+            "spans": [
+              {
+                "text": "Can someone check 390 px before standup?"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reactions": [
+      {
+        "emoji": "👍",
+        "count": 3,
+        "mine": true
+      },
+      {
+        "emoji": "🎉",
+        "count": 2
+      },
+      {
+        "emoji": "👀",
+        "count": 1
+      }
+    ],
+    "react": "react",
+    "menu": [
+      {
+        "label": "Reply",
+        "action": "reply"
+      },
+      {
+        "label": "Copy",
+        "action": "copy"
+      }
+    ],
+    "look": "group",
+    "color": 7
+  },
+  {
+    "type": "message",
+    "id": "day",
+    "role": "system",
+    "name": "Yesterday"
+  },
+  {
+    "type": "message",
+    "id": "divider",
+    "role": "system",
+    "name": "Fresh start · earlier summarized",
+    "menu": [
+      {
+        "label": "Open summary",
+        "action": "summary"
+      },
+      {
+        "label": "Forget this",
+        "action": "forget",
+        "tone": "bad"
+      }
+    ],
+    "tap": {
+      "action": "open-summary"
+    }
+  },
+  {
+    "type": "message",
+    "id": "group",
+    "role": "agent",
+    "name": "Mira",
+    "time": "09:12",
+    "blocks": [
+      {
+        "type": "text",
+        "id": "group-t",
+        "parts": [
+          {
+            "part": "para",
+            "spans": [
+              {
+                "text": "Morning! Clean tokens are up on staging."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "look": "group",
+    "color": 7
+  },
+  {
+    "type": "message",
+    "id": "mine",
+    "role": "owner",
+    "name": "Me",
+    "time": "09:12",
+    "blocks": [
+      {
+        "type": "text",
+        "id": "mine-t",
+        "parts": [
+          {
+            "part": "para",
+            "spans": [
+              {
+                "text": "Checking 390 now."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "look": "group"
+  },
+  {
+    "type": "message",
+    "id": "working",
+    "role": "system",
+    "name": "Mira and Scout",
+    "activity": {
+      "phrase": "Mira and Scout are working…",
+      "since": "2026-01-01T09:00:00Z",
+      "shimmer": true
+    },
+    "look": "group"
+  },
+  {
+    "type": "message",
+    "id": "readonly",
+    "role": "agent",
+    "name": "Mira",
+    "time": "09:12",
+    "blocks": [
+      {
+        "type": "text",
+        "id": "reactions-t",
+        "parts": [
+          {
+            "part": "para",
+            "spans": [
+              {
+                "text": "Can someone check 390 px before standup?"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reactions": [
+      {
+        "emoji": "👍",
+        "count": 0
+      },
+      {
+        "emoji": "🎉",
+        "count": 1234,
+        "mine": true
+      }
+    ],
+    "react": null,
+    "menu": null,
+    "look": "group",
+    "color": 7
+  },
+  {
+    "type": "screen",
+    "id": "run",
+    "title": "Run",
+    "blocks": [
+      {
+        "type": "message",
+        "id": "group",
+        "role": "agent",
+        "name": "Mira",
+        "time": "09:12",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "group-t",
+            "parts": [
+              {
+                "part": "para",
+                "spans": [
+                  {
+                    "text": "Morning! Clean tokens are up on staging."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "look": "group",
+        "color": 7
+      },
+      {
+        "type": "message",
+        "id": "g2",
+        "role": "agent",
+        "name": "Mira",
+        "time": "09:12",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "group-t",
+            "parts": [
+              {
+                "part": "para",
+                "spans": [
+                  {
+                    "text": "Morning! Clean tokens are up on staging."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "look": "group",
+        "color": 7
+      },
+      {
+        "type": "message",
+        "id": "day",
+        "role": "system",
+        "name": "Yesterday"
+      },
+      {
+        "type": "message",
+        "id": "g3",
+        "role": "agent",
+        "name": "Mira",
+        "time": "09:12",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "group-t",
+            "parts": [
+              {
+                "part": "para",
+                "spans": [
+                  {
+                    "text": "Morning! Clean tokens are up on staging."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "look": "group",
+        "color": 7
+      }
+    ]
+  }
+]

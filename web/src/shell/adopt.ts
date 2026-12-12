@@ -39,7 +39,7 @@ const held = (data: HTMLElement, screen: Block): Drawn | undefined => {
 };
 
 const live = (root: HTMLElement, model: Block, c: Ctx) =>
-  root.querySelectorAll<HTMLElement>("[data-block=keyrow][data-id]").forEach((e) => {
+  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
     const b = find(obj(model), e.dataset["id"] ?? "");
     const d = b && render(b, c);
     if (d) e.replaceWith(d);

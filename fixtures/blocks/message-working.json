@@ -1,0 +1,12 @@
+{
+  "type": "message",
+  "id": "working",
+  "role": "system",
+  "name": "Mira and Scout",
+  "activity": {
+    "phrase": "Mira and Scout are working…",
+    "since": "2026-01-01T09:00:00Z",
+    "shimmer": true
+  },
+  "look": "group"
+}

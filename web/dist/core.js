@@ -43,7 +43,7 @@ var hooks = {
   pages: { variant: null, parts: ["title"] },
   timeline: { variant: null, parts: ["title"] },
   import: { variant: null, parts: ["title"] },
-  message: { variant: "role", parts: [] },
+  message: { variant: "role", parts: ["actions"] },
   tool: { variant: "state", parts: [] },
   boxplot: { variant: null, parts: ["title"] },
   heat: { variant: null, parts: ["title"] },
@@ -52,11 +52,12 @@ var hooks = {
   gauge: { variant: null, parts: ["title", "value"] },
   terminal: { variant: null, parts: ["title"] },
   face: { variant: null, parts: [] },
-  keyrow: { variant: null, parts: [] }
+  keyrow: { variant: null, parts: [] },
+  tokens: { variant: null, parts: [] }
 };
 var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
-var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
+var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
 var finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
 
@@ -504,11 +505,11 @@ function gate(s, fills) {
 
 // src/core/look.ts
 var passed = /* @__PURE__ */ Symbol("look");
-function gated(pair) {
-  const misses = ["light", "dark"].flatMap((m) => gate(pair[m], "tint").map((x) => `${m}: ${x.what} is ${x.got.toFixed(2)}, under ${x.min}`));
+function gated(pair2) {
+  const misses = ["light", "dark"].flatMap((m) => gate(pair2[m], "tint").map((x) => `${m}: ${x.what} is ${x.got.toFixed(2)}, under ${x.min}`));
   if (misses.length) throw new Error(`the look fails the gate:
 ${misses.join("\n")}`);
-  return { light: pair.light, dark: pair.dark, [passed]: true };
+  return { light: pair2.light, dark: pair2.dark, [passed]: true };
 }
 var quote = (t) => `"${t.replace(/[\\"]/g, "\\$&")}"`;
 var isAxis = (k) => k in rules;
@@ -722,6 +723,7 @@ var gauge = (fields) => ({ type: "gauge", ...fields });
 var terminal = (fields) => ({ type: "terminal", ...fields });
 var face = (fields) => ({ type: "face", ...fields });
 var keyrow = (fields) => ({ type: "keyrow", ...fields });
+var tokens = (fields) => ({ type: "tokens", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -961,6 +963,37 @@ function apply(screen2, ops) {
   return out;
 }
 
+// src/core/kind/emoji.ts
+var quickEmoji = ["\u{1F44D}", "\u2764\uFE0F", "\u{1F602}", "\u{1F389}", "\u{1F62E}", "\u{1F64F}"];
+var groups = [
+  ["Smileys & people", "\u{1F600} grinning face|\u{1F603} grinning face with big eyes|\u{1F604} grinning face with smiling eyes|\u{1F601} beaming face with smiling eyes|\u{1F606} grinning squinting face|\u{1F979} face holding back tears|\u{1F605} grinning face with sweat|\u{1F923} rolling on the floor laughing|\u{1F602} face with tears of joy|\u{1F642} slightly smiling face|\u{1F609} winking face|\u{1F60A} smiling face with smiling eyes|\u{1F607} smiling face with halo|\u{1F970} smiling face with hearts|\u{1F60D} smiling face with heart-eyes|\u{1F929} star-struck|\u{1F618} face blowing a kiss|\u{1F60B} face savoring food|\u{1F61B} face with tongue|\u{1F914} thinking face|\u{1FAE1} saluting face|\u{1F917} smiling face with open hands|\u{1F610} neutral face|\u{1F636} face without mouth|\u{1F644} face with rolling eyes|\u{1F60F} smirking face|\u{1F634} sleeping face|\u{1F913} nerd face|\u{1F60E} smiling face with sunglasses|\u{1F973} partying face|\u{1F60C} relieved face|\u{1F92F} exploding head|\u{1F62D} loudly crying face|\u{1F62E} face with open mouth|\u{1F622} crying face|\u{1F621} enraged face|\u{1F44D} thumbs up|\u{1F44E} thumbs down|\u{1F44F} clapping hands|\u{1F64C} raising hands|\u{1F64F} folded hands|\u{1F44B} waving hand|\u{1F4AA} flexed biceps|\u{1F440} eyes"],
+  ["Animals & nature", "\u{1F436} dog face|\u{1F431} cat face|\u{1F98A} fox|\u{1F43B} bear|\u{1F43C} panda|\u{1F438} frog|\u{1F435} monkey face|\u{1F984} unicorn|\u{1F41D} honeybee|\u{1F98B} butterfly|\u{1F331} seedling|\u{1F338} cherry blossom|\u{1F33B} sunflower|\u{1F308} rainbow|\u2600\uFE0F sun|\u{1F319} crescent moon"],
+  ["Food & drink", "\u2615 hot beverage|\u{1F355} pizza|\u{1F354} hamburger|\u{1F32E} taco|\u{1F363} sushi|\u{1F369} doughnut|\u{1F36A} cookie|\u{1F382} birthday cake|\u{1F34E} red apple|\u{1F34C} banana|\u{1F353} strawberry|\u{1F951} avocado|\u{1F37F} popcorn|\u{1F37A} beer mug|\u{1F377} wine glass|\u{1F942} clinking glasses"],
+  ["Activities", "\u{1F389} party popper|\u{1F38A} confetti ball|\u{1F388} balloon|\u{1F381} wrapped gift|\u{1F3C6} trophy|\u{1F947} 1st place medal|\u26BD soccer ball|\u{1F3AE} video game"],
+  ["Objects", "\u{1F4A1} light bulb|\u{1F4CC} pushpin|\u{1F4CE} paperclip|\u{1F512} locked|\u{1F511} key|\u{1F6E0}\uFE0F hammer and wrench|\u{1F4BB} laptop|\u{1F680} rocket"],
+  ["Symbols", "\u2764\uFE0F red heart|\u{1F4AF} hundred points|\u{1F525} fire|\u2728 sparkles|\u2B50 star|\u2705 check mark button|\u274C cross mark|\u26A0\uFE0F warning|\u2753 red question mark|\u2795 plus"]
+];
+var pair = (s) => {
+  const at2 = s.indexOf(" ");
+  return [s.slice(0, at2), s.slice(at2 + 1)];
+};
+var emojiGroups = groups.map(([name, all]) => ({ name, emoji: all.split("|").map(pair) }));
+var names2 = new Map(emojiGroups.flatMap((g) => g.emoji));
+var emojiName = (e) => names2.get(e) ?? "";
+var emojiFound = (q) => {
+  const k = q.trim().toLowerCase();
+  if (!k) return emojiGroups;
+  return emojiGroups.map((g) => ({ name: g.name, emoji: g.emoji.filter(([e, n]) => n.includes(k) || e === k) })).filter((g) => g.emoji.length > 0);
+};
+
+// src/core/kind/timeline.ts
+var slot = (c) => {
+  if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
+  const i = seriesNames.indexOf(c);
+  return i < 0 ? null : i;
+};
+var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
+
 // src/core/kind/message.ts
 var glyph = (state) => ({ running: "\u21BB", done: "\u2713", failed: "\u2715" })[state] ?? "\u2022";
 var roleWord = (role2) => ["agent", "owner", "system"].includes(role2) ? role2 : "agent";
@@ -969,6 +1002,49 @@ var ext = (name) => {
   return dot > 0 ? [name.slice(dot + 1), name.slice(0, dot)] : ["", name];
 };
 var initial = (name) => [...name.trim()][0] ?? "";
+var hue = (name, color) => barSeries(color)[0] ?? [...name].reduce((a, ch) => (a + (ch.codePointAt(0) ?? 0) % 12) % 12, 0);
+function counted(n) {
+  if (n < 1e3) return String(n);
+  return n < 1e4 ? `${Math.floor(n / 100) / 10}k` : `${Math.floor(n / 1e3)}k`;
+}
+var reactionName = (r) => [`${r.emoji} ${emojiName(r.emoji)}`.trim(), String(r.count), ...r.mine ? ["you reacted"] : []].join(", ");
+var shownReactions = (rs) => (rs ?? []).filter((r) => r.count > 0);
+function reacted(rs, emoji, on) {
+  const was = rs.find((r) => r.emoji === emoji);
+  if (!was) return on ? [...rs, { emoji, count: 1, mine: true }] : rs;
+  if (!!was.mine === on) return rs;
+  return rs.map((r) => r === was ? { ...r, count: r.count + (on ? 1 : -1), mine: on } : r).filter((r) => r.count > 0);
+}
+
+// src/core/keys.ts
+var apple = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+function pressed(key, e, mac) {
+  const mod = key.startsWith("mod+");
+  const k = mod ? key.slice(4) : key;
+  const held2 = mac ? e.metaKey : e.ctrlKey;
+  return e.key.toLowerCase() === k.toLowerCase() && held2 === mod && !e.altKey && (mac ? !e.ctrlKey : !e.metaKey);
+}
+
+// src/core/kind/tokens.ts
+var tokenRows = (b) => b.rows.filter((r) => r.type === "row");
+var subtitleText = (r) => {
+  if (r.subtitle == null) return "";
+  return typeof r.subtitle === "string" ? r.subtitle : value(r.subtitle.text);
+};
+var tokenMatch = (r, q) => {
+  const k = q.trim().toLowerCase();
+  return !k || [r.title ?? "", subtitleText(r)].some((t) => t.toLowerCase().includes(k));
+};
+var tokenListId = (screen2, id) => `tk-${screen2}-${id ?? "tokens"}`.replace(/[^\w-]/g, "-");
+var tokenShortcut = (n, mac) => n < 0 || n > 8 ? null : { keys: `${mac ? "Meta" : "Control"}+${n + 1}`, cap: `${mac ? "\u2318" : "Ctrl "}${n + 1}` };
+function tokenKey(k, o) {
+  const n = Array.from({ length: 9 }, (_, i) => i).find((i) => pressed(`mod+${i + 1}`, k, o.mac));
+  if (n != null) return n < o.shown ? { pick: n } : null;
+  if (k.key === "ArrowDown" || k.key === "ArrowUp") return { move: k.key === "ArrowDown" ? 1 : -1 };
+  if (k.key === "Enter") return o.open && o.at < o.shown ? { pick: o.at } : null;
+  if (k.key === "Escape") return o.open ? { shut: true } : null;
+  return k.key === "Backspace" && o.typed === "" && o.tokens > 0 ? { drop: true } : null;
+}
 
 // src/core/kind/face.ts
 var kook = { name: "kook", left: "(", right: ")", eye: "\xB0", mouth: "v" };
@@ -1085,6 +1161,7 @@ var kinds = {
   "text": "Text",
   "timeline": "Timeline",
   "toast": "Toast",
+  "tokens": "Tokens",
   "tool": "Tool",
   "web": "Web"
 };
@@ -1212,6 +1289,12 @@ var defs = {
       "phrase": {
         "type": "string"
       },
+      "shimmer": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "since": {
         "type": "string"
       }
@@ -1304,7 +1387,8 @@ var defs = {
             "gauge",
             "terminal",
             "face",
-            "keyrow"
+            "keyrow",
+            "tokens"
           ]
         },
         "type": "string"
@@ -1468,6 +1552,37 @@ var defs = {
         "type": "array"
       }
     ]
+  },
+  "BarToken": {
+    "properties": {
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "color": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name"
+    ],
+    "type": "object"
   },
   "Block": {
     "anyOf": [
@@ -2074,6 +2189,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "keyrow",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Tokens",
+        "properties": {
+          "type": {
+            "const": "tokens",
             "type": "string"
           }
         },
@@ -6396,6 +6524,16 @@ var defs = {
           "null"
         ]
       },
+      "color": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "files": {
         "items": {
           "$ref": "#/$defs/Attachment"
@@ -6411,8 +6549,42 @@ var defs = {
           "null"
         ]
       },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/MessageLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
+      },
+      "react": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reactions": {
+        "items": {
+          "$ref": "#/$defs/Reaction"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "role": {
         "$ref": "#/$defs/Role"
@@ -6421,6 +6593,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
           },
           {
             "type": "null"
@@ -6439,6 +6621,20 @@ var defs = {
       "name"
     ],
     "type": "object"
+  },
+  "MessageLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "group"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Modal": {
     "additionalProperties": true,
@@ -8046,6 +8242,28 @@ var defs = {
     "required": [
       "q",
       "text"
+    ],
+    "type": "object"
+  },
+  "Reaction": {
+    "properties": {
+      "count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "emoji": {
+        "type": "string"
+      },
+      "mine": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "emoji",
+      "count"
     ],
     "type": "object"
   },
@@ -11492,6 +11710,76 @@ var defs = {
       }
     ]
   },
+  "Tokens": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "filter": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tokens": {
+        "items": {
+          "$ref": "#/$defs/BarToken"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "label",
+      "action",
+      "tokens",
+      "rows"
+    ],
+    "type": "object"
+  },
   "Tone": {
     "anyOf": [
       {
@@ -12050,8 +12338,8 @@ var Walk = class {
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
     }
     const fields = kind === "form" || kind === "config" ? Array.isArray(o["fields"]) ? o["fields"] : [] : [];
-    const names2 = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
-    for (const n of names2) if (typeof n === "string") this.keys.push(n);
+    const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
+    for (const n of names3) if (typeof n === "string") this.keys.push(n);
     const id = str2(o["id"]);
     if ((kind === "list" || kind === "table") && id !== void 0) this.rows.add(id);
     for (const f of fields) if (isObj(f) && f["type"] === "search" && typeof f["name"] === "string" && typeof f["filters"] === "string") this.aims.push([f["name"], f["filters"]]);
@@ -12290,15 +12578,6 @@ function share(prev, next) {
   return same ? prev : next;
 }
 
-// src/core/keys.ts
-var apple = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-function pressed(key, e, mac) {
-  const mod = key.startsWith("mod+");
-  const k = mod ? key.slice(4) : key;
-  const held2 = mac ? e.metaKey : e.ctrlKey;
-  return e.key.toLowerCase() === k.toLowerCase() && held2 === mod && !e.altKey && (mac ? !e.ctrlKey : !e.metaKey);
-}
-
 // src/core/haptic.ts
 var PATTERNS2 = /* @__PURE__ */ new Map([
   ["light", [10]],
@@ -12487,11 +12766,11 @@ function status(x, r, w) {
 var held = (x) => (x.files ?? []).map((f) => ({ name: f.name ?? f.id, size: 0, mime: "", state: "done", part: 1, id: f.id, src: f.src ?? void 0 }));
 var ids = (rows) => rows.flatMap((r) => r.state === "done" && r.id != null ? [r.id] : []);
 var waits = (rows) => ({ up: rows.filter((r) => r.state === "uploading").length, failed: rows.filter((r) => r.state === "failed").length });
-function picked(x, rows, files, names2) {
+function picked(x, rows, files, names3) {
   const keep = x.many ? rows.filter((r) => r.state !== "refused") : [];
   for (const r of x.many ? [] : rows) r.stop?.abort();
   const fresh = (x.many ? files : files.slice(0, 1)).map((blob, i) => {
-    const name = names2[i] ?? "", why = refused(x, name, blob.type, blob.size);
+    const name = names3[i] ?? "", why = refused(x, name, blob.type, blob.size);
     return { name, size: blob.size, mime: blob.type, state: why ? "refused" : "uploading", part: 0, why, blob: why ? void 0 : blob };
   });
   return { rows: [...keep, ...fresh], send: fresh.filter((r) => r.state === "uploading") };
@@ -12540,6 +12819,7 @@ export {
   columns,
   composer,
   config,
+  counted,
   css,
   curves,
   dayShown,
@@ -12554,6 +12834,9 @@ export {
   diffNumbers,
   drawn,
   editor,
+  emojiFound,
+  emojiGroups,
+  emojiName,
   evaluate,
   expect,
   expr,
@@ -12583,6 +12866,7 @@ export {
   hits,
   hooks,
   hosts,
+  hue,
   icons,
   ids,
   images,
@@ -12612,6 +12896,9 @@ export {
   plot,
   pressed,
   prose,
+  quickEmoji,
+  reacted,
+  reactionName,
   reads,
   refused,
   role,
@@ -12641,6 +12928,7 @@ export {
   share,
   sheet,
   shortlist,
+  shownReactions,
   sideColumn,
   sideCount,
   sideIcon,
@@ -12661,6 +12949,12 @@ export {
   tiles,
   timeline,
   toast,
+  tokenKey,
+  tokenListId,
+  tokenMatch,
+  tokenRows,
+  tokenShortcut,
+  tokens,
   toneGlyph,
   tool,
   tree,

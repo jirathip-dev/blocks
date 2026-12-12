@@ -80,6 +80,10 @@ impl Run {
             .any(|n| said(&n))
     }
 
+    pub(crate) fn tree_nodes(&self) -> Vec<&Node> {
+        self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n).collect()
+    }
+
     pub(crate) fn dialog(&self) -> Option<&str> {
         let nodes = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
         nodes

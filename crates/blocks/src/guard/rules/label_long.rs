@@ -4,7 +4,7 @@ pub(super) const RULE: Rule = Rule {
     id: "lint/label-long",
     severity: Severity::Error,
     since: 1,
-    what: "a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20",
+    what: "a button, act or chip label, or a message's or tool's name, over 30 characters, a system message's divider label over 80, or a badge over 20",
     fix: "Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block.",
 };
 
@@ -15,6 +15,9 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
             "button" => labels.extend(text(b.o, "label")),
             "chips" | "choice" if b.o.get("name").is_some() => {
                 labels.extend(list(b.o, "options").filter_map(|o| text(o, "label")));
+            }
+            "message" if text(b.o, "role") == Some("system") => {
+                out.extend(text(b.o, "name").and_then(|l| long(l, 80)).map(|d| RULE.saw(&b.at, d)));
             }
             "message" | "tool" => labels.extend(text(b.o, "name")),
             _ => {}

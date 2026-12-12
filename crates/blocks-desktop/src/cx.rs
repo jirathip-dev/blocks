@@ -128,6 +128,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) on: bool,
     pub(crate) up: bool,
     pub(crate) follows: bool,
+    pub(crate) leads: bool,
     pub(crate) column: Option<Align>,
     pub(crate) lane: bool,
     pub(crate) lit: Option<Lit>,
@@ -177,6 +178,7 @@ impl<'a> Cx<'a> {
             on: true,
             up: true,
             follows: false,
+            leads: false,
             column: None,
             lane: false,
             lit: None,
@@ -256,6 +258,16 @@ impl<'a> Cx<'a> {
         }
     }
 
+    pub(crate) fn skip(&mut self, b: &Block) {
+        let at = self.next;
+        self.next += 1;
+        let mut n = self.plan.get(at).cloned().unwrap_or_else(|| stray(b));
+        n.drawn = Way::Hidden;
+        n.rect = None;
+        n.children.clear();
+        self.out.push(n);
+    }
+
     pub(crate) fn block(&mut self, ui: &mut Ui, b: &Block) {
         let at = self.next;
         self.next += 1;
@@ -283,10 +295,11 @@ impl<'a> Cx<'a> {
         inner.up = self.on;
         inner.column = self.column.take();
         inner.lane = std::mem::take(&mut self.lane);
-        let before = at.checked_sub(1).and_then(|i| plans.get(i));
-        inner.follows = before.is_some_and(|p| {
+        let same = |p: &Node| {
             p.drawn != Way::Hidden && p.kind == plan.kind && p.variant == plan.variant && p.name == plan.name
-        });
+        };
+        inner.follows = at.checked_sub(1).and_then(|i| plans.get(i)).is_some_and(same);
+        inner.leads = plans.get(at + 1).is_some_and(same);
         let r = ui.scope_builder(builder, |ui| {
             if let Some(id) = b.id() {
                 let author = format!("block:{id}");

@@ -1,0 +1,17 @@
+[
+  {
+    "rule": "lint/empty-state",
+    "at": "screen#chat-picker/message#d1",
+    "reason": "#913 lifts this for a system message: its `name` is the divider's label, drawn as visible text, so a divider needs no blocks"
+  },
+  {
+    "rule": "lint/empty-state",
+    "at": "screen#chat-picker/message#d2",
+    "reason": "#913 lifts this for a system message: its `name` is the divider's label, drawn as visible text, so a divider needs no blocks"
+  },
+  {
+    "rule": "lint/label-long",
+    "at": "screen#chat-picker/message#d2",
+    "reason": "#913 lifts this for a system message's `name`: a divider label may run to 80 characters (Cooee's \"Fresh start · earlier summarized\" is 32)"
+  }
+]

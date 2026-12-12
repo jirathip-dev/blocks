@@ -1,0 +1,19 @@
+{
+  "kind": "message",
+  "id": "mine",
+  "variant": "owner",
+  "drawn": "native",
+  "role": "article",
+  "name": "Me",
+  "children": [
+    {
+      "kind": "text",
+      "id": "mine-t",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "mine-t",
+      "children": []
+    }
+  ]
+}

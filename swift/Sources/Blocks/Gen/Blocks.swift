@@ -75,10 +75,12 @@ public struct Action: Codable, Equatable, Sendable {
 
 public struct Activity: Codable, Equatable, Sendable {
     public var phrase: String
+    public var shimmer: Bool?
     public var since: String
 
-    public init(phrase: String, since: String) {
+    public init(phrase: String, shimmer: Bool? = nil, since: String) {
         self.phrase = phrase
+        self.shimmer = shimmer
         self.since = since
     }
 }
@@ -197,6 +199,20 @@ public enum BarSeries: Codable, Equatable, Sendable {
     }
 }
 
+public struct BarToken: Codable, Equatable, Sendable {
+    public var avatar: String?
+    public var color: SeriesColour?
+    public var id: String
+    public var name: String
+
+    public init(avatar: String? = nil, color: SeriesColour? = nil, id: String, name: String) {
+        self.avatar = avatar
+        self.color = color
+        self.id = id
+        self.name = name
+    }
+}
+
 public enum Block: Codable, Equatable, Sendable {
     case screen(Screen)
     case modal(Modal)
@@ -245,9 +261,10 @@ public enum Block: Codable, Equatable, Sendable {
     case terminal(Terminal)
     case face(Face)
     case keyrow(Keyrow)
+    case tokens(Tokens)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -300,6 +317,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "terminal": self = try (try? Terminal(from: decoder)).map(Self.terminal) ?? .appBlock(JSONValue(from: decoder))
         case "face": self = try (try? Face(from: decoder)).map(Self.face) ?? .appBlock(JSONValue(from: decoder))
         case "keyrow": self = try (try? Keyrow(from: decoder)).map(Self.keyrow) ?? .appBlock(JSONValue(from: decoder))
+        case "tokens": self = try (try? Tokens(from: decoder)).map(Self.tokens) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -353,6 +371,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .terminal(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("terminal", forKey: .tag)
         case .face(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("face", forKey: .tag)
         case .keyrow(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("keyrow", forKey: .tag)
+        case .tokens(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tokens", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -2188,24 +2207,44 @@ public struct Message: Codable, Equatable, Sendable {
     public var activity: Activity?
     public var avatar: String?
     public var blocks: [Block]?
+    public var color: SeriesColour?
     public var files: [Attachment]?
     public var id: String?
+    public var look: MessageLook?
+    public var menu: [Act]?
     public var name: String
+    public var react: String?
+    public var reactions: [Reaction]?
     public var role: Role
     public var show: Expr?
+    public var tap: Tap?
     public var time: String?
 
-    public init(activity: Activity? = nil, avatar: String? = nil, blocks: [Block]? = nil, files: [Attachment]? = nil, id: String? = nil, name: String, role: Role, show: Expr? = nil, time: String? = nil) {
+    public init(activity: Activity? = nil, avatar: String? = nil, blocks: [Block]? = nil, color: SeriesColour? = nil, files: [Attachment]? = nil, id: String? = nil, look: MessageLook? = nil, menu: [Act]? = nil, name: String, react: String? = nil, reactions: [Reaction]? = nil, role: Role, show: Expr? = nil, tap: Tap? = nil, time: String? = nil) {
         self.activity = activity
         self.avatar = avatar
         self.blocks = blocks
+        self.color = color
         self.files = files
         self.id = id
+        self.look = look
+        self.menu = menu
         self.name = name
+        self.react = react
+        self.reactions = reactions
         self.role = role
         self.show = show
+        self.tap = tap
         self.time = time
     }
+}
+
+public struct MessageLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let `default` = Self(rawValue: "default")
+    public static let group = Self(rawValue: "group")
+    public static let all: [Self] = [.`default`, .group]
 }
 
 public struct Modal: Codable, Equatable, Sendable {
@@ -3171,6 +3210,18 @@ public struct Queued: Codable, Equatable, Sendable {
     public init(q: UInt64, text: String) {
         self.q = q
         self.text = text
+    }
+}
+
+public struct Reaction: Codable, Equatable, Sendable {
+    public var count: UInt64
+    public var emoji: String
+    public var mine: Bool?
+
+    public init(count: UInt64, emoji: String, mine: Bool? = nil) {
+        self.count = count
+        self.emoji = emoji
+        self.mine = mine
     }
 }
 
@@ -4810,6 +4861,32 @@ public struct ToggleLook: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let `switch` = Self(rawValue: "switch")
     public static let check = Self(rawValue: "check")
     public static let all: [Self] = [.`switch`, .check]
+}
+
+public struct Tokens: Codable, Equatable, Sendable {
+    public var action: String
+    public var empty: String?
+    public var filter: String?
+    public var id: String?
+    public var label: String
+    public var placeholder: String?
+    public var query: String?
+    public var rows: [Block]
+    public var show: Expr?
+    public var tokens: [BarToken]
+
+    public init(action: String, empty: String? = nil, filter: String? = nil, id: String? = nil, label: String, placeholder: String? = nil, query: String? = nil, rows: [Block], show: Expr? = nil, tokens: [BarToken]) {
+        self.action = action
+        self.empty = empty
+        self.filter = filter
+        self.id = id
+        self.label = label
+        self.placeholder = placeholder
+        self.query = query
+        self.rows = rows
+        self.show = show
+        self.tokens = tokens
+    }
 }
 
 public struct Tone: RawRepresentable, Hashable, Codable, Equatable, Sendable {

@@ -5,6 +5,10 @@ export declare function menu(name: string, label: string, acts: Act[], cls: stri
     said?: string;
     open?: string;
     part?: string;
+    first?: {
+        label: string;
+        go: () => void;
+    } | undefined;
 }): HTMLElement[];
 export declare function options(name: string, said: string, all: PickOption[], now: unknown, pick: (value: string) => void, c: Ctx, into: HTMLElement, button: HTMLElement): void;
 export declare function peeked(cls: string, l: Label, mark: <E extends HTMLElement>(e: E, l: Label) => E): DocumentFragment | null;

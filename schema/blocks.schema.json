@@ -146,10 +146,16 @@
       "type": "object"
     },
     "Activity": {
-      "description": "What a message's speaker is doing now: a short phrase and when it began.",
+      "description": "What a message's speaker is doing now: a short phrase and when it began; `shimmer` draws it as one line a sheen sweeps across, still under reduced motion.",
       "properties": {
         "phrase": {
           "type": "string"
+        },
+        "shimmer": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "since": {
           "type": "string"
@@ -275,7 +281,8 @@
               "gauge",
               "terminal",
               "face",
-              "keyrow"
+              "keyrow",
+              "tokens"
             ]
           },
           "type": "string"
@@ -446,6 +453,38 @@
         }
       ],
       "description": "One categorical colour for a bar, or several stacked into bands when the bar belongs to multiple groups."
+    },
+    "BarToken": {
+      "description": "A picked recipient in a token bar: its id, its name and its face.",
+      "properties": {
+        "avatar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeriesColour"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
     },
     "Block": {
       "anyOf": [
@@ -1060,6 +1099,19 @@
           "properties": {
             "type": {
               "const": "keyrow",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Tokens",
+          "properties": {
+            "type": {
+              "const": "tokens",
               "type": "string"
             }
           },
@@ -5753,7 +5805,7 @@
     },
     "Message": {
       "additionalProperties": true,
-      "description": "One message of a conversation: who said it, what was said as blocks, its attachments and what its speaker is doing now.",
+      "description": "One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: \"group\"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run.",
       "properties": {
         "activity": {
           "anyOf": [
@@ -5780,6 +5832,16 @@
             "null"
           ]
         },
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeriesColour"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "files": {
           "items": {
             "$ref": "#/$defs/Attachment"
@@ -5795,8 +5857,42 @@
             "null"
           ]
         },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MessageLook"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "menu": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "name": {
           "type": "string"
+        },
+        "react": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/Reaction"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "role": {
           "$ref": "#/$defs/Role"
@@ -5805,6 +5901,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
             },
             {
               "type": "null"
@@ -5823,6 +5929,20 @@
         "name"
       ],
       "type": "object"
+    },
+    "MessageLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "default",
+            "group"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Modal": {
       "additionalProperties": true,
@@ -7971,6 +8091,30 @@
       "required": [
         "q",
         "text"
+      ],
+      "type": "object"
+    },
+    "Reaction": {
+      "description": "One emoji reaction on a message: the emoji, how many reacted with it and whether I did.",
+      "properties": {
+        "count": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "emoji": {
+          "type": "string"
+        },
+        "mine": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "emoji",
+        "count"
       ],
       "type": "object"
     },
@@ -12202,6 +12346,77 @@
           "type": "string"
         }
       ]
+    },
+    "Tokens": {
+      "additionalProperties": true,
+      "description": "A To: bar: picked tokens with ×, then a field whose text filters `rows`, ordinary rows, in a pick list with ⌘1–⌘9; each pick or removal sends `action` with `values.tokens`, the ids left, and `values.picked` or `values.removed`, and with `filter` set the typed text is sent as `values.query`.",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": "array"
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens": {
+          "items": {
+            "$ref": "#/$defs/BarToken"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "action",
+        "tokens",
+        "rows"
+      ],
+      "type": "object"
     },
     "Tone": {
       "anyOf": [

@@ -1,10 +1,12 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Activity, Block, Part, Span, Tap, Text, Tool, ToolState};
+use crate::kind::{Act, Activity, Block, Fit, Part, Reaction, SeriesColour, Span, Tap, Text, Tone, Tool, ToolState};
 
 listed! { 35: Message(Message) = "message" }
 
 words!(Role { Agent, Owner, System });
+
+words!(MessageLook { Default, Group });
 
 wire! {
     /// A message's attachment: its name and what opens it; with `src` it is an image, drawn small.
@@ -16,7 +18,7 @@ wire! {
 }
 
 kind! {
-    /// One message of a conversation: who said it, what was said as blocks, its attachments and what its speaker is doing now.
+    /// One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: "group"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run.
     pub struct Message {
         id: Option<String>,
         role: Role,
@@ -26,7 +28,40 @@ kind! {
         blocks: Option<Vec<Block>>,
         files: Option<Vec<Attachment>>,
         activity: Option<Activity>,
+        reactions: Option<Vec<Reaction>>,
+        react: Option<String>,
+        menu: Option<Vec<Act>>,
+        tap: Option<Tap>,
+        look: Option<MessageLook>,
+        color: Option<SeriesColour>,
     }
+}
+
+impl Message {
+    /// The sender's palette slot from `0` to `11`: `color`'s, else the sum of the name's code points modulo twelve.
+    #[must_use]
+    pub fn hue(&self) -> usize {
+        self.color.as_ref().and_then(SeriesColour::index).unwrap_or_else(|| slot(&self.name))
+    }
+
+    fn unfit(&self) -> Option<String> {
+        let mut seen = std::collections::BTreeSet::new();
+        let all = self.reactions.iter().flatten();
+        all.map(|r| r.emoji.as_str())
+            .find(|e| !seen.insert(*e))
+            .map(|e| format!("two reactions with the emoji {e}"))
+    }
+}
+
+impl Fit for Message {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+}
+
+/// A name's palette slot from `0` to `11`: the sum of its code points modulo twelve.
+#[must_use]
+pub fn slot(name: &str) -> usize {
+    let sum = name.chars().fold(0, |a, c| (a + u32::from(c) % 12) % 12);
+    usize::try_from(sum).unwrap_or(0)
 }
 
 fn said(id: &str, text: &str) -> Block {
@@ -53,6 +88,7 @@ pub(super) fn sample() -> Vec<Block> {
     let doing = Activity {
         phrase: "Reading both files".into(),
         since: "2026-01-01T09:00:00Z".into(),
+        shimmer: None,
     };
     vec![
         Block::Message(Box::new(
@@ -77,4 +113,63 @@ pub(super) fn sample() -> Vec<Block> {
                 .activity(doing),
         )),
     ]
+    .into_iter()
+    .chain(wave())
+    .collect()
+}
+
+fn wave() -> Vec<Block> {
+    let act = |label: &str, action: &str, tone: Option<Tone>| Act {
+        label: label.into(),
+        action: Some(action.into()),
+        tone,
+        ..Act::default()
+    };
+    let reaction = |emoji: &str, count: u64, mine: bool| Reaction {
+        emoji: emoji.into(),
+        count,
+        mine: mine.then_some(true),
+    };
+    let open = Tap {
+        action: Some("open-summary".into()),
+        ..Tap::default()
+    };
+    let working = Activity {
+        phrase: "Mira and Scout are working…".into(),
+        since: "2026-01-01T09:00:00Z".into(),
+        shimmer: Some(true),
+    };
+    let group = |role: Role, name: &str, id: &str, text: &str| {
+        Message::new(role, name)
+            .id(id)
+            .time("09:12")
+            .look(MessageLook::Group)
+            .blocks(vec![said(&format!("{id}-t"), text)])
+    };
+    let messages = vec![
+        group(Role::Agent, "Mira", "reactions", "Can someone check 390 px before standup?")
+            .color(SeriesColour::Index(7))
+            .react("react")
+            .reactions(vec![
+                reaction("👍", 3, true),
+                reaction("🎉", 2, false),
+                reaction("👀", 1, false),
+            ])
+            .menu(vec![act("Reply", "reply", None), act("Copy", "copy", None)]),
+        Message::new(Role::System, "Yesterday").id("day"),
+        Message::new(Role::System, "Fresh start · earlier summarized")
+            .id("divider")
+            .tap(open)
+            .menu(vec![
+                act("Open summary", "summary", None),
+                act("Forget this", "forget", Some(Tone::Bad)),
+            ]),
+        group(Role::Agent, "Mira", "group", "Morning! Clean tokens are up on staging.").color(SeriesColour::Index(7)),
+        group(Role::Owner, "Me", "mine", "Checking 390 now."),
+        Message::new(Role::System, "Mira and Scout")
+            .id("working")
+            .look(MessageLook::Group)
+            .activity(working),
+    ];
+    messages.into_iter().map(|m| Block::Message(Box::new(m))).collect()
 }

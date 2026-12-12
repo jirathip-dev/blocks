@@ -1,0 +1,6 @@
+{
+  "type": "message",
+  "id": "day",
+  "role": "system",
+  "name": "Yesterday"
+}

@@ -29,6 +29,12 @@
   "media": { "long": ["caption", "text"], "empty": "marks", "many": "marks" },
   "message": { "long": ["name", "text", "summary", "body"], "empty": "blocks", "many": "blocks" },
   "message-activity": { "long": ["name", "phrase"], "why": "a working message's one phrase and no blocks yet: message-empty and message-many cover its blocks" },
+  "message-day": { "long": ["name"], "why": "a plain divider is one label: no content to empty or repeat" },
+  "message-divider": { "long": ["name", "label"], "why": "a divider is one label; its menu is the row menu that row and list cover" },
+  "message-group": { "long": ["name", "text"], "empty": "blocks", "why": "one bubble: a run is several messages, which the list and screen fixtures repeat" },
+  "message-mine": { "long": ["text"], "empty": "blocks", "why": "one bubble: a run is several messages, which the list and screen fixtures repeat" },
+  "message-reactions": { "long": ["name", "text"], "empty": "reactions", "many": "reactions" },
+  "message-working": { "long": ["phrase"], "why": "a working message's one phrase and no blocks: message-empty and message-many cover its blocks" },
   "modal": { "long": ["title", "message", "markdown"], "empty": "blocks", "many": "blocks" },
   "nav": { "long": ["label", "title"], "empty": "groups", "many": "groups" },
   "pages": { "long": ["title", "note", "alt"], "empty": "pages", "many": "pages" },
@@ -51,6 +57,7 @@
   "timeline": { "long": ["title", "subtitle", "label"], "empty": "tracks", "many": "tracks" },
   "toast": { "long": ["title", "label"], "why": "one line: an empty title draws its fallback, and one toast shows at a time" },
   "text": { "long": ["markdown", "text"], "why": "one text: its empty is no block at all; its parts' empty and many rows are prose's, the same parts drawn the same way" },
+  "tokens": { "long": ["label", "name", "title", "subtitle"], "empty": "rows", "many": "rows" },
   "tool": { "long": ["name", "summary", "body"], "why": "one call: no list to empty or repeat" },
   "web": { "why": "an embedded page: its text and rows are the page's, not the kind's" }
 }

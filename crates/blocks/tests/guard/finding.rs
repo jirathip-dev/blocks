@@ -17,7 +17,7 @@ fn a_finding_carries_its_rules_fix_and_names_the_block_by_its_ids() {
     assert_eq!(f.file, "fixtures/guard/bad/lint/label-long.json");
     assert_eq!(
         f.message,
-        "a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20: 38 characters"
+        "a button, act or chip label, or a message's or tool's name, over 30 characters, a system message's divider label over 80, or a badge over 20: 38 characters"
     );
     assert_eq!(f.fix, guard::rule("lint/label-long").unwrap().fix);
     let json = serde_json::to_value(f).unwrap();

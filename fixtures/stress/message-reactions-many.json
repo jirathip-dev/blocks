@@ -1,0 +1,905 @@
+{
+  "blocks": [
+    {
+      "id": "reactions-t",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Can someone check 390 px before standup?"
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    }
+  ],
+  "color": 7,
+  "id": "reactions",
+  "look": "group",
+  "menu": [
+    {
+      "action": "reply",
+      "label": "Reply"
+    },
+    {
+      "action": "copy",
+      "label": "Copy"
+    }
+  ],
+  "name": "Mira",
+  "react": "react",
+  "reactions": [
+    {
+      "count": 3,
+      "emoji": "👍-0",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-1"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-2"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-3",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-4"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-5"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-6",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-7"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-8"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-9",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-10"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-11"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-12",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-13"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-14"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-15",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-16"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-17"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-18",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-19"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-20"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-21",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-22"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-23"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-24",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-25"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-26"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-27",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-28"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-29"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-30",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-31"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-32"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-33",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-34"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-35"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-36",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-37"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-38"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-39",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-40"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-41"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-42",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-43"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-44"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-45",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-46"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-47"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-48",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-49"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-50"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-51",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-52"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-53"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-54",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-55"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-56"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-57",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-58"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-59"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-60",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-61"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-62"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-63",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-64"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-65"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-66",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-67"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-68"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-69",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-70"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-71"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-72",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-73"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-74"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-75",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-76"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-77"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-78",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-79"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-80"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-81",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-82"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-83"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-84",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-85"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-86"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-87",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-88"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-89"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-90",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-91"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-92"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-93",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-94"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-95"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-96",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-97"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-98"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-99",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-100"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-101"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-102",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-103"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-104"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-105",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-106"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-107"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-108",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-109"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-110"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-111",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-112"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-113"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-114",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-115"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-116"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-117",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-118"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-119"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-120",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-121"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-122"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-123",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-124"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-125"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-126",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-127"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-128"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-129",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-130"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-131"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-132",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-133"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-134"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-135",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-136"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-137"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-138",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-139"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-140"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-141",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-142"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-143"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-144",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-145"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-146"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-147",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-148"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-149"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-150",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-151"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-152"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-153",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-154"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-155"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-156",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-157"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-158"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-159",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-160"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-161"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-162",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-163"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-164"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-165",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-166"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-167"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-168",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-169"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-170"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-171",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-172"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-173"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-174",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-175"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-176"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-177",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-178"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-179"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-180",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-181"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-182"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-183",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-184"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-185"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-186",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-187"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-188"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-189",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-190"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-191"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-192",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-193"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-194"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-195",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-196"
+    },
+    {
+      "count": 1,
+      "emoji": "👀-197"
+    },
+    {
+      "count": 3,
+      "emoji": "👍-198",
+      "mine": true
+    },
+    {
+      "count": 2,
+      "emoji": "🎉-199"
+    }
+  ],
+  "role": "agent",
+  "time": "09:12",
+  "type": "message"
+}

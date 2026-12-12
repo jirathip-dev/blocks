@@ -1,0 +1,37 @@
+{
+  "blocks": [
+    {
+      "id": "reactions-t",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Can someone check 390 px before standup?"
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    }
+  ],
+  "color": 7,
+  "id": "reactions",
+  "look": "group",
+  "menu": [
+    {
+      "action": "reply",
+      "label": "Reply"
+    },
+    {
+      "action": "copy",
+      "label": "Copy"
+    }
+  ],
+  "name": "Mira",
+  "react": "react",
+  "reactions": [],
+  "role": "agent",
+  "time": "09:12",
+  "type": "message"
+}

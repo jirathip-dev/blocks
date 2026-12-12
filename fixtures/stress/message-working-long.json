@@ -1,0 +1,12 @@
+{
+  "activity": {
+    "phrase": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+    "shimmer": true,
+    "since": "2026-01-01T09:00:00Z"
+  },
+  "id": "working",
+  "look": "group",
+  "name": "Mira and Scout",
+  "role": "system",
+  "type": "message"
+}

@@ -1,11 +1,13 @@
 import { clock, secs } from "../../core/clock.ts";
 import { faceName } from "../../core/kind/face.ts";
-import { ext, initial, roleWord } from "../../core/kind/message.ts";
-import type { Activity, Attachment, Message } from "../../gen/types.ts";
+import { counted, ext, hue, initial, reacted, reactionName, roleWord, shownReactions } from "../../core/kind/message.ts";
+import type { Activity, Attachment, Message, Reaction } from "../../gen/types.ts";
 import { acts, linkable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { el, h, href } from "../dom.ts";
+import { btn, el, h, href } from "../dom.ts";
+import { menu } from "../menu.ts";
+import { held, type Picks, picker, smileyPlus } from "../../picker.ts";
 
 function initials(name: string): HTMLElement {
   const i = h("span", "mav ini", initial(name));
@@ -13,11 +15,13 @@ function initials(name: string): HTMLElement {
   return i;
 }
 
+const hidden = <E extends Element>(e: E): E => (e.setAttribute("aria-hidden", "true"), e);
+
 function avatar(b: Message): HTMLElement | null {
-  if (b.role === "system") return null;
+  if (b.role === "system" || (b.look === "group" && b.role === "owner")) return null;
+  if (b.look === "group") return hidden(h("span", "gav", initial(b.name)));
   const a = b.avatar != null && linkable(b.avatar) ? Object.assign(el("img", "mav b-message__avatar"), { src: b.avatar, alt: "" }) : initials(b.name);
-  a.setAttribute("aria-hidden", "true");
-  return a;
+  return hidden(a);
 }
 
 type Doing = { phrase: string; said: boolean };
@@ -26,8 +30,7 @@ const doing = new Map<string, Doing>();
 const shown = (text: string, cls: string): HTMLElement => {
   const p = h("span", cls, text);
   p.title = text;
-  p.setAttribute("aria-hidden", "true");
-  return p;
+  return hidden(p);
 };
 
 const leaves = (e: HTMLElement): HTMLElement => {
@@ -36,20 +39,26 @@ const leaves = (e: HTMLElement): HTMLElement => {
   return e;
 };
 
+const sheen = (phrase: string) => {
+  const w = hidden(el("span", "msw"));
+  w.dataset["p"] = phrase;
+  return w;
+};
+
 function activity(b: Message, a: Activity, key: string): HTMLElement {
   const was = doing.get(key);
   const moved = was != null && was.phrase !== a.phrase;
   const d: Doing = { phrase: a.phrase, said: was?.phrase === a.phrase && was.said };
   doing.set(key, d);
   const live = h("span", "b-sr", d.said ? `${b.name}: ${a.phrase}` : "");
-  const well = h("span", "maw", ...(was && moved ? [leaves(shown(was.phrase, "map mao"))] : []), shown(a.phrase, moved ? "map mai" : "map"));
-  const t = h("span", "mat");
-  t.setAttribute("aria-hidden", "true");
-  const row = h("p", "mact", live, well, t);
+  const well = h("span", "maw", ...(was && moved ? [leaves(shown(was.phrase, "map mao"))] : []), shown(a.phrase, moved ? "map mai" : "map"), ...(a.shimmer ? [sheen(a.phrase)] : []));
+  const t = hidden(h("span", "mat"));
+  const row = h("p", a.shimmer ? "mact msh" : "mact", live, well, t);
+  if (a.shimmer) row.title = a.phrase;
   for (const [k, v] of Object.entries({ role: "status", "aria-live": "polite", "aria-atomic": "true" })) row.setAttribute(k, v);
   const tick = () => {
     const s = secs(a.since);
-    t.textContent = s >= 10 ? `· ${clock(s)}` : "";
+    t.textContent = s >= 10 && !a.shimmer ? `· ${clock(s)}` : "";
   };
   tick();
   const every = setInterval(() => (row.isConnected ? tick() : clearInterval(every)), 1000);
@@ -74,30 +83,136 @@ function file(f: Attachment, c: Ctx): HTMLElement {
   return e;
 }
 
-export function message(b: Message, c: Ctx): HTMLElement {
-  const m = el("article", "msg");
-  const face = avatar(b);
-  if (face) m.append(face);
-  m.append(h("div", "mh", h("span", "mn b-message__name", b.name), h("span", "mr", roleWord(b.role)), ...(b.time ? [h("time", "mt", b.time)] : [])));
-  const body = h("div", "mb", ...kids(b.blocks, c));
-  const files = b.files ?? [];
-  if (files.length) {
-    const images = files.filter((f) => f.src != null && linkable(f.src));
-    const box = h("div", "mf b-message__files");
-    if (images.length) box.append(h("div", "mfi", ...images.map((f) => file(f, c))));
-    box.append(...files.filter((f) => !images.includes(f)).map((f) => file(f, c)));
-    body.append(box);
+const seen = new Map<string, Map<string, number>>();
+
+function landed(before: number | undefined, count: number): string {
+  if (before == null) return " pop";
+  return count > before ? " up" : "";
+}
+
+function chip(r: Reaction, was: Map<string, number> | undefined, live: boolean, flip: (r: Reaction) => void): HTMLElement {
+  const pill = h("span", "rxpill", ...(r.mine ? [hidden(h("span", "rxm", "✓"))] : []), h("span", "rxe", r.emoji), h("span", "rxn", counted(r.count)));
+  const before = was?.get(r.emoji);
+  const moved = was == null ? "" : landed(before, r.count);
+  const c: HTMLElement = live ? Object.assign(el("button", `rxc${r.mine ? " mine" : ""}${moved}`), { type: "button" }) : el("span", `rxc${r.mine ? " mine" : ""}`);
+  c.append(pill);
+  c.setAttribute("aria-label", reactionName(r));
+  if (!live) c.setAttribute("role", "img");
+  else {
+    c.setAttribute("aria-pressed", String(!!r.mine));
+    c.onclick = () => flip(r);
   }
-  const key = `${c.screen}:${String(b.id)}`;
+  return c;
+}
+
+type Reactions = Picks & { row: HTMLElement; add: HTMLElement | null; send: (e: string, on: boolean) => void };
+
+function reactions(b: Message, c: Ctx, key: string, open: (opener: HTMLElement) => void): Reactions {
+  const action = b.react ?? null;
+  let list = shownReactions(b.reactions);
+  const row = h("div", "rxr");
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "Reactions");
+  const add = action ? Object.assign(h("button", "rxc rxa", h("span", "rxpill", smileyPlus())), { type: "button" }) : null;
+  if (add) {
+    add.setAttribute("aria-label", "Add reaction");
+    add.setAttribute("aria-haspopup", "dialog");
+    add.setAttribute("aria-expanded", "false");
+    add.onclick = () => open(add);
+  }
+  const draw = () => {
+    const was = seen.get(key);
+    seen.set(key, new Map(list.map((r) => [r.emoji, r.count])));
+    row.replaceChildren(...list.map((r) => chip(r, was, action != null, (x) => send(x.emoji, !x.mine))), ...(add && list.length ? [add] : []));
+    row.hidden = !list.length;
+  };
+  const send = (emoji: string, on: boolean) => {
+    if (!action) return;
+    const before = list;
+    list = reacted(list, emoji, on);
+    draw();
+    void c.act({ action, block: b.id, values: { emoji, on } }, row).then((ok) => {
+      if (ok) return;
+      list = before;
+      draw();
+    });
+  };
+  draw();
+  return { row, add, mine: (e) => list.some((r) => r.emoji === e && !!r.mine), pick: (e) => send(e, true), send };
+}
+
+function divider(b: Message, c: Ctx): HTMLElement {
+  const m = el("article", "msg dv");
+  const line = () => hidden(el("span", "dvl"));
+  const tap = b.tap;
+  const url = urlOf(tap);
+  const mid = tap ? btn(`${b.name} ›`, "dvt tap", url, sends(tap)) : h("span", "dvt", b.name);
+  if (tap) {
+    mid.setAttribute("aria-label", b.name);
+    if (!url) mid.onclick = () => c.tap(tap);
+  }
+  m.append(line(), mid, line());
+  const [more, pop] = menu("menu", "⋯", b.menu ?? [], "dvm", c, { block: b.id, said: `More: ${b.name}` });
+  if (more && pop) {
+    pop.classList.remove("as-surface");
+    m.append(more, pop);
+    held(m, () => pop.showPopover({ source: more }));
+  }
+  if (b.blocks?.length) m.append(h("div", "mb", ...kids(b.blocks, c)));
+  return m;
+}
+
+function head(b: Message, group: boolean): HTMLElement | null {
+  if (b.activity?.shimmer || (group && b.role === "owner")) return null;
+  return h("div", "mh", h("span", "mn b-message__name", b.name), ...(group ? [] : [h("span", "mr", roleWord(b.role))]), ...(b.time ? [h("time", "mt", b.time)] : []));
+}
+
+function files(list: Attachment[], c: Ctx): HTMLElement[] {
+  if (!list.length) return [];
+  const images = list.filter((f) => f.src != null && linkable(f.src));
+  const box = h("div", "mf b-message__files");
+  if (images.length) box.append(h("div", "mfi", ...images.map((f) => file(f, c))));
+  box.append(...list.filter((f) => !images.includes(f)).map((f) => file(f, c)));
+  return [box];
+}
+
+function doings(b: Message, body: HTMLElement, key: string): void {
   const was = doing.get(key);
   if (b.activity) body.append(activity(b, b.activity, key));
   else if (was) {
     doing.delete(key);
-    const gone = leaves(h("p", "mact mao", h("span", "maw", shown(was.phrase, "map"))));
-    gone.setAttribute("aria-hidden", "true");
     body.classList.add("mho");
-    body.append(gone);
+    body.append(hidden(leaves(h("p", "mact mao", h("span", "maw", shown(was.phrase, "map"))))));
   }
+}
+
+function reacts(m: HTMLElement, body: HTMLElement, b: Message, c: Ctx, key: string): void {
+  let opener: HTMLElement | null = null;
+  const rx = reactions(b, c, key, (o) => picker(m, o, rx));
+  if (b.reactions || b.react) m.append(rx.row);
+  const [more, pop] = menu("menu", "⋯", b.menu ?? [], "mmo", c, { block: b.id, said: `More: ${b.name}`, first: b.react ? { label: "Add reaction…", go: () => picker(m, rx.add?.isConnected && !rx.row.hidden ? rx.add : (opener ?? m), rx) } : undefined });
+  if (more && pop) {
+    pop.classList.remove("as-surface");
+    opener = more;
+    m.append(more, pop);
+  }
+  if (b.react) held(body, () => picker(m, rx.add && !rx.row.hidden ? rx.add : (opener ?? m), rx));
+}
+
+export function message(b: Message, c: Ctx): HTMLElement {
+  const key = `${c.screen}:${String(b.id)}`;
+  if (b.role === "system" && !b.activity && !doing.has(key)) return divider(b, c);
+  const m = el("article", "msg");
+  const group = b.look === "group";
+  if (group) {
+    m.classList.add("grp", "run-end");
+    m.style.setProperty("--who", `var(--cat-${hue(b.name, b.color)})`);
+  }
+  if (b.activity?.shimmer) m.classList.add("shimmer");
+  m.append(...[avatar(b), head(b, group)].filter((e) => e != null));
+  const body = h("div", "mb", ...kids(b.blocks, c), ...files(b.files ?? [], c));
+  doings(b, body, key);
   m.append(body);
+  if (b.role !== "system") reacts(m, body, b, c, key);
   return m;
 }

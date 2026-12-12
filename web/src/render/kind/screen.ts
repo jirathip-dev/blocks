@@ -73,8 +73,9 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   }
   s.append(...head, ...kids(b.blocks, c));
   if (b.focus) {
+    const pinned = new Set<Element>(s.querySelector(":scope > .tkb") ? head : []);
     const m = el("div", "msgs");
-    m.append(...Array.from(s.children).filter((e) => !e.matches(".row.sticky, .cmp")));
+    m.append(...Array.from(s.children).filter((e) => !pinned.has(e) && !e.matches(".row.sticky, .cmp, .tkb")));
     s.insertBefore(m, s.querySelector(":scope > .cmp"));
   }
   return opened(s, b);

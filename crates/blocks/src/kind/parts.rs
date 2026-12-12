@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Number, Value};
 
-use super::Block;
+use super::{Block, SeriesColour};
 use crate::expr::Expr;
 
 /// A field sent as `null` when it has no value, rather than left out.
@@ -640,10 +640,30 @@ wire! {
 }
 
 wire! {
-    /// What a message's speaker is doing now: a short phrase and when it began.
+    /// What a message's speaker is doing now: a short phrase and when it began; `shimmer` draws it as one line a sheen sweeps across, still under reduced motion.
     pub struct Activity {
         phrase: String,
         since: String,
+        shimmer: Option<bool>,
+    }
+}
+
+wire! {
+    /// One emoji reaction on a message: the emoji, how many reacted with it and whether I did.
+    pub struct Reaction {
+        emoji: String,
+        count: u64,
+        mine: Option<bool>,
+    }
+}
+
+wire! {
+    /// A picked recipient in a token bar: its id, its name and its face.
+    pub struct BarToken {
+        id: String,
+        name: String,
+        avatar: Option<String>,
+        color: Option<SeriesColour>,
     }
 }
 

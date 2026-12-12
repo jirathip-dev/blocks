@@ -1,5 +1,5 @@
 extension Block {
-    package static let hosts: [String: String] = ["screen": "blocks", "modal": "blocks", "sheet": "blocks", "section": "blocks", "card": "blocks", "message": "blocks", "tool": "blocks", "list": "rows", "scene": "lanes", "row": "rounds", "table": "rows"]
+    package static let hosts: [String: String] = ["screen": "blocks", "modal": "blocks", "sheet": "blocks", "section": "blocks", "card": "blocks", "message": "blocks", "tool": "blocks", "list": "rows", "scene": "lanes", "row": "rounds", "table": "rows", "tokens": "rows"]
     package static let walked = ["blocks", "rows", "buttons", "rounds", "lanes"]
 
     package var typeAndID: (type: String, id: String?) {
@@ -51,6 +51,7 @@ extension Block {
         case .terminal(let b): ("terminal", b.id)
         case .face(let b): ("face", b.id)
         case .keyrow(let b): ("keyrow", b.id)
+        case .tokens(let b): ("tokens", b.id)
         case .appBlock(let b): (b.type, b.id)
         }
     }
