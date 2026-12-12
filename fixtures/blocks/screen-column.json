@@ -1,0 +1,103 @@
+{
+  "type": "screen",
+  "id": "column",
+  "title": "Profile",
+  "actions": [
+    {
+      "label": "Save",
+      "action": "save"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sidebar",
+      "id": "column-nav",
+      "label": "main",
+      "brand": {
+        "label": "Workspace",
+        "href": "#home",
+        "icon": "◈"
+      },
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Home",
+              "href": "#home",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
+            },
+            {
+              "label": "Inbox",
+              "href": "#inbox",
+              "icon": "✉",
+              "current": true,
+              "badge": {
+                "count": 12
+              }
+            }
+          ]
+        },
+        {
+          "title": "Work",
+          "links": [
+            {
+              "label": "Projects",
+              "icon": "◆",
+              "open": true,
+              "children": [
+                {
+                  "label": "Spring launch",
+                  "href": "#spring"
+                },
+                {
+                  "label": "Archive",
+                  "href": "#archive"
+                }
+              ]
+            },
+            {
+              "label": "Alerts",
+              "href": "#alerts",
+              "icon": "⚑",
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              }
+            }
+          ]
+        }
+      ],
+      "footer": [
+        {
+          "label": "Settings",
+          "href": "#settings",
+          "icon": "⚙"
+        }
+      ],
+      "empty": "No pages yet"
+    },
+    {
+      "type": "form",
+      "id": "profile",
+      "action": "save",
+      "fields": [
+        {
+          "type": "text",
+          "name": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "name": "email",
+          "label": "Email"
+        },
+        {
+          "type": "text",
+          "name": "phone",
+          "label": "Phone"
+        }
+      ]
+    }
+  ],
+  "width": "medium"
+}

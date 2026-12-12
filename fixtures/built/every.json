@@ -1322,6 +1322,153 @@
       "type": "screen"
     },
     {
+      "bar": false,
+      "blocks": [
+        {
+          "fallback": {
+            "title": "list"
+          },
+          "id": "chats",
+          "rows": [
+            {
+              "id": "chat-1",
+              "title": "Pip · the build is green",
+              "type": "row"
+            },
+            {
+              "id": "chat-2",
+              "title": "Ada · two new replies",
+              "type": "row"
+            },
+            {
+              "id": "chat-3",
+              "title": "Kit · lunch?",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "fallback": {
+        "title": "Home"
+      },
+      "id": "bare",
+      "title": "Home",
+      "type": "screen"
+    },
+    {
+      "actions": [
+        {
+          "action": "save",
+          "label": "Save"
+        }
+      ],
+      "blocks": [
+        {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "fallback": {
+            "title": "main"
+          },
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "column-nav",
+          "label": "main",
+          "type": "sidebar"
+        },
+        {
+          "action": "save",
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "label": "Name",
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "label": "Phone",
+              "name": "phone",
+              "type": "text"
+            }
+          ],
+          "id": "profile",
+          "type": "form"
+        }
+      ],
+      "fallback": {
+        "title": "Profile"
+      },
+      "id": "column",
+      "title": "Profile",
+      "type": "screen",
+      "width": "medium"
+    },
+    {
       "blocks": [
         {
           "id": "modal-note",

@@ -1,0 +1,13 @@
+{
+  "actions": [
+    {
+      "action": "save",
+      "label": "Save"
+    }
+  ],
+  "blocks": [],
+  "id": "column",
+  "title": "Profile",
+  "type": "screen",
+  "width": "medium"
+}

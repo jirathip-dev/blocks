@@ -1,8 +1,9 @@
-use blocks::{Block, Screen, SectionEdge, SectionSide};
+use blocks::{Block, Screen, ScreenWidth, SectionEdge, SectionSide};
 use egui::{Align, Layout, RichText, Ui};
 
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::look::S4;
 use crate::menu;
 
 pub(super) const DRAW: Option<Draw<Screen>> = Some(draw);
@@ -11,8 +12,45 @@ const WIDE: f32 = 760.0;
 
 fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     cx.lit = b.at.as_deref().map(|at| super::message::opened(at, ui, cx));
-    let acts = b.actions.as_deref().unwrap_or_default();
     let all = b.blocks.as_deref().unwrap_or_default();
+    if b.bar != Some(false) {
+        head(b, all, ui, cx);
+    }
+    let cap = match b.width {
+        Some(ScreenWidth::Narrow) => 40.0 * S4,
+        Some(ScreenWidth::Medium) => 55.0 * S4,
+        Some(ScreenWidth::Wide) => 75.0 * S4,
+        _ => f32::INFINITY,
+    };
+    let pad = ((ui.available_width() - cap) / 2.0).floor();
+    if pad <= 0.0 {
+        return columns(b, all, ui, cx);
+    }
+    for run in all.chunk_by(|x, y| rail(x) == rail(y)) {
+        if run.iter().any(rail) {
+            cx.blocks(ui, run);
+            continue;
+        }
+        ui.horizontal_top(|ui| {
+            ui.add_space(pad);
+            ui.vertical(|ui| {
+                ui.set_width(cap);
+                columns(b, run, ui, cx);
+            });
+        });
+    }
+}
+
+fn rail(x: &Block) -> bool {
+    match x {
+        Block::Sidebar(_) => true,
+        Block::Nav(n) => !n.bar(),
+        _ => false,
+    }
+}
+
+fn head(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+    let acts = b.actions.as_deref().unwrap_or_default();
     if all.is_empty() && (!acts.is_empty() || b.status.is_some()) {
         draw_bar(b, acts, ui, cx);
         return;
@@ -41,7 +79,6 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
             });
         }
     }
-    columns(b, all, ui, cx);
 }
 
 fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
@@ -55,11 +92,6 @@ fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     };
     let pick = |at: Option<bool>| all.iter().filter(|x| edge(x) == at).cloned().collect::<Vec<Block>>();
     let (start, rest, end) = (pick(Some(true)), pick(None), pick(Some(false)));
-    let rail = |x: &Block| match x {
-        Block::Sidebar(_) => true,
-        Block::Nav(n) => !n.bar(),
-        _ => false,
-    };
     let (rails, main): (Vec<Block>, Vec<Block>) = rest.into_iter().partition(rail);
     if b.focus == Some(true) || (start.is_empty() && end.is_empty()) || main.is_empty() {
         return cx.blocks(ui, all);

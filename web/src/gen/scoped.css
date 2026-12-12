@@ -1318,6 +1318,8 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .scr-side.rail>.sec>h3{writing-mode:vertical-rl;margin:0}
 }
 @media (max-width:599px){.scr>.tabh>.b-screen__title{font-size:var(--fs-title);line-height:1}}
+.scr[data-width=narrow]{--scr-w:calc(40 * var(--s4))}.scr[data-width=medium]{--scr-w:calc(55 * var(--s4))}.scr[data-width=wide]{--scr-w:calc(75 * var(--s4))}
+.scr[data-width]>:not(.tabh,.sd){margin-inline:max(0px,(100% - var(--scr-w)) / 2)}
 .secret .fd input{border-radius:var(--radius);letter-spacing:.12em}
 .secret .fd input::placeholder{letter-spacing:0;color:var(--mute)}
 .secret .fd input:focus{outline:2px solid var(--l);outline-offset:-1px;border-color:var(--l)}

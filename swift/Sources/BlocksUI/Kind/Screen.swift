@@ -9,26 +9,48 @@ internal struct ScreenBlock: View {
 
     internal var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 8) {
-                if shown { heading }
-                Spacer(minLength: 4)
-                ForEach(Array((block.actions ?? []).enumerated()), id: \.offset) { _, item in
-                    ToolbarItemView(item: item)
+            if block.bar != false { bar }
+            if let column {
+                VStack(alignment: .leading, spacing: gap) {
+                    ForEach(Array(Self.runs(block.blocks ?? []).enumerated()), id: \.offset) { _, run in
+                        if run.contains(where: Self.rail) {
+                            BlockStack(blocks: run, spacing: gap)
+                        } else {
+                            stack(run).frame(maxWidth: column, alignment: .leading).frame(maxWidth: .infinity)
+                        }
+                    }
                 }
-                if block.refresh == true, let refresh {
-                    Button(action: refresh) { RoundButton(symbol: "arrow.clockwise", ascii: "r", size: 36) }
-                        .buttonStyle(.plain).accessibilityLabel("Refresh")
-                }
-                if let done = block.done { DoneButton(done: done) }
-                if let status = block.status { ScreenStatus(status: status) }
+            } else {
+                stack(block.blocks ?? [])
             }
-            .modifier(BoxTitle())
-            stack
         }
         .modifier(Grounded())
         .modifier(BuildsUp())
         .modifier(MessagesArrive(screen: block))
         .modifier(OpensAt(at: block.at))
+    }
+
+    private var gap: CGFloat { look.tiles.map { $0.dotGap * 2 } ?? 14 }
+
+    private var column: CGFloat? {
+        zip(ScreenWidth.all, [40, 55, 75] as [CGFloat]).first { $0.0 == block.width }.map { Token.s4 * $0.1 }
+    }
+
+    private var bar: some View {
+        HStack(spacing: 8) {
+            if shown { heading }
+            Spacer(minLength: 4)
+            ForEach(Array((block.actions ?? []).enumerated()), id: \.offset) { _, item in
+                ToolbarItemView(item: item)
+            }
+            if block.refresh == true, let refresh {
+                Button(action: refresh) { RoundButton(symbol: "arrow.clockwise", ascii: "r", size: 36) }
+                    .buttonStyle(.plain).accessibilityLabel("Refresh")
+            }
+            if let done = block.done { DoneButton(done: done) }
+            if let status = block.status { ScreenStatus(status: status) }
+        }
+        .modifier(BoxTitle())
     }
 
     private var heading: some View {
@@ -52,9 +74,7 @@ internal struct ScreenBlock: View {
         }
     }
 
-    @ViewBuilder private var stack: some View {
-        let all = block.blocks ?? []
-        let gap = look.tiles.map { $0.dotGap * 2 } ?? 14
+    @ViewBuilder private func stack(_ all: [Block]) -> some View {
         let side = block.focus == true ? [] : all.filter { Self.aside($0) != nil }
         let rest = all.filter { Self.aside($0) == nil }
         let mains = rest.filter { !Self.rail($0) }
@@ -77,6 +97,12 @@ internal struct ScreenBlock: View {
                     if !end.isEmpty { BlockStack(blocks: end, spacing: gap) }
                 }
             }
+        }
+    }
+
+    private static func runs(_ all: [Block]) -> [[Block]] {
+        all.reduce(into: []) { out, x in
+            if let last = out.last?.last, rail(last) == rail(x) { out[out.count - 1].append(x) } else { out.append([x]) }
         }
     }
 

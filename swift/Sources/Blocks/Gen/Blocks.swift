@@ -3536,6 +3536,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var at: String?
     public var back: String?
     public var badge: UInt64?
+    public var bar: Bool?
     public var blocks: [Block]?
     public var done: Submit?
     public var focus: Bool?
@@ -3557,13 +3558,15 @@ public struct Screen: Codable, Equatable, Sendable {
     public var title: String?
     public var trail: [String]?
     public var url: String?
+    public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
         self.aside = aside
         self.at = at
         self.back = back
         self.badge = badge
+        self.bar = bar
         self.blocks = blocks
         self.done = done
         self.focus = focus
@@ -3585,7 +3588,17 @@ public struct Screen: Codable, Equatable, Sendable {
         self.title = title
         self.trail = trail
         self.url = url
+        self.width = width
     }
+}
+
+public struct ScreenWidth: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let narrow = Self(rawValue: "narrow")
+    public static let medium = Self(rawValue: "medium")
+    public static let wide = Self(rawValue: "wide")
+    public static let all: [Self] = [.narrow, .medium, .wide]
 }
 
 public struct SearchField: Codable, Equatable, Sendable {

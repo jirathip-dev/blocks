@@ -14,11 +14,13 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         (false, true) => "scr split",
         (false, false) => "scr",
     };
-    w.open_block("div", cls, b, &[]);
+    let width = get(b, "width").filter(|x| ["narrow", "medium", "wide"].contains(x));
+    w.open_block("div", cls, b, &width.map(|x| ("data-width", x)).into_iter().collect::<Vec<_>>());
     let back = get(b, "back").filter(|t| !t.is_empty());
     let acts = list(b, "actions");
     let ham = list(b, "blocks").iter().any(super::sidebar::drawer);
-    if get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() || ham {
+    let barred = b.get("bar").and_then(Value::as_bool) != Some(false);
+    if barred && (get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() || ham) {
         bar(w, b, back, acts);
     }
     if let Some(Columns { rails, start, main, side }) = split {

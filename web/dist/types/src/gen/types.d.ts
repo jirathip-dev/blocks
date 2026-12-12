@@ -1352,6 +1352,7 @@ export type Screen = {
     at?: string | null;
     back?: string | null;
     badge?: number | null;
+    bar?: boolean | null;
     blocks?: Block[] | null;
     done?: Submit | null;
     focus?: boolean | null;
@@ -1373,7 +1374,9 @@ export type Screen = {
     title?: string | null;
     trail?: string[] | null;
     url?: string | null;
+    width?: ScreenWidth | null;
 };
+export type ScreenWidth = "narrow" | "medium" | "wide";
 export type SearchField = {
     checks?: Check[] | null;
     divider?: boolean | null;

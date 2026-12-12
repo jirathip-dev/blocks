@@ -8,6 +8,8 @@ import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { ticked } from "../text.ts";
 import { openAt } from "../../opened.ts";
 
+const widths = new Set(["narrow", "medium", "wide"]);
+
 function navOpener(b: Screen): HTMLElement | null {
   const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
   return nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
@@ -35,7 +37,7 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
   if (b.aside) head.append(h("span", "sba", b.aside));
   for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { part: "as-button-label" }) : [labelled(button(a, "b-screen__actions"))]));
   if (b.status) head.append(h("span", `sbl ${b.status.tone ?? ""}`.trim(), el("i", "sbd"), ticked(b.status.text)));
-  return b.title || b.back || b.actions?.length || ham ? [head] : [];
+  return b.bar !== false && (b.title || b.back || b.actions?.length || ham) ? [head] : [];
 }
 
 function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx): HTMLElement {
@@ -63,6 +65,7 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   const s = el("div", "scr");
   s.dataset["id"] = String(b.id);
   if (b.narrow) s.classList.add("narrow");
+  if (b.width && widths.has(b.width)) s.dataset["width"] = b.width;
   const head = bar(b, c);
   const split = columns(b);
   if (split) {

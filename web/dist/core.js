@@ -9148,6 +9148,12 @@ var defs = {
           "null"
         ]
       },
+      "bar": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -9311,9 +9317,34 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "type": "object"
+  },
+  "ScreenWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "narrow",
+          "medium",
+          "wide"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "SearchField": {
     "additionalProperties": true,

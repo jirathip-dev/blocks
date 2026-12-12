@@ -1,6 +1,9 @@
 use std::collections::BTreeMap;
 
+use serde::{Deserialize, Serialize};
+
 use crate::expr::{Expr, Lit, State};
+use crate::kind::sample::field;
 use crate::kind::{
     Act, Block, Button, Card, Composer, ComposerChip, Confirm, Fields, Form, Label, List, Locale, Message, NavPhone, Pending, Role, Row,
     SearchField, Section, SectionEdge, SectionFold, Shown, Stat, Submit, Tap, Text, Tone, Toned,
@@ -8,8 +11,10 @@ use crate::kind::{
 
 listed! { 0: Screen(Screen) = "screen" }
 
+words!(ScreenWidth { Narrow, Medium, Wide });
+
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -24,6 +29,8 @@ kind! {
         blocks: Option<Vec<Block>>,
         back: Option<String>,
         narrow: Option<bool>,
+        width: Option<ScreenWidth>,
+        bar: Option<bool>,
         at: Option<String>,
         done: Option<Submit>,
         refresh: Option<bool>,
@@ -47,7 +54,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), opened()]
+    vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), opened(), bare(), column()]
 }
 
 fn rows(id: &str, rows: &[(&str, &str)]) -> Block {
@@ -237,6 +244,30 @@ fn opened() -> Block {
     });
     let screen = Screen::new().id("message-at").title("Pip").back("Chats").narrow(true).focus(true).at("at-m4");
     Block::Screen(Box::new(screen.blocks(blocks.collect::<Vec<_>>())))
+}
+
+fn bare() -> Block {
+    let chats = rows("chats", &[("chat-1", "Pip · the build is green"), ("chat-2", "Ada · two new replies"), ("chat-3", "Kit · lunch?")]);
+    Block::Screen(Box::new(Screen::new().id("bare").title("Home").bar(false).blocks(vec![chats])))
+}
+
+fn column() -> Block {
+    let fields = vec![
+        field("name", "Name"),
+        field("email", "Email"),
+        field("phone", "Phone"),
+    ];
+    let blocks = vec![
+        Block::Sidebar(Box::new(super::nav::side().id("column-nav"))),
+        Block::Form(Box::new(Form::new(fields).id("profile").action("save"))),
+    ];
+    let screen = Screen::new()
+        .id("column")
+        .title("Profile")
+        .width(ScreenWidth::Medium)
+        .actions(vec![act("Save", "save")])
+        .blocks(blocks);
+    Block::Screen(Box::new(screen))
 }
 
 pub(super) fn act(label: &str, action: &str) -> Act {

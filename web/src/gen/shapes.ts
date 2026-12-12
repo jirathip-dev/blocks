@@ -8008,6 +8008,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "bar": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -8171,9 +8177,34 @@ export const defs: Record<string, Shape> = {
           "string",
           "null"
         ]
+      },
+      "width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "type": "object"
+  },
+  "ScreenWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "narrow",
+          "medium",
+          "wide"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "SearchField": {
     "additionalProperties": true,

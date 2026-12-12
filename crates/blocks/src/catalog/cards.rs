@@ -8,6 +8,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "at", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "back", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "badge", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "bar", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "done", ty: "Submit", need: false, names: &["Submit"], sends: true },
         Slot { name: "large", ty: "bool", need: false, names: &[], sends: false },
@@ -26,6 +27,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "trail", ty: "string[]", need: false, names: &[], sends: false },
         Slot { name: "url", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "width", ty: "\"narrow\"|\"medium\"|\"wide\"", need: false, names: &[], sends: false },
     ] },
     Card { kind: "modal", about: "A box over a screen", fields: &[
         Slot { name: "blocks", ty: "Block[]", need: true, names: &[], sends: false },

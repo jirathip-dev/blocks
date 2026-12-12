@@ -296,3 +296,55 @@ fn clean_darks_pill_and_sheet_wear_the_translucent_glass_at_390_and_1440_and_go_
         }
     }
 }
+
+fn fixture(name: &str) -> serde_json::Value {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../../fixtures/blocks/{name}.json"));
+    serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+}
+
+fn sized(v: &serde_json::Value, w: u16) -> Shot {
+    shot(Desk::new(serde_json::from_value(v.clone()).unwrap()).size(w, 844))
+}
+
+#[test]
+fn a_bar_false_screen_starts_with_its_first_block_and_keeps_its_title_as_its_name_at_390_and_1440() {
+    let bare = fixture("screen-bare");
+    let mut barred = bare.clone();
+    barred.as_object_mut().unwrap().remove("bar");
+    for w in [390, 1440] {
+        let (off, on) = (sized(&bare, w), sized(&barred, w));
+        assert_eq!(off.tree.name, "Home");
+        let [_, y_off, _, _] = find(&off.tree, "chats").rect.unwrap();
+        let [_, y_on, _, _] = find(&on.tree, "chats").rect.unwrap();
+        assert!(
+            y_off + 10.0 < y_on,
+            "at {w} the list starts at {y_off} without the bar, {y_on} under it"
+        );
+    }
+}
+
+#[test]
+fn a_medium_width_screen_centres_its_blocks_in_880_at_1440_and_fills_390_and_its_nav_keeps_its_width() {
+    let capped = fixture("screen-column");
+    let mut plain = capped.clone();
+    plain.as_object_mut().unwrap().remove("width");
+    for w in [390, 1440] {
+        let (c, p) = (sized(&capped, w), sized(&plain, w));
+        assert_eq!(
+            find(&c.tree, "column-nav").rect,
+            find(&p.tree, "column-nav").rect,
+            "at {w}"
+        );
+        let [x, _, fw, _] = find(&c.tree, "profile").rect.unwrap();
+        let [px, _, pw, _] = find(&p.tree, "profile").rect.unwrap();
+        if w == 1440 {
+            assert!(fw <= 880.0 && fw > 800.0 && pw > 1000.0, "{fw} capped, {pw} plain");
+            assert!(
+                ((x - px) - (px + pw - x - fw)).abs() <= 2.0,
+                "centred: {x},{fw} in {px},{pw}"
+            );
+        } else {
+            assert_eq!((x, fw), (px, pw));
+        }
+    }
+}

@@ -5713,6 +5713,7 @@ function land(s) {
 }
 
 // react/src/kinds/screen.ts
+var widths = /* @__PURE__ */ new Set(["narrow", "medium", "wide"]);
 var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer";
 function top3(b, cx) {
   const go2 = (m) => () => m.tap ? (haptic8(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic });
@@ -5726,14 +5727,14 @@ function top3(b, cx) {
   const title = h("span", "tw b-screen__title as-screen-label", null, b.title ?? "");
   const nav2 = (b.blocks ?? []).find((x) => navDrawer(x));
   const ham = nav2 ? drawerOpener("sdo", `sd-${nav2.id ?? "side"}`, nav2.label, "\u2630") : null;
-  return b.title || back || acts2.length || nav2 ? h("p", "tabh", null, ham, back, mark4, ...trail2, title, aside2, ...acts2, status2) : null;
+  return b.bar !== false && (b.title || back || acts2.length || nav2) ? h("p", "tabh", null, ham, back, mark4, ...trail2, title, aside2, ...acts2, status2) : null;
 }
 function screen({ b, hooks: hooks4 }) {
   const head5 = top3(b, useContext29(Cx));
   const root = useRef26(null);
   const opens2 = b.at;
   useLayoutEffect11(() => void (root.current && opens2 && openAt(root.current, opens2)), []);
-  const attrs = { ...hooks4, "data-id": String(b.id), ref: root };
+  const attrs = { ...hooks4, "data-id": String(b.id), "data-width": b.width && widths.has(b.width) ? b.width : void 0, ref: root };
   const bs = b.blocks ?? [];
   const split2 = columns(b);
   const cls = b.narrow ? "scr narrow" : "scr";

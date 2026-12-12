@@ -7,6 +7,8 @@ import { h } from "../h.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { openAt } from "../../../src/opened.ts";
 
+const widths = new Set(["narrow", "medium", "wide"]);
+
 const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type === "composer";
 
 function top(b: Screen, cx: Ctx) {
@@ -21,7 +23,7 @@ function top(b: Screen, cx: Ctx) {
   const title = h("span", "tw b-screen__title as-screen-label", null, b.title ?? "");
   const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
   const ham = nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
-  return b.title || back || acts.length || nav ? h("p", "tabh", null, ham, back, mark, ...trail, title, aside, ...acts, status) : null;
+  return b.bar !== false && (b.title || back || acts.length || nav) ? h("p", "tabh", null, ham, back, mark, ...trail, title, aside, ...acts, status) : null;
 }
 
 export function screen({ b, hooks }: V<Screen>) {
@@ -29,7 +31,7 @@ export function screen({ b, hooks }: V<Screen>) {
   const root = useRef<HTMLDivElement>(null);
   const opens = b.at;
   useLayoutEffect(() => void (root.current && opens && openAt(root.current, opens)), []);
-  const attrs = { ...hooks, "data-id": String(b.id), ref: root };
+  const attrs = { ...hooks, "data-id": String(b.id), "data-width": b.width && widths.has(b.width) ? b.width : undefined, ref: root };
   const bs = b.blocks ?? [];
   const split = columns(b);
   const cls = b.narrow ? "scr narrow" : "scr";
