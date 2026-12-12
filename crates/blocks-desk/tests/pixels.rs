@@ -348,3 +348,46 @@ fn a_medium_width_screen_centres_its_blocks_in_880_at_1440_and_fills_390_and_its
         }
     }
 }
+
+#[test]
+fn a_narrow_media_picture_is_centred_in_a_wide_column_and_scales_down_in_a_narrower_one() {
+    use blocks_desktop::Pictures;
+    let src = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../blocks-desktop/tests/pictures/red.png")
+        .to_string_lossy()
+        .into_owned();
+    let screen: Block = serde_json::from_value(json!({
+        "type": "screen", "id": "s", "width": "narrow",
+        "blocks": [{"type": "media", "id": "card", "src": src, "alt": "Name card", "width": 240, "height": 360}]
+    }))
+    .unwrap();
+    let render = |w: u16, h: u16| {
+        let look = Look {
+            mode: Some(Mode::Light),
+            ..Look::default()
+        };
+        let kit = Kit::new(look).pictures(Pictures::new(|s| std::fs::read(s).ok()));
+        let s = shot(Desk::new(screen.clone()).kit(kit).size(w, h));
+        let (pw, _, px) = decode(&s.png);
+        let xs: Vec<usize> = px
+            .iter()
+            .enumerate()
+            .filter(|(_, [r, g, b, _])| *r > 200 && *g < 60 && *b < 60)
+            .map(|(i, _)| i % pw)
+            .collect();
+        let min_x = *xs.iter().min().unwrap();
+        let max_x = *xs.iter().max().unwrap() + 1;
+        (find(&s.tree, "card").rect.unwrap(), max_x - min_x, min_x, max_x)
+    };
+    let f = |n: usize| f64::from(u32::try_from(n).unwrap());
+    let ([bx, _, bw, bh], rw, min_x, max_x) = render(1440, 900);
+    assert!((f(rw) - 240.0).abs() <= 2.0 && (bh - 360.0).abs() <= 2.0, "{rw}x{bh}");
+    let (left, right) = (f(min_x) - bx, bx + bw - f(max_x));
+    assert!(left > 100.0 && (left - right).abs() <= 2.0, "left={left} right={right}");
+
+    let ([_, _, tw, tbh], nrw, _, _) = render(200, 600);
+    assert!(
+        nrw <= 200 && (f(nrw) - tw).abs() <= 2.0 && tbh < 320.0,
+        "{nrw}/{tw} h={tbh}"
+    );
+}

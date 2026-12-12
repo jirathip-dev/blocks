@@ -137,6 +137,8 @@ pub(crate) fn have(ui: &Ui, pictures: Option<&Pictures>, src: &str, frame: &Fram
     let cur = ui.cursor();
     let at = if ui.layout().main_dir() == egui::Direction::RightToLeft {
         pos2(cur.max.x - size.x, cur.min.y)
+    } else if ui.layout().cross_align() == egui::Align::Center {
+        pos2(cur.center().x - size.x / 2.0, cur.min.y)
     } else {
         cur.min
     };

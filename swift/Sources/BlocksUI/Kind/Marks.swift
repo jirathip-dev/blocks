@@ -158,17 +158,20 @@ internal struct Marked: View {
     private func pen(_ k: MarkKind, at: [Double]? = nil) -> Pen { Pen(k, at: at, text: k == .text ? words : nil, group: group) }
 
     internal var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        let own: CGFloat = block.width > 0 ? CGFloat(block.width) : .infinity
+        VStack(alignment: .center, spacing: 0) {
             if block.draw != nil, let tools = block.tools, !tools.isEmpty { bar(tools) }
             Color.clear.aspectRatio(Double(block.width) / max(Double(block.height), 1), contentMode: .fit)
                 .overlay { Picture(src: block.src, alt: block.alt, fit: true) }
                 .overlay { MarkLayer(marks: marks, held: held) }
                 .overlay { GeometryReader { g in stops(g.size, g.frame(in: .global)) } }
                 .clipped()
+                .frame(maxWidth: own)
             if marks.isEmpty && block.draw != nil && block.hint != false {
                 Text("pick a tool, then drag on the photo").ui(Mk.meta, .regular, look).foregroundStyle(look.palette.mute).padding(.top, Mk.s1)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .center)
     }
 
     private func bar(_ tools: [MarkTool]) -> some View {

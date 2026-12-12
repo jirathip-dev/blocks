@@ -26,25 +26,27 @@ fn draw(b: &Media, ui: &mut Ui, cx: &mut Cx<'_>) {
         &b.src
     };
     let look = cx.look;
-    let shown = ui.scope(|ui| {
-        if !cx.picture(ui, src, &b.alt, &frame) {
-            bidi::label(ui, RichText::new(&b.alt).color(look.mute(ui)));
+    ui.vertical_centered(|ui| {
+        let shown = ui.scope(|ui| {
+            if !cx.picture(ui, src, &b.alt, &frame) {
+                bidi::label(ui, RichText::new(&b.alt).color(look.mute(ui)));
+            }
+        });
+        if b.video != Some(true) {
+            let at = cx.rec.shown.len();
+            cx.rec.shown.push(b.clone());
+            let r = ui
+                .interact(shown.response.rect, ui.scope_id().with(("full", at)), Sense::click())
+                .on_hover_cursor(CursorIcon::ZoomIn);
+            r.widget_info(|| WidgetInfo::labeled(Role::Button, cx.on, format!("Open {} full screen", b.alt)));
+            if r.clicked() && cx.on {
+                cx.rec.opened = Some(at);
+            }
+        }
+        if let Some(c) = b.caption.as_deref().filter(|c| !c.is_empty()) {
+            bidi::label(ui, RichText::new(c).color(look.mute(ui)));
         }
     });
-    if b.video != Some(true) {
-        let at = cx.rec.shown.len();
-        cx.rec.shown.push(b.clone());
-        let r = ui
-            .interact(shown.response.rect, ui.scope_id().with(("full", at)), Sense::click())
-            .on_hover_cursor(CursorIcon::ZoomIn);
-        r.widget_info(|| WidgetInfo::labeled(Role::Button, cx.on, format!("Open {} full screen", b.alt)));
-        if r.clicked() && cx.on {
-            cx.rec.opened = Some(at);
-        }
-    }
-    if let Some(c) = b.caption.as_deref().filter(|c| !c.is_empty()) {
-        bidi::label(ui, RichText::new(c).color(look.mute(ui)));
-    }
 }
 
 fn named(ui: &mut Ui, cx: &Cx<'_>, glyph: &str, name: &str, on: bool) -> bool {

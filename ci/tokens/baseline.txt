@@ -211,7 +211,6 @@ swift/Sources/BlocksUI/Kind/List.swift .padding(.leading, 12
 swift/Sources/BlocksUI/Kind/List.swift height: 0.5
 swift/Sources/BlocksUI/Kind/List.swift radius: 16
 swift/Sources/BlocksUI/Kind/Media.swift .ui(13
-swift/Sources/BlocksUI/Kind/Media.swift maxWidth: 720
 swift/Sources/BlocksUI/Kind/Media.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(.leading, 12
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(12

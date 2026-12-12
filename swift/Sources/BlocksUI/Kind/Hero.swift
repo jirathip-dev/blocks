@@ -12,7 +12,7 @@ internal struct HeroBlock: View {
                 Text(subtitle).ui(17, .regular, look).foregroundStyle(look.palette.mute)
             }
             #if !os(watchOS)
-                if let media = block.media { MediaBlock(block: media) }
+                if let media = block.media { MediaBlock(block: media, centered: false) }
             #endif
             HStack(spacing: 8) {
                 ForEach(Array((block.actions ?? []).enumerated()), id: \.offset) { index, item in
