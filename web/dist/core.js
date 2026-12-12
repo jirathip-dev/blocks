@@ -270,14 +270,14 @@ function holds(e, s) {
   return x === void 0 || !sound(x) ? void 0 : ev(x, s) === true;
 }
 var list = (v) => Array.isArray(v) ? v.filter(rec) : [];
-var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
+var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
 var named = (b) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
 var actionOf = (a) => {
   const k = a["action"] ?? (rec(a["tap"]) ? a["tap"]["action"] : void 0);
   return typeof k === "string" ? k : void 0;
 };
 var acts = (b) => {
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 var plain = (v) => v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null;
@@ -371,7 +371,7 @@ function under(b, drawn2) {
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function role(b, kind) {
@@ -8747,6 +8747,15 @@ var defs = {
           }
         ]
       },
+      "buttons": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "changed": {
         "type": [
           "boolean",
@@ -8804,6 +8813,15 @@ var defs = {
       "menu": {
         "items": {
           "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "meta": {
+        "items": {
+          "$ref": "#/$defs/Toned"
         },
         "type": [
           "array",
@@ -8895,6 +8913,12 @@ var defs = {
       },
       "title": {
         "type": "string"
+      },
+      "unread": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "value": {
         "anyOf": [
@@ -9924,6 +9948,12 @@ var defs = {
       "placeholder": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "reveal": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -12710,7 +12740,7 @@ function props(s, v) {
 }
 function shallow(o) {
   const top = { ...o };
-  for (const k of LISTS) if (k in top) top[k] = [];
+  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r);
   return top;
 }
@@ -12726,12 +12756,18 @@ function sentOnce(top) {
   return v;
 }
 function placed(o) {
-  const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && k in o).map((k) => [k, o[k]]);
+  const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
 }
 var hit = (v) => Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && ("hits" in v && "text" in v || Object.values(v).some(hit));
+function unrow(s) {
+  if (Array.isArray(s["meta"]) && s["meta"].length > 2) return "more than two `meta` lines";
+  if (Array.isArray(s["buttons"]) && s["buttons"].length > 3) return "more than three `buttons`";
+  if (s["button"] != null && s["buttons"] != null) return "both `button` and `buttons`";
+  return unhit(s);
+}
 function unhit(s) {
   const l = s["subtitle"];
   if (!isObj(l) || !Array.isArray(l["hits"])) return void 0;
@@ -12821,7 +12857,7 @@ var Walk = class {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unhit(top) : void 0;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
@@ -13041,7 +13077,7 @@ var each = (l) => Array.isArray(l) ? l.map(copy) : l;
 function fill(o) {
   const kind = typeof o["type"] === "string" ? o["type"] : "";
   if (KINDS3.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
-  for (const k of LISTS2) if (k in o) o[k] = each(o[k]);
+  for (const k of LISTS2) if (k in o && !(k === "buttons" && kind === "row")) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj2(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r);
   return o;
 }

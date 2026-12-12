@@ -53,7 +53,7 @@ function props(s: Shape, v: unknown): Record<string, Shape> {
 
 function shallow(o: Obj): Obj {
   const top: Obj = { ...o };
-  for (const k of LISTS) if (k in top) top[k] = [];
+  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r));
   return top;
 }
@@ -71,13 +71,20 @@ function sentOnce(top: Obj): Obj {
 }
 
 function placed(o: Obj): [string, unknown][] {
-  const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && k in o).map((k) => [k, o[k]]);
+  const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at, l]) => (Array.isArray(l) ? l.map((v, i): [string, unknown] => [`${at}/${i}`, v]) : []));
 }
 
 const hit = (v: unknown): boolean => (Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && (("hits" in v && "text" in v) || Object.values(v).some(hit)));
+
+function unrow(s: Obj): string | undefined {
+  if (Array.isArray(s["meta"]) && s["meta"].length > 2) return "more than two `meta` lines";
+  if (Array.isArray(s["buttons"]) && s["buttons"].length > 3) return "more than three `buttons`";
+  if (s["button"] != null && s["buttons"] != null) return "both `button` and `buttons`";
+  return unhit(s);
+}
 
 function unhit(s: Obj): string | undefined {
   const l = s["subtitle"];
@@ -174,7 +181,7 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unhit(top) : undefined;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }

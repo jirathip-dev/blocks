@@ -65,7 +65,7 @@ impl Mender<'_> {
         let table = kind == "table" || kind == "terminal";
         for key in ["blocks", "rows", "buttons"]
             .into_iter()
-            .filter(|k| !table || *k != "rows")
+            .filter(|k| (!table || *k != "rows") && !(kind == "row" && *k == "buttons"))
         {
             for (i, c) in o
                 .get_mut(key)

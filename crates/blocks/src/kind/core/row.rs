@@ -4,7 +4,7 @@ use crate::kind::{Accessory, Message, Role, Act, Bar, Block, Chip, Figure, Fit, 
 listed! { 4: Row(Row) = "row" }
 
 kind! {
-    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
     pub struct Row {
         id: Option<String>,
         key: Option<String>,
@@ -12,6 +12,7 @@ kind! {
         #[serde(default)]
         title: String,
         subtitle: Option<Toned>,
+        meta: Option<Vec<Toned>>,
         badge: Option<Label>,
         badges: Option<Vec<Chip>>,
         figure: Option<Figure>,
@@ -23,6 +24,8 @@ kind! {
         indent: Option<u8>,
         style: Option<RowStyle>,
         button: Option<Act>,
+        buttons: Option<Vec<Act>>,
+        unread: Option<bool>,
         handle: Option<bool>,
         lifted: Option<bool>,
         changed: Option<bool>,
@@ -34,8 +37,23 @@ kind! {
     }
 }
 
+impl Row {
+    pub(crate) fn holds_acts(o: &crate::kind::Fields, key: &str) -> bool {
+        key == "buttons" && o.get("type").and_then(serde_json::Value::as_str) == Some("row")
+    }
+}
+
 impl Fit for Row {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|r| {
+        if r.meta.as_ref().is_some_and(|m| m.len() > 2) {
+            return Some("more than two `meta` lines".into());
+        }
+        if r.buttons.as_ref().is_some_and(|b| b.len() > 3) {
+            return Some("more than three `buttons`".into());
+        }
+        if r.button.is_some() && r.buttons.is_some() {
+            return Some("both `button` and `buttons`".into());
+        }
         let hits = match &r.subtitle {
             Some(Toned::Label(l)) => l.unfit_hits(),
             _ => None,
@@ -86,40 +104,41 @@ fn backlog() -> Row {
         })
 }
 
-pub(super) fn sample() -> Vec<Block> {
-    let passed = Label {
-        text: Shown::Text("passed".into()),
-        tone: Some(Tone::Ok),
-        ..Label::default()
-    };
+fn act(label: &str, action: &str) -> Act {
+    Act {
+        label: label.into(),
+        action: Some(action.into()),
+        ..Act::default()
+    }
+}
+
+fn doc() -> Row {
     let ready = Label {
         text: Shown::Text("ready".into()),
         tone: Some(Tone::Ok),
         ..Label::default()
-    };
-    let act = |label: &str, action: &str| Act {
-        label: label.into(),
-        action: Some(action.into()),
-        ..Act::default()
     };
     let tick = RowTick {
         checked: Some(true),
         action: Some("tick-doc".into()),
         ..RowTick::default()
     };
-    let doc = Row::new("Technical")
+    Row::new("Technical")
         .id("tick")
         .tick(tick)
         .subtitle(Toned::Text("spec.pdf, site-plan.pdf".into()))
         .badge(ready)
         .button(act("Attach", "attach-doc"))
-        .menu(vec![act("Rename", "rename-doc"), act("Remove", "remove-doc")]);
+        .menu(vec![act("Rename", "rename-doc"), act("Remove", "remove-doc")])
+}
+
+fn crit() -> Row {
     let said = |id: &str, name: &str, text: &str| {
         let m = Message::new(Role::Agent, name).id(id).blocks(vec![super::super::sample::text(&format!("{id}-t"), text)]);
         Block::Message(Box::new(m))
     };
     let menu = ["Mark unread", "Pin", "Rename", "Hide"].map(|l| act(l, &format!("{}-crit", l.to_lowercase().replace(' ', "-"))));
-    let crit = Row::new("Design crit")
+    Row::new("Design crit")
         .id("peek")
         .figure(stack(&["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"]))
         .value(Shown::Text("9:41".into()))
@@ -131,7 +150,15 @@ pub(super) fn sample() -> Vec<Block> {
         .peek(vec![
             said("crit-1", "Ana", "Pushed the new header."),
             said("crit-2", "Ben", "Looks good on the phone."),
-        ]);
+        ])
+}
+
+pub(super) fn sample() -> Vec<Block> {
+    let passed = Label {
+        text: Shown::Text("passed".into()),
+        tone: Some(Tone::Ok),
+        ..Label::default()
+    };
     let snippet = Label {
         text: Shown::Text(
             "🚗 Cafe\u{301} note: got the driveway quote from Somchai today, it covers the drive, the gate and the drainage along the side path".into(),
@@ -142,9 +169,45 @@ pub(super) fn sample() -> Vec<Block> {
     let hit = Row::new("Somchai").id("hit").subtitle(Toned::Label(snippet)).value(Shown::Text("2m".into()));
     vec![
         Block::Row(Box::new(build().key("#686").badge(passed))),
-        Block::Row(Box::new(doc)),
-        Block::Row(Box::new(crit)),
+        Block::Row(Box::new(doc())),
+        Block::Row(Box::new(crit())),
         Block::Row(Box::new(hit)),
+        Block::Row(Box::new(order())),
         Block::Row(Box::new(backlog())),
     ]
+}
+
+fn order() -> Row {
+    let status = Label {
+        text: Shown::Text("awaiting approval".into()),
+        tone: Some(Tone::Warn),
+        ..Label::default()
+    };
+    let copy = Act {
+        label: "Copy".into(),
+        tap: Some(Tap {
+            copy: Some("PO-2291".into()),
+            ..Tap::default()
+        }),
+        ..Act::default()
+    };
+    let sheet = Act {
+        label: "Add to my sheet".into(),
+        icon: Some("plus".into()),
+        action: Some("sheet-po".into()),
+        ..Act::default()
+    };
+    let cancel = Act {
+        label: "Cancel order".into(),
+        action: Some("cancel-po".into()),
+        tone: Some(Tone::Bad),
+        ..Act::default()
+    };
+    Row::new("PO-2291 Cement, 40 bags")
+        .id("order")
+        .subtitle(Toned::Label(status))
+        .meta(vec![Toned::Text("Due 14 Dec".into()), Toned::Text("Siam Cement, Bang Na yard".into())])
+        .value(Shown::Text("฿12,400".into()))
+        .unread(true)
+        .buttons(vec![copy, sheet, cancel])
 }

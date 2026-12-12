@@ -51,3 +51,8 @@
 .rtk{flex:none;display:inline-grid;place-items:center;width:var(--ctl);min-height:var(--ctl);cursor:pointer}
 .rtk:has(:disabled){cursor:default}
 @media (max-width:599px){.rtk{--ctl:var(--hit)}}
+.rbs{flex:none;display:flex;align-items:center;gap:var(--s2);min-width:0;overflow:hidden}
+.rbs>*{flex:none}.rbs>.ia{min-width:var(--ctl);padding:0}.rbs>.ia::before,.rbs>.ia::after{content:none}
+.rbf,.row.fold :is(.rbs,.rbm){display:none}.row.fold .rbf{display:inline-flex}
+.rud{flex:none;width:var(--s2);height:var(--s2);border-radius:var(--s2);background:var(--l)}
+@media (max-width:599px){.row:has(>.rbs){flex-wrap:wrap}.rbs{order:1;flex-basis:100%}.rbs>.ia{min-width:var(--hit)}}

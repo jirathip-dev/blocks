@@ -1,9 +1,12 @@
-import { type ChangeEvent, createElement, type MouseEvent, type TouchEvent, useContext, useEffect, useRef, useState } from "react";
-import { type Act, haptic, hitRuns, type Label, type Round, type Row } from "../../../src/core/index.ts";
+import { type ChangeEvent, createElement, Fragment, type MouseEvent, type TouchEvent, useContext, useEffect, useRef, useState } from "react";
+import { type Act, actionOf, haptic, hitRuns, type Label, type Round, type Row } from "../../../src/core/index.ts";
+import { words } from "../../../src/gen/words.ts";
+import { svgIcon } from "../icon.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { unread } from "../../../src/core/stack.ts";
 import { held } from "../../../src/held.ts";
+import { fold } from "../../../src/fold.ts";
 import { act, avatars, badge as tagged, btn, chips, figure, out, press, sends, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { menu } from "../menu.ts";
@@ -30,13 +33,49 @@ function round(d: Round, now: boolean, cx: Ctx) {
   return h("li", `rd ${d.state}${now ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d.state }), h("div", "rdx", null, l, body));
 }
 
+const word = /^[\w-]+$/;
+
+const go = (x: Act, b: Row, cx: Ctx) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form }));
+
+function pressable(a: Act, i: number, b: Row, cx: Ctx) {
+  const url = urlOf(a.tap);
+  const bad = a.tone === "bad" ? "bad" : "";
+  if (!a.icon) return createElement(Fragment, { key: i }, act(a, bad, cx, url, url ? undefined : go(a, b, cx)));
+  const k = actionOf(a);
+  const face = svgIcon(a.icon) ?? h("span", "as-button-label", null, word.test(a.icon) ? a.label : a.icon);
+  const own = { key: i, "aria-label": a.label, title: a.label, "data-action": sends(a.tap, a.action), "data-act": k || undefined };
+  const cls = `ia ${bad}`.trim();
+  if (url) return h("a", `btn ${cls}`, { ...own, ...out(url) }, face);
+  return h("button", cls, { ...own, type: "button", disabled: (k !== undefined && cx.v.acts.has(k)) || undefined, onClick: go(a, b, cx) }, face);
+}
+
+function buttons(b: Row, cx: Ctx) {
+  if (!b.buttons?.length) return null;
+  return h("span", "rbs b-row__buttons", { onClick: (e: MouseEvent) => e.stopPropagation() }, ...b.buttons.map((a, i) => pressable(a, i, b, cx)));
+}
+
 function trail(b: Row, cx: Ctx) {
-  const more = menu("menu", "⋯", b.menu ?? [], "", { block: b.id, said: `More ${b.title ?? ""}`.trim() });
+  const on = { block: b.id, said: `More ${b.title ?? ""}`.trim() };
+  const own = b.menu ?? [];
+  const all = b.buttons ?? [];
+  const more = menu("menu", "⋯", own, all.length ? "rbm" : "", on);
+  const folded = all.length ? menu("fold", "⋯", [...all, ...own], "rbf", on) : null;
   const a = b.button;
-  if (!a && !more) return null;
+  if (!a && !more && !folded) return null;
   const url = a ? urlOf(a.tap) : undefined;
-  const go = (x: Act) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form }));
-  return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a)) : null, more);
+  return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a, b, cx)) : null, more, folded);
+}
+
+const dot = (b: Row, cx: Ctx) => (b.unread ? h("i", "rud b-row__unread", { role: "img", "aria-label": words["dot"]?.[cx.locale.lang === "th" ? 1 : 0] ?? "" }) : null);
+
+function useFold(me: { current: HTMLElement | null }, on: boolean) {
+  useEffect(() => {
+    const r = me.current;
+    if (!on || !r || typeof ResizeObserver !== "function") return;
+    const o = new ResizeObserver(() => fold(r));
+    o.observe(r);
+    return () => o.disconnect();
+  }, [me, on]);
 }
 
 function tick(b: Row, cx: Ctx) {
@@ -58,6 +97,7 @@ export function row({ b, hooks }: V<Row>) {
   const [peeking, setPeeking] = useState(false);
   const peeks = !b.rounds?.length && (!!b.peek?.length || (across && !!b.menu?.length));
   useEffect(() => (peeks && me.current ? held(me.current, () => setPeeking(true)) : undefined), [peeks]);
+  useFold(me, !!b.buttons?.length);
   const lifted = peeking ? createElement(Peek, { key: "peek", b, from: () => me.current, done: () => setPeeking(false) }) : null;
   const toggle = () => setFlip((f) => !f);
   const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
@@ -66,12 +106,12 @@ export function row({ b, hooks }: V<Row>) {
   const open = last !== undefined && (last.state === "needs") !== flip;
   const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const badge = b.badge ? [" ", tagged("b-row__badge", b.badge, cx)] : [];
-  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
-  const parts = [tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
+  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, ...(open ? [] : (b.meta ?? []).map((m) => (typeof m === "string" ? { text: m } : m)).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked(m.text, cx)))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const parts = [tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across && b.id ? unread(b, cx.locale.lang === "th") : "";
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined, "aria-description": told || undefined };
   if (last) {
-    const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open), ...press(toggle) }, ...parts, h("span", "rc", null, "›"));
+    const r = h("div", `${cls} tap`, { ...id, ref: me, "aria-expanded": String(open), ...press(toggle) }, ...parts, h("span", "rc", null, "›"));
     return h("div", `rr${open ? " open" : ""}`, hooks, r, open ? h("ol", "rds", null, ...rounds.map((d) => round(d, d === last, cx))) : null);
   }
   const url = urlOf(b.tap);

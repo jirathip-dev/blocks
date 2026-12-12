@@ -1,6 +1,12 @@
+use std::time::Duration;
+
 use blocks::{ColourField, Field, Fields, Form, Num, SecretField, SliderField, TickField};
+use egui::epaint::MarginF32;
 use egui::style::StyleModifier;
-use egui::{vec2, Button, Checkbox, ComboBox, Response, RichText, Slider, Ui};
+use egui::{
+    vec2, Align, Button, Checkbox, ComboBox, Layout, Rect, Response, RichText, Slider, TextStyle,
+    TextWrapMode, Ui, UiBuilder,
+};
 use serde_json::Value;
 
 use crate::{act, bidi};
@@ -38,11 +44,63 @@ fn blank(v: &Value) -> bool {
     }
 }
 
-pub(super) fn hush(ui: &mut Ui, cx: &mut Cx<'_>, key: &str, on: bool, hint: &str) -> (Response, String) {
+const COPIED: f64 = 1.5;
+
+pub(super) fn word(k: &str) -> &'static str {
+    Field::WORDS.iter().flat_map(|w| w.iter()).find(|w| w.0 == k).map_or("", |w| w.1)
+}
+
+fn room(ui: &Ui, pairs: &[[&str; 2]]) -> f32 {
+    let pad = ui.spacing().button_padding.x * 2.0 + ui.spacing().item_spacing.x;
+    let wide = |k: &str| {
+        let text = bidi::text(ui, RichText::new(word(k)).small());
+        text.into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Small).size().x
+    };
+    pairs.iter().map(|[a, b]| wide(a).max(wide(b)) + pad).sum::<f32>() + ui.spacing().item_spacing.x
+}
+
+fn trailing(pad: f32) -> MarginF32 {
+    MarginF32 {
+        left: 4.0,
+        right: pad,
+        top: 4.0,
+        bottom: 4.0,
+    }
+}
+
+fn trail(ui: &mut Ui, at: Rect, key: &str, value: &str, eye: Option<bool>) -> bool {
+    let id = ui.scope_id().with(("copied", key));
+    let now = ui.input(|i| i.time);
+    let since = ui.data(|d| d.get_temp::<f64>(id)).map(|t| now - t).filter(|s| (0.0..COPIED).contains(s));
+    if let Some(s) = since {
+        ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED - s));
+    }
+    let flat = |ui: &Ui, k: &str| Button::new(bidi::text(ui, RichText::new(word(k)).small())).frame(false);
+    let place = UiBuilder::new().max_rect(at).layout(Layout::right_to_left(Align::Center));
+    ui.scope_builder(place, |ui| {
+        ui.add_space(4.0);
+        if ui.add(flat(ui, if since.is_some() { "copied" } else { "copy" })).clicked() {
+            ui.ctx().copy_text(value.to_owned());
+            ui.data_mut(|d| d.insert_temp(id, now));
+            ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED));
+        }
+        eye.is_some_and(|open| ui.add(flat(ui, if open { "conceal" } else { "reveal" })).clicked())
+    })
+    .inner
+}
+
+pub(super) fn hush(ui: &mut Ui, cx: &mut Cx<'_>, key: &str, on: bool, hint: &str, pad: f32) -> (Response, String) {
     let id = ui.scope_id().with(("hush", key));
     let mut text: String = ui.data_mut(|d| d.get_temp(id)).unwrap_or_default();
     let (hint, wide) = (bidi::text(ui, hint), ui.available_width());
-    let r = bidi::hidden(ui, &mut text, on, |e| e.hint_text(hint).desired_width(wide));
+    let r = bidi::hidden(ui, &mut text, on, |e| {
+        let e = e.hint_text(hint).desired_width(wide);
+        if pad > 0.0 {
+            e.margin(trailing(pad))
+        } else {
+            e
+        }
+    });
     cx.rec.field(key, r.rect, on);
     ui.data_mut(|d| d.insert_temp(id, text.clone()));
     (r, text)
@@ -89,16 +147,21 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Re
             };
             let (hint, wide) = (bidi::text(ui, hint.unwrap_or_default()), ui.available_width());
             let search = matches!(f, Field::Search(_));
+            let copy = (matches!(f, Field::Text(_)) && f.locked() && !v.is_empty()).then(|| room(ui, &[["copy", "copied"]]));
+            let shown = v.clone();
             let r = bidi::edit(ui, &mut v, on, |e| {
                 let e = e.hint_text(hint).desired_width(wide);
-                if search {
-                    e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 })
-                } else {
-                    e
+                match copy {
+                    _ if search => e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 }),
+                    Some(pad) => e.margin(trailing(pad)),
+                    None => e,
                 }
             });
             if search {
                 magnifier(ui, &r, cx);
+            }
+            if copy.is_some() {
+                trail(ui, r.rect, name, &shown, None);
             }
             cx.rec.field(name, r.rect, on);
             (r, Value::from(v))
@@ -259,9 +322,21 @@ fn tick(t: &TickField, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> 
 }
 
 fn secret(s: &SecretField, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
-    let word = |k: &str| SecretField::WORDS.iter().find(|w| w.0 == k).map_or("", |w| w.1);
-    let hint = if s.set == Some(true) { word("set") } else { s.placeholder.as_deref().unwrap_or(word("unset")) };
-    let (r, text) = hush(ui, cx, &s.name, on, hint);
+    let own = |k: &str| SecretField::WORDS.iter().find(|w| w.0 == k).map_or("", |w| w.1);
+    let kept = s.value.as_deref().filter(|v| s.set == Some(true) && s.reveal == Some(true) && !v.is_empty());
+    let id = ui.scope_id().with(("reveal", &s.name));
+    let open = ui.data(|d| d.get_temp(id)).unwrap_or(false);
+    let hint = match kept {
+        Some(v) if open => v.to_owned(),
+        Some(v) => "•".repeat(v.chars().count()),
+        None if s.set == Some(true) => own("set").to_owned(),
+        None => s.placeholder.clone().unwrap_or_else(|| own("unset").to_owned()),
+    };
+    let pad = kept.map_or(0.0, |_| room(ui, &[["copy", "copied"], ["reveal", "conceal"]]));
+    let (r, text) = hush(ui, cx, &s.name, on, &hint, pad);
+    if kept.is_some_and(|v| trail(ui, r.rect, &s.name, v, Some(open))) {
+        ui.data_mut(|d| d.insert_temp(id, !open));
+    }
     (r, if text.is_empty() { Value::Null } else { Value::from(text) })
 }
 

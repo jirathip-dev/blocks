@@ -19,7 +19,7 @@ fn full(b: &Secret, ui: &mut Ui, cx: &mut Cx<'_>) {
     let label = if set { format!("{label} · set ✓") } else { label.to_owned() };
     bidi::label(ui, RichText::new(label).color(look.fg(ui)));
     let hint = if set { "paste to replace" } else { b.placeholder.as_deref().unwrap_or_default() };
-    let (r, text) = hush(ui, cx, &b.name, cx.on, hint);
+    let (r, text) = hush(ui, cx, &b.name, cx.on, hint, 0.0);
     if let Some(me) = cx.me {
         cx.rec.field(me, r.rect, cx.on);
     }

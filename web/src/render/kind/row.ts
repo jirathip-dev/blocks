@@ -1,5 +1,5 @@
 import { hitRuns } from "../../core/text.ts";
-import type { Figure, Label, Round, Row, Tap } from "../../gen/types.ts";
+import type { Act, Figure, Label, Round, Row, Tap } from "../../gen/types.ts";
 import { acts, fire, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
@@ -9,6 +9,9 @@ import { chips, badge as tagged } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
 import { peeks } from "../peek.ts";
 import { avatars } from "../stack.ts";
+import { svgIcon } from "../icon.ts";
+import { words } from "../../gen/words.ts";
+import { fold } from "../../fold.ts";
 import { meter, percent } from "./steps.ts";
 
 const press = (e: HTMLElement, go: () => void) => {
@@ -60,18 +63,49 @@ function round(d: Round, now: boolean, c: Ctx): HTMLElement {
   return h("li", `rd ${d.state}${now ? " now" : ""}`, m, x);
 }
 
+const word = /^[\w-]+$/;
+
+function pressable(a: Act, b: Row, c: Ctx): HTMLElement {
+  const bad = a.tone === "bad" ? "bad" : "";
+  const glyph = a.icon && !word.test(a.icon) ? a.icon : undefined;
+  const x = a.icon ? btn(glyph ?? a.label, `ia ${bad}`.trim(), urlOf(a.tap), sends(a.tap, a.action)) : btn(a.label, bad, urlOf(a.tap), sends(a.tap, a.action));
+  const svg = svgIcon(a.icon);
+  if (svg) x.replaceChildren(svg);
+  if (a.icon) {
+    x.title = a.label;
+    x.setAttribute("aria-label", a.label);
+  }
+  x.onclick = () => fire(a, x, c, b.id);
+  return offable(x, a);
+}
+
+function buttons(b: Row, c: Ctx): HTMLElement[] {
+  if (!b.buttons?.length) return [];
+  const t = h("span", "rbs b-row__buttons", ...b.buttons.map((a) => pressable(a, b, c)));
+  t.onclick = (e) => e.stopPropagation();
+  return [t];
+}
+
 function trail(b: Row, c: Ctx): HTMLElement[] {
   const a = b.button;
-  const out = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
-  if (a) {
-    const x = btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action));
-    x.onclick = () => fire(a, x, c, b.id);
-    out.unshift(offable(x, a));
-  }
+  const said = `More ${b.title ?? ""}`.trim();
+  const own = b.menu ?? [];
+  const all = b.buttons ?? [];
+  const out = menu("menu", "⋯", own, all.length ? "rbm" : "", c, { block: b.id, said });
+  if (all.length) out.push(...menu("fold", "⋯", [...all, ...own], "rbf", c, { block: b.id, said }));
+  if (a) out.unshift(pressable({ ...a, icon: null }, b, c));
   if (!out.length) return [];
   const t = h("span", "rb b-row__trail", ...out);
   t.onclick = (e) => e.stopPropagation();
   return [t];
+}
+
+function dot(b: Row, c: Ctx): HTMLElement[] {
+  if (!b.unread) return [];
+  const d = el("i", "rud b-row__unread");
+  d.setAttribute("role", "img");
+  d.setAttribute("aria-label", words["dot"]?.[c.locale?.lang === "th" ? 1 : 0] ?? "");
+  return [d];
 }
 
 function tick(b: Row, c: Ctx): HTMLElement[] {
@@ -108,13 +142,15 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? ""));
   if (badge) main.append(" ", tagged("b-row__badge", badge));
   if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, ...marked(sub)));
+  if (!open) for (const m of (b.meta ?? []).map(tone)) main.append(h("span", `rs b-row__meta ${m.tone ?? ""}`, ticked(m.text)));
   main.append(...chips("span", "rcp b-row__badges", "b-row__chip", b.badges, c));
   if (b.bar) {
     const x = meter("span", "rpg", b.bar, el("b"));
     x.setAttribute("style", `--v:${percent(b.bar)}`);
     main.append(x);
   }
-  r.replaceChildren(...tick(b, c), ...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...trail(b, c));
+  r.replaceChildren(...tick(b, c), ...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...buttons(b, c), ...trail(b, c), ...dot(b, c));
+  if (b.buttons?.length && typeof ResizeObserver === "function") new ResizeObserver(() => fold(r)).observe(r);
   if (rounds.length) {
     r.classList.add("tap");
     r.setAttribute("aria-expanded", String(open));

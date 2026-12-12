@@ -2,7 +2,7 @@ import { caret, grouped, kept, ungrouped } from "../../core/field/currency.ts";
 import type { Field, TextField } from "../../gen/types.ts";
 import { draft } from "../ctx.ts";
 import { el, h } from "../dom.ts";
-import { input } from "./_input.ts";
+import { copier, edged, input } from "./_input.ts";
 import type { FieldCtx, FieldOut, FieldView } from "./_view.ts";
 
 function box(x: TextField, c: FieldCtx, lines: number): FieldOut {
@@ -50,6 +50,9 @@ function money(x: TextField, c: FieldCtx, code: string): FieldOut {
 export const text: FieldView<Extract<Field, { type: "text" }>> = {
   draw: (x, c) => {
     if (x.currency) return money(x, c, x.currency);
-    return x.lines == null ? input(x, c, false, x.placeholder ?? "") : box(x, c, x.lines);
+    if (x.lines != null) return box(x, c, x.lines);
+    const one = input(x, c, false, x.placeholder ?? "");
+    const kept = String(x.value ?? "");
+    return x.enabled === false && kept ? { ...one, el: edged(x, one.el, copier(() => kept, c)) } : one;
   },
 };

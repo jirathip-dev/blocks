@@ -1,7 +1,7 @@
 import { createElement, useLayoutEffect, useRef } from "react";
 import { caret, type Field, grouped, kept, type TextField, ungrouped } from "../../../src/core/index.ts";
 import { h } from "../h.ts";
-import { input } from "./_input.ts";
+import { edged, input } from "./_input.ts";
 import type { FieldCx, FieldView } from "./_view.ts";
 
 function Box({ x, c, attrs, lines }: { x: TextField; c: FieldCx; attrs: Record<string, unknown>; lines: number }) {
@@ -46,7 +46,10 @@ function Money({ x, c, attrs, code }: { x: TextField; c: FieldCx; attrs: Record<
 export const text: FieldView<Extract<Field, { type: "text" }>> = {
   draw: (x, c, attrs) => {
     if (x.currency) return createElement(Money, { x, c, attrs, code: x.currency });
-    return x.lines == null ? input(x, c, attrs, false, x.placeholder ?? "") : createElement(Box, { x, c, attrs, lines: x.lines });
+    if (x.lines != null) return createElement(Box, { x, c, attrs, lines: x.lines });
+    const one = input(x, c, attrs, false, x.placeholder ?? "");
+    const kept = String(x.value ?? "");
+    return x.enabled === false && kept ? edged(one, kept, c) : one;
   },
   sent: (x, v) => (x.currency ? (ungrouped(v == null ? "" : String(v)) ?? undefined) : v),
 };

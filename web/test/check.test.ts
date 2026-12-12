@@ -30,3 +30,11 @@ test("actions() lists every action a screen sends, sorted, each once", () => {
   );
   deepStrictEqual(core.actions(s), ["go", "open", "sort"]);
 });
+
+test("check() reports Row::UNFIT faults for >2 meta lines, >3 buttons, and both button and buttons", () => {
+  const act = (n: string) => ({ label: n, action: n });
+  const row = (more: Record<string, unknown>) => ({ type: "screen", id: "s", blocks: [{ type: "row", id: "r", title: "Order", ...more }] });
+  deepStrictEqual(core.check(row({ meta: ["a", "b", "c"] })), [{ fault: "shape", kind: "row", why: "more than two `meta` lines" }]);
+  deepStrictEqual(core.check(row({ buttons: [act("a"), act("b"), act("c"), act("d")] })), [{ fault: "shape", kind: "row", why: "more than three `buttons`" }]);
+  deepStrictEqual(core.check(row({ button: act("a"), buttons: [act("b")] })), [{ fault: "shape", kind: "row", why: "both `button` and `buttons`" }]);
+});

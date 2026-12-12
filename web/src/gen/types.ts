@@ -364,7 +364,7 @@ export type Round = { blocks?: Block[] | null; id: string; lane?: RoundLane | nu
 
 export type RoundLane = { harness?: string | null; host?: string | null; lines?: string[] | null; model?: string | null; name?: string | null };
 
-export type Row = { accessory?: Accessory | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; button?: Act | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; peek?: Block[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; value?: Shown | null };
+export type Row = { accessory?: Accessory | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; button?: Act | null; buttons?: Act[] | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; meta?: Toned[] | null; peek?: Block[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; unread?: boolean | null; value?: Shown | null };
 
 export type RowError = { message?: string | null; name?: string | null; row?: string | null; tone?: RowTone | null };
 
@@ -400,7 +400,7 @@ export type SearchField = { checks?: Check[] | null; divider?: boolean | null; d
 
 export type Secret = { action: string; id?: string | null; label?: string | null; name: string; placeholder?: string | null; set?: boolean | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
-export type SecretField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
+export type SecretField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
 
 export type Section = { bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; header?: string | null; id?: string | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 

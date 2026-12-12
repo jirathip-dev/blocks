@@ -286,6 +286,54 @@ fn a_date_range_sends_its_first_and_last_day_as_an_interval() {
 }
 
 #[test]
+fn a_locked_text_holding_a_value_copies_it_and_says_copied_for_a_moment() {
+    use crate::support::run::run;
+    let link = "https://blocks-ui.pages.dev/s/8f2k";
+    let mut r = run(serde_json::json!({"type": "form", "id": "f", "fields": [
+        {"type": "text", "name": "link", "label": "Share link", "enabled": false, "value": link}
+    ]}));
+    assert!(!r.has("Copied"));
+    r.press("Copy");
+    assert_eq!(r.copied, [link]);
+    assert!(r.has("Copied") && !r.has("Copy"));
+    r.pass_at(vec![], 60.0);
+    assert!(r.has("Copy") && !r.has("Copied"));
+    let r = run(serde_json::json!({"type": "form", "id": "f", "fields": [
+        {"type": "text", "name": "link", "label": "Share link", "enabled": false}
+    ]}));
+    assert!(!r.has("Copy"));
+}
+
+#[test]
+fn a_set_secret_holding_a_value_shows_it_masked_reveals_it_and_copies_it() {
+    use crate::support::run::run;
+    let key = |set: bool, reveal: bool| {
+        run(serde_json::json!({"type": "form", "id": "f", "fields": [
+            {"type": "secret", "name": "key", "label": "API key", "set": set, "reveal": reveal, "value": "sk-test-4f9a2c"}
+        ]}))
+    };
+    let shown = |r: &crate::support::run::Run| {
+        let field = r
+            .tree_nodes()
+            .into_iter()
+            .find(|n| n.role() == egui::accesskit::Role::PasswordInput);
+        field.and_then(|n| n.placeholder().map(String::from)).unwrap()
+    };
+    let mut r = key(true, true);
+    assert!(r.has("Show") && r.has("Copy"));
+    assert_eq!(shown(&r), "•".repeat(14));
+    r.press("Show");
+    assert_eq!(shown(&r), "sk-test-4f9a2c");
+    assert!(r.has("Hide"));
+    r.press("Copy");
+    assert_eq!(r.copied, ["sk-test-4f9a2c"]);
+    for (set, reveal) in [(false, true), (true, false)] {
+        let r = key(set, reveal);
+        assert!(!r.has("Show") && !r.has("Copy"));
+    }
+}
+
+#[test]
 fn a_button_or_act_naming_a_form_sends_its_values_and_an_empty_allowed_submit_sends_empty() {
     let decide = |id: &str, form: Option<&str>| serde_json::json!({"type": "button", "id": id, "label": id, "action": "decide", "values": {"decision": id}, "form": form});
     let note = |id: &str, name: &str, submit: serde_json::Value| serde_json::json!({"type": "form", "id": id, "submit": submit, "fields": [{"type": "text", "name": name, "label": name}]});

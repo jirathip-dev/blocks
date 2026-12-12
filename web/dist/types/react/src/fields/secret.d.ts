@@ -1,3 +1,7 @@
-import type { SecretField } from "../../../src/core/index.ts";
+import type { Field } from "../../../src/core/index.ts";
 import { type FieldView } from "./_view.ts";
-export declare const secret: FieldView<Omit<SecretField, "value">>;
+type Secret = Extract<Field, {
+    type: "secret";
+}>;
+export declare const secret: FieldView<Secret>;
+export {};

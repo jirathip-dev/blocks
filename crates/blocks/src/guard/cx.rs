@@ -6,6 +6,7 @@ use crate::behave::{start, view};
 use crate::built::{children, Built, LISTS};
 use crate::catalog::Catalog;
 use crate::expr::State;
+use crate::kind::Row;
 
 pub(super) type Fields = Map<String, Value>;
 
@@ -42,19 +43,27 @@ pub(super) fn sends(o: &Fields) -> Option<&str> {
 }
 
 pub(super) fn acts(o: &Fields) -> Vec<&Fields> {
-    let mut all: Vec<&Fields> = ["actions", "swipe", "menu"].iter().flat_map(|k| list(o, k)).collect();
+    let mut all: Vec<&Fields> = ["actions", "swipe", "menu", "buttons"]
+        .iter()
+        .filter(|k| **k != "buttons" || Row::holds_acts(o, k))
+        .flat_map(|k| list(o, k))
+        .collect();
     all.extend(o.get("button").and_then(Value::as_object));
     let menus: Vec<&Fields> = all.iter().flat_map(|a| list(a, "menu")).collect();
     all.extend(menus);
     all
 }
 
+fn cut(o: &Fields) -> Vec<&'static str> {
+    LISTS.into_iter().filter(|k| !Row::holds_acts(o, k)).collect()
+}
+
 pub(super) fn each(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value)) {
-    fields(o, f, &LISTS, true, &[]);
+    fields(o, f, &cut(o), true, &[]);
 }
 
 pub(super) fn shown(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value)) {
-    fields(o, f, &LISTS, true, &["copy", "values", "set", "props", "cursor"]);
+    fields(o, f, &cut(o), true, &["copy", "values", "set", "props", "cursor"]);
 }
 
 fn fields(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value), cut: &[&str], top: bool, skip: &[&str]) {

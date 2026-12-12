@@ -30,9 +30,14 @@ fn checks(f: &Value) -> Vec<Check> {
 }
 
 fn acts(o: &serde_json::Map<String, Value>) -> Vec<&Value> {
+    let row_buttons = o
+        .get("buttons")
+        .filter(|_| crate::kind::Row::holds_acts(o, "buttons"))
+        .and_then(Value::as_array);
     let mut all: Vec<&Value> = ["actions", "swipe", "menu"]
         .iter()
         .filter_map(|k| o.get(*k)?.as_array())
+        .chain(row_buttons)
         .flatten()
         .chain(std::iter::once("button").chain(Word::ALL).filter_map(|k| o.get(k)))
         .collect();

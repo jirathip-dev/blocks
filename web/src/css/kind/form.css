@@ -22,3 +22,7 @@
 .save{margin:var(--s1) 0 0;font-size:var(--fs-meta);color:var(--mute)}
 .save:empty{display:none}
 .save[data-state=conflict]{color:var(--r)}
+.fed{display:flex;align-items:center;min-width:0;border:1px solid var(--edge);border-radius:var(--radius);background:var(--card)}
+.fed>input{flex:1;min-width:0;border:0;background:none}
+.fed:focus-within{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}.fed>input:focus{outline:0}
+.fet{flex:none;color:var(--mute);font-size:var(--fs-meta)}

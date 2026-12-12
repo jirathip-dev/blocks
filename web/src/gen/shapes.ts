@@ -7600,6 +7600,15 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "buttons": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "changed": {
         "type": [
           "boolean",
@@ -7657,6 +7666,15 @@ export const defs: Record<string, Shape> = {
       "menu": {
         "items": {
           "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "meta": {
+        "items": {
+          "$ref": "#/$defs/Toned"
         },
         "type": [
           "array",
@@ -7748,6 +7766,12 @@ export const defs: Record<string, Shape> = {
       },
       "title": {
         "type": "string"
+      },
+      "unread": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "value": {
         "anyOf": [
@@ -8777,6 +8801,12 @@ export const defs: Record<string, Shape> = {
       "placeholder": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "reveal": {
+        "type": [
+          "boolean",
           "null"
         ]
       },

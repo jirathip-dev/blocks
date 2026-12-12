@@ -2902,6 +2902,39 @@
       "value": "2m"
     },
     {
+      "buttons": [
+        {
+          "label": "Copy",
+          "tap": {
+            "copy": "PO-2291"
+          }
+        },
+        {
+          "action": "sheet-po",
+          "icon": "plus",
+          "label": "Add to my sheet"
+        },
+        {
+          "action": "cancel-po",
+          "label": "Cancel order",
+          "tone": "bad"
+        }
+      ],
+      "id": "order",
+      "meta": [
+        "Due 14 Dec",
+        "Siam Cement, Bang Na yard"
+      ],
+      "subtitle": {
+        "text": "awaiting approval",
+        "tone": "warn"
+      },
+      "title": "PO-2291 Cement, 40 bags",
+      "type": "row",
+      "unread": true,
+      "value": "฿12,400"
+    },
+    {
       "badges": [
         {
           "glyph": "⛓",

@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{astray, linkable, stray, Block, Fallback, Fields, Screen, Tap};
+use crate::kind::{astray, linkable, stray, Block, Fallback, Fields, Row, Screen, Tap};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -67,7 +67,7 @@ fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
     let rows = !matches!(kind(o), "table" | "terminal");
     let lists = PLACED
         .iter()
-        .filter(move |k| rows || **k != "rows")
+        .filter(move |k| (rows || **k != "rows") && !Row::holds_acts(o, k))
         .filter_map(|k| Some(((*k).to_string(), o.get(*k)?)));
     let rounds = o.get("rounds").and_then(Value::as_array).into_iter().flatten();
     let in_rounds = rounds
@@ -85,7 +85,7 @@ pub(crate) fn children(o: &Fields) -> impl Iterator<Item = &Value> {
     let rows = !matches!(kind(o), "table" | "terminal");
     LISTS
         .iter()
-        .filter(move |k| rows || **k != "rows")
+        .filter(move |k| (rows || **k != "rows") && !Row::holds_acts(o, k))
         .filter_map(|k| o.get(*k))
         .chain(in_rounds)
         .filter_map(Value::as_array)
@@ -154,7 +154,7 @@ pub(crate) fn shallow(o: &Fields) -> Value {
     }
     let cut: Vec<&str> = LISTS
         .into_iter()
-        .filter(|k| kind(o) != "terminal" || *k != "rows")
+        .filter(|k| (kind(o) != "terminal" || *k != "rows") && !Row::holds_acts(o, k))
         .collect();
     bare(o, &cut, true)
 }

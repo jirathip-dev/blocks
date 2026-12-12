@@ -1,0 +1,33 @@
+{
+  "buttons": [
+    {
+      "label": "Copy",
+      "tap": {
+        "copy": "PO-2291"
+      }
+    },
+    {
+      "action": "sheet-po",
+      "icon": "plus",
+      "label": "Add to my sheet"
+    },
+    {
+      "action": "cancel-po",
+      "label": "Cancel order",
+      "tone": "bad"
+    }
+  ],
+  "id": "order",
+  "meta": [
+    "Due 14 Dec",
+    "Siam Cement, Bang Na yard"
+  ],
+  "subtitle": {
+    "text": "awaiting approval",
+    "tone": "warn"
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "row",
+  "unread": true,
+  "value": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+}

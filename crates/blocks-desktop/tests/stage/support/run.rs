@@ -9,6 +9,7 @@ pub(crate) struct Run {
     pub(crate) stage: Stage,
     tree: Option<TreeUpdate>,
     screen: Option<egui::Rect>,
+    pub(crate) copied: Vec<String>,
 }
 
 pub(crate) fn fixture(name: &str) -> Value {
@@ -32,6 +33,7 @@ pub(crate) fn sized(v: Value, screen: Option<egui::Rect>) -> Run {
         stage,
         tree: None,
         screen,
+        copied: vec![],
     };
     r.pass(vec![]);
     r.pass(vec![]);
@@ -69,6 +71,11 @@ impl Run {
         let mut out = self.ctx.run_ui(input, |ui| sent = stage.show(ui, &Kit::default(), 0.0));
         out.textures_delta.clear();
         self.tree = out.platform_output.accesskit_update;
+        for c in out.platform_output.commands {
+            if let egui::OutputCommand::CopyText(t) = c {
+                self.copied.push(t);
+            }
+        }
         sent
     }
 

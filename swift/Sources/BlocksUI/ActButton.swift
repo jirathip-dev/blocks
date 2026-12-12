@@ -53,6 +53,7 @@ internal struct Fire: DynamicProperty {
     internal func callAsFunction(_ source: Source, action: String? = nil, values: [String: JSONValue] = [:]) {
         Haptics.play(source.haptic)
         let tap = source.tap
+        if let copy = tap?.copy { Clipboard.copy(copy) }
         let set = Behaviour.tap(tap?.set ?? [], state: behaved.state)
         if !set.isEmpty { setState(set) }
         if let link = tap?.url, linkable(link), let url = URL(string: link) {

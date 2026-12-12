@@ -45,7 +45,7 @@ test("each fixtures/fields form draws every field with its type's view, its word
         continue;
       }
       const name = x.type === "upload" ? part(r[i], "fu").dataset.field : ctl(r[i]).name;
-      deepStrictEqual([name, ctl(r[i]).type, ctl(r[i]).getAttribute("role")], [x.name, ...want[x.as ?? (x.lines ? "lines" : x.type)]], `${f} ${x.name}`);
+      deepStrictEqual([name, ctl(r[i]).type, ctl(r[i]).getAttribute("role")], [x.name, ...(x.keyboard === "url" ? ["url", null] : want[x.as ?? (x.lines ? "lines" : x.type)])], `${f} ${x.name}`);
     }
   }
   const secret = { type: "form", id: "keys", fields: [{ type: "secret", name: "key" }, { type: "text", name: "who", was: "Ada" }] };

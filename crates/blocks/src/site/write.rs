@@ -243,27 +243,30 @@ impl<'a> W<'a> {
             Some(b) => self.open_block(tag, &cls, b, &all),
             None => self.open(tag, &cls, &all),
         }
-        match self.pic.take() {
-            Some(Pic::Src(src)) => self.open(
-                "img",
-                "pic",
-                &[("src", &src), ("alt", ""), ("aria-hidden", "true"), ("loading", "lazy")],
-            ),
+        let icon = match self.pic.take() {
+            Some(Pic::Src(src)) => {
+                self.open(
+                    "img",
+                    "pic",
+                    &[("src", &src), ("alt", ""), ("aria-hidden", "true"), ("loading", "lazy")],
+                );
+                false
+            }
             Some(Pic::Empty) => {
                 self.open("span", "pic", &[("aria-hidden", "true")]);
                 self.close("span");
+                false
             }
             Some(Pic::Icon(svg, alone)) => {
                 self.raw(&svg);
-                if alone {
-                    self.label = "";
-                    return self.close(tag);
-                }
+                alone
             }
-            None => {}
-        }
+            None => false,
+        };
         let part = self.part();
-        self.el("span", part, label);
+        if !icon {
+            self.el("span", part, label);
+        }
         if let Some(t) = hint {
             self.open("small", "b-hint", &[("aria-hidden", "true")]);
             self.text(t);

@@ -22,3 +22,14 @@ test("view gives fixtures/behave/view.json the crate's view, and start its start
   deepStrictEqual([s.more, s.plan, s.email, s.ada, s.bo], [false, "free", null, "8", false]);
   deepStrictEqual(view(file.screen, s).says.email, "Enter an email");
 });
+
+test("view includes disabled row.buttons acts in view.acts", () => {
+  const screen = {
+    type: "screen",
+    id: "s",
+    state: { ok: false },
+    blocks: [{ type: "row", id: "r", title: "Order", buttons: [{ label: "Approve", action: "approve", enabled: { get: "ok" } }, { label: "Cancel", action: "cancel", enabled: { not: { get: "ok" } } }] }],
+  };
+  deepStrictEqual([...view(screen, start(screen)).acts], ["approve"]);
+  deepStrictEqual([...view(screen, { ok: true }).acts], ["cancel"]);
+});

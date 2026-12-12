@@ -18,3 +18,23 @@ fn a_placeholder_finding_names_the_block_and_the_word() {
         ]
     );
 }
+
+#[test]
+fn a_placeholder_in_a_rows_plain_meta_line_is_caught() {
+    let screen = blocks::Built::new(serde_json::json!({
+        "type": "screen",
+        "id": "s",
+        "blocks": [{
+            "type": "row",
+            "id": "r",
+            "title": "Order #1",
+            "meta": ["Due 14 Dec", "TODO confirm supplier"]
+        }]
+    }));
+    let found: Vec<_> = guard::lint(&screen, &[])
+        .into_iter()
+        .filter(|s| s.rule == "lint/placeholder")
+        .map(|s| (s.at, s.detail))
+        .collect();
+    assert_eq!(found, [("screen#s/row#r".into(), "`todo`".into())]);
+}

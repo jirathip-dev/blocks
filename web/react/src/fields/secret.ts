@@ -1,8 +1,20 @@
-import type { SecretField } from "../../../src/core/index.ts";
-import { input } from "./_input.ts";
-import { type FieldView, word } from "./_view.ts";
+import { createElement, useState } from "react";
+import type { Field } from "../../../src/core/index.ts";
+import { h } from "../h.ts";
+import { edged, input } from "./_input.ts";
+import { type FieldCx, type FieldView, word } from "./_view.ts";
 
-export const secret: FieldView<Omit<SecretField, "value">> = {
-  draw: (x, c, attrs) => input({ name: x.name }, c, attrs, true, x.set ? word(c, "set") : (x.placeholder ?? word(c, "unset"))),
+type Secret = Extract<Field, { type: "secret" }>;
+
+function Shown({ c, attrs }: { c: FieldCx; attrs: Record<string, unknown> }) {
+  const [shown, show] = useState(false);
+  const value = c.value == null ? "" : String(c.value);
+  const t = h("input", "", { ...attrs, type: shown ? "text" : "password", value, placeholder: word(c, "set"), autoComplete: "off", "data-was": "", onChange: (e: { target: { value: string } }) => c.put(e.target.value) });
+  const eye = h("button", "fet", { type: "button", "aria-pressed": String(shown), onClick: () => show(!shown) }, h("span", "as-button-label", null, word(c, shown ? "conceal" : "reveal")));
+  return edged(t, value, c, eye);
+}
+
+export const secret: FieldView<Secret> = {
+  draw: (x, c, attrs) => (x.set && x.reveal && x.value ? createElement(Shown, { c, attrs }) : input({ name: x.name }, c, attrs, true, x.set ? word(c, "set") : (x.placeholder ?? word(c, "unset")))),
   sent: (_x, v) => (v === "" || v == null ? undefined : v),
 };

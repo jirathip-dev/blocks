@@ -8,6 +8,7 @@ internal struct FieldRow: View {
     @Environment(\.edit) private var edit
     @State private var editing = false
     @State private var draft = ""
+    @State private var revealed = false
     internal let field: any FieldKind
     @Binding internal var edits: [String: JSONValue]
 
@@ -41,23 +42,29 @@ internal struct FieldRow: View {
 
     private var row: some View {
         let palette = look.palette
-        return Button(action: tap) {
-            HStack {
-                if tick { Image(systemName: value?.bool == true ? "checkmark.square.fill" : "square").foregroundStyle(palette.lead) }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(field.label ?? name).ui(14, .regular, look).foregroundStyle(palette.mute)
-                    if let note { Text(note.text).ui(11, .regular, look).foregroundStyle(note.tint) }
+        let held = copyable
+        return HStack(spacing: Scale.gap) {
+            Button(action: tap) {
+                HStack {
+                    if tick { Image(systemName: value?.bool == true ? "checkmark.square.fill" : "square").foregroundStyle(palette.lead) }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(field.label ?? name).ui(14, .regular, look).foregroundStyle(palette.mute)
+                        if let note { Text(note.text).ui(11, .regular, look).foregroundStyle(note.tint) }
+                    }
+                    Spacer()
+                    if !tick { Text(revealed ? held ?? "" : field.shown(value, edited: edits[name] != nil)).ui(14, .regular, look) }
                 }
-                Spacer()
-                if !tick { Text(field.shown(value, edited: edits[name] != nil)).ui(14, .regular, look) }
+                .contentShape(.rect)
             }
-            .padding(.horizontal, 12).frame(minHeight: 38).padding(.vertical, note == nil ? 0 : 4)
-            .background(palette.background.opacity(0.5), in: .rect(cornerRadius: look.radius(10)))
-            .overlay {
-                if focus == name { RoundedRectangle(cornerRadius: look.radius(10)).strokeBorder(palette.lead, lineWidth: 2) }
-            }
+            .buttonStyle(.plain).disabled(behaved.view.disabled.contains(name))
+            if let held { FieldCopy(value: held, reveal: field is SecretField ? $revealed : nil) }
         }
-        .buttonStyle(.plain).id(name).disabled(behaved.view.disabled.contains(name))
+        .padding(.horizontal, 12).frame(minHeight: 38).padding(.vertical, note == nil ? 0 : 4)
+        .background(palette.background.opacity(0.5), in: .rect(cornerRadius: look.radius(10)))
+        .overlay {
+            if focus == name { RoundedRectangle(cornerRadius: look.radius(10)).strokeBorder(palette.lead, lineWidth: 2) }
+        }
+        .id(name)
         .alert(field.label ?? name, isPresented: typing) { editor }
         .confirmationDialog(field.label ?? name, isPresented: picking) {
             ForEach(options ?? [], id: \.self) { option in
@@ -65,6 +72,17 @@ internal struct FieldRow: View {
             }
             if (field as? PickerField)?.clear == true { Button(fieldWord("clear"), role: .destructive) { set(.string("")) } }
         }
+    }
+
+    private var copyable: String? {
+        guard edits[name] == nil, Clipboard.can else { return nil }
+        let held: String? =
+            switch field {
+            case let f as SecretField where f.set == true && f.reveal == true: f.value
+            case let f as Blocks.TextField where f.enabled == .lit(.bool(false)): value?.string
+            default: nil
+            }
+        return held?.isEmpty == false ? held : nil
     }
 
     private var tick: Bool { (field as? ToggleField)?.as == .check }
@@ -106,5 +124,38 @@ internal struct FieldRow: View {
         case .type(secure: true, _, _): (draft, editing) = ("", true)
         default: (draft, editing) = (value?.string ?? "", true)
         }
+    }
+}
+
+/// A locked or set field's buttons inside its trailing edge: a secret's reveal, and a copy that says "Copied" for a moment.
+internal struct FieldCopy: View {
+    @Environment(\.look) private var look
+    @State private var copied = false
+    internal let value: String
+    internal let reveal: Binding<Bool>?
+
+    internal var body: some View {
+        HStack(spacing: Scale.gap) {
+            if let reveal {
+                Button {
+                    reveal.wrappedValue.toggle()
+                } label: {
+                    Image(systemName: reveal.wrappedValue ? "eye.slash" : "eye")
+                }
+                .accessibilityLabel(fieldWord(reveal.wrappedValue ? "conceal" : "reveal"))
+            }
+            Button {
+                Clipboard.copy(value)
+                copied = true
+                Task {
+                    try? await Task.sleep(for: .seconds(Scale.copied))
+                    copied = false
+                }
+            } label: {
+                if copied { Text(fieldWord("copied")).ui(Scale.count, .regular, look) } else { Image(systemName: "doc.on.doc") }
+            }
+            .accessibilityLabel(fieldWord(copied ? "copied" : "copy"))
+        }
+        .buttonStyle(.plain).foregroundStyle(look.palette.mute)
     }
 }

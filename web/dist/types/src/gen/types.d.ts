@@ -1290,6 +1290,7 @@ export type Row = {
     badges?: Chip[] | null;
     bar?: Bar | null;
     button?: Act | null;
+    buttons?: Act[] | null;
     changed?: boolean | null;
     current?: boolean | null;
     figure?: Figure | null;
@@ -1299,6 +1300,7 @@ export type Row = {
     key?: string | null;
     lifted?: boolean | null;
     menu?: Act[] | null;
+    meta?: Toned[] | null;
     peek?: Block[] | null;
     rounds?: Round[] | null;
     show?: Expr | null;
@@ -1309,6 +1311,7 @@ export type Row = {
     tap?: Tap | null;
     tick?: RowTick | null;
     title?: string | null;
+    unread?: boolean | null;
     value?: Shown | null;
 };
 export type RowError = {
@@ -1466,6 +1469,7 @@ export type SecretField = {
     name: string;
     open?: boolean | null;
     placeholder?: string | null;
+    reveal?: boolean | null;
     set?: boolean | null;
     show?: Expr | null;
     value?: string | null;

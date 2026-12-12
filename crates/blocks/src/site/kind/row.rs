@@ -6,7 +6,7 @@ use serde_json::Value;
 mod rounds;
 
 use crate::site::menu::{menu, On};
-use crate::site::write::{badge, chips, get, list, on, sends, shown, ticked, toned, Go, W};
+use crate::site::write::{badge, chips, get, list, on, sends, shown, ticked, toned, Go, Pic, W};
 
 pub(super) fn avatars(w: &mut W<'_>, f: &Value, cls: &str) {
     let Ok(fig) = crate::Figure::deserialize(f) else {
@@ -168,6 +168,10 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
             );
         }
     }
+    for m in list(b, "meta").iter().filter(|_| sub) {
+        let cls = format!("rs b-row__meta {}", toned(Some(m)).1);
+        ticked(w, "span", &cls, if m.is_object() { m.get("text") } else { Some(m) });
+    }
     chips(w, "span", "rcp b-row__badges", "b-row__chip", list(b, "badges"), b.get("id"));
     if let Some(r) = b.get("bar").filter(|r| r.is_object()) {
         let v = format!("--v:{}", super::steps::value(r));
@@ -179,13 +183,51 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
     if let Some(v) = b.get("value").filter(|v| !v.is_null()) {
         ticked(w, "span", "rv b-row__value", Some(v));
     }
+    buttons(w, b);
     trail(w, b);
+    if on(b, "unread") {
+        w.open("i", "rud b-row__unread", &[("role", "img"), ("aria-label", w.locale.word("dot"))]);
+        w.close("i");
+    }
+}
+
+fn buttons(w: &mut W<'_>, b: &Value) {
+    let acts = list(b, "buttons");
+    if acts.is_empty() {
+        return;
+    }
+    w.open("span", "rbs b-row__buttons", &[]);
+    for a in acts.iter().filter(|a| a.is_object()) {
+        pressable(w, a, b.get("id"));
+    }
+    w.close("span");
+}
+
+fn pressable(w: &mut W<'_>, a: &Value, block: Option<&Value>) {
+    let bad = if get(a, "tone") == Some("bad") { "bad" } else { "" };
+    let Some(icon) = get(a, "icon").filter(|i| !i.is_empty()) else {
+        return w.act(a, bad, block, &[]);
+    };
+    let name = shown(a.get("label"));
+    let mut drawn = a.clone();
+    match crate::theme::icon(icon) {
+        Some(i) => w.pic = Some(Pic::Icon(i.svg(""), true)),
+        None if !icon.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') => {
+            if let Some(o) = drawn.as_object_mut() {
+                o.insert("label".into(), icon.into());
+            }
+        }
+        None => {}
+    }
+    let cls = format!("ia {bad}");
+    w.act(&drawn, cls.trim(), block, &[("aria-label", &name), ("title", &name)]);
 }
 
 fn trail(w: &mut W<'_>, b: &Value) {
     let button = b.get("button").filter(|a| a.is_object());
     let acts = list(b, "menu");
-    if button.is_none() && acts.is_empty() {
+    let all = list(b, "buttons");
+    if button.is_none() && acts.is_empty() && all.is_empty() {
         return;
     }
     w.open("span", "rb b-row__trail", &[]);
@@ -194,7 +236,12 @@ fn trail(w: &mut W<'_>, b: &Value) {
         w.act(a, cls, b.get("id"), &[]);
     }
     let said = format!("More {}", shown(b.get("title"))).trim().to_owned();
-    menu(w, "menu", "⋯", acts, "", &On { block: b.get("id"), said: Some(&said) });
+    let on = On { block: b.get("id"), said: Some(&said) };
+    menu(w, "menu", "⋯", acts, if all.is_empty() { "" } else { "rbm" }, &on);
+    if !all.is_empty() {
+        let folded: Vec<Value> = all.iter().chain(acts).cloned().collect();
+        menu(w, "fold", "⋯", &folded, "rbf", &on);
+    }
     w.close("span");
 }
 

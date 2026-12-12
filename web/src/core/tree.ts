@@ -46,7 +46,7 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 

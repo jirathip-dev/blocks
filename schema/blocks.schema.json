@@ -8567,7 +8567,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -8616,6 +8616,15 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "buttons": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
           ]
         },
         "changed": {
@@ -8676,6 +8685,15 @@
         "menu": {
           "items": {
             "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "meta": {
+          "items": {
+            "$ref": "#/$defs/Toned"
           },
           "type": [
             "array",
@@ -8768,6 +8786,12 @@
         "title": {
           "default": "",
           "type": "string"
+        },
+        "unread": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "value": {
           "anyOf": [
@@ -9761,7 +9785,7 @@
     },
     "SecretField": {
       "additionalProperties": true,
-      "description": "A password input: its value is never drawn back, and an empty one is not sent.",
+      "description": "A password input: an empty one is not sent and its value is never drawn back, but a `set` one with `reveal` draws its `value` masked, with reveal and copy buttons inside its trailing edge.",
       "properties": {
         "checks": {
           "items": {
@@ -9818,6 +9842,12 @@
         "placeholder": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "reveal": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -12043,7 +12073,7 @@
     },
     "TextField": {
       "additionalProperties": true,
-      "description": "A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number.",
+      "description": "A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number. A locked one (`enabled` false) holding a value draws a copy button inside its trailing edge.",
       "properties": {
         "checks": {
           "items": {

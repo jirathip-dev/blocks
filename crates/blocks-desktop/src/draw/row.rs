@@ -1,31 +1,43 @@
+use std::borrow::Cow;
 use std::ops::Range;
 
-use blocks::{Bar, Row, RowTick, Shown, Tone, Toned};
+use blocks::{Act, Bar, Row, RowTick, Shown, Tone, Toned};
 use egui::text::{LayoutJob, TextFormat};
-use egui::{vec2, Align, Checkbox, Layout, Rect, Response, RichText, Sense, TextWrapMode, Ui, UiBuilder, WidgetInfo};
+use egui::{
+    vec2, Align, Button, Checkbox, Id, Layout, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, UiBuilder,
+    WidgetInfo,
+};
 
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
-use crate::look::{FACE, FACE_ROW, FACE_TOP, RING, TILE, TILE_TALL};
+use crate::look::{FACE, FACE_ROW, FACE_TOP, RING, TAP, TILE, TILE_TALL};
 use crate::menu;
 use crate::picture::{Crop, Fit, Frame as PicFrame, Have, Size};
 use crate::text::shown;
 
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
+const NARROW: f32 = 600.0;
+
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     if cx.tile {
         return tile(b, ui, cx);
     }
-    let list = b.menu.as_deref().unwrap_or_default();
+    let acts = b.buttons.as_deref().unwrap_or_default();
+    let narrow = ui.ctx().content_rect().width() < NARROW;
+    let fold = (narrow && !acts.is_empty()).then(|| ui.make_persistent_id(("row-fold", b.id.as_deref(), &b.title)));
+    let folded = fold.is_some_and(|id| ui.data(|d| d.get_temp(id)).unwrap_or(false));
+    let own = b.menu.as_deref().unwrap_or_default();
+    let list: Cow<'_, [Act]> = if folded { acts.iter().chain(own).cloned().collect() } else { Cow::Borrowed(own) };
+    let list = list.as_ref();
     let under = ui.painter().add(egui::Shape::Noop);
     let was = cx.on;
     cx.on &= !super::peek::open(b, false, ui);
     let r = ui
         .scope(|ui| {
             menu::beside(ui, cx, &b.title, list, b.peek.is_none(), |ui, cx| {
-                act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, ui, cx));
+                act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, fold, ui, cx));
             });
         })
         .response;
@@ -46,7 +58,7 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
-fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let (look, values, now) = (cx.look, cx.values(), cx.now);
     let text = |s| shown(s, values, now);
     ui.horizontal(|ui| {
@@ -57,15 +69,26 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
         if let Some(f) = &b.figure {
             draw_figure(f, b.id.as_deref().unwrap_or_default(), ui, cx);
         }
+        let unread = b.unread == Some(true);
+        let wide = if fold.is_none() { b.buttons.as_deref().unwrap_or_default() } else { &[] };
         let has_right = b.value.is_some()
             || b.badge.is_some()
             || b.button.is_some()
+            || unread
+            || !wide.is_empty()
             || b.swipe.as_ref().is_some_and(|s| !s.is_empty());
         if !has_right {
-            left_col(b, ui, cx);
+            left_col(b, fold, ui, cx);
             return;
         }
         ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+            if unread {
+                dot(ui, cx);
+            }
+            let tall = ui.spacing().interact_size.y;
+            for a in wide.iter().rev() {
+                action(ui, cx, a, tall);
+            }
             for a in b.button.iter().chain(b.swipe.iter().flatten()) {
                 menu::act(ui, cx, a);
             }
@@ -81,7 +104,7 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
             ui.with_layout(Layout::top_down(Align::Min), |ui| {
                 ui.set_width(ui.available_width().max(0.0));
-                left_col(b, ui, cx);
+                left_col(b, fold, ui, cx);
             });
         });
     });
@@ -107,7 +130,65 @@ fn side(ui: &mut Ui, text: RichText) {
     });
 }
 
-fn left_col(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn dot(ui: &mut Ui, cx: &Cx<'_>) {
+    let tall = ui.text_style_height(&TextStyle::Body);
+    let (at, r) = ui.allocate_exact_size(vec2(RING * 4.0, tall), Sense::hover());
+    ui.painter().circle_filled(at.center(), RING * 2.0, cx.look.lead(ui));
+    r.widget_info(|| WidgetInfo::labeled(egui::Role::Image, true, super::form::word("dot")));
+}
+
+fn action(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, tall: f32) {
+    let sends = act::sends(a);
+    let on = cx.act_on(sends);
+    let glyph = a.icon.as_deref().map(|i| act::glyph(i).unwrap_or(i));
+    let mut text = RichText::new(glyph.unwrap_or(&a.label));
+    if a.tone == Some(Tone::Bad) {
+        text = text.color(cx.look.tone(ui, Some(&Tone::Bad)));
+    }
+    let side = if glyph.is_some() { tall } else { 0.0 };
+    let b = Button::new(bidi::text(ui, text)).min_size(vec2(side, tall));
+    let mut r = act::pressed(ui, cx, Some(sends.unwrap_or(&a.label)), on, sends, b);
+    if glyph.is_some() {
+        let said = a.label.clone();
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said));
+        r = r.on_hover_text(bidi::text(ui, &a.label));
+    }
+    if r.clicked() {
+        act::run(ui, cx, a);
+    }
+}
+
+fn line_width(ui: &Ui, acts: &[Act]) -> f32 {
+    let pad = ui.spacing().button_padding.x * 2.0;
+    let gap = ui.spacing().item_spacing.x;
+    let one = |a: &Act| {
+        if a.icon.is_some() {
+            return TAP;
+        }
+        let text = bidi::text(ui, &a.label);
+        text.into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Button).size().x + pad
+    };
+    acts.iter().map(|a| one(a) + gap).sum::<f32>() - gap
+}
+
+fn under(b: &Row, id: Id, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let acts = b.buttons.as_deref().unwrap_or_default();
+    let fits = line_width(ui, acts) <= ui.available_width();
+    if ui.data(|d| d.get_temp(id)) != Some(!fits) {
+        ui.data_mut(|d| d.insert_temp(id, !fits));
+        ui.ctx().request_repaint();
+    }
+    if fits {
+        ui.add_space(4.0);
+        ui.horizontal(|ui| {
+            for a in acts {
+                action(ui, cx, a, TAP);
+            }
+        });
+    }
+}
+
+fn left_col(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     ui.vertical(|ui| {
         ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
@@ -125,9 +206,18 @@ fn left_col(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             ui.add_space(2.0);
             toned(ui, cx, s);
         }
+        for m in b.meta.iter().flatten() {
+            ui.scope(|ui| {
+                ui.style_mut().wrap_mode = Some(TextWrapMode::Truncate);
+                toned(ui, cx, m);
+            });
+        }
         if let Some(c) = b.badges.as_deref().filter(|c| !c.is_empty()) {
             ui.add_space(2.0);
             super::card::chips(c, ui, cx);
+        }
+        if let Some(id) = fold {
+            under(b, id, ui, cx);
         }
         if let Some(r) = &b.bar {
             bar(ui, cx, r);

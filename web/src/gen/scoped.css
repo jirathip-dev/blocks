@@ -661,6 +661,10 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .save{margin:var(--s1) 0 0;font-size:var(--fs-meta);color:var(--mute)}
 .save:empty{display:none}
 .save[data-state=conflict]{color:var(--r)}
+.fed{display:flex;align-items:center;min-width:0;border:1px solid var(--edge);border-radius:var(--radius);background:var(--card)}
+.fed>input{flex:1;min-width:0;border:0;background:none}
+.fed:focus-within{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}.fed>input:focus{outline:0}
+.fet{flex:none;color:var(--mute);font-size:var(--fs-meta)}
 .gg{container-type:inline-size;margin:var(--seam) 0;padding:var(--s3) var(--s4)}
 .gt{margin:0 0 var(--s3)}
 .gb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) calc(var(--s4) * 2)}
@@ -1285,6 +1289,11 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .rtk{flex:none;display:inline-grid;place-items:center;width:var(--ctl);min-height:var(--ctl);cursor:pointer}
 .rtk:has(:disabled){cursor:default}
 @media (max-width:599px){.rtk{--ctl:var(--hit)}}
+.rbs{flex:none;display:flex;align-items:center;gap:var(--s2);min-width:0;overflow:hidden}
+.rbs>*{flex:none}.rbs>.ia{min-width:var(--ctl);padding:0}.rbs>.ia::before,.rbs>.ia::after{content:none}
+.rbf,.row.fold :is(.rbs,.rbm){display:none}.row.fold .rbf{display:inline-flex}
+.rud{flex:none;width:var(--s2);height:var(--s2);border-radius:var(--s2);background:var(--l)}
+@media (max-width:599px){.row:has(>.rbs){flex-wrap:wrap}.rbs{order:1;flex-basis:100%}.rbs>.ia{min-width:var(--hit)}}
 .run .cmd{font-size:var(--fs-meta)}
 .scn{container-type:inline-size;margin:var(--s2) 0 0}
 .scn>.sh{margin-top:0}

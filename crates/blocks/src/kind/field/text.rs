@@ -3,7 +3,7 @@ use crate::expr::Expr;
 use crate::kind::{Check, FieldValue, Keyboard};
 
 field! {
-    /// A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number.
+    /// A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number. A locked one (`enabled` false) holding a value draws a copy button inside its trailing edge.
     pub struct TextField {
         value: Option<FieldValue>,
         placeholder: Option<String>,
@@ -72,6 +72,15 @@ impl TextField {
             .placeholder("What happened today")
             .lines(3_u8)
             .max(500_u32)
+    }
+
+    #[cfg(feature = "schema")]
+    pub(crate) fn sample_locked() -> Self {
+        TextField::new("link")
+            .label("Share link")
+            .value(FieldValue::Text("https://blocks-ui.pages.dev/s/8f2k".into()))
+            .keyboard(Keyboard::Url)
+            .enabled(Expr::Lit(crate::expr::Lit::Bool(false)))
     }
 
     #[cfg(feature = "schema")]

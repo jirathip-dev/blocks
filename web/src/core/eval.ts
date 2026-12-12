@@ -135,7 +135,7 @@ function holds(e: unknown, s: State): boolean | undefined {
 }
 
 export const list = (v: unknown): Rec[] => (Array.isArray(v) ? v.filter(rec) : []);
-const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
+const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...(b["type"] === "row" ? [] : list(b["buttons"])), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
 const named = (b: Rec) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
 /// The action an act sends, which its `enabled` turns off: its own, else its tap's.
 export const actionOf = (a: Rec): string | undefined => {
@@ -143,7 +143,7 @@ export const actionOf = (a: Rec): string | undefined => {
   return typeof k === "string" ? k : undefined;
 };
 const acts = (b: Rec): Rec[] => {
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...(b["type"] === "row" ? list(b["buttons"]) : []), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 const plain = (v: unknown): Lit => (v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null);

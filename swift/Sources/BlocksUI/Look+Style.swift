@@ -39,6 +39,7 @@ internal enum Scale {
     static let tick = 0.05
     static let held = 0.6
     static let settled = 1.0
+    static let copied = 1.5
     static let caret = "▍"
 }
 

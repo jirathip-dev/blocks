@@ -15,6 +15,8 @@ import { local } from "./store.ts";
 import { decode } from "../core/code.ts";
 import { haptic } from "../core/haptic.ts";
 import { peek } from "../menu.ts";
+import { fold } from "../fold.ts";
+import { words } from "../gen/words.ts";
 import { toasts } from "../toasts.ts";
 import { land } from "../opened.ts";
 
@@ -76,6 +78,47 @@ function landed(j: Answer, take: (ops: Op[]) => void) {
   if (j.open && linkable(j.open)) location.assign(j.open);
 }
 
+function rows(root: HTMLElement) {
+  if (typeof ResizeObserver !== "function") return;
+  for (const s of root.querySelectorAll<HTMLElement>(".rbs")) {
+    const r = s.parentElement;
+    if (r instanceof HTMLElement && r.classList.contains("row")) new ResizeObserver(() => fold(r)).observe(r);
+  }
+}
+
+function fields(root: HTMLElement, th: 0 | 1) {
+  const say = (k: string) => words[k]?.[th] ?? "";
+  for (const box of root.querySelectorAll<HTMLElement>(".fed")) {
+    const t = box.querySelector<HTMLInputElement>("input");
+    for (const b of box.querySelectorAll<HTMLButtonElement>("button.fet")) {
+      const label = b.firstElementChild ?? b;
+      if (t && b.hasAttribute("aria-pressed")) {
+        b.onclick = () => {
+          const shown = t.type === "password";
+          t.type = shown ? "text" : "password";
+          b.setAttribute("aria-pressed", String(shown));
+          label.textContent = say(shown ? "conceal" : "reveal");
+        };
+      } else if (b.dataset["copy"] !== undefined) {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const text = t?.value ?? t?.getAttribute("value") ?? b.dataset["copy"] ?? "";
+          void navigator.clipboard?.writeText(text).then(() => {
+            label.textContent = say("copied");
+            setTimeout(() => (label.textContent = say("copy")), 1500);
+          });
+        };
+      }
+    }
+  }
+}
+
+function wire(root: HTMLElement, model: Block) {
+  for (const b of root.querySelectorAll<HTMLElement>(".pvo")) if (b.nextElementSibling instanceof HTMLElement) peek(b, b.nextElementSibling);
+  rows(root);
+  fields(root, obj(obj(model)["locale"])["lang"] === "th" ? 1 : 0);
+}
+
 /// Takes over a page `site` wrote without redrawing it: its forms post in place and the stream patches it; false: it stays static.
 export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = {}): boolean {
   const data = document.getElementById("blocks-screen");
@@ -85,7 +128,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   if (!fits(model, root)) return false;
   land(root);
   const screen = String(obj(model)["id"] ?? "");
-  for (const b of root.querySelectorAll<HTMLElement>(".pvo")) if (b.nextElementSibling instanceof HTMLElement) peek(b, b.nextElementSibling);
+  wire(root, model);
   const theme = o.theme ?? plain;
   const store = o.store ?? local();
   const schemes: Record<string, Worn> = JSON.parse(data.dataset["looks"] || "{}");
@@ -107,7 +150,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   };
   document.addEventListener("click", (e) => {
     const s = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-sheet],[data-copy]") : null;
-    if (s) tap({ sheet: s.dataset["sheet"], copy: s.dataset["copy"] });
+    if (s && !s.classList.contains("fet")) tap({ sheet: s.dataset["sheet"], copy: s.dataset["copy"] });
   });
   const act = async (a: Post): Promise<boolean> => {
     if (isBlk(a.confirm) && !confirm(String(a.confirm["title"] ?? ""))) return false;

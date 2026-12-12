@@ -38,6 +38,11 @@ const ROW_WORDS: &[Word] = &[
     ("and", " and ", " และ "),
     ("more", " and {n} more", " และอีก {n} คน"),
     ("unread", "{n} unread", "ยังไม่อ่าน {n}"),
+    ("dot", "Unread", "ยังไม่อ่าน"),
+    ("copy", "Copy", "คัดลอก"),
+    ("copied", "Copied", "คัดลอกแล้ว"),
+    ("reveal", "Show", "แสดง"),
+    ("conceal", "Hide", "ซ่อน"),
 ];
 
 fields! {

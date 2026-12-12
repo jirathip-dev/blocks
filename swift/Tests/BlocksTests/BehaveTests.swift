@@ -99,4 +99,18 @@ final class BehaveTests: XCTestCase {
         XCTAssertEqual(sent.items.map { $0.string("action") }, ["join"])
         XCTAssertEqual(sent.items.first?["values"]?.string("email"), "ada@example.org")
     }
+
+    func testRowButtonsEnabledExpressionDisablesActInView() throws {
+        let json = """
+            {"type":"screen","id":"s","state":{"ok":false},"blocks":[{"type":"row","id":"r","title":"Order","buttons":[
+                {"label":"Approve","action":"approve","enabled":{"get":"ok"}},
+                {"label":"Cancel","action":"cancel","enabled":{"not":{"get":"ok"}}}
+            ]}]}
+            """
+        let screen = try JSONDecoder().decode(JSONValue.self, from: Data(json.utf8))
+        let off = Behaviour(screen, state: Behaviour.state(screen))
+        XCTAssertEqual(off.acts, ["approve"])
+        let on = Behaviour(screen, state: ["ok": .bool(true)])
+        XCTAssertEqual(on.acts, ["cancel"])
+    }
 }

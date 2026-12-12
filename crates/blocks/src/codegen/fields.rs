@@ -35,6 +35,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
     let range = DateField::sample_range();
     let multi = PickerField::sample_multi();
     let currency = TextField::sample_currency();
+    let locked = TextField::sample_locked();
     for f in Field::samples().into_iter().chain([
         check.into(),
         segmented.into(),
@@ -42,6 +43,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
         range.into(),
         multi.into(),
         currency.into(),
+        locked.into(),
     ]) {
         let filled = serde_json::to_value(&f)?;
         let text = |k| filled.get(k).and_then(Value::as_str);
@@ -50,7 +52,8 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
             .or(filled.get("lines").map(|_| "lines"))
             .or(filled.get("range").map(|_| "range"))
             .or(filled.get("multi").map(|_| "multi"))
-            .or(filled.get("currency").map(|_| "currency"));
+            .or(filled.get("currency").map(|_| "currency"))
+            .or(filled.get("enabled").map(|_| "locked"));
         let kind = look.map_or_else(|| kind.to_string(), |a| format!("{kind}-{a}"));
         let screen = Built::of(&screen(&kind, &filled)?);
         let start = crate::behave::start(&screen);

@@ -6730,6 +6730,44 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/row-order.json",
+    "screen": {
+      "buttons": [
+        {
+          "label": "Copy",
+          "tap": {
+            "copy": "PO-2291"
+          }
+        },
+        {
+          "action": "sheet-po",
+          "icon": "plus",
+          "label": "Add to my sheet"
+        },
+        {
+          "action": "cancel-po",
+          "label": "Cancel order",
+          "tone": "bad"
+        }
+      ],
+      "id": "order",
+      "meta": [
+        "Due 14 Dec",
+        "Siam Cement, Bang Na yard"
+      ],
+      "subtitle": {
+        "text": "awaiting approval",
+        "tone": "warn"
+      },
+      "title": "PO-2291 Cement, 40 bags",
+      "type": "row",
+      "unread": true,
+      "value": "฿12,400"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/row-peek.json",
     "screen": {
       "figure": {
@@ -11718,8 +11756,8 @@
       },
       {
         "at": [
-          "/blocks/40",
-          "/blocks/47"
+          "/blocks/41",
+          "/blocks/48"
         ],
         "fault": "twice",
         "id": "chips"
@@ -11727,7 +11765,7 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/62"
+          "/blocks/63"
         ],
         "fault": "twice",
         "id": "hint"
@@ -11735,7 +11773,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/77"
+          "/blocks/78"
         ],
         "fault": "twice",
         "id": "say"
@@ -11744,7 +11782,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/77"
+          "/blocks/78"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -11752,7 +11790,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/89"
+          "/blocks/90"
         ],
         "fault": "twice",
         "id": "bar"
@@ -11760,7 +11798,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/91"
+          "/blocks/92"
         ],
         "fault": "twice",
         "id": "side"
@@ -11768,7 +11806,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/98"
+          "/blocks/99"
         ],
         "fault": "twice",
         "id": "lines"
@@ -11776,7 +11814,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/135"
+          "/blocks/136"
         ],
         "fault": "twice",
         "id": "bare"
@@ -14709,6 +14747,39 @@
           "title": "Somchai",
           "type": "row",
           "value": "2m"
+        },
+        {
+          "buttons": [
+            {
+              "label": "Copy",
+              "tap": {
+                "copy": "PO-2291"
+              }
+            },
+            {
+              "action": "sheet-po",
+              "icon": "plus",
+              "label": "Add to my sheet"
+            },
+            {
+              "action": "cancel-po",
+              "label": "Cancel order",
+              "tone": "bad"
+            }
+          ],
+          "id": "order",
+          "meta": [
+            "Due 14 Dec",
+            "Siam Cement, Bang Na yard"
+          ],
+          "subtitle": {
+            "text": "awaiting approval",
+            "tone": "warn"
+          },
+          "title": "PO-2291 Cement, 40 bags",
+          "type": "row",
+          "unread": true,
+          "value": "฿12,400"
         },
         {
           "badges": [
