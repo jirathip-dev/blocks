@@ -4,6 +4,7 @@ import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, 
 import type { Nudge } from "../../../src/core/gesture.ts";
 import { type Driven, gestured, type Held, held, zoomed } from "../../../src/gesture.ts";
 import { full, opens } from "../../../src/full.ts";
+import { loupe } from "../../../src/loupe.ts";
 import { Cx } from "../act.ts";
 import type { V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
@@ -62,7 +63,7 @@ function shape(m: Drawn, w: number, ht: number): ReactNode[] {
 function label(m: Drawn): ReactNode {
   if (m.kind !== "pin" && m.kind !== "text") return null;
   const kids = m.kind === "pin" ? [h("i", "mkpd", null), m.text ? h("span", "mkn", null, m.text) : null] : [h("span", "mkt", null, m.text ?? "")];
-  return h("span", `mkla${tone(m)}`, { "aria-hidden": "true", style: { left: pc(m.at[0]), top: pc(m.at[1]) } }, ...kids);
+  return h("span", `mkla${tone(m)}`, { "aria-hidden": "true", "data-mark": m.id || undefined, style: { left: pc(m.at[0]), top: pc(m.at[1]) } }, ...kids);
 }
 
 const painted = (b: Media, m: Drawn, cls = "", g?: Ref<Element>) => ({ art: h("g", `mkd${tone(m)}${m.fixed ? " fixed" : ""}${cls}`, g ? { ref: g } : null, ...shape(m, b.width, b.height)), top: label(m) });
@@ -143,6 +144,7 @@ function marked(o: View, c: Driven, z: Ref<HTMLDivElement>): ReactNode[] {
     art.push(p.art);
     top.push(p.top);
   };
+  const w = ref();
   const out = held(c, { block: b, rules, grab: { draw: pen(tool ?? kinds[0] ?? "pin") }, item: "draw" });
   for (const m of marks) {
     const g: MarkGrab | undefined = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => rules.word(b, x));
@@ -152,15 +154,14 @@ function marked(o: View, c: Driven, z: Ref<HTMLDivElement>): ReactNode[] {
     const gr = ref<Element>();
     paint(merged(m, d), !mine && isChange(h0) ? " sent" : "", gr);
     if (mine) late.push(painted(b, m, " ghost").art);
-    if (!m.fixed) stops(o, { m, d, gr, sel: m.id === sel?.id, top });
+    if (!m.fixed) stops(o, { m, d, gr, sel: m.id === sel?.id, top, w, z });
   }
   if (isChange(out) && out.kind) paint({ id: "", kind: out.kind, at: out.at ?? [], to: out.to ?? null, text: out.text ?? null }, " sent");
   if (shown?.item === "draw" && shown.kind && shown.c.at) paint(merged({ id: "", kind: shown.kind, at: [] }, shown.c), " new");
   art.push(...late);
   const zooms = b.draw && b.tools?.length === 1 && tool === "pin";
-  const w = ref();
   const tools = b.draw && b.tools?.length ? bar(o, { tool, groups, into, sel, pen, zoom: zooms ? { w, z } : null }) : null;
-  const under = b.draw && tool ? surface(o, { tool, pen: pen(tool) }) : null;
+  const under = b.draw && tool ? surface(o, { tool, pen: pen(tool), w, z }) : null;
   if (b.draw && tool === "text" && Array.isArray(v["typing"])) top.push(typing(o, { at: v["typing"], pen: pen("text") }));
   const parts: ReactNode[] = [tools, frame(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top, { w, z, cls: zooms ? " zoom" : "", under })];
   if (!marks.length && b.draw && b.hint !== false) parts.push(h("p", "mkhint", null, HINT));
@@ -175,7 +176,7 @@ function over(m: Mark) {
   return { left: pc((l + r) / 2), top: pc((t + d) / 2), width: `calc(${pc(r - l)} + 12px)`, height: `calc(${pc(d - t)} + 12px)` };
 }
 
-type Stop = { m: Mark; d: MarkChange | null; gr: Ref<Element>; sel: boolean; top: ReactNode[] };
+type Stop = { m: Mark; d: MarkChange | null; gr: Ref<Element>; sel: boolean; top: ReactNode[]; w: Ref; z: Ref<HTMLDivElement> };
 
 function stops(o: View, s: Stop) {
   const { b, k, v } = o;
@@ -204,7 +205,10 @@ function stops(o: View, s: Stop) {
     if (!el || !g) return;
     mirror(el, g);
     const move = b.move;
-    if (move) beside(el, () => gestured(el, c, { block: b, gesture: move, rules, grab: { body: m.id }, item: m.id, reach: o.reach, show: follow }));
+    if (move) {
+      beside(el, () => gestured(el, c, { block: b, gesture: move, rules, grab: { body: m.id }, item: m.id, reach: o.reach, show: follow }));
+      if (m.kind === "pin" && s.w.current && s.z.current) loupe(el, s.w.current, s.z.current, { at: [m.at[0] ?? 0, m.at[1] ?? 0], skip: m.id });
+    }
   });
   const to = m.to;
   const stretch = b.stretch;
@@ -274,7 +278,7 @@ function remove(o: View, sel?: Mark): ReactNode {
   return h("button", "bad", { ref: r, type: "button", "data-key": "rm", disabled: id === null || undefined }, h("span", "", null, "delete"));
 }
 
-function surface(o: View, s: { tool: MarkKind; pen: Pen }): ReactNode {
+function surface(o: View, s: { tool: MarkKind; pen: Pen; w: Ref; z: Ref<HTMLDivElement> }): ReactNode {
   const { b, k, v } = o;
   const draw = b.draw;
   const r = ref();
@@ -284,6 +288,7 @@ function surface(o: View, s: { tool: MarkKind; pen: Pen }): ReactNode {
       if (!el) return;
       const show = (d: MarkChange | null) => o.show(d && { k, item: "draw", kind: s.tool, c: d });
       const run = gestured(el, c, { block: b, gesture: draw, rules, grab: { draw: s.pen }, item: "draw", reach: o.reach, show });
+      if (s.tool === "pin" && s.w.current && s.z.current) loupe(el, s.w.current, s.z.current);
       el.addEventListener("click", (e) => {
         if (!idle(el)) return;
         const { to } = o.reach(0, 0, e.clientX, e.clientY);

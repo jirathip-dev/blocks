@@ -1,7 +1,12 @@
 const KEY = { left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "ArrowDown" };
 
-/// Runs a `gesture` step, a pointer drag by `[dx, dy]` px, key nudges or named actions, with its action held for the next `answer` or `refuse`; or a `refuse`.
+/// Runs a `gesture` step, a pointer drag by `[dx, dy]` px, key nudges or named actions, with its action held for the next `answer` or `refuse`; a `hold` pointer gesture stays down until a `release` step; or a `refuse`.
 export async function gesture(page, s) {
+  if (s.release) {
+    await page.mouse.up();
+    await page.evaluate(() => (window.h.hold = false));
+    return;
+  }
   if (s.refuse)
     return page.evaluate(() => {
       const T = window.__pwClock?.builtins ?? window;
@@ -18,6 +23,7 @@ export async function gesture(page, s) {
     await page.mouse.move(x, y);
     await page.mouse.down();
     for (const [dx, dy] of g.reach) await page.mouse.move(x + dx, y + dy, { steps: 4 });
+    if (g.hold) return;
     await page.mouse.up();
   } else if (g.via === "keys") {
     await grip.focus();

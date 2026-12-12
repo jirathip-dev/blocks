@@ -166,7 +166,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       if (type) await ((await live(type)) && (await type.isEditable().catch(() => false)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));
       if (s.scroll) frames.push(...(await page.evaluate((id) => window.h.scroll(id), s.scroll.id)));
       if (s.answer) await page.evaluate((ops) => (window.h.ops(ops), window.h.wait?.(true)), s.answer.ops ?? []);
-      await (s.key || s.paste ? keys(page, s, report.dropped) : s.gesture || s.refuse ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.sign ? sign(page, s.sign, report) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
+      await (s.key || s.paste ? keys(page, s, report.dropped) : s.gesture || s.refuse || s.release ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.sign ? sign(page, s.sign, report) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
       if (s.shot) {
         const n = s.shot.name;
         await still(page);

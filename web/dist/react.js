@@ -3855,6 +3855,107 @@ function full(from) {
   return d3;
 }
 
+// src/loupe.ts
+var NS = "http://www.w3.org/2000/svg";
+var ZOOM = 4;
+var GAP = 28;
+var PAD = 8;
+var ARMS = [
+  [10, 50, 44, 50],
+  [56, 50, 90, 50],
+  [50, 10, 50, 44],
+  [50, 56, 50, 90]
+];
+var clamp2 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function xhair() {
+  const s = document.createElementNS(NS, "svg");
+  for (const [k, v] of Object.entries({ class: "mklpx", viewBox: "0 0 100 100", "aria-hidden": "true" })) s.setAttribute(k, v);
+  for (const cls of ["mkh", "mki"]) {
+    for (const [x1, y1, x2, y2] of ARMS) {
+      const l = document.createElementNS(NS, "line");
+      for (const [k, v] of Object.entries({ class: cls, x1, y1, x2, y2 })) l.setAttribute(k, String(v));
+      s.append(l);
+    }
+  }
+  return s;
+}
+function build(z, skip) {
+  const box4 = document.createElement("div");
+  box4.className = "mklp";
+  box4.setAttribute("aria-hidden", "true");
+  const stage2 = document.createElement("div");
+  stage2.className = "mklps";
+  const src = z.querySelector("img")?.getAttribute("src");
+  if (src != null) {
+    const pic2 = document.createElement("img");
+    pic2.setAttribute("src", src);
+    pic2.setAttribute("alt", "");
+    stage2.append(pic2);
+  }
+  const art = z.querySelector("svg.mkv");
+  if (art) stage2.append(art.cloneNode(true));
+  const mko = z.querySelector(".mko");
+  if (mko) {
+    const top4 = document.createElement("div");
+    top4.className = "mko";
+    for (const child of Array.from(mko.children)) {
+      if (!(child instanceof HTMLElement) || !child.classList.contains("mkla")) continue;
+      const mark4 = child.dataset["mark"];
+      if (!mark4 || mark4 === skip) continue;
+      top4.append(child.cloneNode(true));
+    }
+    stage2.append(top4);
+  }
+  box4.append(stage2, xhair());
+  return { box: box4, stage: stage2 };
+}
+function loupe(el4, w, z, o) {
+  let id = null;
+  let [x0, y0] = [0, 0];
+  let live3 = null;
+  const close3 = () => {
+    live3?.box.remove();
+    live3 = null;
+    id = null;
+  };
+  const place3 = (cx, cy) => {
+    if (!live3) return;
+    const r = z.getBoundingClientRect();
+    const [rw, rh] = [r.width || 1, r.height || 1];
+    const [sx, sy] = o?.at ? [clamp2(o.at[0] + (cx - x0) / rw, 0, 1), clamp2(o.at[1] + (cy - y0) / rh, 0, 1)] : [clamp2((cx - r.left) / rw, 0, 1), clamp2((cy - r.top) / rh, 0, 1)];
+    const outer = live3.box.offsetWidth || 96;
+    const inner = live3.box.clientWidth || outer;
+    const [vw, vh] = [window.innerWidth || outer + PAD * 2, window.innerHeight || outer + PAD * 2];
+    const above = cy - outer - GAP;
+    const top4 = above >= PAD ? above : clamp2(cy + GAP, PAD, Math.max(PAD, vh - outer - PAD));
+    const left = clamp2(cx - outer / 2, PAD, Math.max(PAD, vw - outer - PAD));
+    Object.assign(live3.box.style, { left: `${left}px`, top: `${top4}px` });
+    Object.assign(live3.stage.style, {
+      width: `${rw * ZOOM}px`,
+      height: `${rh * ZOOM}px`,
+      transform: `translate(${inner / 2 - sx * rw * ZOOM}px, ${inner / 2 - sy * rh * ZOOM}px)`
+    });
+  };
+  el4.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || id !== null || el4.dataset["phase"] !== "pressed") return;
+    id = e.pointerId;
+    [x0, y0] = [e.clientX, e.clientY];
+    live3 = build(z, o?.skip);
+    w.append(live3.box);
+    place3(e.clientX, e.clientY);
+  });
+  el4.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== id) return;
+    const phase = el4.dataset["phase"];
+    if (phase !== "pressed" && phase !== "dragging" && phase !== "previewing") return close3();
+    place3(e.clientX, e.clientY);
+  });
+  el4.addEventListener("pointerup", (e) => e.pointerId === id && close3());
+  el4.addEventListener("pointercancel", (e) => e.pointerId === id && close3());
+  el4.addEventListener("lostpointercapture", (e) => e.pointerId === id && close3());
+  el4.addEventListener("blur", close3);
+}
+
 // react/src/kinds/media.ts
 var TONES4 = ["ok", "warn", "bad", "info", "accent", "ink"];
 var HINT = "pick a tool, then drag on the photo";
@@ -3886,7 +3987,7 @@ function shape(m, w, ht) {
 function label2(m) {
   if (m.kind !== "pin" && m.kind !== "text") return null;
   const kids3 = m.kind === "pin" ? [h("i", "mkpd", null), m.text ? h("span", "mkn", null, m.text) : null] : [h("span", "mkt", null, m.text ?? "")];
-  return h("span", `mkla${tone(m)}`, { "aria-hidden": "true", style: { left: pc3(m.at[0]), top: pc3(m.at[1]) } }, ...kids3);
+  return h("span", `mkla${tone(m)}`, { "aria-hidden": "true", "data-mark": m.id || void 0, style: { left: pc3(m.at[0]), top: pc3(m.at[1]) } }, ...kids3);
 }
 var painted = (b, m, cls = "", g) => ({ art: h("g", `mkd${tone(m)}${m.fixed ? " fixed" : ""}${cls}`, g ? { ref: g } : null, ...shape(m, b.width, b.height)), top: label2(m) });
 function frame2(b, img, art, top4, o = {}) {
@@ -3958,6 +4059,7 @@ function marked(o, c, z) {
     art.push(p.art);
     top4.push(p.top);
   };
+  const w = ref();
   const out2 = held(c, { block: b, rules: media, grab: { draw: pen2(tool2 ?? kinds2[0] ?? "pin") }, item: "draw" });
   for (const m of marks3) {
     const g = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => media.word(b, x));
@@ -3967,15 +4069,14 @@ function marked(o, c, z) {
     const gr = ref();
     paint(merged(m, d3), !mine && isChange(h0) ? " sent" : "", gr);
     if (mine) late.push(painted(b, m, " ghost").art);
-    if (!m.fixed) stops(o, { m, d: d3, gr, sel: m.id === sel?.id, top: top4 });
+    if (!m.fixed) stops(o, { m, d: d3, gr, sel: m.id === sel?.id, top: top4, w, z });
   }
   if (isChange(out2) && out2.kind) paint({ id: "", kind: out2.kind, at: out2.at ?? [], to: out2.to ?? null, text: out2.text ?? null }, " sent");
   if (shown8?.item === "draw" && shown8.kind && shown8.c.at) paint(merged({ id: "", kind: shown8.kind, at: [] }, shown8.c), " new");
   art.push(...late);
   const zooms2 = b.draw && b.tools?.length === 1 && tool2 === "pin";
-  const w = ref();
   const tools2 = b.draw && b.tools?.length ? bar2(o, { tool: tool2, groups: groups2, into, sel, pen: pen2, zoom: zooms2 ? { w, z } : null }) : null;
-  const under = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2) }) : null;
+  const under = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2), w, z }) : null;
   if (b.draw && tool2 === "text" && Array.isArray(v["typing"])) top4.push(typing3(o, { at: v["typing"], pen: pen2("text") }));
   const parts2 = [tools2, frame2(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top4, { w, z, cls: zooms2 ? " zoom" : "", under })];
   if (!marks3.length && b.draw && b.hint !== false) parts2.push(h("p", "mkhint", null, HINT));
@@ -4015,7 +4116,10 @@ function stops(o, s) {
     if (!el4 || !g) return;
     mirror(el4, g);
     const move2 = b.move;
-    if (move2) beside2(el4, () => gestured(el4, c, { block: b, gesture: move2, rules: media, grab: { body: m.id }, item: m.id, reach: o.reach, show: follow }));
+    if (move2) {
+      beside2(el4, () => gestured(el4, c, { block: b, gesture: move2, rules: media, grab: { body: m.id }, item: m.id, reach: o.reach, show: follow }));
+      if (m.kind === "pin" && s.w.current && s.z.current) loupe(el4, s.w.current, s.z.current, { at: [m.at[0] ?? 0, m.at[1] ?? 0], skip: m.id });
+    }
   });
   const to2 = m.to;
   const stretch = b.stretch;
@@ -4092,6 +4196,7 @@ function surface(o, s) {
       if (!el4) return;
       const show2 = (d3) => o.show(d3 && { k, item: "draw", kind: s.tool, c: d3 });
       const run3 = gestured(el4, c, { block: b, gesture: draw3, rules: media, grab: { draw: s.pen }, item: "draw", reach: o.reach, show: show2 });
+      if (s.tool === "pin" && s.w.current && s.z.current) loupe(el4, s.w.current, s.z.current);
       el4.addEventListener("click", (e) => {
         if (!idle(el4)) return;
         const { to: to2 } = o.reach(0, 0, e.clientX, e.clientY);
@@ -4551,12 +4656,12 @@ function held3(e, go3) {
   });
   for (const k of ["pointercancel", "pointerleave"]) e.addEventListener(k, off);
 }
-var NS = "http://www.w3.org/2000/svg";
+var NS2 = "http://www.w3.org/2000/svg";
 var icon = (cls, paths) => {
-  const s = document.createElementNS(NS, "svg");
+  const s = document.createElementNS(NS2, "svg");
   for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", class: cls, "aria-hidden": "true" })) s.setAttribute(k, v);
   for (const d3 of paths) {
-    const p = document.createElementNS(NS, "path");
+    const p = document.createElementNS(NS2, "path");
     p.setAttribute("d", d3);
     s.append(p);
   }
@@ -4828,7 +4933,7 @@ function split(b) {
   return start2.length || end.length ? [start2, rest.filter((x) => !aside(x)), end] : null;
 }
 var fit = (v, lo, hi) => Math.round(Math.min(Math.max(v, lo), Math.max(lo, hi)));
-function clamp2(p, vw, vh) {
+function clamp3(p, vw, vh) {
   const w = Math.min(p.w, vw - 2 * MIN.margin);
   const h4 = Math.min(p.h, vh - 2 * MIN.margin);
   const mx = Math.max(0, (vw - w) / 2 - MIN.margin);
@@ -4837,7 +4942,7 @@ function clamp2(p, vw, vh) {
 }
 function opening(b, vw, vh) {
   const s = b.size;
-  const p = clamp2({ x: 0, y: 0, w: s?.w ?? TOOL.w, h: s?.tall ? vh : s?.h ?? TOOL.h }, vw, vh);
+  const p = clamp3({ x: 0, y: 0, w: s?.w ?? TOOL.w, h: s?.tall ? vh : s?.h ?? TOOL.h }, vw, vh);
   const edge2 = Math.max(0, Math.round((vw - p.w) / 2 - MIN.margin));
   if (s?.at === "start") return { ...p, x: -edge2 };
   return { ...p, x: s?.at === "end" ? edge2 : 0 };
@@ -4845,7 +4950,7 @@ function opening(b, vw, vh) {
 var sized2 = (f, dw, dh) => {
   const w = fit(f.at.w + dw, MIN.w, f.vw - 2 * MIN.margin);
   const h4 = fit(f.at.h + dh, MIN.h, f.vh - 2 * MIN.margin);
-  return clamp2({ x: f.at.x + (w - f.at.w) / 2, y: f.at.y + (h4 - f.at.h) / 2, w, h: h4 }, f.vw, f.vh);
+  return clamp3({ x: f.at.x + (w - f.at.w) / 2, y: f.at.y + (h4 - f.at.h) / 2, w, h: h4 }, f.vw, f.vh);
 };
 var widened = (f, dw) => ({ ...f.at, w: fit(f.at.w + dw, COLUMN, f.vw / 2) });
 var gone = (f) => Math.min(f.at.h / 3, 120);
@@ -4888,7 +4993,7 @@ var modal = {
   },
   candidate: (f, g, r) => {
     if (!modal.word(f, g)) return null;
-    if (g === "head") return clamp2({ ...f.at, x: f.at.x + r.dx, y: f.at.y + r.dy }, f.vw, f.vh);
+    if (g === "head") return clamp3({ ...f.at, x: f.at.x + r.dx, y: f.at.y + r.dy }, f.vw, f.vh);
     if (g === "handle") return { ...f.at, x: 0, y: Math.max(0, Math.round(r.dy)) };
     if (g === "column") return widened(f, -r.dx);
     return sized2(f, r.dx, g === "corner" ? r.dy : 0);
@@ -4898,7 +5003,7 @@ var modal = {
     const { dx, dy } = toward2(by);
     if (g === "column") return dy === 0 ? widened({ ...f, at: from }, -dx) : null;
     if (g === "edge" && dy !== 0) return null;
-    return g === "head" ? clamp2({ ...from, x: from.x + dx, y: from.y + dy }, f.vw, f.vh) : sized2({ ...f, at: from }, dx, dy);
+    return g === "head" ? clamp3({ ...from, x: from.x + dx, y: from.y + dy }, f.vw, f.vh) : sized2({ ...f, at: from }, dx, dy);
   },
   steps: (f, g) => {
     if (!modal.word(f, g)) return [];
@@ -5102,7 +5207,7 @@ function fit2(s) {
     return draw(s, { ...s.place, x: 0, y: 0 });
   }
   const f = framing(s);
-  s.place = { ...clamp2(f.at, f.vw, f.vh), ...s.v === "tool" ? {} : { w: s.place.w, h: s.place.h } };
+  s.place = { ...clamp3(f.at, f.vw, f.vh), ...s.v === "tool" ? {} : { w: s.place.w, h: s.place.h } };
   draw(s, s.place);
 }
 function fold(s, to2) {
