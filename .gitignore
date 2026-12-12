@@ -21,3 +21,4 @@ workspace-state.json
 /.lock
 /swift/.lock
 CACHEDIR.TAG
+docs/design/**/.blocks/
