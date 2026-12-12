@@ -549,7 +549,7 @@ pub enum GridReach {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GridChange {
-    Cell(CellEdit),
+    Cell(Box<CellEdit>),
     Order(Vec<String>),
 }
 
@@ -810,7 +810,7 @@ impl Rules for Table {
     fn start(&self, grab: &GridGrab) -> Option<GridChange> {
         self.word(grab)?;
         Some(match grab {
-            GridGrab::Cell { row, column } => GridChange::Cell(CellEdit {
+            GridGrab::Cell { row, column } => GridChange::Cell(Box::new(CellEdit {
                 row: row.clone(),
                 column: column.clone(),
                 value: self
@@ -819,17 +819,17 @@ impl Rules for Table {
                     .get(column)
                     .cloned()
                     .unwrap_or(Cell::Text(String::new())),
-            }),
+            })),
             GridGrab::Row(_) => GridChange::Order(self.order()),
         })
     }
 
     fn candidate(&self, grab: &GridGrab, reach: &GridReach) -> Option<GridChange> {
         match (self.start(grab)?, reach) {
-            (GridChange::Cell(e), GridReach::Text(t)) => Some(GridChange::Cell(CellEdit {
+            (GridChange::Cell(e), GridReach::Text(t)) => Some(GridChange::Cell(Box::new(CellEdit {
                 value: self.column(&e.column)?.parse(t)?,
-                ..e
-            })),
+                ..*e
+            }))),
             (GridChange::Order(o), GridReach::Rows(n)) => {
                 let GridGrab::Row(id) = grab else { return None };
                 let (seen, hid) = self.folded(&o, id);

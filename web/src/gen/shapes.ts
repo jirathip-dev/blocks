@@ -4657,6 +4657,21 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "hits": {
+        "items": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "mono": {
         "type": [
           "boolean",

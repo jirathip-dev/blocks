@@ -1,6 +1,6 @@
 use blocks::{Text, TextStyle};
 use egui::emath::Numeric;
-use egui::{FontFamily, RichText, Ui};
+use egui::{FontFamily, FontId, RichText, Ui};
 
 use super::prose;
 use crate::bidi;
@@ -61,13 +61,22 @@ fn heavy(weight: Option<&str>) -> bool {
     }
 }
 
-fn bold(ui: &Ui, t: RichText) -> RichText {
+fn bold_family(ui: &Ui) -> Option<FontFamily> {
     let family = FontFamily::Name(crate::BOLD_FAMILY.into());
-    if ui.ctx().fonts(|f| f.definitions().families.contains_key(&family)) {
-        t.family(family)
-    } else {
-        t.strong()
+    ui.ctx().fonts(|f| f.definitions().families.contains_key(&family)).then_some(family)
+}
+
+fn bold(ui: &Ui, t: RichText) -> RichText {
+    match bold_family(ui) {
+        Some(family) => t.family(family),
+        None => t.strong(),
     }
+}
+
+pub(super) fn small_and_bold(ui: &Ui) -> (FontId, FontId) {
+    let font = egui::TextStyle::Small.resolve(ui.style());
+    let heavy = FontId { family: bold_family(ui).unwrap_or_else(|| font.family.clone()), ..font.clone() };
+    (font, heavy)
 }
 
 #[cfg(test)]

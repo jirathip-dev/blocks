@@ -181,6 +181,18 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
             ]}),
             vec![],
         ),
+        (
+            "row-hits",
+            json!({"type": "screen", "id": "s", "blocks": [
+                {"type": "row", "id": "a", "title": "A", "subtitle": {"text": "🚗 drive way", "hits": [[2, 7], [8, 11]]}},
+                {"type": "row", "id": "b", "title": "B", "subtitle": {"text": 3, "hits": [[0, 1]]}},
+                {"type": "row", "id": "c", "title": "C", "subtitle": {"text": "ab", "hits": [[1, 1]]}},
+                {"type": "row", "id": "d", "title": "D", "subtitle": {"text": "🚗ab", "hits": [[1, 4]]}},
+                {"type": "row", "id": "e", "title": "E", "badge": {"text": "x", "hits": [[0, 1]]}},
+                {"type": "card", "id": "f", "title": "F", "subtitle": {"text": "x", "hits": [[0, 1]]}}
+            ]}),
+            vec![],
+        ),
         ("no-object", json!("screen"), vec![]),
     ]
 }

@@ -429,6 +429,34 @@ function value(v) {
   }
   return String(v ?? "");
 }
+function hitRuns(text5, hits2) {
+  const cps = Array.from(text5);
+  const edges = [0];
+  for (const g of new Intl.Segmenter(void 0, { granularity: "grapheme" }).segment(text5)) edges.push((edges[edges.length - 1] ?? 0) + Array.from(g.segment).length);
+  const down = (i) => [...edges].reverse().find((e) => e <= i) ?? 0;
+  const up = (i) => edges.find((e) => e >= i) ?? cps.length;
+  const spans = hits2.map(([from = 0, to = 0]) => [down(Math.max(0, from)), up(Math.min(cps.length, to))]).filter(([a, b]) => a < b);
+  spans.sort((x, y) => x[0] - y[0]);
+  const out = [];
+  let at2 = 0;
+  let open = null;
+  const flush = () => {
+    if (!open) return;
+    if (open[0] > at2) out.push({ text: cps.slice(at2, open[0]).join(""), hit: false });
+    out.push({ text: cps.slice(open[0], open[1]).join(""), hit: true });
+    at2 = open[1];
+  };
+  for (const [a, b] of spans) {
+    if (open && a <= open[1]) open[1] = Math.max(open[1], b);
+    else {
+      flush();
+      open = [a, b];
+    }
+  }
+  flush();
+  if (at2 < cps.length) out.push({ text: cps.slice(at2).join(""), hit: false });
+  return out;
+}
 
 // src/core/gate.ts
 var RAD = Math.PI / 180;
@@ -5766,6 +5794,21 @@ var defs = {
       "glyph": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "hits": {
+        "items": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },
@@ -12259,6 +12302,21 @@ function placed(o) {
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
 }
+var hit = (v) => Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && ("hits" in v && "text" in v || Object.values(v).some(hit));
+function unhit(s) {
+  const l = s["subtitle"];
+  if (!isObj(l) || !Array.isArray(l["hits"])) return void 0;
+  const text5 = l["text"];
+  if (typeof text5 !== "string") return "hits on a subtitle whose text is not a plain string";
+  const n = Array.from(text5).length;
+  for (const r of l["hits"]) {
+    const [from, to] = Array.isArray(r) ? r : [];
+    if (typeof from !== "number" || typeof to !== "number") continue;
+    if (from >= to) return `a hit [${from}, ${to}) that is empty or reversed`;
+    if (to > n) return `a hit [${from}, ${to}) past the subtitle's ${n} characters`;
+  }
+  return void 0;
+}
 function unplaced(s) {
   const steps2 = Array.isArray(s["steps"]) ? s["steps"] : [];
   if (steps2.length === 0) return void 0;
@@ -12334,8 +12392,9 @@ var Walk = class {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : void 0;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unhit(top) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
+      if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
     const fields = kind === "form" || kind === "config" ? Array.isArray(o["fields"]) ? o["fields"] : [] : [];
     const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
@@ -12863,6 +12922,7 @@ export {
   held,
   hero,
   hint,
+  hitRuns,
   hits,
   hooks,
   hosts,

@@ -1,5 +1,8 @@
-use blocks::{Bar, Row, RowTick, Toned};
-use egui::{vec2, Align, Checkbox, Layout, Rect, RichText, Sense, TextWrapMode, Ui, WidgetInfo};
+use std::ops::Range;
+
+use blocks::{Bar, Row, RowTick, Shown, Tone, Toned};
+use egui::text::{LayoutJob, TextFormat};
+use egui::{vec2, Align, Checkbox, Layout, Rect, Response, RichText, Sense, TextWrapMode, Ui, WidgetInfo};
 
 use crate::act;
 use crate::bidi;
@@ -141,10 +144,42 @@ pub(super) fn toned(ui: &mut Ui, cx: &Cx<'_>, s: &Toned) {
     let look = cx.look;
     match s {
         Toned::Text(s) => bidi::label(ui, RichText::new(s).small().color(look.mute(ui))),
-        Toned::Label(l) => {
-            bidi::label(ui, RichText::new(shown(&l.text, cx.values(), cx.now)).small().color(look.tone(ui, l.tone.as_ref())))
-        }
+        Toned::Label(l) => match (&l.text, l.hits.as_deref()) {
+            (Shown::Text(t), Some(hits)) if !hits.is_empty() => marked(ui, cx, t, hits, l.tone.as_ref()),
+            _ => bidi::label(ui, RichText::new(shown(&l.text, cx.values(), cx.now)).small().color(look.tone(ui, l.tone.as_ref()))),
+        },
     };
+}
+
+fn marked(ui: &mut Ui, cx: &Cx<'_>, text: &str, hits: &[[u32; 2]], tone: Option<&Tone>) -> Response {
+    let look = cx.look;
+    let (font, heavy) = super::text::small_and_bold(ui);
+    let rest = tone.map_or_else(|| look.mute(ui), |t| look.tone(ui, Some(t)));
+    let ink = tone.map_or_else(|| look.fg(ui), |t| look.tone(ui, Some(t)));
+    let mut job = LayoutJob::default();
+    job.wrap.max_rows = 2;
+    job.wrap.max_width = ui.available_width();
+    for (range, hit) in hit_runs(text, hits) {
+        let format = if hit { TextFormat::simple(heavy.clone(), ink) } else { TextFormat::simple(font.clone(), rest) };
+        job.append(text.get(range).unwrap_or_default(), 0.0, format);
+    }
+    bidi::label(ui, job)
+}
+
+fn hit_runs(text: &str, hits: &[[u32; 2]]) -> Vec<(Range<usize>, bool)> {
+    let at: Vec<usize> = text.char_indices().map(|(i, _)| i).chain([text.len()]).collect();
+    let byte = |c: u32| usize::try_from(c).ok().and_then(|c| at.get(c).copied()).unwrap_or(text.len());
+    let edges: Vec<usize> = bidi::letters(text);
+    let spans = hits
+        .iter()
+        .map(|&[from, to]| {
+            let (from, to) = (byte(from), byte(to));
+            let a = edges.iter().rev().find(|&&e| e <= from).copied().unwrap_or(0);
+            let b = edges.iter().find(|&&e| e >= to).copied().unwrap_or(text.len());
+            (a, b)
+        })
+        .collect();
+    blocks::hit_runs(spans, text.len())
 }
 
 fn draw_figure(f: &blocks::Figure, ui: &mut Ui, cx: &Cx<'_>) {
@@ -160,4 +195,16 @@ fn draw_figure(f: &blocks::Figure, ui: &mut Ui, cx: &Cx<'_>) {
         }
     }
     cx.art.figure(f, ui);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::hit_runs;
+
+    #[test]
+    fn hits_count_characters_sort_merge_and_widen_to_whole_letters() {
+        let text = "ab 🚗 e\u{301}xyz";
+        let runs: Vec<(&str, bool)> = hit_runs(text, &[[7, 9], [6, 7], [4, 5]]).into_iter().map(|(r, h)| (&text[r], h)).collect();
+        assert_eq!(runs, [("ab 🚗", false), (" e\u{301}xy", true), ("z", false)]);
+    }
 }

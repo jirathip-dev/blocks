@@ -77,6 +77,23 @@ function placed(o: Obj): [string, unknown][] {
   return lists.flatMap(([at, l]) => (Array.isArray(l) ? l.map((v, i): [string, unknown] => [`${at}/${i}`, v]) : []));
 }
 
+const hit = (v: unknown): boolean => (Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && (("hits" in v && "text" in v) || Object.values(v).some(hit)));
+
+function unhit(s: Obj): string | undefined {
+  const l = s["subtitle"];
+  if (!isObj(l) || !Array.isArray(l["hits"])) return undefined;
+  const text = l["text"];
+  if (typeof text !== "string") return "hits on a subtitle whose text is not a plain string";
+  const n = Array.from(text).length;
+  for (const r of l["hits"]) {
+    const [from, to] = Array.isArray(r) ? r : [];
+    if (typeof from !== "number" || typeof to !== "number") continue;
+    if (from >= to) return `a hit [${from}, ${to}) that is empty or reversed`;
+    if (to > n) return `a hit [${from}, ${to}) past the subtitle's ${n} characters`;
+  }
+  return undefined;
+}
+
 function unplaced(s: Obj): string | undefined {
   const steps = Array.isArray(s["steps"]) ? s["steps"] : [];
   if (steps.length === 0) return undefined;
@@ -157,8 +174,9 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : undefined;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unhit(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
+      if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
     const fields = kind === "form" || kind === "config" ? (Array.isArray(o["fields"]) ? o["fields"] : []) : [];
     const names = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => (isObj(f) ? f["name"] : undefined));

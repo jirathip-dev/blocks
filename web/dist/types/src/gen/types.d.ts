@@ -748,6 +748,7 @@ export type Keyrow = {
 };
 export type Label = {
     glyph?: string | null;
+    hits?: number[][] | null;
     mono?: boolean | null;
     popover?: Popover | null;
     text: Shown;

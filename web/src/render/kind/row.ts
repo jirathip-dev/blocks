@@ -1,4 +1,5 @@
-import type { Round, Row, Tap } from "../../gen/types.ts";
+import { hitRuns } from "../../core/text.ts";
+import type { Label, Round, Row, Tap } from "../../gen/types.ts";
 import { acts, haptic, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
@@ -14,6 +15,9 @@ const press = (e: HTMLElement, go: () => void) => {
   e.onclick = go;
   e.onkeydown = (k) => k.key === "Enter" && go();
 };
+
+const marked = (l: Label): (Node | string)[] =>
+  typeof l.text === "string" && l.hits?.length ? hitRuns(l.text, l.hits).map((r) => (r.hit ? h("b", "", r.text) : r.text)) : [ticked(l.text)];
 
 function round(d: Round, now: boolean, c: Ctx): HTMLElement {
   const tap: Tap | null = now ? null : (d.tap ?? null);
@@ -99,7 +103,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
   if (fig instanceof Element) fig.classList.add("b-row__figure");
   const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? ""));
   if (badge) main.append(" ", tagged("b-row__badge", badge));
-  if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, ticked(sub.text)));
+  if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, ...marked(sub)));
   if (b.bar) {
     const x = meter("span", "rpg", b.bar, el("b"));
     x.setAttribute("style", `--v:${percent(b.bar)}`);

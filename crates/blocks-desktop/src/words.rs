@@ -10,7 +10,7 @@ use egui::{
     TextWrapMode, Ui, WidgetInfo, WidgetText,
 };
 use icu_segmenter::options::LineBreakOptions;
-use icu_segmenter::LineSegmenter;
+use icu_segmenter::{GraphemeClusterSegmenter, LineSegmenter};
 
 const GAP: &str = " ";
 const GAP_SIZE: f32 = 1e-6;
@@ -30,6 +30,11 @@ fn gap(g: &Glyph) -> bool {
 
 fn has_thai(text: &str) -> bool {
     text.as_bytes().windows(2).any(|w| matches!(w, [0xE0, 0xB8 | 0xB9]))
+}
+
+/// The byte offsets of `text`'s letter edges (grapheme clusters), from 0 to its length.
+pub fn letters(text: &str) -> Vec<usize> {
+    GraphemeClusterSegmenter::new().segment_str(text).collect()
 }
 
 /// Where a line may break inside the Thai of `text`: byte offsets, each between two Thai characters.

@@ -11,6 +11,7 @@ use egui::text::{LayoutJob, TextWrapping};
 use egui::{FontSelection, Galley, Id, Label, Rect, Response, Shape, Ui, Vec2, WidgetText};
 use unicode_bidi::{bidi_class, BidiClass, BidiInfo, Level};
 
+pub use crate::words::letters;
 pub use edit::{area, edit, hidden};
 
 use crate::words;

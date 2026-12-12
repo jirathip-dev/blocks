@@ -1,4 +1,4 @@
-use crate::kind::{Accessory, Act, Bar, Block, Figure, Label, Round, RowStyle, RowTick, Shown, Tap, Tone, Toned};
+use crate::kind::{Accessory, Act, Bar, Block, Figure, Fit, Label, Round, RowStyle, RowTick, Shown, Tap, Tone, Toned};
 
 listed! { 4: Row(Row) = "row" }
 
@@ -29,6 +29,13 @@ kind! {
         bar: Option<Bar>,
         current: Option<bool>,
     }
+}
+
+impl Fit for Row {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|r| match &r.subtitle {
+        Some(Toned::Label(l)) => l.unfit_hits(),
+        _ => None,
+    });
 }
 
 pub(super) fn build() -> Row {
@@ -66,8 +73,17 @@ pub(super) fn sample() -> Vec<Block> {
         .badge(ready)
         .button(act("Attach", "attach-doc"))
         .menu(vec![act("Rename", "rename-doc"), act("Remove", "remove-doc")]);
+    let snippet = Label {
+        text: Shown::Text(
+            "🚗 Cafe\u{301} note: got the driveway quote from Somchai today, it covers the drive, the gate and the drainage along the side path".into(),
+        ),
+        hits: Some(vec![[42, 49], [22, 30], [22, 27], [31, 36]]),
+        ..Label::default()
+    };
+    let hit = Row::new("Somchai").id("hit").subtitle(Toned::Label(snippet)).value(Shown::Text("2m".into()));
     vec![
         Block::Row(Box::new(build().key("#686").badge(passed))),
         Block::Row(Box::new(doc)),
+        Block::Row(Box::new(hit)),
     ]
 }

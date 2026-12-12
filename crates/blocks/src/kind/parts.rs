@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Number, Value};
@@ -128,13 +129,75 @@ impl From<Time> for Shown {
 }
 
 wire! {
-    /// A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it and `popover` makes a badge open an anchored preview.
+    /// A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it, `popover` makes a badge open an anchored preview and `hits` marks a row subtitle's matched words, each `[from, to)` in Unicode characters.
     pub struct Label {
         text: Shown,
         tone: Option<Tone>,
         mono: Option<bool>,
         glyph: Option<String>,
         popover: Option<Popover>,
+        hits: Option<Vec<[u32; 2]>>,
+    }
+}
+
+fn hit(v: &Value) -> bool {
+    match v {
+        Value::Object(o) if o.contains_key("type") => false,
+        Value::Object(o) => (o.contains_key("hits") && o.contains_key("text")) || o.values().any(hit),
+        Value::Array(a) => a.iter().any(hit),
+        _ => false,
+    }
+}
+
+pub(crate) fn astray(kind: &str, block: &Fields) -> Option<String> {
+    let mut fields = block.iter();
+    fields
+        .any(|(f, v)| (kind != "row" || f != "subtitle") && hit(v))
+        .then(|| "hits on a label that is not a row's subtitle".into())
+}
+
+/// Splits `0..len` into runs, each `true` inside the sorted union of the hit `spans`.
+pub fn hit_runs(mut spans: Vec<(usize, usize)>, len: usize) -> Vec<(Range<usize>, bool)> {
+    spans.retain(|(a, b)| a < b);
+    spans.sort_unstable();
+    let mut merged: Vec<(usize, usize)> = vec![];
+    for (a, b) in spans {
+        match merged.last_mut() {
+            Some(last) if a <= last.1 => last.1 = last.1.max(b),
+            _ => merged.push((a, b)),
+        }
+    }
+    let mut out = vec![];
+    let mut done = 0;
+    for (a, b) in merged {
+        if a > done {
+            out.push((done..a, false));
+        }
+        out.push((a..b, true));
+        done = b;
+    }
+    if done < len {
+        out.push((done..len, false));
+    }
+    out
+}
+
+impl Label {
+    pub(crate) fn unfit_hits(&self) -> Option<String> {
+        let hits = self.hits.as_ref()?;
+        let Shown::Text(text) = &self.text else {
+            return Some("hits on a subtitle whose text is not a plain string".into());
+        };
+        let n = text.chars().count();
+        hits.iter().find_map(|&[from, to]| {
+            if from >= to {
+                Some(format!("a hit [{from}, {to}) that is empty or reversed"))
+            } else if usize::try_from(to).map_or(true, |to| to > n) {
+                Some(format!("a hit [{from}, {to}) past the subtitle's {n} characters"))
+            } else {
+                None
+            }
+        })
     }
 }
 

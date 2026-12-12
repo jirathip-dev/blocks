@@ -1,5 +1,5 @@
 import { type ChangeEvent, type MouseEvent, type TouchEvent, useContext, useRef, useState } from "react";
-import { type Act, haptic, type Round, type Row } from "../../../src/core/index.ts";
+import { type Act, haptic, hitRuns, type Label, type Round, type Row } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, badge as tagged, btn, figure, out, press, sends, ticked, urlOf, type V } from "../draw.ts";
@@ -7,6 +7,10 @@ import { h } from "../h.ts";
 import { menu } from "../menu.ts";
 import { Tiles } from "./list.ts";
 import { meter, percent } from "./steps.ts";
+
+function marked(l: Label, cx: Ctx) {
+  return typeof l.text === "string" && l.hits?.length ? hitRuns(l.text, l.hits).map((r) => (r.hit ? h("b", "", null, r.text) : r.text)) : [ticked(l.text, cx)];
+}
 
 function round(d: Round, now: boolean, cx: Ctx) {
   const tap = now ? null : (d.tap ?? null);
@@ -51,9 +55,9 @@ export function row({ b, hooks }: V<Row>) {
   const rounds = b.rounds ?? [];
   const last = rounds[rounds.length - 1];
   const open = last !== undefined && (last.state === "needs") !== flip;
-  const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
+  const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const badge = b.badge ? [" ", tagged("b-row__badge", b.badge, cx)] : [];
-  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts = [tick(b, cx), b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined };
   if (last) {

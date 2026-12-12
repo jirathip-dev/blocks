@@ -5050,11 +5050,27 @@
       "type": "object"
     },
     "Label": {
-      "description": "A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it and `popover` makes a badge open an anchored preview.",
+      "description": "A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it, `popover` makes a badge open an anchored preview and `hits` marks a row subtitle's matched words, each `[from, to)` in Unicode characters.",
       "properties": {
         "glyph": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "hits": {
+          "items": {
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": [
+            "array",
             "null"
           ]
         },

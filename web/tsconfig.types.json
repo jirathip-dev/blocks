@@ -6,7 +6,7 @@
     "emitDeclarationOnly": true,
     "rootDir": ".",
     "outDir": "dist/types",
-    "lib": ["ES2020", "DOM"]
+    "lib": ["ES2020", "ES2022.Intl", "DOM"]
   },
   "include": ["src/core/index.ts", "src/shell.ts", "react/src/index.ts"]
 }

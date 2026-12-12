@@ -53,10 +53,10 @@ internal struct RowBlock: View {
 
     private func line(more drawn: Bool) -> some View {
         let palette = look.palette
-        let subtitle: (text: Shown, tone: Tone?)? =
+        let subtitle: (text: Shown, ink: Color?, runs: [HitRun]?)? =
             switch unfolded ? nil : block.subtitle {
-            case .string(let text): (.string(text), nil)
-            case .label(let label): (label.text, label.tone)
+            case .string(let text): (.string(text), nil, nil)
+            case .label(let label): (label.text, palette.tone(label.tone?.rawValue), label.hitRuns)
             case nil: nil
             }
         let style = block.style?.rawValue
@@ -71,9 +71,12 @@ internal struct RowBlock: View {
                         style == "destructive" ? palette.red : style == "link" ? palette.link : palette.foreground)
                 }
                 if let subtitle {
-                    RelativeValue { subtitle.text.text(at: $0, behaved.view.values) }.ui(12, .regular, look).foregroundStyle(
-                        palette.tone(subtitle.tone?.rawValue) ?? palette.mute
-                    ).lineLimit(1)
+                    Group {
+                        if let runs = subtitle.runs { Text(runs, ink: subtitle.ink ?? palette.foreground) } else {
+                            RelativeValue { subtitle.text.text(at: $0, behaved.view.values) }
+                        }
+                    }
+                    .ui(12, .regular, look).foregroundStyle(subtitle.ink ?? palette.mute).lineLimit(subtitle.runs == nil ? 1 : 2)
                 }
                 if let bar = block.bar { RowBar(bar: bar).padding(.top, Scale.pad) }
             }

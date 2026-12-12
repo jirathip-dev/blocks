@@ -317,11 +317,11 @@ fn a_group_row_draws_its_own_cells_over_its_subtotal_and_a_folded_group_only_its
     let sent = grid.candidate(&cell("g-pipe"), &GridReach::Text("25".into()));
     assert_eq!(
         sent,
-        Some(GridChange::Cell(CellEdit {
+        Some(GridChange::Cell(Box::new(CellEdit {
             row: "g-pipe".into(),
             column: "margin".into(),
             value: Cell::Number(25.into()),
-        }))
+        })))
     );
 }
 

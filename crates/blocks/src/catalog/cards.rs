@@ -583,7 +583,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "ImportRow", input: "", line: "{cells: {}, n: number, bad?: {}}", names: &[] },
     Part { name: "ImportType", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"choice\"", names: &[] },
     Part { name: "IslandSize", input: "", line: "{aspect?: string, height?: number, width?: number}", names: &[] },
-    Part { name: "Label", input: "", line: "{text: Shown, glyph?: string, mono?: bool, popover?: Popover, tone?: Tone}", names: &["Popover", "Shown", "Tone"] },
+    Part { name: "Label", input: "", line: "{text: Shown, glyph?: string, hits?: number[][], mono?: bool, popover?: Popover, tone?: Tone}", names: &["Popover", "Shown", "Tone"] },
     Part { name: "Lane", input: "", line: "{id: string, state: LaneState, title: string, since?: string, stage?: string, tap?: Tap, tool?: string}", names: &["LaneState", "Tap"] },
     Part { name: "LaneState", input: "", line: "\"working\"|\"needs\"|\"done\"|\"idle\"|\"fail\"|\"merged\"", names: &[] },
     Part { name: "LineError", input: "", line: "{line: number, message: string}", names: &[] },

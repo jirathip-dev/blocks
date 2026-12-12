@@ -1222,6 +1222,8 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .rk{flex:none;color:var(--mute);white-space:nowrap}.rk+.rt{flex:1 1 0}
 .rs{flex-basis:100%;color:var(--mute);font-size:var(--fs-meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rs.bad{color:var(--r)}.rs.warn{color:var(--a)}
+.rs.hit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal}
+.rs>b{font-weight:600;color:var(--fg)}.rs:is(.bad,.warn)>b{color:inherit}
 .rv{flex:none;color:var(--mute);white-space:nowrap}
 .rb{flex:none;display:flex;align-items:center;gap:var(--s2)}
 .ra{display:flex;justify-content:flex-end;gap:var(--s3);padding:var(--s1) 0}

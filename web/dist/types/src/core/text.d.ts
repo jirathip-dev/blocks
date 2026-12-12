@@ -5,3 +5,7 @@ export declare const figured: (s: string) => {
     tone: string;
 };
 export declare function value(v: unknown): string;
+export declare function hitRuns(text: string, hits: readonly (readonly number[])[]): {
+    text: string;
+    hit: boolean;
+}[];

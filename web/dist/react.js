@@ -730,12 +730,12 @@ function ticked2(v, cx) {
   return rec(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value2(v)) : value2(v);
 }
 function badge(cls, l, cx) {
-  const marked2 = (m) => {
+  const marked3 = (m) => {
     const g = m.glyph || toneGlyph.get(m.tone ?? "");
     return [g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked2(m.text, cx)];
   };
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
-  return peeked(all, l, marked2) ?? h("span", all, null, ...marked2(l));
+  return peeked(all, l, marked3) ?? h("span", all, null, ...marked3(l));
 }
 var figure = (f, cls) => {
   const s = String(f.state);
@@ -5540,7 +5540,7 @@ function prose({ b, hooks: hooks4 }) {
 
 // react/src/kinds/row.ts
 import { useContext as useContext26, useRef as useRef25, useState as useState22 } from "react";
-import { haptic as haptic7 } from "./core.js";
+import { haptic as haptic7, hitRuns } from "./core.js";
 
 // react/src/kinds/steps.ts
 import { createElement as createElement25, useContext as useContext25 } from "react";
@@ -5596,6 +5596,9 @@ function steps2({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/row.ts
+function marked2(l, cx) {
+  return typeof l.text === "string" && l.hits?.length ? hitRuns(l.text, l.hits).map((r) => r.hit ? h("b", "", null, r.text) : r.text) : [ticked2(l.text, cx)];
+}
 function round3(d2, now2, cx) {
   const tap = now2 ? null : d2.tap ?? null;
   const url2 = urlOf(tap);
@@ -5636,9 +5639,9 @@ function row2({ b, hooks: hooks4 }) {
   const rounds = b.rounds ?? [];
   const last = rounds[rounds.length - 1];
   const open2 = last !== void 0 && last.state === "needs" !== flip2;
-  const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
+  const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const badge4 = b.badge ? [" ", badge("b-row__badge", b.badge, cx)] : [];
-  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}`, null, ticked2(sub.text, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked2(sub, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts2 = [tick2(b, cx), b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, trail(b, cx)];
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0 };
   if (last) {

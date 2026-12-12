@@ -210,7 +210,7 @@ export type Keyboard = "default" | "url" | "number";
 
 export type Keyrow = { action: string; id?: string | null; show?: Expr | null };
 
-export type Label = { glyph?: string | null; mono?: boolean | null; popover?: Popover | null; text: Shown; tone?: Tone | null };
+export type Label = { glyph?: string | null; hits?: number[][] | null; mono?: boolean | null; popover?: Popover | null; text: Shown; tone?: Tone | null };
 
 export type Lane = { id: string; since?: string | null; stage?: string | null; state: LaneState; tap?: Tap | null; title: string; tool?: string | null };
 

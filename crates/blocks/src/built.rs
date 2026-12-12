@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{linkable, stray, Block, Fallback, Fields, Screen, Tap};
+use crate::kind::{astray, linkable, stray, Block, Fallback, Fields, Screen, Tap};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -311,7 +311,7 @@ impl Walk<'_> {
                     kind: k.into(),
                     field: f.clone(),
                 }));
-                let why = b.unfit().or_else(|| stray(k, o));
+                let why = b.unfit().or_else(|| stray(k, o)).into_iter().chain(astray(k, o));
                 self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));
             }
         }

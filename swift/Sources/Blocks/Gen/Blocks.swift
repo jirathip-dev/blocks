@@ -1897,13 +1897,15 @@ public struct Keyrow: Codable, Equatable, Sendable {
 
 public struct Label: Codable, Equatable, Sendable {
     public var glyph: String?
+    public var hits: [[UInt32]]?
     public var mono: Bool?
     public var popover: Popover?
     public var text: Shown
     public var tone: Tone?
 
-    public init(glyph: String? = nil, mono: Bool? = nil, popover: Popover? = nil, text: Shown, tone: Tone? = nil) {
+    public init(glyph: String? = nil, hits: [[UInt32]]? = nil, mono: Bool? = nil, popover: Popover? = nil, text: Shown, tone: Tone? = nil) {
         self.glyph = glyph
+        self.hits = hits
         self.mono = mono
         self.popover = popover
         self.text = text
