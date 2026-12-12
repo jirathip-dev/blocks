@@ -63,6 +63,9 @@ svg.sdi{height:var(--icon)}
 .sdtb .sdk{justify-content:center;gap:var(--s1);min-width:var(--hit);padding:0;border-radius:var(--r-pill,var(--radius))}
 .sdtb .sdl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 .sdtb .sdk .tag{padding:0 var(--s1);line-height:1.2}
+.sd[data-phone=labelled] .sdtb .sdk{flex-direction:column;gap:0}
+.sd[data-phone=labelled] .sdtb .sdl{flex:none;position:static;width:auto;height:auto;max-width:100%;clip-path:none;font-size:var(--fs-meta);line-height:1.2}
+.sd[data-phone=labelled] .sdtb .sdk .tag{position:absolute;top:0;right:0}
 .scr>.sd{position:fixed;z-index:4;top:auto;left:var(--tb-gap);right:var(--tb-gap);bottom:max(var(--tb-gap),env(safe-area-inset-bottom))}
 .scr>.sd>.sdtb{position:static}
 .scr:has(>.sd),.scr:has(>.sd[data-side=pinned]){padding-left:0}

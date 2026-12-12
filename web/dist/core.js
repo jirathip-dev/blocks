@@ -7487,6 +7487,7 @@ var defs = {
       {
         "enum": [
           "tabs",
+          "labelled",
           "drawer"
         ],
         "type": "string"

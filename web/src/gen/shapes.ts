@@ -6340,6 +6340,7 @@ export const defs: Record<string, Shape> = {
       {
         "enum": [
           "tabs",
+          "labelled",
           "drawer"
         ],
         "type": "string"

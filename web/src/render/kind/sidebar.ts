@@ -91,8 +91,8 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   if (phone) {
     root.dataset["phone"] = "drawer";
     asDrawer(panel);
-  }
-  const bar = h("ul", "sdtb", ...tabs.map((l) => h("li", "", tab(l))), ...(more ? [h("li", "", opener(here ? "sdk sdm in" : "sdk sdm", "More", hidden(h("i", "sdi", "•••"))))] : []));
+  } else if (b.phone === "labelled") root.dataset["phone"] = "labelled";
+  const bar = h("ul", "sdtb", ...tabs.map((l) => h("li", "", tab(l))), ...(more ? [h("li", "", opener(here ? "sdk sdm in" : "sdk sdm", "More", hidden(h("i", "sdi", "•••")), h("span", "sdl", "More")))] : []));
   root.append(...(phone ? [] : [bar]), panel);
   behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, show, c.open);
   return root;

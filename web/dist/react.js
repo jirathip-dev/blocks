@@ -5581,8 +5581,8 @@ function sidebar({ b, hooks: hooks4 }) {
   return h(
     "div",
     "sd",
-    { ...hooks4, ref: ref3, "data-phone": phone2 ? "drawer" : void 0 },
-    phone2 ? null : h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener2(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "\u2022\u2022\u2022"))) : null),
+    { ...hooks4, ref: ref3, "data-phone": b.phone === "tabs" ? void 0 : b.phone ?? void 0 },
+    phone2 ? null : h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener2(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "\u2022\u2022\u2022"), h("span", "sdl", null, "More"))) : null),
     h(
       "div",
       "sdp",

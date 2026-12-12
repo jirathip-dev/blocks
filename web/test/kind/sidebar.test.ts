@@ -257,6 +257,39 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 
+  test(`${adapter}: at 390 phone "labelled" draws each tab's icon over its label, a long label ellipsised to the tab and More labelled, still 44 px each way; plain tabs hide their labels`, async () => {
+    const screen = many(9);
+    const links = screen.blocks[0].groups[0].links;
+    links[0] = { ...links[0], label: "Quarterly numbers and approvals", badge: { count: 3 } };
+    const labelled = { ...screen, blocks: [{ ...screen.blocks[0], phone: "labelled" }, screen.blocks[1]] };
+    const seen = (page) =>
+      page.$$eval(".sdtb .sdk", (es) =>
+        es.map((e) => {
+          const t = e.getBoundingClientRect();
+          const i = e.querySelector(".sdi").getBoundingClientRect();
+          const l = e.querySelector(".sdl");
+          const b = l.getBoundingClientRect();
+          return { text: l.textContent, below: b.top >= i.bottom - 1, inside: b.left >= t.left - 0.5 && b.right <= t.right + 0.5 && b.bottom <= t.bottom + 0.5, wide: b.width > 8, cut: l.scrollWidth > l.clientWidth, hit: t.width >= 44 && t.height >= 44 };
+        }),
+      );
+    let page = await open(390, adapter, labelled);
+    const tabs = await seen(page);
+    deepStrictEqual(tabs.map((t) => t.text), ["Quarterly numbers and approvals", "P1", "P2", "P3", "More"]);
+    ok(tabs.every((t) => t.below && t.inside && t.wide && t.hit), JSON.stringify(tabs));
+    deepStrictEqual(tabs.map((t) => t.cut), [true, false, false, false, false], "only the long label is ellipsised");
+    const tag = await page.$eval(".sdtb .sdk .tag", (e) => {
+      const t = e.getBoundingClientRect();
+      const k = e.closest(".sdk").getBoundingClientRect();
+      return t.top >= k.top && t.bottom <= k.bottom && t.right <= k.right;
+    });
+    ok(tag, "the badge stays inside its tab");
+    await page.close();
+    page = await open(390, adapter, screen);
+    const plain = await page.$$eval(".sdtb .sdl", (es) => es.map((e) => Math.round(e.getBoundingClientRect().width)));
+    deepStrictEqual(plain, [1, 1, 1, 1, 1], "without it every label is visually hidden");
+    await page.close();
+  });
+
   test(`${adapter}: at 390 the page has one title and no menu bar; at 1440 the rail draws no tab bar`, async () => {
     let page = await open(390, adapter);
     deepStrictEqual([await page.locator(".b-screen__title:visible").count(), await page.getByRole("button", { name: "menu", exact: true }).count(), await page.getByText("≡").count()], [1, 0, 0]);

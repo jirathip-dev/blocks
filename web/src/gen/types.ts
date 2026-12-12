@@ -284,7 +284,7 @@ export type NavItem = { badge?: NavBadge | null; children?: NavLink[] | null; cu
 
 export type NavLink = { badge?: NavBadge | null; current?: boolean | null; href: string; icon?: string | null; image?: string | null; label: string };
 
-export type NavPhone = "tabs" | "drawer";
+export type NavPhone = "tabs" | "labelled" | "drawer";
 
 export type NavVariant = "side" | "bar";
 

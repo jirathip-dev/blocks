@@ -36,7 +36,7 @@ fn the_phone_bar_holds_every_link_up_to_five_else_four_and_more() {
         assert_eq!(bar(&h), want, "{n}: {h}");
     }
     let more = side(9, 99);
-    assert!(more.contains("<a class=\"sdk sdm\" href=\"#sd-side\" aria-label=\"More\" title=\"More\" aria-controls=\"sd-side\" aria-haspopup=\"dialog\"><i class=\"sdi\" aria-hidden=\"true\">•••</i></a>"), "{more}");
+    assert!(more.contains("<a class=\"sdk sdm\" href=\"#sd-side\" aria-label=\"More\" title=\"More\" aria-controls=\"sd-side\" aria-haspopup=\"dialog\"><i class=\"sdi\" aria-hidden=\"true\">•••</i><span class=\"sdl\">More</span></a>"), "{more}");
     assert!(
         !more.contains("≡") && !more.contains("class=\"sdn\"") && !more.contains("×"),
         "{more}"
@@ -105,5 +105,23 @@ fn mic_phone_and_send_are_built_in_line_icons_not_their_words() {
     assert!(h.contains("<a href=\"#send\"><svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><polyline points=\"8,13.75 8,2.5\"></polyline><polyline points=\"3.75,6.75 8,2.5 12.25,6.75\"></polyline></svg>Send</a>"), "{h}");
     for word in [">mic<", ">phone<", ">send<"] {
         assert!(!h.contains(word), "{word} drawn as text: {h}");
+    }
+}
+
+#[test]
+fn phone_labelled_marks_the_nav_so_the_tab_bar_shows_labels_and_tabs_or_none_mark_nothing() {
+    let nav = |phone: serde_json::Value| {
+        let mut b = serde_json::json!({"type": "nav", "id": "side", "label": "main", "groups": [{"links": [{"label": "Inbox", "href": "#inbox"}]}]});
+        if !phone.is_null() {
+            b["phone"] = phone;
+        }
+        site::fragment(&Built::new(b), "/act")
+    };
+    let h = nav("labelled".into());
+    assert!(h.contains("data-phone=\"labelled\""), "{h}");
+    assert!(h.contains("<ul class=\"sdtb\">"), "{h}");
+    for phone in [serde_json::Value::Null, "tabs".into()] {
+        let h = nav(phone);
+        assert!(!h.contains("data-phone"), "{h}");
     }
 }

@@ -94,6 +94,7 @@ fn opener(w: &mut W<'_>, l: &Value, to: &str, id: &str, here: bool) {
         w.open("i", "sdi", &[("aria-hidden", "true")]);
         w.text("•••");
         w.close("i");
+        w.el("span", "sdl", "More");
     } else {
         inner(w, l, false);
     }
@@ -149,7 +150,8 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let groups = list(b, "groups");
     let phone = drawer(b);
     let mut at = vec![("data-side", if on(b, "pinned") { "pinned" } else { "rail" })];
-    at.extend(phone.then_some(("data-phone", "drawer")));
+    let labelled = get(b, "phone").filter(|p| *p == "labelled");
+    at.extend(if phone { Some("drawer") } else { labelled }.map(|p| ("data-phone", p)));
     w.open_block("div", "sd", b, &at);
     if !phone {
         tab_bar(w, b, &id);

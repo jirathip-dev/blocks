@@ -101,8 +101,8 @@ export function sidebar({ b, hooks }: V<Nav>) {
   return h(
     "div",
     "sd",
-    { ...hooks, ref, "data-phone": phone ? "drawer" : undefined },
-    phone ? null : h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "•••"))) : null),
+    { ...hooks, ref, "data-phone": b.phone === "tabs" ? undefined : (b.phone ?? undefined) },
+    phone ? null : h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "•••"), h("span", "sdl", null, "More"))) : null),
     h(
       "div",
       "sdp",

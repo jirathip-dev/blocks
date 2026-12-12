@@ -990,7 +990,7 @@ export type NavLink = {
     image?: string | null;
     label: string;
 };
-export type NavPhone = "tabs" | "drawer";
+export type NavPhone = "tabs" | "labelled" | "drawer";
 export type NavVariant = "side" | "bar";
 export type Node = {
     chips?: string[] | null;

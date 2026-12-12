@@ -7,7 +7,7 @@ listed! { 26: Nav(Nav) = "nav", 37: #[doc = "The nav kind's side nav under its o
 old! { "sidebar" => "`nav`", gone: 4 }
 
 words!(NavVariant { Side, Bar });
-words!(NavPhone { Tabs, Drawer });
+words!(NavPhone { Tabs, Labelled, Drawer });
 
 wire! {
     /// A count on a link; the `bad` tone draws it as needing attention.
@@ -52,7 +52,7 @@ wire! {
 }
 
 kind! {
-    /// Navigation: a side nav (an icon rail that opens on hover or pin, on a phone a bottom tab bar, or with `phone` "drawer" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
+    /// Navigation: a side nav (an icon rail that opens on hover or pin, on a phone a bottom tab bar of icons, with `phone` "labelled" each icon over its label, or with `phone` "drawer" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
     pub struct Nav {
         id: Option<String>,
         label: String,

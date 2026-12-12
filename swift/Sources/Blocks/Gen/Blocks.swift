@@ -2554,8 +2554,9 @@ public struct NavPhone: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let tabs = Self(rawValue: "tabs")
+    public static let labelled = Self(rawValue: "labelled")
     public static let drawer = Self(rawValue: "drawer")
-    public static let all: [Self] = [.tabs, .drawer]
+    public static let all: [Self] = [.tabs, .labelled, .drawer]
 }
 
 public struct NavVariant: RawRepresentable, Hashable, Codable, Equatable, Sendable {
