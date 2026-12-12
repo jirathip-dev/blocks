@@ -120,3 +120,17 @@ test("at 390 plain buttons, choice options, bar nav links, row buttons and ticks
     await browser.close();
   }
 });
+
+test("at 390 a stock composer's textarea has a name and its buttons are at least 44 by 44 px", async () => {
+  const chat = { type: "screen", id: "c", title: "Chat", blocks: [{ type: "composer", id: "say", action: "say", acts: { stop: "stop" }, queued: [] }] };
+  const browser = await webkit.launch();
+  try {
+    const { seen } = await shot({ screen: chat, browser, probes: true, size: "390x844" });
+    deepStrictEqual(
+      seen.filter((s) => s.rule === "render/tap-target" || s.rule === "render/no-name").map((s) => `${s.rule} ${s.at}: ${s.detail}`),
+      [],
+    );
+  } finally {
+    await browser.close();
+  }
+});

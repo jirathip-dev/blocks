@@ -198,7 +198,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     top.push(...(b.queued ?? []).map(queued));
     if (d.files.length) top.push(attached(d, draw));
     if (d.st) top.push(status());
-    ta.placeholder = b.placeholder ?? "";
+    ta.setAttribute("aria-label", (ta.placeholder = b.placeholder ?? "") || "Message");
     const said = d.q != null ? "save" : b.working ? "queue" : (b.label ?? "");
     if (p) p.morph(empty());
     else go.setAttribute("aria-label", ((go.firstElementChild ?? go).textContent = said) || "send");
