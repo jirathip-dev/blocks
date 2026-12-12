@@ -5,6 +5,8 @@ use egui::Ui;
 use crate::cx::{Cx, Draw};
 use crate::{fallback, island};
 
+mod board;
+mod save;
 mod settle;
 
 fn either<T>(view: Option<Draw<T>>, x: &T, b: &Block, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) -> Way {

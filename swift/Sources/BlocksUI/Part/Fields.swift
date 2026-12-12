@@ -26,7 +26,7 @@ internal struct FieldsBlock: View {
     }
 
     private var live: Binding<[String: JSONValue]>? {
-        guard let action = block.action else { return nil }
+        guard block.autosave == nil, let action = block.action else { return nil }
         return Binding {
             own
         } set: { edits in
@@ -54,7 +54,7 @@ internal struct FieldsBlock: View {
     }
 
     private var fields: some View {
-        let edits = live ?? (block.submit == nil ? shared ?? $own : $own)
+        let edits = live ?? (block.submit == nil && block.autosave == nil ? shared ?? $own : $own)
         return VStack(alignment: .leading, spacing: 10) {
             if block.inline == true {
                 ViewThatFits(in: .horizontal) {
@@ -64,6 +64,7 @@ internal struct FieldsBlock: View {
             } else {
                 rows(edits)
             }
+            if let save = block.autosave { Autosaved(save: save, values: block.fieldValues.merging(own) { $1 }) }
             if let submit = block.submit {
                 let source = Source(action: submit.action, values: submit.values)
                 let sent = block.fields.reduce(into: [String: JSONValue]()) { out, f in

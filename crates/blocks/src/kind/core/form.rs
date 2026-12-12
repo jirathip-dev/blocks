@@ -1,10 +1,10 @@
 use crate::kind::sample::field;
-use crate::kind::{Act, Block, Field, FieldValue, PickerField, PickerLook, Submit, ToggleField};
+use crate::kind::{Act, Autosave, Block, Field, FieldValue, PickerField, PickerLook, SaveState, Submit, ToggleField};
 
 listed! { 7: Form(Form) = "form", 8: #[doc = "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only."] Config(Form) = "config" }
 
 kind! {
-    /// A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line).
+    /// A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields.
     pub struct Form {
         id: Option<String>,
         submit: Option<Submit>,
@@ -16,6 +16,7 @@ kind! {
         live: Option<bool>,
         columns: Option<u8>,
         inline: Option<bool>,
+        autosave: Option<Autosave>,
     }
 }
 
@@ -41,6 +42,14 @@ pub(super) fn sample() -> Vec<Block> {
             .id("filters")
             .action("filter")
             .inline(true),
+        )),
+        Block::Form(Box::new(
+            Form::new(vec![field("name", "Name"), field("phone", "Phone")]).id("contact").autosave(Autosave {
+                action: "save-contact".into(),
+                version: Some("v7".into()),
+                state: Some(SaveState::Saved),
+                ..Autosave::default()
+            }),
         )),
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),

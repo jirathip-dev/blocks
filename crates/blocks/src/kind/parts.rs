@@ -455,6 +455,31 @@ wire! {
     }
 }
 
+words!(SaveState {
+    Saved,
+    Dirty,
+    Saving,
+    Conflict
+});
+
+wire! {
+    /// Debounced autosave: `action` goes out once, `wait` ms (800 by default) after the last edit, with the values and `version`; `state` is the host's answer, `conflict` when it refused the version, and the renderer shows it instead of saving over it.
+    pub struct Autosave {
+        action: String,
+        wait: Option<u32>,
+        version: Option<String>,
+        state: Option<SaveState>,
+    }
+}
+
+wire! {
+    /// What a board's `move` sends: the moved card's id and the id of the lane it goes to.
+    pub struct CardMove {
+        card: String,
+        lane: String,
+    }
+}
+
 wire! {
     /// A section's place in a `columns` section: `width` px, else a `fill` share of the width left (1); never under `min` or over `max` px, a drag on its `stretch` included.
     pub struct SectionColumn {

@@ -1,6 +1,6 @@
 # `lines`
 
-Repeating rows of fields with add and remove, running totals and a balance check; `detail` fields fold out under a row behind its chevron, edited into its values.
+Repeating rows of fields with add and remove, running totals and a balance check; `autosave` sends the rows once after the edits settle and shows their save state; `detail` fields fold out under a row behind its chevron, edited into its values.
 
 The Rust type `Lines`; in TS, `lines(fields: Lines)` from `web/src/gen/builders.ts`.
 
@@ -10,6 +10,7 @@ The Rust type `Lines`; in TS, `lines(fields: Lines)` from `web/src/gen/builders.
 |---|---|---|
 | `action` | `string` | optional |
 | `add` | `string` | optional |
+| `autosave` | `Autosave` | optional |
 | `balance` | `string[]` | optional |
 | `calc` | `Record<string, Expr>` | optional |
 | `columns` | `Field[]` | required |

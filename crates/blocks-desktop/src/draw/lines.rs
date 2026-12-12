@@ -205,6 +205,9 @@ fn draw(b: &Lines, ui: &mut Ui, cx: &mut Cx<'_>) {
     if let Some(a) = b.action.as_deref().filter(|a| check && cx.act_on(Some(a))) {
         act::send(cx, a, sent(b, &d.rows));
     }
+    if let Some(a) = &b.autosave {
+        super::save::save(a, sent(b, &d.rows), ui, cx);
+    }
     submit(b, &d.rows, &errors, out, ui, cx);
     ui.data_mut(|m| m.insert_temp(id, d));
 }

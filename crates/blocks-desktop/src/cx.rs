@@ -92,6 +92,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) up: bool,
     pub(crate) follows: bool,
     pub(crate) column: Option<Align>,
+    pub(crate) lane: bool,
     local: &'a Local,
     plan: &'a [Node],
     next: usize,
@@ -139,6 +140,7 @@ impl<'a> Cx<'a> {
             up: true,
             follows: false,
             column: None,
+            lane: false,
             local: g.local,
             plan,
             next: 0,
@@ -239,6 +241,7 @@ impl<'a> Cx<'a> {
         inner.on = on;
         inner.up = self.on;
         inner.column = self.column.take();
+        inner.lane = std::mem::take(&mut self.lane);
         let before = at.checked_sub(1).and_then(|i| plans.get(i));
         inner.follows = before.is_some_and(|p| {
             p.drawn != Way::Hidden && p.kind == plan.kind && p.variant == plan.variant && p.name == plan.name

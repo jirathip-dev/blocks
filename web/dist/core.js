@@ -1329,6 +1329,40 @@ var defs = {
     ],
     "type": "object"
   },
+  "Autosave": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SaveState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  },
   "AxisScale": {
     "anyOf": [
       {
@@ -4289,6 +4323,16 @@ var defs = {
           "null"
         ]
       },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "beside": {
         "anyOf": [
           {
@@ -5802,6 +5846,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "balance": {
@@ -8469,6 +8523,22 @@ var defs = {
     ],
     "type": "object"
   },
+  "SaveState": {
+    "anyOf": [
+      {
+        "enum": [
+          "saved",
+          "dirty",
+          "saving",
+          "conflict"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "ScanField": {
     "additionalProperties": true,
     "properties": {
@@ -9252,6 +9322,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {

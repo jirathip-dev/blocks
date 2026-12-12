@@ -2,9 +2,9 @@ use std::path::{Path, PathBuf};
 
 use blocks::gesture::{step, Effect, Event, Nudge, Phase, Rules};
 use blocks::{
-    Action, BarGrab, BarPart, Block, Built, Cell, CellEdit, DaySpan, Days, Fault, GridChange, GridGrab, GridReach,
-    List, MarkChange, MarkGrab, MarkReach, Media, Named, PointGrab, PointMove, PointReach, Section, SortDir, Table,
-    TableSort, Timeline,
+    Action, BarGrab, BarPart, Block, Board, Built, CardMove, Cell, CellEdit, DaySpan, Days, Fault, GridChange,
+    GridGrab, GridReach, List, MarkChange, MarkGrab, MarkReach, Media, Named, PointGrab, PointMove, PointReach,
+    Section, SortDir, Table, TableSort, Timeline,
 };
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -152,6 +152,39 @@ fn section_rules_give_each_fixture_case_its_width_its_words_and_its_steps() {
     }
     for (grab, want) in f["steps"].as_object().unwrap() {
         let names: Vec<String> = s.steps(grab).into_iter().map(|(n, _)| n).collect();
+        assert_eq!(json!(names), *want, "{grab}");
+    }
+}
+
+#[derive(Deserialize)]
+struct MoveCase {
+    grab: String,
+    reach: Option<i64>,
+    nudges: Option<Vec<Nudge>>,
+    want: Option<CardMove>,
+    says: Option<String>,
+}
+
+#[test]
+fn board_rules_give_each_fixture_case_its_lane_its_words_and_its_steps() {
+    let f = read("board.json");
+    let s: Section = serde_json::from_value(f["block"].clone()).unwrap();
+    let b = Board(&s);
+    let cases: Vec<MoveCase> = serde_json::from_value(f["cases"].clone()).unwrap();
+    assert!(cases.len() >= 10);
+    for c in &cases {
+        let got = match (&c.reach, &c.nudges) {
+            (Some(r), _) => b.candidate(&c.grab, r),
+            (None, Some(ns)) => ns
+                .iter()
+                .try_fold(b.start(&c.grab).unwrap(), |from, n| b.nudge(&c.grab, &from, *n)),
+            (None, None) => panic!("a case with neither reach nor nudges"),
+        };
+        assert_eq!(got, c.want, "{} {:?} {:?}", c.grab, c.reach, c.nudges);
+        assert_eq!(got.map(|g| b.says(&c.grab, &g)), c.says, "{}", c.grab);
+    }
+    for (grab, want) in f["steps"].as_object().unwrap() {
+        let names: Vec<String> = b.steps(grab).into_iter().map(|(n, _)| n).collect();
         assert_eq!(json!(names), *want, "{grab}");
     }
 }

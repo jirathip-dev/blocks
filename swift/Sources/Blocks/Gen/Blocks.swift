@@ -129,6 +129,20 @@ public struct Attachment: Codable, Equatable, Sendable {
     }
 }
 
+public struct Autosave: Codable, Equatable, Sendable {
+    public var action: String
+    public var state: SaveState?
+    public var version: String?
+    public var wait: UInt32?
+
+    public init(action: String, state: SaveState? = nil, version: String? = nil, wait: UInt32? = nil) {
+        self.action = action
+        self.state = state
+        self.version = version
+        self.wait = wait
+    }
+}
+
 public struct AxisScale: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -1305,6 +1319,7 @@ public struct FoldMain: Codable, Equatable, Sendable {
 
 public struct Form: Codable, Equatable, Sendable {
     public var action: String?
+    public var autosave: Autosave?
     public var beside: Act?
     public var columns: UInt8?
     public var fields: [Field]
@@ -1315,8 +1330,9 @@ public struct Form: Codable, Equatable, Sendable {
     public var show: Expr?
     public var submit: Submit?
 
-    public init(action: String? = nil, beside: Act? = nil, columns: UInt8? = nil, fields: [Field], id: String? = nil, inline: Bool? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
+    public init(action: String? = nil, autosave: Autosave? = nil, beside: Act? = nil, columns: UInt8? = nil, fields: [Field], id: String? = nil, inline: Bool? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
         self.action = action
+        self.autosave = autosave
         self.beside = beside
         self.columns = columns
         self.fields = fields
@@ -1957,6 +1973,7 @@ public struct LineKind: RawRepresentable, Hashable, Codable, Equatable, Sendable
 public struct Lines: Codable, Equatable, Sendable {
     public var action: String?
     public var add: String?
+    public var autosave: Autosave?
     public var balance: [String]?
     public var calc: [String: Expr]?
     public var columns: [Field]
@@ -1974,9 +1991,10 @@ public struct Lines: Codable, Equatable, Sendable {
     public var submit: Submit?
     public var sum: [String]?
 
-    public init(action: String? = nil, add: String? = nil, balance: [String]? = nil, calc: [String: Expr]? = nil, columns: [Field], detail: [Field]? = nil, empty: String? = nil, errors: [RowError]? = nil, id: String? = nil, items: [LineItem], label: String? = nil, max: UInt32? = nil, min: UInt32? = nil, name: String, scale: UInt8? = nil, show: Expr? = nil, submit: Submit? = nil, sum: [String]? = nil) {
+    public init(action: String? = nil, add: String? = nil, autosave: Autosave? = nil, balance: [String]? = nil, calc: [String: Expr]? = nil, columns: [Field], detail: [Field]? = nil, empty: String? = nil, errors: [RowError]? = nil, id: String? = nil, items: [LineItem], label: String? = nil, max: UInt32? = nil, min: UInt32? = nil, name: String, scale: UInt8? = nil, show: Expr? = nil, submit: Submit? = nil, sum: [String]? = nil) {
         self.action = action
         self.add = add
+        self.autosave = autosave
         self.balance = balance
         self.calc = calc
         self.columns = columns
@@ -3347,6 +3365,16 @@ public struct Run: Codable, Equatable, Sendable {
     }
 }
 
+public struct SaveState: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let saved = Self(rawValue: "saved")
+    public static let dirty = Self(rawValue: "dirty")
+    public static let saving = Self(rawValue: "saving")
+    public static let conflict = Self(rawValue: "conflict")
+    public static let all: [Self] = [.saved, .dirty, .saving, .conflict]
+}
+
 public struct ScanField: Codable, Equatable, Sendable {
     public var checks: [Check]?
     public var divider: Bool?
@@ -3592,11 +3620,12 @@ public struct Section: Codable, Equatable, Sendable {
     public var footer: String?
     public var header: String?
     public var id: String?
+    public var move: Gesture?
     public var show: Expr?
     public var side: SectionSide?
     public var stretch: Gesture?
 
-    public init(blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+    public init(blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
         self.blocks = blocks
         self.column = column
         self.columns = columns
@@ -3605,6 +3634,7 @@ public struct Section: Codable, Equatable, Sendable {
         self.footer = footer
         self.header = header
         self.id = id
+        self.move = move
         self.show = show
         self.side = side
         self.stretch = stretch

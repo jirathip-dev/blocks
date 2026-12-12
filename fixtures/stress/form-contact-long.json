@@ -1,0 +1,21 @@
+{
+  "autosave": {
+    "action": "save-contact",
+    "state": "saved",
+    "version": "v7"
+  },
+  "fields": [
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "name",
+      "type": "text"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "phone",
+      "type": "text"
+    }
+  ],
+  "id": "contact",
+  "type": "form"
+}

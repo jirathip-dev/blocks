@@ -39,3 +39,21 @@ export async function drawn(browser, r, block, viewport = { width: 1280, height:
   );
   return p;
 }
+
+/// A React page on a fake clock that draws `block`, its sent actions in `window.sent`, the host's answer in `window.answer`.
+export async function clocked(browser, block, ready) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.clock.install({ time: 0 });
+  await page.setContent("<base href=https://x.test/><div id=root></div>");
+  await page.addScriptTag({ content: reactJs() });
+  await page.addStyleTag({ content: css });
+  await page.evaluate((b) => {
+    window.sent = [];
+    window.answer = true;
+    window.R.boot(document.getElementById("root"), { type: "screen", id: "s", blocks: [b] }, { sent: (a) => (window.sent.push(a), window.answer), dropped() {}, file() {} });
+  }, block);
+  await page.locator(ready).first().waitFor({ state: "attached" });
+  await page.clock.pauseAt(60_000);
+  return { page, close: () => ctx.close() };
+}

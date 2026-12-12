@@ -11,6 +11,7 @@ export type Drawn = {
     held?: (() => boolean) | undefined;
 };
 export declare function form(b: Form, c: Ctx): HTMLElement;
+export declare function saving(f: HTMLElement, b: Form, c: Ctx, all: Drawn[]): void;
 export declare function columns(b: Form, f: HTMLElement): HTMLElement;
 export declare function footer(b: Form, c: Ctx, go: HTMLElement, cls?: string): HTMLElement;
 export declare function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string): Drawn;

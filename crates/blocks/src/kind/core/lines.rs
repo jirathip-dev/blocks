@@ -5,14 +5,14 @@ use serde_json::{Number, Value};
 use crate::expr::{eval, Expr, Lit};
 use crate::kind::sample::field;
 use crate::kind::{
-    Act, Block, Confirm, Field, Fields, Image, Images, Keyboard, LineItem, LineKind, PickerField, RowError, RowTone,
+    Act, Autosave, Block, Confirm, Field, Fields, Image, Images, Keyboard, LineItem, LineKind, PickerField, RowError, RowTone,
     Submit, TextField,
 };
 
 listed! { 22: Lines(Lines) = "lines" }
 
 kind! {
-    /// Repeating rows of fields with add and remove, running totals and a balance check; `detail` fields fold out under a row behind its chevron, edited into its values.
+    /// Repeating rows of fields with add and remove, running totals and a balance check; `autosave` sends the rows once after the edits settle and shows their save state; `detail` fields fold out under a row behind its chevron, edited into its values.
     pub struct Lines {
         id: Option<String>,
         name: String,
@@ -32,6 +32,7 @@ kind! {
         errors: Option<Vec<RowError>>,
         submit: Option<Submit>,
         detail: Option<Vec<Field>>,
+        autosave: Option<Autosave>,
     }
 }
 
@@ -199,8 +200,7 @@ fn act(label: &str, action: &str) -> Act {
     }
 }
 
-fn quote() -> Lines {
-    let num = |name: &str, label: &str| -> Field { TextField::new(name).label(label).keyboard(Keyboard::Number).into() };
+fn quote_items() -> Vec<LineItem> {
     let values = |pairs: &[(&str, &str)]| pairs.iter().map(|(k, v)| ((*k).to_string(), (*v).into())).collect();
     let to_note = Act {
         confirm: Some(Confirm {
@@ -237,6 +237,11 @@ fn quote() -> Lines {
         menu: Some(vec![act("Turn into item", "to-item")]),
         ..LineItem::default()
     };
+    vec![item, split, note]
+}
+
+fn quote() -> Lines {
+    let num = |name: &str, label: &str| -> Field { TextField::new(name).label(label).keyboard(Keyboard::Number).into() };
     let floor = |name: &str| RowError {
         row: Some("q1".into()),
         name: Some(name.into()),
@@ -247,7 +252,7 @@ fn quote() -> Lines {
     Lines::new(
         "items",
         vec![field("item", "Item"), num("qty", "Qty"), num("price", "Price"), field("amount", "Amount")],
-        vec![item, split, note],
+        quote_items(),
     )
     .id("quotation")
     .label("quotation lines")
@@ -256,6 +261,11 @@ fn quote() -> Lines {
     .adds("add line")
     .errors(vec![floor("price"), floor("amount")])
     .detail(vec![field("spec", "Specification"), field("finish", "Finish")])
+    .autosave(Autosave {
+        action: "save-quote".into(),
+        version: Some("q3".into()),
+        ..Autosave::default()
+    })
 }
 
 pub(super) fn sample() -> Vec<Block> {

@@ -6,6 +6,7 @@ import { type FieldView, word } from "../fields/_view.ts";
 import { text } from "../fields/text.ts";
 import { views } from "../gen/fields.ts";
 import { h } from "../h.ts";
+import { useAutosave } from "../save.ts";
 
 const viewOf = (x: Field): FieldView => views[x.type] ?? text;
 const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""]);
@@ -55,13 +56,15 @@ export function form({ b, hooks }: V<Form>) {
   const s = b.submit;
   const sent = useRef<Record<string, unknown>>({});
   const [waits, setWaits] = useState<Record<string, Wait>>({});
-  const live = s ? undefined : b.action;
+  const live = s || b.autosave ? undefined : b.action;
+  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, cx));
+  const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
   const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
   const [cls, grid] = cols(b);
   const wide = `${cls}${b.inline ? " inline" : ""}`;
-  if (!s) return h("div", `form as-surface${wide}`, { ...hooks, "data-id": b.id ?? "", style: grid }, ...rows);
+  if (!s) return h("div", `form as-surface${wide}`, { ...hooks, ...heard, "data-id": b.id ?? "", style: grid }, ...rows, saved);
   const send = () => {
     const v = values(b.fields, sent.current, cx);
     if (holding(b.fields, cx)) return;
@@ -77,7 +80,7 @@ export function form({ b, hooks }: V<Form>) {
   const [stop, wait] = waiting(b, cx, waits);
   const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
   const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
-  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, "data-id": b.id ?? "", style: grid, "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
+  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": b.id ?? "", style: grid, "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, saved, footer(b, cx, go));
 }
 
 function waiting(b: Form, cx: Ctx, waits: Record<string, Wait>): [boolean, ReactNode] {

@@ -262,12 +262,15 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.fields.is_empty() && b.submit.is_none() {
         ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
     }
-    let live = b.action.as_deref().filter(|_| b.submit.is_none());
+    let live = b.action.as_deref().filter(|_| b.submit.is_none() && b.autosave.is_none());
     let mut values = Fields::new();
     if b.inline == Some(true) {
         ui.horizontal_wrapped(|ui| fields(b, ui, cx, open, live, &mut values));
     } else {
         fields(b, ui, cx, open, live, &mut values);
+    }
+    if let Some(a) = &b.autosave {
+        super::save::save(a, values.clone(), ui, cx);
     }
     let Some(s) = &b.submit else { return };
     let held = b.fields.iter().any(|f| match f {

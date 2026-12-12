@@ -618,6 +618,9 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .form.inline>.fd>select,.form.inline>.fd>input:not([type=checkbox]),.form.inline .pk,.form.inline .dtr,.form.inline .dtf,.form.inline>.fd>.sg,.form.inline>.fd>.swb{flex:none}
 .form.inline>.fd.dv{border-inline-start:1px solid var(--line);padding-inline-start:var(--s4)}
 .form.inline>:not(.fd){flex:1 0 100%}
+.save{margin:var(--s1) 0 0;font-size:var(--fs-meta);color:var(--mute)}
+.save:empty{display:none}
+.save[data-state=conflict]{color:var(--r)}
 .gg{container-type:inline-size;margin:var(--seam) 0;padding:var(--s3) var(--s4)}
 .gt{margin:0 0 var(--s3)}
 .gb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) calc(var(--s4) * 2)}
@@ -1245,6 +1248,17 @@ dialog.md:not([data-live]){position:relative;z-index:auto;inset:auto;transform:n
 .cols>.sec:last-child>.cz{inset-inline-end:auto;inset-inline-start:0}
 .cz:hover,.cz:focus-visible{background:var(--edge)}
 }
+.board{container:board/inline-size}
+.board .lanes{display:flex;flex-direction:column;gap:var(--s3)}
+@container board (min-width:720px){.board .lanes{flex-direction:row;align-items:flex-start;overflow-x:auto}.board .lane{flex:1 0 0;min-width:calc(16 * var(--s4))}}
+.board .lane{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s2);border-radius:var(--radius);background:var(--line)}
+.board .lane[data-drop]{box-shadow:inset 0 0 0 var(--ring) var(--l)}
+.board .lh{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:0;font-size:var(--fs);color:var(--mute)}
+.board .ln{min-width:var(--s4);padding:0 var(--s1);border-radius:var(--r-pill);background:var(--bg);text-align:center;font-size:var(--fs-meta)}
+.board .lc{display:flex;flex-direction:column;gap:var(--s2);min-height:var(--hit)}
+.board .bc{position:relative}
+.board .bc>.b-hd{position:absolute;top:var(--s1);inset-inline-end:var(--s1);min-width:var(--hit);min-height:var(--hit);border:0;background:none;color:var(--mute);cursor:grab;touch-action:none}
+.board .bc:has(>.b-hd:is([data-phase=pressed],[data-phase=previewing],[data-phase=dragging])){z-index:1;box-shadow:0 0 0 var(--ring) var(--l)}
 :scope{--tb-gap:12px;--tb-lift:0 2px 12px rgb(0 0 0 / .12)}
 .sd{--rail:calc(4 * var(--s4));--side:calc(14 * var(--s4));--icon:calc(2 * var(--s3));--slide:calc(var(--enter) * var(--motion,1)) var(--ease);position:fixed;z-index:6;top:0;bottom:0;left:0;width:var(--rail)}
 .sd,.sd *{box-sizing:border-box}

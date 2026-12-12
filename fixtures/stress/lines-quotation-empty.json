@@ -1,5 +1,9 @@
 {
   "add": "add line",
+  "autosave": {
+    "action": "save-quote",
+    "version": "q3"
+  },
   "calc": {
     "amount": {
       "mul": [

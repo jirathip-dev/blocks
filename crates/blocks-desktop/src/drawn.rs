@@ -93,6 +93,10 @@ impl Rec {
         self.hits.insert(id.into(), hit);
     }
 
+    pub(crate) fn rect(&self, id: &str) -> Option<[f64; 4]> {
+        self.hits.get(id).map(|h| h.rect)
+    }
+
     pub(crate) fn done(self, tree: Node) -> (Drawn, Vec<Did>) {
         let drawn = Drawn {
             tree,

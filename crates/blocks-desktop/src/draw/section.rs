@@ -23,6 +23,9 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     if let (Some(edge), Some(_)) = (cx.column, &b.column) {
         return column(b, edge, ui, cx);
     }
+    if std::mem::take(&mut cx.lane) {
+        return super::board::lane(b, ui, cx);
+    }
     if let Some(h) = &b.header {
         let plain = look.label(LabelRole::Section, h);
         let key = h.split(' ').next().unwrap_or_default();
@@ -43,7 +46,9 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     if open == Some(false) {
         return;
     }
-    if b.columns == Some(true) {
+    if let Some(g) = &b.moves {
+        super::board::draw(b, g, ui, cx);
+    } else if b.columns == Some(true) {
         columns(&b.blocks, ui, cx);
     } else {
         cx.blocks(ui, &b.blocks);

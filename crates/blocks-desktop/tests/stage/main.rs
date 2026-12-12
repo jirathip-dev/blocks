@@ -1,3 +1,4 @@
+mod board;
 mod card;
 mod chart;
 mod choice;

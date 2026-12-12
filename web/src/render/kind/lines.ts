@@ -4,6 +4,7 @@ import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { menu } from "../menu.ts";
+import { autosave } from "../autosave.ts";
 
 type Draft = { base: string; rows: LineItem[]; open: Set<string> };
 const drafts = new Map<string, Draft>();
@@ -20,9 +21,10 @@ const off = (e: HTMLElement, on: boolean) => {
   if (on) e.setAttribute("disabled", "");
 };
 
-type K = { b: Lines; c: Ctx; d: Draft; key: string; scale: number; sums: Set<string>; root: HTMLElement; foot: HTMLElement };
+type K = { b: Lines; c: Ctx; d: Draft; key: string; scale: number; sums: Set<string>; root: HTMLElement; foot: HTMLElement; save?: ReturnType<typeof autosave> };
 
 function check(k: K) {
+  k.save?.edited();
   const a = k.b.action;
   if (!a) return;
   clearTimeout(timers.get(k.key));
@@ -178,7 +180,7 @@ function draw(k: K, focus?: (e: HTMLElement) => HTMLElement | null) {
     };
     root.append(h("div", "lqa", add));
   }
-  root.append(k.foot);
+  root.append(k.foot, ...(k.save ? [k.save.status] : []));
   paint(k);
   focus?.(root)?.focus();
 }
@@ -190,6 +192,7 @@ export function lines(b: Lines, c: Ctx): HTMLElement {
   const d: Draft = was?.base === base ? was : { base, rows: b.items.map((r) => ({ ...r, values: { ...r.values } })), open: new Set(b.items.filter((r) => r.open).map((r) => r.id)) };
   drafts.set(key, d);
   const k: K = { b, c, d, key, scale: b.scale ?? 2, sums: new Set(b.sum ?? []), root: el("div", "lq"), foot: el("div", "lqf") };
+  if (b.autosave) k.save = autosave(b.autosave, c, b.id, () => ({ [b.name]: rows(k) }));
   const width = (x: Field) => (k.sums.has(x.name) ? "14ch" : num(k, x) ? "10ch" : x.type === "picker" ? "minmax(0,1.4fr)" : "minmax(0,2fr)");
   const cols = ["3ch", ...b.columns.map(width), ...(tools(k) ? [d.rows.some((r) => folds(k, r) || r.menu?.length) ? "auto" : "32px"] : [])];
   k.root.setAttribute("style", `--lq-cols: ${cols.join(" ")};`);

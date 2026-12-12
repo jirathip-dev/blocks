@@ -1,0 +1,70 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "empty": "No cards",
+          "id": "todo-cards",
+          "rows": [
+            {
+              "id": "c1",
+              "subtitle": "RFQ-2611-14",
+              "title": "Quote for Siam Steel",
+              "type": "card"
+            },
+            {
+              "id": "c2",
+              "subtitle": "today",
+              "title": "Call back Ann",
+              "type": "card"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "todo",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "empty": "No cards",
+          "id": "doing-cards",
+          "rows": [
+            {
+              "id": "c3",
+              "subtitle": "Bang Na",
+              "title": "Site survey",
+              "type": "card"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "doing",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "empty": "No cards",
+          "id": "done-cards",
+          "rows": [],
+          "type": "list"
+        }
+      ],
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "done",
+      "type": "section"
+    }
+  ],
+  "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "id": "board",
+  "move": {
+    "action": "move-card",
+    "name": "to"
+  },
+  "type": "section"
+}

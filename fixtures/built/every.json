@@ -1499,6 +1499,109 @@
       "type": "section"
     },
     {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "empty": "No cards",
+              "fallback": {
+                "title": "list"
+              },
+              "id": "todo-cards",
+              "rows": [
+                {
+                  "fallback": {
+                    "subtitle": "RFQ-2611-14",
+                    "title": "Quote for Siam Steel"
+                  },
+                  "id": "c1",
+                  "subtitle": "RFQ-2611-14",
+                  "title": "Quote for Siam Steel",
+                  "type": "card"
+                },
+                {
+                  "fallback": {
+                    "subtitle": "today",
+                    "title": "Call back Ann"
+                  },
+                  "id": "c2",
+                  "subtitle": "today",
+                  "title": "Call back Ann",
+                  "type": "card"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "To do"
+          },
+          "header": "To do",
+          "id": "todo",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "empty": "No cards",
+              "fallback": {
+                "title": "list"
+              },
+              "id": "doing-cards",
+              "rows": [
+                {
+                  "fallback": {
+                    "subtitle": "Bang Na",
+                    "title": "Site survey"
+                  },
+                  "id": "c3",
+                  "subtitle": "Bang Na",
+                  "title": "Site survey",
+                  "type": "card"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Doing"
+          },
+          "header": "Doing",
+          "id": "doing",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "empty": "No cards",
+              "fallback": {
+                "title": "list"
+              },
+              "id": "done-cards",
+              "rows": [],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Done"
+          },
+          "header": "Done",
+          "id": "done",
+          "type": "section"
+        }
+      ],
+      "fallback": {
+        "title": "Deals"
+      },
+      "header": "Deals",
+      "id": "board",
+      "move": {
+        "action": "move-card",
+        "name": "to"
+      },
+      "type": "section"
+    },
+    {
       "empty": "No rows yet.",
       "fallback": {
         "title": "list"
@@ -2137,6 +2240,30 @@
       "type": "form"
     },
     {
+      "autosave": {
+        "action": "save-contact",
+        "state": "saved",
+        "version": "v7"
+      },
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "label": "Phone",
+          "name": "phone",
+          "type": "text"
+        }
+      ],
+      "id": "contact",
+      "type": "form"
+    },
+    {
       "action": "save",
       "fallback": {
         "title": "config"
@@ -2731,6 +2858,10 @@
     },
     {
       "add": "add line",
+      "autosave": {
+        "action": "save-quote",
+        "version": "q3"
+      },
       "calc": {
         "amount": {
           "mul": [

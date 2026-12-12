@@ -43,7 +43,7 @@ const beside = (el: HTMLElement, steps: [string, Nudge][], run: (n: Nudge) => vo
   );
 
 /// The candidate of an item whose action is out, while its data is still what it was grabbed from.
-export function held<B extends Block, G, R, C>(c: Driven, o: Pick<Grabbed<B, G, R, C>, "block" | "rules" | "grab" | "item">): unknown {
+export function held<B extends Block, G, R, C>(c: Pick<Driven, "held">, o: Pick<Grabbed<B, G, R, C>, "block" | "rules" | "grab" | "item">): unknown {
   const h = c.held?.get(key(o.block, o.item));
   return h && same(h.start, o.rules.start(o.block, o.grab)) ? h.c : undefined;
 }

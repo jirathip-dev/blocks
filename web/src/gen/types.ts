@@ -20,6 +20,8 @@ export type AppBlock = { fallback?: Fallback | null; id?: string | null; type: s
 
 export type Attachment = { name: string; src?: string | null; tap: Tap };
 
+export type Autosave = { action: string; state?: SaveState | null; version?: string | null; wait?: number | null };
+
 export type AxisScale = "number" | "time";
 
 export type Band = { blocks?: Block[] | null; header?: string | null; id: string; rows?: SceneRow[] | null; type: string };
@@ -130,7 +132,7 @@ export type Fold = { line: string; main?: FoldMain | null };
 
 export type FoldMain = { action: string; block?: string | null; label: string; value?: string | null; values?: Record<string, unknown> | null };
 
-export type Form = { action?: string | null; beside?: Act | null; columns?: number | null; fields: Field[]; id?: string | null; inline?: boolean | null; live?: boolean | null; more?: string | null; show?: Expr | null; submit?: Submit | null };
+export type Form = { action?: string | null; autosave?: Autosave | null; beside?: Act | null; columns?: number | null; fields: Field[]; id?: string | null; inline?: boolean | null; live?: boolean | null; more?: string | null; show?: Expr | null; submit?: Submit | null };
 
 export type Gauge = { empty?: string | null; id?: string | null; marks?: GaugeMark[] | null; show?: Expr | null; sides?: GaugeSide[] | null; title: string; value?: number | null };
 
@@ -220,7 +222,7 @@ export type LineItem = { blocks?: Block[] | null; id: string; kind?: LineKind | 
 
 export type LineKind = "item" | "note";
 
-export type Lines = { action?: string | null; add?: string | null; balance?: string[] | null; calc?: Record<string, Expr> | null; columns: Field[]; detail?: Field[] | null; empty?: string | null; errors?: RowError[] | null; id?: string | null; items: LineItem[]; label?: string | null; max?: number | null; min?: number | null; name: string; scale?: number | null; show?: Expr | null; submit?: Submit | null; sum?: string[] | null };
+export type Lines = { action?: string | null; add?: string | null; autosave?: Autosave | null; balance?: string[] | null; calc?: Record<string, Expr> | null; columns: Field[]; detail?: Field[] | null; empty?: string | null; errors?: RowError[] | null; id?: string | null; items: LineItem[]; label?: string | null; max?: number | null; min?: number | null; name: string; scale?: number | null; show?: Expr | null; submit?: Submit | null; sum?: string[] | null };
 
 export type Link = { label: string; tap: Tap };
 
@@ -358,6 +360,8 @@ export type RowTone = "bad" | "warn";
 
 export type Run = { action: string; command: string; dir?: string | null; id?: string | null; settled?: Settled | null; sha: string; show?: Expr | null; touches?: string | null; until?: string | null };
 
+export type SaveState = "saved" | "dirty" | "saving" | "conflict";
+
 export type ScanField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; file?: FileRef | null; label?: string | null; max?: number | null; name: string; open?: boolean | null; show?: Expr | null; was?: string | null };
 
 export type Scene = { id?: string | null; label?: string | null; lanes?: Lane[] | null; load?: Load | null; repos?: SceneRepo[] | null; show?: Expr | null; weather?: Weather | null };
@@ -374,7 +378,7 @@ export type Secret = { action: string; id?: string | null; label?: string | null
 
 export type SecretField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
 
-export type Section = { blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; footer?: string | null; header?: string | null; id?: string | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
+export type Section = { blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; footer?: string | null; header?: string | null; id?: string | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 
 export type SectionColumn = { fill?: number | null; max?: number | null; min?: number | null; width?: number | null };
 

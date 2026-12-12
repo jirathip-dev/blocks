@@ -1,5 +1,5 @@
 import type { Form } from "../../gen/types.ts";
-import { columns, type Drawn, field, footer, values } from "./form.ts";
+import { columns, type Drawn, field, footer, saving, values } from "./form.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el } from "../dom.ts";
 
@@ -19,7 +19,7 @@ export function config(b: Form, c: Ctx): HTMLElement {
     void c.act({ action: a, block: b.id, values: v }).then((ok) => (ok ? (say(was, said), sent(d.row, c.store)) : say("fn err", "not saved")));
   };
   const all = b.fields.map((x) => {
-    const d: Drawn = field(x, key, c, b.action ? () => live(d) : undefined);
+    const d: Drawn = field(x, key, c, b.action && !b.autosave ? () => live(d) : undefined);
     const i = d.row.querySelector<HTMLElement>("input, select");
     if (i && x.open && !focused.has(key + x.name)) {
       focused.add(key + x.name);
@@ -28,6 +28,7 @@ export function config(b: Form, c: Ctx): HTMLElement {
     return d;
   });
   f.append(...all.map((d) => d.row));
+  saving(f, b, c, all);
   const s = b.submit;
   if (!s) return f;
   const go = btn(s.label, "", undefined, s.action);

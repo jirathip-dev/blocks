@@ -1,8 +1,9 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { type RefObject, useContext, useEffect, useRef, useState } from "react";
 import type { Form } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { btn, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { useAutosave } from "../save.ts";
 import { cols, field, footer, type Held, holding, values } from "./form.ts";
 
 const typed = (i: HTMLInputElement | HTMLSelectElement): string | number | boolean => {
@@ -13,23 +14,7 @@ const typed = (i: HTMLInputElement | HTMLSelectElement): string | number | boole
   return i.type === "range" ? Number(i.value) : i.value;
 };
 
-export function config({ b, hooks }: V<Form>) {
-  const cx = useContext(Cx);
-  const live = useRef(cx);
-  live.current = cx;
-  const root = useRef<HTMLDivElement>(null);
-  const sent = useRef<Record<string, unknown>>({});
-  const [notes, setNotes] = useState<Record<string, [string, string]>>({});
-  const save = (name: string, v: unknown) => {
-    const a = b.action;
-    if (!a || v === undefined) return;
-    const x = b.fields.find((f) => f.name === name);
-    const say = (n: [string, string] | null) => setNotes((o) => ({ ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== name)), ...(n ? { [name]: n } : null) }));
-    say(["fn", "saving…"]);
-    void live.current.act({ action: a, block: b.id, values: { [name]: v === "" && x?.type === "text" && x.keyboard === "number" ? null : v } }).then((ok) => (ok ? (say(null), live.current.put(name, undefined)) : say(["fn err", "not saved"])));
-  };
-  const commit = useRef(save);
-  commit.current = save;
+const useHeard = (b: Form, root: RefObject<HTMLDivElement | null>, commit: RefObject<(name: string, v: unknown) => void>) =>
   useEffect(() => {
     const f = root.current;
     const open = b.fields.find((x) => x.open);
@@ -65,11 +50,32 @@ export function config({ b, hooks }: V<Form>) {
       Object.values(due).forEach(clearTimeout);
     };
   }, []);
+
+export function config({ b, hooks }: V<Form>) {
+  const cx = useContext(Cx);
+  const live = useRef(cx);
+  live.current = cx;
+  const root = useRef<HTMLDivElement>(null);
+  const sent = useRef<Record<string, unknown>>({});
+  const [notes, setNotes] = useState<Record<string, [string, string]>>({});
+  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, live.current));
+  const save = (name: string, v: unknown) => {
+    const a = b.autosave ? undefined : b.action;
+    if (!a || v === undefined) return;
+    const x = b.fields.find((f) => f.name === name);
+    const say = (n: [string, string] | null) => setNotes((o) => ({ ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== name)), ...(n ? { [name]: n } : null) }));
+    say(["fn", "saving…"]);
+    void live.current.act({ action: a, block: b.id, values: { [name]: v === "" && x?.type === "text" && x.keyboard === "number" ? null : v } }).then((ok) => (ok ? (say(null), live.current.put(name, undefined)) : say(["fn err", "not saved"])));
+  };
+  const commit = useRef(save);
+  commit.current = save;
+  useHeard(b, root, commit);
   const held: Held = { sent: sent.current, wait: (n, w) => w.up + w.failed === 0 && save(n, sent.current[n]), block: b.id ?? undefined };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held, notes[x.name]));
   const s = b.submit;
   const go = () => s && void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...values(b.fields, sent.current, cx) } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined)));
   const bar = s ? footer(b, cx, btn(s.label, "", undefined, s.action, { onClick: go }, !!s.off || holding(b.fields, cx)), "bar") : null;
   const [wide, grid] = cols(b);
-  return h("div", `form cfg as-surface${wide}`, { ...hooks, ref: root, "data-id": b.id ?? "", style: grid }, ...rows, bar);
+  const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
+  return h("div", `form cfg as-surface${wide}`, { ...hooks, ...heard, ref: root, "data-id": b.id ?? "", style: grid }, ...rows, saved, bar);
 }

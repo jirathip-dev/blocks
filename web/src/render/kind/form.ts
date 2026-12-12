@@ -8,6 +8,7 @@ import { text } from "../field/text.ts";
 import { haptic, offable, sends, urlOf } from "../act.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { autosave } from "../autosave.ts";
 
 /// A drawn field: its `.fd` row, its name, the value it sends and the files it waits on.
 export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
@@ -16,10 +17,11 @@ export function form(b: Form, c: Ctx): HTMLElement {
   const f = columns(b, el("div", `form${b.submit && !formColumns(b) && !b.inline ? " say" : " as-surface"}${b.inline ? " inline" : ""}`));
   f.dataset["id"] = b.id ?? "";
   const s = b.submit;
-  const live = s ? undefined : b.action;
+  const live = s || b.autosave ? undefined : b.action;
   const all = b.fields.map((x) => field(x, `draft:${c.screen}:${String(b.id)}:`, c, live ? (v) => c.act({ action: live, block: b.id, values: { [x.name]: v } }) : undefined, b.id ?? undefined));
   f.append(...all.map((d) => d.row));
   if (!s && all.length === 1) all[0]?.row.classList.add("solo");
+  saving(f, b, c, all);
   if (!s) return f;
   const go = btn(s.label, "", undefined, s.action);
   go.dataset["submit"] = "";
@@ -56,6 +58,14 @@ export function form(b: Form, c: Ctx): HTMLElement {
   });
   f.append(...(all.some((d) => d.busy) ? [wait] : []), footer(b, c, go));
   return f;
+}
+
+/// Appends the form's autosave status to `f` and saves on each edit in it, when it asks for autosave.
+export function saving(f: HTMLElement, b: Form, c: Ctx, all: Drawn[]) {
+  if (!b.autosave) return;
+  const a = autosave(b.autosave, c, b.id, () => values(all));
+  for (const e of ["input", "change"]) f.addEventListener(e, a.edited);
+  f.append(a.status);
 }
 
 /// The form's element set to draw `columns` fields to a line, when it asks for two or more.

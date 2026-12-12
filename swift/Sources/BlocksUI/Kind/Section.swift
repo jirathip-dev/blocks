@@ -40,7 +40,9 @@ internal struct SectionBlock: View {
                 }
             }
             if block.fold?.open != false {
-                if block.columns == true {
+                if let move = block.move {
+                    BoardBlock(block: block, move: move)
+                } else if block.columns == true {
                     Columns(blocks: block.blocks)
                 } else {
                     BlockStack(blocks: block.blocks)

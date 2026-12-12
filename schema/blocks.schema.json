@@ -308,6 +308,42 @@
       ],
       "type": "object"
     },
+    "Autosave": {
+      "description": "Debounced autosave: `action` goes out once, `wait` ms (800 by default) after the last edit, with the values and `version`; `state` is the host's answer, `conflict` when it refused the version, and the renderer shows it instead of saving over it.",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SaveState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wait": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
     "AxisScale": {
       "anyOf": [
         {
@@ -3451,12 +3487,22 @@
     },
     "Form": {
       "additionalProperties": true,
-      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line).",
+      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields.",
       "properties": {
         "action": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "autosave": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autosave"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "beside": {
@@ -5165,7 +5211,7 @@
     },
     "Lines": {
       "additionalProperties": true,
-      "description": "Repeating rows of fields with add and remove, running totals and a balance check; `detail` fields fold out under a row behind its chevron, edited into its values.",
+      "description": "Repeating rows of fields with add and remove, running totals and a balance check; `autosave` sends the rows once after the edits settle and shows their save state; `detail` fields fold out under a row behind its chevron, edited into its values.",
       "properties": {
         "action": {
           "type": [
@@ -5177,6 +5223,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "autosave": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autosave"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "balance": {
@@ -8454,6 +8510,22 @@
       ],
       "type": "object"
     },
+    "SaveState": {
+      "anyOf": [
+        {
+          "enum": [
+            "saved",
+            "dirty",
+            "saving",
+            "conflict"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "ScanField": {
       "additionalProperties": true,
       "description": "Paper pages from the camera or picked photos: each is cornered, corrected to A4 and reviewed, then sent as one PDF's id.",
@@ -9195,7 +9267,7 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens.",
+      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
       "properties": {
         "blocks": {
           "items": {
@@ -9251,6 +9323,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "move": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {

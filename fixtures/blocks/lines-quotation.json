@@ -128,5 +128,9 @@
       "name": "finish",
       "label": "Finish"
     }
-  ]
+  ],
+  "autosave": {
+    "action": "save-quote",
+    "version": "q3"
+  }
 }

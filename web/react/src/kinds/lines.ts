@@ -5,6 +5,7 @@ import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { btn, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { useAutosave } from "../save.ts";
 import { menu } from "../menu.ts";
 
 type Draft = { base: string; rows: LineItem[]; gen: number; open: Set<string> };
@@ -123,7 +124,9 @@ export function lines({ b, hooks }: V<Lines>) {
     focus.current = null;
     if (f && root.current) f(root.current)?.focus();
   });
+  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => ({ [b.name]: rows(k) }));
   const check = () => {
+    edited();
     const a = b.action;
     if (!a) return;
     clearTimeout(timers.get(key));
@@ -152,5 +155,5 @@ export function lines({ b, hooks }: V<Lines>) {
   const adder = fixed(k) ? null : h("div", "lqa", null, btn(b.add ?? "", "", undefined, undefined, { onClick: add }, b.max != null && d.rows.length >= b.max));
   const loose = errors(k).filter((e) => e.row == null && e.message).map((e, j) => h("p", e.tone === "warn" ? "lqe warn" : "lqe", { key: `e${j}` }, e.message));
   const empty = d.rows.length ? null : h("p", "empty", null, b.empty ?? "no lines yet");
-  return h("div", "lq", { ...hooks, ref: root, style: { "--lq-cols": cols.join(" ") } }, head, empty, ...d.rows.flatMap((r, i) => line(k, r, i)), ...loose, adder, foot(k));
+  return h("div", "lq", { ...hooks, ref: root, style: { "--lq-cols": cols.join(" ") } }, head, empty, ...d.rows.flatMap((r, i) => line(k, r, i)), ...loose, adder, foot(k), saved);
 }

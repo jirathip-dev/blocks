@@ -97,6 +97,7 @@ internal struct LinesBlock: View {
             }
             if !sums.isEmpty { totals }
             if let gap, let pair = block.balance { balance(gap, pair) }
+            if let save = block.autosave { Autosaved(save: save, values: [block.name: sent]) }
             if let submit = block.submit { post(submit) }
         }
         .padding(14).frame(maxWidth: .infinity, alignment: .leading).surface(look)

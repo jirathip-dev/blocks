@@ -300,6 +300,40 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Autosave": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SaveState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  },
   "AxisScale": {
     "anyOf": [
       {
@@ -3260,6 +3294,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "beside": {
         "anyOf": [
           {
@@ -4773,6 +4817,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "balance": {
@@ -7440,6 +7494,22 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "SaveState": {
+    "anyOf": [
+      {
+        "enum": [
+          "saved",
+          "dirty",
+          "saving",
+          "conflict"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "ScanField": {
     "additionalProperties": true,
     "properties": {
@@ -8223,6 +8293,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {

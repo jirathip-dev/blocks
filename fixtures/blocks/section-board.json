@@ -1,0 +1,70 @@
+{
+  "type": "section",
+  "id": "board",
+  "header": "Deals",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "todo",
+      "header": "To do",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "todo-cards",
+          "rows": [
+            {
+              "type": "card",
+              "id": "c1",
+              "title": "Quote for Siam Steel",
+              "subtitle": "RFQ-2611-14"
+            },
+            {
+              "type": "card",
+              "id": "c2",
+              "title": "Call back Ann",
+              "subtitle": "today"
+            }
+          ],
+          "empty": "No cards"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "doing",
+      "header": "Doing",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "doing-cards",
+          "rows": [
+            {
+              "type": "card",
+              "id": "c3",
+              "title": "Site survey",
+              "subtitle": "Bang Na"
+            }
+          ],
+          "empty": "No cards"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "done",
+      "header": "Done",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "done-cards",
+          "rows": [],
+          "empty": "No cards"
+        }
+      ]
+    }
+  ],
+  "move": {
+    "action": "move-card",
+    "name": "to"
+  }
+}

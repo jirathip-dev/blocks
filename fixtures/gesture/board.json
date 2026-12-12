@@ -1,0 +1,34 @@
+{
+  "block": {
+    "type": "section",
+    "id": "board",
+    "header": "Deals",
+    "move": { "action": "move-card", "name": "to" },
+    "blocks": [
+      { "type": "section", "id": "todo", "header": "To do", "blocks": [{ "type": "list", "id": "todo-cards", "rows": [{ "type": "card", "id": "c1", "title": "Quote" }, { "type": "card", "id": "c2", "title": "Call Ann" }] }] },
+      { "type": "section", "id": "doing", "header": "Doing", "blocks": [{ "type": "card", "id": "c3", "title": "Survey" }] },
+      { "type": "section", "id": "done", "header": "Done", "blocks": [{ "type": "list", "id": "done-cards", "rows": [] }] },
+      { "type": "text", "id": "note", "text": "not a lane" }
+    ]
+  },
+  "cases": [
+    { "grab": "c1", "reach": 1, "want": { "card": "c1", "lane": "doing" }, "says": "Quote, Doing, 2 of 3" },
+    { "grab": "c1", "reach": 5, "want": { "card": "c1", "lane": "done" }, "says": "Quote, Done, 3 of 3" },
+    { "grab": "c3", "reach": -4, "want": { "card": "c3", "lane": "todo" }, "says": "Survey, To do, 1 of 3" },
+    { "grab": "c2", "reach": 0, "want": { "card": "c2", "lane": "todo" }, "says": "Call Ann, To do, 1 of 3" },
+    { "grab": "nope", "reach": 1, "want": null },
+    { "grab": "todo", "reach": 1, "want": null },
+    { "grab": "c1", "nudges": [{ "dir": "right" }], "want": { "card": "c1", "lane": "doing" }, "says": "Quote, Doing, 2 of 3" },
+    { "grab": "c1", "nudges": [{ "dir": "right" }, { "dir": "right" }], "want": { "card": "c1", "lane": "done" }, "says": "Quote, Done, 3 of 3" },
+    { "grab": "c1", "nudges": [{ "dir": "right", "big": true }], "want": { "card": "c1", "lane": "done" }, "says": "Quote, Done, 3 of 3" },
+    { "grab": "c1", "nudges": [{ "dir": "left" }], "want": null },
+    { "grab": "c3", "nudges": [{ "dir": "left", "big": true }], "want": { "card": "c3", "lane": "todo" }, "says": "Survey, To do, 1 of 3" },
+    { "grab": "c3", "nudges": [{ "dir": "up" }], "want": null },
+    { "grab": "c1", "nudges": [{ "dir": "right", "big": true }, { "dir": "right" }], "want": null }
+  ],
+  "steps": {
+    "c1": ["Move to next stage", "Move to last stage"],
+    "c3": ["Move to previous stage", "Move to next stage", "Move to first stage", "Move to last stage"],
+    "nope": []
+  }
+}

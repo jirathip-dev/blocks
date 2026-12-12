@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
 use crate::kind::sample::text;
-use crate::kind::{Block, Fit, Gesture, SectionColumn, SectionFold};
+use crate::kind::{Block, Card, CardMove, Fit, Gesture, List, SectionColumn, SectionFold};
 
 listed! { 2: Section(Section) = "section" }
 
@@ -30,7 +30,7 @@ impl From<SectionEdge> for SectionSide {
 }
 
 kind! {
-    /// A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens.
+    /// A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.
     pub struct Section {
         id: Option<String>,
         header: Option<String>,
@@ -42,6 +42,8 @@ kind! {
         columns: Option<bool>,
         column: Option<SectionColumn>,
         stretch: Option<Gesture>,
+        #[serde(rename = "move")]
+        moves: Option<Gesture>,
     }
 }
 
@@ -69,7 +71,34 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Section(Box::new(
             Section::new(panes()).id("columns").header("Panes").columns(true),
         )),
+        board(),
     ]
+}
+
+fn board() -> Block {
+    let card = |id: &str, title: &str, sub: &str| Block::Card(Box::new(Card::new().id(id).title(title).subtitle(sub)));
+    let lane = |id: &str, header: &str, cards: Vec<Block>| {
+        let list = List::new(cards).id(format!("{id}-cards")).empty("No cards");
+        Block::Section(Box::new(Section::new(vec![Block::List(Box::new(list))]).id(id).header(header)))
+    };
+    Block::Section(Box::new(
+        Section::new(vec![
+            lane(
+                "todo",
+                "To do",
+                vec![card("c1", "Quote for Siam Steel", "RFQ-2611-14"), card("c2", "Call back Ann", "today")],
+            ),
+            lane("doing", "Doing", vec![card("c3", "Site survey", "Bang Na")]),
+            lane("done", "Done", vec![]),
+        ])
+        .id("board")
+        .header("Deals")
+        .moves(Gesture {
+            action: "move-card".into(),
+            name: "to".into(),
+            enabled: None,
+        }),
+    ))
 }
 
 fn panes() -> Vec<Block> {
@@ -131,6 +160,114 @@ impl Section {
 
 impl Fit for Section {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
+}
+
+const STAGES: [(&str, Dir, bool); 4] = [
+    ("Move to previous stage", Dir::Left, false),
+    ("Move to next stage", Dir::Right, false),
+    ("Move to first stage", Dir::Left, true),
+    ("Move to last stage", Dir::Right, true),
+];
+
+impl Section {
+    /// A board's lanes: its sections that have an id.
+    pub fn lanes(&self) -> Vec<&Section> {
+        self.blocks
+            .iter()
+            .filter_map(|b| match b {
+                Block::Section(s) if s.id.is_some() => Some(&**s),
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// A lane's cards: its own card blocks and its lists' card rows, in order.
+    pub fn cards(&self) -> Vec<&Card> {
+        let rows = self.blocks.iter().flat_map(|b| match b {
+            Block::List(l) => l.rows.iter().collect(),
+            b => vec![b],
+        });
+        rows.filter_map(|b| match b {
+            Block::Card(c) if c.id.is_some() => Some(&**c),
+            _ => None,
+        })
+        .collect()
+    }
+}
+
+/// A board's move rules over a section with `move`: a grab is a card id, a reach a number of lanes.
+pub struct Board<'a>(pub &'a Section);
+
+impl Board<'_> {
+    fn lane(&self, card: &str) -> Option<usize> {
+        let lanes = self.0.lanes();
+        lanes.iter().position(|l| l.cards().iter().any(|c| c.id.as_deref() == Some(card)))
+    }
+
+    fn to(&self, card: &str, at: usize) -> Option<CardMove> {
+        let lanes = self.0.lanes();
+        let lane = lanes.get(at)?.id.clone()?;
+        Some(CardMove { card: card.into(), lane })
+    }
+
+    fn at(&self, change: &CardMove) -> Option<usize> {
+        self.0.lanes().iter().position(|l| l.id.as_ref() == Some(&change.lane))
+    }
+}
+
+impl Rules for Board<'_> {
+    type Grab = String;
+    type Reach = i64;
+    type Change = CardMove;
+
+    fn word(&self, grab: &String) -> Option<Word> {
+        (self.0.moves.is_some() && self.lane(grab).is_some()).then_some(Word::Move)
+    }
+
+    fn start(&self, grab: &String) -> Option<CardMove> {
+        self.word(grab)?;
+        self.to(grab, self.lane(grab)?)
+    }
+
+    fn candidate(&self, grab: &String, reach: &i64) -> Option<CardMove> {
+        let from = i64::try_from(self.lane(grab)?).ok()?;
+        let last = i64::try_from(self.0.lanes().len().checked_sub(1)?).ok()?;
+        self.word(grab)?;
+        self.to(grab, usize::try_from(from.saturating_add(*reach).clamp(0, last)).ok()?)
+    }
+
+    fn nudge(&self, grab: &String, from: &CardMove, by: Nudge) -> Option<CardMove> {
+        self.word(grab)?;
+        let at = self.at(from)?;
+        let last = self.0.lanes().len().checked_sub(1)?;
+        let to = match (by.dir, by.big) {
+            (Dir::Left, _) if at == 0 => return None,
+            (Dir::Right, _) if at == last => return None,
+            (Dir::Left, true) => 0,
+            (Dir::Left, false) => at - 1,
+            (Dir::Right, true) => last,
+            (Dir::Right, false) => at + 1,
+            (Dir::Up | Dir::Down, _) => return None,
+        };
+        self.to(grab, to)
+    }
+
+    fn steps(&self, grab: &String) -> Vec<(String, Nudge)> {
+        let Some(start) = self.start(grab) else { return vec![] };
+        let all = STAGES
+            .iter()
+            .map(|(name, dir, big)| ((*name).to_string(), Nudge { dir: *dir, big: *big }));
+        all.filter(|(_, n)| self.nudge(grab, &start, *n).is_some()).collect()
+    }
+
+    fn says(&self, grab: &String, change: &CardMove) -> String {
+        let lanes = self.0.lanes();
+        let at = self.at(change).unwrap_or_default();
+        let lane = lanes.get(at).map_or(change.lane.as_str(), |l| l.header.as_deref().unwrap_or(&change.lane));
+        let card = lanes.iter().flat_map(|l| l.cards()).find(|c| c.id.as_ref() == Some(grab));
+        let title = card.and_then(|c| c.title.as_deref()).unwrap_or(grab);
+        format!("{title}, {lane}, {} of {}", at + 1, lanes.len())
+    }
 }
 
 impl Rules for Section {

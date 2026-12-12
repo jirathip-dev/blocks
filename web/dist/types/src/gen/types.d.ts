@@ -47,6 +47,12 @@ export type Attachment = {
     src?: string | null;
     tap: Tap;
 };
+export type Autosave = {
+    action: string;
+    state?: SaveState | null;
+    version?: string | null;
+    wait?: number | null;
+};
 export type AxisScale = "number" | "time";
 export type Band = {
     blocks?: Block[] | null;
@@ -513,6 +519,7 @@ export type FoldMain = {
 };
 export type Form = {
     action?: string | null;
+    autosave?: Autosave | null;
     beside?: Act | null;
     columns?: number | null;
     fields: Field[];
@@ -765,6 +772,7 @@ export type LineKind = "item" | "note";
 export type Lines = {
     action?: string | null;
     add?: string | null;
+    autosave?: Autosave | null;
     balance?: string[] | null;
     calc?: Record<string, Expr> | null;
     columns: Field[];
@@ -1268,6 +1276,7 @@ export type Run = {
     touches?: string | null;
     until?: string | null;
 };
+export type SaveState = "saved" | "dirty" | "saving" | "conflict";
 export type ScanField = {
     checks?: Check[] | null;
     divider?: boolean | null;
@@ -1387,6 +1396,7 @@ export type Section = {
     footer?: string | null;
     header?: string | null;
     id?: string | null;
+    move?: Gesture | null;
     show?: Expr | null;
     side?: SectionSide | null;
     stretch?: Gesture | null;
