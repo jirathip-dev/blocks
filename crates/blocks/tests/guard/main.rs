@@ -1,3 +1,4 @@
+mod board;
 mod catalog_media;
 mod example;
 mod explore;

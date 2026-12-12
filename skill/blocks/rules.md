@@ -24,7 +24,7 @@ Guard version 15. A new error fails `blocks check`; a warning never fails.
 | `lint/depth` | error | 1 | blocks nested deeper than 6 | Flatten it: open the inner part as a sheet or a screen of its own with `tap.open`. |
 | `lint/destructive-unconfirmed` | error | 1 | a destructive button or act sends an action with no confirm | Add a `confirm` whose title names what is lost. |
 | `render/dropped` | warn | 2 | an island sent an event its `events` does not name | Name the event in the island's `events`, or stop sending it. |
-| `lint/empty-state` | error | 1 | a list with no rows, a section with no blocks or a message with no blocks, no files and no activity that is no system divider, and no visible text, prose, hero or card beside it | Add a `text` beside it that says what will appear here. |
+| `lint/empty-state` | error | 1 | a list with no rows and no `empty` text, a section with no blocks or a message with no blocks, no files and no activity that is no system divider, and no visible text, prose, hero or card beside it | Add a `text` beside it, or give a list its `empty` text, that says what will appear here. |
 | `explore/error-screen` | error | 1 | an answer is an error, its ops do not apply, or the screen they give has a fault | Answer with ops that apply to the screen as it is; `Built::check` the result. |
 | `lint/fault` | error | 1 | Built::check returns a fault | Build the block with its typed constructor; `Built::check` must return nothing. |
 | `css/fixed-width` | error | 2 | a `width` or `min-width` over 390 px | Use `max-width`, or a width in `%`. |
@@ -42,7 +42,7 @@ Guard version 15. A new error fails `blocks check`; a warning never fails.
 | `lint/menu-nested` | error | 9 | a menu entry with a menu of its own | List its entries in the one menu, or open a sheet with `tap.sheet`. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
 | `lint/nav-depth` | error | 8 | a 3rd navigation level: a `nav` or `sidebar` in the panel beside another, itself beside a third | Keep 2 navigation levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open`. |
-| `lint/nesting` | error | 8 | a card or section inside a card or section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
+| `lint/nesting` | error | 8 | a card or section inside a card or section, but a lane of a `columns` or `move` section and a card row of such a lane's list, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `lint/old-kind` | warn | 14 | a block under a kind's older name, read and drawn until the version that retires it | Write the kind that took it, as the finding names. |
