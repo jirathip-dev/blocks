@@ -3,7 +3,7 @@ import { toggle } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
-import { badge } from "../badge.ts";
+import { badge, chips } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
 
 export function card(b: Card, c: Ctx): HTMLElement {
@@ -46,11 +46,7 @@ export function card(b: Card, c: Ctx): HTMLElement {
     head.append(row);
   }
   if (b.title || b.badge || b.dot || avatars.length) k.append(head);
-  if (badges.length) {
-    const row = el("div", "b-card__badges");
-    for (const l of badges) row.append(badge("b-card__badge", l));
-    k.append(row);
-  }
+  k.append(...chips("div", "b-card__badges", "b-card__badge", badges, c));
   if (b.subtitle) {
     const s = tone(b.subtitle);
     k.append(h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), ticked(s.text)));

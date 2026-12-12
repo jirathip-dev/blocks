@@ -107,7 +107,7 @@ fn side(ui: &mut Ui, text: RichText) {
     });
 }
 
-fn left_col(b: &Row, ui: &mut Ui, cx: &Cx<'_>) {
+fn left_col(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     ui.vertical(|ui| {
         ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
@@ -124,6 +124,10 @@ fn left_col(b: &Row, ui: &mut Ui, cx: &Cx<'_>) {
         if let Some(s) = &b.subtitle {
             ui.add_space(2.0);
             toned(ui, cx, s);
+        }
+        if let Some(c) = b.badges.as_deref().filter(|c| !c.is_empty()) {
+            ui.add_space(2.0);
+            super::card::chips(c, ui, cx);
         }
         if let Some(r) = &b.bar {
             bar(ui, cx, r);

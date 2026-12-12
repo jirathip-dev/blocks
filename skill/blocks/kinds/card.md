@@ -1,6 +1,6 @@
 # `card`
 
-A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it, `tone: "bad"` washes its surface and border, and `divider` separates header from blocks.
+A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, and `divider` separates header from blocks.
 
 The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`.
 
@@ -10,7 +10,7 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
 |---|---|---|
 | `avatars` | `string[]` | optional |
 | `badge` | `Label` | optional |
-| `badges` | `Label[]` | optional |
+| `badges` | `Chip[]` | optional |
 | `blocks` | `Block[]` | optional |
 | `buttons` | `Block[]` | optional |
 | `color` | `string` | optional |
@@ -62,6 +62,13 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
       "text": "SC",
       "tone": "ok",
       "glyph": "✓"
+    },
+    {
+      "text": "bug",
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-label"
+      }
     }
   ],
   "avatars": [

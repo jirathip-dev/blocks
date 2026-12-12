@@ -2475,7 +2475,7 @@ var defs = {
       },
       "badges": {
         "items": {
-          "$ref": "#/$defs/Label"
+          "$ref": "#/$defs/Chip"
         },
         "type": [
           "array",
@@ -2767,6 +2767,65 @@ var defs = {
     "required": [
       "ok",
       "say"
+    ],
+    "type": "object"
+  },
+  "Chip": {
+    "properties": {
+      "color": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "glyph": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mono": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "popover": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Popover"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "text": {
+        "$ref": "#/$defs/Shown"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
     ],
     "type": "object"
   },
@@ -8644,6 +8703,15 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "badges": {
+        "items": {
+          "$ref": "#/$defs/Chip"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "bar": {

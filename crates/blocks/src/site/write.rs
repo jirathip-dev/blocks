@@ -374,11 +374,54 @@ fn tick_text(w: &mut W<'_>, v: Option<&Value>) {
 pub(crate) fn badge(w: &mut W<'_>, cls: &str, v: Option<&Value>) {
     if let Some(b) = v.filter(|v| !v.is_null()) {
         w.raw(" ");
-        badge_inline(w, cls, b);
+        badge_inline(w, cls, b, &[]);
     }
 }
 
-pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value) {
+pub(crate) fn chips(w: &mut W<'_>, tag: &str, wrap: &str, cls: &str, items: &[Value], block: Option<&Value>) {
+    let items: Vec<&Value> = items.iter().filter(|v| v.is_object()).collect();
+    if items.is_empty() {
+        return;
+    }
+    w.open(tag, wrap, &[]);
+    for c in items {
+        chip(w, cls, c, block);
+    }
+    w.close(tag);
+}
+
+fn chip(w: &mut W<'_>, cls: &str, c: &Value, block: Option<&Value>) {
+    let fill = crate::Chip::deserialize(c).ok().and_then(|c| c.fill());
+    let hue = fill.map(|([r, g, b], _)| format!("--hue:#{r:02x}{g:02x}{b:02x}"));
+    let cls = match fill {
+        Some((_, true)) => format!("{cls} hue dk"),
+        Some(_) => format!("{cls} hue"),
+        None => cls.to_owned(),
+    };
+    let mut at: Vec<(&str, &str)> = hue.iter().map(|h| ("style", h.as_str())).collect();
+    let Some(t) = c.get("tap").filter(|t| t.is_object()) else {
+        badge_inline(w, &cls, c, &at);
+        return;
+    };
+    let go = w.tap(Some(t), block);
+    let tag = if go_attrs(&go, &mut at) { "a" } else { "button" };
+    let tone = toned(Some(c)).1;
+    let mono = if c.get("mono") == Some(&Value::Bool(true)) {
+        "mono"
+    } else {
+        ""
+    };
+    let all = ["tag", cls.as_str(), tone.as_str(), mono, "tgp"]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    w.open(tag, &all, &at);
+    marked(w, c, &tone);
+    w.close(tag);
+}
+
+pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value, at: &[(&str, &str)]) {
     let tone = toned(Some(b)).1;
     let mono = if b.get("mono") == Some(&Value::Bool(true)) {
         "mono"
@@ -392,19 +435,20 @@ pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value) {
         .collect::<Vec<_>>()
         .join(" ");
     let Some(pop) = pop else {
-        w.open("span", &all, &[]);
+        w.open("span", &all, at);
         marked(w, b, &tone);
         w.close("span");
         return;
     };
     w.n += 1;
     let id = format!("b-pv{}", w.n);
-    let attrs = [
+    let mut attrs = vec![
         ("type", "button"),
         ("popovertarget", id.as_str()),
         ("aria-haspopup", "dialog"),
         ("aria-expanded", "false"),
     ];
+    attrs.extend_from_slice(at);
     w.open("button", &all, &attrs);
     marked(w, b, &tone);
     w.close("button");

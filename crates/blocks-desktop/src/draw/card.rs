@@ -1,6 +1,6 @@
 mod parts;
 
-pub(super) use parts::pill;
+pub(super) use parts::{chips, pill};
 
 use blocks::Card;
 use egui::Ui;

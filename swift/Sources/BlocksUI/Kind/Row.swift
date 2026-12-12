@@ -78,13 +78,12 @@ internal struct RowBlock: View {
                     }
                     .ui(12, .regular, look).foregroundStyle(subtitle.ink ?? palette.mute).lineLimit(subtitle.runs == nil ? 1 : 2)
                 }
+                if let badges = block.badges, !badges.isEmpty { PillList(badges: badges).padding(.top, Scale.pad) }
                 if let bar = block.bar { RowBar(bar: bar).padding(.top, Scale.pad) }
             }
             Spacer(minLength: 4)
             if let badge = block.badge { Pill(badge: badge) }
-            if let value = block.value {
-                RelativeValue { value.text(at: $0, behaved.view.values) }.ui(13, .regular, look).foregroundStyle(palette.mute)
-            }
+            if let value = block.value { RelativeValue { value.text(at: $0, behaved.view.values) }.ui(13, .regular, look).foregroundStyle(palette.mute) }
             if let button = block.button { RowButton(button: button) }
             if drawn { more }
             trailing

@@ -99,6 +99,7 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "row", about: "One row of a list", fields: &[
         Slot { name: "accessory", ty: "\"chevron\"|\"none\"", need: false, names: &[], sends: false },
         Slot { name: "badge", ty: "Label", need: false, names: &["Label"], sends: false },
+        Slot { name: "badges", ty: "Chip[]", need: false, names: &["Chip"], sends: false },
         Slot { name: "bar", ty: "Bar", need: false, names: &["Bar"], sends: false },
         Slot { name: "button", ty: "Act", need: false, names: &["Act"], sends: true },
         Slot { name: "changed", ty: "bool", need: false, names: &[], sends: false },
@@ -123,7 +124,7 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "card", about: "A card", fields: &[
         Slot { name: "avatars", ty: "string[]", need: false, names: &[], sends: false },
         Slot { name: "badge", ty: "Label", need: false, names: &["Label"], sends: false },
-        Slot { name: "badges", ty: "Label[]", need: false, names: &["Label"], sends: false },
+        Slot { name: "badges", ty: "Chip[]", need: false, names: &["Chip"], sends: false },
         Slot { name: "blocks", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "buttons", ty: "Block[]", need: false, names: &[], sends: false },
         Slot { name: "color", ty: "string", need: false, names: &[], sends: false },
@@ -561,6 +562,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "BulkAction", input: "", line: "{action: string, label: string, bad?: bool}", names: &[] },
     Part { name: "CardKind", input: "", line: "\"ask\"|\"run\"|\"secret\"|\"config\"|\"proposal\"", names: &[] },
     Part { name: "ChartKind", input: "", line: "\"bar\"|\"stacked\"|\"line\"|\"combo\"|\"donut\"", names: &[] },
+    Part { name: "Chip", input: "", line: "{text: Shown, color?: string, glyph?: string, mono?: bool, popover?: Popover, tap?: Tap, tone?: Tone}", names: &["Popover", "Shown", "Tap", "Tone"] },
     Part { name: "ChoiceDefault", input: "", line: "{until: string, value: string, label?: string}", names: &[] },
     Part { name: "ChoiceOption", input: "", line: "{label: string, value: string, acts?: Act[], confirm?: Confirm, src?: string, tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
     Part { name: "ColourField", input: "colour", line: "{type: \"colour\", name: string, divider?: bool, doc?: string, error?: string, label?: string, palette?: SeriesHue[], value?: SeriesHue, was?: string}", names: &["SeriesHue"] },

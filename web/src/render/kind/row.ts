@@ -5,7 +5,7 @@ import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, href, labelled } from "../dom.ts";
 import { menu } from "../menu.ts";
-import { badge as tagged } from "../badge.ts";
+import { chips, badge as tagged } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
 import { peeks } from "../peek.ts";
 import { avatars } from "../stack.ts";
@@ -108,6 +108,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? ""));
   if (badge) main.append(" ", tagged("b-row__badge", badge));
   if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, ...marked(sub)));
+  main.append(...chips("span", "rcp b-row__badges", "b-row__chip", b.badges, c));
   if (b.bar) {
     const x = meter("span", "rpg", b.bar, el("b"));
     x.setAttribute("style", `--v:${percent(b.bar)}`);

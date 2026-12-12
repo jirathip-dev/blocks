@@ -2,6 +2,7 @@ mod append;
 mod boxplot;
 mod catalog;
 mod check;
+mod chip;
 mod diff;
 #[path = "diff_kind/main.rs"]
 mod diff_kind;

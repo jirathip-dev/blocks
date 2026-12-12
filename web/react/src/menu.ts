@@ -1,9 +1,9 @@
-import { createElement, Fragment, type ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { createElement, Fragment, type MouseEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { type Act, actionOf, haptic, type Label, type PickOption, value } from "../../src/core/index.ts";
 import { peek, popoverId, wired } from "../../src/menu.ts";
 import { Cx, type Ctx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
-import { h } from "./h.ts";
+import { type Attrs, h } from "./h.ts";
 
 type On = { block?: string | null | undefined; said?: string; part?: string; first?: { label: string; go: () => void } | undefined; bare?: boolean };
 type P = { name: string; label: string; acts: Act[]; cls: string; on: On };
@@ -76,14 +76,14 @@ const opener = (e: HTMLButtonElement | null) => {
 };
 
 /// The badge `l` wearing `cls` as a button that opens its popover anchored beside it, each line drawn by `mark`; null for a badge with none.
-export function peeked(cls: string, l: Label, mark: (l: Label) => ReactNode[]): ReactNode {
+export function peeked(cls: string, l: Label, mark: (l: Label) => ReactNode[], attrs: Attrs = {}): ReactNode {
   const p = l.popover;
   if (!p) return null;
   const items = p.items.map((i, n) => h("span", `pvi ${i.tone ?? ""}`.trim(), { key: n }, ...mark(i)));
   return createElement(
     Fragment,
     null,
-    h("button", `${cls} pvo`, { type: "button", ref: opener, "aria-haspopup": "dialog", "aria-expanded": "false" }, ...mark(l)),
+    h("button", `${cls} pvo`, { onClick: (e: MouseEvent) => e.stopPropagation(), ...attrs, type: "button", ref: opener, "aria-haspopup": "dialog", "aria-expanded": "false" }, ...mark(l)),
     h("span", "pov as-surface", { popover: "auto", role: "dialog", "aria-label": p.title || value(l.text) }, p.title ? h("b", "pvt", null, p.title) : null, ...items),
   );
 }

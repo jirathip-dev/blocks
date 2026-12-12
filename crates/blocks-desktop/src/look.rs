@@ -311,6 +311,23 @@ impl Look {
         self.badge_pill_styled(ui, text, tone, false);
     }
 
+    pub(crate) fn chip_pill(&self, ui: &mut Ui, text: &str, fill: Color32, dark: bool, mono: bool) {
+        let night = self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark);
+        let ink = if dark == night { self.fg(ui) } else { self.bg(ui) };
+        let mut rt = egui::RichText::new(text).small().color(ink);
+        if mono {
+            rt = rt.monospace();
+        }
+        Frame::new()
+            .fill(fill)
+            .stroke(Stroke::new(1.0, fill))
+            .corner_radius(CornerRadius::same(6))
+            .inner_margin(Margin::symmetric(6, 2))
+            .show(ui, |ui| {
+                crate::bidi::label(ui, rt);
+            });
+    }
+
     pub(crate) fn badge_pill_styled(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>, mono: bool) {
         let ink = self.tone(ui, tone);
         let mut chars = text.chars();

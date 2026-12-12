@@ -1,7 +1,7 @@
 use serde_json::Value;
 
 use super::kids;
-use crate::site::write::{badge, badge_inline, fields, get, list, one, shown, ticked, toned, W};
+use crate::site::write::{badge, chips, fields, get, list, one, shown, ticked, toned, W};
 
 fn draw_fold(w: &mut W<'_>, fold: &Value) {
     w.open(
@@ -62,24 +62,18 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         .filter_map(Value::as_str)
         .filter(|s| !s.is_empty())
         .collect();
-    let badges: Vec<&Value> = list(b, "badges").iter().filter(|v| !v.is_null()).collect();
+    let badges = list(b, "badges");
     let sub = b.get("subtitle").filter(|v| !v.is_null());
     if titled || mark.is_some() || dot.is_some() || !avatars.is_empty() {
         draw_head(w, b, dot, mark, &avatars);
     }
-    if !badges.is_empty() {
-        w.open("div", "b-card__badges", &[]);
-        for l in &badges {
-            badge_inline(w, "b-card__badge", l);
-        }
-        w.close("div");
-    }
+    chips(w, "div", "b-card__badges", "b-card__badge", badges, b.get("id"));
     if let Some(s) = sub {
         let (text, tone) = toned(Some(s));
         w.el("p", format!("m b-card__subtitle {tone}").trim_end(), &text);
     }
     let blocks = list(b, "blocks");
-    let headed = titled || mark.is_some() || dot.is_some() || !avatars.is_empty() || !badges.is_empty() || sub.is_some();
+    let headed = titled || mark.is_some() || dot.is_some() || !avatars.is_empty() || badges.iter().any(Value::is_object) || sub.is_some();
     if b.get("divider") == Some(&Value::Bool(true)) && headed && !blocks.is_empty() {
         w.raw("<hr class=\"b-card__divider\">");
     }

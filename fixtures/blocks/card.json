@@ -29,6 +29,13 @@
       "text": "SC",
       "tone": "ok",
       "glyph": "✓"
+    },
+    {
+      "text": "bug",
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-label"
+      }
     }
   ],
   "avatars": [

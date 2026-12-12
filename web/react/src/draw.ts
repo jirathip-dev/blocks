@@ -1,11 +1,12 @@
-import { createElement, type ReactNode, useEffect } from "react";
+import { createElement, type MouseEvent, type ReactNode, useEffect } from "react";
 import { type Act, actionOf, type Figure, figured, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
+import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h } from "./h.ts";
 import { peeked } from "./menu.ts";
 import { hue, initial } from "../../src/core/kind/message.ts";
 import { arrival, arriving, said, stack } from "../../src/core/stack.ts";
-import type { Person } from "../../src/gen/types.ts";
+import type { Chip, Person } from "../../src/gen/types.ts";
 
 /// A kind's view props: its block and the hooks for its root.
 export type V<T> = { b: T; hooks: Attrs };
@@ -43,14 +44,35 @@ export function ticked(v: unknown, cx: Ctx): ReactNode {
 }
 
 /// A row's or card's badge: its glyph (explicit or its tone's), hidden from a screen reader, then its text; with a preview, a button that opens it anchored beside it.
-export function badge(cls: string, l: Label, cx: Ctx): ReactNode {
+export function badge(cls: string, l: Label, cx: Ctx, attrs: Attrs = {}): ReactNode {
   const marked = (m: Label) => {
     const g = m.glyph || toneGlyph.get(m.tone ?? "");
     return [g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked(m.text, cx)];
   };
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
-  return peeked(all, l, marked) ?? h("span", all, null, ...marked(l));
+  return peeked(all, l, marked, attrs) ?? h("span", all, attrs, ...marked(l));
 }
+
+const stop = (e: MouseEvent) => e.stopPropagation();
+
+function chip(cls: string, b: Chip, cx: Ctx): ReactNode {
+  const f = fill(b.color);
+  const hued = [cls, hueClass(f)].filter(Boolean).join(" ");
+  const style = f ? { "--hue": f.hue } : undefined;
+  const tap = b.tap;
+  if (!tap) return badge(hued, b, cx, { style });
+  const g = b.glyph || toneGlyph.get(b.tone ?? "");
+  const kids = [g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(b.text, cx)];
+  const all = ["tag", hued, b.tone ?? "", b.mono ? "mono" : "", "tgp"].filter(Boolean).join(" ");
+  const url = urlOf(tap);
+  if (url) return h("a", all, { ...out(url), style, onClick: stop }, ...kids);
+  const go = (e: MouseEvent) => (e.stopPropagation(), cx.tap(tap));
+  return h("button", all, { type: "button", "data-action": sends(tap), style, onClick: go }, ...kids);
+}
+
+/// A wrapping line of chips in `tag`: each a badge filled with its valid `color`, its text kept readable, and a button or link of its own when it has a `tap`.
+export const chips = (tag: "div" | "span", wrap: string, cls: string, items: Chip[] | null | undefined, cx: Ctx): ReactNode =>
+  items?.length ? h(tag, wrap, null, ...items.map((b) => chip(cls, b, cx))) : null;
 
 /// Whether the avatar under `at` arrives on this draw, counted once React commits it so a repeated render draws the same.
 export function useArrival(at: string, on: boolean): "playing" | "done" | undefined {

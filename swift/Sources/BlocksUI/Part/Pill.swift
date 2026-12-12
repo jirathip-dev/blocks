@@ -4,10 +4,24 @@ import SwiftUI
 internal struct Pill: View {
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
-    internal let badge: Blocks.Label
+    internal let badge: Blocks.Chip
+
+    internal init(badge: Blocks.Label) {
+        self.badge = Blocks.Chip(glyph: badge.glyph, mono: badge.mono, popover: badge.popover, text: badge.text, tone: badge.tone)
+    }
+
+    internal init(chip: Blocks.Chip) {
+        badge = chip
+    }
 
     internal var body: some View {
-        if let popover = badge.popover {
+        if let tap = badge.tap {
+            ActButton(source: Source(tap: tap)) { chip }
+                .buttonStyle(.plain)
+                #if os(iOS)
+                .frame(minHeight: 44).contentShape(.rect)
+                #endif
+        } else if let popover = badge.popover {
             Peek(popover: popover) { chip }
         } else {
             chip
@@ -15,7 +29,10 @@ internal struct Pill: View {
     }
 
     private var chip: some View {
-        let tint = look.palette.tone(badge.tone?.rawValue) ?? look.palette.mute
+        let palette = look.palette
+        let fill = Color.chip(badge)
+        let ink = badge.fill.map { $0.dark == palette.dark ? palette.foreground : palette.background }
+        let tint = ink ?? palette.tone(badge.tone?.rawValue) ?? palette.mute
         let glyph = badge.glyph.flatMap { $0.isEmpty ? nil : $0 }
         let label = HStack(spacing: Scale.pad) {
             if let glyph { Text(glyph).accessibilityHidden(true) }
@@ -30,7 +47,7 @@ internal struct Pill: View {
         }
         .foregroundStyle(tint)
         .padding(.horizontal, 8).padding(.vertical, 3)
-        .background(tint.opacity(0.15), in: look.pill)
+        .background(fill ?? tint.opacity(0.15), in: look.pill)
     }
 }
 
@@ -113,12 +130,12 @@ internal struct AvatarRow: View {
 }
 
 internal struct PillList: View {
-    internal let badges: [Blocks.Label]
+    internal let badges: [Blocks.Chip]
 
     internal var body: some View {
         PillRow(gap: Scale.pad) {
             ForEach(Array(badges.enumerated()), id: \.offset) { _, badge in
-                Pill(badge: badge)
+                Pill(chip: badge)
             }
         }
     }

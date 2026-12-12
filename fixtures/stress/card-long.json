@@ -23,6 +23,13 @@
       "glyph": "✓",
       "text": "SC",
       "tone": "ok"
+    },
+    {
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-label"
+      },
+      "text": "bug"
     }
   ],
   "blocks": [

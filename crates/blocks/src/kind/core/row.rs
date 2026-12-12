@@ -1,10 +1,10 @@
 use crate::kind::sample::stack;
-use crate::kind::{Accessory, Message, Role, Act, Bar, Block, Figure, Fit, Label, Round, RowStyle, RowTick, Shown, Tap, Tone, Toned};
+use crate::kind::{Accessory, Message, Role, Act, Bar, Block, Chip, Figure, Fit, Label, Round, RowStyle, RowTick, Shown, Tap, Tone, Toned};
 
 listed! { 4: Row(Row) = "row" }
 
 kind! {
-    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
     pub struct Row {
         id: Option<String>,
         key: Option<String>,
@@ -13,6 +13,7 @@ kind! {
         title: String,
         subtitle: Option<Toned>,
         badge: Option<Label>,
+        badges: Option<Vec<Chip>>,
         figure: Option<Figure>,
         value: Option<Shown>,
         accessory: Option<Accessory>,
@@ -34,9 +35,12 @@ kind! {
 }
 
 impl Fit for Row {
-    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|r| match &r.subtitle {
-        Some(Toned::Label(l)) => l.unfit_hits(),
-        _ => None,
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|r| {
+        let hits = match &r.subtitle {
+            Some(Toned::Label(l)) => l.unfit_hits(),
+            _ => None,
+        };
+        hits.or_else(|| Chip::unfit_all(r.badges.as_ref()))
     });
 }
 
@@ -45,6 +49,41 @@ pub(super) fn build() -> Row {
         .id("build")
         .subtitle(Toned::Text("green".into()))
         .value(Shown::Text("2m".into()))
+}
+
+fn backlog() -> Row {
+    let blocker = |text: &str, to: &str| Chip {
+        text: text.into(),
+        glyph: Some("⛓".into()),
+        tap: Some(Tap {
+            url: Some(format!("https://tracker.example/{to}")),
+            ..Tap::default()
+        }),
+        ..Chip::default()
+    };
+    let tagged = |text: &str, color: &str| Chip {
+        text: text.into(),
+        color: Some(color.into()),
+        tap: Some(Tap {
+            action: Some(format!("filter-{text}")),
+            ..Tap::default()
+        }),
+        ..Chip::default()
+    };
+    Row::new("Checkout fails on a saved card")
+        .id("chips")
+        .key("#52")
+        .subtitle(Toned::Text("opened 2d ago".into()))
+        .badges(vec![
+            blocker("#49", "shop/49"),
+            blocker("shop-api#12", "shop-api/12"),
+            tagged("bug", "#d73a4a"),
+            tagged("ui", "#5319e7"),
+        ])
+        .tap(Tap {
+            action: Some("open-issue".into()),
+            ..Tap::default()
+        })
 }
 
 pub(super) fn sample() -> Vec<Block> {
@@ -106,5 +145,6 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Row(Box::new(doc)),
         Block::Row(Box::new(crit)),
         Block::Row(Box::new(hit)),
+        Block::Row(Box::new(backlog())),
     ]
 }

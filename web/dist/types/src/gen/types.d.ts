@@ -212,7 +212,7 @@ export type Bye = {
 export type Card = {
     avatars?: string[] | null;
     badge?: Label | null;
-    badges?: Label[] | null;
+    badges?: Chip[] | null;
     blocks?: Block[] | null;
     buttons?: Block[] | null;
     color?: string | null;
@@ -247,6 +247,15 @@ export type Check = {
     say: string;
 };
 export type Child = Block | Lane | Round | TableRow;
+export type Chip = {
+    color?: string | null;
+    glyph?: string | null;
+    mono?: boolean | null;
+    popover?: Popover | null;
+    tap?: Tap | null;
+    text: Shown;
+    tone?: Tone | null;
+};
 export type Choice = {
     action?: string | null;
     default?: ChoiceDefault | null;
@@ -1276,6 +1285,7 @@ export type RoundLane = {
 export type Row = {
     accessory?: Accessory | null;
     badge?: Label | null;
+    badges?: Chip[] | null;
     bar?: Bar | null;
     button?: Act | null;
     changed?: boolean | null;

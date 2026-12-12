@@ -182,6 +182,38 @@ pub fn hit_runs(mut spans: Vec<(usize, usize)>, len: usize) -> Vec<(Range<usize>
     out
 }
 
+impl Chip {
+    /// The chip's `color` as RGB when it is `#rrggbb`, and whether that fill reads better under light text than dark.
+    #[must_use]
+    pub fn fill(&self) -> Option<([u8; 3], bool)> {
+        let digits = self.color.as_deref()?.strip_prefix('#').filter(|d| d.len() == 6)?;
+        let n = u32::from_str_radix(digits, 16).ok()?;
+        let [_, r, g, b] = n.to_be_bytes();
+        let linear = |c: u8| {
+            let v = f64::from(c) / 255.0;
+            if v <= 0.040_45 {
+                v / 12.92
+            } else {
+                ((v + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        let lum = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+        Some(([r, g, b], lum < 0.19))
+    }
+
+    pub(crate) fn unfit_all(chips: Option<&Vec<Chip>>) -> Option<String> {
+        chips?
+            .iter()
+            .find(|c| c.color.is_some() && c.fill().is_none())
+            .map(|c| {
+                format!(
+                    "a chip colour {:?} that is not #rrggbb",
+                    c.color.as_deref().unwrap_or_default()
+                )
+            })
+    }
+}
+
 impl Label {
     pub(crate) fn unfit_hits(&self) -> Option<String> {
         let hits = self.hits.as_ref()?;
@@ -198,6 +230,19 @@ impl Label {
                 None
             }
         })
+    }
+}
+
+wire! {
+    /// A small chip in a row's or card's wrapping line: a label whose `color` (`#rrggbb`) fills it in place of its tone, its text kept readable, and whose `tap` runs on its own, not the row's or card's.
+    pub struct Chip {
+        text: Shown,
+        tone: Option<Tone>,
+        color: Option<String>,
+        mono: Option<bool>,
+        glyph: Option<String>,
+        popover: Option<Popover>,
+        tap: Option<Tap>,
     }
 }
 

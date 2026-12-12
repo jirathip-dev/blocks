@@ -1459,6 +1459,13 @@
           "glyph": "✓",
           "text": "SC",
           "tone": "ok"
+        },
+        {
+          "color": "#d73a4a",
+          "tap": {
+            "action": "filter-label"
+          },
+          "text": "bug"
         }
       ],
       "blocks": [
@@ -6646,6 +6653,51 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/row-chips.json",
+    "screen": {
+      "badges": [
+        {
+          "glyph": "⛓",
+          "tap": {
+            "url": "https://tracker.example/shop/49"
+          },
+          "text": "#49"
+        },
+        {
+          "glyph": "⛓",
+          "tap": {
+            "url": "https://tracker.example/shop-api/12"
+          },
+          "text": "shop-api#12"
+        },
+        {
+          "color": "#d73a4a",
+          "tap": {
+            "action": "filter-bug"
+          },
+          "text": "bug"
+        },
+        {
+          "color": "#5319e7",
+          "tap": {
+            "action": "filter-ui"
+          },
+          "text": "ui"
+        }
+      ],
+      "id": "chips",
+      "key": "#52",
+      "subtitle": "opened 2d ago",
+      "tap": {
+        "action": "open-issue"
+      },
+      "title": "Checkout fails on a saved card",
+      "type": "row"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/row-hit.json",
     "screen": {
       "id": "hit",
@@ -11666,8 +11718,16 @@
       },
       {
         "at": [
+          "/blocks/40",
+          "/blocks/47"
+        ],
+        "fault": "twice",
+        "id": "chips"
+      },
+      {
+        "at": [
           "/blocks/7/blocks/1",
-          "/blocks/61"
+          "/blocks/62"
         ],
         "fault": "twice",
         "id": "hint"
@@ -11675,7 +11735,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/76"
+          "/blocks/77"
         ],
         "fault": "twice",
         "id": "say"
@@ -11684,7 +11744,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/76"
+          "/blocks/77"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -11692,7 +11752,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/88"
+          "/blocks/89"
         ],
         "fault": "twice",
         "id": "bar"
@@ -11700,7 +11760,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/90"
+          "/blocks/91"
         ],
         "fault": "twice",
         "id": "side"
@@ -11708,7 +11768,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/97"
+          "/blocks/98"
         ],
         "fault": "twice",
         "id": "lines"
@@ -11716,7 +11776,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/134"
+          "/blocks/135"
         ],
         "fault": "twice",
         "id": "bare"
@@ -14651,6 +14711,46 @@
           "value": "2m"
         },
         {
+          "badges": [
+            {
+              "glyph": "⛓",
+              "tap": {
+                "url": "https://tracker.example/shop/49"
+              },
+              "text": "#49"
+            },
+            {
+              "glyph": "⛓",
+              "tap": {
+                "url": "https://tracker.example/shop-api/12"
+              },
+              "text": "shop-api#12"
+            },
+            {
+              "color": "#d73a4a",
+              "tap": {
+                "action": "filter-bug"
+              },
+              "text": "bug"
+            },
+            {
+              "color": "#5319e7",
+              "tap": {
+                "action": "filter-ui"
+              },
+              "text": "ui"
+            }
+          ],
+          "id": "chips",
+          "key": "#52",
+          "subtitle": "opened 2d ago",
+          "tap": {
+            "action": "open-issue"
+          },
+          "title": "Checkout fails on a saved card",
+          "type": "row"
+        },
+        {
           "avatars": [
             "JK",
             "AL"
@@ -14675,6 +14775,13 @@
               "glyph": "✓",
               "text": "SC",
               "tone": "ok"
+            },
+            {
+              "color": "#d73a4a",
+              "tap": {
+                "action": "filter-label"
+              },
+              "text": "bug"
             }
           ],
           "blocks": [

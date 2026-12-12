@@ -2902,6 +2902,46 @@
       "value": "2m"
     },
     {
+      "badges": [
+        {
+          "glyph": "⛓",
+          "tap": {
+            "url": "https://tracker.example/shop/49"
+          },
+          "text": "#49"
+        },
+        {
+          "glyph": "⛓",
+          "tap": {
+            "url": "https://tracker.example/shop-api/12"
+          },
+          "text": "shop-api#12"
+        },
+        {
+          "color": "#d73a4a",
+          "tap": {
+            "action": "filter-bug"
+          },
+          "text": "bug"
+        },
+        {
+          "color": "#5319e7",
+          "tap": {
+            "action": "filter-ui"
+          },
+          "text": "ui"
+        }
+      ],
+      "id": "chips",
+      "key": "#52",
+      "subtitle": "opened 2d ago",
+      "tap": {
+        "action": "open-issue"
+      },
+      "title": "Checkout fails on a saved card",
+      "type": "row"
+    },
+    {
       "avatars": [
         "JK",
         "AL"
@@ -2926,6 +2966,13 @@
           "glyph": "✓",
           "text": "SC",
           "tone": "ok"
+        },
+        {
+          "color": "#d73a4a",
+          "tap": {
+            "action": "filter-label"
+          },
+          "text": "bug"
         }
       ],
       "blocks": [

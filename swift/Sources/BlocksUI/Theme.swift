@@ -45,9 +45,7 @@ public struct Palette: Sendable, Equatable {
 extension Palette {
     /// A pack's scheme, from its `--bg`, `--fg`, … tokens; nil when one is missing or not `#rrggbb`.
     public init?(tokens: [String: String], dark: Bool) {
-        let keys = [
-            "--bg", "--card", "--edge", "--line", "--fg", "--mute", "--l", "--link", "--g", "--a", "--r", "--p", "--c",
-        ]
+        let keys = ["--bg", "--card", "--edge", "--line", "--fg", "--mute", "--l", "--link", "--g", "--a", "--r", "--p", "--c"]
         let colors = keys.compactMap { key in tokens[key].flatMap(Color.hex) }
         guard colors.count == keys.count else { return nil }
         self.init(
@@ -62,6 +60,8 @@ extension Color {
     internal static func hex(_ value: UInt32) -> Color {
         Color(red: Double((value >> 16) & 0xff) / 255, green: Double((value >> 8) & 0xff) / 255, blue: Double(value & 0xff) / 255)
     }
+
+    internal static func chip(_ chip: Blocks.Chip) -> Color? { chip.fill.map { hex($0.rgb) } }
 
     internal static func hex(_ token: String) -> Color? {
         token.count == 7 && token.hasPrefix("#") ? UInt32(token.dropFirst(), radix: 16).map(hex) : nil

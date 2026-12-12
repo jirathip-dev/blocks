@@ -1,0 +1,40 @@
+{
+  "badges": [
+    {
+      "glyph": "⛓",
+      "tap": {
+        "url": "https://tracker.example/shop/49"
+      },
+      "text": "#49"
+    },
+    {
+      "glyph": "⛓",
+      "tap": {
+        "url": "https://tracker.example/shop-api/12"
+      },
+      "text": "shop-api#12"
+    },
+    {
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-bug"
+      },
+      "text": "bug"
+    },
+    {
+      "color": "#5319e7",
+      "tap": {
+        "action": "filter-ui"
+      },
+      "text": "ui"
+    }
+  ],
+  "id": "chips",
+  "key": "#52",
+  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "tap": {
+    "action": "open-issue"
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "row"
+}

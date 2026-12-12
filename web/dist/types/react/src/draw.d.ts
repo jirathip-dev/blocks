@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import { type Act, type Figure, type Label, type Tap } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs } from "./h.ts";
+import type { Chip } from "../../src/gen/types.ts";
 export type V<T> = {
     b: T;
     hooks: Attrs;
@@ -28,7 +29,8 @@ export declare const act: (a: Act, cls: string, cx: Ctx, url: string | undefined
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
 export declare function ticked(v: unknown, cx: Ctx): ReactNode;
-export declare function badge(cls: string, l: Label, cx: Ctx): ReactNode;
+export declare function badge(cls: string, l: Label, cx: Ctx, attrs?: Attrs): ReactNode;
+export declare const chips: (tag: "div" | "span", wrap: string, cls: string, items: Chip[] | null | undefined, cx: Ctx) => ReactNode;
 export declare function useArrival(at: string, on: boolean): "playing" | "done" | undefined;
 export declare const avatars: (f: Figure, key: string, th: boolean, cls?: string) => import("react").ReactElement<{
     className: string | undefined;

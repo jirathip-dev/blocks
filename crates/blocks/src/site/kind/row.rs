@@ -6,7 +6,7 @@ use serde_json::Value;
 mod rounds;
 
 use crate::site::menu::{menu, On};
-use crate::site::write::{badge, get, list, on, sends, shown, ticked, toned, Go, W};
+use crate::site::write::{badge, chips, get, list, on, sends, shown, ticked, toned, Go, W};
 
 pub(super) fn avatars(w: &mut W<'_>, f: &Value, cls: &str) {
     let Ok(fig) = crate::Figure::deserialize(f) else {
@@ -168,6 +168,7 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
             );
         }
     }
+    chips(w, "span", "rcp b-row__badges", "b-row__chip", list(b, "badges"), b.get("id"));
     if let Some(r) = b.get("bar").filter(|r| r.is_object()) {
         let v = format!("--v:{}", super::steps::value(r));
         super::steps::meter(w, "span", "rpg", r, &[("style", &v)]);

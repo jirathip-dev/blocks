@@ -172,7 +172,7 @@ fn each_control_names_its_block_and_its_actions_as_swiftui_does() {
         ("run", vec!["approve", "approve"]),
         ("chips", vec![]),
         ("stat", vec![]),
-        ("card", vec![]),
+        ("card", vec!["filter-label"]),
     ] {
         let v = json(&format!("blocks/{file}.json"));
         let id = v["id"].as_str().unwrap().to_owned();

@@ -1,5 +1,5 @@
-use blocks::{Card, Label};
-use egui::{vec2, Align, CornerRadius, Frame, Layout, Margin, RichText, Sense, Ui};
+use blocks::{Card, Chip, Label};
+use egui::{vec2, Align, Color32, CornerRadius, Frame, Layout, Margin, RichText, Sense, Ui, WidgetInfo};
 
 use crate::bidi;
 use crate::cx::Cx;
@@ -24,6 +24,47 @@ pub(crate) fn pill(l: &Label, ui: &mut Ui, cx: &Cx<'_>) {
         let r = ui.interact(r.rect, r.id.with("peek"), Sense::click());
         crate::menu::peek(p, &text, &r, ui, cx);
     }
+}
+
+pub(crate) fn chip(c: &Chip, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let label = Label {
+        text: c.text.clone(),
+        tone: c.tone.clone(),
+        glyph: c.glyph.clone(),
+        ..Label::default()
+    };
+    let text = label_text(&label, cx);
+    let (look, mono) = (cx.look, c.mono == Some(true));
+    let r = ui
+        .scope(|ui| match c.fill() {
+            Some(([r, g, b], dark)) => look.chip_pill(ui, &text, Color32::from_rgb(r, g, b), dark, mono),
+            None => look.badge_pill_styled(ui, &text, c.tone.as_ref(), mono),
+        })
+        .response;
+    if let Some(t) = &c.tap {
+        let sense = if cx.on { Sense::click() } else { Sense::hover() };
+        let r = ui.interact(r.rect, r.id.with("tap"), sense);
+        r.widget_info(|| WidgetInfo::labeled(egui::accesskit::Role::Button, cx.on, &text));
+        if let Some(a) = &t.action {
+            let author = format!("action:{a}");
+            ui.ctx().accesskit_node_builder(r.id, |n| n.set_author_id(author));
+        }
+        crate::act::tapped(ui, cx, t, &r);
+    } else if let Some(p) = &c.popover {
+        let r = ui.interact(r.rect, r.id.with("peek"), Sense::click());
+        crate::menu::peek(p, &text, &r, ui, cx);
+    }
+}
+
+pub(crate) fn chips(all: &[Chip], ui: &mut Ui, cx: &mut Cx<'_>) {
+    if all.is_empty() {
+        return;
+    }
+    ui.horizontal_wrapped(|ui| {
+        for c in all {
+            chip(c, ui, cx);
+        }
+    });
 }
 
 fn draw_avatars(avatars: &[&str], ui: &mut Ui, cx: &Cx<'_>) {
@@ -92,7 +133,7 @@ fn heading(b: &Card, avatars: &[&str], ui: &mut Ui, cx: &Cx<'_>) -> bool {
     true
 }
 
-pub(super) fn header(b: &Card, ui: &mut Ui, cx: &Cx<'_>) -> bool {
+pub(super) fn header(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
     let avatars: Vec<&str> = b
         .avatars
         .iter()
@@ -102,13 +143,7 @@ pub(super) fn header(b: &Card, ui: &mut Ui, cx: &Cx<'_>) -> bool {
         .collect();
     let has_head = heading(b, &avatars, ui, cx);
     let badges = b.badges.as_deref().unwrap_or_default();
-    if !badges.is_empty() {
-        ui.horizontal_wrapped(|ui| {
-            for l in badges {
-                pill(l, ui, cx);
-            }
-        });
-    }
+    chips(badges, ui, cx);
     if let Some(s) = &b.subtitle {
         ui.add_space(2.0);
         super::super::row::toned(ui, cx, s);

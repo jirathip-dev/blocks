@@ -44,7 +44,7 @@ async function measure(style, scheme) {
     const low = new Set();
     for (const e of root.querySelectorAll("a[href], button, [role=button], input:not([type=hidden]), select, summary, textarea")) {
       if (!seen(e) || (e.matches("a") && e.closest("p, li, td, .txr"))) continue;
-      const tall = Math.max(e.getBoundingClientRect().height, e.closest("label")?.getBoundingClientRect().height ?? 0);
+      const tall = Math.max(e.getBoundingClientRect().height, e.closest("label")?.getBoundingClientRect().height ?? 0, parseFloat(getComputedStyle(e, "::after").height) || 0);
       if (tall < 44) low.add(`${name(e)} ${Math.round(tall)}px`);
     }
     const body = [root, ...root.querySelectorAll(".rt:not(.across .rt)")].map((e) => [parseFloat(getComputedStyle(e).fontSize), name(e)]);

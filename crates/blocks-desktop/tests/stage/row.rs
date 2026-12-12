@@ -161,3 +161,30 @@ fn a_rows_tick_is_a_named_checkbox_whose_click_sends_its_action_with_its_values_
         assert_eq!(click_at(&ctx, &mut stage, at), []);
     }
 }
+
+#[test]
+fn a_click_on_a_rows_chip_sends_the_chips_tap_not_the_rows_and_a_click_on_its_title_still_sends_the_rows() {
+    use crate::support::run::{run, sent};
+    let mut r = run(serde_json::json!({
+        "type": "row", "id": "issue", "title": "Checkout fails", "subtitle": "opened 2d ago",
+        "tap": {"action": "open-issue"},
+        "badges": [
+            {"text": "bug", "color": "#d73a4a", "tap": {"action": "filter-bug", "values": {"label": "bug"}}},
+            {"text": "ui", "color": "#c5def5", "tap": {"action": "filter-ui"}}
+        ]
+    }));
+    let bug = serde_json::json!({"label": "bug"});
+    assert_eq!(
+        sent(&r.press("bug")),
+        [("issue".to_owned(), "filter-bug".to_owned(), bug)]
+    );
+    assert_eq!(
+        sent(&r.press("ui")),
+        [("issue".to_owned(), "filter-ui".to_owned(), serde_json::json!({}))]
+    );
+    let title = r.text("Checkout fails");
+    assert_eq!(
+        sent(&r.click(title)),
+        [("issue".to_owned(), "open-issue".to_owned(), serde_json::json!({}))]
+    );
+}

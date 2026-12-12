@@ -1,9 +1,9 @@
-use crate::kind::{Act, Block, CardKind, Fold, Label, Popover, Row, Shown, Stat, Tap, Time, Tone, Toned};
+use crate::kind::{Act, Block, CardKind, Chip, Fit, Fold, Label, Popover, Row, Shown, Stat, Tap, Time, Tone, Toned};
 
 listed! { 5: Card(Card) = "card" }
 
 kind! {
-    /// A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it, `tone: "bad"` washes its surface and border, and `divider` separates header from blocks.
+    /// A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, and `divider` separates header from blocks.
     pub struct Card {
         id: Option<String>,
         kind: Option<CardKind>,
@@ -14,7 +14,7 @@ kind! {
         subtitle: Option<Toned>,
         meta: Option<Shown>,
         badge: Option<Label>,
-        badges: Option<Vec<Label>>,
+        badges: Option<Vec<Chip>>,
         avatars: Option<Vec<String>>,
         divider: Option<bool>,
         buttons: Option<Vec<Block>>,
@@ -24,6 +24,10 @@ kind! {
         menu: Option<Vec<Act>>,
         fold: Option<Fold>,
     }
+}
+
+impl Fit for Card {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|c| Chip::unfit_all(c.badges.as_ref()));
 }
 
 fn card() -> Card {
@@ -59,29 +63,42 @@ fn card() -> Card {
             tone: Some(Tone::Warn),
             ..Label::default()
         })
-        .badges(vec![
-            Label {
-                text: "Quoted".into(),
-                tone: Some(Tone::Info),
-                ..Label::default()
-            },
-            Label {
-                text: "CR-2611-09".into(),
-                mono: Some(true),
-                ..Label::default()
-            },
-            Label {
-                text: "SC".into(),
-                tone: Some(Tone::Ok),
-                glyph: Some("✓".into()),
-                ..Label::default()
-            },
-        ])
+        .badges(card_badges())
         .avatars(vec!["JK".into(), "AL".into()])
         .blocks(vec![
             Block::Row(Box::new(timed)),
             Block::Stat(Box::new(Stat::new().id("card-up").label("up").value(ago("{}")))),
         ])
+}
+
+fn card_badges() -> Vec<Chip> {
+    vec![
+        Chip {
+            text: "Quoted".into(),
+            tone: Some(Tone::Info),
+            ..Chip::default()
+        },
+        Chip {
+            text: "CR-2611-09".into(),
+            mono: Some(true),
+            ..Chip::default()
+        },
+        Chip {
+            text: "SC".into(),
+            tone: Some(Tone::Ok),
+            glyph: Some("✓".into()),
+            ..Chip::default()
+        },
+        Chip {
+            text: "bug".into(),
+            color: Some("#d73a4a".into()),
+            tap: Some(Tap {
+                action: Some("filter-label".into()),
+                ..Tap::default()
+            }),
+            ..Chip::default()
+        },
+    ]
 }
 
 fn docs() -> Card {
@@ -95,7 +112,7 @@ fn docs() -> Card {
         .title("Siam Steel Co.")
         .subtitle("RFQ-2611-14")
         .badges(vec![
-            Label {
+            Chip {
                 text: "Docs 2/4".into(),
                 tone: Some(Tone::Warn),
                 popover: Some(Popover {
@@ -107,12 +124,12 @@ fn docs() -> Card {
                         doc("Tax invoice", false),
                     ],
                 }),
-                ..Label::default()
+                ..Chip::default()
             },
-            Label {
+            Chip {
                 text: "Quoted".into(),
                 tone: Some(Tone::Info),
-                ..Label::default()
+                ..Chip::default()
             },
         ])
 }

@@ -2,7 +2,7 @@ import { type MouseEvent, useContext, useState } from "react";
 import type { Card } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { badge as tagged, btn, ticked, type V } from "../draw.ts";
+import { badge as tagged, btn, chips, ticked, type V } from "../draw.ts";
 import { h } from "../h.ts";
 
 export function card({ b, hooks }: V<Card>) {
@@ -25,7 +25,7 @@ export function card({ b, hooks }: V<Card>) {
   const badge = b.badge ? [" ", tagged("b-card__badge", b.badge, cx)] : [];
   const meta = b.meta ? [" ", h("span", "m", null, ticked(b.meta, cx))] : [];
   const head = b.title || b.badge || b.dot || avatars.length ? h("div", "ch", null, dot, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge, ...meta, avs) : null;
-  const pills = badges.length ? h("div", "b-card__badges", null, ...badges.map((l) => tagged("b-card__badge", l, cx))) : null;
+  const pills = chips("div", "b-card__badges", "b-card__badge", badges, cx);
   const buttons = b.buttons ?? [];
   const bar = buttons.length ? h("div", "bar b-card__actions", null, ...kids(buttons)) : null;
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;

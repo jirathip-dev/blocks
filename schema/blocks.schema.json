@@ -1345,7 +1345,7 @@
     },
     "Card": {
       "additionalProperties": true,
-      "description": "A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it, `tone: \"bad\"` washes its surface and border, and `divider` separates header from blocks.",
+      "description": "A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: \"bad\"` washes its surface and border, and `divider` separates header from blocks.",
       "properties": {
         "avatars": {
           "items": {
@@ -1368,7 +1368,7 @@
         },
         "badges": {
           "items": {
-            "$ref": "#/$defs/Label"
+            "$ref": "#/$defs/Chip"
           },
           "type": [
             "array",
@@ -1682,6 +1682,66 @@
         }
       ],
       "description": "What an `insert` adds: a block, a scene's lane, a row's round or a table's row."
+    },
+    "Chip": {
+      "description": "A small chip in a row's or card's wrapping line: a label whose `color` (`#rrggbb`) fills it in place of its tone, its text kept readable, and whose `tap` runs on its own, not the row's or card's.",
+      "properties": {
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "glyph": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mono": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "popover": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Popover"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/Shown"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
     },
     "Choice": {
       "additionalProperties": true,
@@ -8494,7 +8554,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -8514,6 +8574,15 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "badges": {
+          "items": {
+            "$ref": "#/$defs/Chip"
+          },
+          "type": [
+            "array",
+            "null"
           ]
         },
         "bar": {

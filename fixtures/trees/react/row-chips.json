@@ -1,0 +1,9 @@
+{
+  "kind": "row",
+  "id": "chips",
+  "variant": null,
+  "drawn": "native",
+  "role": "button",
+  "name": "Checkout fails on a saved card",
+  "children": []
+}
