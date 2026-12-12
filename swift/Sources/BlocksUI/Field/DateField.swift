@@ -40,7 +40,7 @@ internal struct DateRow: View {
     @Binding internal var edits: [String: JSONValue]
 
     private var now: String? {
-        edits[field.name]?.string ?? (behaved.edited.contains(field.name) ? behaved.state[field.name]?.json.string : nil) ?? field.begins(today)
+        edits[field.name]?.string ?? (behaved.set.contains(field.name) ? behaved.state[field.name]?.json.string : nil) ?? field.begins(today)
     }
 
     private var range: ClosedRange<Date> {

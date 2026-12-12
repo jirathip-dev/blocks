@@ -6,9 +6,7 @@ web/react/src/kinds/card.ts: eslint(no-nested-ternary): Do not nest ternary expr
 web/react/src/kinds/chips.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/react/src/kinds/composer.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/react/src/kinds/composer.ts: unicorn(no-useless-undefined): Do not use useless `undefined`.
-web/react/src/kinds/config.ts: unicorn(no-useless-undefined): Do not use useless `undefined`.
 web/react/src/kinds/form.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
-web/react/src/kinds/form.ts: unicorn(no-useless-undefined): Do not use useless `undefined`.
 web/react/src/kinds/media.ts: eslint(no-nested-ternary): Do not nest ternary expressions.
 web/react/src/kinds/media.ts: eslint(no-unused-vars): Parameter '_' is declared but never used.
 web/react/src/kinds/message.ts: eslint(no-nested-ternary): Do not nest ternary expressions.

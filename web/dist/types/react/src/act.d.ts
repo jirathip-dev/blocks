@@ -50,8 +50,9 @@ export type Ctx = {
     locale: Locale;
     v: View;
     state: State;
-    edits: State;
-    put: (key: string, to: Lit | undefined) => void;
+    edits: Record<string, State>;
+    put: (key: string, to: Lit | undefined, form?: string) => void;
+    held: (key: string, form: string) => Lit;
     busy: ReadonlySet<string>;
     act: (a: Post) => Promise<boolean>;
     tap: (t: Tap) => void;

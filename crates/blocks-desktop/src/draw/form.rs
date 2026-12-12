@@ -6,6 +6,8 @@ use serde_json::Value;
 use crate::{act, bidi};
 use crate::cx::{Cx, Draw};
 
+mod combo;
+
 pub(super) const DRAW: Option<Draw<Form>> = Some(draw);
 
 macro_rules! each {
@@ -70,7 +72,10 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Re
     let text = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let (r, v) = match f {
         Field::Toggle(t) => toggle_row(t, held, ui, cx, on, inline),
+        Field::Picker(p) if p.searched() => combo::picker(p, held, ui, cx, on),
         Field::Picker(p) => picker_input(p, name, &text, ui, on),
+        Field::Text(t) if t.currency.is_some() => combo::money(t, t.currency.as_deref().unwrap_or_default(), held, ui, cx, on),
+        Field::Date(d) if d.range == Some(true) => combo::range(d, &text, ui, cx, on),
         Field::Secret(s) => return secret(s, ui, cx, on),
         Field::Slider(s) => slider(s, held, ui, cx, on),
         Field::Tick(t) => tick(t, held, ui, cx, on),

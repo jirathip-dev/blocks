@@ -42,7 +42,7 @@ public struct ActButton<Label: View>: View {
 internal struct Fire: DynamicProperty {
     @Environment(\.act) private var act
     @Environment(\.behaved) private var behaved
-    @Environment(\.edit) private var edit
+    @Environment(\.setState) private var setState
     @Environment(\.openURL) private var openURL
     @Environment(\.openThread) private var openThread
     @Environment(\.open) private var open
@@ -52,7 +52,7 @@ internal struct Fire: DynamicProperty {
         Haptics.play(source.haptic)
         let tap = source.tap
         let set = Behaviour.tap(tap?.set ?? [], state: behaved.state)
-        if !set.isEmpty { edit(set) }
+        if !set.isEmpty { setState(set) }
         if let link = tap?.url, linkable(link), let url = URL(string: link) {
             openURL(url)
         } else if let thread = tap?.thread {

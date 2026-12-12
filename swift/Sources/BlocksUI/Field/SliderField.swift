@@ -34,7 +34,7 @@ internal struct SliderRow: View {
     @Binding internal var edits: [String: JSONValue]
 
     private var now: Double {
-        let held = behaved.edited.contains(field.name) ? behaved.state[field.name]?.json.number : nil
+        let held = behaved.set.contains(field.name) ? behaved.state[field.name]?.json.number : nil
         return moving ?? edits[field.name]?.number ?? held ?? field.value ?? field.min
     }
 

@@ -90,7 +90,9 @@ const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", 
 
 /// A field as a `.fd` label: its name and note, then the control its type's view draws; `set` hears each committed value.
 export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string): Drawn {
-  const fc = { locale: c.locale ?? {}, store: c.store, key, set, screen: c.screen, block, file: c.file };
+  const query = x.type === "picker" ? x.query : undefined;
+  const ask = query ? (q: string) => c.act({ action: query, values: { [x.name]: q } }) : undefined;
+  const fc = { locale: c.locale ?? {}, store: c.store, key, set, ask, screen: c.screen, block, file: c.file };
   const v: FieldView = views[x.type] ?? text;
   const [cls, say] = note(v.group?.(x) ? { ...x, error: null } : x, word(fc, "was"));
   if (v.whole) {

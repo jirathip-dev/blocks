@@ -343,3 +343,71 @@ fn a_signature_reads_its_one_png_id_and_an_empty_pad_as_none() {
         shape
     );
 }
+
+#[test]
+fn a_multi_picker_reads_a_list_of_its_options_and_create_or_query_lets_new_ones_in() {
+    let crew = PickerField::new("x")
+        .options(vec!["Anong".into(), "Niran".into()])
+        .multi(true);
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": ["Niran", "Anong"]}), &crew),
+        Ok(vec!["Niran".to_string(), "Anong".to_string()])
+    );
+    let choice = Err(vec![("x".to_string(), Misfit::Choice)]);
+    assert_eq!(one::<Vec<String>, _>(json!({"x": ["Niran", "Zed"]}), &crew), choice);
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    assert_eq!(one::<Vec<String>, _>(json!({"x": "Niran"}), &crew), shape);
+    let open = crew.clone().create(true);
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": ["Zed"]}), &open),
+        Ok(vec!["Zed".to_string()])
+    );
+    let asked = PickerField::new("x").options(vec!["Anong".into()]).query("find");
+    assert_eq!(one::<String, _>(json!({"x": "Ploy"}), &asked), Ok("Ploy".into()));
+}
+
+#[test]
+fn a_picker_shortlists_the_options_holding_every_typed_word_and_offers_new_text_to_create() {
+    let crew = PickerField::new("x")
+        .options(vec!["Anong Srisuk".into(), "Niran".into(), "Ploy".into()])
+        .multi(true)
+        .create(true);
+    let picked = vec!["Ploy".to_string()];
+    assert_eq!(
+        crew.shortlist("", &picked),
+        (vec!["Anong Srisuk".into(), "Niran".into()], None)
+    );
+    assert_eq!(
+        crew.shortlist("srisuk an", &picked),
+        (vec!["Anong Srisuk".into()], Some("srisuk an".into()))
+    );
+    assert_eq!(crew.shortlist(" zed ", &picked), (vec![], Some("zed".into())));
+    assert_eq!(crew.shortlist("niran", &picked).1, None);
+    assert_eq!(crew.shortlist("PLOY", &picked).1, None);
+    assert!(crew.searched() && !PickerField::new("x").searched());
+}
+
+#[test]
+fn a_currency_field_groups_what_is_typed_and_reads_back_the_raw_number() {
+    for (typed, shown) in [
+        ("1234567.5", "1,234,567.5"),
+        ("12,50,0", "12,500"),
+        ("-9876", "-9,876"),
+        ("007", "7"),
+        ("0.25", "0.25"),
+        (".5", "0.5"),
+        ("1.2.3", "1.23"),
+        ("", ""),
+        ("abc", ""),
+    ] {
+        assert_eq!(TextField::grouped(typed), shown, "{typed}");
+    }
+    assert_eq!(TextField::ungrouped("1,234,567.5"), Some(1_234_567.5));
+    assert_eq!(TextField::ungrouped(""), None);
+    let total = TextField::new("x").currency("THB");
+    assert_eq!(one::<f64, _>(json!({"x": 12500.5}), &total), Ok(12500.5));
+    assert_eq!(
+        one::<String, _>(json!({"x": "lots"}), &total),
+        Err(vec![("x".to_string(), Misfit::Number)])
+    );
+}

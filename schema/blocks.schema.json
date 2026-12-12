@@ -7450,7 +7450,7 @@
     },
     "PickerField": {
       "additionalProperties": true,
-      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control. `clear` adds an empty choice and a ✕ that picks it, sent as `\"\"`.",
+      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control. `clear` adds an empty choice and a ✕ that picks it, sent as `\"\"`. `search` draws a box that filters the options as typed, the arrow keys and Return picking one; `multi` picks several, drawn as chips and sent as a list, `values` the ones picked at the start; `create` offers the typed text as a new option; `query` sends the typed text as that action, under the field's name, and the host answers with new `options`. `multi`, `create` and `query` draw the search box too.",
       "properties": {
         "as": {
           "anyOf": [
@@ -7472,6 +7472,12 @@
           ]
         },
         "clear": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "create": {
           "type": [
             "boolean",
             "null"
@@ -7511,6 +7517,12 @@
             "null"
           ]
         },
+        "multi": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "name": {
           "type": "string"
         },
@@ -7526,6 +7538,18 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "search": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -7547,6 +7571,15 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
           ]
         },
         "was": {
@@ -11412,7 +11445,7 @@
     },
     "TextField": {
       "additionalProperties": true,
-      "description": "A text input: one line, or with `lines` a box of several where Return adds a line.",
+      "description": "A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number.",
       "properties": {
         "checks": {
           "items": {
@@ -11420,6 +11453,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
             "null"
           ]
         },

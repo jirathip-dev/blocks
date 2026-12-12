@@ -1,5 +1,8 @@
 export const words: Record<string, [en: string, th: string]> = {
   was: ["was", "เดิม"],
+  pickFind: ["Type to search", "พิมพ์เพื่อค้นหา"],
+  pickAdd: ["Add “{q}”", "เพิ่ม “{q}”"],
+  pickDrop: ["Remove {x}", "เอา {x} ออก"],
   set: ["set ✓ · type to replace", "ตั้งไว้แล้ว ✓ · พิมพ์เพื่อแทนที่"],
   unset: ["not set", "ยังไม่ได้ตั้ง"],
   clear: ["clear", "ล้าง"],

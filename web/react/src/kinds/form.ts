@@ -13,22 +13,22 @@ const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", 
 
 type Wait = { up: number; failed: number };
 /// Where a form's fields put what they send and the files they wait on.
-export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait): void; block?: string | undefined; send?: ((name: string, v: unknown) => unknown) | undefined; solo?: boolean };
+export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait): void; form: string; block?: string | undefined; send?: ((name: string, v: unknown) => unknown) | undefined; solo?: boolean };
 
 function controlCx(x: Field, key: string, cx: Ctx, held: Held) {
   const hold = (sent: unknown, w: Wait) => {
     held.sent[x.name] = sent;
     held.wait(x.name, w);
-    cx.put(x.name, lit(x, sent));
+    cx.put(x.name, lit(x, sent), held.form);
   };
-  return { locale: cx.locale, key, value: cx.state[x.name] ?? null, put: (to: Lit) => cx.put(x.name, to), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
+  return { locale: cx.locale, key, value: cx.held(x.name, held.form), put: (to: Lit) => cx.put(x.name, to, held.form), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
 }
 
 /// A field as a `.fd` label: its name and note (`shown` over it), then the control its type's view draws.
 export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]) {
   const v = viewOf(x);
   const [cls, say] = shown ?? note(v.group?.(x) ? { ...x, error: null } : x, word(cx, "was"));
-  const said = Object.prototype.hasOwnProperty.call(cx.edits, x.name) ? cx.v.says[x.name] : undefined;
+  const said = Object.prototype.hasOwnProperty.call(cx.edits[held.form] ?? {}, x.name) ? cx.v.says[x.name] : undefined;
   const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || undefined, "aria-invalid": x.error ? "true" : undefined };
   const c = controlCx(x, key, cx, held);
   const control = v.draw(x, { ...c, note: h("span", cls, null, say) }, attrs);
@@ -38,14 +38,15 @@ export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [strin
 }
 
 /// Whether a field's view holds the submit at its value in local state.
-export const holding = (fields: Field[], cx: Ctx): boolean => fields.some((x) => viewOf(x).held?.(x, cx.state[x.name] ?? null) === true);
+export const holding = (fields: Field[], cx: Ctx, form: string): boolean => fields.some((x) => viewOf(x).held?.(x, cx.held(x.name, form)) === true);
 
 /// The values the fields send, as an action's `values` (a toggle is a bool, an upload its ids, an empty secret is left out).
-export function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx): Record<string, unknown> {
+export function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx, form: string): Record<string, unknown> {
   const v: Record<string, unknown> = {};
   for (const x of fields) {
     const own = viewOf(x).sent;
-    const got = Object.prototype.hasOwnProperty.call(sent, x.name) ? sent[x.name] : own ? own(x, cx.state[x.name] ?? null, cx.locale) : cx.state[x.name];
+    const now = cx.held(x.name, form);
+    const got = Object.prototype.hasOwnProperty.call(sent, x.name) ? sent[x.name] : own ? own(x, now, cx.locale) : now;
     if (typeof got === "string" || typeof got === "boolean" || typeof got === "number" || Array.isArray(got)) v[x.name] = got;
   }
   return v;
@@ -57,19 +58,20 @@ export function form({ b, hooks }: V<Form>) {
   const sent = useRef<Record<string, unknown>>({});
   const [waits, setWaits] = useState<Record<string, Wait>>({});
   const live = s || b.autosave ? undefined : b.action;
-  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, cx));
+  const form = b.id ?? "";
+  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, cx, form));
   const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
-  const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
+  const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), form, block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
   const [cls, grid] = cols(b);
   const wide = `${cls}${b.inline ? " inline" : ""}`;
   if (!s) return h("div", `form as-surface${wide}`, { ...hooks, ...heard, "data-id": b.id ?? "", style: grid }, ...rows, saved);
   const send = () => {
-    const v = values(b.fields, sent.current, cx);
-    if (holding(b.fields, cx)) return;
+    const v = values(b.fields, sent.current, cx, form);
+    if (holding(b.fields, cx, form)) return;
     if (Object.values(v).every((x) => !String(x || "").trim())) return;
-    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined)));
+    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
   };
   const enter = (e: KeyboardEvent) => {
     if (e.key !== "Enter" || !(e.target instanceof HTMLInputElement) || e.target.type === "checkbox") return;
@@ -87,7 +89,7 @@ function waiting(b: Form, cx: Ctx, waits: Record<string, Wait>): [boolean, React
   const all = Object.values(waits), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
   const line = bad ? word(cx, "stuck") : up ? fill(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return [up > 0 || bad || holding(b.fields, cx), wait];
+  return [up > 0 || bad || holding(b.fields, cx, b.id ?? ""), wait];
 }
 
 /// The class and style that draw a form's `columns` fields to a line, or none.

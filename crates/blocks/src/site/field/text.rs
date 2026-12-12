@@ -4,6 +4,15 @@ use crate::behave;
 use crate::site::write::{get, shown, W};
 
 pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
+    if let Some(code) = get(x, "currency") {
+        let mut attrs = attrs.to_vec();
+        attrs.push(("inputmode", "decimal"));
+        w.open("span", "cur", &[]);
+        w.el("span", "cuc", code);
+        super::plain::view(w, x, &attrs);
+        w.close("span");
+        return;
+    }
     let Some(lines) = x.get("lines").and_then(Value::as_u64) else {
         return super::plain::view(w, x, attrs);
     };

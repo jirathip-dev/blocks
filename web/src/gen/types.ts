@@ -314,7 +314,7 @@ export type PickOption = { label: string; value: string };
 
 export type Picked = string | string[];
 
-export type PickerField = { as?: PickerLook | null; checks?: Check[] | null; clear?: boolean | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; options?: string[] | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type PickerField = { as?: PickerLook | null; checks?: Check[] | null; clear?: boolean | null; create?: boolean | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; multi?: boolean | null; name: string; open?: boolean | null; options?: string[] | null; query?: string | null; search?: boolean | null; show?: Expr | null; value?: FieldValue | null; values?: string[] | null; was?: string | null };
 
 export type PickerLook = "dropdown" | "segmented";
 
@@ -484,7 +484,7 @@ export type Terminal = { cols: number; cursor: TermCursor; earlier?: Page | null
 
 export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; parts?: Part[] | null; show?: Expr | null; size?: number | null; streaming?: boolean | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
 
-export type TextField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type TextField = { checks?: Check[] | null; currency?: string | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
 
 export type TextStyle = "body" | "footnote";
 

@@ -1,11 +1,11 @@
 import Blocks
 
-/// How a row edits its field: a tap flips it, an alert types it, a box of several lines types it in place, a dialog picks one of its options, a thumb slides it, it searches, it is ticked and typed in place, it picks a day, it lists files, it scans pages, or it is signed on a pad.
+/// How a row edits its field: a tap flips it, an alert types it, a box of several lines types it in place, an amount is typed grouped in place, a dialog picks one of its options, a search box picks one or several, a thumb slides it, it searches, it is ticked and typed in place, it picks a day, it lists files, it scans pages, or it is signed on a pad.
 internal enum FieldEdit {
     case flip
     case type(secure: Bool, hint: String?, number: Bool)
-    case lines(TextField)
-    case pick([String])
+    case lines(TextField), money(TextField)
+    case pick([String]), choose(PickerField)
     case slide(SliderField)
     case search(SearchField)
     case tick(TickField)

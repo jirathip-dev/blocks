@@ -213,7 +213,7 @@ public struct Behaviour: Equatable, Sendable {
 
     private static func held(_ f: JSONValue) -> JSONValue? {
         if f.type == "tick" { return f["on"]?.bool == true ? f["value"] ?? .string("") : .bool(false) }
-        return f["value"] ?? f["files"] ?? f["file"].flatMap { if case .object = $0 { .array([$0]) } else { nil } } ?? (f.type == "slider" ? f["min"] : nil)
+        return f["value"] ?? f["values"] ?? f["files"] ?? f["file"].flatMap { if case .object = $0 { .array([$0]) } else { nil } } ?? (f.type == "slider" ? f["min"] : nil)
     }
 
     private static func holds(_ v: JSONValue?, _ state: BlockState) -> Bool? {

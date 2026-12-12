@@ -6670,6 +6670,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "create": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "divider": {
         "type": [
           "boolean",
@@ -6704,6 +6710,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "multi": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       },
@@ -6719,6 +6731,18 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6740,6 +6764,15 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "values": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "was": {
@@ -9734,6 +9767,12 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
           "null"
         ]
       },

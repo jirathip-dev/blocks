@@ -19,7 +19,7 @@ internal struct TickRow: View {
     @Binding internal var edits: [String: JSONValue]
 
     private var now: JSONValue? {
-        edits[field.name] ?? (behaved.edited.contains(field.name) ? behaved.state[field.name]?.json : nil) ?? field.start
+        edits[field.name] ?? (behaved.set.contains(field.name) ? behaved.state[field.name]?.json : nil) ?? field.start
     }
 
     private var note: (text: String, tint: Color)? {

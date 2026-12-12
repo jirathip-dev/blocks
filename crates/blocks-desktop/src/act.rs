@@ -20,7 +20,7 @@ pub enum Event {
 pub(crate) enum Did {
     Event(Event),
     Set(Vec<Set>),
-    Pick(String, Value),
+    Pick(Option<String>, String, Value),
 }
 
 pub(crate) fn press(ui: &mut Ui, cx: &mut Cx<'_>, action: Option<&str>, b: Button<'_>) -> bool {
@@ -217,7 +217,8 @@ pub(crate) fn tap(ui: &Ui, cx: &mut Cx<'_>, t: &Tap) {
 }
 
 pub(crate) fn pick(cx: &mut Cx<'_>, name: &str, value: impl Into<Value>) {
-    cx.rec.did(Did::Pick(name.into(), value.into()));
+    let scope = cx.me.map(String::from);
+    cx.rec.did(Did::Pick(scope, name.into(), value.into()));
 }
 
 #[cfg(test)]

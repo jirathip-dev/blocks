@@ -33,16 +33,24 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
     let segmented = PickerField::sample().look(PickerLook::Segmented);
     let lines = TextField::sample_lines();
     let range = DateField::sample_range();
-    for f in Field::samples()
-        .into_iter()
-        .chain([check.into(), segmented.into(), lines.into(), range.into()])
-    {
+    let multi = PickerField::sample_multi();
+    let currency = TextField::sample_currency();
+    for f in Field::samples().into_iter().chain([
+        check.into(),
+        segmented.into(),
+        lines.into(),
+        range.into(),
+        multi.into(),
+        currency.into(),
+    ]) {
         let filled = serde_json::to_value(&f)?;
         let text = |k| filled.get(k).and_then(Value::as_str);
         let kind = text("type").unwrap_or_default();
         let look = text("as")
             .or(filled.get("lines").map(|_| "lines"))
-            .or(filled.get("range").map(|_| "range"));
+            .or(filled.get("range").map(|_| "range"))
+            .or(filled.get("multi").map(|_| "multi"))
+            .or(filled.get("currency").map(|_| "currency"));
         let kind = look.map_or_else(|| kind.to_string(), |a| format!("{kind}-{a}"));
         let screen = Built::of(&screen(&kind, &filled)?);
         let start = crate::behave::start(&screen);
@@ -72,7 +80,10 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
             "text-lines" => &["lines", "max"],
             _ => &[],
         };
-        o.retain(|k, _| ["type", "name", "label", "options", "as"].contains(&k.as_str()) || need.contains(&k.as_str()));
+        o.retain(|k, _| {
+            ["type", "name", "label", "options", "as", "multi", "create", "currency"].contains(&k.as_str())
+                || need.contains(&k.as_str())
+        });
         o.insert("name".into(), format!("{name}-empty").into());
     }
     let mut fields = vec![empty.clone(), filled.clone()];

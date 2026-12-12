@@ -1,3 +1,4 @@
+import { caret, grouped, kept, ungrouped } from "../../core/field/currency.ts";
 import type { Field, TextField } from "../../gen/types.ts";
 import { draft } from "../ctx.ts";
 import { el, h } from "../dom.ts";
@@ -28,4 +29,27 @@ function box(x: TextField, c: FieldCtx, lines: number): FieldOut {
   return { el: h("span", "ml", t, ...(n ? [n] : [])), sent: () => t.value };
 }
 
-export const text: FieldView<Extract<Field, { type: "text" }>> = { draw: (x, c) => (x.lines == null ? input(x, c, false, x.placeholder ?? "") : box(x, c, x.lines)) };
+function money(x: TextField, c: FieldCtx, code: string): FieldOut {
+  const { el: t } = input(x, c, false, x.placeholder ?? "");
+  t.inputMode = "decimal";
+  t.name = x.name;
+  t.value = grouped(t.value);
+  t.dataset["was"] = grouped(t.dataset["was"] ?? "");
+  t.addEventListener("input", () => {
+    const count = kept(t.value, t.selectionStart ?? t.value.length);
+    t.value = grouped(t.value);
+    const at = caret(t.value, count);
+    t.setSelectionRange(at, at);
+    c.store.put(c.key + x.name, t.value || null);
+  });
+  if (c.set) t.onchange = () => c.set?.(ungrouped(t.value));
+  const sent = () => ungrouped(t.value) ?? undefined;
+  return { el: h("span", "cur", h("span", "cuc", code), t), sent };
+}
+
+export const text: FieldView<Extract<Field, { type: "text" }>> = {
+  draw: (x, c) => {
+    if (x.currency) return money(x, c, x.currency);
+    return x.lines == null ? input(x, c, false, x.placeholder ?? "") : box(x, c, x.lines);
+  },
+};

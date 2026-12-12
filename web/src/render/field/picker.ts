@@ -1,11 +1,13 @@
-import { choices, segments } from "../../core/field/picker.ts";
+import { choices, searched, segments } from "../../core/field/picker.ts";
 import type { Field } from "../../gen/types.ts";
 import { el, h } from "../dom.ts";
+import { combo } from "./_combo.ts";
 import { type FieldView, word } from "./_view.ts";
 
 export const picker: FieldView<Extract<Field, { type: "picker" }>> = {
-  group: (x) => segments(x) != null,
+  group: (x) => segments(x) != null || searched(x),
   draw(x, c) {
+    if (searched(x)) return combo(x, c);
     const segs = segments(x);
     if (segs) {
       const track = h("span", "sgt");

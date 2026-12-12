@@ -1,0 +1,132 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "create": true,
+          "label": "Crew",
+          "multi": true,
+          "name": "crew-empty",
+          "options": [
+            "Anong",
+            "Niran",
+            "Somchai",
+            "Ploy",
+            "Kittisak"
+          ],
+          "type": "picker"
+        },
+        {
+          "create": true,
+          "label": "Crew",
+          "multi": true,
+          "name": "crew",
+          "options": [
+            "Anong",
+            "Niran",
+            "Somchai",
+            "Ploy",
+            "Kittisak"
+          ],
+          "type": "picker",
+          "values": [
+            "Anong",
+            "Ploy"
+          ]
+        },
+        {
+          "create": true,
+          "error": "Check this one",
+          "label": "Crew",
+          "multi": true,
+          "name": "crew-error",
+          "options": [
+            "Anong",
+            "Niran",
+            "Somchai",
+            "Ploy",
+            "Kittisak"
+          ],
+          "type": "picker",
+          "values": [
+            "Anong",
+            "Ploy"
+          ]
+        },
+        {
+          "create": true,
+          "label": "Crew",
+          "multi": true,
+          "name": "crew-was",
+          "options": [
+            "Anong",
+            "Niran",
+            "Somchai",
+            "Ploy",
+            "Kittisak"
+          ],
+          "type": "picker",
+          "values": [
+            "Anong",
+            "Ploy"
+          ],
+          "was": "the old value"
+        },
+        {
+          "create": true,
+          "doc": "A line that says what it is for",
+          "label": "Crew",
+          "multi": true,
+          "name": "crew-doc",
+          "options": [
+            "Anong",
+            "Niran",
+            "Somchai",
+            "Ploy",
+            "Kittisak"
+          ],
+          "type": "picker",
+          "values": [
+            "Anong",
+            "Ploy"
+          ]
+        },
+        {
+          "create": true,
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "multi": true,
+          "name": "crew-label",
+          "options": [
+            "Anong",
+            "Niran",
+            "Somchai",
+            "Ploy",
+            "Kittisak"
+          ],
+          "type": "picker",
+          "values": [
+            "Anong",
+            "Ploy"
+          ]
+        }
+      ],
+      "id": "picker-multi",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-picker-multi",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

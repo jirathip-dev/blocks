@@ -20,7 +20,7 @@ internal struct ColourRow: View {
     @Binding internal var edits: [String: JSONValue]
 
     private var now: String? {
-        edits[field.name]?.string ?? (behaved.edited.contains(field.name) ? behaved.state[field.name]?.json.string : nil) ?? field.value?.rawValue
+        edits[field.name]?.string ?? (behaved.set.contains(field.name) ? behaved.state[field.name]?.json.string : nil) ?? field.value?.rawValue
     }
 
     internal var body: some View {

@@ -13,3 +13,16 @@ export const segments = (x: PickerField): string[] | null => {
   const all = once([...(x.options ?? []), x.value]);
   return all.length <= SEGMENTS ? all : null;
 };
+
+/// Whether a picker draws its search box: `search`, `multi`, `create` or `query`.
+export const searched = (x: PickerField): boolean => !!(x.search || x.multi || x.create || x.query);
+
+/// What a picker's search box lists for `q`, as the crate's `PickerField::shortlist`: the options holding every typed word, the `picked` ones left out of a multi picker, then with `create` the trimmed text when no option is it.
+export function shortlist(x: PickerField, q: string, picked: string[]): { hits: string[]; add: string | null } {
+  const all = choices(x);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const typed = q.trim();
+  const known = [...all, ...picked].some((o) => o.toLowerCase() === typed.toLowerCase());
+  const hits = all.filter((o) => words.every((w) => o.toLowerCase().includes(w)) && !(x.multi && picked.includes(o)));
+  return { hits, add: x.create && typed && !known ? typed : null };
+}

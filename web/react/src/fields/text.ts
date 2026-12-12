@@ -1,5 +1,5 @@
 import { createElement, useLayoutEffect, useRef } from "react";
-import type { Field, TextField } from "../../../src/core/index.ts";
+import { caret, type Field, grouped, kept, type TextField, ungrouped } from "../../../src/core/index.ts";
 import { h } from "../h.ts";
 import { input } from "./_input.ts";
 import type { FieldCx, FieldView } from "./_view.ts";
@@ -24,4 +24,29 @@ function Box({ x, c, attrs, lines }: { x: TextField; c: FieldCx; attrs: Record<s
   );
 }
 
-export const text: FieldView<Extract<Field, { type: "text" }>> = { draw: (x, c, attrs) => (x.lines == null ? input(x, c, attrs, false, x.placeholder ?? "") : createElement(Box, { x, c, attrs, lines: x.lines })) };
+function Money({ x, c, attrs, code }: { x: TextField; c: FieldCx; attrs: Record<string, unknown>; code: string }) {
+  const t = useRef<HTMLInputElement | null>(null);
+  const at = useRef<number | null>(null);
+  const value = grouped(c.value == null ? "" : String(c.value));
+  useLayoutEffect(() => {
+    if (at.current != null) t.current?.setSelectionRange(at.current, at.current);
+    at.current = null;
+  }, [value]);
+  const typed = (e: { target: HTMLInputElement }) => {
+    const i = e.target;
+    const shown = grouped(i.value);
+    at.current = caret(shown, kept(i.value, i.selectionStart ?? i.value.length));
+    c.put(shown);
+  };
+  const { "aria-invalid": bad, ...own } = attrs;
+  const box = { ...own, ref: t, type: "text", inputMode: "decimal", value, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed };
+  return h("span", "cur", { "aria-invalid": bad }, h("span", "cuc", null, code), h("input", "", box));
+}
+
+export const text: FieldView<Extract<Field, { type: "text" }>> = {
+  draw: (x, c, attrs) => {
+    if (x.currency) return createElement(Money, { x, c, attrs, code: x.currency });
+    return x.lines == null ? input(x, c, attrs, false, x.placeholder ?? "") : createElement(Box, { x, c, attrs, lines: x.lines });
+  },
+  sent: (x, v) => (x.currency ? (ungrouped(v == null ? "" : String(v)) ?? undefined) : v),
+};

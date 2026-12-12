@@ -1,6 +1,6 @@
 use std::rc::Rc;
 
-use blocks::behave::{lit, start, view};
+use blocks::behave::{forms, lit, start, view};
 use blocks::expr::{eval, Lit, State};
 use blocks::tree::{expect, Node};
 use blocks::{AppBlock, Block, Built};
@@ -9,7 +9,7 @@ use serde_json::Value;
 
 use crate::act::{Did, Event};
 use crate::art::{Art, Plain};
-use crate::cx::{ids, Arrivals, Cx, Ground, Local};
+use crate::cx::{ids, Arrivals, Cx, Ground, Local, Scoped};
 use crate::draw::kinds;
 use crate::drawn::{Drawn, Rec};
 use crate::island::{Clash, Extensions, Island, Live, Out, Styled};
@@ -112,13 +112,14 @@ struct Held {
 pub struct Stage {
     held: Option<Held>,
     state: State,
+    scoped: Scoped,
     drawn: Option<Drawn>,
     islands: Live,
     loading: usize,
     arrivals: Arrivals,
 }
 
-fn local(built: &Built, state: &State) -> Local {
+fn local(built: &Built, state: &State, scoped: &Scoped) -> Local {
     let v = view(built, state);
     let mut values: std::collections::BTreeMap<_, _> = state
         .iter()
@@ -137,6 +138,7 @@ fn local(built: &Built, state: &State) -> Local {
         off: v.disabled,
         acts: v.acts,
         held,
+        forms: scoped.over(forms(built)),
         hidden: v.hidden,
         says: v.says,
     }
@@ -155,7 +157,7 @@ impl Stage {
             self.state.entry(k).or_insert(v);
         }
         let plan = expect(&built, &kinds(), &self.state);
-        let local = local(&built, &self.state);
+        let local = local(&built, &self.state, &self.scoped);
         if !self.islands.is_empty() {
             let mut kept = std::collections::BTreeSet::new();
             ids(&plan, &mut kept);
@@ -200,6 +202,7 @@ impl Stage {
         let mut out = vec![];
         let mut changed = false;
         for d in did {
+            changed |= !matches!(d, Did::Event(_));
             match d {
                 Did::Event(Event::Act(mut a)) => {
                     a.screen.clone_from(&screen);
@@ -212,19 +215,19 @@ impl Stage {
                 Did::Set(sets) => {
                     for s in sets {
                         let to = eval(&s.to, &self.state);
+                        self.scoped.set(&s.key, serde_json::to_value(&to).ok());
                         self.state.insert(s.key, to);
                     }
-                    changed = true;
                 }
-                Did::Pick(name, value) => {
-                    self.state.insert(name, lit(&Value::Null, &value));
-                    changed = true;
+                Did::Pick(scope, name, value) => {
+                    self.state.insert(name.clone(), lit(&Value::Null, &value));
+                    self.scoped.pick(scope, name, value);
                 }
             }
         }
         if let Some(h) = self.held.as_mut().filter(|_| changed) {
             h.plan = expect(&h.built, &kinds(), &self.state);
-            h.local = local(&h.built, &self.state);
+            h.local = local(&h.built, &self.state, &self.scoped);
             ui.ctx().request_repaint();
         }
         out

@@ -92,3 +92,195 @@ fn set_merges_new_field_defaults_without_clobbering_existing_edits() {
     assert_eq!(stage.state()["who"], edited);
     assert_eq!(stage.state()["enabled"], blocks::expr::Lit::Bool(true));
 }
+
+#[test]
+fn two_forms_sharing_a_field_name_keep_their_own_edits() {
+    let form = |id: &str, notes: &str| {
+        serde_json::json!({"type": "form", "id": id, "submit": {"action": "save", "label": "Save"}, "fields": [
+            {"type": "text", "name": "notes", "label": "Notes", "value": notes}
+        ]})
+    };
+    let mut d =
+        Drive::block(serde_json::json!({"type": "screen", "id": "s", "blocks": [form("a", "one"), form("b", "two")]}));
+    let notes = |seen: Vec<String>| {
+        let mut shown: Vec<String> = seen
+            .into_iter()
+            .filter(|v| v.starts_with("one") || v.starts_with("two"))
+            .collect();
+        shown.sort_unstable();
+        shown.dedup();
+        shown
+    };
+    assert_eq!(notes(d.run(vec![])), ["one", "two"]);
+    d.click("notes", true);
+    let shown = notes(d.typed("!"));
+    assert!(shown == ["one!", "two"] || shown == ["one", "two!"], "{shown:?}");
+}
+
+struct Drive {
+    ctx: egui::Context,
+    stage: Stage,
+    sent: Vec<blocks::Action>,
+}
+
+impl Drive {
+    fn new(fields: &serde_json::Value) -> Self {
+        Self::block(
+            serde_json::json!({"type": "form", "id": "f", "submit": {"action": "save", "label": "Save"}, "fields": fields}),
+        )
+    }
+
+    fn block(block: serde_json::Value) -> Self {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut stage = Stage::default();
+        stage.set(Some(&serde_json::from_value(block).unwrap()));
+        let mut d = Self {
+            ctx,
+            stage,
+            sent: vec![],
+        };
+        d.run(vec![]);
+        d
+    }
+
+    fn run(&mut self, events: Vec<egui::Event>) -> Vec<String> {
+        let input = egui::RawInput {
+            events,
+            ..Default::default()
+        };
+        let stage = &mut self.stage;
+        let mut got = vec![];
+        let mut out = self.ctx.run_ui(input, |ui| got = stage.show(ui, &Kit::default(), 0.0));
+        out.textures_delta.clear();
+        for e in got {
+            if let blocks_desktop::Event::Act(a) = e {
+                self.sent.push(a);
+            }
+        }
+        let update = out.platform_output.accesskit_update.unwrap();
+        let mut seen = labels(&update);
+        seen.extend(update.nodes.iter().filter_map(|(_, n)| n.label().map(String::from)));
+        seen
+    }
+
+    fn click(&mut self, key: &str, field: bool) {
+        let hits = &self.stage.drawn().unwrap().hits;
+        let hit = hits
+            .get(key)
+            .unwrap_or_else(|| panic!("{key} {:?}", hits.keys().collect::<Vec<_>>()));
+        assert!(
+            if field { hit.field.is_some() } else { hit.tap.is_some() },
+            "{key} {hits:?}"
+        );
+        let [x, y, w, h] = if field { hit.field.unwrap() } else { hit.tap.unwrap() };
+        let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(a + b / 2.0);
+        let pos = egui::pos2(mid(x, w), mid(y, h));
+        let press = |pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        self.run(vec![egui::Event::PointerMoved(pos), press(true)]);
+        self.run(vec![press(false)]);
+        self.run(vec![]);
+    }
+
+    fn typed(&mut self, text: &str) -> Vec<String> {
+        self.run(vec![egui::Event::Text(text.into())]);
+        self.run(vec![])
+    }
+
+    fn key(&mut self, key: egui::Key) -> Vec<String> {
+        let at = |pressed| egui::Event::Key {
+            key,
+            physical_key: None,
+            pressed,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+        };
+        self.run(vec![at(true), at(false)]);
+        self.run(vec![])
+    }
+
+    fn save(&mut self) -> serde_json::Value {
+        self.click("f", false);
+        let a = self.sent.iter().rev().find(|a| a.action == "save").unwrap();
+        serde_json::Value::Object(a.values.clone())
+    }
+}
+
+#[test]
+fn a_multi_picker_filters_as_typed_picks_by_key_creates_and_sends_the_list() {
+    let mut d = Drive::new(
+        &serde_json::json!([{"type": "picker", "name": "crew", "label": "Crew", "multi": true, "create": true,
+        "options": ["Anong", "Niran", "Somchai", "Ploy"], "values": ["Anong"]}]),
+    );
+    d.click("crew", true);
+    let seen = d.typed("Ni");
+    assert!(
+        seen.iter().any(|v| v == "Niran") && seen.iter().all(|v| v != "Somchai"),
+        "{seen:?}"
+    );
+    assert!(seen.iter().any(|v| v == "Remove Anong"), "{seen:?}");
+    d.key(egui::Key::Enter);
+    d.typed("o");
+    d.key(egui::Key::ArrowDown);
+    d.key(egui::Key::Enter);
+    let seen = d.typed("Zed");
+    assert!(seen.iter().any(|v| v == "Add “Zed”"), "{seen:?}");
+    d.key(egui::Key::Enter);
+    assert_eq!(d.save(), serde_json::json!({"crew": ["Anong", "Niran", "Ploy", "Zed"]}));
+}
+
+#[test]
+fn a_searchable_picker_picks_the_row_the_arrow_keys_reach() {
+    let mut d = Drive::new(
+        &serde_json::json!([{"type": "picker", "name": "site", "label": "Site", "search": true,
+        "options": ["Bangkok", "Chiang Mai", "Phuket"]}]),
+    );
+    d.click("site", true);
+    d.key(egui::Key::ArrowDown);
+    d.key(egui::Key::ArrowDown);
+    d.key(egui::Key::ArrowUp);
+    d.key(egui::Key::Enter);
+    assert_eq!(d.save(), serde_json::json!({"site": "Chiang Mai"}));
+}
+
+#[test]
+fn a_picker_query_sends_the_typed_text_as_its_action() {
+    let mut d = Drive::new(
+        &serde_json::json!([{"type": "picker", "name": "who", "label": "Who", "query": "find-people", "options": []}]),
+    );
+    d.click("who", true);
+    d.typed("an");
+    let q = d.sent.iter().find(|a| a.action == "find-people").unwrap();
+    assert_eq!(
+        serde_json::Value::Object(q.values.clone()),
+        serde_json::json!({"who": "an"})
+    );
+}
+
+#[test]
+fn a_currency_field_groups_while_typing_and_sends_the_raw_number() {
+    let mut d =
+        Drive::new(&serde_json::json!([{"type": "text", "name": "total", "label": "Total", "currency": "THB"}]));
+    d.click("total", true);
+    let mut seen = vec![];
+    for c in ["1", "2", "5", "0", "0", ".", "5"] {
+        seen = d.typed(c);
+    }
+    assert!(seen.iter().any(|v| v == "12,500.5"), "{seen:?}");
+    assert_eq!(d.save(), serde_json::json!({"total": 12500.5}));
+}
+
+#[test]
+fn a_date_range_sends_its_first_and_last_day_as_an_interval() {
+    let mut d = Drive::new(&serde_json::json!([{"type": "date", "name": "off", "label": "Days off", "range": true}]));
+    d.click("off", true);
+    d.typed("2026-12-24");
+    d.click("off:to", true);
+    d.typed("2026-12-26");
+    assert_eq!(d.save(), serde_json::json!({"off": "2026-12-24/2026-12-26"}));
+}

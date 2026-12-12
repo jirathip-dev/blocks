@@ -1,0 +1,69 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "currency": "THB",
+          "label": "Total",
+          "name": "total-empty",
+          "type": "text"
+        },
+        {
+          "currency": "THB",
+          "label": "Total",
+          "name": "total",
+          "type": "text",
+          "value": 12500
+        },
+        {
+          "currency": "THB",
+          "error": "Check this one",
+          "label": "Total",
+          "name": "total-error",
+          "type": "text",
+          "value": 12500
+        },
+        {
+          "currency": "THB",
+          "label": "Total",
+          "name": "total-was",
+          "type": "text",
+          "value": 12500,
+          "was": "the old value"
+        },
+        {
+          "currency": "THB",
+          "doc": "A line that says what it is for",
+          "label": "Total",
+          "name": "total-doc",
+          "type": "text",
+          "value": 12500
+        },
+        {
+          "currency": "THB",
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "name": "total-label",
+          "type": "text",
+          "value": 12500
+        }
+      ],
+      "id": "text-currency",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-text-currency",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

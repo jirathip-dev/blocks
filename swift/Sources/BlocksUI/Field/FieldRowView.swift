@@ -13,7 +13,7 @@ internal struct FieldRow: View {
 
     private var name: String { field.name }
     private var value: JSONValue? {
-        edits[name] ?? (behaved.edited.contains(name) ? behaved.state[name]?.json : nil) ?? field.start
+        edits[name] ?? (behaved.set.contains(name) ? behaved.state[name]?.json : nil) ?? field.start
     }
 
     private var options: [String]? {
@@ -30,6 +30,8 @@ internal struct FieldRow: View {
         #endif
         case .search(let f): SearchRow(field: f, edits: $edits)
         case .lines(let f): LinesRow(field: f, edits: $edits)
+        case .money(let f): MoneyRow(field: f, edits: $edits)
+        case .choose(let f): ChooseRow(field: f, edits: $edits)
         case .tick(let f): TickRow(field: f, edits: $edits)
         case .date(let f): DateRow(field: f, edits: $edits)
         default:

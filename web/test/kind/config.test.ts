@@ -40,6 +40,10 @@ test("each fixtures/fields form draws every field with its type's view, its word
         deepStrictEqual([part(r[i], "fu").dataset.field, ctl(r[i])], [x.name, null], `${f} ${x.name}: no file input: the scanner or the pad makes the file`);
         continue;
       }
+      if (x.type === "picker" && x.multi) {
+        deepStrictEqual([part(r[i], "cb").dataset.field, ctl(r[i]).getAttribute("role"), ctl(r[i]).getAttribute("aria-label")], [x.name, "combobox", x.label], `${f} ${x.name}: the search box picks; its picks send under the field's name`);
+        continue;
+      }
       const name = x.type === "upload" ? part(r[i], "fu").dataset.field : ctl(r[i]).name;
       deepStrictEqual([name, ctl(r[i]).type, ctl(r[i]).getAttribute("role")], [x.name, ...want[x.as ?? (x.lines ? "lines" : x.type)]], `${f} ${x.name}`);
     }

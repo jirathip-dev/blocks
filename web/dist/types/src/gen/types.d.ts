@@ -1113,16 +1113,21 @@ export type PickerField = {
     as?: PickerLook | null;
     checks?: Check[] | null;
     clear?: boolean | null;
+    create?: boolean | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
     error?: string | null;
     label?: string | null;
+    multi?: boolean | null;
     name: string;
     open?: boolean | null;
     options?: string[] | null;
+    query?: string | null;
+    search?: boolean | null;
     show?: Expr | null;
     value?: FieldValue | null;
+    values?: string[] | null;
     was?: string | null;
 };
 export type PickerLook = "dropdown" | "segmented";
@@ -1731,6 +1736,7 @@ export type Text = {
 };
 export type TextField = {
     checks?: Check[] | null;
+    currency?: string | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;

@@ -2972,32 +2972,42 @@ public struct PickerField: Codable, Equatable, Sendable {
     public var `as`: PickerLook?
     public var checks: [Check]?
     public var clear: Bool?
+    public var create: Bool?
     public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
     public var label: String?
+    public var multi: Bool?
     public var name: String
     public var open: Bool?
     public var options: [String]?
+    public var query: String?
+    public var search: Bool?
     public var show: Expr?
     public var value: FieldValue?
+    public var values: [String]?
     public var was: String?
 
-    public init(`as`: PickerLook? = nil, checks: [Check]? = nil, clear: Bool? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, options: [String]? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(`as`: PickerLook? = nil, checks: [Check]? = nil, clear: Bool? = nil, create: Bool? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, multi: Bool? = nil, name: String, open: Bool? = nil, options: [String]? = nil, query: String? = nil, search: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, values: [String]? = nil, was: String? = nil) {
         self.`as` = `as`
         self.checks = checks
         self.clear = clear
+        self.create = create
         self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
         self.label = label
+        self.multi = multi
         self.name = name
         self.open = open
         self.options = options
+        self.query = query
+        self.search = search
         self.show = show
         self.value = value
+        self.values = values
         self.was = was
     }
 }
@@ -4548,6 +4558,7 @@ public struct Text: Codable, Equatable, Sendable {
 
 public struct TextField: Codable, Equatable, Sendable {
     public var checks: [Check]?
+    public var currency: String?
     public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
@@ -4563,8 +4574,9 @@ public struct TextField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(checks: [Check]? = nil, currency: String? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
         self.checks = checks
+        self.currency = currency
         self.divider = divider
         self.doc = doc
         self.enabled = enabled

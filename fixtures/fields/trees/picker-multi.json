@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-picker-multi",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-picker-multi",
+  "children": [
+    {
+      "kind": "form",
+      "id": "picker-multi",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "picker-multi",
+      "fields": [
+        {
+          "name": "crew-empty",
+          "type": "picker",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Crew"
+        },
+        {
+          "name": "crew",
+          "type": "picker",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Crew"
+        },
+        {
+          "name": "crew-error",
+          "type": "picker",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Crew"
+        },
+        {
+          "name": "crew-was",
+          "type": "picker",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Crew"
+        },
+        {
+          "name": "crew-doc",
+          "type": "picker",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Crew"
+        },
+        {
+          "name": "crew-label",
+          "type": "picker",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

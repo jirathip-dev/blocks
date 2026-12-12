@@ -1,7 +1,7 @@
 export type * from "../gen/types.ts";
 export * from "../gen/hooks.ts";
 export * from "../gen/schemes.ts";
-export { actionOf, evaluate, lit, start, view, type State, type View } from "./eval.ts";
+export { actionOf, evaluate, find, lit, start, view, type State, type View } from "./eval.ts";
 export { figured, toneGlyph, value } from "./text.ts";
 export { columns, expect, named, navDrawer, role, sideColumn, tree } from "./tree.ts";
 export { gate, type Miss } from "./gate.ts";
@@ -24,7 +24,8 @@ export { settledGlyph } from "./settled.ts";
 export { nonce } from "./nonce.ts";
 export { actions, check, linkable } from "./check.ts";
 export { hits, said, type Seek, seeks, typing } from "./field/match.ts";
-export { choices, segments } from "./field/picker.ts";
+export { choices, searched, segments, shortlist } from "./field/picker.ts";
+export { caret, grouped, kept, ungrouped } from "./field/currency.ts";
 export { along, reads } from "./field/slider.ts";
 export { tickHeld } from "./field/tick.ts";
 export { dayShown, dayStart } from "./field/date.ts";

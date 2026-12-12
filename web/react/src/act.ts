@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, type SyntheticEvent, useEffect, useMemo, useRef, useState } from "react";
-import { type Action, type Built, check, type Confirm, evaluate, type Haptic, haptic, type Fault, type Lit, linkable, type Locale, type OnFile, type Seek, seeks, start, type State, type Tap, view, type View } from "../../src/core/index.ts";
+import { type Action, type Built, check, type Confirm, evaluate, find, type Haptic, haptic, type Fault, type Lit, linkable, type Locale, type OnFile, type Seek, seeks, start, type State, type Tap, view, type View } from "../../src/core/index.ts";
 import { h } from "./h.ts";
 
 export type Go = { open: string } | { sheet: string } | { thread: string };
@@ -22,8 +22,9 @@ export type Ctx = {
   locale: Locale;
   v: View;
   state: State;
-  edits: State;
-  put: (key: string, to: Lit | undefined) => void;
+  edits: Record<string, State>;
+  put: (key: string, to: Lit | undefined, form?: string) => void;
+  held: (key: string, form: string) => Lit;
   busy: ReadonlySet<string>;
   act: (a: Post) => Promise<boolean>;
   tap: (t: Tap) => void;
@@ -46,8 +47,10 @@ export type Props = {
 
 const none: View = { hidden: new Set(), disabled: new Set(), says: {}, acts: new Set(), values: {} };
 /// What every block under a view reads: the local state's view, the busy senders and the way out.
-export const Cx = createContext<Ctx>({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {}, busy: new Set(), act: async () => false, tap: () => {}, report: () => {}, kinds: {}, islands: {}, seek: {}, store: kept });
+export const Cx = createContext<Ctx>({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {}, held: () => null, busy: new Set(), act: async () => false, tap: () => {}, report: () => {}, kinds: {}, islands: {}, seek: {}, store: kept });
 
+const has = (s: object, k: string) => Object.prototype.hasOwnProperty.call(s, k);
+const drop = (s: State | undefined, k: string): State => Object.fromEntries(Object.entries(s ?? {}).filter(([x]) => x !== k));
 const goOf = (t: Tap): Go | null => (t.open != null ? { open: t.open } : t.sheet != null ? { sheet: t.sheet } : t.thread != null ? { thread: t.thread } : null);
 
 const top = (d: HTMLDialogElement | null) => {
@@ -68,11 +71,11 @@ const top = (d: HTMLDialogElement | null) => {
 export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
   const props = useRef(p);
   props.current = p;
-  const [edits, setEdits] = useState<State>({});
+  const [edits, setEdits] = useState<Record<string, State>>({});
   const [busy, setBusy] = useState<ReadonlySet<string>>(new Set());
   const [asking, setAsking] = useState<{ c: Confirm; done: (ok: boolean) => void } | null>(null);
   const state = start(screen);
-  for (const [k, x] of Object.entries(edits)) if (Object.prototype.hasOwnProperty.call(state, k)) state[k] = x;
+  for (const own of Object.values(edits)) for (const [k, x] of Object.entries(own)) if (has(state, k)) state[k] = x;
   const v = view(screen, state);
   const live = useRef({ screen, state, v, busy: new Set<string>() });
   live.current = { ...live.current, screen, state, v };
@@ -106,6 +109,13 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
         mark(k, false);
       }
     };
+    const put = (k: string, to: Lit | undefined, form?: string) =>
+      setEdits((e) => {
+        const at = form ?? "";
+        const next = form === undefined ? Object.fromEntries(Object.entries(e).map(([f, s]) => [f, drop(s, k)])) : { ...e, [at]: drop(e[at], k) };
+        if (to !== undefined) next[at] = { ...next[at], [k]: to };
+        return next;
+      });
     const tap = (t: Tap) => {
       const go = goOf(t);
       if (go) props.current.onOpen?.(go);
@@ -113,12 +123,16 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
       if (t.copy != null) void navigator.clipboard?.writeText(t.copy);
       const sets: Record<string, Lit> = {};
       for (const x of t.set ?? []) sets[x.key] = evaluate(x.to, live.current.state);
-      if (t.set?.length) setEdits((e) => ({ ...e, ...sets }));
+      for (const [k, x] of Object.entries(sets)) put(k, x);
       if (!go && t.action) void act({ action: t.action, values: t.values });
     };
-    const put = (k: string, to: Lit | undefined) =>
-      setEdits((e) => ({ ...Object.fromEntries(Object.entries(e).filter(([x]) => x !== k)), ...(to === undefined ? null : { [k]: to }) }));
-    return { screen: String(screen.id ?? ""), locale: screen.locale ?? {}, v, state, edits, put, busy, act, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen, state), store: p.store ?? kept };
+    const held = (k: string, form: string): Lit => {
+      const own = [edits[form], edits[""]].find((s) => s && has(s, k));
+      if (own) return own[k] ?? null;
+      const b = form ? find(screen, form) : undefined;
+      return (b ? start(b) : state)[k] ?? null;
+    };
+    return { screen: String(screen.id ?? ""), locale: screen.locale ?? {}, v, state, edits, put, held, busy, act, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen, state), store: p.store ?? kept };
   }, [key, screen.id, p.kinds, p.islands, p.onFile, p.store]);
   const end = (ok: boolean) => {
     asking?.done(ok);

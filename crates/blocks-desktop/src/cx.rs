@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use blocks::tree::{Drawn as Way, Node};
-use blocks::Block;
+use blocks::{Block, Fields};
 use egui::accesskit::Role;
 use egui::{Align, Ui, UiBuilder};
 use serde_json::Value;
@@ -21,8 +21,39 @@ pub(crate) struct Local {
     pub(crate) off: BTreeSet<String>,
     pub(crate) acts: BTreeSet<String>,
     pub(crate) held: BTreeMap<String, Value>,
+    pub(crate) forms: BTreeMap<String, Fields>,
     pub(crate) hidden: BTreeSet<String>,
     pub(crate) says: BTreeMap<String, String>,
+}
+
+#[derive(Default)]
+pub(crate) struct Scoped(BTreeMap<String, BTreeMap<String, Value>>);
+
+impl Scoped {
+    pub(crate) fn pick(&mut self, form: Option<String>, name: String, v: Value) {
+        self.0.entry(form.unwrap_or_default()).or_default().insert(name, v);
+    }
+
+    pub(crate) fn set(&mut self, key: &str, v: Option<Value>) {
+        self.0.values_mut().for_each(|m| drop(m.remove(key)));
+        self.pick(None, key.into(), v.unwrap_or_default());
+    }
+
+    pub(crate) fn over(&self, starts: BTreeMap<String, Fields>) -> BTreeMap<String, Fields> {
+        let mut out = starts;
+        for (id, own) in &mut out {
+            for at in ["", id.as_str()] {
+                own.extend(
+                    self.0
+                        .get(at)
+                        .into_iter()
+                        .flatten()
+                        .map(|(k, x)| (k.clone(), x.clone())),
+                );
+            }
+        }
+        out
+    }
 }
 
 #[derive(Default)]
@@ -190,7 +221,9 @@ impl<'a> Cx<'a> {
     }
 
     pub(crate) fn held(&self, key: &str) -> Option<&'a Value> {
-        self.local.held.get(key)
+        let local = self.local;
+        let form = self.me.and_then(|me| local.forms.get(me));
+        form.map_or_else(|| local.held.get(key), |f| f.get(key))
     }
 
     pub(crate) fn hidden(&self, key: &str) -> bool {

@@ -284,7 +284,7 @@ var lit = (_field, held2) => Array.isArray(held2) ? held2.length || null : plain
 function start(screen2) {
   const s = {};
   const seed = (b) => {
-    const held2 = (f) => f["type"] === "tick" ? f["on"] === true ? f["value"] ?? "" : false : f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null);
+    const held2 = (f) => f["type"] === "tick" ? f["on"] === true ? f["value"] ?? "" : false : f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null);
     for (const f of named(b)) s[String(f["name"])] = lit(f, held2(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : b["selected"] ?? null);
     kids(b).forEach(seed);
@@ -332,6 +332,7 @@ function view(screen2, s) {
   if (rec(screen2)) walk(screen2);
   return v;
 }
+var find = (b, id) => b["id"] === id ? b : kids(b).reduce((got, c) => got ?? find(c, id), void 0);
 
 // src/core/clock.ts
 var now = () => Date.now();
@@ -892,9 +893,9 @@ function place(root, into, child, before2, after) {
   if (!host || !key) return false;
   const list3 = host[key] ?? (host[key] = []);
   if (!Array.isArray(list3)) return false;
-  const find = (id) => id ? list3.findIndex((x) => isRec(x) && x["id"] === id) : -1;
-  const b = find(before2);
-  const a = find(after);
+  const find2 = (id) => id ? list3.findIndex((x) => isRec(x) && x["id"] === id) : -1;
+  const b = find2(before2);
+  const a = find2(after);
   list3.splice(b >= 0 ? b : a >= 0 ? a + 1 : list3.length, 0, child);
   return true;
 }
@@ -7705,6 +7706,12 @@ var defs = {
           "null"
         ]
       },
+      "create": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "divider": {
         "type": [
           "boolean",
@@ -7739,6 +7746,12 @@ var defs = {
           "null"
         ]
       },
+      "multi": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       },
@@ -7754,6 +7767,18 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7775,6 +7800,15 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "values": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "was": {
@@ -10772,6 +10806,12 @@ var defs = {
           "null"
         ]
       },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "divider": {
         "type": [
           "boolean",
@@ -12348,6 +12388,39 @@ var segments = (x) => {
   const all = once([...x.options ?? [], x.value]);
   return all.length <= SEGMENTS ? all : null;
 };
+var searched = (x) => !!(x.search || x.multi || x.create || x.query);
+function shortlist(x, q, picked2) {
+  const all = choices(x);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const typed2 = q.trim();
+  const known = [...all, ...picked2].some((o) => o.toLowerCase() === typed2.toLowerCase());
+  const hits2 = all.filter((o) => words.every((w) => o.toLowerCase().includes(w)) && !(x.multi && picked2.includes(o)));
+  return { hits: hits2, add: x.create && typed2 && !known ? typed2 : null };
+}
+
+// src/core/field/currency.ts
+function grouped2(text5) {
+  const minus = text5.trimStart().startsWith("-") ? "-" : "";
+  const kept2 = text5.replace(/[^\d.]/g, "");
+  const at2 = kept2.indexOf(".");
+  const whole = (at2 < 0 ? kept2 : kept2.slice(0, at2)).replace(/^0+/, "") || (/^[0.]/.test(kept2) ? "0" : "");
+  const part = at2 < 0 ? "" : `.${kept2.slice(at2 + 1).replace(/\./g, "")}`;
+  return minus + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + part;
+}
+function ungrouped(shown2) {
+  const raw = shown2.replace(/,/g, "").trim();
+  const n = Number(raw);
+  return raw && raw !== "-" && raw !== "." && Number.isFinite(n) ? n : null;
+}
+var kept = (typed2, at2) => typed2.slice(0, at2).replace(/[^\d.]/g, "").length;
+function caret(shown2, count) {
+  let seen = 0;
+  for (let i = 0; i < shown2.length; i++) {
+    if (seen === count) return i;
+    if (/[\d.]/.test(shown2.charAt(i))) seen++;
+  }
+  return shown2.length;
+}
 
 // src/core/field/slider.ts
 var reads = (x, n) => {
@@ -12450,6 +12523,7 @@ export {
   built,
   button,
   card,
+  caret,
   cases,
   chart,
   check,
@@ -12485,6 +12559,7 @@ export {
   faceStates,
   figured,
   fill2 as fill,
+  find,
   finishes,
   form,
   formColumns,
@@ -12493,6 +12568,7 @@ export {
   gauge,
   glance,
   glyph,
+  grouped2 as grouped,
   haptic,
   heat,
   held,
@@ -12507,6 +12583,7 @@ export {
   import_,
   initial,
   island,
+  kept,
   keyrow,
   keyrowKeys,
   lineIcon,
@@ -12545,6 +12622,7 @@ export {
   scanner,
   scene,
   screen,
+  searched,
   secret,
   section,
   seeks,
@@ -12556,6 +12634,7 @@ export {
   settledGlyph,
   share,
   sheet,
+  shortlist,
   sideColumn,
   sideCount,
   sideIcon,
@@ -12580,6 +12659,7 @@ export {
   tool,
   tree,
   typing,
+  ungrouped,
   value,
   view,
   waits,

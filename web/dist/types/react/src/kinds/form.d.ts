@@ -9,6 +9,7 @@ type Wait = {
 export type Held = {
     sent: Record<string, unknown>;
     wait(name: string, w: Wait): void;
+    form: string;
     block?: string | undefined;
     send?: ((name: string, v: unknown) => unknown) | undefined;
     solo?: boolean;
@@ -16,8 +17,8 @@ export type Held = {
 export declare function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
-export declare const holding: (fields: Field[], cx: Ctx) => boolean;
-export declare function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx): Record<string, unknown>;
+export declare const holding: (fields: Field[], cx: Ctx, form: string) => boolean;
+export declare function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx, form: string): Record<string, unknown>;
 export declare function form({ b, hooks }: V<Form>): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;

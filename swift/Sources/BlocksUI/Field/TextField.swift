@@ -3,7 +3,10 @@ import SwiftUI
 
 extension Blocks.TextField: FieldKind {
     internal var start: JSONValue? { value?.json }
-    internal var edit: FieldEdit { lines == nil ? .type(secure: false, hint: placeholder, number: keyboard == .number) : .lines(self) }
+    internal var edit: FieldEdit {
+        if currency != nil { return .money(self) }
+        return lines == nil ? .type(secure: false, hint: placeholder, number: keyboard == .number) : .lines(self)
+    }
 
     internal func shown(_ value: JSONValue?, edited: Bool) -> String {
         value?.string ?? value?.number?.formatted() ?? placeholder ?? ""
@@ -57,5 +60,59 @@ internal struct LinesRow: View {
         if kept != typed { text = kept }
         edits[field.name] = .string(kept)
         edit([field.name: .string(kept)])
+    }
+}
+
+/// A currency amount typed in place: the code before it, the digits grouped in threes as they are typed, the raw number sent.
+internal struct MoneyRow: View {
+    @Environment(\.look) private var look
+    @Environment(\.behaved) private var behaved
+    @Environment(\.edit) private var edit
+    @State private var text: String
+    internal let field: Blocks.TextField
+    @Binding internal var edits: [String: JSONValue]
+
+    internal init(field: Blocks.TextField, edits: Binding<[String: JSONValue]>) {
+        self.field = field
+        _edits = edits
+        let start = edits.wrappedValue[field.name] ?? field.value?.json
+        _text = State(initialValue: Blocks.TextField.grouped(start?.string ?? start?.number.map { FieldValue.number($0).option } ?? ""))
+    }
+
+    private var note: (text: String, tint: Color)? {
+        let palette = look.palette
+        if behaved.edited.contains(field.name), let say = behaved.view.says[field.name] { return (say, palette.red) }
+        if let error = field.error { return (error, palette.red) }
+        if let was = field.was { return ("\(fieldWord("was")) \(was)", palette.lead) }
+        return field.doc.map { ($0, palette.mute) }
+    }
+
+    internal var body: some View {
+        let palette = look.palette
+        VStack(alignment: .leading, spacing: Scale.pad) {
+            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
+            HStack(spacing: Scale.gap) {
+                Text(field.currency ?? "").ui(Scale.cell, .regular, look).foregroundStyle(palette.mute).accessibilityHidden(true)
+                let input = SwiftUI.TextField(field.placeholder ?? "", text: $text)
+                    .ui(Scale.cell, .regular, look).monospacedDigit().accessibilityLabel(field.label ?? field.name)
+                #if os(iOS)
+                    input.keyboardType(.decimalPad)
+                #else
+                    input
+                #endif
+            }
+            .padding(Scale.gap).background(palette.background.opacity(Scale.blink), in: .rect(cornerRadius: look.radius(Scale.cell)))
+        }
+        .disabled(behaved.view.disabled.contains(field.name))
+        .onChange(of: text) { _, typed in commit(typed) }
+    }
+
+    private func commit(_ typed: String) {
+        let shown = Blocks.TextField.grouped(typed)
+        if shown != typed { text = shown }
+        let v = Blocks.TextField.ungrouped(shown).map(JSONValue.number) ?? .null
+        edits[field.name] = v
+        edit([field.name: Lit(v)])
     }
 }
