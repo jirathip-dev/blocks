@@ -1,5 +1,5 @@
 {
-  "safe": ["https://example.org/a", "http://example.org", "mailto:ops@example.org", "HTTPS://example.org", "/runs/1", "runs/1?x=a:b", "#top", ""],
+  "safe": ["https://example.org/a", "http://example.org", "mailto:ops@example.org", "tel:+66812345678", "TEL:+66812345678", "sms:+66812345678", "HTTPS://example.org", "/runs/1", "runs/1?x=a:b", "#top", ""],
   "unsafe": ["javascript:alert(1)", "JavaScript:alert(1)", " javascript:alert(1)", "java\tscript:alert(1)", "data:text/html,<b>x</b>", "vbscript:msgbox(1)", "file:///etc/passwd"],
   "screen": {
     "type": "screen",
@@ -12,7 +12,9 @@
       {"type": "button", "id": "mail", "label": "Mail button", "tap": {"url": "mailto:ops@example.org"}},
       {"type": "nav", "id": "nav", "label": "nav", "variant": "bar", "brand": {"label": "Bad brand", "href": "JavaScript:alert(1)"}, "groups": [{"links": [{"label": "Docs", "href": "/docs"}]}]},
       {"type": "text", "id": "about", "parts": [{"part": "para", "spans": [{"text": "Bad span", "link": " javascript:alert(1)"}, {"text": "Good span", "link": "/about"}]}]},
-      {"type": "images", "id": "pics", "items": [{"src": "javascript:alert(1)", "alt": "Bad image"}]}
+      {"type": "images", "id": "pics", "items": [{"src": "javascript:alert(1)", "alt": "Bad image"}]},
+      {"type": "row", "id": "phone", "title": "Phone row", "tap": {"url": "tel:+66812345678"}},
+      {"type": "row", "id": "sms", "title": "SMS row", "tap": {"url": "sms:+66812345678"}}
     ]
   },
   "faults": [

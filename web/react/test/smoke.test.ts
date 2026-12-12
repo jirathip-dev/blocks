@@ -24,3 +24,21 @@ test("smoke: screen.json passes --check with fixtures/ids/screen.json in both HT
   strictEqual(html.report.shots[0], "screen");
   strictEqual(react.report.shots[0], "screen");
 });
+
+test("a row with a tel: or sms: tap.url draws as a link in HTML and React and passes render/tree", async () => {
+  const screen = {
+    type: "screen",
+    id: "contact",
+    title: "Contact",
+    blocks: [
+      { type: "row", id: "phone", title: "Call", value: "+66 81 234 5678", tap: { url: "tel:+66812345678" } },
+      { type: "row", id: "sms", title: "Message", value: "+66 81 234 5678", tap: { url: "sms:+66812345678" } },
+    ],
+  };
+  for (const adapter of ["html", "react"] as const) {
+    const out = await shot({ screen, name: "contact", size: "390x844", probes: true, check: true, adapter, browser });
+    deepStrictEqual(out.faults, [], `${adapter}: ${out.faults.join("; ")}`);
+    const roles = out.trees.contact.children.map((n) => [n.id, n.role]);
+    deepStrictEqual(roles, [["phone", "link"], ["sms", "link"]], adapter);
+  }
+});

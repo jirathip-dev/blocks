@@ -545,7 +545,7 @@ pub(crate) fn linkable(url: &str) -> bool {
     let head = url.split(['/', '?', '#']).next().unwrap_or_default();
     head.split_once(':').is_none_or(|(scheme, _)| {
         let bare = scheme.chars().filter(|c| *c > ' ' && !c.is_control());
-        ["http", "https", "mailto"]
+        ["http", "https", "mailto", "tel", "sms"]
             .iter()
             .any(|s| bare.clone().map(|c| c.to_ascii_lowercase()).eq(s.chars()))
     })

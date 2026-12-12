@@ -12,11 +12,11 @@ const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 const sorted = (o: Obj) => Object.keys(o).sort();
 
-/// Whether a link may be written or opened: http, https, mailto or relative, as the crate's `linkable`.
+/// Whether a link may be written or opened: http, https, mailto, tel, sms or relative, as the crate's `linkable`.
 export const linkable = (url: string): boolean => {
   const head = url.replace(/[\u0000-\u0020\u007f-\u009f]/g, "").split(/[/?#]/, 1)[0] ?? "";
   const at = head.indexOf(":");
-  return at < 0 || ["http", "https", "mailto"].includes(head.slice(0, at).toLowerCase());
+  return at < 0 || ["http", "https", "mailto", "tel", "sms"].includes(head.slice(0, at).toLowerCase());
 };
 
 const typed = (t: string, v: unknown) =>

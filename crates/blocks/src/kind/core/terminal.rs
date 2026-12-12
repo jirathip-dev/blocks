@@ -259,7 +259,7 @@ impl Terminal {
         let all = self.history.iter().flatten().chain(&self.rows).flat_map(|r| &r.runs);
         all.filter_map(|r| r.link.as_deref())
             .find(|l| !linkable(l))
-            .map(|l| format!("{l}: a run links only to http, https or mailto"))
+            .map(|l| format!("{l}: a run links only to http, https, mailto, tel or sms"))
     }
 
     /// Applies `p`: drops then adds history, takes a new size, replaces rows, moves the cursor; changes nothing when it does not fit.

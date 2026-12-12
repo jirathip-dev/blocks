@@ -84,6 +84,8 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                 {"type": "row", "id": "a", "title": "a", "tap": {"url": "javascript:alert(1)"}},
                 {"type": "row", "id": "b", "title": "b", "tap": {"open": " JaVa\tscript:x"}},
                 {"type": "row", "id": "c", "title": "c", "tap": {"url": "mailto:a@b.c"}},
+                {"type": "row", "id": "p", "title": "p", "tap": {"url": "tel:+66812345678"}},
+                {"type": "row", "id": "m", "title": "m", "tap": {"url": "sms:+66812345678"}},
                 {"type": "row", "id": "d", "title": "d", "tap": {"open": "/next?x=a:b"}},
                 {"type": "nav", "id": "n", "label": "n", "variant": "bar", "groups": [{"links": [{"label": "x", "href": "data:text/html,hi"}, {"label": "y", "href": "https://x.y"}]}]}
             ]}),

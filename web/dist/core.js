@@ -12708,7 +12708,7 @@ var sorted = (o) => Object.keys(o).sort();
 var linkable = (url2) => {
   const head = url2.replace(/[\u0000-\u0020\u007f-\u009f]/g, "").split(/[/?#]/, 1)[0] ?? "";
   const at2 = head.indexOf(":");
-  return at2 < 0 || ["http", "https", "mailto"].includes(head.slice(0, at2).toLowerCase());
+  return at2 < 0 || ["http", "https", "mailto", "tel", "sms"].includes(head.slice(0, at2).toLowerCase());
 };
 var typed = (t, v) => t === "null" ? v === null : t === "array" ? Array.isArray(v) : t === "object" ? isObj(v) : t === "integer" ? Number.isInteger(v) : typeof v === t;
 function fits2(s, v) {

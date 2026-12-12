@@ -286,7 +286,7 @@
         "url": " JaVa\tscript:x"
       },
       {
-        "at": "/blocks/4/groups/0/links/0",
+        "at": "/blocks/6/groups/0/links/0",
         "fault": "link",
         "url": "data:text/html,hi"
       }
@@ -316,6 +316,22 @@
             "url": "mailto:a@b.c"
           },
           "title": "c",
+          "type": "row"
+        },
+        {
+          "id": "p",
+          "tap": {
+            "url": "tel:+66812345678"
+          },
+          "title": "p",
+          "type": "row"
+        },
+        {
+          "id": "m",
+          "tap": {
+            "url": "sms:+66812345678"
+          },
+          "title": "m",
           "type": "row"
         },
         {

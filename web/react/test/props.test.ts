@@ -49,3 +49,13 @@ test("BlocksView renders every fixtures/blocks/*.json file cleanly via renderToS
     strictEqual(html, render(screen), `${file} render not deterministic`);
   }
 });
+
+test("BlocksView draws tel: and sms: rows from fixtures/links/screen.json as links and drops unsafe schemes", () => {
+  const f = JSON.parse(readFileSync(new URL("../../../fixtures/links/screen.json", import.meta.url), "utf8"));
+  const html = render(f.screen);
+  for (const u of ["https://example.org/a", "mailto:ops@example.org", "/docs", "/about", "tel:+66812345678", "sms:+66812345678"]) {
+    ok(html.includes(`href="${u}"`), `${u} not linked in React output`);
+  }
+  ok(!html.toLowerCase().includes("javascript:"), "unsafe javascript: href leaked");
+  ok(!html.toLowerCase().includes('href="data:'), "unsafe data: href leaked");
+});

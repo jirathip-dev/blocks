@@ -169,7 +169,14 @@ fn a_link_that_is_not_http_https_mailto_or_relative_is_dropped_and_its_text_draw
     for want in f["texts"].as_array().unwrap() {
         assert!(html.contains(want.as_str().unwrap()), "{want} not in {html}");
     }
-    for good in ["https://example.org/a", "mailto:ops@example.org", "/docs", "/about"] {
+    for good in [
+        "https://example.org/a",
+        "mailto:ops@example.org",
+        "/docs",
+        "/about",
+        "tel:+66812345678",
+        "sms:+66812345678",
+    ] {
         assert!(
             html.contains(&format!("href=\"{good}\"")),
             "{good} not linked in {html}"
