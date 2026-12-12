@@ -8,6 +8,7 @@ package struct DrawnBlock {
     package let variant: String?
     package let native: Bool
     package let hidden: Bool
+    package let fixed: Bool
     package let role: String
     package let name: String
     package let bounds: Anchor<CGRect>
@@ -54,10 +55,16 @@ internal struct Reported: ViewModifier {
             let variant = head.variant.flatMap { $0.isEmpty ? nil : $0 }
             let id = head.id.flatMap { $0.isEmpty ? nil : $0 }
             let tap = head.source.sent(block.submit, values: block.fieldValues)
+            let fixed =
+                switch block {
+                case .modal, .sheet, .sidebar: true
+                case .nav(let n): n.variant != .bar
+                default: false
+                }
             shown.transformAnchorPreference(key: DrawnBlocks.self, value: .bounds) { drawn, bounds in
                 drawn = DrawnLayer(blocks: [
                     DrawnBlock(
-                        kind: head.type, id: id, variant: variant, native: native, hidden: hidden, role: role, name: name,
+                        kind: head.type, id: id, variant: variant, native: native, hidden: hidden, fixed: fixed, role: role, name: name,
                         bounds: bounds, tap: tap, texts: drawn.texts, children: drawn.blocks)
                 ])
             }

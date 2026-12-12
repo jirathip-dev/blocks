@@ -13,7 +13,7 @@ struct Check {
     func faults(_ seen: Drawn, _ tree: TreeNode, _ shot: String) throws -> ([Seen], [String]) {
         var faults: [String] = []
         if let expect { Self.same(expect, tree, shot, &faults) }
-        let probed = try Self.probe(tree, seen.texts, width).map {
+        let probed = try Self.probe(tree, seen.texts, seen.fixed, width).map {
             try JSONValue.object(["rule": .string($0), "at": .string($1), "detail": .string($2), "shot": .string(shot)]).decode(Seen.self)
         }
         faults += probed.filter { !Self.drawn.contains($0.rule) }.map { "\(shot): \($0.rule) \($0.at): \($0.detail)" }
@@ -46,7 +46,7 @@ struct Check {
         }
     }
 
-    private static func probe(_ tree: TreeNode, _ texts: [[(box: CGRect, full: CGRect)]], _ width: CGFloat) -> [(String, String, String)] {
+    private static func probe(_ tree: TreeNode, _ texts: [[(box: CGRect, full: CGRect)]], _ fixed: [Bool], _ width: CGFloat) -> [(String, String, String)] {
         func across(_ n: TreeNode) -> Bool {
             n.kind == "list" && n.children.count > 1 && Set(n.children.map { rect($0).minY.rounded() }).count == 1
         }
@@ -67,8 +67,9 @@ struct Check {
         }
         let wide = all.filter { !$0.2 }.map { rect($0.0).maxX }.max() ?? 0
         let page = wide > width + 0.5 ? [("render/overflow", "", "the page is \(px(wide.rounded())) px wide in a \(px(width)) px screen")] : []
+        let skip = Set(zip(blocks, fixed).filter(\.1).map(\.0.1))
         let covered = blocks.flatMap { n, at in
-            let kids = n.children.indices.filter { n.children[$0].drawn != .hidden }
+            let kids = n.children.indices.filter { n.children[$0].drawn != .hidden && !skip.contains("\(at)/\(step(n.children, $0))") }
             return kids.enumerated().flatMap { i, a in
                 kids.dropFirst(i + 1).filter { b in
                     let both = rect(n.children[a]).intersection(rect(n.children[b]))

@@ -2,7 +2,7 @@ use std::collections::BTreeSet;
 
 use serde_json::Value;
 
-use crate::guard::cx::{each, Cx};
+use crate::guard::cx::{shown, Cx};
 use crate::guard::{Rule, Seen, Severity};
 use crate::kind::{sign, MONTHS, THAI};
 
@@ -18,7 +18,9 @@ const CODES: [&str; 3] = ["THB", "USD", "EUR"];
 const UNITS: [&str; 16] = [
     "kg", "g", "km", "m", "cm", "mm", "mi", "lb", "KB", "MB", "GB", "TB", "ms", "s", "min", "h",
 ];
-const SKIP: [&str; 6] = ["id", "type", "action", "src", "href", "url"];
+const SKIP: [&str; 10] = [
+    "id", "type", "action", "src", "href", "url", "open", "sheet", "thread", "focus",
+];
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Family {
@@ -56,8 +58,12 @@ impl Style {
 pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     let mut seen: Vec<(&str, Style, String)> = vec![];
     for b in cx.blocks.iter().filter(|b| !b.hidden) {
-        each(b.o, &mut |_, k, x| match x {
-            Value::String(s) if !SKIP.contains(&k) && !iso(s.trim()) => {
+        shown(b.o, &mut |o, k, x| match x {
+            Value::String(s)
+                if !SKIP.contains(&k)
+                    && !(k == "value" && (matches!(b.kind, "choice" | "chips") || o.contains_key("action")))
+                    && !iso(s.trim()) =>
+            {
                 seen.extend(styles(s).into_iter().map(|(st, t)| (b.at.as_str(), st, t)));
             }
             _ => {}

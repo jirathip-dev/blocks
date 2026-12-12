@@ -50,28 +50,37 @@ pub(super) fn acts(o: &Fields) -> Vec<&Fields> {
 }
 
 pub(super) fn each(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value)) {
+    fields(o, f, &LISTS, true, &[]);
+}
+
+pub(super) fn shown(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value)) {
+    fields(o, f, &LISTS, true, &["copy", "values", "set", "props", "cursor"]);
+}
+
+fn fields(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value), cut: &[&str], top: bool, skip: &[&str]) {
     static EMPTY: Value = Value::Array(Vec::new());
-    fn fields(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value), cut: &[&str], top: bool) {
-        for (k, x) in o {
-            let x = if cut.contains(&k.as_str()) { &EMPTY } else { x };
-            f(o, k, x);
-            match x {
-                Value::Array(rounds) if top && k == "rounds" => rounds.iter().for_each(|r| match r {
-                    Value::Object(r) => fields(r, f, &["blocks"], false),
-                    r => walk(r, f),
-                }),
-                x => walk(x, f),
-            }
+    for (k, x) in o {
+        if skip.contains(&k.as_str()) {
+            continue;
+        }
+        let x = if cut.contains(&k.as_str()) { &EMPTY } else { x };
+        f(o, k, x);
+        match x {
+            Value::Array(rounds) if top && k == "rounds" => rounds.iter().for_each(|r| match r {
+                Value::Object(r) => fields(r, f, &["blocks"], false, skip),
+                r => walk(r, f, skip),
+            }),
+            x => walk(x, f, skip),
         }
     }
-    fn walk(v: &Value, f: &mut dyn FnMut(&Fields, &str, &Value)) {
-        match v {
-            Value::Object(o) => fields(o, f, &[], false),
-            Value::Array(l) => l.iter().for_each(|x| walk(x, f)),
-            _ => {}
-        }
+}
+
+fn walk(v: &Value, f: &mut dyn FnMut(&Fields, &str, &Value), skip: &[&str]) {
+    match v {
+        Value::Object(o) => fields(o, f, &[], false, skip),
+        Value::Array(l) => l.iter().for_each(|x| walk(x, f, skip)),
+        _ => {}
     }
-    fields(o, f, &LISTS, true);
 }
 
 pub(super) fn starts(s: &str, with: &[String]) -> bool {
