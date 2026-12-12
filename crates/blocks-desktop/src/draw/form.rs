@@ -180,16 +180,25 @@ pub(super) fn search(s: &blocks::SearchField, ui: &mut Ui, cx: &mut Cx<'_>) {
 
 fn toggle_row(t: &blocks::ToggleField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
     let mut v = held.as_bool().unwrap_or_default();
+    let text = t.label.as_deref().unwrap_or(&t.name);
     if inline {
-        bidi::label(ui, RichText::new(t.label.as_deref().unwrap_or(&t.name)).color(cx.look.fg(ui)));
+        bidi::label(ui, RichText::new(text).color(cx.look.fg(ui)));
+        if let Some(l) = &t.badge {
+            super::card::pill(l, ui, cx);
+        }
         return (toggle_switch(ui, cx, &mut v, on), Value::Bool(v));
     }
     let r = ui
         .horizontal(|ui| {
             ui.set_min_width(ui.available_width());
-            bidi::label(ui, RichText::new(t.label.as_deref().unwrap_or(&t.name)).color(cx.look.fg(ui)));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                toggle_switch(ui, cx, &mut v, on)
+            ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                let r = toggle_switch(ui, cx, &mut v, on);
+                ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                    ui.set_width(ui.available_width().max(0.0));
+                    ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+                    label_with_badge(text, t.badge.as_ref(), ui, cx);
+                });
+                r
             })
             .inner
         })
@@ -307,7 +316,8 @@ fn tick(t: &TickField, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> 
         let wide = ui.spacing().interact_size.x * 2.0;
         let title = ui.vertical(|ui| {
             ui.set_width((ui.available_width() - wide).max(0.0));
-            bidi::label(ui, RichText::new(t.label.as_deref().unwrap_or(&t.name)).color(look.fg(ui)));
+            ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+            label_with_badge(t.label.as_deref().unwrap_or(&t.name), t.badge.as_ref(), ui, cx);
             if let Some(sub) = &t.subtitle {
                 bidi::para(ui, RichText::new(sub).color(look.mute(ui)));
             }
@@ -338,6 +348,41 @@ fn secret(s: &SecretField, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response,
         ui.data_mut(|d| d.insert_temp(id, !open));
     }
     (r, if text.is_empty() { Value::Null } else { Value::from(text) })
+}
+
+fn label_with_badge(text: &str, badge: Option<&blocks::Label>, ui: &mut Ui, cx: &Cx<'_>) {
+    let label = RichText::new(text).color(cx.look.fg(ui));
+    let Some(l) = badge else {
+        bidi::label(ui, label);
+        return;
+    };
+    let shown = crate::text::shown(&l.text, cx.values(), cx.now);
+    let pill = match l.glyph.as_deref().filter(|g| !g.is_empty()) {
+        Some(g) => format!("{g} {shown}"),
+        None => shown,
+    };
+    let mut rt = RichText::new(pill).small();
+    if l.mono == Some(true) {
+        rt = rt.monospace();
+    }
+    let lw = bidi::text(ui, label.clone())
+        .into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Body)
+        .size()
+        .x;
+    let pw = bidi::text(ui, rt)
+        .into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Small)
+        .size()
+        .x
+        + 16.0;
+    if lw + ui.spacing().item_spacing.x + pw <= ui.available_width() {
+        ui.horizontal(|ui| {
+            bidi::label(ui, label);
+            super::card::pill(l, ui, cx);
+        });
+    } else {
+        bidi::label(ui, label);
+        super::card::pill(l, ui, cx);
+    }
 }
 
 fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
@@ -378,7 +423,7 @@ fn cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Res
     let skip_label = matches!(f, Field::Tick(_) | Field::Toggle(_))
         || matches!(f, Field::Search(s) if s.label.as_deref().is_none_or(str::is_empty));
     if !skip_label {
-        bidi::label(ui, RichText::new(f.label()).color(cx.look.fg(ui)));
+        label_with_badge(f.label(), each!(f, x => x.badge.as_ref()), ui, cx);
     }
     let (r, v) = input(f, ui, cx, on, inline);
     if let Some(n) = note(f, ui, cx) {

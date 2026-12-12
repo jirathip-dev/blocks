@@ -719,6 +719,7 @@ public struct ChoiceOption: Codable, Equatable, Sendable {
 }
 
 public struct ColourField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -732,7 +733,8 @@ public struct ColourField: Codable, Equatable, Sendable {
     public var value: SeriesHue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, palette: [SeriesHue]? = nil, show: Expr? = nil, value: SeriesHue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, palette: [SeriesHue]? = nil, show: Expr? = nil, value: SeriesHue? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -895,6 +897,7 @@ public struct CursorShape: RawRepresentable, Hashable, Codable, Equatable, Senda
 }
 
 public struct DateField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -911,7 +914,8 @@ public struct DateField: Codable, Equatable, Sendable {
     public var value: String?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: String? = nil, min: String? = nil, name: String, open: Bool? = nil, range: Bool? = nil, show: Expr? = nil, today: Bool? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: String? = nil, min: String? = nil, name: String, open: Bool? = nil, range: Bool? = nil, show: Expr? = nil, today: Bool? = nil, value: String? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -2799,6 +2803,7 @@ public struct Other: Codable, Equatable, Sendable {
 }
 
 public struct OtherField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -2811,7 +2816,8 @@ public struct OtherField: Codable, Equatable, Sendable {
     public var type: String
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, type: String, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, type: String, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -3092,6 +3098,7 @@ public enum Picked: Codable, Equatable, Sendable {
 
 public struct PickerField: Codable, Equatable, Sendable {
     public var `as`: PickerLook?
+    public var badge: Label?
     public var checks: [Check]?
     public var clear: Bool?
     public var create: Bool?
@@ -3111,8 +3118,9 @@ public struct PickerField: Codable, Equatable, Sendable {
     public var values: [String]?
     public var was: String?
 
-    public init(`as`: PickerLook? = nil, checks: [Check]? = nil, clear: Bool? = nil, create: Bool? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, multi: Bool? = nil, name: String, open: Bool? = nil, options: [String]? = nil, query: String? = nil, search: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, values: [String]? = nil, was: String? = nil) {
+    public init(`as`: PickerLook? = nil, badge: Label? = nil, checks: [Check]? = nil, clear: Bool? = nil, create: Bool? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, multi: Bool? = nil, name: String, open: Bool? = nil, options: [String]? = nil, query: String? = nil, search: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, values: [String]? = nil, was: String? = nil) {
         self.`as` = `as`
+        self.badge = badge
         self.checks = checks
         self.clear = clear
         self.create = create
@@ -3530,6 +3538,7 @@ public struct SaveState: RawRepresentable, Hashable, Codable, Equatable, Sendabl
 }
 
 public struct ScanField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -3543,7 +3552,8 @@ public struct ScanField: Codable, Equatable, Sendable {
     public var show: Expr?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -3739,6 +3749,7 @@ public struct ScreenWidth: RawRepresentable, Hashable, Codable, Equatable, Senda
 }
 
 public struct SearchField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -3753,7 +3764,8 @@ public struct SearchField: Codable, Equatable, Sendable {
     public var value: String?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, filters: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, filters: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -3795,6 +3807,7 @@ public struct Secret: Codable, Equatable, Sendable {
 }
 
 public struct SecretField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -3810,7 +3823,8 @@ public struct SecretField: Codable, Equatable, Sendable {
     public var value: String?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, reveal: Bool? = nil, set: Bool? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, reveal: Bool? = nil, set: Bool? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -4051,6 +4065,7 @@ public enum Shown: Codable, Equatable, Sendable {
 }
 
 public struct SignatureField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -4064,7 +4079,8 @@ public struct SignatureField: Codable, Equatable, Sendable {
     public var typed: Bool?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, typed: Bool? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, typed: Bool? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -4091,6 +4107,7 @@ public struct Sky: RawRepresentable, Hashable, Codable, Equatable, Sendable {
 }
 
 public struct SliderField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -4107,7 +4124,8 @@ public struct SliderField: Codable, Equatable, Sendable {
     public var value: Double?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: Double, min: Double, name: String, open: Bool? = nil, show: Expr? = nil, step: Double? = nil, unit: String? = nil, value: Double? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: Double, min: Double, name: String, open: Bool? = nil, show: Expr? = nil, step: Double? = nil, unit: String? = nil, value: Double? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -4780,6 +4798,7 @@ public struct Text: Codable, Equatable, Sendable {
 }
 
 public struct TextField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var currency: String?
     public var divider: Bool?
@@ -4797,7 +4816,8 @@ public struct TextField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, currency: String? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, currency: String? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.currency = currency
         self.divider = divider
@@ -4826,6 +4846,7 @@ public struct TextStyle: RawRepresentable, Hashable, Codable, Equatable, Sendabl
 }
 
 public struct TickField: Codable, Equatable, Sendable {
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -4842,7 +4863,8 @@ public struct TickField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, name: String, on: Bool? = nil, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, sub: String? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, name: String, on: Bool? = nil, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, sub: String? = nil, value: FieldValue? = nil, was: String? = nil) {
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -4997,6 +5019,7 @@ public struct Toast: Codable, Equatable, Sendable {
 
 public struct ToggleField: Codable, Equatable, Sendable {
     public var `as`: ToggleLook?
+    public var badge: Label?
     public var checks: [Check]?
     public var divider: Bool?
     public var doc: String?
@@ -5009,8 +5032,9 @@ public struct ToggleField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(`as`: ToggleLook? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(`as`: ToggleLook? = nil, badge: Label? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
         self.`as` = `as`
+        self.badge = badge
         self.checks = checks
         self.divider = divider
         self.doc = doc
@@ -5197,6 +5221,7 @@ public struct Undo: Codable, Equatable, Sendable {
 
 public struct UploadField: Codable, Equatable, Sendable {
     public var accept: [Accept]?
+    public var badge: Label?
     public var capture: Bool?
     public var checks: [Check]?
     public var divider: Bool?
@@ -5213,8 +5238,9 @@ public struct UploadField: Codable, Equatable, Sendable {
     public var style: UploadStyle?
     public var was: String?
 
-    public init(accept: [Accept]? = nil, capture: Bool? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, style: UploadStyle? = nil, was: String? = nil) {
+    public init(accept: [Accept]? = nil, badge: Label? = nil, capture: Bool? = nil, checks: [Check]? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, style: UploadStyle? = nil, was: String? = nil) {
         self.accept = accept
+        self.badge = badge
         self.capture = capture
         self.checks = checks
         self.divider = divider

@@ -3040,6 +3040,16 @@ var defs = {
   "ColourField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -3523,6 +3533,16 @@ var defs = {
   "DateField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -7647,6 +7667,16 @@ var defs = {
   "OtherField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -8143,6 +8173,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/PickerLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
           },
           {
             "type": "null"
@@ -9104,6 +9144,16 @@ var defs = {
   "ScanField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9731,6 +9781,16 @@ var defs = {
   "SearchField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9893,6 +9953,16 @@ var defs = {
   "SecretField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10365,6 +10435,16 @@ var defs = {
   "SignatureField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10474,6 +10554,16 @@ var defs = {
   "SliderField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -11523,6 +11613,16 @@ var defs = {
   "TextField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -11661,6 +11761,16 @@ var defs = {
   "TickField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -12114,6 +12224,16 @@ var defs = {
           }
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -12487,6 +12607,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "capture": {

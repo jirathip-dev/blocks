@@ -117,6 +117,22 @@ fn two_forms_sharing_a_field_name_keep_their_own_edits() {
     assert!(shown == ["one!", "two"] || shown == ["one", "two!"], "{shown:?}");
 }
 
+#[test]
+fn a_fields_optional_badge_draws_beside_its_label() {
+    use crate::support::run::run;
+    let mut r = run(serde_json::json!({
+        "type": "config", "id": "plan", "action": "toggle-plan",
+        "fields": [
+            {"type": "toggle", "as": "check", "name": "pour", "label": "Pour slab B", "doc": "May 12 – May 14", "badge": {"text": "2 days late", "tone": "bad"}, "value": true},
+            {"type": "text", "name": "note", "label": "Note", "badge": {"text": "Docs 1/2", "popover": {"items": [{"text": "Quote", "tone": "ok"}]}}}
+        ]
+    }));
+    assert!(r.has("Pour slab B") && r.has("2 days late") && r.has("May 12 – May 14"));
+    assert!(r.has("Note") && r.has("Docs 1/2") && !r.has("Quote"));
+    r.press("Docs 1/2");
+    assert!(r.has("Quote"));
+}
+
 struct Drive {
     ctx: egui::Context,
     stage: Stage,

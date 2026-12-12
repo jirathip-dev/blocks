@@ -1,5 +1,8 @@
 use crate::kind::sample::field;
-use crate::kind::{Act, Autosave, Block, Field, FieldValue, PickerField, PickerLook, SaveState, Submit, ToggleField};
+use crate::kind::{
+    Act, Autosave, Block, Field, FieldValue, Label, PickerField, PickerLook, SaveState, Submit, ToggleField,
+    ToggleLook, Tone,
+};
 
 listed! { 7: Form(Form) = "form", 8: #[doc = "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only."] Config(Form) = "config" }
 
@@ -62,7 +65,30 @@ pub(super) fn sample() -> Vec<Block> {
             .id("delivery")
             .action("set-delivery"),
         )),
+        Block::Config(Box::new(
+            Form::new(vec![
+                check_item("pour", "Pour slab B", "May 12 – May 14", "2 days late", Tone::Bad, true),
+                check_item("rebar", "Inspect rebar", "May 15", "Tomorrow", Tone::Ok, true),
+                check_item("curb", "Form north curb", "May 17 – May 18", "In 2 days", Tone::Mute, false),
+            ])
+            .id("tomorrow-plan")
+            .action("toggle-plan"),
+        )),
     ]
+}
+
+fn check_item(name: &str, label: &str, doc: &str, chip: &str, tone: Tone, on: bool) -> Field {
+    ToggleField::new(name)
+        .label(label)
+        .look(ToggleLook::Check)
+        .doc(doc)
+        .badge(Label {
+            text: chip.into(),
+            tone: Some(tone),
+            ..Label::default()
+        })
+        .value(FieldValue::Flag(on))
+        .into()
 }
 
 fn segmented(name: &str, label: &str, options: &[&str], value: &str) -> Field {

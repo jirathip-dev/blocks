@@ -1958,6 +1958,16 @@
       "additionalProperties": true,
       "description": "A colour picked from swatches of the theme's twelve series hues, or only those `palette` names; sent as the hue's name (`teal`), as a timeline bar's `series` takes it.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -2449,6 +2459,16 @@
       "additionalProperties": true,
       "description": "A calendar day, sent as an ISO date (`2026-12-09`): the platform's own date picker, the day drawn in the screen's date style; `today` starts an empty one on the screen's today. With `range` it picks a first and a last day, sent as an ISO interval (`2026-12-09/2026-12-12`).",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -3390,7 +3410,7 @@
           "$ref": "#/$defs/OtherField"
         }
       ],
-      "description": "A form's field: an object whose `type` names its type; any other `type` is kept whole and drawn as text."
+      "description": "A form's field: an object whose `type` names its type (each may carry an optional `badge` drawn beside its label); any other `type` is kept whole and drawn as text."
     },
     "FieldDrawn": {
       "description": "How a renderer drew a field: its type's own view, a plain text input, or not at all.",
@@ -7222,6 +7242,16 @@
       "additionalProperties": true,
       "description": "A field of a type this version does not know: kept whole, drawn as a one-line text input.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -7809,6 +7839,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/PickerLook"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
             },
             {
               "type": "null"
@@ -8982,6 +9022,16 @@
       "additionalProperties": true,
       "description": "Paper pages from the camera or picked photos: each is cornered, corrected to A4 and reviewed, then sent as one PDF's id.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -9623,6 +9673,16 @@
       "additionalProperties": true,
       "description": "A search box: filters a list or table on the screen, or sends its text in a live form.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -9787,6 +9847,16 @@
       "additionalProperties": true,
       "description": "A password input: an empty one is not sent and its value is never drawn back, but a `set` one with `reveal` draws its `value` masked, with reveal and copy buttons inside its trailing edge.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -10329,6 +10399,16 @@
       "additionalProperties": true,
       "description": "A signature drawn by finger, pen or mouse on a pad, or the signer's typed name drawn in a script face (`typed: false` turns that off): sent through the file handler as a transparent PNG with black ink, as a list of its one id.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -10439,6 +10519,16 @@
       "additionalProperties": true,
       "description": "A number on a track from `min` to `max`: the label over the thumb shows it with its `unit`, and a live form sends it on let go.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -12075,6 +12165,16 @@
       "additionalProperties": true,
       "description": "A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number. A locked one (`enabled` false) holding a value draws a copy button inside its trailing edge.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -12216,6 +12316,16 @@
       "additionalProperties": true,
       "description": "A row to tick, its title, `sub` under it and an amount at its end, off while unticked; it sends the amount while ticked, else `false`.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -12727,6 +12837,16 @@
             }
           ]
         },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -13185,6 +13305,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "capture": {

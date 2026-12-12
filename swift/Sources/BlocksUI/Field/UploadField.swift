@@ -67,7 +67,9 @@ extension EnvironmentValues {
             let label = field.label ?? field.name
             let choose = field.pick(rows)
             VStack(alignment: .leading, spacing: Scale.gap) {
-                Text(label).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+                FieldBadgeRow(badge: field.badge) {
+                    Text(label).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+                }
                 if let error = field.error { Text(error).ui(Scale.count, .regular, look).foregroundStyle(palette.red) }
                 if let was = field.was { Text("\(fieldWord("was")) \(was)").ui(Scale.count, .regular, look).foregroundStyle(palette.lead) }
                 if let doc = field.doc { Text(doc).ui(Scale.count, .regular, look).foregroundStyle(palette.mute) }

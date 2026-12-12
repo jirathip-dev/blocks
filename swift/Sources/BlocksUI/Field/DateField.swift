@@ -60,7 +60,9 @@ internal struct DateRow: View {
         let palette = look.palette
         HStack {
             VStack(alignment: .leading, spacing: Scale.pad) {
-                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+                FieldBadgeRow(badge: field.badge) {
+                    Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+                }
                 if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
             }
             Spacer(minLength: Scale.gap)

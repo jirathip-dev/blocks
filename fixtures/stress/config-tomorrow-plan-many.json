@@ -1,0 +1,2407 @@
+{
+  "action": "toggle-plan",
+  "fields": [
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-0",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-1",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-2",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-3",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-4",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-5",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-6",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-7",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-8",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-9",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-10",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-11",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-12",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-13",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-14",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-15",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-16",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-17",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-18",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-19",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-20",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-21",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-22",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-23",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-24",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-25",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-26",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-27",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-28",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-29",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-30",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-31",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-32",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-33",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-34",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-35",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-36",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-37",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-38",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-39",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-40",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-41",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-42",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-43",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-44",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-45",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-46",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-47",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-48",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-49",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-50",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-51",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-52",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-53",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-54",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-55",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-56",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-57",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-58",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-59",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-60",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-61",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-62",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-63",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-64",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-65",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-66",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-67",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-68",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-69",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-70",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-71",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-72",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-73",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-74",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-75",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-76",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-77",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-78",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-79",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-80",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-81",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-82",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-83",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-84",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-85",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-86",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-87",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-88",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-89",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-90",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-91",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-92",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-93",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-94",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-95",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-96",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-97",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-98",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-99",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-100",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-101",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-102",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-103",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-104",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-105",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-106",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-107",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-108",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-109",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-110",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-111",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-112",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-113",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-114",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-115",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-116",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-117",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-118",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-119",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-120",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-121",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-122",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-123",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-124",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-125",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-126",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-127",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-128",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-129",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-130",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-131",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-132",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-133",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-134",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-135",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-136",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-137",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-138",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-139",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-140",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-141",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-142",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-143",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-144",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-145",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-146",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-147",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-148",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-149",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-150",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-151",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-152",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-153",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-154",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-155",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-156",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-157",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-158",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-159",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-160",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-161",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-162",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-163",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-164",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-165",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-166",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-167",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-168",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-169",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-170",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-171",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-172",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-173",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-174",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-175",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-176",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-177",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-178",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-179",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-180",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-181",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-182",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-183",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-184",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-185",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-186",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-187",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-188",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-189",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-190",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-191",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-192",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-193",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-194",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-195",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-196",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "Form north curb",
+      "name": "curb-197",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "Pour slab B",
+      "name": "pour-198",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "Inspect rebar",
+      "name": "rebar-199",
+      "type": "toggle",
+      "value": true
+    }
+  ],
+  "id": "tomorrow-plan",
+  "type": "config"
+}

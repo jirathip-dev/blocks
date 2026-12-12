@@ -1,7 +1,7 @@
-import { type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { isValidElement, type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { type Field, fill, type Form, formColumns, haptic, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
-import { act, btn, urlOf, type V } from "../draw.ts";
+import { act, badge, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
 import { text } from "../fields/text.ts";
 import { views } from "../gen/fields.ts";
@@ -24,17 +24,33 @@ function controlCx(x: Field, key: string, cx: Ctx, held: Held) {
   return { locale: cx.locale, key, value: cx.held(x.name, held.form), put: (to: Lit) => cx.put(x.name, to, held.form), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
 }
 
+const rowClass = (x: Field, row: string | undefined, solo: boolean | undefined) => `fd${row ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
+
+function fieldHead(x: Field, cx: Ctx, label: string, cls: string, say: string, whole?: boolean): [ReactNode, boolean, ReactNode] {
+  const tag = x.badge ? badge("b-field__badge", x.badge, cx) : null;
+  const pop = isValidElement(tag) && tag.type !== "span";
+  if (whole) return [tag, pop, null];
+  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label), tag ? " " : null, tag, h("span", cls, null, say))];
+}
+
+const fieldAttrs = (x: Field, cx: Ctx, label: string, nameIt: boolean) => ({
+  name: x.name,
+  disabled: cx.v.disabled.has(x.name) || undefined,
+  "aria-invalid": x.error ? "true" : undefined,
+  "aria-label": nameIt ? label : undefined,
+});
+
 /// A field as a `.fd` label: its name and note (`shown` over it), then the control its type's view draws.
 export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]) {
   const v = viewOf(x);
-  const [cls, say] = shown ?? note(v.group?.(x) ? { ...x, error: null } : x, word(cx, "was"));
+  const group = Boolean(v.group?.(x));
+  const label = x.label ?? x.name;
+  const [cls, say] = shown ?? note(group ? { ...x, error: null } : x, word(cx, "was"));
   const said = Object.prototype.hasOwnProperty.call(cx.edits[held.form] ?? {}, x.name) ? cx.v.says[x.name] : undefined;
-  const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || undefined, "aria-invalid": x.error ? "true" : undefined };
-  const c = controlCx(x, key, cx, held);
-  const control = v.draw(x, { ...c, note: h("span", cls, null, say) }, attrs);
-  const l = `fd${v.row ?? ""}${held.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
-  const head = v.whole ? null : h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say));
-  return h(v.group?.(x) || v.whole ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
+  const [tag, pop, head] = fieldHead(x, cx, label, cls, say, v.whole);
+  const attrs = fieldAttrs(x, cx, label, !group && pop);
+  const control = v.draw(x, { ...controlCx(x, key, cx, held), note: h("span", cls, null, say), badge: tag }, attrs);
+  return h(group || v.whole || pop ? "div" : "label", rowClass(x, v.row, held.solo), { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
 }
 
 /// Whether a field's view holds the submit at its value in local state.

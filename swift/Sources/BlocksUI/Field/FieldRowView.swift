@@ -43,20 +43,44 @@ internal struct FieldRow: View {
     private var row: some View {
         let palette = look.palette
         let held = copyable
+        let off = behaved.view.disabled.contains(name)
+        let title = Text(field.label ?? name).ui(14, .regular, look).foregroundStyle(palette.mute)
+        let shown = revealed ? held ?? "" : field.shown(value, edited: edits[name] != nil)
+        let valueText = Text(shown).ui(14, .regular, look)
+        let check = Image(systemName: value?.bool == true ? "checkmark.square.fill" : "square").foregroundStyle(palette.lead)
         return HStack(spacing: Scale.gap) {
-            Button(action: tap) {
+            if let badge = field.badge, badge.popover != nil {
                 HStack {
-                    if tick { Image(systemName: value?.bool == true ? "checkmark.square.fill" : "square").foregroundStyle(palette.lead) }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(field.label ?? name).ui(14, .regular, look).foregroundStyle(palette.mute)
-                        if let note { Text(note.text).ui(11, .regular, look).foregroundStyle(note.tint) }
+                    if tick {
+                        Button(action: tap) { check }
+                            .buttonStyle(.plain).disabled(off)
+                            .accessibilityLabel(field.label ?? name)
+                            .accessibilityAddTraits(value?.bool == true ? .isSelected : [])
+                    }
+                    stack {
+                        FieldBadgeRow(badge: badge) {
+                            if tick { title } else { Button(action: tap) { title }.buttonStyle(.plain).disabled(off) }
+                        }
                     }
                     Spacer()
-                    if !tick { Text(revealed ? held ?? "" : field.shown(value, edited: edits[name] != nil)).ui(14, .regular, look) }
+                    if !tick {
+                        Button(action: tap) { valueText }
+                            .buttonStyle(.plain).disabled(off)
+                            .accessibilityLabel(shown.isEmpty ? (field.label ?? name) : "\(field.label ?? name), \(shown)")
+                    }
                 }
-                .contentShape(.rect)
+            } else {
+                Button(action: tap) {
+                    HStack {
+                        if tick { check }
+                        stack { FieldBadgeRow(badge: field.badge) { title } }
+                        Spacer()
+                        if !tick { valueText }
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain).disabled(off)
             }
-            .buttonStyle(.plain).disabled(behaved.view.disabled.contains(name))
             if let held { FieldCopy(value: held, reveal: field is SecretField ? $revealed : nil) }
         }
         .padding(.horizontal, 12).frame(minHeight: 38).padding(.vertical, note == nil ? 0 : 4)
@@ -71,6 +95,13 @@ internal struct FieldRow: View {
                 Button(option) { set(.string(option)) }
             }
             if (field as? PickerField)?.clear == true { Button(fieldWord("clear"), role: .destructive) { set(.string("")) } }
+        }
+    }
+
+    private func stack<Header: View>(@ViewBuilder header: () -> Header) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            header()
+            if let note { Text(note.text).ui(11, .regular, look).foregroundStyle(note.tint) }
         }
     }
 
@@ -123,6 +154,29 @@ internal struct FieldRow: View {
         case .flip: set(.bool(value?.bool != true))
         case .type(secure: true, _, _): (draft, editing) = ("", true)
         default: (draft, editing) = (value?.string ?? "", true)
+        }
+    }
+}
+
+internal struct FieldBadgeRow<Title: View>: View {
+    internal let badge: Blocks.Label?
+    @ViewBuilder internal let title: () -> Title
+
+    internal var body: some View {
+        if let badge {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Token.s2) {
+                    title()
+                    Pill(badge: badge)
+                }
+                .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: Scale.pad) {
+                    title()
+                    Pill(badge: badge)
+                }
+            }
+        } else {
+            title()
         }
     }
 }

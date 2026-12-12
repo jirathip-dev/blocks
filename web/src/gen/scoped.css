@@ -263,10 +263,10 @@ button.tag.hue:active{background:var(--hue);color:var(--ink)}
 .cfg>.fd:last-child{border-bottom:0}
 .cfg .fd.tg{grid-template-columns:minmax(0,1fr) auto}
 .cfg .fd.tg:has(>input:not([role])){grid-template-columns:auto minmax(0,1fr)}
-.cfg .fl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cfg .fl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s2);min-width:0}
 .cfg .fn:empty{display:none}
-.cfg .fk{flex:none;color:var(--fg)}
-.cfg .fn{display:block;font-size:var(--fs-meta);color:var(--mute)}
+.cfg .fk{flex:none;max-width:100%;color:var(--fg)}
+.cfg .fn{flex-basis:100%;display:block;font-size:var(--fs-meta);color:var(--mute)}
 .cfg .fn.was{color:var(--l)}
 .cfg .fn.err{color:var(--r)}
 .cfg input:not([type=checkbox]),.cfg select{box-sizing:border-box;width:100%;height:calc(var(--ctl) + var(--s2));border-radius:var(--radius);background:var(--bg)}
@@ -592,8 +592,8 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 @media (max-width:600px){.fd.sl{flex-direction:column;align-items:stretch}}
 .fd.tk,.cfg .fd.tk{display:flex;align-items:start;gap:var(--s2);padding:var(--s2) 0}
 .fd.tk>input[type=checkbox]{flex:none;margin:var(--s2) 0 0}
-.tk .fl{display:flex;flex-direction:column;flex:1;gap:var(--s1);min-width:0;padding-top:var(--s1);overflow-wrap:anywhere}
-.tk .fu{font-size:var(--fs-meta);color:var(--mute)}
+.tk .fl{display:flex;flex-wrap:wrap;align-items:baseline;flex:1;gap:var(--s1) var(--s2);min-width:0;padding-top:var(--s1);overflow-wrap:anywhere}
+.tk .fu{flex-basis:100%;font-size:var(--fs-meta);color:var(--mute)}
 .tk .ta{display:flex;flex:none;flex-direction:column;gap:var(--s1);width:calc(var(--hit) * 2)}
 .fd.tk .ta input{flex:none;box-sizing:border-box;width:100%;text-align:end}
 .fd.tk .ta input:disabled{color:var(--mute)}
@@ -647,12 +647,12 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .foot>button,.foot>a.btn{flex:1 1 0;min-width:0}
 .form.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(calc(var(--hit) * 3),calc((100% - (var(--cols) - 1) * var(--s4)) / var(--cols))),1fr));gap:var(--s2) var(--s4);align-items:end}
 .form.cols>.fd{display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);min-height:0;padding:0;border:0}
-.form.cols>.fd>.fl{display:flex;flex-direction:column;min-width:0}
+.form.cols>.fd>.fl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2);min-width:0}
 .form.cols>:not(.fd){grid-column:1/-1}
 .form.cols>button,.form.cols>a.btn{justify-self:end}
 .form.inline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
 .form.inline>.fd{flex:0 1 auto;gap:var(--s2);border:0;min-width:0}
-.form.inline>.fd>.fl{flex:none;display:flex}
+.form.inline>.fd>.fl{flex:none;display:flex;align-items:center;gap:var(--s2)}
 .form.inline .fk{flex:none;white-space:nowrap;color:var(--mute)}
 .form.inline .fn:empty{display:none}
 .form.inline>.fd>select,.form.inline>.fd>input:not([type=checkbox]),.form.inline .pk,.form.inline .dtr,.form.inline .dtf,.form.inline>.fd>.sg,.form.inline>.fd>.swb{flex:none}

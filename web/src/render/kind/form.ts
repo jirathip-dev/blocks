@@ -9,6 +9,7 @@ import { fire, offable, readable, sends, urlOf } from "../act.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { autosave } from "../autosave.ts";
+import { badge } from "../badge.ts";
 
 /// A drawn field: its `.fd` row, its name, the value it sends and the files it waits on.
 export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
@@ -92,21 +93,40 @@ export function footer(b: Form, c: Ctx, go: HTMLElement, cls = ""): HTMLElement 
 
 const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""]);
 
+const fieldBadge = (x: Field): [Array<string | HTMLElement | DocumentFragment>, boolean] => {
+  const b = x.badge ? badge("b-field__badge", x.badge) : null;
+  const pop = b !== null && (b instanceof HTMLElement ? b.tagName === "BUTTON" : Boolean(b.querySelector("button")));
+  return [b ? [" ", b] : [], pop];
+};
+
+const rowClass = (x: Field, row?: string) => `fd${row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
+
+function wireControl(x: Field, node: HTMLElement, label: string, nameIt: boolean) {
+  if (node instanceof HTMLInputElement || node instanceof HTMLSelectElement) node.name = x.name;
+  if (nameIt) {
+    const ctrl = node instanceof HTMLInputElement || node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement ? node : node.querySelector("input, select, textarea");
+    if (ctrl && !ctrl.hasAttribute("aria-label")) ctrl.setAttribute("aria-label", label);
+  }
+  if (x.error) node.setAttribute("aria-invalid", "true");
+}
+
 /// A field as a `.fd` label: its name and note, then the control its type's view draws; `set` hears each committed value.
 export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string): Drawn {
   const query = x.type === "picker" ? x.query : undefined;
   const ask = query ? (q: string) => c.act({ action: query, values: { [x.name]: q } }) : undefined;
   const fc = { locale: c.locale ?? {}, store: c.store, key, set, ask, screen: c.screen, block, file: c.file };
   const v: FieldView = views[x.type] ?? text;
-  const [cls, say] = note(v.group?.(x) ? { ...x, error: null } : x, word(fc, "was"));
+  const group = Boolean(v.group?.(x));
+  const label = x.label ?? x.name;
+  const [cls, say] = note(group ? { ...x, error: null } : x, word(fc, "was"));
   if (v.whole) {
     const out = v.draw(x, { ...fc, note: h("span", cls, say) });
     return { row: out.el, name: x.name, sent: out.sent, held: out.held };
   }
-  const l = h(v.group?.(x) ? "div" : "label", `fd${v.row ?? ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`, h("span", "fl", h("span", "fk", x.label ?? x.name), h("span", cls, say)));
+  const [tag, pop] = fieldBadge(x);
+  const l = h(group || pop ? "div" : "label", rowClass(x, v.row), h("span", "fl", h("span", "fk", label), ...tag, h("span", cls, say)));
   const out = v.draw(x, fc);
-  if (out.el instanceof HTMLInputElement || out.el instanceof HTMLSelectElement) out.el.name = x.name;
-  if (x.error) out.el.setAttribute("aria-invalid", "true");
+  wireControl(x, out.el, label, !group && pop);
   l.append(out.el);
   return { row: l, name: x.name, sent: out.sent, busy: out.busy };
 }

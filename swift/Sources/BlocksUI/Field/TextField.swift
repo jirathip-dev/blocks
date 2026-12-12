@@ -40,7 +40,9 @@ internal struct LinesRow: View {
         let palette = look.palette
         let lines = Int(Swift.max(1, field.lines ?? 1))
         VStack(alignment: .leading, spacing: Scale.pad) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
             if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
             SwiftUI.TextField(field.placeholder ?? "", text: $text, axis: .vertical)
                 .lineLimit(lines...(lines * 2)).ui(Scale.cell, .regular, look).accessibilityLabel(field.label ?? field.name)
@@ -90,7 +92,9 @@ internal struct MoneyRow: View {
     internal var body: some View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: Scale.pad) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
             if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
             HStack(spacing: Scale.gap) {
                 Text(field.currency ?? "").ui(Scale.cell, .regular, look).foregroundStyle(palette.mute).accessibilityHidden(true)

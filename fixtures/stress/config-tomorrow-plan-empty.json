@@ -1,0 +1,6 @@
+{
+  "action": "toggle-plan",
+  "fields": [],
+  "id": "tomorrow-plan",
+  "type": "config"
+}

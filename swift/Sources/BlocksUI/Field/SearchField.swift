@@ -32,7 +32,9 @@ internal struct SearchRow: View {
     internal var body: some View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: Scale.pad) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
             HStack(spacing: Scale.gap) {
                 SwiftUI.TextField(field.placeholder ?? field.name, text: $text)
                     .ui(Scale.cell, .regular, look).accessibilityLabel(field.label ?? field.name)

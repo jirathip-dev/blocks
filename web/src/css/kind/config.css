@@ -3,10 +3,10 @@
 .cfg>.fd:last-child{border-bottom:0}
 .cfg .fd.tg{grid-template-columns:minmax(0,1fr) auto}
 .cfg .fd.tg:has(>input:not([role])){grid-template-columns:auto minmax(0,1fr)}
-.cfg .fl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cfg .fl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s2);min-width:0}
 .cfg .fn:empty{display:none}
-.cfg .fk{flex:none;color:var(--fg)}
-.cfg .fn{display:block;font-size:var(--fs-meta);color:var(--mute)}
+.cfg .fk{flex:none;max-width:100%;color:var(--fg)}
+.cfg .fn{flex-basis:100%;display:block;font-size:var(--fs-meta);color:var(--mute)}
 .cfg .fn.was{color:var(--l)}
 .cfg .fn.err{color:var(--r)}
 .cfg input:not([type=checkbox]),.cfg select{box-sizing:border-box;width:100%;height:calc(var(--ctl) + var(--s2));border-radius:var(--radius);background:var(--bg)}

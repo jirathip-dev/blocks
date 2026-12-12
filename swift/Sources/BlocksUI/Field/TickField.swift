@@ -39,7 +39,9 @@ internal struct TickRow: View {
             }
             .buttonStyle(.plain).accessibilityLabel(field.label ?? field.name).accessibilityAddTraits(on ? .isSelected : [])
             VStack(alignment: .leading, spacing: Scale.pad) {
-                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.foreground)
+                FieldBadgeRow(badge: field.badge) {
+                    Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.foreground)
+                }
                 if let sub = field.sub { Text(sub).ui(Scale.count, .regular, look).foregroundStyle(palette.mute) }
             }
             Spacer(minLength: 0)

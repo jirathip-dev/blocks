@@ -2391,7 +2391,7 @@ function useAutosave(a, cx, block, values4) {
 }
 
 // react/src/kinds/form.ts
-import { useContext as useContext11, useEffect as useEffect6, useRef as useRef14, useState as useState17 } from "react";
+import { isValidElement, useContext as useContext11, useEffect as useEffect6, useRef as useRef14, useState as useState17 } from "react";
 import { fill as fill6, formColumns, haptic as haptic4, lit } from "./core.js";
 
 // react/src/fields/_view.ts
@@ -3049,7 +3049,7 @@ var tick = {
     const on = c.value !== false;
     const box4 = createElement17("input", { type: "checkbox", checked: on, "aria-label": label5, onChange: (e) => c.put(e.target.checked ? x.value ?? "" : false) });
     const amount = input(x, { ...c, value: on ? c.value : x.value ?? null }, { ...attrs, "aria-label": label5, "data-off": on ? void 0 : "", disabled: attrs["disabled"] ?? (on ? void 0 : true) }, false, x.placeholder ?? "");
-    const head6 = h("span", "fl", null, h("span", "fk", null, label5), x.sub ? h("span", "fu", null, x.sub) : null);
+    const head6 = h("span", "fl", null, h("span", "fk", null, label5), c.badge ? " " : null, c.badge, x.sub ? h("span", "fu", null, x.sub) : null);
     return createElement17(Fragment2, null, box4, head6, h("span", "ta", null, amount, c.note));
   },
   held: tickHeld
@@ -3077,16 +3077,29 @@ function controlCx(x, key4, cx, held5) {
   };
   return { locale: cx.locale, key: key4, value: cx.held(x.name, held5.form), put: (to2) => cx.put(x.name, to2, held5.form), screen: cx.screen, block: held5.block, file: cx.file, hold, send: held5.send && ((v) => held5.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : void 0 };
 }
+var rowClass = (x, row6, solo) => `fd${row6 ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
+function fieldHead(x, cx, label5, cls, say2, whole) {
+  const tag = x.badge ? badge("b-field__badge", x.badge, cx) : null;
+  const pop = isValidElement(tag) && tag.type !== "span";
+  if (whole) return [tag, pop, null];
+  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label5), tag ? " " : null, tag, h("span", cls, null, say2))];
+}
+var fieldAttrs = (x, cx, label5, nameIt) => ({
+  name: x.name,
+  disabled: cx.v.disabled.has(x.name) || void 0,
+  "aria-invalid": x.error ? "true" : void 0,
+  "aria-label": nameIt ? label5 : void 0
+});
 function field(x, key4, cx, held5, shown8) {
   const v = viewOf(x);
-  const [cls, say2] = shown8 ?? note(v.group?.(x) ? { ...x, error: null } : x, word2(cx, "was"));
+  const group3 = Boolean(v.group?.(x));
+  const label5 = x.label ?? x.name;
+  const [cls, say2] = shown8 ?? note(group3 ? { ...x, error: null } : x, word2(cx, "was"));
   const said8 = Object.prototype.hasOwnProperty.call(cx.edits[held5.form] ?? {}, x.name) ? cx.v.says[x.name] : void 0;
-  const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || void 0, "aria-invalid": x.error ? "true" : void 0 };
-  const c = controlCx(x, key4, cx, held5);
-  const control = v.draw(x, { ...c, note: h("span", cls, null, say2) }, attrs);
-  const l = `fd${v.row ?? ""}${held5.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
-  const head6 = v.whole ? null : h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say2));
-  return h(v.group?.(x) || v.whole ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head6, control, said8 ? h("span", "fe", null, said8) : null);
+  const [tag, pop, head6] = fieldHead(x, cx, label5, cls, say2, v.whole);
+  const attrs = fieldAttrs(x, cx, label5, !group3 && pop);
+  const control = v.draw(x, { ...controlCx(x, key4, cx, held5), note: h("span", cls, null, say2), badge: tag }, attrs);
+  return h(group3 || v.whole || pop ? "div" : "label", rowClass(x, v.row, held5.solo), { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head6, control, said8 ? h("span", "fe", null, said8) : null);
 }
 var holding = (fields2, cx, form2) => fields2.some((x) => viewOf(x).held?.(x, cx.held(x.name, form2)) === true);
 function values3(fields2, sent4, cx, form2) {

@@ -1893,6 +1893,16 @@ export const defs: Record<string, Shape> = {
   "ColourField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -2376,6 +2386,16 @@ export const defs: Record<string, Shape> = {
   "DateField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -6500,6 +6520,16 @@ export const defs: Record<string, Shape> = {
   "OtherField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -6996,6 +7026,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/PickerLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
           },
           {
             "type": "null"
@@ -7957,6 +7997,16 @@ export const defs: Record<string, Shape> = {
   "ScanField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -8584,6 +8634,16 @@ export const defs: Record<string, Shape> = {
   "SearchField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -8746,6 +8806,16 @@ export const defs: Record<string, Shape> = {
   "SecretField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9218,6 +9288,16 @@ export const defs: Record<string, Shape> = {
   "SignatureField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9327,6 +9407,16 @@ export const defs: Record<string, Shape> = {
   "SliderField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10376,6 +10466,16 @@ export const defs: Record<string, Shape> = {
   "TextField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10514,6 +10614,16 @@ export const defs: Record<string, Shape> = {
   "TickField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10967,6 +11077,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -11340,6 +11460,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "capture": {

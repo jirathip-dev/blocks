@@ -15,6 +15,7 @@ export type FieldCx = {
     send?: ((value: unknown) => unknown) | undefined;
     found?: Seek | undefined;
     note?: ReactNode;
+    badge?: ReactNode;
 };
 export type FieldView<F = Field> = {
     row?: string;

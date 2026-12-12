@@ -23,4 +23,16 @@ final class ChipTests: XCTestCase {
         XCTAssertEqual(row.badges?.first?.color, "#d73a4a")
         XCTAssertEqual(row.badges?.first?.tap?.action, "filter-bug")
     }
+
+    func testAFieldsOptionalBadgeDecodesAndExposesThroughFieldKind() throws {
+        let form = try JSONDecoder().decode(
+            Form.self,
+            from: Data(##"{"id": "plan", "fields": [{"type": "toggle", "as": "check", "name": "pour", "label": "Pour slab B", "doc": "May 12 – May 14", "badge": {"text": "2 days late", "tone": "bad"}, "value": true}, {"type": "text", "name": "site", "label": "Site", "badge": {"text": "Required", "tone": "warn"}}]}"##.utf8)
+        )
+        XCTAssertEqual(form.fields.count, 2)
+        XCTAssertEqual(form.fields[0].kind.badge?.text, .string("2 days late"))
+        XCTAssertEqual(form.fields[0].kind.badge?.tone, .bad)
+        XCTAssertEqual(form.fields[1].kind.badge?.text, .string("Required"))
+        XCTAssertEqual(form.fields[1].kind.badge?.tone, .warn)
+    }
 }

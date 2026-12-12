@@ -280,3 +280,41 @@ test("a form whose submit allows empty sends with every field empty unless a che
   await later();
   deepStrictEqual(sent, [{ action: "approve", block: "note", values: { note: "" } }]);
 });
+
+test("a field's optional badge draws as a toned chip beside its label and a popover badge keeps the input labelled", () => {
+  const c = ctx();
+  const block = {
+    type: "config",
+    id: "plan",
+    action: "toggle-plan",
+    fields: [
+      { type: "toggle", as: "check", name: "pour", label: "Pour slab B", doc: "May 12 – May 14", badge: { text: "2 days late", tone: "bad" }, value: true },
+      { type: "toggle", as: "check", name: "rebar", label: "Inspect rebar", doc: "May 15", badge: { text: "Tomorrow", tone: "ok" }, value: true },
+      { type: "toggle", as: "check", name: "curb", label: "Form north curb", doc: "May 17 – May 18", badge: { text: "In 2 days", tone: "mute" }, value: false },
+      { type: "toggle", as: "check", name: "plain", label: "No badge", doc: "May 19", value: false },
+      { type: "toggle", as: "check", name: "peek", label: "Docs check", badge: { text: "1/2", tone: "info", popover: { title: "Docs", items: [{ text: "Quote", tone: "ok" }] } }, value: false },
+      { type: "tick", name: "ada", label: "Ada", badge: { text: "New", tone: "warn" }, on: true, value: "4" },
+    ],
+  };
+  const e = render(block, c);
+  const r = rows(e);
+  deepStrictEqual(
+    r.slice(0, 4).map((x) => {
+      const b = x.querySelector(".b-field__badge");
+      return [x.tagName, part(x, "fk").textContent, b?.className ?? null, b?.textContent ?? null, part(x, "fn").textContent];
+    }),
+    [
+      ["LABEL", "Pour slab B", "tag b-field__badge bad", "×2 days late", "May 12 – May 14"],
+      ["LABEL", "Inspect rebar", "tag b-field__badge ok", "✓Tomorrow", "May 15"],
+      ["LABEL", "Form north curb", "tag b-field__badge mute", "In 2 days", "May 17 – May 18"],
+      ["LABEL", "No badge", null, null, "May 19"],
+    ],
+  );
+  const pop = r[4];
+  strictEqual(pop.tagName, "DIV");
+  strictEqual(pop.querySelector(".b-field__badge").tagName, "BUTTON");
+  strictEqual(ctl(pop).getAttribute("aria-label"), "Docs check");
+  const tk = r[5];
+  strictEqual(tk.querySelector(".b-field__badge").className, "tag b-field__badge warn");
+  strictEqual(tk.querySelector(".b-field__badge").textContent, "!New");
+});

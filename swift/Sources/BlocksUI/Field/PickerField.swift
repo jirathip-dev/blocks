@@ -46,7 +46,9 @@ internal struct ChooseRow: View {
     internal var body: some View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: Scale.pad) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
             if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
             if field.multi == true, !picked.isEmpty { chips }
             box

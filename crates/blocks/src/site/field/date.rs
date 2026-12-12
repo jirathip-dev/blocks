@@ -21,7 +21,7 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     let (from, to) = DateField::ends(&start).unwrap_or_default();
     let mut last = attrs.clone();
     let until = w.locale.word("to").to_owned();
-    last.retain(|a| a.0 != "autofocus");
+    last.retain(|a| a.0 != "autofocus" && a.0 != "aria-label");
     last.extend([("value", to), ("aria-label", until.as_str())]);
     attrs.push(("value", from));
     w.open("span", "dtr", &[]);

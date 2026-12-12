@@ -1,5 +1,6 @@
 import { tickHeld } from "../../core/field/tick.ts";
 import type { Field } from "../../gen/types.ts";
+import { badge } from "../badge.ts";
 import { el, h } from "../dom.ts";
 import { input } from "./_input.ts";
 import type { FieldView } from "./_view.ts";
@@ -26,7 +27,7 @@ export const tick: FieldView<Extract<Field, { type: "tick" }>> = {
     };
     if (c.set) t.onchange = () => c.set?.(sent());
     off();
-    const head = h("span", "fl", h("span", "fk", label), ...(x.sub ? [h("span", "fu", x.sub)] : []));
+    const head = h("span", "fl", h("span", "fk", label), ...(x.badge ? [" ", badge("b-field__badge", x.badge)] : []), ...(x.sub ? [h("span", "fu", x.sub)] : []));
     const row = h("div", `fd${tick.row ?? ""}${x.error ? " err" : ""}`, box, head, h("span", "ta", t, c.note ?? ""));
     return { el: row, sent, held: () => tickHeld(x, sent()) };
   },

@@ -2750,6 +2750,54 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/config-tomorrow-plan.json",
+    "screen": {
+      "action": "toggle-plan",
+      "fields": [
+        {
+          "as": "check",
+          "badge": {
+            "text": "2 days late",
+            "tone": "bad"
+          },
+          "doc": "May 12 – May 14",
+          "label": "Pour slab B",
+          "name": "pour",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "badge": {
+            "text": "Tomorrow",
+            "tone": "ok"
+          },
+          "doc": "May 15",
+          "label": "Inspect rebar",
+          "name": "rebar",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "badge": {
+            "text": "In 2 days",
+            "tone": "mute"
+          },
+          "doc": "May 17 – May 18",
+          "label": "Form north curb",
+          "name": "curb",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "id": "tomorrow-plan",
+      "type": "config"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/config.json",
     "screen": {
       "action": "save",
@@ -11781,7 +11829,7 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/63"
+          "/blocks/64"
         ],
         "fault": "twice",
         "id": "hint"
@@ -11789,7 +11837,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/78"
+          "/blocks/79"
         ],
         "fault": "twice",
         "id": "say"
@@ -11798,7 +11846,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/78"
+          "/blocks/79"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -11806,7 +11854,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/90"
+          "/blocks/91"
         ],
         "fault": "twice",
         "id": "bar"
@@ -11814,7 +11862,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/92"
+          "/blocks/93"
         ],
         "fault": "twice",
         "id": "side"
@@ -11822,7 +11870,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/99"
+          "/blocks/100"
         ],
         "fault": "twice",
         "id": "lines"
@@ -11830,7 +11878,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/136"
+          "/blocks/137"
         ],
         "fault": "twice",
         "id": "bare"
@@ -15458,6 +15506,52 @@
             }
           ],
           "id": "delivery",
+          "type": "config"
+        },
+        {
+          "action": "toggle-plan",
+          "fallback": {
+            "title": "config"
+          },
+          "fields": [
+            {
+              "as": "check",
+              "badge": {
+                "text": "2 days late",
+                "tone": "bad"
+              },
+              "doc": "May 12 – May 14",
+              "label": "Pour slab B",
+              "name": "pour",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "badge": {
+                "text": "Tomorrow",
+                "tone": "ok"
+              },
+              "doc": "May 15",
+              "label": "Inspect rebar",
+              "name": "rebar",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "badge": {
+                "text": "In 2 days",
+                "tone": "mute"
+              },
+              "doc": "May 17 – May 18",
+              "label": "Form north curb",
+              "name": "curb",
+              "type": "toggle",
+              "value": false
+            }
+          ],
+          "id": "tomorrow-plan",
           "type": "config"
         },
         {

@@ -3598,6 +3598,52 @@
       "type": "config"
     },
     {
+      "action": "toggle-plan",
+      "fallback": {
+        "title": "config"
+      },
+      "fields": [
+        {
+          "as": "check",
+          "badge": {
+            "text": "2 days late",
+            "tone": "bad"
+          },
+          "doc": "May 12 – May 14",
+          "label": "Pour slab B",
+          "name": "pour",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "badge": {
+            "text": "Tomorrow",
+            "tone": "ok"
+          },
+          "doc": "May 15",
+          "label": "Inspect rebar",
+          "name": "rebar",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "badge": {
+            "text": "In 2 days",
+            "tone": "mute"
+          },
+          "doc": "May 17 – May 18",
+          "label": "Form north curb",
+          "name": "curb",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "id": "tomorrow-plan",
+      "type": "config"
+    },
+    {
       "action": "save-token",
       "fallback": {
         "title": "API token"

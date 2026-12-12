@@ -6,14 +6,9 @@ internal enum FieldEdit {
     case type(secure: Bool, hint: String?, number: Bool)
     case lines(TextField), money(TextField)
     case pick([String]), choose(PickerField)
-    case slide(SliderField)
-    case search(SearchField)
-    case tick(TickField)
-    case date(DateField)
+    case slide(SliderField), search(SearchField), tick(TickField), date(DateField)
     #if !os(watchOS)
-        case files(UploadField)
-        case scan(ScanField)
-        case sign(SignatureField)
+        case files(UploadField), scan(ScanField), sign(SignatureField)
     #endif
 }
 
@@ -21,6 +16,7 @@ internal enum FieldEdit {
 internal protocol FieldKind {
     var name: String { get }
     var label: String? { get }
+    var badge: Blocks.Label? { get }
     var doc: String? { get }
     var was: String? { get }
     var error: String? { get }
@@ -67,6 +63,7 @@ internal struct PlainField: FieldKind {
     internal let json: JSONValue
     internal var name: String { json.string("name") ?? "" }
     internal var label: String? { json.string("label") }
+    internal var badge: Blocks.Label? { try? json["badge"]?.decode(Blocks.Label.self) }
     internal var doc: String? { json.string("doc") }
     internal var was: String? { json.string("was") }
     internal var error: String? { json.string("error") }

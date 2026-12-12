@@ -26,7 +26,9 @@ internal struct ColourRow: View {
     internal var body: some View {
         let palette = look.palette
         VStack(alignment: .leading, spacing: Scale.pad) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
             if let error = field.error { Text(error).ui(Scale.count, .regular, look).foregroundStyle(palette.red) }
             HStack(spacing: 0) {
                 ForEach(field.swatches, id: \.slot) { s in

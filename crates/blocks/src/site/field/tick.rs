@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-use crate::site::write::{get, on, shown, W};
+use crate::site::write::{badge, get, on, shown, W};
 
 pub(super) fn row(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)], note: (&str, &str), hidden: bool) {
     let name = shown(x.get("name"));
@@ -16,6 +16,7 @@ pub(super) fn row(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)], note: (&str, &
     w.open("input", "", &tick);
     w.open("span", "fl", &[]);
     w.el("span", "fk", &label);
+    badge(w, "b-field__badge", x.get("badge"));
     if let Some(sub) = get(x, "sub") {
         w.el("span", "fu", sub);
     }

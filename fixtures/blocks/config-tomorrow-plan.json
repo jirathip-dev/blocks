@@ -1,0 +1,43 @@
+{
+  "type": "config",
+  "id": "tomorrow-plan",
+  "action": "toggle-plan",
+  "fields": [
+    {
+      "type": "toggle",
+      "name": "pour",
+      "label": "Pour slab B",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "value": true,
+      "as": "check",
+      "doc": "May 12 – May 14"
+    },
+    {
+      "type": "toggle",
+      "name": "rebar",
+      "label": "Inspect rebar",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "value": true,
+      "as": "check",
+      "doc": "May 15"
+    },
+    {
+      "type": "toggle",
+      "name": "curb",
+      "label": "Form north curb",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "value": false,
+      "as": "check",
+      "doc": "May 17 – May 18"
+    }
+  ]
+}

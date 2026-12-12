@@ -101,6 +101,7 @@ macro_rules! field {
             pub struct $name {
                 name: String,
                 label: Option<String>,
+                badge: Option<$crate::kind::Label>,
                 $($body)*
                 doc: Option<String>,
                 was: Option<String>,
@@ -116,7 +117,7 @@ macro_rules! field {
 
 macro_rules! fields {
     ($($v:ident($t:ty) = $name:literal,)*) => {
-        /// A form's field: an object whose `type` names its type; any other `type` is kept whole and drawn as text.
+        /// A form's field: an object whose `type` names its type (each may carry an optional `badge` drawn beside its label); any other `type` is kept whole and drawn as text.
         #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
         #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
         #[serde(tag = "type")]

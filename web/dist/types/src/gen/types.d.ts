@@ -289,6 +289,7 @@ export type ChoiceOption = {
     values?: Record<string, unknown> | null;
 };
 export type ColourField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -358,6 +359,7 @@ export type Confirm = {
 };
 export type CursorShape = "block" | "bar" | "underline";
 export type DateField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1063,6 +1065,7 @@ export type Other = {
     placeholder?: string | null;
 };
 export type OtherField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1159,6 +1162,7 @@ export type PickOption = {
 export type Picked = string | string[];
 export type PickerField = {
     as?: PickerLook | null;
+    badge?: Label | null;
     checks?: Check[] | null;
     clear?: boolean | null;
     create?: boolean | null;
@@ -1341,6 +1345,7 @@ export type Run = {
 };
 export type SaveState = "saved" | "dirty" | "saving" | "conflict";
 export type ScanField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1434,6 +1439,7 @@ export type ScreenPill = {
 };
 export type ScreenWidth = "narrow" | "medium" | "wide";
 export type SearchField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1460,6 +1466,7 @@ export type Secret = {
     values?: Record<string, unknown> | null;
 };
 export type SecretField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1539,6 +1546,7 @@ export type Settled = {
 export type Severity = "error" | "warn";
 export type Shown = string | number | Bound | Time;
 export type SignatureField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1554,6 +1562,7 @@ export type SignatureField = {
 };
 export type Sky = "clear" | "windy" | "fog" | "storm";
 export type SliderField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1825,6 +1834,7 @@ export type Text = {
     weight?: string | null;
 };
 export type TextField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     currency?: string | null;
     divider?: boolean | null;
@@ -1844,6 +1854,7 @@ export type TextField = {
 };
 export type TextStyle = "body" | "footnote";
 export type TickField = {
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1922,6 +1933,7 @@ export type Toast = {
 };
 export type ToggleField = {
     as?: ToggleLook | null;
+    badge?: Label | null;
     checks?: Check[] | null;
     divider?: boolean | null;
     doc?: string | null;
@@ -1988,6 +2000,7 @@ export type Undo = {
 };
 export type UploadField = {
     accept?: Accept[] | null;
+    badge?: Label | null;
     capture?: boolean | null;
     checks?: Check[] | null;
     divider?: boolean | null;

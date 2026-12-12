@@ -43,7 +43,9 @@ internal struct SliderRow: View {
         let (n, off) = (now, behaved.view.disabled.contains(field.name))
         let (ink, at) = (off ? palette.mute : palette.lead, field.along(now))
         VStack(alignment: .leading, spacing: Scale.gap) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
             if let doc = field.doc { Text(doc).ui(Scale.count, .regular, look).foregroundStyle(palette.mute) }
             GeometryReader { g in
                 let width = g.size.width

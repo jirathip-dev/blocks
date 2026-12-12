@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-use crate::site::write::{get, on, shown, W};
+use crate::site::write::{badge, get, on, shown, W};
 
 mod colour;
 mod date;
@@ -60,21 +60,20 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)], solo: &str) 
         if on(x, "divider") { " dv" } else { "" },
     );
     let group = crate::kind::segments(x).is_some() || kind == "colour";
-    let tag = if group { "div" } else { "label" };
+    let pop = x.pointer("/badge/popover").is_some_and(Value::is_object);
+    let tag = if group || pop { "div" } else { "label" };
     w.open(tag, &row, if hidden { &[("hidden", "")] } else { &[] });
     w.open("span", "fl", &[]);
     let label = get(x, "label").map_or_else(|| name.clone(), String::from);
     w.el("span", "fk", &label);
+    badge(w, "b-field__badge", x.get("badge"));
     w.el("span", note_cls, &note);
     w.close("span");
     let mut attrs: Vec<(&str, &str)> = vec![("name", &name)];
     attrs.extend_from_slice(tie);
-    if error.is_some() {
-        attrs.push(("aria-invalid", "true"));
-    }
-    if on(x, "open") {
-        attrs.push(("autofocus", ""));
-    }
+    attrs.extend((!group && pop).then_some(("aria-label", label.as_str())));
+    attrs.extend(error.is_some().then_some(("aria-invalid", "true")));
+    attrs.extend(on(x, "open").then_some(("autofocus", "")));
     view(w, x, &attrs);
     w.close(tag);
 }
