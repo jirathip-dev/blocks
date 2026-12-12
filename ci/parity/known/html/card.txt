@@ -1,4 +1,3 @@
 color #492
-menu #492
 push #492
 tap #492

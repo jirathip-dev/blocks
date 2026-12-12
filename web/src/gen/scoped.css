@@ -133,6 +133,8 @@ button.tag.hue:active{background:var(--hue);color:var(--ink)}
 .b-card__dot.done{background:var(--l)}
 .b-card__avatars{display:flex;align-items:center;gap:var(--s1);margin-inline-start:auto;flex:none}
 .b-card__avatar{display:inline-grid;place-items:center;min-width:var(--cd-av);height:var(--cd-av);padding:0 var(--ring);box-sizing:border-box;border-radius:var(--cd-round);background:var(--line);border:1px solid var(--edge);color:var(--fg);font-size:var(--fs-meta);font-weight:700;line-height:1}
+.ch>.mnb{margin-inline-start:auto}
+.b-card__avatars+.mnb{margin-inline-start:0}
 .b-card__badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin-top:var(--s1)}
 .fold{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);cursor:pointer}
 .fold .fl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
