@@ -6,7 +6,7 @@ import { nonce } from "../../core/nonce.ts";
 import { barSeries } from "../../core/kind/timeline.ts";
 import { acts } from "../act.ts";
 import { type Ctx, obj } from "../ctx.ts";
-import { btn, el, h, labelled } from "../dom.ts";
+import { btn, el, h } from "../dom.ts";
 import { menu } from "../menu.ts";
 
 type Draft = { files: FileRow[]; picks: Blk; nonce?: string | undefined; q?: number; st?: string | undefined; steer?: boolean; stopping?: boolean };
@@ -83,7 +83,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   const post: Post = async (action, values, x) => c.act({ action, block: b.id, values: { ...b.values, ...values } }, x);
   const row = el("div", pill ? "cr cpr as-surface" : "cr");
   const add = Object.assign(btn("+", pill ? "cpa" : ""), { disabled: !c.file });
-  const go = labelled(btn("", "primary", undefined, b.action));
+  const go = btn("", "primary", undefined, b.action);
   const p = pill ? pilled(b, c, go, [add, pick], post) : null;
   const empty = () => !ta.value.trim() && !d.files.length;
   const st = btn("steer");

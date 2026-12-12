@@ -25,11 +25,11 @@ export function items<E extends HTMLElement>(pop: E, acts: Act[], c: Ctx, block?
   return pop;
 }
 
-/// The menu `name`: its button showing `label` (named `said`, or `open` while open, the label wearing `part`) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added as it first opens), each sending its own tap or action on `block`; nothing for no entries.
-export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; open?: string; part?: string; first?: { label: string; go: () => void } | undefined } = {}): HTMLElement[] {
+/// The menu `name`: its button showing `label` (named `said`, or `open` while open, the label wearing the button label finish) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added as it first opens), each sending its own tap or action on `block`; nothing for no entries.
+export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; open?: string; first?: { label: string; go: () => void } | undefined } = {}): HTMLElement[] {
   if (!acts.length && !on.first) return [];
   const id = popoverId(c.screen, on.block ? `${on.block}-${name}` : name);
-  const button = Object.assign(h("button", `${cls} mnb`.trim(), h("span", on.part ?? "", label)), { type: "button" });
+  const button = Object.assign(h("button", `${cls} mnb`.trim(), h("span", "as-button-label", label)), { type: "button" });
   button.setAttribute("popovertarget", id);
   button.setAttribute("aria-haspopup", "menu");
   button.dataset["menu"] = name;

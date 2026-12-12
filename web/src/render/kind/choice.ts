@@ -18,10 +18,9 @@ function drawn(b: Choice, c: Ctx): HTMLElement {
   const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   for (const o of opts) {
     const on = o.value === picked;
-    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, on ? "pick on as-tint" : "pick", urlOf(o.tap), sends(o.tap, b.action));
+    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, on ? "pick on as-tint" : "pick", urlOf(o.tap), sends(o.tap, b.action), on ? "as-picked-label" : undefined);
     x.name = "choice";
     if (b.selected != null) x.setAttribute("aria-pressed", String(on));
-    if (on) x.firstElementChild?.classList.add("as-picked-label");
     if (tiled) x.prepend(pic(o.src));
     x.onclick = () => (o.tap ? c.tap(o.tap) : b.action && c.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: o.value }, confirm: o.confirm }, x));
     s.append(x);

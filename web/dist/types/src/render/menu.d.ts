@@ -5,7 +5,6 @@ export declare function menu(name: string, label: string, acts: Act[], cls: stri
     block?: string | null | undefined;
     said?: string;
     open?: string;
-    part?: string;
     first?: {
         label: string;
         go: () => void;

@@ -90,7 +90,7 @@ function picker(v: View, r: TableRow, x: Column, field: boolean): ReactNode {
 }
 
 const every = (v: View, d: Shown, cls = "") => tick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all, cls);
-const menu = (v: View, name: string, label: string) => btn(label, "", undefined, undefined, { "aria-expanded": String(v.st.menu === name), ...go(v, () => (v.st.menu = v.st.menu === name ? "" : name)) }, false, "as-button-label");
+const menu = (v: View, name: string, label: string) => btn(label, "", undefined, undefined, { "aria-expanded": String(v.st.menu === name), ...go(v, () => (v.st.menu = v.st.menu === name ? "" : name)) });
 
 function exporter(v: View, d: Shown, f: string) {
   const label = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : (FORMAT[f] ?? f);

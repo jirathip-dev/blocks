@@ -5,7 +5,7 @@ import { Cx, type Ctx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
 import { type Attrs, h } from "./h.ts";
 
-type On = { block?: string | null | undefined; said?: string; part?: string; first?: { label: string; go: () => void } | undefined; bare?: boolean };
+type On = { block?: string | null | undefined; said?: string; first?: { label: string; go: () => void } | undefined; bare?: boolean };
 type P = { name: string; label: string; acts: Act[]; cls: string; on: On };
 
 /// The entries of a menu of `acts`, each sending its own tap or action on `block`, a rule before the first destructive one (also at the top after a `first` entry).
@@ -37,12 +37,12 @@ function Menu({ name, label, acts, cls, on }: P) {
   return createElement(
     Fragment,
     null,
-    h("button", `${cls} mnb`.trim(), { type: "button", ref: button, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", on.part ?? "", null, label)),
+    h("button", `${cls} mnb`.trim(), { type: "button", ref: button, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", "as-button-label", null, label)),
     h("span", on.bare ? "mnu" : "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label }, on.first && opened ? btn(on.first.label, "mni mnf", undefined, undefined, { key: "first", role: "menuitem", onClick: on.first.go }) : null, ...entries(acts, cx, on.block, !!on.first)),
   );
 }
 
-/// The menu `name`: its button showing `label` (named `said`, the label wearing `part`) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added once it opens), each sending its own tap or action on `block`; nothing for no entries.
+/// The menu `name`: its button showing `label` (named `said`, the label wearing the button label finish) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added once it opens), each sending its own tap or action on `block`; nothing for no entries.
 export const menu = (name: string, label: string, acts: Act[], cls: string, on: On = {}) => (acts.length || on.first ? createElement(Menu, { key: name, name, label, acts, cls, on }) : null);
 
 const opened = new WeakSet<Element>();

@@ -20,7 +20,7 @@ fn bar(query: &str, empty: Option<&str>) -> String {
 #[test]
 fn each_token_is_a_pill_whose_remove_button_posts_the_tokens_left() {
     let out = bar("", None);
-    let mira = r#"<span class="tok"><span class="tav" aria-hidden="true" style="--who:var(--cat-7)">M</span><span class="tkn">Mira</span><button class="tkx" aria-label="Remove Mira" type="submit" form="b-f1" data-action="to"><span>×</span></button></span>"#;
+    let mira = r#"<span class="tok"><span class="tav" aria-hidden="true" style="--who:var(--cat-7)">M</span><span class="tkn">Mira</span><button class="tkx" aria-label="Remove Mira" type="submit" form="b-f1" data-action="to"><span class="as-button-label">×</span></button></span>"#;
     assert!(out.contains(mira), "{out}");
     let scout = format!(r#"style="--who:var(--cat-{})">S</span>"#, blocks::slot("Scout"));
     assert!(out.contains(&scout), "{out}");

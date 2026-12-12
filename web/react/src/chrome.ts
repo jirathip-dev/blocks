@@ -51,7 +51,7 @@ function Pill({ p, side }: { p: ScreenPill; side: string | null }) {
   };
   const avs = (p.avatars ?? []).filter(Boolean).map((a, i) => h("span", "scr-av", { key: i }, a));
   const attrs = { type: "button", "aria-label": p.title, "aria-expanded": String(open), "aria-controls": side ?? undefined, onClick: click };
-  return h("div", "scr-pill-at", null, h("button", "scr-pill", attrs, ...avs, h("span", "", null, p.title)));
+  return h("div", "scr-pill-at", null, h("button", "scr-pill", attrs, ...avs, h("span", "as-button-label", null, p.title)));
 }
 
 const clock = (n: number) => [Math.floor(n / 60), n % 60].map((v) => String(v).padStart(2, "0")).join(":");

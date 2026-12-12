@@ -130,7 +130,7 @@ export function composer({ b, hooks }: V<Composer>) {
     ta.current?.focus();
   };
   const said = q != null ? "save" : b.working ? "queue" : (b.label ?? "");
-  const go = btn(said, "primary", undefined, b.action, { "aria-label": said || "send", "aria-busy": st === "sending" || undefined, ...held }, false, "as-button-label");
+  const go = btn(said, "primary", undefined, b.action, { "aria-label": said || "send", "aria-busy": st === "sending" || undefined, ...held });
   const typed = (e: { target: { value: string } }) => {
     setText(e.target.value);
     nonce.current = undefined;

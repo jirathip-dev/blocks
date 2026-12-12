@@ -5,7 +5,6 @@ import { type Attrs } from "./h.ts";
 type On = {
     block?: string | null | undefined;
     said?: string;
-    part?: string;
     first?: {
         label: string;
         go: () => void;

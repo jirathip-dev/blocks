@@ -9,8 +9,7 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
   const name = b.name ?? "choice";
   const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
   for (const o of b.options) {
-    const x = btn(o.label, [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? ""].join(" ").trim(), undefined, b.action);
-    x.firstElementChild?.classList.add("as-chip-label");
+    const x = btn(o.label, [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? ""].join(" ").trim(), undefined, b.action, "as-chip-label");
     x.setAttribute("aria-pressed", String(sel.includes(o.value)));
     x.onclick = () => {
       const next = o.value === "all" ? [o.value] : sel.includes(o.value) ? sel.filter((v) => v !== o.value) : [...sel.filter((v) => v !== "all"), o.value];

@@ -14,8 +14,8 @@ const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type ==
 
 function top(b: Screen, cx: Ctx) {
   const go = (m: Act) => () => (m.tap ? (haptic(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic }));
-  const button = (a: Act, cls: string, part = "") => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a), part);
-  const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { part: "as-button-label" }) : button(a, "b-screen__actions", "as-button-label")));
+  const button = (a: Act, cls: string) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a));
+  const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : button(a, "b-screen__actions")));
   const back = b.back ? button({ label: `‹ ${b.back}`, action: "back" }, "b-back") : null;
   const mark = b.mark ? h("span", "sbm", null, b.mark) : null;
   const trail = (b.trail ?? []).flatMap((t) => [h("span", "sbc", null, t), h("span", "sbs", { "aria-hidden": "true" }, "/")]);

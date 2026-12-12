@@ -1,14 +1,14 @@
 import type { Act, ScreenCall, ScreenPill, SearchField } from "../gen/types.ts";
 import { haptic, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
-import { btn, el, h, labelled } from "./dom.ts";
+import { btn, el, h } from "./dom.ts";
 import { svgIcon } from "./icon.ts";
 import { field } from "./kind/form.ts";
 import { drawerShown } from "./menu.ts";
 
 /// A button doing `a`: its line icon before its label, or the icon alone in a round glass circle named by the label when `round`.
 export function pressed(a: Act, cls: string, c: Ctx, round = false): HTMLElement {
-  const x = labelled(btn(a.label, cls, urlOf(a.tap), sends(a.tap, a.action)));
+  const x = btn(a.label, cls, urlOf(a.tap), sends(a.tap, a.action));
   const svg = svgIcon(a.icon);
   if (svg && round) x.replaceChildren(svg);
   else if (svg) x.prepend(svg);
@@ -29,7 +29,7 @@ export function find(s: SearchField, c: Ctx): HTMLElement {
 
 /// The centred header pill: `side` is the end column it shows and hides, a sheet where that column has left the page.
 export function pill(p: ScreenPill, side: HTMLElement | null): HTMLElement {
-  const x = labelled(btn(p.title, "scr-pill"));
+  const x = btn(p.title, "scr-pill");
   x.prepend(...(p.avatars ?? []).filter(Boolean).map((a) => h("span", "scr-av", a)));
   x.setAttribute("aria-label", p.title);
   const shown = () => (side ? (drawerShown(side) || !side.classList.contains("shut")) && side.isConnected && side.checkVisibility() : false);

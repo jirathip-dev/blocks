@@ -22,7 +22,7 @@ export const out = (url: string) => ({ href: url, target: "_blank", rel: "noopen
 export const press = (go: () => void) => ({ role: "button", tabIndex: 0, onClick: go, onKeyDown: (e: { key: string }) => e.key === "Enter" && go() });
 
 /// A button as the HTML renderer's `btn` draws one: a link when it has a url, its label in a span, then its `hint` tip; `off` disables a button.
-export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "", hint?: string | null) => {
+export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "as-button-label", hint?: string | null) => {
   const own = { "data-action": typeof action === "string" && action ? action : undefined, "aria-description": hint || undefined, ...attrs };
   const span = h("span", part, null, String(label ?? ""));
   const tip = hint ? h("small", "b-hint", { "aria-hidden": "true" }, hint) : null;
@@ -30,9 +30,9 @@ export const btn = (label: unknown, cls: string, url: string | undefined, action
 };
 
 /// An act's button, marked with the action its `enabled` turns off and off while it does.
-export const act = (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined, part = "") => {
+export const act = (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined) => {
   const k = actionOf(a);
-  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k), part);
+  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k));
 };
 
 const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;

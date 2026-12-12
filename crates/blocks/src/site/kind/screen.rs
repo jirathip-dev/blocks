@@ -86,7 +86,6 @@ pub(super) fn pressed(w: &mut W<'_>, a: &Value, cls: &str, round: bool) {
     let alone = round && svg.is_some();
     w.pic = svg.map(|s| Pic::Icon(s, alone));
     let named = [("aria-label", label.as_str())];
-    w.label = "as-button-label";
     w.act(a, cls, None, if alone { &named } else { &[] });
 }
 
@@ -123,7 +122,6 @@ fn call(w: &mut W<'_>, c: &Value) {
     w.pic = Some(Pic::Icon(inner, true));
     w.act(&tap, "scr-ctap", None, &[("aria-label", &name)]);
     if let Some(end) = c.get("end").filter(|e| e.is_object()) {
-        w.label = "as-button-label";
         w.act(end, "scr-end", None, &[]);
     }
     w.close("div");
@@ -209,7 +207,6 @@ fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value]) {
         w.el("span", "sba", a);
     }
     for a in acts {
-        w.label = "as-button-label";
         match a.get("menu").and_then(Value::as_array) {
             Some(acts) => {
                 let label = shown(a.get("label"));

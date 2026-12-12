@@ -28,6 +28,7 @@ mod site_drawer;
 mod site_editor;
 mod site_haptic;
 mod site_island;
+mod site_labels;
 mod site_lines;
 mod site_media;
 mod site_message;

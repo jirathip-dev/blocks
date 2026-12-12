@@ -7,7 +7,7 @@ export declare const href: (a: HTMLAnchorElement, url: string) => HTMLAnchorElem
     target: string;
     rel: string;
 };
-export declare const btn: (label: unknown, cls?: string, url?: string, action?: unknown) => (HTMLAnchorElement & {
+export declare const btn: (label: unknown, cls?: string, url?: string, action?: unknown, part?: string) => (HTMLAnchorElement & {
     href: string;
     target: string;
     rel: string;
@@ -15,4 +15,3 @@ export declare const btn: (label: unknown, cls?: string, url?: string, action?: 
     type: string;
 });
 export declare const hinted: <T extends Element>(b: T, hint?: string | null) => T;
-export declare const labelled: <T extends Element>(b: T) => T;

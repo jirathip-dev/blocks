@@ -220,6 +220,13 @@ impl<'a> W<'a> {
         id
     }
 
+    pub(crate) fn part(&mut self) -> &'static str {
+        match std::mem::take(&mut self.label) {
+            "" => "as-button-label",
+            p => p,
+        }
+    }
+
     pub(crate) fn btn(&mut self, label: &str, cls: &str, go: &Go, attrs: &[(&str, &str)], hook: Option<&Value>) {
         let mut all: Vec<(&str, &str)> = attrs.to_vec();
         let a = go_attrs(go, &mut all);
@@ -255,7 +262,7 @@ impl<'a> W<'a> {
             }
             None => {}
         }
-        let part = std::mem::take(&mut self.label);
+        let part = self.part();
         self.el("span", part, label);
         if let Some(t) = hint {
             self.open("small", "b-hint", &[("aria-hidden", "true")]);

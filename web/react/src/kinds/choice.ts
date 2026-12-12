@@ -17,7 +17,7 @@ export function choice({ b, hooks }: V<Choice>) {
     const url = urlOf(o.tap);
     const go = () => (o.tap ? cx.tap(o.tap) : b.action && void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: o.value }, confirm: o.confirm }));
     const on = o.value === picked;
-    const label = h("span", on ? "as-picked-label" : "", null, `${o.label}${o.value === b.recommended ? " · recommended" : ""}`);
+    const label = h("span", on ? "as-picked-label" : "as-button-label", null, `${o.label}${o.value === b.recommended ? " · recommended" : ""}`);
     const pressed = b.selected == null ? undefined : String(on);
     const cls = on ? "pick on as-tint" : "pick";
     const face = tiled ? pic(o.src) : null;

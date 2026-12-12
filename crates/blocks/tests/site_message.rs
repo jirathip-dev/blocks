@@ -66,7 +66,7 @@ fn reactions_are_plain_text_chips_with_counts_and_mine_and_the_menu_is_a_popover
         chips.contains(r#"<span class="rxn">1.2k</span>"#) && chips.contains(r#"<span class="rxn">12k</span>"#),
         "{out}"
     );
-    let menu = r#"<button class="mmo mnb" type="button" popovertarget="m-m-m-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Mira"><span>⋯</span></button><span class="mnu as-surface" id="m-m-m-menu" popover="" role="menu" aria-label="More: Mira"><button class="mni" role="menuitem" type="submit" form="b-f1" data-action="reply"><span>Reply</span></button><span class="mnr" role="separator"></span><button class="mni bad" role="menuitem" type="submit" form="b-f2" data-action="forget">"#;
+    let menu = r#"<button class="mmo mnb" type="button" popovertarget="m-m-m-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Mira"><span class="as-button-label">⋯</span></button><span class="mnu as-surface" id="m-m-m-menu" popover="" role="menu" aria-label="More: Mira"><button class="mni" role="menuitem" type="submit" form="b-f1" data-action="reply"><span class="as-button-label">Reply</span></button><span class="mnr" role="separator"></span><button class="mni bad" role="menuitem" type="submit" form="b-f2" data-action="forget">"#;
     assert!(out.contains(menu), "{out}");
     assert!(
         out.contains(
@@ -94,8 +94,8 @@ fn a_system_message_is_a_labelled_divider_plain_or_with_a_tap_and_menu() {
         "tap": {"action": "open-summary"},
         "menu": [{"label": "Open summary", "action": "summary"}]}),
     );
-    assert!(full.contains(r#"<button class="dvt tap" aria-label="Fresh start" type="submit" form="b-f1" data-action="open-summary"><span>Fresh start ›</span></button>"#), "{full}");
-    assert!(full.contains(r#"<button class="dvm mnb" type="button" popovertarget="m-d-d-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Fresh start"><span>⋯</span></button>"#), "{full}");
+    assert!(full.contains(r#"<button class="dvt tap" aria-label="Fresh start" type="submit" form="b-f1" data-action="open-summary"><span class="as-button-label">Fresh start ›</span></button>"#), "{full}");
+    assert!(full.contains(r#"<button class="dvm mnb" type="button" popovertarget="m-d-d-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Fresh start"><span class="as-button-label">⋯</span></button>"#), "{full}");
     assert!(full.contains(r#"role="menu" aria-label="More: Fresh start"><button class="mni" role="menuitem" type="submit" form="b-f2" data-action="summary">"#), "{full}");
     assert!(!full.contains(r#"class="mh""#), "{full}");
 }

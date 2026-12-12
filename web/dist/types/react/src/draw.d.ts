@@ -25,7 +25,7 @@ export declare const press: (go: () => void) => {
 export declare const btn: (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off?: boolean, part?: string, hint?: string | null) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
-export declare const act: (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined, part?: string) => import("react").ReactElement<{
+export declare const act: (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
 export declare function ticked(v: unknown, cx: Ctx): ReactNode;

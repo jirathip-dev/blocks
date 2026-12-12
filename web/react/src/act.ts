@@ -138,7 +138,7 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
     asking?.done(ok);
     setAsking(null);
   };
-  const button = (label: string, ok: boolean, cls = "") => h("button", cls, { type: "button", onClick: () => end(ok) }, h("span", "", null, label));
+  const button = (label: string, ok: boolean, cls = "") => h("button", cls, { type: "button", onClick: () => end(ok) }, h("span", "as-button-label", null, label));
   const ask = asking
     ? h("dialog", "b-confirm as-surface", { role: "alertdialog", "aria-label": asking.c.title, ref: top, onCancel: (e: SyntheticEvent) => (e.preventDefault(), end(false)) }, h("p", "", null, h("b", "", null, asking.c.title)), asking.c.message ? h("p", "m", null, asking.c.message) : null, h("div", "bar", null, button("cancel", false), button(asking.c.ok ?? "ok", true, asking.c.destructive ? "bad" : "")))
     : null;

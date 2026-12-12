@@ -191,7 +191,6 @@ fn trail(w: &mut W<'_>, b: &Value) {
     w.open("span", "rb b-row__trail", &[]);
     if let Some(a) = button {
         let cls = if get(a, "tone") == Some("bad") { "bad" } else { "" };
-        w.label = "as-button-label";
         w.act(a, cls, b.get("id"), &[]);
     }
     let said = format!("More {}", shown(b.get("title"))).trim().to_owned();

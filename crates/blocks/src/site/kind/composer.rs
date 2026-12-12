@@ -50,7 +50,6 @@ fn row(w: &mut W<'_>, b: &Value, f: &str) {
         shown(b.get("label"))
     };
     let said = if label.is_empty() { "send" } else { &label };
-    w.label = "as-button-label";
     w.btn(
         &label,
         "primary",

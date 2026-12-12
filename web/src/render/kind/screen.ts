@@ -3,7 +3,7 @@ import type { Act, Block, Nav, Screen } from "../../gen/types.ts";
 import { haptic, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, h, labelled } from "../dom.ts";
+import { btn, el, h } from "../dom.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { avatars } from "../stack.ts";
 import { ticked } from "../text.ts";
@@ -43,7 +43,7 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
   head.append(...crumbs(b, c));
   head.append(title);
   if (b.aside) head.append(h("span", "sba", b.aside));
-  for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { part: "as-button-label" }) : [labelled(button(a, "b-screen__actions"))]));
+  for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c) : [button(a, "b-screen__actions")]));
   if (b.status) head.append(h("span", `sbl ${b.status.tone ?? ""}`.trim(), el("i", "sbd"), ticked(b.status.text)));
   return b.bar !== false && (b.title || b.back || b.actions?.length || ham) ? [head] : [];
 }

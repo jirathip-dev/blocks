@@ -1,6 +1,6 @@
 import type { Cell, Column, Table, TableRow, TableSort } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, h, labelled } from "../dom.ts";
+import { btn, el, h } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
 import { along, atEnd as end, cellRole as role, chunks, drawn, type Facets, faceted, grid as rules, itemsOf, laid, type Layout, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
 import { bands, columnsPanel, facetPanel, keep, kept } from "../columns.ts";
@@ -68,7 +68,7 @@ function tick(v: View, on: boolean, label: string, set: (on: boolean) => void, m
 const every = (v: View, d: Shown) => tick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all);
 
 function menu(v: View, name: string, label: string) {
-  const m = go(v, labelled(btn(label)), () => (v.st.menu = v.st.menu === name ? "" : name));
+  const m = go(v, btn(label), () => (v.st.menu = v.st.menu === name ? "" : name));
   m.setAttribute("aria-expanded", String(v.st.menu === name));
   return m;
 }
