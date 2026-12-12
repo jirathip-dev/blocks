@@ -52,7 +52,7 @@ public struct BlocksView: View {
             own.merge($0) { $1 }
             set.formUnion($0.keys)
         }
-        .environment(\.folds, Folds(open: opened.symmetricDifference(flipped)) { flipped.formSymmetricDifference([$0]) })
+        .environment(\.folds, Folds(open: opened.symmetricDifference(flipped)) { flipped.formSymmetricDifference([$0]) }).modifier(WithForms())
     }
 
     public init(

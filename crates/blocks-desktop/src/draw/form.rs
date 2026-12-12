@@ -288,7 +288,7 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     });
     let on = cx.on && s.off != Some(true) && !held;
     let (me, label) = (cx.me, Button::new(bidi::text(ui, &s.label)));
-    if act::press_as(ui, cx, me, on, Some(&s.action), label) && !values.values().all(blank) {
+    if act::press_as(ui, cx, me, on, Some(&s.action), label) && (s.empty == Some(true) || !values.values().all(blank)) {
         b.fields.iter().for_each(|f| forget(ui, f.name()));
         let mut all = s.values.clone().unwrap_or_default();
         all.extend(values);

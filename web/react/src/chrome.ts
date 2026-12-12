@@ -11,7 +11,7 @@ import { drawerShown } from "./menu.ts";
 export function pressed(a: Act, cls: string, cx: Ctx, round = false, inner?: ReactNode[], name?: string) {
   const k = actionOf(a);
   const url = urlOf(a.tap);
-  const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic }));
+  const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
   const svg = svgIcon(a.icon);
   const kids = inner ?? (svg && round ? [svg] : [svg, h("span", "", null, a.label)]);
   const attrs = { "data-action": sends(a.tap, a.action), "data-act": k || undefined, "aria-label": name ?? (svg && round ? a.label : undefined) };

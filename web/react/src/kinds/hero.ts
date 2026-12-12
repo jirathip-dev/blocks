@@ -9,7 +9,7 @@ export function hero({ b, hooks }: V<Hero>) {
   const cx = useContext(Cx);
   const acts = (b.actions ?? []).map((a) => {
     const tap = a.tap;
-    const go = tap ? () => (haptic(a.haptic), cx.tap(tap)) : () => void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic });
+    const go = tap ? () => (haptic(a.haptic), cx.tap(tap)) : () => void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
     const url = urlOf(tap);
     return act(a, "primary", cx, url, url ? undefined : go);
   });

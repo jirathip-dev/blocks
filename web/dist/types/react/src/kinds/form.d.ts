@@ -19,6 +19,7 @@ export declare function field(x: Field, key: string, cx: Ctx, held: Held, shown?
 }, string | import("react").JSXElementConstructor<any>>;
 export declare const holding: (fields: Field[], cx: Ctx, form: string) => boolean;
 export declare function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx, form: string): Record<string, unknown>;
+export declare function useFormRef(id: string | null | undefined, read: () => Record<string, unknown> | null, clear: () => void): void;
 export declare function form({ b, hooks }: V<Form>): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;

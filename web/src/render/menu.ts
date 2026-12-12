@@ -1,7 +1,7 @@
 import type { Act, Label, PickOption } from "../gen/types.ts";
 import { value } from "../core/text.ts";
 import { peek, popoverId, wired } from "../menu.ts";
-import { haptic, offable, sends, urlOf } from "./act.ts";
+import { fire, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
 
@@ -19,7 +19,7 @@ export function items<E extends HTMLElement>(pop: E, acts: Act[], c: Ctx, block?
     if (i === rule && (i > 0 || first)) pop.append(sep());
     const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action));
     x.setAttribute("role", "menuitem");
-    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, block, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
+    x.onclick = () => fire(a, x, c, block);
     pop.append(offable(x, a));
   });
   return pop;

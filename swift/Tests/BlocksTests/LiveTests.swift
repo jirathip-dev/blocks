@@ -48,9 +48,10 @@ final class LiveTests: XCTestCase {
         view.subviews.flatMap { sub in (sub as? NSTextField).map { [$0] } ?? fields(sub) }
     }
 
-    private func click(_ window: NSWindow, _ frames: Frames, _ id: String, top: Bool = false, end: Bool = false, start: Bool = false) async throws {
+    private func click(_ window: NSWindow, _ frames: Frames, _ id: String, top: Bool = false, bottom: Bool = false, end: Bool = false, start: Bool = false) async throws {
         let rect = try XCTUnwrap(frames.all[id], "no block \(id)")
-        let at = CGPoint(x: end ? rect.maxX - 30 : start ? rect.minX + 34 : rect.midX, y: window.frame.height - (top ? rect.minY + 6 : rect.midY))
+        let y = top ? rect.minY + 6 : bottom ? rect.maxY - 14 : rect.midY
+        let at = CGPoint(x: end ? rect.maxX - 30 : start ? rect.minX + 34 : rect.midX, y: window.frame.height - y)
         for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
             let event = try XCTUnwrap(
                 NSEvent.mouseEvent(
@@ -215,6 +216,45 @@ final class LiveTests: XCTestCase {
             XCTAssertNotEqual(pixels(host, over: rect), rest, "enabled: \(enabled)")
             window.sendEvent(try XCTUnwrap(press(.leftMouseUp)))
         }
+    }
+
+    func testACardsButtonOrActSendsTheFormItNamesOverItsOwnValuesAndAButtonNamingNoneSendsItsOwn() async throws {
+        let screen = try block(
+            #"""
+            {"type": "screen", "id": "s", "blocks": [
+              {"type": "card", "id": "po-7", "title": "PO 7",
+               "blocks": [
+                 {"type": "form", "id": "note-7", "fields": [{"type": "text", "name": "note", "label": "Note", "lines": 2}],
+                  "submit": {"label": "Done", "action": "done", "empty": true},
+                  "beside": {"label": "Back", "action": "back", "values": {"decision": "back"}, "form": "note-7"}}],
+               "buttons": [
+                 {"type": "button", "id": "approve", "label": "Approve", "action": "decide", "values": {"decision": "approve"}, "form": "note-7"},
+                 {"type": "button", "id": "later", "label": "Later", "action": "decide", "values": {"decision": "later"}}]}]}
+            """#)
+        var sent = [BlockAction]()
+        let frames = Frames()
+        let (host, window) = hosted(
+            BlocksView(screen, source: .core, act: { sent.append($0) })
+                .frame(width: 390, height: 600, alignment: .topLeading).reportsBlocks()
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { frames.keep(blocks.blocks, $0) } })
+        defer { window.orderOut(nil) }
+        host.layout()
+        for _ in 0..<5 { await Task.yield() }
+        let field = try XCTUnwrap(fields(host).first)
+        XCTAssertTrue(window.makeFirstResponder(field))
+        field.currentEditor()?.insertText("late")
+        for _ in 0..<5 { await Task.yield() }
+        host.layout()
+        try await click(window, frames, "approve")
+        try await click(window, frames, "later")
+        try await click(window, frames, "note-7", bottom: true, start: true)
+        XCTAssertEqual(
+            sent.map(\.values),
+            [
+                ["decision": .string("approve"), "note": .string("late")],
+                ["decision": .string("later")],
+                ["decision": .string("back"), "note": .string("late")],
+            ])
     }
 
     func testARowsTickSendsItsActionWithItsValuesAndTheNewStateAndADisabledTickSendsNothing() async throws {

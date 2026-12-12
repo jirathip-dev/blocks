@@ -1,4 +1,5 @@
 import Blocks
+import Observation
 import SwiftUI
 
 /// A tapped act: confirms if asked, sets local state, then follows the tap's link, thread or sheet, or sends its action.
@@ -42,6 +43,7 @@ public struct ActButton<Label: View>: View {
 internal struct Fire: DynamicProperty {
     @Environment(\.act) private var act
     @Environment(\.behaved) private var behaved
+    @Environment(\.forms) private var forms
     @Environment(\.setState) private var setState
     @Environment(\.openURL) private var openURL
     @Environment(\.openThread) private var openThread
@@ -61,8 +63,11 @@ internal struct Fire: DynamicProperty {
             openBeside(path)
         } else if let tap, let path = tap.sheet ?? tap.open {
             open(tap.focus.map { "\(path)#\($0)" } ?? path)
-        } else if let action = source.sent(action, values: values) {
-            act(action)
+        } else if let form = source.form, forms?.busy.contains(form) == true {
+            return
+        } else {
+            let carried = (source.form.flatMap { forms?.values[$0] } ?? [:]).merging(values) { $1 }
+            if let action = source.sent(action, values: carried) { act(action) }
         }
     }
 }
@@ -85,4 +90,22 @@ internal struct Confirming: ViewModifier {
             if let message = confirm?.message { Text(message) }
         }
     }
+}
+
+@MainActor @Observable
+internal final class Forms {
+    internal var values: [String: [String: JSONValue]] = [:]
+    internal var busy: Set<String> = []
+}
+
+internal struct WithForms: ViewModifier {
+    @State private var forms = Forms()
+
+    internal func body(content: Content) -> some View {
+        content.environment(\.forms, forms)
+    }
+}
+
+extension EnvironmentValues {
+    @Entry internal var forms: Forms?
 }

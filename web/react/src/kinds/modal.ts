@@ -32,7 +32,7 @@ export function modal({ b, hooks }: V<Modal>) {
   const ok = b.ok ?? b.done?.label ?? (v === "alert" ? "ok" : null);
   const acts = (b.actions ?? []).map((a) => {
     const tap = a.tap;
-    const go = tap ? () => cx.tap(tap) : () => void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm });
+    const go = tap ? () => cx.tap(tap) : () => void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, form: a.form });
     const url = urlOf(tap);
     return act(a, "mda", cx, url, url ? undefined : go);
   });

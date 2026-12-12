@@ -1,6 +1,6 @@
 import { hitRuns } from "../../core/text.ts";
 import type { Figure, Label, Round, Row, Tap } from "../../gen/types.ts";
-import { acts, haptic, offable, sends, toggle, urlOf } from "../act.ts";
+import { acts, fire, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, href } from "../dom.ts";
@@ -65,7 +65,7 @@ function trail(b: Row, c: Ctx): HTMLElement[] {
   const out = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
   if (a) {
     const x = btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action));
-    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic }, x));
+    x.onclick = () => fire(a, x, c, b.id);
     out.unshift(offable(x, a));
   }
   if (!out.length) return [];

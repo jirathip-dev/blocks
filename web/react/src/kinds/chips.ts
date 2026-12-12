@@ -26,7 +26,7 @@ const word = /^[\w-]+$/;
 
 function act(a: Act, i: number, b: Choice, cx: Ctx) {
   const url = urlOf(a.tap);
-  const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic }));
+  const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form }));
   const k = actionOf(a);
   const face = svgIcon(a.icon) ?? h("span", "", null, a.icon && !word.test(a.icon) ? a.icon : a.label);
   const own = { key: i, "aria-label": a.label, title: a.label, "data-action": sends(a.tap, a.action), "data-act": k || undefined };

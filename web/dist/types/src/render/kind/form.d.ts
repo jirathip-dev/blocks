@@ -10,6 +10,7 @@ export type Drawn = {
     }) | undefined;
     held?: (() => boolean) | undefined;
 };
+export declare const blocked: (all: Drawn[]) => boolean;
 export declare function form(b: Form, c: Ctx): HTMLElement;
 export declare function saving(f: HTMLElement, b: Form, c: Ctx, all: Drawn[]): void;
 export declare function columns(b: Form, f: HTMLElement): HTMLElement;

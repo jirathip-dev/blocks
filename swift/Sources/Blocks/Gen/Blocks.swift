@@ -37,6 +37,7 @@ public struct Act: Codable, Equatable, Sendable {
     public var action: String?
     public var confirm: Confirm?
     public var enabled: Expr?
+    public var form: String?
     public var haptic: Haptic?
     public var icon: String?
     public var label: String
@@ -45,10 +46,11 @@ public struct Act: Codable, Equatable, Sendable {
     public var tone: Tone?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, haptic: Haptic? = nil, icon: String? = nil, label: String, menu: [Act]? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, haptic: Haptic? = nil, icon: String? = nil, label: String, menu: [Act]? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
+        self.form = form
         self.haptic = haptic
         self.icon = icon
         self.label = label
@@ -425,6 +427,7 @@ public struct Button: Codable, Equatable, Sendable {
     public var action: String?
     public var confirm: Confirm?
     public var enabled: Expr?
+    public var form: String?
     public var hint: String?
     public var id: String?
     public var label: String
@@ -433,10 +436,11 @@ public struct Button: Codable, Equatable, Sendable {
     public var tap: Tap?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, hint: String? = nil, id: String? = nil, label: String, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, hint: String? = nil, id: String? = nil, label: String, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
+        self.form = form
         self.hint = hint
         self.id = id
         self.label = label
@@ -4395,12 +4399,14 @@ public struct StepsStyle: RawRepresentable, Hashable, Codable, Equatable, Sendab
 
 public struct Submit: Codable, Equatable, Sendable {
     public var action: String
+    public var empty: Bool?
     public var label: String
     public var off: Bool?
     public var values: [String: JSONValue]?
 
-    public init(action: String, label: String, off: Bool? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String, empty: Bool? = nil, label: String, off: Bool? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
+        self.empty = empty
         self.label = label
         self.off = off
         self.values = values

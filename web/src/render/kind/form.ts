@@ -5,13 +5,16 @@ import { views } from "../../gen/fields.ts";
 import type { Field, Form } from "../../gen/types.ts";
 import { type FieldView, word } from "../field/_view.ts";
 import { text } from "../field/text.ts";
-import { haptic, offable, sends, urlOf } from "../act.ts";
+import { fire, offable, readable, sends, urlOf } from "../act.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { autosave } from "../autosave.ts";
 
 /// A drawn field: its `.fd` row, its name, the value it sends and the files it waits on.
 export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
+
+/// Whether any field in `all` is still uploading, failed or held.
+export const blocked = (all: Drawn[]): boolean => all.some((d) => (d.busy?.().up ?? 0) > 0 || (d.busy?.().failed ?? 0) > 0 || d.held?.());
 
 export function form(b: Form, c: Ctx): HTMLElement {
   const f = columns(b, el("div", `form${b.submit && !formColumns(b) && !b.inline ? " say" : " as-surface"}${b.inline ? " inline" : ""}`));
@@ -20,6 +23,7 @@ export function form(b: Form, c: Ctx): HTMLElement {
   const live = s || b.autosave ? undefined : b.action;
   const all = b.fields.map((x) => field(x, `draft:${c.screen}:${String(b.id)}:`, c, live ? (v) => c.act({ action: live, block: b.id, values: { [x.name]: v } }) : undefined, b.id ?? undefined));
   f.append(...all.map((d) => d.row));
+  readable(f, () => (blocked(all) ? null : values(all)));
   if (!s && all.length === 1) all[0]?.row.classList.add("solo");
   saving(f, b, c, all);
   if (!s) return f;
@@ -39,7 +43,7 @@ export function form(b: Form, c: Ctx): HTMLElement {
     const v = values(all);
     if (f.hasAttribute("data-busy")) return;
     const state = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, lit(null, x)]));
-    if (Object.values(v).every((x) => !String(x || "").trim()) || Object.keys(view(b, state).says).length) return;
+    if ((!s.empty && Object.values(v).every((x) => !String(x || "").trim())) || Object.keys(view(b, state).says).length) return;
     face.textContent = "sending…";
     c.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }, go)
       .then((ok) => ok && sent(f, c.store))
@@ -82,7 +86,7 @@ export function footer(b: Form, c: Ctx, go: HTMLElement, cls = ""): HTMLElement 
   const a = b.beside;
   if (!a) return cls ? h("div", cls, go) : go;
   const x = btn(a.label, a.tone === "bad" ? "bad" : "", urlOf(a.tap), sends(a.tap, a.action));
-  x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
+  x.onclick = () => fire(a, x, c);
   return h("div", `${cls} foot`.trim(), offable(x, a), go);
 }
 

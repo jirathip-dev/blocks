@@ -284,3 +284,41 @@ fn a_date_range_sends_its_first_and_last_day_as_an_interval() {
     d.typed("2026-12-26");
     assert_eq!(d.save(), serde_json::json!({"off": "2026-12-24/2026-12-26"}));
 }
+
+#[test]
+fn a_button_or_act_naming_a_form_sends_its_values_and_an_empty_allowed_submit_sends_empty() {
+    let decide = |id: &str, form: Option<&str>| serde_json::json!({"type": "button", "id": id, "label": id, "action": "decide", "values": {"decision": id}, "form": form});
+    let note = |id: &str, name: &str, submit: serde_json::Value| serde_json::json!({"type": "form", "id": id, "submit": submit, "fields": [{"type": "text", "name": name, "label": name}]});
+    let card = serde_json::json!({"type": "card", "id": "po-7", "title": "PO 7",
+        "blocks": [note("note-7", "note", serde_json::Value::Null)],
+        "buttons": [decide("approve", Some("note-7")), decide("later", None)]});
+    let refused = note(
+        "no",
+        "what",
+        serde_json::json!({"action": "refused", "label": "Refused"}),
+    );
+    let empty = serde_json::json!({"type": "form", "id": "ok",
+        "submit": {"action": "done", "label": "Done", "empty": true},
+        "beside": {"action": "back", "label": "Back", "values": {"decision": "back"}, "form": "note-7"},
+        "fields": [{"type": "text", "name": "why", "label": "why"}]});
+    let mut d = Drive::block(serde_json::json!({"type": "screen", "id": "s", "blocks": [card, refused, empty]}));
+    d.click("note", true);
+    d.typed("late");
+    for key in ["approve", "later", "no", "ok", "back"] {
+        d.click(key, false);
+    }
+    let sent: Vec<(&str, serde_json::Value)> = d
+        .sent
+        .iter()
+        .map(|a| (a.action.as_str(), serde_json::Value::Object(a.values.clone())))
+        .collect();
+    assert_eq!(
+        sent,
+        [
+            ("decide", serde_json::json!({"decision": "approve", "note": "late"})),
+            ("decide", serde_json::json!({"decision": "later"})),
+            ("done", serde_json::json!({"why": ""})),
+            ("back", serde_json::json!({"decision": "back", "note": "late"})),
+        ]
+    );
+}

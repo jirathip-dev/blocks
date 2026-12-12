@@ -30,7 +30,7 @@
       ]
     },
     "Act": {
-      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one.",
+      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.",
       "properties": {
         "action": {
           "type": [
@@ -56,6 +56,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "form": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "haptic": {
@@ -1230,7 +1236,7 @@
     },
     "Button": {
       "additionalProperties": true,
-      "description": "A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why).",
+      "description": "A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why); `form` names a form on the screen whose values its action sends too, over its own `values`.",
       "properties": {
         "action": {
           "type": [
@@ -1256,6 +1262,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "form": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "hint": {
@@ -11138,10 +11150,16 @@
       ]
     },
     "Submit": {
-      "description": "A form's or a sheet's submit button.",
+      "description": "A form's or a sheet's submit button; a form refuses to send with every field empty unless `empty` is true.",
       "properties": {
         "action": {
           "type": "string"
+        },
+        "empty": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "label": {
           "type": "string"

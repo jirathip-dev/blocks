@@ -1,5 +1,6 @@
 import type { Form } from "../../gen/types.ts";
-import { columns, type Drawn, field, footer, saving, values } from "./form.ts";
+import { readable } from "../act.ts";
+import { blocked, columns, type Drawn, field, footer, saving, values } from "./form.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el } from "../dom.ts";
 
@@ -28,6 +29,7 @@ export function config(b: Form, c: Ctx): HTMLElement {
     return d;
   });
   f.append(...all.map((d) => d.row));
+  readable(f, () => (blocked(all) ? null : values(all)));
   saving(f, b, c, all);
   const s = b.submit;
   if (!s) return f;

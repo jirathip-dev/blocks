@@ -330,7 +330,7 @@ wire! {
 }
 
 wire! {
-    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one.
+    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.
     pub struct Act {
         label: String,
         icon: Option<String>,
@@ -342,6 +342,7 @@ wire! {
         menu: Option<Vec<Act>>,
         enabled: Option<Expr>,
         haptic: Option<Haptic>,
+        form: Option<String>,
     }
 }
 
@@ -355,12 +356,13 @@ wire! {
 }
 
 wire! {
-    /// A form's or a sheet's submit button.
+    /// A form's or a sheet's submit button; a form refuses to send with every field empty unless `empty` is true.
     pub struct Submit {
         label: String,
         action: String,
         off: Option<bool>,
         values: Option<Fields>,
+        empty: Option<bool>,
     }
 }
 

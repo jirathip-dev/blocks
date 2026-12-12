@@ -29,6 +29,11 @@ export type Post = {
     values?: Record<string, unknown> | null | undefined;
     confirm?: Confirm | null | undefined;
     haptic?: Haptic | null | undefined;
+    form?: string | null | undefined;
+};
+type FormRead = {
+    read: () => Record<string, unknown> | null;
+    clear: () => void;
 };
 export type KindProps = {
     block: Record<string, unknown> & {
@@ -53,6 +58,7 @@ export type Ctx = {
     edits: Record<string, State>;
     put: (key: string, to: Lit | undefined, form?: string) => void;
     held: (key: string, form: string) => Lit;
+    forms: Map<string, FormRead>;
     busy: ReadonlySet<string>;
     act: (a: Post) => Promise<boolean>;
     tap: (t: Tap) => void;
@@ -77,3 +83,4 @@ export declare function useCx(p: Props, screen: Built): {
     cx: Ctx;
     ask: ReactNode;
 };
+export {};

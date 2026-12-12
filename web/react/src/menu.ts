@@ -13,7 +13,7 @@ export function entries(acts: Act[], cx: Ctx, block?: string | null, first = fal
   const rule = acts.findIndex((a) => a.tone === "bad");
   const entry = (a: Act, i: number) => {
     const k = actionOf(a);
-    const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block, values: a.values, confirm: a.confirm, haptic: a.haptic }));
+    const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block, values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
     const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || undefined, onClick: urlOf(a.tap) ? undefined : go }, k !== undefined && cx.v.acts.has(k));
     return i === rule && (i > 0 || first) ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
   };

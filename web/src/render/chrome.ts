@@ -1,5 +1,5 @@
 import type { Act, ScreenCall, ScreenPill, SearchField } from "../gen/types.ts";
-import { haptic, offable, sends, urlOf } from "./act.ts";
+import { fire, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
 import { svgIcon } from "./icon.ts";
@@ -13,7 +13,7 @@ export function pressed(a: Act, cls: string, c: Ctx, round = false): HTMLElement
   if (svg && round) x.replaceChildren(svg);
   else if (svg) x.prepend(svg);
   if (svg && round) x.setAttribute("aria-label", a.label);
-  x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
+  x.onclick = () => fire(a, x, c);
   return offable(x, a);
 }
 

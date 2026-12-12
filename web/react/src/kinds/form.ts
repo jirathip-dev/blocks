@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useContext, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { type Field, fill, type Form, formColumns, haptic, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { act, btn, urlOf, type V } from "../draw.ts";
@@ -52,6 +52,21 @@ export function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx, 
   return v;
 }
 
+/// Registers a mounted form under `id` so a button or act naming it reads the same values its submit sends.
+export function useFormRef(id: string | null | undefined, read: () => Record<string, unknown> | null, clear: () => void) {
+  const cx = useContext(Cx);
+  const now = useRef({ read, clear });
+  now.current = { read, clear };
+  useEffect(() => {
+    if (!id) return;
+    const ref = { read: () => now.current.read(), clear: () => now.current.clear() };
+    cx.forms.set(id, ref);
+    return () => {
+      if (cx.forms.get(id) === ref) cx.forms.delete(id);
+    };
+  }, [cx.forms, id]);
+}
+
 export function form({ b, hooks }: V<Form>) {
   const cx = useContext(Cx);
   const s = b.submit;
@@ -59,6 +74,8 @@ export function form({ b, hooks }: V<Form>) {
   const [waits, setWaits] = useState<Record<string, Wait>>({});
   const live = s || b.autosave ? undefined : b.action;
   const form = b.id ?? "";
+  const [stop, wait] = waiting(b, cx, waits);
+  useFormRef(b.id, () => (stop ? null : values(b.fields, sent.current, cx, form)), () => b.fields.forEach((x) => cx.put(x.name, undefined, form)));
   const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, cx, form));
   const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
@@ -70,7 +87,7 @@ export function form({ b, hooks }: V<Form>) {
   const send = () => {
     const v = values(b.fields, sent.current, cx, form);
     if (holding(b.fields, cx, form)) return;
-    if (Object.values(v).every((x) => !String(x || "").trim())) return;
+    if (!s.empty && Object.values(v).every((x) => !String(x || "").trim())) return;
     void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
   };
   const enter = (e: KeyboardEvent) => {
@@ -79,7 +96,6 @@ export function form({ b, hooks }: V<Form>) {
     send();
   };
   const busy = cx.busy.has(b.id ?? s.action);
-  const [stop, wait] = waiting(b, cx, waits);
   const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
   const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
   return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": b.id ?? "", style: grid, "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, saved, footer(b, cx, go));
@@ -103,6 +119,6 @@ export function footer(b: Form, cx: Ctx, go: ReactNode, cls = "") {
   const a = b.beside;
   if (!a) return cls ? h("div", cls, null, go) : go;
   const url = urlOf(a.tap);
-  const run = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic }));
+  const run = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
   return h("div", `${cls} foot`.trim(), null, act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : run), go);
 }

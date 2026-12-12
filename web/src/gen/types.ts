@@ -6,7 +6,7 @@ export type Accept = "image" | "pdf" | "sheet";
 
 export type Accessory = "chevron" | "none";
 
-export type Act = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; haptic?: Haptic | null; icon?: string | null; label: string; menu?: Act[] | null; tap?: Tap | null; tone?: Tone | null; values?: Record<string, unknown> | null };
+export type Act = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; form?: string | null; haptic?: Haptic | null; icon?: string | null; label: string; menu?: Act[] | null; tap?: Tap | null; tone?: Tone | null; values?: Record<string, unknown> | null };
 
 export type Action = { action: string; block?: string | null; screen: string; values?: Record<string, unknown> | null };
 
@@ -40,7 +40,7 @@ export type Boxplot = { axis: string; boxes: PlotBox[]; empty?: string | null; i
 
 export type BulkAction = { action: string; bad?: boolean | null; label: string };
 
-export type Button = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; hint?: string | null; id?: string | null; label: string; show?: Expr | null; style?: ButtonStyle | null; tap?: Tap | null; values?: Record<string, unknown> | null };
+export type Button = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; form?: string | null; hint?: string | null; id?: string | null; label: string; show?: Expr | null; style?: ButtonStyle | null; tap?: Tap | null; values?: Record<string, unknown> | null };
 
 export type ButtonStyle = "primary" | "plain" | "destructive";
 
@@ -472,7 +472,7 @@ export type Steps = { bars?: Bar[] | null; current?: string | null; done?: boole
 
 export type StepsStyle = "stepper" | "dots";
 
-export type Submit = { action: string; label: string; off?: boolean | null; values?: Record<string, unknown> | null };
+export type Submit = { action: string; empty?: boolean | null; label: string; off?: boolean | null; values?: Record<string, unknown> | null };
 
 export type Sync = { close?: string[] | null; open: Have[] };
 

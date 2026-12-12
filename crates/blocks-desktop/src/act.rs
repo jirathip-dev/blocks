@@ -137,10 +137,23 @@ fn icon(
     r.clicked()
 }
 
+pub(crate) fn with_form(cx: &Cx<'_>, own: Option<&Fields>, form: Option<&str>) -> Fields {
+    let mut all = own.cloned().unwrap_or_default();
+    let carried = form.and_then(|f| cx.form(f));
+    all.extend(
+        carried
+            .into_iter()
+            .flatten()
+            .filter(|(_, v)| !v.is_null())
+            .map(|(k, v)| (k.clone(), v.clone())),
+    );
+    all
+}
+
 pub(crate) fn run(ui: &Ui, cx: &mut Cx<'_>, a: &Act) {
     match (&a.tap, &a.action) {
         (Some(t), _) => tap(ui, cx, t),
-        (None, Some(x)) => send(cx, x, a.values.clone().unwrap_or_default()),
+        (None, Some(x)) => send(cx, x, with_form(cx, a.values.as_ref(), a.form.as_deref())),
         (None, None) => {}
     }
 }

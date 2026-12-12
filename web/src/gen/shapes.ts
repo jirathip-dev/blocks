@@ -111,6 +111,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "form": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "haptic": {
         "anyOf": [
           {
@@ -1229,6 +1235,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "form": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "hint": {
@@ -9651,6 +9663,12 @@ export const defs: Record<string, Shape> = {
     "properties": {
       "action": {
         "type": "string"
+      },
+      "empty": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "label": {
         "type": "string"

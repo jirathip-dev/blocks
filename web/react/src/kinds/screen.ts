@@ -13,7 +13,7 @@ const widths = new Set(["narrow", "medium", "wide"]);
 const stays = (x: Block) => (x.type === "row" && x.sticky === true) || x.type === "composer";
 
 function top(b: Screen, cx: Ctx) {
-  const go = (m: Act) => () => (m.tap ? (haptic(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic }));
+  const go = (m: Act) => () => (m.tap ? (haptic(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic, form: m.form }));
   const button = (a: Act, cls: string) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? undefined : go(a));
   const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : button(a, "b-screen__actions")));
   const back = b.back ? button({ label: `‹ ${b.back}`, action: "back" }, "b-back") : null;

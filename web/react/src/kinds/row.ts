@@ -35,7 +35,7 @@ function trail(b: Row, cx: Ctx) {
   const a = b.button;
   if (!a && !more) return null;
   const url = a ? urlOf(a.tap) : undefined;
-  const go = (x: Act) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic }));
+  const go = (x: Act) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form }));
   return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a)) : null, more);
 }
 

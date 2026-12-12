@@ -1258,6 +1258,12 @@ var defs = {
           }
         ]
       },
+      "form": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "haptic": {
         "anyOf": [
           {
@@ -2376,6 +2382,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "form": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "hint": {
@@ -10798,6 +10810,12 @@ var defs = {
     "properties": {
       "action": {
         "type": "string"
+      },
+      "empty": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "label": {
         "type": "string"

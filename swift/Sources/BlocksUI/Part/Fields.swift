@@ -6,6 +6,7 @@ internal struct FieldsBlock: View {
     @Environment(\.card) private var context
     @Environment(\.behaved) private var behaved
     @Environment(\.form) private var shared
+    @Environment(\.forms) private var forms
     @Environment(\.act) private var act
     @Environment(\.fileRows) private var given
     @State private var own: [String: JSONValue] = [:]
@@ -67,17 +68,14 @@ internal struct FieldsBlock: View {
             if let save = block.autosave { Autosaved(save: save, values: block.fieldValues.merging(own) { $1 }) }
             if let submit = block.submit {
                 let source = Source(action: submit.action, values: submit.values)
-                let sent = block.fields.reduce(into: [String: JSONValue]()) { out, f in
-                    if let rows = uploads.wrappedValue[f.kind.name] { out[f.kind.name] = .array(rows.ids.map(JSONValue.string)) }
-                }
                 if let waits { Text(waits).ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute) }
                 HStack(spacing: Token.s2) {
                     if let beside = block.beside {
-                        ActButton(source: Source(action: beside.action, tap: beside.tap, values: beside.values)) {
+                        ActButton(source: Source(beside)) {
                             CardButton(title: beside.label, tint: context.tint)
                         }
                     }
-                    ActButton(source: source, values: block.fieldValues.merging(own) { $1 }.merging(sent) { $1 }) {
+                    ActButton(source: source, values: block.fieldValues.merging(own) { $1 }.merging(uploadValues) { $1 }) {
                         CardButton(title: submit.label, primary: true, tint: context.tint)
                     }
                     .disabled(block.id.map(behaved.view.disabled.contains) == true || waits != nil || held)
@@ -85,5 +83,19 @@ internal struct FieldsBlock: View {
             }
         }
         .environment(\.uploads, uploads).environment(\.formId, block.id)
+        .onChange(of: edits.wrappedValue, initial: true) { _, now in publish(now) }
+        .onChange(of: uploads.wrappedValue) { _, _ in publish(edits.wrappedValue) }
+    }
+
+    private var uploadValues: [String: JSONValue] {
+        block.fields.reduce(into: [String: JSONValue]()) { out, f in
+            if let rows = uploads.wrappedValue[f.kind.name] { out[f.kind.name] = .array(rows.ids.map(JSONValue.string)) }
+        }
+    }
+
+    private func publish(_ now: [String: JSONValue]) {
+        guard let id = block.id else { return }
+        forms?.values[id] = block.fieldValues.merging(now) { $1 }.merging(uploadValues) { $1 }
+        if waits != nil || held { forms?.busy.insert(id) } else { forms?.busy.remove(id) }
     }
 }

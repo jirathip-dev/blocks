@@ -4,7 +4,7 @@ import { Cx } from "../act.ts";
 import { btn, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { useAutosave } from "../save.ts";
-import { cols, field, footer, type Held, holding, values } from "./form.ts";
+import { cols, field, footer, type Held, holding, useFormRef, values } from "./form.ts";
 
 const typed = (i: HTMLInputElement | HTMLSelectElement): string | number | boolean => {
   if (i instanceof HTMLSelectElement) return i.value;
@@ -58,6 +58,7 @@ export function config({ b, hooks }: V<Form>) {
   const root = useRef<HTMLDivElement>(null);
   const sent = useRef<Record<string, unknown>>({});
   const form = b.id ?? "";
+  useFormRef(b.id, () => (holding(b.fields, live.current, form) ? null : values(b.fields, sent.current, live.current, form)), () => b.fields.forEach((x) => live.current.put(x.name, undefined, form)));
   const [notes, setNotes] = useState<Record<string, [string, string]>>({});
   const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, live.current, form));
   const save = (name: string, v: unknown) => {

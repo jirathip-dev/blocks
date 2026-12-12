@@ -8,7 +8,8 @@ export type Report =
   | { what: "dropped"; block: string; event: string }
   | { what: "failed"; action: string; error: unknown }
   | { what: "threw"; block: string; error: unknown };
-export type Post = { action: string; block?: string | null | undefined; values?: Record<string, unknown> | null | undefined; confirm?: Confirm | null | undefined; haptic?: Haptic | null | undefined };
+export type Post = { action: string; block?: string | null | undefined; values?: Record<string, unknown> | null | undefined; confirm?: Confirm | null | undefined; haptic?: Haptic | null | undefined; form?: string | null | undefined };
+type FormRead = { read: () => Record<string, unknown> | null; clear: () => void };
 export type KindProps = { block: Record<string, unknown> & { type: string }; act: (a: Omit<Post, "block">) => Promise<boolean> };
 export type IslandProps = { props: Record<string, unknown>; emit: (name: string, values?: Record<string, unknown>) => void };
 export type Islands = Record<string, (p: IslandProps) => ReactNode>;
@@ -25,6 +26,7 @@ export type Ctx = {
   edits: Record<string, State>;
   put: (key: string, to: Lit | undefined, form?: string) => void;
   held: (key: string, form: string) => Lit;
+  forms: Map<string, FormRead>;
   busy: ReadonlySet<string>;
   act: (a: Post) => Promise<boolean>;
   tap: (t: Tap) => void;
@@ -47,7 +49,7 @@ export type Props = {
 
 const none: View = { hidden: new Set(), disabled: new Set(), says: {}, acts: new Set(), values: {} };
 /// What every block under a view reads: the local state's view, the busy senders and the way out.
-export const Cx = createContext<Ctx>({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {}, held: () => null, busy: new Set(), act: async () => false, tap: () => {}, report: () => {}, kinds: {}, islands: {}, seek: {}, store: kept });
+export const Cx = createContext<Ctx>({ screen: "", locale: {}, v: none, state: {}, edits: {}, put: () => {}, held: () => null, forms: new Map(), busy: new Set(), act: async () => false, tap: () => {}, report: () => {}, kinds: {}, islands: {}, seek: {}, store: kept });
 
 const has = (s: object, k: string) => Object.prototype.hasOwnProperty.call(s, k);
 const drop = (s: State | undefined, k: string): State => Object.fromEntries(Object.entries(s ?? {}).filter(([x]) => x !== k));
@@ -67,6 +69,11 @@ const top = (d: HTMLDialogElement | null) => {
   };
 };
 
+const confirmBox = (c: Confirm, end: (ok: boolean) => void) => {
+  const button = (label: string, ok: boolean, cls = "") => h("button", cls, { type: "button", onClick: () => end(ok) }, h("span", "as-button-label", null, label));
+  return h("dialog", "b-confirm as-surface", { role: "alertdialog", "aria-label": c.title, ref: top, onCancel: (e: SyntheticEvent) => (e.preventDefault(), end(false)) }, h("p", "", null, h("b", "", null, c.title)), c.message ? h("p", "m", null, c.message) : null, h("div", "bar", null, button("cancel", false), button(c.ok ?? "ok", true, c.destructive ? "bad" : "")));
+};
+
 /// The view's state for `screen`: edits over `start()`, the senders in flight, the confirm being asked and the context built from them.
 export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
   const props = useRef(p);
@@ -74,6 +81,7 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
   const [edits, setEdits] = useState<Record<string, State>>({});
   const [busy, setBusy] = useState<ReadonlySet<string>>(new Set());
   const [asking, setAsking] = useState<{ c: Confirm; done: (ok: boolean) => void } | null>(null);
+  const forms = useRef(new Map<string, FormRead>());
   const state = start(screen);
   for (const own of Object.values(edits)) for (const [k, x] of Object.entries(own)) if (has(state, k)) state[k] = x;
   const v = view(screen, state);
@@ -95,13 +103,19 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
     const act = async (a: Post): Promise<boolean> => {
       const k = a.block ?? a.action;
       if (live.current.busy.has(k) || (a.block != null && live.current.v.disabled.has(a.block))) return false;
+      const ref = a.form ? forms.current.get(a.form) : undefined;
+      const carry = ref ? ref.read() : undefined;
+      if (carry === null) return false;
       const c = a.confirm;
       if (c && !(await new Promise<boolean>((done) => setAsking({ c, done })))) return false;
       haptic(a.haptic);
       mark(k, true);
       try {
-        const sent = { screen: String(live.current.screen.id ?? ""), action: a.action, block: a.block ?? null, values: a.values ?? null };
-        return (await props.current.onAction(sent)) !== false;
+        const values = carry ? { ...a.values, ...carry } : (a.values ?? null);
+        const sent = { screen: String(live.current.screen.id ?? ""), action: a.action, block: a.block ?? null, values };
+        const ok = (await props.current.onAction(sent)) !== false;
+        if (ok) ref?.clear();
+        return ok;
       } catch (error) {
         report({ what: "failed", action: a.action, error });
         return false;
@@ -132,15 +146,8 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
       const b = form ? find(screen, form) : undefined;
       return (b ? start(b) : state)[k] ?? null;
     };
-    return { screen: String(screen.id ?? ""), locale: screen.locale ?? {}, v, state, edits, put, held, busy, act, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen, state), store: p.store ?? kept };
+    return { screen: String(screen.id ?? ""), locale: screen.locale ?? {}, v, state, edits, put, held, forms: forms.current, busy, act, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen, state), store: p.store ?? kept };
   }, [key, screen.id, p.kinds, p.islands, p.onFile, p.store]);
-  const end = (ok: boolean) => {
-    asking?.done(ok);
-    setAsking(null);
-  };
-  const button = (label: string, ok: boolean, cls = "") => h("button", cls, { type: "button", onClick: () => end(ok) }, h("span", "as-button-label", null, label));
-  const ask = asking
-    ? h("dialog", "b-confirm as-surface", { role: "alertdialog", "aria-label": asking.c.title, ref: top, onCancel: (e: SyntheticEvent) => (e.preventDefault(), end(false)) }, h("p", "", null, h("b", "", null, asking.c.title)), asking.c.message ? h("p", "m", null, asking.c.message) : null, h("div", "bar", null, button("cancel", false), button(asking.c.ok ?? "ok", true, asking.c.destructive ? "bad" : "")))
-    : null;
+  const ask = asking ? confirmBox(asking.c, (ok) => (asking.done(ok), setAsking(null))) : null;
   return { cx, ask };
 }

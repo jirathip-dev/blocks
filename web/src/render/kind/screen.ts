@@ -1,6 +1,6 @@
 import { type Blk, columns, navDrawer, sideColumn } from "../../core/tree.ts";
 import type { Act, Block, Nav, Screen } from "../../gen/types.ts";
-import { haptic, offable, sends, urlOf } from "../act.ts";
+import { fire, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
@@ -34,7 +34,7 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
   const head = el("p", "tabh");
   const button = (a: Act, cls: string) => {
     const x = btn(a.label, cls, urlOf(a.tap), sends(a.tap, a.action));
-    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
+    x.onclick = () => fire(a, x, c);
     return offable(x, a);
   };
   const ham = navOpener(b);

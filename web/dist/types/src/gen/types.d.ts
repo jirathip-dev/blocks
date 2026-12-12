@@ -12,6 +12,7 @@ export type Act = {
     action?: string | null;
     confirm?: Confirm | null;
     enabled?: Expr | null;
+    form?: string | null;
     haptic?: Haptic | null;
     icon?: string | null;
     label: string;
@@ -197,6 +198,7 @@ export type Button = {
     action?: string | null;
     confirm?: Confirm | null;
     enabled?: Expr | null;
+    form?: string | null;
     hint?: string | null;
     id?: string | null;
     label: string;
@@ -1679,6 +1681,7 @@ export type Steps = {
 export type StepsStyle = "stepper" | "dots";
 export type Submit = {
     action: string;
+    empty?: boolean | null;
     label: string;
     off?: boolean | null;
     values?: Record<string, unknown> | null;

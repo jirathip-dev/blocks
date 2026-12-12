@@ -196,6 +196,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "label", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
         Slot { name: "confirm", ty: "Confirm", need: false, names: &["Confirm"], sends: false },
+        Slot { name: "form", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "hint", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "style", ty: "\"primary\"|\"plain\"|\"destructive\"", need: false, names: &[], sends: false },
         Slot { name: "tap", ty: "Tap", need: false, names: &["Tap"], sends: true },
@@ -551,7 +552,7 @@ pub(crate) static KINDS: &[Card] = &[
 
 #[rustfmt::skip]
 pub(crate) static PARTS: &[Part] = &[
-    Part { name: "Act", input: "", line: "{label: string, action?: string, confirm?: Confirm, haptic?: \"light\"|\"success\"|\"warning\"|\"heavy\", icon?: string, menu?: Act[], tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
+    Part { name: "Act", input: "", line: "{label: string, action?: string, confirm?: Confirm, form?: string, haptic?: \"light\"|\"success\"|\"warning\"|\"heavy\", icon?: string, menu?: Act[], tap?: Tap, tone?: Tone, values?: {}}", names: &["Act", "Confirm", "Tap", "Tone"] },
     Part { name: "Activity", input: "", line: "{phrase: string, since: string, shimmer?: bool}", names: &[] },
     Part { name: "Attachment", input: "", line: "{name: string, tap: Tap, src?: string}", names: &["Tap"] },
     Part { name: "Autosave", input: "", line: "{action: string, state?: \"saved\"|\"dirty\"|\"saving\"|\"conflict\", version?: string, wait?: number}", names: &[] },
@@ -660,7 +661,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "SignatureField", input: "signature", line: "{type: \"signature\", name: string, divider?: bool, doc?: string, error?: string, file?: FileRef, label?: string, typed?: bool, was?: string}", names: &["FileRef"] },
     Part { name: "SliderField", input: "slider", line: "{type: \"slider\", max: number, min: number, name: string, divider?: bool, doc?: string, error?: string, label?: string, step?: number, unit?: string, value?: number, was?: string}", names: &[] },
     Part { name: "Stage", input: "", line: "{id: string, label: string, sub?: string, tap?: Tap}", names: &["Tap"] },
-    Part { name: "Submit", input: "", line: "{action: string, label: string, off?: bool, values?: {}}", names: &[] },
+    Part { name: "Submit", input: "", line: "{action: string, label: string, empty?: bool, off?: bool, values?: {}}", names: &[] },
     Part { name: "TableRow", input: "", line: "{cells: {}, id: string, estimated?: string[], fixed?: bool, fold?: SectionFold, group?: bool, tap?: Tap, tone?: Tone}", names: &["SectionFold", "Tap", "Tone"] },
     Part { name: "TableSelect", input: "", line: "{actions: BulkAction[]}", names: &["BulkAction"] },
     Part { name: "TableSort", input: "", line: "{by: string, dir: \"asc\"|\"desc\"}", names: &[] },

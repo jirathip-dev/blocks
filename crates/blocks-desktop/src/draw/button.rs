@@ -17,7 +17,7 @@ fn draw(b: &Button, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     match (tap, &b.action) {
         (Some(t), _) => act::tap(ui, cx, t),
-        (None, Some(a)) => act::send(cx, a, b.values.clone().unwrap_or_default()),
+        (None, Some(a)) => act::send(cx, a, act::with_form(cx, b.values.as_ref(), b.form.as_deref())),
         (None, None) => {}
     }
 }

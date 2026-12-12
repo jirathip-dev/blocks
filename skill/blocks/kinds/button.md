@@ -1,6 +1,6 @@
 # `button`
 
-A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why).
+A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why); `form` names a form on the screen whose values its action sends too, over its own `values`.
 
 The Rust type `Button`; in TS, `button(fields: Button)` from `web/src/gen/builders.ts`.
 
@@ -11,6 +11,7 @@ The Rust type `Button`; in TS, `button(fields: Button)` from `web/src/gen/builde
 | `action` | `string` | optional |
 | `confirm` | `Confirm` | optional |
 | `enabled` | `Expr` | optional |
+| `form` | `string` | optional |
 | `hint` | `string` | optional |
 | `id` | `string` | optional |
 | `label` | `string` | required |

@@ -1,5 +1,5 @@
 import type { Act, Choice } from "../../gen/types.ts";
-import { haptic, offable, sends, urlOf } from "../act.ts";
+import { fire, offable, sends, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { svgIcon } from "../icon.ts";
@@ -29,6 +29,6 @@ function act(a: Act, b: Choice, c: Ctx): HTMLElement {
   if (svg) m.replaceChildren(svg);
   Object.assign(m, { title: a.label });
   m.setAttribute("aria-label", a.label);
-  m.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic }, m));
+  m.onclick = () => fire(a, m, c, b.id);
   return offable(m, a);
 }

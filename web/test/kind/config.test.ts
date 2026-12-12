@@ -202,3 +202,81 @@ test("a form sends on its own field rules whatever their names, and not while a 
   await later();
   strictEqual(sent.length, 1);
 });
+
+test("a button in a card sends the form it names over its own values, an empty note too, and a button naming none sends only its own", async () => {
+  const sent = [];
+  const c = ctx({ act: async (a) => (sent.push(a), true) });
+  const decide = (id, label, form) => ({ type: "button", id, label, action: "decide", values: { decision: id }, ...(form ? { form } : {}) });
+  const card = {
+    type: "card",
+    id: "po-7",
+    title: "PO 7",
+    blocks: [{ type: "form", id: "note-7", fields: [{ type: "text", name: "note", label: "Note" }] }],
+    buttons: [decide("approve", "Approve", "note-7"), decide("reject", "Reject", "note-7"), decide("later", "Later")],
+  };
+  const e = render(card, c);
+  const press = async (label) => (e.querySelectorAll("button").find((b) => b.textContent === label).onclick(), await later());
+  await press("Approve");
+  ctl(rows(e.querySelector(".form"))[0]).value = "over budget";
+  await press("Reject");
+  await press("Later");
+  deepStrictEqual(sent, [
+    { action: "decide", block: "approve", values: { decision: "approve", note: "" }, confirm: undefined, haptic: undefined },
+    { action: "decide", block: "reject", values: { decision: "reject", note: "over budget" }, confirm: undefined, haptic: undefined },
+    { action: "decide", block: "later", values: { decision: "later" }, confirm: undefined, haptic: undefined },
+  ]);
+});
+
+test("an act on form.beside or modal.actions sends the form it names over its own values", async () => {
+  const sent = [];
+  const c = ctx({ act: async (a) => (sent.push(a), true) });
+  const f = render(
+    {
+      type: "form",
+      id: "review",
+      fields: [{ type: "text", name: "note", label: "Note" }],
+      submit: { label: "Approve", action: "approve", empty: true },
+      beside: { label: "Reject", action: "reject", values: { decision: "reject" }, form: "review" },
+    },
+    c,
+  );
+  ctl(rows(f)[0]).value = "needs quote";
+  f.querySelectorAll("button").find((b) => b.textContent === "Reject").onclick();
+  await later();
+  const m = render(
+    {
+      type: "modal",
+      id: "dlg",
+      title: "Decide",
+      actions: [{ label: "Send back", action: "back", values: { decision: "back" }, form: "m-note" }],
+      blocks: [{ type: "form", id: "m-note", fields: [{ type: "text", name: "note", label: "Note", value: "missing po" }] }],
+    },
+    c,
+  );
+  m.querySelectorAll("button").find((b) => b.textContent === "Send back").onclick();
+  await later();
+  deepStrictEqual(sent, [
+    { action: "reject", values: { decision: "reject", note: "needs quote" }, confirm: undefined, haptic: undefined },
+    { action: "back", block: "dlg", values: { decision: "back", note: "missing po" }, confirm: undefined, haptic: undefined },
+  ]);
+});
+
+test("a form whose submit allows empty sends with every field empty unless a check fails", async () => {
+  const sent = [];
+  const c = ctx({ act: async (a) => (sent.push(a), true) });
+  const note = (empty, checks) => ({
+    type: "form",
+    id: "note",
+    fields: [{ type: "text", name: "note", ...(checks ? { checks } : {}) }],
+    submit: { label: "Approve", action: "approve", ...(empty ? { empty } : {}) },
+  });
+  render(note(false), c).querySelector("button").onclick();
+  await later();
+  deepStrictEqual(sent, []);
+  render(note(true, [{ ok: { is: { value: { get: "note" }, pattern: "filled" } }, say: "required" }]), c).querySelector("button").onclick();
+  await later();
+  deepStrictEqual(sent, []);
+  render(note(true), c).querySelector("button").onclick();
+  await later();
+  deepStrictEqual(sent, [{ action: "approve", block: "note", values: { note: "" } }]);
+});

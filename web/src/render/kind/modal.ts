@@ -1,7 +1,7 @@
 import { boxed, moves, split, swipes, variant } from "../../core/kind/modal.ts";
 import type { Act, Block, Label, Modal } from "../../gen/types.ts";
 import { type Done, framed, type Kept } from "../../modal.ts";
-import { offable, sends, urlOf } from "../act.ts";
+import { fire, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
@@ -67,7 +67,7 @@ function body(b: Modal, c: Ctx): HTMLElement[] {
 export function modal(b: Modal, c: Ctx): HTMLElement {
   const acts = (b.actions ?? []).map((a: Act) => {
     const x = btn(a.label, "mda", urlOf(a.tap), sends(a.tap, a.action));
-    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, block: b.id, values: a.values ?? {}, confirm: a.confirm }, x));
+    x.onclick = () => fire(a, x, c, b.id);
     return offable(x, a);
   });
   return box(b, body(b, c), { done: (a) => c.act(a), store: c.store, acts });

@@ -271,6 +271,10 @@ impl<'a> Cx<'a> {
         &self.local.values
     }
 
+    pub(crate) fn form(&self, id: &str) -> Option<&'a Fields> {
+        self.local.forms.get(id)
+    }
+
     pub(crate) fn held(&self, key: &str) -> Option<&'a Value> {
         let local = self.local;
         let form = self.me.and_then(|me| local.forms.get(me));
