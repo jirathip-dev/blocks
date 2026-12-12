@@ -18,7 +18,7 @@
 - don't let a stream's memory grow with its length (enforced by: CI soak)
 - don't run CI on a self-hosted runner (enforced by: none)
 - don't add a kind without its stress fixtures: long-text, empty and many-row where the table says they apply (enforced by: a test over the generated Kind list; CI web and swift harness checks)
-- don't stress the shared host from a lane: no `yes`, `stress` or busy loops, no N parallel copies; cap the run or reproduce under load in CI (enforced by: hook HOST_STRESS)
+- don't land a design render or mockup under docs/design/: only its README.md lands, drover moves the rest to the design branch (enforced by: design-renders `! git diff --name-only --diff-filter=A "$(git merge-base HEAD origin/staging 2>/dev/null || git merge-base HEAD staging)" HEAD -- docs/design | grep -v '/README\.md$' | sed 's|$|:1: only README.md lands under docs/design/; drover moves renders and mockups to the design branch, so git rm them|' | grep .`, shadow since 2026-12-12)
 - don't change expr, behave, gesture, patch or mirror in one language without the cross-language fixtures passing (enforced by: CI rust test, CI web and CI swift on fixtures/protocol, fixtures/behave and fixtures/gesture with the fixed seeds per PR; the nightly sim pipeline across the three languages, .drover/pipelines/sim.toml)
 - don't change the schema, the wire, a builder or the look without a For apps line in the PR body (enforced by: CI, the For apps check)
 - don't let an app replace a core kind's view (enforced by: Built::check's Clash fault; the app-kind registration refuses a core kind's name in web and SwiftUI)
