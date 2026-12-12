@@ -17,6 +17,8 @@ const rows = [
   ["fills", { fills: "outline" }, ".spi.done .spm", "", "backgroundColor", (v) => v === "rgba(0, 0, 0, 0)"],
   ["buttons unbracketed", { buttons: "filled" }, ".b-button", "::before", "content", (v) => v === "none"],
   ["buttons filled primary", { buttons: "filled" }, ".primary", "", "backgroundColor", (v) => v !== "rgba(0, 0, 0, 0)"],
+  ["buttons pill primary", { buttons: "pill" }, ".primary", "", "backgroundColor", (v) => v !== "rgba(0, 0, 0, 0)"],
+  ["buttons pill corners", { buttons: "pill" }, ".b-button", "", "borderTopLeftRadius", (v) => v === "999px"],
   ["button label case", { labels: { button: { case: "as-is" } } }, ".b-button>span", "", "textTransform", (v) => v === "none"],
   ["marks", { marks: "text" }, ".spi.done .spm", "::after", "content", (v) => v === '"done"'],
   ["sections", { sections: "quiet" }, ".sec>.sh", "", "fontSize", (v) => v === "11px"],

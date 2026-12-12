@@ -20,7 +20,7 @@ test("the five site looks have the codes Rust pins and decode to their style", (
 });
 
 test("each axis round-trips every value, space, radius and motion on each quarter step", () => {
-  const values = { type: ["default", "mono", "serif", "inter"], page: ["dots", "plain"], current: ["bar", "fill"], frames: ["line", "fill"], corners: ["one", "nested"], sizes: ["fit", "readable"], easing: ["standard", "calm", "bouncy", "spring"], figures: ["default", "tabular"], surface: ["glass", "dashed", "solid"], fills: ["tint", "outline", "solid"], buttons: ["plain", "filled"], marks: ["symbols", "text"], sections: ["title", "quiet"] };
+  const values = { type: ["default", "mono", "serif", "inter"], page: ["dots", "plain"], current: ["bar", "fill"], frames: ["line", "fill"], corners: ["one", "nested"], sizes: ["fit", "readable"], easing: ["standard", "calm", "bouncy", "spring"], figures: ["default", "tabular"], surface: ["glass", "dashed", "solid"], fills: ["tint", "outline", "solid"], buttons: ["plain", "filled", "pill"], marks: ["symbols", "text"], sections: ["title", "quiet"] };
   for (const [axis, all] of Object.entries(values)) for (const v of all) round({ ...plain, [axis]: v });
   for (const axis of ["space", "radius", "motion"]) {
     for (let i = 0; i <= 16; i++) round({ ...plain, [axis]: i / 4 });
@@ -47,6 +47,12 @@ test("a plain page takes a new top digit, the code Rust pins, and every older co
   strictEqual(encode({ ...plain, page: "plain" }), "17mwx6");
   deepStrictEqual(decode("17mwx6").style, { ...plain, page: "plain" });
   strictEqual(plain.page, "dots");
+});
+
+test("pill takes a new top digit, the code Rust pins, and every older code reads the same", () => {
+  strictEqual(encode({ ...plain, buttons: "pill" }), "1dhaex6");
+  deepStrictEqual(decode("1dhaex6").style, { ...plain, buttons: "pill" });
+  strictEqual(encode(plain), "101yx6");
 });
 
 test("a bad code is refused with why", () => {

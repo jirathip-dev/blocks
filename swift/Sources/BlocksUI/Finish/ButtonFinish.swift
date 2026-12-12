@@ -11,8 +11,9 @@ internal struct CardButton: View {
         let palette = look.palette
         let tint = tint ?? palette.link
         let solid = look.style.fills == .solid
+        let pill = look.style.buttons == .pill
         let (ink, fill): (Color, Color) =
-            look.style.buttons == .filled
+            look.style.buttons == .filled || pill
             ? (primary ? palette.background : tint, primary ? tint : .clear)
             : (
                 primary ? (palette.dark ? Color.black : .white) : solid ? palette.background : tint,
@@ -20,8 +21,8 @@ internal struct CardButton: View {
             )
         LookText(.button, title, 15, primary ? .semibold : .regular)
             .padding(.horizontal, 14).frame(height: 36).frame(maxWidth: .infinity)
-            .finished(.ground(.button, radius: look.pillCorner, tint: self.tint, variant: primary ? .primary : nil)) {
-                $0.foregroundStyle(ink).background(fill, in: look.pill)
+            .finished(.ground(.button, radius: pill ? FinishPart.pill : look.pillCorner, tint: self.tint, variant: primary ? .primary : nil)) {
+                $0.foregroundStyle(ink).background(fill, in: pill ? AnyShape(Capsule()) : look.pill)
             }
             .accessibilityLabel(title)
     }

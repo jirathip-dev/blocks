@@ -24,7 +24,7 @@ const header = (page, id) =>
 
 test("a folding section's header keeps its chevron and stays start-aligned under each buttons value, at 390 and 1440", async () => {
   mkdirSync(shots, { recursive: true });
-  for (const buttons of ["plain", "filled"])
+  for (const buttons of ["plain", "filled", "pill"])
     for (const width of [390, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 400 } });
       await page.setContent(`<!doctype html><meta charset=utf-8><style>${sheet}</style><style>${css(defaultPair, { buttons })}</style><body>${body}`);

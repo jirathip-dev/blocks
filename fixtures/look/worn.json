@@ -152,6 +152,9 @@
       "filled": [
         "button"
       ],
+      "pill": [
+        "button"
+      ],
       "plain": []
     },
     "corners": {

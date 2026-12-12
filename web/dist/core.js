@@ -136,7 +136,7 @@ var rules = {
   sizes: { "fit": "", "readable": ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}.st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4);color:var(--fg)}.st b{font-size:calc(1.6 * var(--fs));line-height:1.2}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}.spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}:is(.df,.dff,.dfb){font-size:var(--fs-meta)}@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}label:has(>input:is([type=checkbox],[type=radio])){min-height:var(--ctl)}label:not(.fd):has(>input:is([type=checkbox],[type=radio])){display:inline-flex;align-items:center}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:-.022em}}" },
   surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
-  buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}' },
+  buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}', "pill": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}button,a.btn{border-radius:999px}' },
   marks: { "symbols": "", "text": ".as-mark{width:auto;font-size:0}.as-mark::after{content:attr(data-mark);font-size:var(--fs-meta)}" },
   sections: { "title": "", "quiet": ".as-header-label{font-size:var(--fs-meta);font-weight:400}.as-section-label{font-size:var(--fs-meta);font-weight:400}" }
 };
@@ -552,7 +552,7 @@ var FIGURES = ["default", "tabular"];
 var PAGES = ["dots", "plain"];
 var SURFACES = ["glass", "dashed", "solid"];
 var FILLS = ["tint", "outline", "solid"];
-var BUTTONS = ["plain", "filled"];
+var BUTTONS = ["plain", "filled", "pill"];
 var MARKS = ["symbols", "text"];
 var SECTIONS = ["title", "quiet"];
 var CURRENTS = ["bar", "fill"];
@@ -562,7 +562,8 @@ var SIZES = ["fit", "readable"];
 var CASES = ["as-is", "lower", "upper"];
 var ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 var STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 11;
+var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 12;
+var PRESSES = 2;
 var MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 var b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var unb64 = (t) => Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -580,7 +581,7 @@ function encode(style, scheme = null) {
     [EASINGS.indexOf(style.easing ?? "standard") % CURVES, CURVES],
     [SURFACES.indexOf(style.surface ?? "glass"), 3],
     [FILLS.indexOf(style.fills ?? "tint"), 3],
-    [BUTTONS.indexOf(style.buttons ?? "plain"), 2],
+    [BUTTONS.indexOf(style.buttons ?? "plain") % PRESSES, PRESSES],
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
     [FIGURES.indexOf(style.figures ?? "default"), 2],
@@ -590,7 +591,8 @@ function encode(style, scheme = null) {
     [CURRENTS.indexOf(style.current ?? "bar"), 2],
     [FRAMES.indexOf(style.frames ?? "line"), 2],
     [CORNERS.indexOf(style.corners ?? "one"), 2],
-    [SIZES.indexOf(style.sizes ?? "fit"), 2]
+    [SIZES.indexOf(style.sizes ?? "fit"), 2],
+    [Math.floor(BUTTONS.indexOf(style.buttons ?? "plain") / PRESSES), 2]
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes = [];
@@ -650,13 +652,17 @@ function decode(code) {
   const radius = take(STEPS);
   const motion = take(STEPS);
   const curve = digit(CURVES);
-  const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
+  const surface = take(SURFACES);
+  const fills = take(FILLS);
+  const press = digit(PRESSES);
+  const rest = { marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
   const easing = EASINGS[curve + CURVES * digit(2)];
   const page = take(PAGES);
   const type = TYPES[kind + KINDS * digit(2)];
   const more = { page, current: take(CURRENTS), frames: take(FRAMES), corners: take(CORNERS), sizes: take(SIZES) };
-  if (easing === void 0 || type === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
-  const style = { type, space, radius, motion, easing, ...rest, ...more, labels: {} };
+  const buttons = BUTTONS[press + PRESSES * digit(2)];
+  if (easing === void 0 || type === void 0 || buttons === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style = { type, space, radius, motion, easing, surface, fills, buttons, ...rest, ...more, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));

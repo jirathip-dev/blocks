@@ -46,8 +46,9 @@ struct Themes {
 impl Themes {
     fn new(name: &str) -> Themes {
         let dir = fresh(&format!("{name}-repo"));
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/theme-repo/themes");
-        copy(&fixture, &dir.join("themes"));
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        copy(&root.join("fixtures/theme-repo/themes"), &dir.join("themes"));
+        copy(&root.join("themes"), &dir.join("themes"));
         git(&dir, &["init", "-q", "-b", "main"]);
         git(&dir, &["config", "user.email", "t@example.com"]);
         git(&dir, &["config", "user.name", "t"]);
@@ -181,6 +182,27 @@ fn a_bump_sets_the_files_checksum_and_writes_the_outputs_and_a_second_bump_chang
         rules(&json["warned"]).is_empty() && rules(&json["new"]).is_empty(),
         "{json}"
     );
+}
+
+#[test]
+fn a_pin_of_clean_neutral_or_neutral_pill_from_blocks_own_themes_writes_the_goldens() {
+    let themes = Themes::new("clean");
+    for variant in ["neutral", "neutral-pill"] {
+        let app = App::bumped(&format!("clean-{variant}"), &themes, "clean", Some(variant));
+        let want = themes.shasum(&["clean/theme.json", &format!("clean/variants/{variant}.json")]);
+        let config: Value = serde_json::from_str(&app.read(".blocks/guard.json")).unwrap();
+        assert_eq!(config["theme"]["sha256"], want.as_str());
+        let golden = |f: &str| {
+            std::fs::read_to_string(format!(
+                "{}/../../fixtures/theme-repo/gen/clean.{variant}.{f}",
+                env!("CARGO_MANIFEST_DIR")
+            ))
+            .unwrap()
+        };
+        assert_eq!(app.read("web/tokens.css"), golden("css"));
+        assert_eq!(app.read("apple/theme.json"), golden("json"));
+        assert_eq!(app.check().0, 0);
+    }
 }
 
 #[test]
@@ -364,6 +386,10 @@ fn theme_gate_lists_every_brand_and_variant_with_its_checksum_and_fails_on_a_gat
     for (name, files) in [
         ("acme/app", ["acme/theme.json", "acme/variants/app.json"]),
         ("clean/neutral", ["clean/theme.json", "clean/variants/neutral.json"]),
+        (
+            "clean/neutral-pill",
+            ["clean/theme.json", "clean/variants/neutral-pill.json"],
+        ),
     ] {
         let sum = themes.shasum(&files);
         assert!(text.contains(&format!("ok    {name:<24} sha256 {sum}\n")), "{text}");

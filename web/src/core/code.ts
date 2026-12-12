@@ -9,7 +9,7 @@ const FIGURES = ["default", "tabular"] as const satisfies readonly (keyof typeof
 const PAGES = ["dots", "plain"] as const satisfies readonly (keyof typeof rules.page)[];
 const SURFACES = ["glass", "dashed", "solid"] as const satisfies readonly (keyof typeof rules.surface)[];
 const FILLS = ["tint", "outline", "solid"] as const satisfies readonly (keyof typeof rules.fills)[];
-const BUTTONS = ["plain", "filled"] as const satisfies readonly (keyof typeof rules.buttons)[];
+const BUTTONS = ["plain", "filled", "pill"] as const satisfies readonly (keyof typeof rules.buttons)[];
 const MARKS = ["symbols", "text"] as const satisfies readonly (keyof typeof rules.marks)[];
 const SECTIONS = ["title", "quiet"] as const satisfies readonly (keyof typeof rules.sections)[];
 const CURRENTS = ["bar", "fill"] as const satisfies readonly (keyof typeof rules.current)[];
@@ -19,7 +19,8 @@ const SIZES = ["fit", "readable"] as const satisfies readonly (keyof typeof rule
 const CASES = ["as-is", "lower", "upper"] as const satisfies readonly Case[];
 const ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 const STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 11;
+const SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 12;
+const PRESSES = 2;
 const MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 
 /// A look code's style and the scheme pair it names (null: blocks' own pair).
@@ -44,7 +45,7 @@ export function encode(style: Scale, scheme: string | null = null): string {
     [EASINGS.indexOf(style.easing ?? "standard") % CURVES, CURVES],
     [SURFACES.indexOf(style.surface ?? "glass"), 3],
     [FILLS.indexOf(style.fills ?? "tint"), 3],
-    [BUTTONS.indexOf(style.buttons ?? "plain"), 2],
+    [BUTTONS.indexOf(style.buttons ?? "plain") % PRESSES, PRESSES],
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
     [FIGURES.indexOf(style.figures ?? "default"), 2],
@@ -55,6 +56,7 @@ export function encode(style: Scale, scheme: string | null = null): string {
     [FRAMES.indexOf(style.frames ?? "line"), 2],
     [CORNERS.indexOf(style.corners ?? "one"), 2],
     [SIZES.indexOf(style.sizes ?? "fit"), 2],
+    [Math.floor(BUTTONS.indexOf(style.buttons ?? "plain") / PRESSES), 2],
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes: number[] = [];
@@ -117,13 +119,17 @@ export function decode(code: string): Decoded {
   const radius = take(STEPS);
   const motion = take(STEPS);
   const curve = digit(CURVES);
-  const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
+  const surface = take(SURFACES);
+  const fills = take(FILLS);
+  const press = digit(PRESSES);
+  const rest = { marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
   const easing = EASINGS[curve + CURVES * digit(2)];
   const page = take(PAGES);
   const type = TYPES[kind + KINDS * digit(2)];
   const more = { page, current: take(CURRENTS), frames: take(FRAMES), corners: take(CORNERS), sizes: take(SIZES) };
-  if (easing === undefined || type === undefined) throw new Error("an axis value this reader does not know: made by a newer blocks");
-  const style: Scale = { type, space, radius, motion, easing, ...rest, ...more, labels: {} };
+  const buttons = BUTTONS[press + PRESSES * digit(2)];
+  if (easing === undefined || type === undefined || buttons === undefined) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style: Scale = { type, space, radius, motion, easing, surface, fills, buttons, ...rest, ...more, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));

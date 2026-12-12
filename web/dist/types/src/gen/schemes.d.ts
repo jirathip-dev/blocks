@@ -51,6 +51,7 @@ export declare const rules: {
     buttons: {
         plain: string;
         filled: string;
+        pill: string;
     };
     marks: {
         symbols: string;

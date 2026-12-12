@@ -184,3 +184,15 @@ fn a_plain_page_takes_a_new_top_digit_so_every_older_code_reads_with_the_dot_gri
     assert_eq!("17mwx6".parse::<LookCode>().unwrap().style(), &style);
     assert_eq!(plain().page, Backdrop::Dots);
 }
+
+#[test]
+fn pill_takes_a_new_top_digit_so_every_older_code_reads_the_same_and_reads_back_as_pill() {
+    let style = |buttons| Style { buttons, ..plain() };
+    assert_eq!(
+        LookCode::new(style(Buttons::Plain), None).unwrap().to_string(),
+        "101yx6"
+    );
+    let pill = LookCode::new(style(Buttons::Pill), None).unwrap().to_string();
+    assert_eq!(pill, "1dhaex6");
+    assert_eq!(pill.parse::<LookCode>().unwrap().style(), &style(Buttons::Pill));
+}

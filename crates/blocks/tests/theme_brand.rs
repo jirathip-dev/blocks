@@ -1,7 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use blocks::theme::{
-    resolve, Backdrop, Brand, Buttons, Figures, LabelCase, LabelRole, Mode, Name, Pinned, ThemeError, ThemeVariant,
+    resolve, Backdrop, Brand, Buttons, Figures, LabelCase, LabelRole, Mode, Name, Pinned, Style, Surface, ThemeError,
+    ThemeVariant,
 };
 
 fn repo() -> PathBuf {
@@ -9,7 +10,13 @@ fn repo() -> PathBuf {
 }
 
 fn bytes(path: &str) -> Vec<u8> {
-    std::fs::read(repo().join("themes").join(path)).unwrap()
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes").join(path);
+    std::fs::read(if root.exists() {
+        root
+    } else {
+        repo().join("themes").join(path)
+    })
+    .unwrap()
 }
 
 fn name(n: &str) -> Name {
@@ -36,6 +43,7 @@ fn the_goldens_are_what_css_and_json_write() {
         ("acme.night", "acme", Some("night")),
         ("acme.app", "acme", Some("app")),
         ("clean.neutral", "clean", Some("neutral")),
+        ("clean.neutral-pill", "clean", Some("neutral-pill")),
     ] {
         let pinned = theme(brand, variant).unwrap();
         let (css, json) = (pinned.css(), pinned.json());
@@ -113,6 +121,31 @@ fn a_neutral_accent_draws_the_accent_in_each_modes_text_colour_over_its_brands_s
     assert_eq!(neutral.style(), clean.style());
     assert_eq!(neutral.style().buttons, Buttons::Filled);
     assert_eq!(neutral.style().page, Backdrop::Plain);
+}
+
+#[test]
+fn clean_neutral_pill_is_clean_neutral_with_pill_buttons_on_glass() {
+    let (neutral, pill) = (
+        theme("clean", Some("neutral")).unwrap(),
+        theme("clean", Some("neutral-pill")).unwrap(),
+    );
+    assert_eq!(pill.schemes().light.tokens, neutral.schemes().light.tokens);
+    assert_eq!(pill.schemes().dark.tokens, neutral.schemes().dark.tokens);
+    assert_eq!(
+        (pill.style().buttons, pill.style().surface),
+        (Buttons::Pill, Surface::Glass)
+    );
+    assert_eq!(
+        Style {
+            buttons: Buttons::Filled,
+            ..pill.style().clone()
+        },
+        *neutral.style()
+    );
+    let css = pill.css();
+    assert!(css.contains("button,a.btn{border-radius:999px}"), "{css}");
+    assert!(css.contains("background:var(--l);color:var(--bg)"), "{css}");
+    assert!(!neutral.css().contains("999px"), "{}", neutral.css());
 }
 
 #[test]
