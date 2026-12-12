@@ -15,7 +15,7 @@ export type Built = Of<"screen"> & { readonly [checked]: true };
 type Obj = Record<string, unknown>;
 
 const KINDS = Object.keys(hooks);
-const LISTS = ["blocks", "rows", "buttons"];
+const LISTS = ["blocks", "rows", "buttons", "peek"];
 const DRAWN = ["row", "text", "island"];
 const NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
 

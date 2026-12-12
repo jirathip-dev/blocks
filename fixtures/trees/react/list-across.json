@@ -1,0 +1,64 @@
+{
+  "kind": "list",
+  "id": "across",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "across",
+  "children": [
+    {
+      "kind": "row",
+      "id": "t-nori",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Nori",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "t-ana",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Ana",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "t-crit",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Design crit",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "t-ben",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Ben",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "t-launch",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Launch team",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "t-lunch",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Lunch plans",
+      "children": []
+    }
+  ]
+}

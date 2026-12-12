@@ -32,7 +32,7 @@ pub(super) fn with_menu(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, add: impl FnO
         });
     }
     list.extend(b.menu.iter().flatten().cloned());
-    let picked = menu::beside_picked(ui, cx, &b.name, &list, add);
+    let picked = menu::beside_picked(ui, cx, &b.name, &list, true, add);
     let adds = |a: &Act| b.react.is_some() && list.first().is_some_and(|f| std::ptr::eq(f, a));
     match picked {
         Some(a) if adds(a) => true,

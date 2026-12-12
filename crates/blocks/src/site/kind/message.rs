@@ -149,8 +149,9 @@ fn divider(w: &mut W<'_>, b: &Value, name: &str) {
 fn face(w: &mut W<'_>, b: &Value, role: &str, who: bool, group: bool) {
     let name = get(b, "name").unwrap_or_default();
     let initial = name.trim().chars().next().map(String::from).unwrap_or_default();
+    let arriving: &[(&str, &str)] = if on(b, "arriving") { &[("data-arriving", "true")] } else { &[] };
     if who {
-        w.open("span", "gav", &[("aria-hidden", "true")]);
+        w.open("span", "gav", &[[("aria-hidden", "true")].as_slice(), arriving].concat());
         w.text(&initial);
         w.close("span");
     } else if role != "system" && !group {
@@ -158,11 +159,12 @@ fn face(w: &mut W<'_>, b: &Value, role: &str, who: bool, group: bool) {
             w.open(
                 "img",
                 "mav b-message__avatar",
-                &[("src", src), ("alt", ""), ("aria-hidden", "true")],
+                &[[("src", src), ("alt", ""), ("aria-hidden", "true")].as_slice(), arriving].concat(),
             );
         } else {
             let face = super::face::picked(name);
-            w.open("span", "mav ini", &[("aria-hidden", "true"), ("data-face", face)]);
+            let at = [[("aria-hidden", "true"), ("data-face", face)].as_slice(), arriving].concat();
+            w.open("span", "mav ini", &at);
             w.text(&initial);
             w.close("span");
         }

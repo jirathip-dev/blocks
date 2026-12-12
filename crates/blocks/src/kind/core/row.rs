@@ -1,9 +1,10 @@
-use crate::kind::{Accessory, Act, Bar, Block, Figure, Fit, Label, Round, RowStyle, RowTick, Shown, Tap, Tone, Toned};
+use crate::kind::sample::stack;
+use crate::kind::{Accessory, Message, Role, Act, Bar, Block, Figure, Fit, Label, Round, RowStyle, RowTick, Shown, Tap, Tone, Toned};
 
 listed! { 4: Row(Row) = "row" }
 
 kind! {
-    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
     pub struct Row {
         id: Option<String>,
         key: Option<String>,
@@ -28,6 +29,7 @@ kind! {
         rounds: Option<Vec<Round>>,
         bar: Option<Bar>,
         current: Option<bool>,
+        peek: Option<Vec<Block>>,
     }
 }
 
@@ -73,6 +75,24 @@ pub(super) fn sample() -> Vec<Block> {
         .badge(ready)
         .button(act("Attach", "attach-doc"))
         .menu(vec![act("Rename", "rename-doc"), act("Remove", "remove-doc")]);
+    let said = |id: &str, name: &str, text: &str| {
+        let m = Message::new(Role::Agent, name).id(id).blocks(vec![super::super::sample::text(&format!("{id}-t"), text)]);
+        Block::Message(Box::new(m))
+    };
+    let menu = ["Mark unread", "Pin", "Rename", "Hide"].map(|l| act(l, &format!("{}-crit", l.to_lowercase().replace(' ', "-"))));
+    let crit = Row::new("Design crit")
+        .id("peek")
+        .figure(stack(&["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"]))
+        .value(Shown::Text("9:41".into()))
+        .tap(Tap {
+            action: Some("open-crit".into()),
+            ..Tap::default()
+        })
+        .menu(menu.to_vec())
+        .peek(vec![
+            said("crit-1", "Ana", "Pushed the new header."),
+            said("crit-2", "Ben", "Looks good on the phone."),
+        ]);
     let snippet = Label {
         text: Shown::Text(
             "🚗 Cafe\u{301} note: got the driveway quote from Somchai today, it covers the drive, the gate and the drainage along the side path".into(),
@@ -84,6 +104,7 @@ pub(super) fn sample() -> Vec<Block> {
     vec![
         Block::Row(Box::new(build().key("#686").badge(passed))),
         Block::Row(Box::new(doc)),
+        Block::Row(Box::new(crit)),
         Block::Row(Box::new(hit)),
     ]
 }

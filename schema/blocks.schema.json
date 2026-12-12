@@ -3323,7 +3323,7 @@
       "description": "A field's value: text, a number or a switch."
     },
     "Figure": {
-      "description": "A row's figure: its state, tool, icon or avatar.",
+      "description": "A row's figure: its state, tool, icon or avatar; `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.",
       "properties": {
         "act": {
           "type": [
@@ -3337,9 +3337,26 @@
             "null"
           ]
         },
+        "avatars": {
+          "items": {
+            "$ref": "#/$defs/Person"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "coat": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "count": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
             "null"
           ]
         },
@@ -3357,6 +3374,15 @@
         },
         "issue": {
           "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "limit": {
+          "format": "uint8",
+          "maximum": 255,
           "minimum": 0,
           "type": [
             "integer",
@@ -5454,8 +5480,14 @@
     },
     "List": {
       "additionalProperties": true,
-      "description": "A list of rows.",
+      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title.",
       "properties": {
+        "across": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "empty": {
           "type": [
             "string",
@@ -5821,7 +5853,7 @@
     },
     "Message": {
       "additionalProperties": true,
-      "description": "One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: \"group\"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run.",
+      "description": "One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: \"group\"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once.",
       "properties": {
         "activity": {
           "anyOf": [
@@ -5831,6 +5863,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "arriving": {
+          "type": [
+            "boolean",
+            "null"
           ]
         },
         "avatar": {
@@ -7537,6 +7575,30 @@
       ],
       "type": "object"
     },
+    "Person": {
+      "description": "One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), and `arriving` to fade it in once.",
+      "properties": {
+        "arriving": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "PhonePart": {
       "anyOf": [
         {
@@ -8350,7 +8412,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -8450,6 +8512,15 @@
         "menu": {
           "items": {
             "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "peek": {
+          "items": {
+            "$ref": "#/$defs/Block"
           },
           "type": [
             "array",
@@ -8999,7 +9070,7 @@
     },
     "Screen": {
       "additionalProperties": true,
-      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).",
+      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).",
       "properties": {
         "actions": {
           "items": {
@@ -9055,6 +9126,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Submit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "figure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Figure"
             },
             {
               "type": "null"

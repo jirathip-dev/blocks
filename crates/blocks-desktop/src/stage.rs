@@ -184,7 +184,7 @@ impl Stage {
             pictures: kit.pictures.as_ref(),
             local: &h.local,
             now: unix_now,
-            fresh: &self.arrivals.fresh,
+            arrivals: &self.arrivals,
         };
         let mut cx = Cx::new(ground, &mut rec, std::slice::from_ref(&h.plan));
         Frame::new().inner_margin(kit.look.margin()).show(ui, |ui| {

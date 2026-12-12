@@ -340,18 +340,67 @@ wire! {
 }
 
 wire! {
-    /// A row's figure: its state, tool, icon or avatar.
+    /// A row's figure: its state, tool, icon or avatar; `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.
     pub struct Figure {
         state: Option<Tone>,
         tool: Option<String>,
         icon: Option<String>,
         avatar: Option<String>,
+        avatars: Option<Vec<Person>>,
+        limit: Option<u8>,
+        count: Option<u32>,
         coat: Option<String>,
         grow: Option<String>,
         act: Option<String>,
         issue: Option<u64>,
         moment: Option<String>,
         load: Option<String>,
+    }
+}
+
+wire! {
+    /// One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), and `arriving` to fade it in once.
+    pub struct Person {
+        name: String,
+        image: Option<String>,
+        arriving: Option<bool>,
+    }
+}
+
+impl Person {
+    /// The face's palette slot from `0` to `11`, the same one a group message from this name gets.
+    #[must_use]
+    pub fn hue(&self) -> usize {
+        super::slot(&self.name)
+    }
+}
+
+impl Figure {
+    /// The faces the stack draws and the `+N` count past its `limit`: three people show all three, six show two and `+4`.
+    pub fn stack(&self) -> (&[Person], Option<u32>) {
+        let all = self.avatars.as_deref().unwrap_or_default();
+        let limit = usize::from(self.limit.unwrap_or(3).max(2));
+        let total = self
+            .count
+            .map_or(all.len(), |c| usize::try_from(c).unwrap_or(usize::MAX).max(all.len()));
+        if total <= limit {
+            return (all, None);
+        }
+        let shown = all.get(..limit - 1).unwrap_or(all);
+        (shown, u32::try_from(total - shown.len()).ok())
+    }
+
+    /// The stack read as one name in `locale`'s words: "Ana and Ben", "Ana, Ben and Chai", "Ana, Ben and 4 more".
+    pub fn said(&self, locale: &super::Locale) -> String {
+        let (faces, more) = self.stack();
+        let names: Vec<&str> = faces.iter().map(|p| p.name.as_str()).collect();
+        if let Some(n) = more {
+            return names.join(", ") + &locale.word("more").replace("{n}", &n.to_string());
+        }
+        match names.split_last() {
+            Some((last, rest)) if !rest.is_empty() => rest.join(", ") + locale.word("and") + last,
+            _ => names.join(""),
+        }
     }
 }
 

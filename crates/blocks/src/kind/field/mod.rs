@@ -33,7 +33,12 @@ pub use upload::{Accept, FileRef, UploadField, UploadStyle};
 /// One word a field draws itself: its key, then English and Thai.
 pub type Word = (&'static str, &'static str, &'static str);
 
-const ROW_WORDS: &[Word] = &[("was", "was", "เดิม")];
+const ROW_WORDS: &[Word] = &[
+    ("was", "was", "เดิม"),
+    ("and", " and ", " และ "),
+    ("more", " and {n} more", " และอีก {n} คน"),
+    ("unread", "{n} unread", "ยังไม่อ่าน {n}"),
+];
 
 fields! {
     Text(TextField) = "text",

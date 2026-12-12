@@ -2,11 +2,12 @@ use std::ops::Range;
 
 use blocks::{Bar, Row, RowTick, Shown, Tone, Toned};
 use egui::text::{LayoutJob, TextFormat};
-use egui::{vec2, Align, Checkbox, Layout, Rect, Response, RichText, Sense, TextWrapMode, Ui, WidgetInfo};
+use egui::{vec2, Align, Checkbox, Layout, Rect, Response, RichText, Sense, TextWrapMode, Ui, UiBuilder, WidgetInfo};
 
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::look::{FACE, FACE_ROW, FACE_TOP, RING, TILE, TILE_TALL};
 use crate::menu;
 use crate::picture::{Crop, Fit, Frame as PicFrame, Have, Size};
 use crate::text::shown;
@@ -14,15 +15,23 @@ use crate::text::shown;
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if cx.tile {
+        return tile(b, ui, cx);
+    }
     let list = b.menu.as_deref().unwrap_or_default();
     let under = ui.painter().add(egui::Shape::Noop);
+    let was = cx.on;
+    cx.on &= !super::peek::open(b, false, ui);
     let r = ui
         .scope(|ui| {
-            menu::beside(ui, cx, &b.title, list, |ui, cx| {
+            menu::beside(ui, cx, &b.title, list, b.peek.is_none(), |ui, cx| {
                 act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, ui, cx));
             });
         })
         .response;
+    cx.on = was;
+    super::peek::watch(b, false, r.rect, ui, cx);
+    super::peek::draw(b, false, ui, cx);
     if b.current == Some(true) {
         let fill = cx.look.hover(ui);
         let stroke = egui::Stroke::new(1.0, cx.look.line(ui));
@@ -46,7 +55,7 @@ fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
             tick(t, &b.title, ui, cx);
         }
         if let Some(f) = &b.figure {
-            draw_figure(f, ui, cx);
+            draw_figure(f, b.id.as_deref().unwrap_or_default(), ui, cx);
         }
         let has_right = b.value.is_some()
             || b.badge.is_some()
@@ -182,7 +191,53 @@ fn hit_runs(text: &str, hits: &[[u32; 2]]) -> Vec<(Range<usize>, bool)> {
     blocks::hit_runs(spans, text.len())
 }
 
-fn draw_figure(f: &blocks::Figure, ui: &mut Ui, cx: &Cx<'_>) {
+fn tile(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let was = cx.on;
+    cx.on &= !super::peek::open(b, true, ui);
+    let sense = if cx.on { Sense::click() } else { Sense::hover() };
+    let look = cx.look;
+    let id = b.id.as_deref().unwrap_or_default();
+    let r = ui
+        .allocate_ui_with_layout(vec2(TILE, TILE_TALL), Layout::top_down(Align::Center), |ui| {
+            ui.scope_builder(UiBuilder::new().sense(sense), |ui| {
+                ui.set_width(TILE);
+                ui.set_min_height(TILE_TALL);
+                ui.style_mut().interaction.selectable_labels = false;
+                let (spot, _) = ui.allocate_exact_size(vec2(FACE_TOP, FACE_TOP), Sense::hover());
+                if let Some(f) = b.figure.as_ref().filter(|f| super::stack::has(f)) {
+                    let one = f.count.is_none() && f.avatars.as_ref().is_some_and(|a| a.len() == 1);
+                    let size = if one { FACE_TOP } else { FACE };
+                    let wide = super::stack::width(f, size);
+                    let at = Rect::from_center_size(spot.center(), vec2(wide, size));
+                    ui.scope_builder(UiBuilder::new().max_rect(at), |ui| {
+                        super::stack::draw(f, size, look.bg(ui), ui, cx, id);
+                    });
+                }
+                if b.badge.is_some() {
+                    let dot = spot.right_top() + vec2(-RING * 3.0, RING * 3.0);
+                    ui.painter().circle_filled(dot, RING * 3.0, look.lead(ui));
+                }
+                ui.style_mut().wrap_mode = Some(TextWrapMode::Truncate);
+                bidi::label(ui, RichText::new(&b.title).small().color(look.fg(ui)));
+            })
+            .response
+        })
+        .inner;
+    r.widget_info(|| WidgetInfo::labeled(egui::Role::Button, cx.on, &b.title));
+    if let Some(t) = &b.tap {
+        act::tapped(ui, cx, t, &r);
+    }
+    cx.on = was;
+    super::peek::watch(b, true, r.rect, ui, cx);
+    super::peek::draw(b, true, ui, cx);
+}
+
+fn draw_figure(f: &blocks::Figure, id: &str, ui: &mut Ui, cx: &Cx<'_>) {
+    if super::stack::has(f) {
+        let own = super::stack::draw(f, FACE_ROW, cx.look.bg(ui), ui, cx, id).width();
+        ui.add_space((cx.slot - own).max(0.0));
+        return;
+    }
     if let Some(src) = f.icon.as_deref().filter(|s| crate::art::is_picture_src(s)) {
         let pic = PicFrame {
             size: Size::Exact(vec2(18.0, 18.0)),

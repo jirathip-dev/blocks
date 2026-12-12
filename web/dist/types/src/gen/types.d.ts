@@ -487,10 +487,13 @@ export type FieldValue = string | number | boolean;
 export type Figure = {
     act?: string | null;
     avatar?: string | null;
+    avatars?: Person[] | null;
     coat?: string | null;
+    count?: number | null;
     grow?: string | null;
     icon?: string | null;
     issue?: number | null;
+    limit?: number | null;
     load?: string | null;
     moment?: string | null;
     state?: Tone | null;
@@ -805,6 +808,7 @@ export type Link = {
     tap: Tap;
 };
 export type List = {
+    across?: boolean | null;
     empty?: string | null;
     id?: string | null;
     more?: More | null;
@@ -856,6 +860,7 @@ export type Media = {
 };
 export type Message = {
     activity?: Activity | null;
+    arriving?: boolean | null;
     avatar?: string | null;
     blocks?: Block[] | null;
     color?: SeriesColour | null;
@@ -1120,6 +1125,11 @@ export type Pending = {
     review: Tap;
     text: string;
 };
+export type Person = {
+    arriving?: boolean | null;
+    image?: string | null;
+    name: string;
+};
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
 export type PickOption = {
     label: string;
@@ -1267,6 +1277,7 @@ export type Row = {
     key?: string | null;
     lifted?: boolean | null;
     menu?: Act[] | null;
+    peek?: Block[] | null;
     rounds?: Round[] | null;
     show?: Expr | null;
     sticky?: boolean | null;
@@ -1355,6 +1366,7 @@ export type Screen = {
     bar?: boolean | null;
     blocks?: Block[] | null;
     done?: Submit | null;
+    figure?: Figure | null;
     focus?: boolean | null;
     id?: string | null;
     large?: boolean | null;

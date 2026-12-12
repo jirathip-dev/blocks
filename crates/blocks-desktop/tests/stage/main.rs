@@ -1,3 +1,4 @@
+mod avatar;
 mod board;
 mod card;
 mod chart;
@@ -13,6 +14,7 @@ mod message;
 mod modal;
 mod nav;
 mod palette;
+mod peek;
 mod pictures;
 mod row;
 mod section;

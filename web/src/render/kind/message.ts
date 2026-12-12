@@ -8,6 +8,7 @@ import type { Ctx } from "../ctx.ts";
 import { btn, el, h, href } from "../dom.ts";
 import { menu } from "../menu.ts";
 import { held, type Picks, picker, smileyPlus } from "../../picker.ts";
+import { arrive } from "../stack.ts";
 
 function initials(name: string): HTMLElement {
   const i = h("span", "mav ini", initial(name));
@@ -209,7 +210,9 @@ export function message(b: Message, c: Ctx): HTMLElement {
     m.style.setProperty("--who", `var(--cat-${hue(b.name, b.color)})`);
   }
   if (b.activity?.shimmer) m.classList.add("shimmer");
-  m.append(...[avatar(b), head(b, group)].filter((e) => e != null));
+  const face = avatar(b);
+  if (face) arrive(face, key, !!b.arriving);
+  m.append(...[face, head(b, group)].filter((e) => e != null));
   const body = h("div", "mb", ...kids(b.blocks, c), ...files(b.files ?? [], c));
   doings(b, body, key);
   m.append(body);

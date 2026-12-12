@@ -6,6 +6,11 @@ use egui::{vec2, Color32, CornerRadius, CursorIcon, FontFamily, Frame, Margin, S
 
 pub(crate) const TAP: f32 = 44.0;
 pub(crate) const FACE: f32 = 28.0;
+pub(crate) const FACE_ROW: f32 = 36.0;
+pub(crate) const FACE_TOP: f32 = 56.0;
+pub(crate) const TILE: f32 = 72.0;
+pub(crate) const TILE_TALL: f32 = 88.0;
+pub(crate) const RING: f32 = 2.0;
 pub(crate) const MARK: f32 = 3.0;
 const FS: f32 = 13.0;
 const FS_META: f32 = 11.0;

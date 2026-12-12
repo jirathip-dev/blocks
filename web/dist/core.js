@@ -6,7 +6,7 @@ var __export = (target, all) => {
 
 // src/gen/hooks.ts
 var hooks = {
-  screen: { variant: null, parts: ["title", "badge", "actions"] },
+  screen: { variant: null, parts: ["title", "badge", "figure", "actions"] },
   modal: { variant: "variant", parts: ["title", "actions"] },
   sheet: { variant: "variant", parts: ["title", "actions"] },
   section: { variant: null, parts: [] },
@@ -135,7 +135,7 @@ var rules = {
   frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
   corners: { "one": "", "nested": ":root{--r-row:calc(var(--radius) * 2 / 3);--r-pill:999px}:is(button,a.btn,input,select,.row,.rw,.sdk,.tag){border-radius:var(--r-row)}:is(.chips button,.sdk .tag){border-radius:var(--r-pill)}" },
   sizes: { "fit": "", "readable": ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}.st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4);color:var(--fg)}.st b{font-size:calc(1.6 * var(--fs));line-height:1.2}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}.spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}:is(.df,.dff,.dfb){font-size:var(--fs-meta)}@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}label:has(>input:is([type=checkbox],[type=radio])){min-height:var(--ctl)}label:not(.fd):has(>input:is([type=checkbox],[type=radio])){display:inline-flex;align-items:center}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:-.022em}}" },
-  surface: { "glass": ":root{--glass-tint:color-mix(in oklab,var(--card) 92%,transparent);--glass-blur:none;--glass-rim:light-dark(color-mix(in oklab,var(--fg) 10%,transparent),color-mix(in oklab,var(--fg) 16%,transparent));--glass-shine:light-dark(color-mix(in oklab,var(--paper) 75%,transparent),color-mix(in oklab,var(--paper) 20%,transparent));--glass-lift:0 12px 32px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.42))}@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass-tint:color-mix(in oklab,var(--card) 78%,transparent);--glass-blur:blur(20px) saturate(160%)}.tabh{background:color-mix(in oklab,var(--bg) 78%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}@media (prefers-reduced-transparency:reduce){:root{--glass-tint:var(--card);--glass-blur:none;--glass-rim:var(--edge);--glass-shine:transparent;--glass-lift:0 4px 12px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.28))}.tabh{background:var(--bg)}}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.tabh>:is(button,a.btn):not(.primary),.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.mnu,dialog.md,.tst){background:var(--glass-tint);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-lift);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.tabh>:is(button,a.btn):not(.primary),.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.cmp .cpr>button,.mdf>button,.sdtb .sdk){border-radius:var(--r-pill,999px)}.tabh>:is(button,a.btn):not(.primary){min-width:var(--hit);min-height:var(--hit);padding:0 var(--s3);color:var(--fg);font-size:var(--fs-input)}.mdh .mdx{min-width:var(--hit);min-height:var(--hit);padding:0}.tabh>.b-screen__title,.scr>.tabh>.b-screen__title{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s4);font-size:calc(var(--fs) * 1.15);line-height:1}.fd.sr.solo .fl{display:block}.form:has(>.fd.sr.solo){position:sticky;top:calc(var(--hit) + var(--s4) + var(--s1));z-index:1;background:transparent;border:0;box-shadow:none}:is(.cmp .cpr>button:not(.primary),.mdf>.mdc,.sdtb .sdk[aria-current=page],.sdtb .sdk:is(.in,[aria-expanded=true])){background:light-dark(color-mix(in oklab,var(--fg) 6%,transparent),color-mix(in oklab,var(--fg) 12%,transparent));border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine);color:var(--fg)}.mdf>button{min-height:var(--hit);padding:0 var(--s4)}.mdf>.mdo:not(.bad){color:var(--bg);background:var(--l);font-weight:600}", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
+  surface: { "glass": ":root{--glass-tint:color-mix(in oklab,var(--card) 92%,transparent);--glass-blur:none;--glass-rim:light-dark(color-mix(in oklab,var(--fg) 10%,transparent),color-mix(in oklab,var(--fg) 16%,transparent));--glass-shine:light-dark(color-mix(in oklab,var(--paper) 75%,transparent),color-mix(in oklab,var(--paper) 20%,transparent));--glass-lift:0 12px 32px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.42))}@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass-tint:color-mix(in oklab,var(--card) 78%,transparent);--glass-blur:blur(20px) saturate(160%)}.tabh{background:color-mix(in oklab,var(--bg) 78%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}@media (prefers-reduced-transparency:reduce){:root{--glass-tint:var(--card);--glass-blur:none;--glass-rim:var(--edge);--glass-shine:transparent;--glass-lift:0 4px 12px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.28))}.tabh{background:var(--bg)}}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.tabh>:is(button,a.btn):not(.primary),.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.mnu,dialog.md,.tst){background:var(--glass-tint);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-lift);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.tabh>:is(button,a.btn):not(.primary),.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.cmp .cpr>button,.mdf>button,.sdtb .sdk){border-radius:var(--r-pill,999px)}.tabh>:is(button,a.btn):not(.primary){min-width:var(--hit);min-height:var(--hit);padding:0 var(--s3);color:var(--fg);font-size:var(--fs-input)}.mdh .mdx{min-width:var(--hit);min-height:var(--hit);padding:0}.tabh>.b-screen__title,.scr>.tabh>.b-screen__title{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s4);font-size:calc(var(--fs) * 1.15);line-height:1}.tabh>[role=img]~.tw.b-screen__title.as-screen-label{display:block;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;line-height:var(--hit)}.fd.sr.solo .fl{display:block}.form:has(>.fd.sr.solo){position:sticky;top:calc(var(--hit) + var(--s4) + var(--s1));z-index:1;background:transparent;border:0;box-shadow:none}:is(.cmp .cpr>button:not(.primary),.mdf>.mdc,.sdtb .sdk[aria-current=page],.sdtb .sdk:is(.in,[aria-expanded=true])){background:light-dark(color-mix(in oklab,var(--fg) 6%,transparent),color-mix(in oklab,var(--fg) 12%,transparent));border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine);color:var(--fg)}.mdf>button{min-height:var(--hit);padding:0 var(--s4)}.mdf>.mdo:not(.bad){color:var(--bg);background:var(--l);font-weight:600}", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
   buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}', "pill": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}button,a.btn{border-radius:999px}' },
   marks: { "symbols": "", "text": ".as-mark{width:auto;font-size:0}.as-mark::after{content:attr(data-mark);font-size:var(--fs-meta)}" },
@@ -4328,9 +4328,25 @@ var defs = {
           "null"
         ]
       },
+      "avatars": {
+        "items": {
+          "$ref": "#/$defs/Person"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "count": {
+        "minimum": 0,
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -4347,6 +4363,14 @@ var defs = {
         ]
       },
       "issue": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "limit": {
+        "maximum": 255,
         "minimum": 0,
         "type": [
           "integer",
@@ -6184,6 +6208,12 @@ var defs = {
   "List": {
     "additionalProperties": true,
     "properties": {
+      "across": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "empty": {
         "type": [
           "string",
@@ -6550,6 +6580,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "avatar": {
@@ -7872,6 +7908,29 @@ var defs = {
     ],
     "type": "object"
   },
+  "Person": {
+    "properties": {
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "PhonePart": {
     "anyOf": [
       {
@@ -8582,6 +8641,15 @@ var defs = {
           "null"
         ]
       },
+      "peek": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "rounds": {
         "items": {
           "$ref": "#/$defs/Round"
@@ -9167,6 +9235,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Submit"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
           },
           {
             "type": "null"
@@ -12608,7 +12686,7 @@ function worked(b, r) {
 // src/core/built.ts
 var checked = /* @__PURE__ */ Symbol("built");
 var KINDS3 = Object.keys(hooks);
-var LISTS2 = ["blocks", "rows", "buttons"];
+var LISTS2 = ["blocks", "rows", "buttons", "peek"];
 var DRAWN = ["row", "text", "island"];
 var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
 var isObj2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);

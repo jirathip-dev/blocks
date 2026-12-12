@@ -5,6 +5,7 @@ import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h, labelled } from "../dom.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
+import { avatars } from "../stack.ts";
 import { ticked } from "../text.ts";
 import { openAt } from "../../opened.ts";
 
@@ -13,6 +14,17 @@ const widths = new Set(["narrow", "medium", "wide"]);
 function navOpener(b: Screen): HTMLElement | null {
   const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
   return nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
+}
+
+function crumbs(b: Screen, c: Ctx): HTMLElement[] {
+  const out = b.mark ? [h("span", "sbm", b.mark)] : [];
+  for (const t of b.trail ?? []) {
+    const sl = h("span", "sbs", "/");
+    sl.setAttribute("aria-hidden", "true");
+    out.push(h("span", "sbc", t), sl);
+  }
+  if (b.figure?.avatars?.length) out.push(avatars(b.figure, `${c.screen}:${String(b.id)}`, c.locale?.lang === "th"));
+  return out;
 }
 
 function bar(b: Screen, c: Ctx): HTMLElement[] {
@@ -27,12 +39,7 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
   const ham = navOpener(b);
   if (ham) head.append(ham);
   if (b.back) head.append(button({ label: `‹ ${b.back}`, action: "back" }, "b-back"));
-  if (b.mark) head.append(h("span", "sbm", b.mark));
-  for (const t of b.trail ?? []) {
-    const sl = h("span", "sbs", "/");
-    sl.setAttribute("aria-hidden", "true");
-    head.append(h("span", "sbc", t), sl);
-  }
+  head.append(...crumbs(b, c));
   head.append(title);
   if (b.aside) head.append(h("span", "sba", b.aside));
   for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { part: "as-button-label" }) : [labelled(button(a, "b-screen__actions"))]));

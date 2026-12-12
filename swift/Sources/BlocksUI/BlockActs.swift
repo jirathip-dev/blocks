@@ -8,6 +8,7 @@ internal struct BlockActs: ViewModifier {
     @State private var open: Bool?
     internal let menu: [Act]
     internal var swipe: [Act] = []
+    internal var peek: Row?
 
     private var shown: Bool { !swiped.isEmpty && open == true }
 
@@ -30,7 +31,7 @@ internal struct BlockActs: ViewModifier {
     internal func body(content: Content) -> some View {
         swiping(content)
             #if !os(watchOS)
-                .contextMenu { MenuItems(acts: acts, run: ask) }
+                .modifier(PeekMenu(row: peek, items: MenuItems(acts: (peek?.opened ?? []) + acts, run: ask)))
             #endif
             .modifier(Confirming(pending: $pending, run: run))
     }

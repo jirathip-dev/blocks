@@ -1,7 +1,8 @@
-use blocks::List;
-use egui::{vec2, Ui};
+use blocks::{Block, List};
+use egui::{vec2, ScrollArea, Ui};
 
 use crate::cx::{Cx, Draw};
+use crate::look::FACE_ROW;
 
 pub(super) const DRAW: Option<Draw<List>> = Some(draw);
 
@@ -9,5 +10,21 @@ fn draw(b: &List, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.rows.is_empty() {
         ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
     }
+    if b.across == Some(true) {
+        cx.tile = true;
+        ScrollArea::horizontal().show(ui, |ui| ui.horizontal(|ui| cx.blocks(ui, &b.rows)));
+        cx.tile = false;
+        return;
+    }
+    cx.slot = b
+        .rows
+        .iter()
+        .filter_map(|r| match r {
+            Block::Row(r) => r.figure.as_ref().filter(|f| super::stack::has(f)),
+            _ => None,
+        })
+        .map(|f| super::stack::width(f, FACE_ROW))
+        .fold(0.0, f32::max);
     cx.blocks(ui, &b.rows);
+    cx.slot = 0.0;
 }

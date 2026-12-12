@@ -1,5 +1,6 @@
 import type { Act, Label, PickOption } from "../gen/types.ts";
 import type { Ctx } from "./ctx.ts";
+export declare function items<E extends HTMLElement>(pop: E, acts: Act[], c: Ctx, block?: string | null, first?: boolean): E;
 export declare function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on?: {
     block?: string | null | undefined;
     said?: string;

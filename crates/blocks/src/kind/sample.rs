@@ -1,7 +1,18 @@
-use super::{Block, Field, Text, TextField};
+use super::{Block, Field, Figure, Person, Text, TextField};
 
 pub(super) fn text(id: &str, markdown: &str) -> Block {
     Block::Text(Box::new(Text::new().id(id).markdown(markdown)))
+}
+
+pub(super) fn stack(names: &[&str]) -> Figure {
+    let avatars = names.iter().map(|n| Person {
+        name: (*n).into(),
+        ..Person::default()
+    });
+    Figure {
+        avatars: Some(avatars.collect()),
+        ..Figure::default()
+    }
 }
 
 pub(super) fn field(name: &str, label: &str) -> Field {

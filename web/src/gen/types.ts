@@ -122,7 +122,7 @@ export type FieldNode = { drawn: FieldDrawn; label: string; name: string; role: 
 
 export type FieldValue = string | number | boolean;
 
-export type Figure = { act?: string | null; avatar?: string | null; coat?: string | null; grow?: string | null; icon?: string | null; issue?: number | null; load?: string | null; moment?: string | null; state?: Tone | null; tool?: string | null };
+export type Figure = { act?: string | null; avatar?: string | null; avatars?: Person[] | null; coat?: string | null; count?: number | null; grow?: string | null; icon?: string | null; issue?: number | null; limit?: number | null; load?: string | null; moment?: string | null; state?: Tone | null; tool?: string | null };
 
 export type FileLink = { name: string; src: string };
 
@@ -228,7 +228,7 @@ export type Lines = { action?: string | null; add?: string | null; autosave?: Au
 
 export type Link = { label: string; tap: Tap };
 
-export type List = { empty?: string | null; id?: string | null; more?: More | null; reorder?: Gesture | null; rows: Block[]; show?: Expr | null };
+export type List = { across?: boolean | null; empty?: string | null; id?: string | null; more?: More | null; reorder?: Gesture | null; rows: Block[]; show?: Expr | null };
 
 export type Lit = null | boolean | number | string;
 
@@ -246,7 +246,7 @@ export type Match = { pattern: Pattern; value: Expr };
 
 export type Media = { alt: string; caption?: string | null; draw?: Gesture | null; height: number; hint?: boolean | null; id?: string | null; marks?: Mark[] | null; move?: Gesture | null; poster?: string | null; remove?: Removal | null; show?: Expr | null; src: string; stretch?: Gesture | null; tools?: MarkTool[] | null; video?: boolean | null; width: number };
 
-export type Message = { activity?: Activity | null; avatar?: string | null; blocks?: Block[] | null; color?: SeriesColour | null; files?: Attachment[] | null; id?: string | null; look?: MessageLook | null; menu?: Act[] | null; name: string; react?: string | null; reactions?: Reaction[] | null; role: Role; show?: Expr | null; tap?: Tap | null; time?: string | null };
+export type Message = { activity?: Activity | null; arriving?: boolean | null; avatar?: string | null; blocks?: Block[] | null; color?: SeriesColour | null; files?: Attachment[] | null; id?: string | null; look?: MessageLook | null; menu?: Act[] | null; name: string; react?: string | null; reactions?: Reaction[] | null; role: Role; show?: Expr | null; tap?: Tap | null; time?: string | null };
 
 export type MessageLook = "default" | "group";
 
@@ -312,6 +312,8 @@ export type Peak = { label: string; y: number };
 
 export type Pending = { count: string; discard: Tap; review: Tap; text: string };
 
+export type Person = { arriving?: boolean | null; image?: string | null; name: string };
+
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
 
 export type PickOption = { label: string; value: string };
@@ -354,7 +356,7 @@ export type Round = { blocks?: Block[] | null; id: string; lane?: RoundLane | nu
 
 export type RoundLane = { harness?: string | null; host?: string | null; lines?: string[] | null; model?: string | null; name?: string | null };
 
-export type Row = { accessory?: Accessory | null; badge?: Label | null; bar?: Bar | null; button?: Act | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; value?: Shown | null };
+export type Row = { accessory?: Accessory | null; badge?: Label | null; bar?: Bar | null; button?: Act | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; peek?: Block[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; value?: Shown | null };
 
 export type RowError = { message?: string | null; name?: string | null; row?: string | null; tone?: RowTone | null };
 
@@ -376,7 +378,7 @@ export type SceneRepo = { blocks: Band[]; color?: string | null; id: string; sub
 
 export type SceneRow = { blocked_by?: number | null; figure?: Figure | null; host?: string | null; id: string; needs?: number | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; value?: string | null };
 
-export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; done?: Submit | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
+export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; done?: Submit | null; figure?: Figure | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
 
 export type ScreenWidth = "narrow" | "medium" | "wide";
 

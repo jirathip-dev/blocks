@@ -107,6 +107,9 @@ fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value]) {
         w.text("/");
         w.close("span");
     }
+    if let Some(f) = b.get("figure").filter(|f| !list(f, "avatars").is_empty()) {
+        super::row::avatars(w, f, "");
+    }
     w.el("span", "tw b-screen__title as-screen-label", &shown(b.get("title")));
     if let Some(a) = get(b, "aside") {
         w.el("span", "sba", a);

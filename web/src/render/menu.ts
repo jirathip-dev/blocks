@@ -11,6 +11,20 @@ const sep = () => {
   return r;
 };
 
+/// `pop` as a menu of `acts`, each sending its own tap or action on `block`, a rule before the first destructive one (also at the top after a `first` entry).
+export function items<E extends HTMLElement>(pop: E, acts: Act[], c: Ctx, block?: string | null, first = false): E {
+  pop.setAttribute("role", "menu");
+  const rule = acts.findIndex((a) => a.tone === "bad");
+  acts.forEach((a, i) => {
+    if (i === rule && (i > 0 || first)) pop.append(sep());
+    const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action));
+    x.setAttribute("role", "menuitem");
+    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, block, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
+    pop.append(offable(x, a));
+  });
+  return pop;
+}
+
 /// The menu `name`: its button showing `label` (named `said`, or `open` while open, the label wearing `part`) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added as it first opens), each sending its own tap or action on `block`; nothing for no entries.
 export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; open?: string; part?: string; first?: { label: string; go: () => void } | undefined } = {}): HTMLElement[] {
   if (!acts.length && !on.first) return [];
@@ -20,8 +34,7 @@ export function menu(name: string, label: string, acts: Act[], cls: string, c: C
   button.setAttribute("aria-haspopup", "menu");
   button.dataset["menu"] = name;
   if (on.said) button.setAttribute("aria-label", on.said);
-  const pop = Object.assign(el("span", "mnu as-surface"), { id, popover: "auto" });
-  pop.setAttribute("role", "menu");
+  const pop = Object.assign(items(el("span", "mnu as-surface"), acts, c, on.block, !!on.first), { id, popover: "auto" });
   pop.setAttribute("aria-label", on.said ?? label);
   const first = on.first;
   if (first)
@@ -32,14 +45,6 @@ export function menu(name: string, label: string, acts: Act[], cls: string, c: C
       f.onclick = first.go;
       pop.prepend(f);
     });
-  const rule = acts.findIndex((a) => a.tone === "bad");
-  acts.forEach((a, i) => {
-    if (i === rule && (i > 0 || on.first)) pop.append(sep());
-    const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action));
-    x.setAttribute("role", "menuitem");
-    x.onclick = () => (a.tap ? (haptic(a.haptic), c.tap(a.tap)) : c.act({ action: a.action, block: on.block, values: a.values, confirm: a.confirm, haptic: a.haptic }, x));
-    pop.append(offable(x, a));
-  });
   const { said, open } = on;
   if (said && open) pop.addEventListener("toggle", () => button.setAttribute("aria-label", pop.matches(":popover-open") ? open : said));
   wired(button, pop);

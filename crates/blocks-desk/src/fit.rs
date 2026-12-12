@@ -22,13 +22,13 @@ fn named(n: &Node, at: &str, out: &mut Vec<String>) {
     n.children.iter().for_each(|c| named(c, &here, out));
 }
 
-fn fit(n: &Node, width: f64, at: &str, out: &mut Vec<String>) {
+fn fit(n: &Node, width: f64, scrolled: bool, at: &str, out: &mut Vec<String>) {
     let here = format!("{at}/{}", who(n));
     let [x, _, w, h] = n.rect.unwrap_or_default();
     if !(w > 0.0 && h > 0.0) {
         out.push(format!("{here}: has no size"));
     }
-    if x < -0.5 || x + w > width + 0.5 {
+    if !scrolled && (x < -0.5 || x + w > width + 0.5) {
         out.push(format!("{here}: leaves the screen's width"));
     }
     let kids: Vec<&Node> = n.children.iter().filter(|c| c.drawn != Drawn::Hidden).collect();
@@ -40,13 +40,15 @@ fn fit(n: &Node, width: f64, at: &str, out: &mut Vec<String>) {
         }
     }
     for c in kids {
-        fit(c, width, &here, out);
+        let [cx, _, cw, _] = c.rect.unwrap_or_default();
+        let past = cx < x - 0.5 || cx + cw > x + w + 0.5;
+        fit(c, width, scrolled || past, &here, out);
     }
 }
 
 pub(crate) fn faults(got: &Node, want: &Node, width: f64, at: &str) -> Vec<String> {
     let mut out = check(Some(got), want, at);
     named(got, at, &mut out);
-    fit(got, width, at, &mut out);
+    fit(got, width, false, at, &mut out);
     out
 }

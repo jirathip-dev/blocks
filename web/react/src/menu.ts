@@ -1,12 +1,24 @@
 import { createElement, Fragment, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { type Act, actionOf, haptic, type Label, type PickOption, value } from "../../src/core/index.ts";
 import { peek, popoverId, wired } from "../../src/menu.ts";
-import { Cx } from "./act.ts";
+import { Cx, type Ctx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
 import { h } from "./h.ts";
 
 type On = { block?: string | null | undefined; said?: string; part?: string; first?: { label: string; go: () => void } | undefined; bare?: boolean };
 type P = { name: string; label: string; acts: Act[]; cls: string; on: On };
+
+/// The entries of a menu of `acts`, each sending its own tap or action on `block`, a rule before the first destructive one (also at the top after a `first` entry).
+export function entries(acts: Act[], cx: Ctx, block?: string | null, first = false): ReactNode[] {
+  const rule = acts.findIndex((a) => a.tone === "bad");
+  const entry = (a: Act, i: number) => {
+    const k = actionOf(a);
+    const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block, values: a.values, confirm: a.confirm, haptic: a.haptic }));
+    const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || undefined, onClick: urlOf(a.tap) ? undefined : go }, k !== undefined && cx.v.acts.has(k));
+    return i === rule && (i > 0 || first) ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
+  };
+  return acts.flatMap(entry);
+}
 
 function Menu({ name, label, acts, cls, on }: P) {
   const cx = useContext(Cx);
@@ -22,18 +34,11 @@ function Menu({ name, label, acts, cls, on }: P) {
     return () => p.removeEventListener("beforetoggle", first);
   }, [on.first]);
   const id = popoverId(cx.screen, on.block ? `${on.block}-${name}` : name);
-  const rule = acts.findIndex((a) => a.tone === "bad");
-  const entry = (a: Act, i: number) => {
-    const k = actionOf(a);
-    const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: on.block, values: a.values, confirm: a.confirm, haptic: a.haptic }));
-    const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || undefined, onClick: urlOf(a.tap) ? undefined : go }, k !== undefined && cx.v.acts.has(k));
-    return i === rule && (i > 0 || on.first) ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
-  };
   return createElement(
     Fragment,
     null,
     h("button", `${cls} mnb`.trim(), { type: "button", ref: button, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", on.part ?? "", null, label)),
-    h("span", on.bare ? "mnu" : "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label }, on.first && opened ? btn(on.first.label, "mni mnf", undefined, undefined, { key: "first", role: "menuitem", onClick: on.first.go }) : null, ...acts.flatMap(entry)),
+    h("span", on.bare ? "mnu" : "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label }, on.first && opened ? btn(on.first.label, "mni mnf", undefined, undefined, { key: "first", role: "menuitem", onClick: on.first.go }) : null, ...entries(acts, cx, on.block, !!on.first)),
   );
 }
 

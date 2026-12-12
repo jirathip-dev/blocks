@@ -1,3 +1,4 @@
+use serde::Deserialize;
 use std::ops::Range;
 
 use serde_json::Value;
@@ -7,7 +8,45 @@ mod rounds;
 use crate::site::menu::{menu, On};
 use crate::site::write::{badge, get, list, on, sends, shown, ticked, toned, Go, W};
 
+pub(super) fn avatars(w: &mut W<'_>, f: &Value, cls: &str) {
+    let Ok(fig) = crate::Figure::deserialize(f) else {
+        return;
+    };
+    let said = fig.said(&w.locale);
+    let (faces, more) = fig.stack();
+    w.open("span", &format!("b-stack{cls}"), &[("role", "img"), ("aria-label", &said)]);
+    for p in faces {
+        let who = format!("--who:var(--cat-{})", p.hue());
+        let mut at = vec![("aria-hidden", "true"), ("style", who.as_str())];
+        if p.arriving == Some(true) {
+            at.push(("data-arriving", "true"));
+        }
+        w.open("span", "b-avatar", &at);
+        match p.image.as_deref().filter(|u| crate::kind::linkable(u)) {
+            Some(src) => w.open("img", "", &[("src", src), ("alt", "")]),
+            None => w.text(&p.name.trim().chars().next().map(String::from).unwrap_or_default()),
+        }
+        w.close("span");
+    }
+    if let Some(n) = more {
+        w.open("span", "b-avatar more", &[("aria-hidden", "true")]);
+        w.text(&format!("+{n}"));
+        w.close("span");
+    }
+    w.close("span");
+}
+
+pub(super) fn drawn(f: Option<&Value>) -> usize {
+    let fig = f.and_then(|f| crate::Figure::deserialize(f).ok()).unwrap_or_default();
+    let (faces, more) = fig.stack();
+    faces.len() + usize::from(more.is_some())
+}
+
 fn figure(w: &mut W<'_>, f: &Value) {
+    if !list(f, "avatars").is_empty() {
+        avatars(w, f, " b-row__figure");
+        return;
+    }
     let s = get(f, "state").unwrap_or("undefined");
     let (glyph, word, tone) = match s {
         "working" => ("●", "working", "g"),
@@ -202,6 +241,10 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
     if b.get("current").and_then(Value::as_bool) == Some(true) {
         attrs.push(("aria-current", "page"));
     }
+    let named = w.tile.take();
+    if let Some(t) = &named {
+        tiled(&mut attrs, b, t);
+    }
     if !swipe.is_empty() && hooked {
         w.open_block("div", &format!("rw{tile}"), b, &[]);
     }
@@ -212,9 +255,20 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
     }
     face(w, b, true);
     w.close(tag);
-    if swipe.is_empty() {
-        return;
+    if !swipe.is_empty() {
+        swiped(w, b, swipe, hooked);
     }
+}
+
+fn tiled<'a>(attrs: &mut Vec<(&'a str, &'a str)>, b: &Value, t: &'a str) {
+    attrs.push(("aria-description", t));
+    let n = shown(b.get("badge").and_then(|x| x.get("text")));
+    if n.chars().count() < 2 {
+        attrs.push(("data-dot", ""));
+    }
+}
+
+fn swiped(w: &mut W<'_>, b: &Value, swipe: &[Value], hooked: bool) {
     w.open("div", "ra b-row__actions", &[("hidden", "")]);
     for s in swipe {
         let cls = if get(s, "tone") == Some("bad") { "bad" } else { "" };

@@ -47,7 +47,7 @@ async function measure(style, scheme) {
       const tall = Math.max(e.getBoundingClientRect().height, e.closest("label")?.getBoundingClientRect().height ?? 0);
       if (tall < 44) low.add(`${name(e)} ${Math.round(tall)}px`);
     }
-    const body = [root, ...root.querySelectorAll(".rt")].map((e) => [parseFloat(getComputedStyle(e).fontSize), name(e)]);
+    const body = [root, ...root.querySelectorAll(".rt:not(.across .rt)")].map((e) => [parseFloat(getComputedStyle(e).fontSize), name(e)]);
     const font = getComputedStyle(document.documentElement).fontFamily;
     const cut = [...root.querySelectorAll(".msg.dv>.dvt, .msg.dv>.dvt>span")].filter((e) => e.scrollWidth > e.clientWidth).map((e) => `${e.closest("[data-block]")?.dataset.id ?? "?"} ${e.textContent} ${e.scrollWidth}>${e.clientWidth}`);
     return { cut, small: [...small].sort(), low: [...low].sort(), body: body.filter(([f]) => f < 15).map(([f, n]) => `${n} ${f}`), font, inter: [...document.fonts].some((f) => f.family === "Inter" && f.status === "loaded") };

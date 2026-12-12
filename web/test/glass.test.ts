@@ -15,7 +15,7 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-async function draw(adapter, [width, height], style, opaque = false) {
+async function draw(adapter, [width, height], style, opaque = false, shown = screen) {
   const theme = css(clean.schemes, style);
   const sheet = opaque ? theme.replaceAll("(prefers-reduced-transparency:reduce)", "all") : theme;
   const page = await browser.newPage({ viewport: { width, height }, colorScheme: "dark" });
@@ -25,6 +25,7 @@ async function draw(adapter, [width, height], style, opaque = false) {
     if (p === "") return r.fulfill({ body: `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><style>${sheet}</style><body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>${react}`, contentType: "text/html" });
     if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
     if (p === "blocks.js" || p === "blocks.css") return r.fulfill({ body: readFileSync(at(`../dist/${p}`)), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
+    if (p === "InterVariable.woff2") return r.fulfill({ body: readFileSync(at(`../dist/${p}`)), contentType: "font/woff2" });
     return r.fulfill({ status: 404 });
   });
   await page.goto(BASE);
@@ -35,7 +36,7 @@ async function draw(adapter, [width, height], style, opaque = false) {
     const ctx = { screen: String(s.id), act: async () => true, tap: () => {}, open: new Set(), theme: window.B.plain, store: { get: () => null, put: () => {} }, drop: () => {}, held: new Map() };
     root.append(window.B.render(s, ctx));
     window.B.behave(root, () => s)();
-  }, screen);
+  }, shown);
   await page.evaluate(() => window.scrollTo(0, 480));
   return page;
 }
@@ -254,3 +255,22 @@ test("text on the glass keeps 4.5:1 over the brightest 40 px patch of the scroll
     deepStrictEqual(all.filter((w) => w.ratio < 4.5), [], `${size}`);
   }
 });
+
+const team = { type: "screen", id: "launch", title: "Launch team", back: "Chats", focus: true, figure: { avatars: ["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"].map((name) => ({ name })) }, actions: [{ label: "Call", action: "call" }], blocks: [{ type: "text", id: "hi", markdown: "Build 4.2 is on TestFlight." }] };
+
+for (const adapter of ["html", "react"])
+  test(`${adapter}: clean's group chat header draws the whole title as plain text beside its face stack at 390 and 1440, no pill`, async () => {
+    for (const size of SIZES) {
+      const page = await draw(adapter, size, clean.style, false, team);
+      const t = await page.evaluate(async () => {
+        const e = document.querySelector(".tabh>[role=img]~.b-screen__title");
+        const inter = await document.fonts.load("700 16px Inter");
+        if (!inter.length) return "Inter did not load";
+        if (!e) return null;
+        const c = getComputedStyle(e);
+        return { text: e.textContent, whole: e.scrollWidth <= e.clientWidth, bg: c.backgroundColor, shadow: c.boxShadow };
+      });
+      deepStrictEqual(t, { text: "Launch team", whole: true, bg: "rgba(0, 0, 0, 0)", shadow: "none" }, `${adapter} ${size[0]}`);
+      await page.close();
+    }
+  });

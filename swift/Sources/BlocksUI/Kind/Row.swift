@@ -44,7 +44,7 @@ internal struct RowBlock: View {
             }
         }
         .accessibilityAddTraits(block.current == true ? .isSelected : [])
-        .modifier(BlockActs(menu: block.menu ?? [], swipe: block.swipe ?? []))
+        .modifier(BlockActs(menu: block.menu ?? [], swipe: block.swipe ?? [], peek: block))
     }
 
     private var more: some View {
@@ -114,6 +114,7 @@ internal struct RowBlock: View {
 internal struct Figure: View {
     @Environment(\.look) private var look
     @Environment(\.appBlocks) private var appBlocks
+    @Environment(\.figureColumn) private var column
     internal let figure: Blocks.Figure
     internal var seed = ""
 
@@ -121,17 +122,17 @@ internal struct Figure: View {
         let palette = look.palette
         if let draw = appBlocks?.figure, let json = try? JSONValue(figure) {
             draw(json)
+        } else if figure.avatars?.isEmpty == false {
+            Faces(figure: figure, size: Scale.faces.row, key: seed).frame(width: column, alignment: .leading)
         } else if look.terminal, figure.icon == nil, figure.avatar == nil, TermGlyph.draws(figure.state?.rawValue) {
             TermGlyph(state: figure.state?.rawValue ?? "", seed: seed).frame(minWidth: Scale.avatar)
         } else if let icon = figure.icon {
-            Image(systemName: blocksIconSymbols[icon] ?? icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.link).frame(
-                width: 28)
+            Image(systemName: blocksIconSymbols[icon] ?? icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.link).frame(width: 28)
         } else if let avatar = figure.avatar {
             Text(avatar.prefix(2).uppercased()).ui(12, .bold, look).frame(width: 28, height: 28)
                 .background(palette.edge.opacity(0.5), in: .circle)
         } else {
-            Circle().fill(palette.tone(figure.state?.rawValue) ?? palette.mute).frame(width: 10, height: 10).frame(
-                width: 28)
+            Circle().fill(palette.tone(figure.state?.rawValue) ?? palette.mute).frame(width: 10, height: 10).frame(width: 28)
         }
     }
 }
@@ -178,8 +179,7 @@ internal struct Lifted: ViewModifier {
     @Environment(\.look) private var look
     internal let lifted: Bool
 
-    @ViewBuilder
-    internal func body(content: Content) -> some View {
+    @ViewBuilder internal func body(content: Content) -> some View {
         if lifted {
             content.background(look.palette.background, in: .rect(cornerRadius: look.radius(12)))
                 .shadow(color: .black.opacity(0.4), radius: 12, y: 8).scaleEffect(1.02).offset(y: -6).zIndex(1)

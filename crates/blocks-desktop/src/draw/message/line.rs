@@ -16,7 +16,7 @@ const SHEEN: f32 = 0.3;
 
 pub(super) fn divider(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     let list = b.menu.as_deref().unwrap_or_default();
-    menu::beside(ui, cx, &b.name, list, |ui, cx| {
+    menu::beside(ui, cx, &b.name, list, true, |ui, cx| {
         rule(b, ui, cx);
         let quiet = b.blocks.as_deref().unwrap_or_default();
         if !quiet.is_empty() {

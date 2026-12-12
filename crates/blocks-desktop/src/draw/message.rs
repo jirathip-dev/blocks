@@ -90,7 +90,7 @@ fn came(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn arrived(b: &Message, ui: &Ui, cx: &Cx<'_>) -> f32 {
-    let Some(id) = b.id.as_deref().filter(|m| cx.fresh.contains(*m)) else {
+    let Some(id) = b.id.as_deref().filter(|m| cx.arrivals.fresh.contains(*m)) else {
         return 1.0;
     };
     let took = ENTER * cx.look.style.as_ref().map_or(1.0, |s| f64::from(s.motion));
@@ -289,11 +289,19 @@ fn face(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
         return;
     }
     let look = cx.look;
-    let (fill, ink) = (look.card(ui), look.fg(ui));
+    let k = if b.arriving == Some(true) {
+        cx.arrival(ui, &format!("{}:{}", b.id.as_deref().unwrap_or_default(), b.name))
+    } else {
+        1.0
+    };
+    if k < 1.0 {
+        ui.painter().rect_stroke(rect, look.radius(), Stroke::new(1.0, look.edge(ui)), egui::StrokeKind::Inside);
+    }
+    let (fill, ink) = (look.card(ui).gamma_multiply(k), look.fg(ui).gamma_multiply(k));
     let initial: String = b.name.chars().take(1).flat_map(char::to_uppercase).collect();
     let font = TextStyle::Body.resolve(ui.style());
     ui.painter().rect_filled(rect, look.radius(), fill);
-    ui.painter().rect_stroke(rect, look.radius(), Stroke::new(1.0, look.line(ui)), egui::StrokeKind::Inside);
+    ui.painter().rect_stroke(rect, look.radius(), Stroke::new(1.0, look.line(ui).gamma_multiply(k)), egui::StrokeKind::Inside);
     ui.painter()
         .text(rect.center(), Align2::CENTER_CENTER, initial, font, ink);
 }

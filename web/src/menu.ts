@@ -8,6 +8,17 @@ const MOVES: Record<string, (at: number, last: number) => number> = {
 /// The private id of the popover of the menu `name` on `screen`.
 export const popoverId = (screen: string, name: string) => `m-${screen}-${name}`.replace(/[^\w-]/g, "-");
 
+/// Moves the focus among the items of the menu `box` on the arrow, Home and End keys.
+export function arrows(box: HTMLElement): (e: KeyboardEvent) => void {
+  return (e) => {
+    const move = MOVES[e.key];
+    const all = Array.from(box.querySelectorAll<HTMLElement>("[role=menuitem], [role=menuitemradio]")).filter((x) => !x.matches(":disabled"));
+    if (!move || !all.length) return;
+    e.preventDefault();
+    all[move(all.findIndex((x) => x === document.activeElement), all.length - 1)]?.focus();
+  };
+}
+
 /// Brings a drawn menu to life: `aria-expanded`, focus on open, the arrow keys, and closing on a pick before the entry runs; returns what stops it.
 export function wired(button: HTMLElement, popover: HTMLElement): () => void {
   const items = () => Array.from(popover.querySelectorAll<HTMLElement>("[role=menuitem], [role=menuitemradio]")).filter((e) => !e.matches(":disabled"));
@@ -21,13 +32,7 @@ export function wired(button: HTMLElement, popover: HTMLElement): () => void {
     e.preventDefault();
     popover.showPopover();
   };
-  const moves = (e: KeyboardEvent) => {
-    const move = MOVES[e.key];
-    const all = items();
-    if (!move || !all.length) return;
-    e.preventDefault();
-    all[move(all.findIndex((x) => x === document.activeElement), all.length - 1)]?.focus();
-  };
+  const moves = arrows(popover);
   const picks = (e: Event) => {
     if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem], [role=menuitemradio]")) return;
     popover.hidePopover();

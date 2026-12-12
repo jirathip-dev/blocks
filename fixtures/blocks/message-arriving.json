@@ -1,0 +1,23 @@
+{
+  "type": "message",
+  "id": "arriving",
+  "role": "agent",
+  "name": "Nori",
+  "arriving": true,
+  "blocks": [
+    {
+      "type": "text",
+      "id": "arriving-a",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Hi, I just joined."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

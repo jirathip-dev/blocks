@@ -59,12 +59,13 @@ pub enum Fault {
 pub struct Built(Value);
 
 pub(crate) const LISTS: [&str; 3] = ["blocks", "rows", "buttons"];
+const PLACED: [&str; 4] = ["blocks", "rows", "buttons", "peek"];
 const DRAWN: [&str; 3] = ["row", "text", "island"];
 const LINKS: [&str; 5] = ["url", "href", "link", "open", "src"];
 
 fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
     let rows = !matches!(kind(o), "table" | "terminal");
-    let lists = LISTS
+    let lists = PLACED
         .iter()
         .filter(move |k| rows || **k != "rows")
         .filter_map(|k| Some(((*k).to_string(), o.get(*k)?)));
@@ -122,7 +123,7 @@ fn write_fallbacks(v: &mut Value) {
             o.insert("fallback".into(), f);
         }
     }
-    for key in LISTS {
+    for key in PLACED {
         o.get_mut(key).into_iter().for_each(each_block);
     }
     for r in o.get_mut("rounds").and_then(Value::as_array_mut).into_iter().flatten() {
@@ -378,11 +379,10 @@ impl Built {
         w.keys.extend(state.map(|(k, _)| k.clone()));
         w.block(&self.0, "", "");
         let aims = w.aims.iter().filter(|(_, id)| !w.rows.contains(id));
-        let aims = aims.map(|(field, id)| Fault::Aim {
+        w.out.extend(aims.map(|(field, id)| Fault::Aim {
             field: field.clone(),
             id: id.clone(),
-        });
-        w.out.extend(aims.collect::<Vec<_>>());
+        }));
         let mut declared = BTreeSet::new();
         let twice: Vec<String> = w
             .keys

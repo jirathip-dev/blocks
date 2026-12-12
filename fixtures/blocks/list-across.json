@@ -1,0 +1,125 @@
+{
+  "type": "list",
+  "id": "across",
+  "rows": [
+    {
+      "type": "row",
+      "id": "t-nori",
+      "title": "Nori",
+      "figure": {
+        "avatars": [
+          {
+            "name": "Nori",
+            "arriving": true
+          }
+        ]
+      },
+      "tap": {
+        "action": "open-t-nori"
+      }
+    },
+    {
+      "type": "row",
+      "id": "t-ana",
+      "title": "Ana",
+      "badge": {
+        "text": "2"
+      },
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          }
+        ]
+      },
+      "tap": {
+        "action": "open-t-ana"
+      }
+    },
+    {
+      "type": "row",
+      "id": "t-crit",
+      "title": "Design crit",
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          },
+          {
+            "name": "Ben"
+          },
+          {
+            "name": "Chai"
+          }
+        ]
+      },
+      "tap": {
+        "action": "open-t-crit"
+      }
+    },
+    {
+      "type": "row",
+      "id": "t-ben",
+      "title": "Ben",
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ben"
+          }
+        ]
+      },
+      "tap": {
+        "action": "open-t-ben"
+      }
+    },
+    {
+      "type": "row",
+      "id": "t-launch",
+      "title": "Launch team",
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          },
+          {
+            "name": "Ben"
+          },
+          {
+            "name": "Chai"
+          },
+          {
+            "name": "Dao"
+          },
+          {
+            "name": "Eve"
+          },
+          {
+            "name": "Fah"
+          }
+        ]
+      },
+      "tap": {
+        "action": "open-t-launch"
+      }
+    },
+    {
+      "type": "row",
+      "id": "t-lunch",
+      "title": "Lunch plans",
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          },
+          {
+            "name": "Ben"
+          }
+        ]
+      },
+      "tap": {
+        "action": "open-t-lunch"
+      }
+    }
+  ],
+  "across": true
+}

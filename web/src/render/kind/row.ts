@@ -1,5 +1,5 @@
 import { hitRuns } from "../../core/text.ts";
-import type { Label, Round, Row, Tap } from "../../gen/types.ts";
+import type { Figure, Label, Round, Row, Tap } from "../../gen/types.ts";
 import { acts, haptic, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
@@ -7,6 +7,8 @@ import { btn, el, h, href, labelled } from "../dom.ts";
 import { menu } from "../menu.ts";
 import { badge as tagged } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
+import { peeks } from "../peek.ts";
+import { avatars } from "../stack.ts";
 import { meter, percent } from "./steps.ts";
 
 const press = (e: HTMLElement, go: () => void) => {
@@ -16,6 +18,7 @@ const press = (e: HTMLElement, go: () => void) => {
   e.onkeydown = (k) => k.key === "Enter" && go();
 };
 
+const figure = (f: Figure, key: string, c: Ctx) => (f.avatars?.length ? avatars(f, key, c.locale?.lang === "th") : c.theme.figure(f));
 const marked = (l: Label): (Node | string)[] =>
   typeof l.text === "string" && l.hits?.length ? hitRuns(l.text, l.hits).map((r) => (r.hit ? h("b", "", r.text) : r.text)) : [ticked(l.text)];
 
@@ -96,10 +99,11 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const url = rounds.length ? undefined : urlOf(b.tap);
   const r: HTMLElement = url ? href(el("a", cls), url) : el("div", cls);
   r.dataset["id"] = b.id ?? "";
+  if (!rounds.length && b.peek?.length) peeks(r, b, c);
   if (b.current) r.setAttribute("aria-current", "page");
   const sub = b.subtitle == null || open ? null : tone(b.subtitle);
   const badge = b.badge == null ? null : tone(b.badge);
-  const fig = b.figure ? c.theme.figure(b.figure) : null;
+  const fig = b.figure == null ? null : figure(b.figure, `${c.screen}:${String(b.id)}`, c);
   if (fig instanceof Element) fig.classList.add("b-row__figure");
   const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? ""));
   if (badge) main.append(" ", tagged("b-row__badge", badge));

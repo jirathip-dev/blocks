@@ -1,16 +1,17 @@
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::sample::text;
-use crate::kind::{Block, Gesture, LaneState, Link, More, Round, RoundLane, Tap};
+use crate::kind::sample::{stack, text};
+use crate::kind::{Block, Gesture, Label, LaneState, Link, More, Round, RoundLane, Row, Shown, Tap};
 
 listed! { 3: List(List) = "list" }
 
 kind! {
-    /// A list of rows.
+    /// A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title.
     pub struct List {
         id: Option<String>,
         rows: Vec<Block>,
         reorder: Option<Gesture>,
         empty: Option<String>,
+        across: Option<bool>,
         #[serde(rename = "more")]
         next: Option<More>,
     }
@@ -128,9 +129,42 @@ pub(super) fn sample() -> Vec<Block> {
         ..Round::default()
     };
     let row = super::row::build().id("row").rounds(vec![past, now]);
-    vec![Block::List(Box::new(
-        List::new(vec![Block::Row(Box::new(row))])
-            .id("rows")
-            .empty("No rows yet."),
-    ))]
+    vec![
+        Block::List(Box::new(
+            List::new(vec![Block::Row(Box::new(row))])
+                .id("rows")
+                .empty("No rows yet."),
+        )),
+        Block::List(Box::new(
+            List::new(top_row().into_iter().map(|r| Block::Row(Box::new(r))).collect::<Vec<_>>())
+                .id("across")
+                .across(true),
+        )),
+    ]
+}
+
+fn top_row() -> [Row; 6] {
+    let tile = |id: &str, title: &str, names: &[&str]| {
+        let tap = Tap {
+            action: Some(format!("open-{id}")),
+            ..Tap::default()
+        };
+        Row::new(title).id(id).figure(stack(names)).tap(tap)
+    };
+    let mut nori = stack(&["Nori"]);
+    if let Some(p) = nori.avatars.iter_mut().flatten().next() {
+        p.arriving = Some(true);
+    }
+    let unread = Label {
+        text: Shown::Text("2".into()),
+        ..Label::default()
+    };
+    [
+        tile("t-nori", "Nori", &[]).figure(nori),
+        tile("t-ana", "Ana", &["Ana"]).badge(unread),
+        tile("t-crit", "Design crit", &["Ana", "Ben", "Chai"]),
+        tile("t-ben", "Ben", &["Ben"]),
+        tile("t-launch", "Launch team", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"]),
+        tile("t-lunch", "Lunch plans", &["Ana", "Ben"]),
+    ]
 }

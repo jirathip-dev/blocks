@@ -1,6 +1,9 @@
 /// Every word a field draws itself, by key.
 public let fieldWords: [String: (en: String, th: String)] = [
     "was": (en: "was", th: "เดิม"),
+    "and": (en: " and ", th: " และ "),
+    "more": (en: " and {n} more", th: " และอีก {n} คน"),
+    "unread": (en: "{n} unread", th: "ยังไม่อ่าน {n}"),
     "pickFind": (en: "Type to search", th: "พิมพ์เพื่อค้นหา"),
     "pickAdd": (en: "Add “{q}”", th: "เพิ่ม “{q}”"),
     "pickDrop": (en: "Remove {x}", th: "เอา {x} ออก"),

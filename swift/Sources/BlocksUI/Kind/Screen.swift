@@ -27,6 +27,8 @@ internal struct ScreenBlock: View {
         .modifier(Grounded())
         .modifier(BuildsUp())
         .modifier(MessagesArrive(screen: block))
+        .environment(\.screenID, block.id)
+        .environment(\.thai, block.locale?.lang == .th)
         .modifier(OpensAt(at: block.at))
     }
 
@@ -60,6 +62,9 @@ internal struct ScreenBlock: View {
                 Text(mark).ui(Scale.count, .bold, look).foregroundStyle(mute).lineLimit(1)
                     .padding(.horizontal, Scale.gap).padding(.vertical, Scale.pad)
                     .overlay(RoundedRectangle(cornerRadius: look.radius(Scale.gap)).strokeBorder(look.palette.edge, lineWidth: 1))
+            }
+            if let figure = block.figure, figure.avatars?.isEmpty == false {
+                Faces(figure: figure, size: Scale.faces.head, key: block.id ?? "").alignmentGuide(.firstTextBaseline) { $0[.bottom] * 3 / 4 }
             }
             ForEach(Array((block.trail ?? []).enumerated()), id: \.offset) { _, crumb in
                 Text(crumb).ui(Token.fs, .regular, look).foregroundStyle(mute).lineLimit(1)

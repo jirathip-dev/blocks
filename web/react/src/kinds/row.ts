@@ -1,11 +1,14 @@
-import { type ChangeEvent, type MouseEvent, type TouchEvent, useContext, useRef, useState } from "react";
+import { type ChangeEvent, createElement, type MouseEvent, type TouchEvent, useContext, useEffect, useRef, useState } from "react";
 import { type Act, haptic, hitRuns, type Label, type Round, type Row } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { act, badge as tagged, btn, figure, out, press, sends, ticked, urlOf, type V } from "../draw.ts";
+import { unread } from "../../../src/core/stack.ts";
+import { held } from "../../../src/held.ts";
+import { act, avatars, badge as tagged, btn, figure, out, press, sends, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { menu } from "../menu.ts";
-import { Tiles } from "./list.ts";
+import { Across, Tiles } from "./list.ts";
+import { Peek } from "../peek.ts";
 import { meter, percent } from "./steps.ts";
 
 function marked(l: Label, cx: Ctx) {
@@ -50,6 +53,12 @@ export function row({ b, hooks }: V<Row>) {
   const tile = useContext(Tiles).includes(b) ? " as-surface" : "";
   const [flip, setFlip] = useState(false);
   const x0 = useRef(0);
+  const across = useContext(Across);
+  const me = useRef<HTMLElement>(null);
+  const [peeking, setPeeking] = useState(false);
+  const peeks = !b.rounds?.length && (!!b.peek?.length || (across && !!b.menu?.length));
+  useEffect(() => (peeks && me.current ? held(me.current, () => setPeeking(true)) : undefined), [peeks]);
+  const lifted = peeking ? createElement(Peek, { key: "peek", b, from: () => me.current, done: () => setPeeking(false) }) : null;
   const toggle = () => setFlip((f) => !f);
   const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
   const rounds = b.rounds ?? [];
@@ -58,8 +67,9 @@ export function row({ b, hooks }: V<Row>) {
   const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const badge = b.badge ? [" ", tagged("b-row__badge", b.badge, cx)] : [];
   const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
-  const parts = [tick(b, cx), b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
-  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined };
+  const parts = [tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, trail(b, cx)];
+  const told = across && b.id ? unread(b, cx.locale.lang === "th") : "";
+  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined, "aria-description": told || undefined };
   if (last) {
     const r = h("div", `${cls} tap`, { ...id, "aria-expanded": String(open), ...press(toggle) }, ...parts, h("span", "rc", null, "›"));
     return h("div", `rr${open ? " open" : ""}`, hooks, r, open ? h("ol", "rds", null, ...rounds.map((d) => round(d, d === last, cx))) : null);
@@ -67,11 +77,11 @@ export function row({ b, hooks }: V<Row>) {
   const url = urlOf(b.tap);
   const swipe = b.swipe ?? [];
   const tapped = !url && (b.tap != null || swipe.length > 0);
-  const own = { ...id, ...(tapped ? { "data-action": sends(b.tap), ...press(() => (b.tap ? cx.tap(b.tap) : toggle())) } : null) };
+  const own = { ...id, ref: me, ...(tapped ? { "data-action": sends(b.tap), ...press(() => (b.tap ? cx.tap(b.tap) : toggle())) } : null) };
   const rc = url || tapped ? `${cls} tap` : cls;
-  if (!swipe.length) return url ? h("a", `${rc}${tile}`, { ...hooks, ...own, ...out(url) }, ...parts) : h("div", `${rc}${tile}`, { ...hooks, ...own }, ...parts);
+  if (!swipe.length) return url ? h("a", `${rc}${tile}`, { ...hooks, ...own, ...out(url) }, ...parts, lifted) : h("div", `${rc}${tile}`, { ...hooks, ...own }, ...parts, lifted);
   const touch = { onTouchStart: (e: TouchEvent) => (x0.current = e.touches[0]?.clientX ?? x0.current), onTouchEnd: (e: TouchEvent) => x0.current - (e.changedTouches[0]?.clientX ?? x0.current) > 40 && !flip && toggle() };
   const go = (s: (typeof swipe)[number]) => () => void cx.act({ action: s.action ?? "", block: b.id, values: s.values ?? {}, confirm: s.confirm, haptic: s.haptic });
   const bar = h("div", "ra b-row__actions", { hidden: !flip }, ...swipe.map((s) => act(s, s.tone === "bad" ? "bad" : "", cx, undefined, go(s))));
-  return h("div", `rw${tile}`, hooks, h("div", rc, { ...own, ...touch }, ...parts), bar);
+  return h("div", `rw${tile}`, hooks, h("div", rc, { ...own, ...touch }, ...parts, lifted), bar);
 }

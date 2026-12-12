@@ -3,7 +3,7 @@ use egui::{Align, Layout, RichText, Ui};
 
 use crate::bidi;
 use crate::cx::{Cx, Draw};
-use crate::look::S4;
+use crate::look::{FACE, S4};
 use crate::menu;
 
 pub(super) const DRAW: Option<Draw<Screen>> = Some(draw);
@@ -55,7 +55,7 @@ fn head(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
         draw_bar(b, acts, ui, cx);
         return;
     }
-    let headed = b.title.is_some() || b.mark.is_some() || b.trail.is_some() || b.status.is_some();
+    let headed = b.title.is_some() || b.mark.is_some() || b.trail.is_some() || b.status.is_some() || b.figure.is_some();
     let compact_bar = headed && !acts.is_empty() && acts.len() <= 3 && b.status.is_none() && acts.iter().all(|a| a.icon.is_some());
     if compact_bar {
         draw_bar(b, acts, ui, cx);
@@ -122,7 +122,7 @@ fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn draw_bar(b: &Screen, acts: &[blocks::Act], ui: &mut Ui, cx: &mut Cx<'_>) {
-    let named = b.title.is_some() || b.mark.is_some() || b.trail.is_some();
+    let named = b.title.is_some() || b.mark.is_some() || b.trail.is_some() || b.figure.is_some();
     ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
         if !named {
@@ -156,8 +156,10 @@ fn draw_bar(b: &Screen, acts: &[blocks::Act], ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn mark(b: &Screen, ui: &mut Ui, cx: &Cx<'_>) {
+    if let Some(f) = b.figure.as_ref().filter(|f| super::stack::has(f)) {
+        super::stack::draw(f, FACE, cx.look.bg(ui), ui, cx, b.id.as_deref().unwrap_or_default());
+    }
     let Some(m) = &b.mark else { return };
-    let _ = cx;
     let (bg, fg) = crate::art::coat_palette(None, m);
     let (rect, _) = ui.allocate_exact_size(egui::vec2(22.0, 22.0), egui::Sense::hover());
     ui.painter().rect_filled(rect, egui::CornerRadius::same(5), bg);

@@ -3,7 +3,7 @@ import type { Kind } from "./types.ts";
 export type Hook = { variant: string | null; parts: readonly string[] };
 
 export const hooks: Record<Kind, Hook> = {
-    screen: { variant: null, parts: ["title", "badge", "actions"] },
+    screen: { variant: null, parts: ["title", "badge", "figure", "actions"] },
     modal: { variant: "variant", parts: ["title", "actions"] },
     sheet: { variant: "variant", parts: ["title", "actions"] },
     section: { variant: null, parts: [] },

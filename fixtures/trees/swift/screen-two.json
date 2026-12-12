@@ -1,0 +1,29 @@
+{
+  "kind": "screen",
+  "id": "two",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Launch team",
+  "children": [
+    {
+      "kind": "list",
+      "id": "two-rows",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "two-rows",
+      "children": [
+        {
+          "kind": "row",
+          "id": "two-row",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Launch team",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -50,8 +50,17 @@ pub(crate) fn key(key: egui::Key, modifiers: egui::Modifiers) -> egui::Event {
 
 impl Run {
     pub(crate) fn pass(&mut self, events: Vec<egui::Event>) -> Vec<Event> {
+        self.timed(events, None)
+    }
+
+    pub(crate) fn pass_at(&mut self, events: Vec<egui::Event>, time: f64) -> Vec<Event> {
+        self.timed(events, Some(time))
+    }
+
+    fn timed(&mut self, events: Vec<egui::Event>, time: Option<f64>) -> Vec<Event> {
         let input = egui::RawInput {
             events,
+            time,
             screen_rect: self.screen,
             ..Default::default()
         };
@@ -67,6 +76,17 @@ impl Run {
         let said = |n: &&Node| n.value() == Some(name) || n.label() == Some(name);
         let found = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n).find(said);
         found.unwrap_or_else(|| panic!("no node {name}"))
+    }
+
+    pub(crate) fn text(&self, text: &str) -> Rect {
+        let nodes = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
+        let found = nodes.filter(|n| n.value() == Some(text)).find_map(Node::bounds);
+        found.unwrap_or_else(|| panic!("no text {text}"))
+    }
+
+    pub(crate) fn tap(&self, id: &str) -> Rect {
+        let [x, y, w, h] = self.stage.drawn().unwrap().hits[id].tap.unwrap();
+        Rect::new(x, y, x + w, y + h)
     }
 
     pub(crate) fn has(&self, name: &str) -> bool {

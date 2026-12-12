@@ -1,18 +1,38 @@
 import { list as rules } from "../../core/kind/list.ts";
-import type { List } from "../../gen/types.ts";
+import type { Block, List, Row } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { paged } from "../more.ts";
+import { peeks } from "../peek.ts";
+import { drawn, unread } from "../../core/stack.ts";
+import { value } from "../../core/text.ts";
 
 const ids = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
 const tile = (e: Node) => e instanceof HTMLElement && (e.classList.contains("row") || e.classList.contains("rw")) && e.classList.add("as-surface");
+
+function faces(b: List, l: HTMLElement, at: (id: string) => HTMLElement | undefined, c: Ctx): void {
+  const tiles = b.rows.filter((r): r is Block & Row => r.type === "row");
+  const wide = Math.max(0, ...tiles.map((r) => drawn(r.figure)));
+  if (wide > 1) l.style.setProperty("--faces", String(wide));
+  const th = c.locale?.lang === "th";
+  if (b.across) l.classList.add("across");
+  if (b.across)
+    for (const r of tiles) {
+      const e = r.id ? at(r.id) : undefined;
+      if (e && r.menu?.length && !r.peek?.length) peeks(e, r, c);
+      if (!e || !unread(r, th)) continue;
+      e.setAttribute("aria-description", unread(r, th));
+      if ([...value(r.badge?.text ?? "")].length < 2) e.dataset["dot"] = "";
+    }
+}
 
 export function list(b: List, c: Ctx): HTMLElement {
   const l = el("div", "list");
   const rows = kids(b.rows, c);
   const at = (id: string) => rows.find((e) => e.dataset["id"] === id);
+  faces(b, l, at, c);
   const out = b.rows.map((r) => r.id && held(c, { block: b, rules, grab: r.id, item: r.id })).find(ids);
   if (!b.rows.length && b.empty) l.append(h("p", "empty", b.empty));
   l.append(...(out ? out.flatMap((id) => at(id) ?? []) : rows));

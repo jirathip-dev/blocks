@@ -1,0 +1,77 @@
+{
+  "figure": {
+    "avatars": [
+      {
+        "name": "Ana"
+      },
+      {
+        "name": "Ben"
+      },
+      {
+        "name": "Chai"
+      },
+      {
+        "name": "Dao"
+      },
+      {
+        "name": "Eve"
+      },
+      {
+        "name": "Fah"
+      }
+    ]
+  },
+  "id": "peek",
+  "menu": [
+    {
+      "action": "mark-unread-crit",
+      "label": "Mark unread"
+    },
+    {
+      "action": "pin-crit",
+      "label": "Pin"
+    },
+    {
+      "action": "rename-crit",
+      "label": "Rename"
+    },
+    {
+      "action": "hide-crit",
+      "label": "Hide"
+    }
+  ],
+  "peek": [
+    {
+      "blocks": [
+        {
+          "id": "crit-1-t",
+          "markdown": "Pushed the new header.",
+          "type": "text"
+        }
+      ],
+      "id": "crit-1",
+      "name": "Ana",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crit-2-t",
+          "markdown": "Looks good on the phone.",
+          "type": "text"
+        }
+      ],
+      "id": "crit-2",
+      "name": "Ben",
+      "role": "agent",
+      "type": "message"
+    }
+  ],
+  "tap": {
+    "action": "open-crit"
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "row",
+  "value": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+}

@@ -13,6 +13,8 @@ use crate::island::{tone, Extensions, Styled};
 use crate::look::Look;
 use crate::picture::{self, Frame, Have, Pictures};
 
+const ENTER: f64 = 0.16;
+
 pub(crate) type Draw<T> = fn(&T, &mut Ui, &mut Cx<'_>);
 
 #[derive(Default)]
@@ -60,10 +62,14 @@ impl Scoped {
 pub(crate) struct Arrivals {
     said: BTreeSet<String>,
     pub(crate) fresh: BTreeSet<String>,
+    pub(crate) coming: BTreeMap<String, u64>,
+    pub(crate) locale: blocks::Locale,
+    turn: u64,
 }
 
 impl Arrivals {
     pub(crate) fn saw(&mut self, screen: &Value, first: bool) {
+        self.locale = locale(screen);
         let mut said = vec![];
         messages(screen, &mut said);
         if !first {
@@ -78,6 +84,37 @@ impl Arrivals {
         }
         self.fresh.retain(|m| said.contains(m));
         self.said = said.into_iter().collect();
+        let mut now = BTreeSet::new();
+        coming(screen, "", &mut now);
+        self.coming.retain(|k, _| now.contains(k));
+        for k in now {
+            if !self.coming.contains_key(&k) {
+                self.turn += 1;
+                self.coming.insert(k, self.turn);
+            }
+        }
+    }
+}
+
+fn locale(screen: &Value) -> blocks::Locale {
+    let l = screen.get("locale").cloned().unwrap_or_default();
+    serde_json::from_value(l).unwrap_or_default()
+}
+
+fn coming(v: &Value, block: &str, out: &mut BTreeSet<String>) {
+    match v {
+        Value::Object(o) => {
+            let block = match (o.get("type"), o.get("id").and_then(Value::as_str)) {
+                (Some(_), Some(id)) => id,
+                _ => block,
+            };
+            if o.get("arriving") == Some(&Value::Bool(true)) {
+                out.extend(o.get("name").and_then(Value::as_str).map(|n| format!("{block}:{n}")));
+            }
+            o.values().for_each(|x| coming(x, block, out));
+        }
+        Value::Array(a) => a.iter().for_each(|x| coming(x, block, out)),
+        _ => {}
     }
 }
 
@@ -107,7 +144,7 @@ pub(crate) struct Ground<'a> {
     pub(crate) pictures: Option<&'a Pictures>,
     pub(crate) local: &'a Local,
     pub(crate) now: f64,
-    pub(crate) fresh: &'a BTreeSet<String>,
+    pub(crate) arrivals: &'a Arrivals,
 }
 
 pub(crate) struct Lit {
@@ -122,7 +159,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) apps: &'a Extensions,
     pictures: Option<&'a Pictures>,
     pub(crate) now: f64,
-    pub(crate) fresh: &'a BTreeSet<String>,
+    pub(crate) arrivals: &'a Arrivals,
     pub(crate) rec: &'a mut Rec,
     pub(crate) me: Option<&'a str>,
     pub(crate) on: bool,
@@ -131,6 +168,8 @@ pub(crate) struct Cx<'a> {
     pub(crate) leads: bool,
     pub(crate) column: Option<Align>,
     pub(crate) lane: bool,
+    pub(crate) slot: f32,
+    pub(crate) tile: bool,
     pub(crate) lit: Option<Lit>,
     local: &'a Local,
     plan: &'a [Node],
@@ -172,7 +211,7 @@ impl<'a> Cx<'a> {
             apps: g.apps,
             pictures: g.pictures,
             now: g.now,
-            fresh: g.fresh,
+            arrivals: g.arrivals,
             rec,
             me: None,
             on: true,
@@ -181,6 +220,8 @@ impl<'a> Cx<'a> {
             leads: false,
             column: None,
             lane: false,
+            slot: 0.0,
+            tile: false,
             lit: None,
             local: g.local,
             plan,
@@ -205,7 +246,7 @@ impl<'a> Cx<'a> {
             pictures: self.pictures,
             local: self.local,
             now: self.now,
-            fresh: self.fresh,
+            arrivals: self.arrivals,
         }
     }
 
@@ -246,6 +287,37 @@ impl<'a> Cx<'a> {
 
     pub(crate) fn say(&self, key: &str) -> Option<&'a str> {
         self.local.says.get(key).map(String::as_str)
+    }
+
+    pub(crate) fn locale(&self) -> &'a blocks::Locale {
+        &self.arrivals.locale
+    }
+
+    pub(crate) fn arrival(&self, ui: &Ui, key: &str) -> f32 {
+        let Some(turn) = self.arrivals.coming.get(key) else {
+            return 1.0;
+        };
+        let took = ENTER * self.look.style.as_ref().map_or(1.0, |s| f64::from(s.motion));
+        if took <= 0.0 {
+            return 1.0;
+        }
+        let t = ui.input(|i| i.time);
+        let at = ui.data_mut(|d| *d.get_temp_mut_or(egui::Id::unique(("arriving", key, *turn)), t));
+        let k = ((t - at) / took).clamp(0.0, 1.0);
+        if k < 1.0 {
+            ui.ctx().request_repaint();
+        }
+        egui::emath::Numeric::from_f64(k)
+    }
+
+    pub(crate) fn loose(&mut self, ui: &mut Ui, blocks: &[Block]) {
+        for b in blocks {
+            let built = blocks::Built::new(serde_json::to_value(b).unwrap_or_default());
+            let plan = blocks::tree::expect(&built, &draw::kinds(), &BTreeMap::new());
+            let mut inner = Cx::new(self.ground(), self.rec, std::slice::from_ref(&plan));
+            inner.on = self.on;
+            inner.block(ui, b);
+        }
     }
 
     pub(crate) fn act_on(&self, action: Option<&str>) -> bool {
@@ -295,6 +367,9 @@ impl<'a> Cx<'a> {
         inner.up = self.on;
         inner.column = self.column.take();
         inner.lane = std::mem::take(&mut self.lane);
+        if matches!(b, Block::Row(_)) {
+            (inner.slot, inner.tile) = (self.slot, self.tile);
+        }
         let same = |p: &Node| {
             p.drawn != Way::Hidden && p.kind == plan.kind && p.variant == plan.variant && p.name == plan.name
         };

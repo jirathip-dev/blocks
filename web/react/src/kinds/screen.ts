@@ -2,7 +2,7 @@ import { useContext, useLayoutEffect, useRef } from "react";
 import { type Act, type Block, columns, haptic, type Nav, navDrawer, type Screen, sideColumn } from "../../../src/core/index.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
-import { act, ticked, urlOf, type V } from "../draw.ts";
+import { act, avatars, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { openAt } from "../../../src/opened.ts";
@@ -21,9 +21,10 @@ function top(b: Screen, cx: Ctx) {
   const aside = b.aside ? h("span", "sba", null, b.aside) : null;
   const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked(b.status.text, cx)) : null;
   const title = h("span", "tw b-screen__title as-screen-label", null, b.title ?? "");
+  const faces = b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th") : null;
   const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
   const ham = nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
-  return b.bar !== false && (b.title || back || acts.length || nav) ? h("p", "tabh", null, ham, back, mark, ...trail, title, aside, ...acts, status) : null;
+  return b.bar !== false && (b.title || back || acts.length || nav) ? h("p", "tabh", null, ham, back, mark, ...trail, faces, title, aside, ...acts, status) : null;
 }
 
 export function screen({ b, hooks }: V<Screen>) {

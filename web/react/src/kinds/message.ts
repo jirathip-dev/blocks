@@ -4,7 +4,7 @@ import { type Activity, type Attachment, counted, ext, faceName, hue, initial, l
 import { held, picker } from "../../../src/picker.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { btn, out, sends, urlOf, type V } from "../draw.ts";
+import { btn, out, sends, urlOf, useArrival, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { menu } from "../menu.ts";
 
@@ -78,12 +78,12 @@ function box(files: Attachment[], tap: (f: Attachment) => void) {
   return h("div", "mf b-message__files", null, images.length ? h("div", "mfi", null, ...images.map(one)) : null, ...files.filter((f) => !image(f)).map(one));
 }
 
-function face(b: Message) {
+function face(b: Message, arriving: string | undefined) {
   const group = b.look === "group";
   if (b.role === "system" || (group && b.role === "owner")) return null;
-  if (group) return h("span", "gav", { "aria-hidden": "true" }, initial(b.name));
-  if (b.avatar != null && linkable(b.avatar)) return h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true" });
-  return h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName(null, b.name) }, initial(b.name));
+  if (group) return h("span", "gav", { "aria-hidden": "true", "data-arriving": arriving }, initial(b.name));
+  if (b.avatar != null && linkable(b.avatar)) return h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true", "data-arriving": arriving });
+  return h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName(null, b.name), "data-arriving": arriving }, initial(b.name));
 }
 
 function head(b: Message) {
@@ -105,6 +105,7 @@ const smiley = () => h("svg", "rxi", { viewBox: "0 0 24 24", "aria-hidden": "tru
 function Said({ b, hooks }: V<Message>) {
   const cx = useContext(Cx);
   const key = `${cx.screen}:${String(b.id)}`;
+  const arriving = useArrival(key, b.role !== "system" && !!b.arriving);
   const ref = useRef<HTMLElement>(null);
   const add = useRef<HTMLButtonElement>(null);
   const [list, setList] = useState<Reaction[]>(() => shownReactions(b.reactions));
@@ -141,7 +142,7 @@ function Said({ b, hooks }: V<Message>) {
   const rx = b.role !== "system" && (b.reactions || b.react) ? h("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list.length ? undefined : true }, ...list.map((r) => chip(r, was, live, send)), list.length ? plus : null) : null;
   const more = b.role === "system" ? null : menu("menu", "⋯", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction…", go: () => open(opener()) } : undefined });
   const merged = { ...hooks, ref, style, className: [hooks.className, cls].filter(Boolean).join(" ") };
-  return h("article", "", merged, face(b), head(b), h("div", "mb", null, ...kids(b.blocks), box(b.files ?? [], (f) => cx.tap(f.tap)), b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null), rx, more);
+  return h("article", "", merged, face(b, arriving), head(b), h("div", "mb", null, ...kids(b.blocks), box(b.files ?? [], (f) => cx.tap(f.tap)), b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null), rx, more);
 }
 
 export function message({ b, hooks }: V<Message>) {

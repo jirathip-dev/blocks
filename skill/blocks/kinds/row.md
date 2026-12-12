@@ -1,6 +1,6 @@
 # `row`
 
-One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title.
+One row of a list; `key` (an issue ID) leads its title in muted text, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `tick` draws a checkbox before its title; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
 
 The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 
@@ -21,6 +21,7 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 | `key` | `string` | optional |
 | `lifted` | `boolean` | optional |
 | `menu` | `Act[]` | optional |
+| `peek` | `Block[]` | optional |
 | `rounds` | `Round[]` | optional |
 | `show` | `Expr` | optional |
 | `sticky` | `boolean` | optional |

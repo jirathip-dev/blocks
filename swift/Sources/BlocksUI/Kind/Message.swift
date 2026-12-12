@@ -8,6 +8,7 @@ internal struct MessageBlock: View {
     internal let block: Blocks.Message
 
     @Environment(\.arrived) private var arrived
+    @Environment(\.screenID) private var screen
     @Environment(\.litMessage) private var lit
 
     @State private var picking = false
@@ -107,7 +108,15 @@ internal struct MessageBlock: View {
 
     private func drawn(_ owner: Bool) -> some View {
         let palette = look.palette
-        return Group {
+        let key = "\(screen ?? ""):\(block.id ?? ""):\(block.name)"
+        return ArrivingSlot(key: key, name: block.name, arriving: block.arriving == true, size: Scale.avatar) {
+            face(owner, palette)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func face(_ owner: Bool, _ palette: Palette) -> some View {
+        Group {
             if let draw = appBlocks?.avatar, let json = try? JSONValue(block) {
                 draw(json)
             } else if let src = block.avatar {

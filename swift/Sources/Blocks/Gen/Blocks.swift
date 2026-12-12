@@ -1243,22 +1243,28 @@ public enum FieldValue: Codable, Equatable, Sendable {
 public struct Figure: Codable, Equatable, Sendable {
     public var act: String?
     public var avatar: String?
+    public var avatars: [Person]?
     public var coat: String?
+    public var count: UInt32?
     public var grow: String?
     public var icon: String?
     public var issue: UInt64?
+    public var limit: UInt8?
     public var load: String?
     public var moment: String?
     public var state: Tone?
     public var tool: String?
 
-    public init(act: String? = nil, avatar: String? = nil, coat: String? = nil, grow: String? = nil, icon: String? = nil, issue: UInt64? = nil, load: String? = nil, moment: String? = nil, state: Tone? = nil, tool: String? = nil) {
+    public init(act: String? = nil, avatar: String? = nil, avatars: [Person]? = nil, coat: String? = nil, count: UInt32? = nil, grow: String? = nil, icon: String? = nil, issue: UInt64? = nil, limit: UInt8? = nil, load: String? = nil, moment: String? = nil, state: Tone? = nil, tool: String? = nil) {
         self.act = act
         self.avatar = avatar
+        self.avatars = avatars
         self.coat = coat
+        self.count = count
         self.grow = grow
         self.icon = icon
         self.issue = issue
+        self.limit = limit
         self.load = load
         self.moment = moment
         self.state = state
@@ -2046,6 +2052,7 @@ public struct Link: Codable, Equatable, Sendable {
 }
 
 public struct List: Codable, Equatable, Sendable {
+    public var across: Bool?
     public var empty: String?
     public var id: String?
     public var more: More?
@@ -2053,7 +2060,8 @@ public struct List: Codable, Equatable, Sendable {
     public var rows: [Block]
     public var show: Expr?
 
-    public init(empty: String? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil) {
+    public init(across: Bool? = nil, empty: String? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil) {
+        self.across = across
         self.empty = empty
         self.id = id
         self.more = more
@@ -2207,6 +2215,7 @@ public struct Media: Codable, Equatable, Sendable {
 
 public struct Message: Codable, Equatable, Sendable {
     public var activity: Activity?
+    public var arriving: Bool?
     public var avatar: String?
     public var blocks: [Block]?
     public var color: SeriesColour?
@@ -2222,8 +2231,9 @@ public struct Message: Codable, Equatable, Sendable {
     public var tap: Tap?
     public var time: String?
 
-    public init(activity: Activity? = nil, avatar: String? = nil, blocks: [Block]? = nil, color: SeriesColour? = nil, files: [Attachment]? = nil, id: String? = nil, look: MessageLook? = nil, menu: [Act]? = nil, name: String, react: String? = nil, reactions: [Reaction]? = nil, role: Role, show: Expr? = nil, tap: Tap? = nil, time: String? = nil) {
+    public init(activity: Activity? = nil, arriving: Bool? = nil, avatar: String? = nil, blocks: [Block]? = nil, color: SeriesColour? = nil, files: [Attachment]? = nil, id: String? = nil, look: MessageLook? = nil, menu: [Act]? = nil, name: String, react: String? = nil, reactions: [Reaction]? = nil, role: Role, show: Expr? = nil, tap: Tap? = nil, time: String? = nil) {
         self.activity = activity
+        self.arriving = arriving
         self.avatar = avatar
         self.blocks = blocks
         self.color = color
@@ -2972,6 +2982,18 @@ public struct Pending: Codable, Equatable, Sendable {
     }
 }
 
+public struct Person: Codable, Equatable, Sendable {
+    public var arriving: Bool?
+    public var image: String?
+    public var name: String
+
+    public init(arriving: Bool? = nil, image: String? = nil, name: String) {
+        self.arriving = arriving
+        self.image = image
+        self.name = name
+    }
+}
+
 public struct PhonePart: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -3322,6 +3344,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var key: String?
     public var lifted: Bool?
     public var menu: [Act]?
+    public var peek: [Block]?
     public var rounds: [Round]?
     public var show: Expr?
     public var sticky: Bool?
@@ -3333,7 +3356,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var title: String?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, peek: [Block]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.badge = badge
         self.bar = bar
@@ -3347,6 +3370,7 @@ public struct Row: Codable, Equatable, Sendable {
         self.key = key
         self.lifted = lifted
         self.menu = menu
+        self.peek = peek
         self.rounds = rounds
         self.show = show
         self.sticky = sticky
@@ -3539,6 +3563,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var bar: Bool?
     public var blocks: [Block]?
     public var done: Submit?
+    public var figure: Figure?
     public var focus: Bool?
     public var id: String?
     public var large: Bool?
@@ -3560,7 +3585,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var url: String?
     public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
         self.aside = aside
         self.at = at
@@ -3569,6 +3594,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.bar = bar
         self.blocks = blocks
         self.done = done
+        self.figure = figure
         self.focus = focus
         self.id = id
         self.large = large

@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
+import { createElement, type ReactNode, useEffect } from "react";
 import { type Act, actionOf, type Figure, figured, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h } from "./h.ts";
 import { peeked } from "./menu.ts";
+import { hue, initial } from "../../src/core/kind/message.ts";
+import { arrival, arriving, said, stack } from "../../src/core/stack.ts";
+import type { Person } from "../../src/gen/types.ts";
 
 /// A kind's view props: its block and the hooks for its root.
 export type V<T> = { b: T; hooks: Attrs };
@@ -48,6 +51,24 @@ export function badge(cls: string, l: Label, cx: Ctx): ReactNode {
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
   return peeked(all, l, marked) ?? h("span", all, null, ...marked(l));
 }
+
+/// Whether the avatar under `at` arrives on this draw, counted once React commits it so a repeated render draws the same.
+export function useArrival(at: string, on: boolean): "playing" | "done" | undefined {
+  useEffect(() => {
+    arrival(at, on);
+  }, [at, on]);
+  return arriving(at, on) ?? undefined;
+}
+
+function Face({ p, at }: { p: Person; at: string }) {
+  return h("span", "b-avatar", { "aria-hidden": "true", style: { "--who": `var(--cat-${hue(p.name)})` }, "data-arriving": useArrival(at, !!p.arriving) }, p.image != null && linkable(p.image) ? h("img", "", { src: p.image, alt: "" }) : initial(p.name));
+}
+
+/// A figure's avatars as one stack named for all of them, as the HTML renderer draws it; each face keyed under `key` for its arrival.
+export const avatars = (f: Figure, key: string, th: boolean, cls = "") => {
+  const { faces, more } = stack(f);
+  return h("span", `b-stack${cls}`, { role: "img", "aria-label": said(f, th) }, ...faces.map((p) => createElement(Face, { key: p.name, p, at: `${key}:${p.name}` })), more == null ? null : h("span", "b-avatar more", { "aria-hidden": "true" }, `+${more}`));
+};
 
 /// A figure as the plain theme draws it: the state's glyph, named by its word.
 export const figure = (f: Figure, cls: string) => {

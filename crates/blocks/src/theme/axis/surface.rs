@@ -19,6 +19,7 @@ const GLASS: &[Rule] = &[Rule::sheet(concat!(
     ".tabh>:is(button,a.btn):not(.primary){min-width:var(--hit);min-height:var(--hit);padding:0 var(--s3);color:var(--fg);font-size:var(--fs-input)}",
     ".mdh .mdx{min-width:var(--hit);min-height:var(--hit);padding:0}",
     ".tabh>.b-screen__title,.scr>.tabh>.b-screen__title{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s4);font-size:calc(var(--fs) * 1.15);line-height:1}",
+    ".tabh>[role=img]~.tw.b-screen__title.as-screen-label{display:block;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;line-height:var(--hit)}",
     ".fd.sr.solo .fl{display:block}",
     ".form:has(>.fd.sr.solo){position:sticky;top:calc(var(--hit) + var(--s4) + var(--s1));z-index:1;background:transparent;border:0;box-shadow:none}",
     ":is(.cmp .cpr>button:not(.primary),.mdf>.mdc,.sdtb .sdk[aria-current=page],.sdtb .sdk:is(.in,[aria-expanded=true]))",

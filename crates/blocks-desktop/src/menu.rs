@@ -84,8 +84,15 @@ fn more<'a>(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &'a [Act], show: bo
     acts_at(ui, cx, "menu", b, Some(&said), list, &BELOW).1
 }
 
-pub(crate) fn beside(ui: &mut Ui, cx: &mut Cx<'_>, title: &str, list: &[Act], add: impl FnOnce(&mut Ui, &mut Cx<'_>)) {
-    if let Some(a) = beside_picked(ui, cx, title, list, add) {
+pub(crate) fn beside(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    title: &str,
+    list: &[Act],
+    on_right_click: bool,
+    add: impl FnOnce(&mut Ui, &mut Cx<'_>),
+) {
+    if let Some(a) = beside_picked(ui, cx, title, list, on_right_click, add) {
         act::run(ui, cx, a);
     }
 }
@@ -95,6 +102,7 @@ pub(crate) fn beside_picked<'a>(
     cx: &mut Cx<'_>,
     title: &str,
     list: &'a [Act],
+    on_right_click: bool,
     add: impl FnOnce(&mut Ui, &mut Cx<'_>),
 ) -> Option<&'a Act> {
     if list.is_empty() {
@@ -117,9 +125,11 @@ pub(crate) fn beside_picked<'a>(
         ui.data_mut(|d| d.insert_temp(id, hovered));
         ui.ctx().request_repaint();
     }
-    content.context_menu(|ui| {
-        picked = list_entries(ui, cx, "ctx", list).or(picked);
-    });
+    if on_right_click {
+        content.context_menu(|ui| {
+            picked = list_entries(ui, cx, "ctx", list).or(picked);
+        });
+    }
     picked
 }
 
@@ -301,7 +311,7 @@ fn check(ui: &mut Ui, cx: &Cx<'_>, at: Rect) {
         .add(Shape::line(tick, Stroke::new(MARK / 2.0, cx.look.fg(ui))));
 }
 
-fn list_entries<'a>(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, list: &'a [Act]) -> Option<&'a Act> {
+pub(crate) fn list_entries<'a>(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, list: &'a [Act]) -> Option<&'a Act> {
     let (mut picked, mut plain, mut ruled) = (None, false, false);
     for a in list {
         let bad = a.tone == Some(Tone::Bad);

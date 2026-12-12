@@ -3188,9 +3188,25 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "avatars": {
+        "items": {
+          "$ref": "#/$defs/Person"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "count": {
+        "minimum": 0,
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -3207,6 +3223,14 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "issue": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "limit": {
+        "maximum": 255,
         "minimum": 0,
         "type": [
           "integer",
@@ -5044,6 +5068,12 @@ export const defs: Record<string, Shape> = {
   "List": {
     "additionalProperties": true,
     "properties": {
+      "across": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "empty": {
         "type": [
           "string",
@@ -5410,6 +5440,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "avatar": {
@@ -6732,6 +6768,29 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Person": {
+    "properties": {
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "PhonePart": {
     "anyOf": [
       {
@@ -7442,6 +7501,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "peek": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "rounds": {
         "items": {
           "$ref": "#/$defs/Round"
@@ -8027,6 +8095,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Submit"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
           },
           {
             "type": "null"

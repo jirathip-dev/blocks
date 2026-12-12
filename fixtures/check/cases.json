@@ -4043,6 +4043,136 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/list-across.json",
+    "screen": {
+      "across": true,
+      "id": "across",
+      "rows": [
+        {
+          "figure": {
+            "avatars": [
+              {
+                "arriving": true,
+                "name": "Nori"
+              }
+            ]
+          },
+          "id": "t-nori",
+          "tap": {
+            "action": "open-t-nori"
+          },
+          "title": "Nori",
+          "type": "row"
+        },
+        {
+          "badge": {
+            "text": "2"
+          },
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              }
+            ]
+          },
+          "id": "t-ana",
+          "tap": {
+            "action": "open-t-ana"
+          },
+          "title": "Ana",
+          "type": "row"
+        },
+        {
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              }
+            ]
+          },
+          "id": "t-crit",
+          "tap": {
+            "action": "open-t-crit"
+          },
+          "title": "Design crit",
+          "type": "row"
+        },
+        {
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ben"
+              }
+            ]
+          },
+          "id": "t-ben",
+          "tap": {
+            "action": "open-t-ben"
+          },
+          "title": "Ben",
+          "type": "row"
+        },
+        {
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              },
+              {
+                "name": "Dao"
+              },
+              {
+                "name": "Eve"
+              },
+              {
+                "name": "Fah"
+              }
+            ]
+          },
+          "id": "t-launch",
+          "tap": {
+            "action": "open-t-launch"
+          },
+          "title": "Launch team",
+          "type": "row"
+        },
+        {
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              }
+            ]
+          },
+          "id": "t-lunch",
+          "tap": {
+            "action": "open-t-lunch"
+          },
+          "title": "Lunch plans",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/list.json",
     "screen": {
       "empty": "No rows yet.",
@@ -4169,6 +4299,34 @@
       "avatar": "media/sample.svg",
       "id": "activity",
       "name": "Scout",
+      "role": "agent",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/message-arriving.json",
+    "screen": {
+      "arriving": true,
+      "blocks": [
+        {
+          "id": "arriving-a",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Hi, I just joined."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "arriving",
+      "name": "Nori",
       "role": "agent",
       "type": "message"
     }
@@ -6445,6 +6603,88 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/row-peek.json",
+    "screen": {
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          },
+          {
+            "name": "Ben"
+          },
+          {
+            "name": "Chai"
+          },
+          {
+            "name": "Dao"
+          },
+          {
+            "name": "Eve"
+          },
+          {
+            "name": "Fah"
+          }
+        ]
+      },
+      "id": "peek",
+      "menu": [
+        {
+          "action": "mark-unread-crit",
+          "label": "Mark unread"
+        },
+        {
+          "action": "pin-crit",
+          "label": "Pin"
+        },
+        {
+          "action": "rename-crit",
+          "label": "Rename"
+        },
+        {
+          "action": "hide-crit",
+          "label": "Hide"
+        }
+      ],
+      "peek": [
+        {
+          "blocks": [
+            {
+              "id": "crit-1-t",
+              "markdown": "Pushed the new header.",
+              "type": "text"
+            }
+          ],
+          "id": "crit-1",
+          "name": "Ana",
+          "role": "agent",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "crit-2-t",
+              "markdown": "Looks good on the phone.",
+              "type": "text"
+            }
+          ],
+          "id": "crit-2",
+          "name": "Ben",
+          "role": "agent",
+          "type": "message"
+        }
+      ],
+      "tap": {
+        "action": "open-crit"
+      },
+      "title": "Design crit",
+      "type": "row",
+      "value": "9:41"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/row-tick.json",
     "screen": {
       "badge": {
@@ -7805,6 +8045,74 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-six.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "six-rows",
+          "rows": [
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ana"
+                  },
+                  {
+                    "name": "Ben"
+                  },
+                  {
+                    "name": "Chai"
+                  },
+                  {
+                    "name": "Dao"
+                  },
+                  {
+                    "name": "Eve"
+                  },
+                  {
+                    "name": "Fah"
+                  }
+                ]
+              },
+              "id": "six-row",
+              "title": "Launch team",
+              "type": "row",
+              "value": "9:41"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          },
+          {
+            "name": "Ben"
+          },
+          {
+            "name": "Chai"
+          },
+          {
+            "name": "Dao"
+          },
+          {
+            "name": "Eve"
+          },
+          {
+            "name": "Fah"
+          }
+        ]
+      },
+      "id": "six",
+      "title": "Launch team",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-taps.json",
     "screen": {
       "blocks": [
@@ -7863,6 +8171,100 @@
       ],
       "id": "taps",
       "title": "Threads",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-three.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "three-rows",
+          "rows": [
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ana"
+                  },
+                  {
+                    "name": "Ben"
+                  },
+                  {
+                    "name": "Chai"
+                  }
+                ]
+              },
+              "id": "three-row",
+              "title": "Launch team",
+              "type": "row",
+              "value": "9:41"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          },
+          {
+            "name": "Ben"
+          },
+          {
+            "name": "Chai"
+          }
+        ]
+      },
+      "id": "three",
+      "title": "Launch team",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-two.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "two-rows",
+          "rows": [
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ana"
+                  },
+                  {
+                    "name": "Ben"
+                  }
+                ]
+              },
+              "id": "two-row",
+              "title": "Launch team",
+              "type": "row",
+              "value": "9:41"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "figure": {
+        "avatars": [
+          {
+            "name": "Ana"
+          },
+          {
+            "name": "Ben"
+          }
+        ]
+      },
+      "id": "two",
+      "title": "Launch team",
       "type": "screen"
     }
   },
@@ -10760,7 +11162,7 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/51"
+          "/blocks/56"
         ],
         "fault": "twice",
         "id": "hint"
@@ -10768,7 +11170,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/65"
+          "/blocks/70"
         ],
         "fault": "twice",
         "id": "say"
@@ -10777,7 +11179,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/65"
+          "/blocks/70"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -10785,7 +11187,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/77"
+          "/blocks/82"
         ],
         "fault": "twice",
         "id": "bar"
@@ -10793,7 +11195,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/79"
+          "/blocks/84"
         ],
         "fault": "twice",
         "id": "side"
@@ -10801,7 +11203,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/86"
+          "/blocks/91"
         ],
         "fault": "twice",
         "id": "lines"
@@ -10809,7 +11211,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/122"
+          "/blocks/128"
         ],
         "fault": "twice",
         "id": "bare"
@@ -12313,6 +12715,171 @@
         {
           "blocks": [
             {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "two-rows",
+              "rows": [
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Ana"
+                      },
+                      {
+                        "name": "Ben"
+                      }
+                    ]
+                  },
+                  "id": "two-row",
+                  "title": "Launch team",
+                  "type": "row",
+                  "value": "9:41"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Launch team"
+          },
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              }
+            ]
+          },
+          "id": "two",
+          "title": "Launch team",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "three-rows",
+              "rows": [
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Ana"
+                      },
+                      {
+                        "name": "Ben"
+                      },
+                      {
+                        "name": "Chai"
+                      }
+                    ]
+                  },
+                  "id": "three-row",
+                  "title": "Launch team",
+                  "type": "row",
+                  "value": "9:41"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Launch team"
+          },
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              }
+            ]
+          },
+          "id": "three",
+          "title": "Launch team",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "six-rows",
+              "rows": [
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Ana"
+                      },
+                      {
+                        "name": "Ben"
+                      },
+                      {
+                        "name": "Chai"
+                      },
+                      {
+                        "name": "Dao"
+                      },
+                      {
+                        "name": "Eve"
+                      },
+                      {
+                        "name": "Fah"
+                      }
+                    ]
+                  },
+                  "id": "six-row",
+                  "title": "Launch team",
+                  "type": "row",
+                  "value": "9:41"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Launch team"
+          },
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              },
+              {
+                "name": "Dao"
+              },
+              {
+                "name": "Eve"
+              },
+              {
+                "name": "Fah"
+              }
+            ]
+          },
+          "id": "six",
+          "title": "Launch team",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
               "id": "modal-note",
               "markdown": "Pick a name",
               "type": "text"
@@ -12830,6 +13397,134 @@
           "type": "list"
         },
         {
+          "across": true,
+          "fallback": {
+            "title": "list"
+          },
+          "id": "across",
+          "rows": [
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "arriving": true,
+                    "name": "Nori"
+                  }
+                ]
+              },
+              "id": "t-nori",
+              "tap": {
+                "action": "open-t-nori"
+              },
+              "title": "Nori",
+              "type": "row"
+            },
+            {
+              "badge": {
+                "text": "2"
+              },
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ana"
+                  }
+                ]
+              },
+              "id": "t-ana",
+              "tap": {
+                "action": "open-t-ana"
+              },
+              "title": "Ana",
+              "type": "row"
+            },
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ana"
+                  },
+                  {
+                    "name": "Ben"
+                  },
+                  {
+                    "name": "Chai"
+                  }
+                ]
+              },
+              "id": "t-crit",
+              "tap": {
+                "action": "open-t-crit"
+              },
+              "title": "Design crit",
+              "type": "row"
+            },
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ben"
+                  }
+                ]
+              },
+              "id": "t-ben",
+              "tap": {
+                "action": "open-t-ben"
+              },
+              "title": "Ben",
+              "type": "row"
+            },
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ana"
+                  },
+                  {
+                    "name": "Ben"
+                  },
+                  {
+                    "name": "Chai"
+                  },
+                  {
+                    "name": "Dao"
+                  },
+                  {
+                    "name": "Eve"
+                  },
+                  {
+                    "name": "Fah"
+                  }
+                ]
+              },
+              "id": "t-launch",
+              "tap": {
+                "action": "open-t-launch"
+              },
+              "title": "Launch team",
+              "type": "row"
+            },
+            {
+              "figure": {
+                "avatars": [
+                  {
+                    "name": "Ana"
+                  },
+                  {
+                    "name": "Ben"
+                  }
+                ]
+              },
+              "id": "t-lunch",
+              "tap": {
+                "action": "open-t-lunch"
+              },
+              "title": "Lunch plans",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        },
+        {
           "badge": {
             "text": "passed",
             "tone": "ok"
@@ -12868,6 +13563,89 @@
           },
           "title": "Technical",
           "type": "row"
+        },
+        {
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              },
+              {
+                "name": "Dao"
+              },
+              {
+                "name": "Eve"
+              },
+              {
+                "name": "Fah"
+              }
+            ]
+          },
+          "id": "peek",
+          "menu": [
+            {
+              "action": "mark-unread-crit",
+              "label": "Mark unread"
+            },
+            {
+              "action": "pin-crit",
+              "label": "Pin"
+            },
+            {
+              "action": "rename-crit",
+              "label": "Rename"
+            },
+            {
+              "action": "hide-crit",
+              "label": "Hide"
+            }
+          ],
+          "peek": [
+            {
+              "blocks": [
+                {
+                  "id": "crit-1-t",
+                  "markdown": "Pushed the new header.",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Ana"
+              },
+              "id": "crit-1",
+              "name": "Ana",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "crit-2-t",
+                  "markdown": "Looks good on the phone.",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Ben"
+              },
+              "id": "crit-2",
+              "name": "Ben",
+              "role": "agent",
+              "type": "message"
+            }
+          ],
+          "tap": {
+            "action": "open-crit"
+          },
+          "title": "Design crit",
+          "type": "row",
+          "value": "9:41"
         },
         {
           "id": "hit",
@@ -17138,6 +17916,32 @@
           },
           "id": "activity",
           "name": "Scout",
+          "role": "agent",
+          "type": "message"
+        },
+        {
+          "arriving": true,
+          "blocks": [
+            {
+              "id": "arriving-a",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Hi, I just joined."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Nori"
+          },
+          "id": "arriving",
+          "name": "Nori",
           "role": "agent",
           "type": "message"
         },
