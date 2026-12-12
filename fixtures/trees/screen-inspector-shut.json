@@ -1,0 +1,75 @@
+{
+  "kind": "screen",
+  "id": "inspector-shut",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "inspector-shut",
+  "children": [
+    {
+      "kind": "section",
+      "id": "ss-start",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Chats",
+      "children": [
+        {
+          "kind": "list",
+          "id": "ss-chats",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ss-chats",
+          "children": [
+            {
+              "kind": "row",
+              "id": "ss-c0",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Scout",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "ss-c1",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Harbour Rd crew",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "ss-c2",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Invoices",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "id": "ss-say",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "ss-say",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "ss-end",
+      "variant": null,
+      "drawn": "hidden",
+      "role": "region",
+      "name": "Details",
+      "children": []
+    }
+  ]
+}

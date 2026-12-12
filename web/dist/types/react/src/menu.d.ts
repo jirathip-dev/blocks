@@ -26,6 +26,7 @@ export declare const asDrawer: (on: boolean, id?: string) => {
     id: string | undefined;
     popover: string;
 } | {};
+export declare const drawerShown: (d: HTMLElement) => boolean;
 export declare const drawerOpener: (cls: string, id: string, name: string | null, ...kids: ReactNode[]) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;

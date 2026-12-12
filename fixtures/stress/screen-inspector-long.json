@@ -1,0 +1,104 @@
+{
+  "blocks": [
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "id": "si-c1",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "id": "si-c2",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say",
+      "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero",
+          "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared",
+          "rows": [
+            {
+              "id": "si-files",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "id": "si-links",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end",
+      "side": "end",
+      "type": "section"
+    }
+  ],
+  "id": "inspector",
+  "pill": {
+    "avatars": [
+      "S"
+    ],
+    "open": true,
+    "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+  },
+  "type": "screen"
+}

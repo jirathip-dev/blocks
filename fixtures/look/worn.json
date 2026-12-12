@@ -123,6 +123,7 @@
     ],
     "section": [
       "button",
+      "button-label",
       "header-label"
     ],
     "sheet": [

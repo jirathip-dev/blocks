@@ -65,6 +65,7 @@ pub(crate) fn sends(t: Option<&Value>) -> Option<&str> {
 pub(crate) enum Pic {
     Empty,
     Src(String),
+    Icon(String, bool),
 }
 
 pub(crate) enum Go {
@@ -244,6 +245,13 @@ impl<'a> W<'a> {
             Some(Pic::Empty) => {
                 self.open("span", "pic", &[("aria-hidden", "true")]);
                 self.close("span");
+            }
+            Some(Pic::Icon(svg, alone)) => {
+                self.raw(&svg);
+                if alone {
+                    self.label = "";
+                    return self.close(tag);
+                }
             }
             None => {}
         }

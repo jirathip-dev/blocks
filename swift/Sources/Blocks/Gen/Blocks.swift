@@ -3596,6 +3596,8 @@ public struct Screen: Codable, Equatable, Sendable {
     public var badge: UInt64?
     public var bar: Bool?
     public var blocks: [Block]?
+    public var call: ScreenCall?
+    public var chrome: ScreenChrome?
     public var done: Submit?
     public var figure: Figure?
     public var focus: Bool?
@@ -3606,6 +3608,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var narrow: Bool?
     public var pending: Pending?
     public var personas: [[String: JSONValue]]?
+    public var pill: ScreenPill?
     public var refresh: Bool?
     public var show: Expr?
     public var sites: UInt64?
@@ -3619,7 +3622,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var url: String?
     public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
         self.aside = aside
         self.at = at
@@ -3627,6 +3630,8 @@ public struct Screen: Codable, Equatable, Sendable {
         self.badge = badge
         self.bar = bar
         self.blocks = blocks
+        self.call = call
+        self.chrome = chrome
         self.done = done
         self.figure = figure
         self.focus = focus
@@ -3637,6 +3642,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.narrow = narrow
         self.pending = pending
         self.personas = personas
+        self.pill = pill
         self.refresh = refresh
         self.show = show
         self.sites = sites
@@ -3649,6 +3655,44 @@ public struct Screen: Codable, Equatable, Sendable {
         self.trail = trail
         self.url = url
         self.width = width
+    }
+}
+
+public struct ScreenCall: Codable, Equatable, Sendable {
+    public var avatar: String?
+    public var end: Act
+    public var since: UInt64
+    public var tap: Act
+    public var title: String
+
+    public init(avatar: String? = nil, end: Act, since: UInt64, tap: Act, title: String) {
+        self.avatar = avatar
+        self.end = end
+        self.since = since
+        self.tap = tap
+        self.title = title
+    }
+}
+
+public struct ScreenChrome: Codable, Equatable, Sendable {
+    public var corner: Act?
+    public var search: SearchField?
+
+    public init(corner: Act? = nil, search: SearchField? = nil) {
+        self.corner = corner
+        self.search = search
+    }
+}
+
+public struct ScreenPill: Codable, Equatable, Sendable {
+    public var avatars: [String]?
+    public var open: Bool?
+    public var title: String
+
+    public init(avatars: [String]? = nil, open: Bool? = nil, title: String) {
+        self.avatars = avatars
+        self.open = open
+        self.title = title
     }
 }
 
@@ -3750,11 +3794,13 @@ public struct SecretField: Codable, Equatable, Sendable {
 }
 
 public struct Section: Codable, Equatable, Sendable {
+    public var bar: [Act]?
     public var blocks: [Block]
     public var column: SectionColumn?
     public var columns: Bool?
     public var drawer: String?
     public var fold: SectionFold?
+    public var foot: SectionFoot?
     public var footer: String?
     public var header: String?
     public var id: String?
@@ -3763,12 +3809,14 @@ public struct Section: Codable, Equatable, Sendable {
     public var side: SectionSide?
     public var stretch: Gesture?
 
-    public init(blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+    public init(bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+        self.bar = bar
         self.blocks = blocks
         self.column = column
         self.columns = columns
         self.drawer = drawer
         self.fold = fold
+        self.foot = foot
         self.footer = footer
         self.header = header
         self.id = id
@@ -3806,6 +3854,16 @@ public struct SectionFold: Codable, Equatable, Sendable {
 
     public init(open: Bool) {
         self.open = open
+    }
+}
+
+public struct SectionFoot: Codable, Equatable, Sendable {
+    public var profile: Act
+    public var quick: Act
+
+    public init(profile: Act, quick: Act) {
+        self.profile = profile
+        self.quick = quick
     }
 }
 

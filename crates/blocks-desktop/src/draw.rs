@@ -11,6 +11,8 @@ mod save;
 mod settle;
 mod stack;
 
+pub(crate) use screen::reopen;
+
 fn either<T>(view: Option<Draw<T>>, x: &T, b: &Block, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) -> Way {
     if let Some(view) = view {
         view(x, ui, cx);

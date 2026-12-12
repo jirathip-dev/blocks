@@ -6,6 +6,7 @@ import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { btn, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { pressed } from "../chrome.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 const SH: Record<string, string> = { needs: "r", working: "g" };
@@ -38,7 +39,9 @@ export function section({ b, hooks }: V<Section>) {
   const col = b.column;
   const at = col ? { ...hooks, style: colStyle(col) } : hooks;
   const cls = secClass(b);
-  if (open === false) return h("section", cls, { ...at, ref }, head);
+  const bar = b.bar?.length ? h("div", "sbar", null, ...b.bar.map((a) => pressed(a, "scr-rnd", cx, true))) : null;
+  const foot = b.foot ? h("div", "sfoot", null, pressed(b.foot.profile, "sfp", cx), pressed(b.foot.quick, "scr-rnd", cx, true)) : null;
+  if (open === false) return h("section", cls, { ...at, ref }, bar, head);
   if (b.move) {
     const row = laid(b, {}).map((l) =>
       h("div", "lane", { key: l.id, "data-lane": l.id, "data-block": "section", "data-id": l.id, role: "region", "aria-label": l.header }, h("h4", "lh", null, h("span", "", null, l.header), h("span", "ln", { "aria-label": counted(l.cards.length) }, String(l.cards.length))), h("div", "lc", l.list ? { "data-block": "list", "data-id": l.list, role: "group", "aria-label": l.list } : null, ...(l.cards.length ? kids(l.cards) : [h("p", "empty", null, l.empty)]))),
@@ -46,5 +49,5 @@ export function section({ b, hooks }: V<Section>) {
     return h("section", cls, { ...at, ref }, head, h("div", "lanes", { ref: lanes }, ...row));
   }
   const body = b.columns ? [h("div", "cols", null, ...kids(b.blocks))] : kids(b.blocks);
-  return h("section", cls, { ...at, ref }, head, ...body, b.footer ? h("p", "m foot", null, b.footer) : null);
+  return h("section", cls, { ...at, ref }, bar, head, ...body, b.footer ? h("p", "m foot", null, b.footer) : null, foot);
 }

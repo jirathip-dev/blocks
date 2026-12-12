@@ -13,7 +13,7 @@ const GLASS: &[Rule] = &[Rule::sheet(concat!(
     "@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass-tint:color-mix(in oklab,var(--card) 78%,transparent);--glass-blur:blur(20px) saturate(160%)}",
     ".tabh{background:color-mix(in oklab,var(--bg) 78%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}",
     "@media (prefers-reduced-transparency:reduce){:root{--glass-tint:var(--card);--glass-blur:none;--glass-rim:var(--edge);--glass-shine:transparent;--glass-lift:0 4px 12px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.28))}.tabh{background:var(--bg)}}",
-    ":is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.tabh>:is(button,a.btn):not(.primary),.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.mnu,dialog.md,.tst)",
+    ":is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.tabh>:is(button,a.btn):not(.primary),.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.mnu,dialog.md,.tst,.scr-rnd,.scr-pill,.scr-call)",
     "{background:var(--glass-tint);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-lift);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}",
     ":is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.tabh>:is(button,a.btn):not(.primary),.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.cmp .cpr>button,.mdf>button,.sdtb .sdk){border-radius:var(--r-pill,999px)}",
     ".tabh>:is(button,a.btn):not(.primary){min-width:var(--hit);min-height:var(--hit);padding:0 var(--s3);color:var(--fg);font-size:var(--fs-input)}",

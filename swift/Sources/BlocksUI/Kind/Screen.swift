@@ -5,11 +5,19 @@ internal struct ScreenBlock: View {
     @Environment(\.look) private var look
     @Environment(\.refresh) private var refresh
     @Environment(\.screenTitle) private var shown
+    @Environment(\.horizontalSizeClass) private var size
+    @State private var inspecting: Bool?
     internal let block: Screen
+
+    private var open: Binding<Bool> {
+        Binding { inspecting ?? (block.pill?.open == true) } set: { inspecting = $0 }
+    }
 
     internal var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             if block.bar != false { bar }
+            if let call = block.call { CallPill(call: call) }
+            if let pill = block.pill { HeaderPill(pill: pill, open: open) }
             if let column {
                 VStack(alignment: .leading, spacing: gap) {
                     ForEach(Array(Self.runs(block.blocks ?? []).enumerated()), id: \.offset) { _, run in
@@ -23,6 +31,12 @@ internal struct ScreenBlock: View {
             } else {
                 stack(block.blocks ?? [])
             }
+        }
+        .overlay(alignment: .topTrailing) {
+            if let corner = block.chrome?.corner { ToolbarItemView(item: corner).padding(Token.s2) }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if let search = block.chrome?.search { SearchPill(field: search).padding(Token.s2) }
         }
         .modifier(Grounded())
         .modifier(BuildsUp())
@@ -88,19 +102,30 @@ internal struct ScreenBlock: View {
         } else {
             let main = BlockStack(blocks: mains, spacing: gap)
             let start = side.filter { Self.aside($0) == true }
-            let end = side.filter { Self.aside($0) == false }
+            let ends = side.filter { Self.aside($0) == false }
+            let sheet = block.pill != nil && size == .compact
+            let end = block.pill == nil || (open.wrappedValue && !sheet) ? ends : []
             BlockStack(blocks: rest.filter(Self.rail), spacing: gap)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: gap) {
-                    if !start.isEmpty { BlockStack(blocks: start, spacing: gap).frame(width: Token.s4 * 20, alignment: .leading) }
+                    if !start.isEmpty {
+                        BlockStack(blocks: start, spacing: gap).environment(\.pillRows, true)
+                            .frame(width: Token.s4 * 20, alignment: .leading)
+                    }
                     main.frame(minWidth: Token.s4 * 23, idealWidth: Token.s4 * 23, maxWidth: .infinity, alignment: .leading)
                     if !end.isEmpty { BlockStack(blocks: end, spacing: gap).frame(width: Token.s4 * 20, alignment: .leading) }
                 }
                 VStack(alignment: .leading, spacing: gap) {
-                    if !start.isEmpty { BlockStack(blocks: start, spacing: gap) }
+                    if !start.isEmpty { BlockStack(blocks: start, spacing: gap).environment(\.pillRows, true) }
                     main
                     if !end.isEmpty { BlockStack(blocks: end, spacing: gap) }
                 }
+            }
+            .sheet(isPresented: Binding { sheet && open.wrappedValue } set: { open.wrappedValue = $0 }) {
+                BlockStack(blocks: ends, spacing: gap).padding(Token.s4)
+            }
+            if end.isEmpty {
+                ForEach(Array(ends.enumerated()), id: \.offset) { _, b in Color.clear.frame(width: 0, height: 0).modifier(Reported(block: b, hidden: true)) }
             }
         }
     }

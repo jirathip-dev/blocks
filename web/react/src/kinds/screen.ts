@@ -5,6 +5,7 @@ import { kids } from "../block.ts";
 import { act, avatars, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
+import { call, corner, find, pill } from "../chrome.ts";
 import { openAt } from "../../../src/opened.ts";
 
 const widths = new Set(["narrow", "medium", "wide"]);
@@ -28,7 +29,10 @@ function top(b: Screen, cx: Ctx) {
 }
 
 export function screen({ b, hooks }: V<Screen>) {
-  const head = top(b, useContext(Cx));
+  const cx = useContext(Cx);
+  const bar = top(b, cx);
+  const head = [bar, b.chrome?.corner ? corner(b.chrome.corner, cx) : null, b.call ? call(b.call, cx) : null];
+  const foot = b.chrome?.search ? find(b.chrome.search, cx) : null;
   const root = useRef<HTMLDivElement>(null);
   const opens = b.at;
   useLayoutEffect(() => void (root.current && opens && openAt(root.current, opens)), []);
@@ -38,14 +42,16 @@ export function screen({ b, hooks }: V<Screen>) {
   const cls = b.narrow ? "scr narrow" : "scr";
   if (split) {
     const at = String(b.id ?? "screen");
-    const cols = ([[split[1], true], [split[3], false]] as const).map(([bs, start]) => (bs.length ? { bs, k: sideColumn(bs, start, at) } : null));
-    const open = cols.map((c) => (c && c.k.drawer !== null ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null));
-    const side = cols.map((c) => (c ? h("aside", c.k.cls, { "aria-label": c.k.label, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids(c.bs)) : null));
-    return h("div", `${cls} split`, attrs, head, ...kids(split[0]), h("div", "scr-cols", null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, ...kids(split[2])), side[1]));
+    const cols = ([[split[1], true], [split[3], false]] as const).map(([bs, start]) => (bs.length ? { bs, k: sideColumn(bs, start, at, start ? undefined : b.pill) } : null));
+    const open = cols.map((c) => (c?.k.drawer ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null));
+    const side = cols.map((c) => (c ? h("aside", c.k.cls, { "aria-label": c.k.label, tabIndex: b.pill && !c.k.cls.includes("start") ? -1 : undefined, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids(c.bs)) : null));
+    const lead = b.pill ? pill(b.pill, cols[1]?.k.id ?? null) : null;
+    return h("div", `${cls} split`, attrs, ...head, ...kids(split[0]), h("div", "scr-cols", null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, lead, ...kids(split[2])), side[1]), foot);
   }
-  if (!b.focus) return h("div", cls, attrs, head, ...kids(bs));
+  const lead = b.pill ? pill(b.pill, null) : null;
+  if (!b.focus) return h("div", cls, attrs, ...head, lead, ...kids(bs), foot);
   const kept = bs.filter(stays);
   const at = kept.findIndex((x) => x.type === "composer");
   const cut = at < 0 ? kept.length : at;
-  return h("div", cls, attrs, ...kids(kept.slice(0, cut)), h("div", "msgs", null, head, ...kids(bs.filter((x) => !stays(x)))), ...kids(kept.slice(cut)));
+  return h("div", cls, attrs, ...kids(kept.slice(0, cut)), h("div", "msgs", null, ...head, lead, ...kids(bs.filter((x) => !stays(x)))), ...kids(kept.slice(cut)), foot);
 }

@@ -1,0 +1,18 @@
+{
+  "blocks": [],
+  "chrome": {
+    "corner": {
+      "action": "settings",
+      "icon": "gear",
+      "label": "Settings"
+    },
+    "search": {
+      "filters": "home-chats",
+      "label": "Search chats",
+      "name": "q",
+      "placeholder": "Search chats"
+    }
+  },
+  "id": "chats",
+  "type": "screen"
+}

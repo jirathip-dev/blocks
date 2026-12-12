@@ -1,0 +1,12 @@
+{
+  "blocks": [],
+  "id": "inspector-shut",
+  "pill": {
+    "avatars": [
+      "S"
+    ],
+    "open": false,
+    "title": "Scout"
+  },
+  "type": "screen"
+}

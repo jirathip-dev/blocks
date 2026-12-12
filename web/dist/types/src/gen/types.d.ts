@@ -1375,6 +1375,8 @@ export type Screen = {
     badge?: number | null;
     bar?: boolean | null;
     blocks?: Block[] | null;
+    call?: ScreenCall | null;
+    chrome?: ScreenChrome | null;
     done?: Submit | null;
     figure?: Figure | null;
     focus?: boolean | null;
@@ -1385,6 +1387,7 @@ export type Screen = {
     narrow?: boolean | null;
     pending?: Pending | null;
     personas?: Record<string, unknown>[] | null;
+    pill?: ScreenPill | null;
     refresh?: boolean | null;
     show?: Expr | null;
     sites?: number | null;
@@ -1397,6 +1400,22 @@ export type Screen = {
     trail?: string[] | null;
     url?: string | null;
     width?: ScreenWidth | null;
+};
+export type ScreenCall = {
+    avatar?: string | null;
+    end: Act;
+    since: number;
+    tap: Act;
+    title: string;
+};
+export type ScreenChrome = {
+    corner?: Act | null;
+    search?: SearchField | null;
+};
+export type ScreenPill = {
+    avatars?: string[] | null;
+    open?: boolean | null;
+    title: string;
 };
 export type ScreenWidth = "narrow" | "medium" | "wide";
 export type SearchField = {
@@ -1441,11 +1460,13 @@ export type SecretField = {
     was?: string | null;
 };
 export type Section = {
+    bar?: Act[] | null;
     blocks: Block[];
     column?: SectionColumn | null;
     columns?: boolean | null;
     drawer?: string | null;
     fold?: SectionFold | null;
+    foot?: SectionFoot | null;
     footer?: string | null;
     header?: string | null;
     id?: string | null;
@@ -1463,6 +1484,10 @@ export type SectionColumn = {
 export type SectionEdge = "end" | "start";
 export type SectionFold = {
     open: boolean;
+};
+export type SectionFoot = {
+    profile: Act;
+    quick: Act;
 };
 export type SectionSide = boolean | SectionEdge;
 export type Seen = {

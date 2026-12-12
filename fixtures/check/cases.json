@@ -7042,6 +7042,210 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-call-sheet.json",
+    "screen": {
+      "back": "Chats",
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "action": "cs-mic",
+                  "id": "cs-mic",
+                  "name": "cs-mic",
+                  "options": [
+                    {
+                      "label": "On",
+                      "value": "on"
+                    },
+                    {
+                      "label": "Muted",
+                      "value": "muted"
+                    }
+                  ],
+                  "selected": "on",
+                  "type": "choice"
+                }
+              ],
+              "header": "Microphone",
+              "id": "cs-mic-s",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "action": "cs-out",
+                  "id": "cs-out",
+                  "name": "cs-out",
+                  "options": [
+                    {
+                      "label": "Speaker",
+                      "value": "speaker"
+                    },
+                    {
+                      "label": "iPhone",
+                      "value": "phone"
+                    },
+                    {
+                      "label": "AirPods",
+                      "value": "airpods"
+                    }
+                  ],
+                  "selected": "speaker",
+                  "type": "choice"
+                }
+              ],
+              "header": "Audio output",
+              "id": "cs-out-s",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "action": "cs-noise",
+                  "id": "cs-noise",
+                  "name": "cs-noise",
+                  "options": [
+                    {
+                      "label": "Standard",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "Voice isolation",
+                      "value": "voice"
+                    }
+                  ],
+                  "selected": "voice",
+                  "type": "choice"
+                }
+              ],
+              "header": "Noise isolation",
+              "id": "cs-noise-s",
+              "type": "section"
+            },
+            {
+              "action": "end-call",
+              "id": "cs-end",
+              "label": "End call",
+              "style": "plain",
+              "type": "button"
+            }
+          ],
+          "close": "call-settings-close",
+          "id": "cs-settings",
+          "phone": "sheet",
+          "title": "Call settings",
+          "type": "modal",
+          "variant": "side"
+        }
+      ],
+      "call": {
+        "avatar": "🐦",
+        "end": {
+          "action": "end-call",
+          "label": "End"
+        },
+        "since": 134,
+        "tap": {
+          "action": "call-settings",
+          "label": "Call settings"
+        },
+        "title": "Call with Scout"
+      },
+      "id": "call-sheet",
+      "title": "Scout",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-call.json",
+    "screen": {
+      "back": "Chats",
+      "blocks": [
+        {
+          "id": "cp-say",
+          "markdown": "Van 7 is back in service, so the Tuesday run is covered.",
+          "type": "text"
+        }
+      ],
+      "call": {
+        "avatar": "🐦",
+        "end": {
+          "action": "end-call",
+          "label": "End"
+        },
+        "since": 134,
+        "tap": {
+          "action": "call-settings",
+          "label": "Call settings"
+        },
+        "title": "Call with Scout"
+      },
+      "id": "call",
+      "title": "Scout",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-chats.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "home-chats",
+          "rows": [
+            {
+              "id": "home-c1",
+              "title": "Scout",
+              "type": "row",
+              "value": "14:32"
+            },
+            {
+              "id": "home-c2",
+              "title": "Harbour Rd crew",
+              "type": "row",
+              "value": "13:05"
+            },
+            {
+              "id": "home-c3",
+              "title": "Invoices",
+              "type": "row",
+              "value": "Tue"
+            },
+            {
+              "id": "home-c4",
+              "title": "Bird watch",
+              "type": "row",
+              "value": "Mon"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "chrome": {
+        "corner": {
+          "action": "settings",
+          "icon": "gear",
+          "label": "Settings"
+        },
+        "search": {
+          "filters": "home-chats",
+          "label": "Search chats",
+          "name": "q",
+          "placeholder": "Search chats"
+        }
+      },
+      "id": "chats",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-column.json",
     "screen": {
       "actions": [
@@ -7261,6 +7465,224 @@
       ],
       "id": "hub",
       "title": "Apps",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-inspector-shut.json",
+    "screen": {
+      "blocks": [
+        {
+          "bar": [
+            {
+              "action": "search",
+              "icon": "search",
+              "label": "Search"
+            },
+            {
+              "action": "new-chat",
+              "icon": "chat",
+              "label": "New chat"
+            }
+          ],
+          "blocks": [
+            {
+              "id": "ss-chats",
+              "rows": [
+                {
+                  "current": true,
+                  "id": "ss-c0",
+                  "title": "Scout",
+                  "type": "row"
+                },
+                {
+                  "id": "ss-c1",
+                  "title": "Harbour Rd crew",
+                  "type": "row"
+                },
+                {
+                  "id": "ss-c2",
+                  "title": "Invoices",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "drawer": "☰ Chats",
+          "foot": {
+            "profile": {
+              "action": "profile",
+              "icon": "user",
+              "label": "Ana Marlow"
+            },
+            "quick": {
+              "action": "quick",
+              "icon": "plus",
+              "label": "Quick create"
+            }
+          },
+          "header": "Chats",
+          "id": "ss-start",
+          "side": "start",
+          "type": "section"
+        },
+        {
+          "id": "ss-say",
+          "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+          "type": "text"
+        },
+        {
+          "blocks": [
+            {
+              "id": "ss-hero",
+              "subtitle": "Your crew's assistant",
+              "title": "Scout",
+              "type": "hero"
+            },
+            {
+              "id": "ss-shared",
+              "rows": [
+                {
+                  "id": "ss-files",
+                  "title": "Files",
+                  "type": "row"
+                },
+                {
+                  "id": "ss-links",
+                  "title": "Links",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "drawer": "Details",
+          "header": "Details",
+          "id": "ss-end",
+          "side": "end",
+          "type": "section"
+        }
+      ],
+      "id": "inspector-shut",
+      "pill": {
+        "avatars": [
+          "S"
+        ],
+        "open": false,
+        "title": "Scout"
+      },
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-inspector.json",
+    "screen": {
+      "blocks": [
+        {
+          "bar": [
+            {
+              "action": "search",
+              "icon": "search",
+              "label": "Search"
+            },
+            {
+              "action": "new-chat",
+              "icon": "chat",
+              "label": "New chat"
+            }
+          ],
+          "blocks": [
+            {
+              "id": "si-chats",
+              "rows": [
+                {
+                  "current": true,
+                  "id": "si-c0",
+                  "title": "Scout",
+                  "type": "row"
+                },
+                {
+                  "id": "si-c1",
+                  "title": "Harbour Rd crew",
+                  "type": "row"
+                },
+                {
+                  "id": "si-c2",
+                  "title": "Invoices",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "drawer": "☰ Chats",
+          "foot": {
+            "profile": {
+              "action": "profile",
+              "icon": "user",
+              "label": "Ana Marlow"
+            },
+            "quick": {
+              "action": "quick",
+              "icon": "plus",
+              "label": "Quick create"
+            }
+          },
+          "header": "Chats",
+          "id": "si-start",
+          "side": "start",
+          "type": "section"
+        },
+        {
+          "id": "si-say",
+          "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+          "type": "text"
+        },
+        {
+          "blocks": [
+            {
+              "id": "si-hero",
+              "subtitle": "Your crew's assistant",
+              "title": "Scout",
+              "type": "hero"
+            },
+            {
+              "id": "si-shared",
+              "rows": [
+                {
+                  "id": "si-files",
+                  "title": "Files",
+                  "type": "row"
+                },
+                {
+                  "id": "si-links",
+                  "title": "Links",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "drawer": "Details",
+          "header": "Details",
+          "id": "si-end",
+          "side": "end",
+          "type": "section"
+        }
+      ],
+      "id": "inspector",
+      "pill": {
+        "avatars": [
+          "S"
+        ],
+        "open": true,
+        "title": "Scout"
+      },
       "type": "screen"
     }
   },
@@ -11236,8 +11658,16 @@
       },
       {
         "at": [
+          "/blocks/11/blocks/0",
+          "/blocks/16"
+        ],
+        "fault": "twice",
+        "id": "chats"
+      },
+      {
+        "at": [
           "/blocks/7/blocks/1",
-          "/blocks/56"
+          "/blocks/61"
         ],
         "fault": "twice",
         "id": "hint"
@@ -11245,7 +11675,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/71"
+          "/blocks/76"
         ],
         "fault": "twice",
         "id": "say"
@@ -11254,7 +11684,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/71"
+          "/blocks/76"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -11262,7 +11692,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/83"
+          "/blocks/88"
         ],
         "fault": "twice",
         "id": "bar"
@@ -11270,7 +11700,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/85"
+          "/blocks/90"
         ],
         "fault": "twice",
         "id": "side"
@@ -11278,7 +11708,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/92"
+          "/blocks/97"
         ],
         "fault": "twice",
         "id": "lines"
@@ -11286,7 +11716,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/129"
+          "/blocks/134"
         ],
         "fault": "twice",
         "id": "bare"
@@ -12950,6 +13380,477 @@
           },
           "id": "six",
           "title": "Launch team",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "home-chats",
+              "rows": [
+                {
+                  "id": "home-c1",
+                  "title": "Scout",
+                  "type": "row",
+                  "value": "14:32"
+                },
+                {
+                  "id": "home-c2",
+                  "title": "Harbour Rd crew",
+                  "type": "row",
+                  "value": "13:05"
+                },
+                {
+                  "id": "home-c3",
+                  "title": "Invoices",
+                  "type": "row",
+                  "value": "Tue"
+                },
+                {
+                  "id": "home-c4",
+                  "title": "Bird watch",
+                  "type": "row",
+                  "value": "Mon"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "chrome": {
+            "corner": {
+              "action": "settings",
+              "icon": "gear",
+              "label": "Settings"
+            },
+            "search": {
+              "filters": "home-chats",
+              "label": "Search chats",
+              "name": "q",
+              "placeholder": "Search chats"
+            }
+          },
+          "fallback": {
+            "title": "screen"
+          },
+          "id": "chats",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "bar": [
+                {
+                  "action": "search",
+                  "icon": "search",
+                  "label": "Search"
+                },
+                {
+                  "action": "new-chat",
+                  "icon": "chat",
+                  "label": "New chat"
+                }
+              ],
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "si-chats",
+                  "rows": [
+                    {
+                      "current": true,
+                      "id": "si-c0",
+                      "title": "Scout",
+                      "type": "row"
+                    },
+                    {
+                      "id": "si-c1",
+                      "title": "Harbour Rd crew",
+                      "type": "row"
+                    },
+                    {
+                      "id": "si-c2",
+                      "title": "Invoices",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "drawer": "☰ Chats",
+              "fallback": {
+                "title": "Chats"
+              },
+              "foot": {
+                "profile": {
+                  "action": "profile",
+                  "icon": "user",
+                  "label": "Ana Marlow"
+                },
+                "quick": {
+                  "action": "quick",
+                  "icon": "plus",
+                  "label": "Quick create"
+                }
+              },
+              "header": "Chats",
+              "id": "si-start",
+              "side": "start",
+              "type": "section"
+            },
+            {
+              "id": "si-say",
+              "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+              "type": "text"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "subtitle": "Your crew's assistant",
+                    "title": "Scout"
+                  },
+                  "id": "si-hero",
+                  "subtitle": "Your crew's assistant",
+                  "title": "Scout",
+                  "type": "hero"
+                },
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "si-shared",
+                  "rows": [
+                    {
+                      "id": "si-files",
+                      "title": "Files",
+                      "type": "row"
+                    },
+                    {
+                      "id": "si-links",
+                      "title": "Links",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "drawer": "Details",
+              "fallback": {
+                "title": "Details"
+              },
+              "header": "Details",
+              "id": "si-end",
+              "side": "end",
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "screen"
+          },
+          "id": "inspector",
+          "pill": {
+            "avatars": [
+              "S"
+            ],
+            "open": true,
+            "title": "Scout"
+          },
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "bar": [
+                {
+                  "action": "search",
+                  "icon": "search",
+                  "label": "Search"
+                },
+                {
+                  "action": "new-chat",
+                  "icon": "chat",
+                  "label": "New chat"
+                }
+              ],
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "ss-chats",
+                  "rows": [
+                    {
+                      "current": true,
+                      "id": "ss-c0",
+                      "title": "Scout",
+                      "type": "row"
+                    },
+                    {
+                      "id": "ss-c1",
+                      "title": "Harbour Rd crew",
+                      "type": "row"
+                    },
+                    {
+                      "id": "ss-c2",
+                      "title": "Invoices",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "drawer": "☰ Chats",
+              "fallback": {
+                "title": "Chats"
+              },
+              "foot": {
+                "profile": {
+                  "action": "profile",
+                  "icon": "user",
+                  "label": "Ana Marlow"
+                },
+                "quick": {
+                  "action": "quick",
+                  "icon": "plus",
+                  "label": "Quick create"
+                }
+              },
+              "header": "Chats",
+              "id": "ss-start",
+              "side": "start",
+              "type": "section"
+            },
+            {
+              "id": "ss-say",
+              "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+              "type": "text"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "subtitle": "Your crew's assistant",
+                    "title": "Scout"
+                  },
+                  "id": "ss-hero",
+                  "subtitle": "Your crew's assistant",
+                  "title": "Scout",
+                  "type": "hero"
+                },
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "ss-shared",
+                  "rows": [
+                    {
+                      "id": "ss-files",
+                      "title": "Files",
+                      "type": "row"
+                    },
+                    {
+                      "id": "ss-links",
+                      "title": "Links",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "drawer": "Details",
+              "fallback": {
+                "title": "Details"
+              },
+              "header": "Details",
+              "id": "ss-end",
+              "side": "end",
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "screen"
+          },
+          "id": "inspector-shut",
+          "pill": {
+            "avatars": [
+              "S"
+            ],
+            "open": false,
+            "title": "Scout"
+          },
+          "type": "screen"
+        },
+        {
+          "back": "Chats",
+          "blocks": [
+            {
+              "id": "cp-say",
+              "markdown": "Van 7 is back in service, so the Tuesday run is covered.",
+              "type": "text"
+            }
+          ],
+          "call": {
+            "avatar": "🐦",
+            "end": {
+              "action": "end-call",
+              "label": "End"
+            },
+            "since": 134,
+            "tap": {
+              "action": "call-settings",
+              "label": "Call settings"
+            },
+            "title": "Call with Scout"
+          },
+          "fallback": {
+            "title": "Scout"
+          },
+          "id": "call",
+          "title": "Scout",
+          "type": "screen"
+        },
+        {
+          "back": "Chats",
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "action": "cs-mic",
+                      "fallback": {
+                        "title": "cs-mic"
+                      },
+                      "id": "cs-mic",
+                      "name": "cs-mic",
+                      "options": [
+                        {
+                          "label": "On",
+                          "value": "on"
+                        },
+                        {
+                          "label": "Muted",
+                          "value": "muted"
+                        }
+                      ],
+                      "selected": "on",
+                      "type": "choice"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "Microphone"
+                  },
+                  "header": "Microphone",
+                  "id": "cs-mic-s",
+                  "type": "section"
+                },
+                {
+                  "blocks": [
+                    {
+                      "action": "cs-out",
+                      "fallback": {
+                        "title": "cs-out"
+                      },
+                      "id": "cs-out",
+                      "name": "cs-out",
+                      "options": [
+                        {
+                          "label": "Speaker",
+                          "value": "speaker"
+                        },
+                        {
+                          "label": "iPhone",
+                          "value": "phone"
+                        },
+                        {
+                          "label": "AirPods",
+                          "value": "airpods"
+                        }
+                      ],
+                      "selected": "speaker",
+                      "type": "choice"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "Audio output"
+                  },
+                  "header": "Audio output",
+                  "id": "cs-out-s",
+                  "type": "section"
+                },
+                {
+                  "blocks": [
+                    {
+                      "action": "cs-noise",
+                      "fallback": {
+                        "title": "cs-noise"
+                      },
+                      "id": "cs-noise",
+                      "name": "cs-noise",
+                      "options": [
+                        {
+                          "label": "Standard",
+                          "value": "standard"
+                        },
+                        {
+                          "label": "Voice isolation",
+                          "value": "voice"
+                        }
+                      ],
+                      "selected": "voice",
+                      "type": "choice"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "Noise isolation"
+                  },
+                  "header": "Noise isolation",
+                  "id": "cs-noise-s",
+                  "type": "section"
+                },
+                {
+                  "action": "end-call",
+                  "fallback": {
+                    "title": "End call"
+                  },
+                  "id": "cs-end",
+                  "label": "End call",
+                  "style": "plain",
+                  "type": "button"
+                }
+              ],
+              "close": "call-settings-close",
+              "fallback": {
+                "title": "Call settings"
+              },
+              "id": "cs-settings",
+              "phone": "sheet",
+              "title": "Call settings",
+              "type": "modal",
+              "variant": "side"
+            }
+          ],
+          "call": {
+            "avatar": "🐦",
+            "end": {
+              "action": "end-call",
+              "label": "End"
+            },
+            "since": 134,
+            "tap": {
+              "action": "call-settings",
+              "label": "Call settings"
+            },
+            "title": "Call with Scout"
+          },
+          "fallback": {
+            "title": "Scout"
+          },
+          "id": "call-sheet",
+          "title": "Scout",
           "type": "screen"
         },
         {

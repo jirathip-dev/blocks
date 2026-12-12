@@ -111,6 +111,10 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Re
 }
 
 
+pub(super) fn search(s: &blocks::SearchField, ui: &mut Ui, cx: &mut Cx<'_>) {
+    input(&Field::Search(s.clone()), ui, cx, true, false);
+}
+
 fn toggle_row(t: &blocks::ToggleField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
     let mut v = held.as_bool().unwrap_or_default();
     if inline {

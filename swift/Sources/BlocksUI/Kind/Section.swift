@@ -18,6 +18,9 @@ internal struct SectionBlock: View {
     private var plain: some View {
         let palette = look.palette
         return VStack(alignment: .leading, spacing: 6) {
+            if let bar = block.bar, !bar.isEmpty {
+                HStack(spacing: Scale.gap) { ForEach(Array(bar.enumerated()), id: \.offset) { ToolbarItemView(item: $1) } }
+            }
             if let header = block.header {
                 if let open = block.fold?.open {
                     Button {
@@ -48,6 +51,7 @@ internal struct SectionBlock: View {
                     BlockStack(blocks: block.blocks)
                 }
                 if let footer = block.footer { SectionFoot(text: footer) }
+                if let foot = block.foot { SideFoot(foot: foot) }
             }
         }
     }
@@ -125,6 +129,7 @@ private struct ColumnBlock: View {
                     BlockStack(blocks: block.blocks).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 if let footer = block.footer { SectionFoot(text: footer) }
+                if let foot = block.foot { SideFoot(foot: foot) }
             }
             .frame(width: column.width.map { CGFloat($0) + drag })
             .overlay(alignment: edge == .trailing ? .trailing : .leading) { handle }
@@ -168,4 +173,23 @@ private struct ColumnBlock: View {
 
 extension EnvironmentValues {
     @Entry internal var columnEdge: HorizontalEdge?
+}
+
+private struct SideFoot: View {
+    @Environment(\.look) private var look
+    let foot: Blocks.SectionFoot
+
+    var body: some View {
+        HStack(spacing: Scale.gap) {
+            ActButton(source: Source(foot.profile)) {
+                HStack(spacing: Scale.gap) {
+                    if let symbol = foot.profile.symbol { Image(systemName: symbol).accessibilityHidden(true) }
+                    Text(foot.profile.label).ui(Token.fs, .semibold, look)
+                }
+                .foregroundStyle(look.palette.foreground).frame(minHeight: 44)
+            }
+            Spacer(minLength: Scale.gap)
+            ToolbarItemView(item: foot.quick)
+        }
+    }
 }

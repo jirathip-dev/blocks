@@ -104,6 +104,9 @@ export function asDrawer(panel: HTMLElement, id = ""): HTMLElement {
   return panel;
 }
 
+/// Whether the drawer `d` is open over the page.
+export const drawerShown = (d: HTMLElement) => d.matches(":popover-open");
+
 /// The button with the classes `cls` and `kids`, named `name` when given, that opens the drawer `id`.
 export function drawerOpener(cls: string, id: string, name: string | null, ...kids: (Node | string)[]): HTMLButtonElement {
   const o = Object.assign(h("button", cls, ...kids), { type: "button" as const });

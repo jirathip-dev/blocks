@@ -3,6 +3,7 @@ mod board;
 mod card;
 mod chart;
 mod choice;
+mod chrome;
 mod composer;
 mod diff;
 mod form;
@@ -28,7 +29,7 @@ mod tokens;
 use blocks::behave::{start, view};
 use blocks::theme::Theme;
 use blocks::tree::{check, expect, Drawn as Way};
-use blocks::{Block, Built, Frame, Have, Hello, Mirror, Synced};
+use blocks::{Block, Built, Frame, Have, Mirror, Synced};
 use blocks_desktop::{kinds, Kit, Pack, Stage};
 use support::{every, json, labels, pass, pass_with, root, staged};
 
@@ -190,9 +191,8 @@ fn each_control_names_its_block_and_its_actions_as_swiftui_does() {
 fn mirror(case: &serde_json::Value, stages: &mut [(String, Stage)]) {
     let mut m = Mirror::new(u8::try_from(case["v"].as_u64().unwrap()).unwrap());
     for step in case["steps"].as_array().unwrap() {
-        if step.get("hello").is_some() {
-            let h: Hello = serde_json::from_value(step["hello"].clone()).unwrap();
-            m.hello(&h).ok();
+        if let Some(h) = step.get("hello") {
+            m.hello(&serde_json::from_value(h.clone()).unwrap()).ok();
         } else if let Some(k) = step.get("open") {
             m.open(k.as_str().unwrap());
         } else if let Some(k) = step.get("close") {

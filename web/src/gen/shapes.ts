@@ -8172,6 +8172,26 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "call": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenCall"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "chrome": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenChrome"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "done": {
         "anyOf": [
           {
@@ -8250,6 +8270,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "pill": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenPill"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "refresh": {
@@ -8348,6 +8378,87 @@ export const defs: Record<string, Shape> = {
         ]
       }
     },
+    "type": "object"
+  },
+  "ScreenCall": {
+    "properties": {
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "end": {
+        "$ref": "#/$defs/Act"
+      },
+      "since": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "tap": {
+        "$ref": "#/$defs/Act"
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "since",
+      "tap",
+      "end"
+    ],
+    "type": "object"
+  },
+  "ScreenChrome": {
+    "properties": {
+      "corner": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "search": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SearchField"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenPill": {
+    "properties": {
+      "avatars": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
     "type": "object"
   },
   "ScreenWidth": {
@@ -8625,6 +8736,15 @@ export const defs: Record<string, Shape> = {
   "Section": {
     "additionalProperties": true,
     "properties": {
+      "bar": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -8657,6 +8777,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "foot": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFoot"
           },
           {
             "type": "null"
@@ -8782,6 +8912,21 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "open"
+    ],
+    "type": "object"
+  },
+  "SectionFoot": {
+    "properties": {
+      "profile": {
+        "$ref": "#/$defs/Act"
+      },
+      "quick": {
+        "$ref": "#/$defs/Act"
+      }
+    },
+    "required": [
+      "profile",
+      "quick"
     ],
     "type": "object"
   },

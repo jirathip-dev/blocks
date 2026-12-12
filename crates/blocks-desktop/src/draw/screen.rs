@@ -1,6 +1,7 @@
-use blocks::{Block, Screen, ScreenWidth, SectionEdge, SectionSide};
-use egui::{Align, Layout, RichText, Ui};
+use blocks::{Block, Built, Screen, ScreenCall, ScreenPill, ScreenWidth, SectionEdge, SectionSide};
+use egui::{Align, Button, Frame, Layout, RichText, Role, Ui, WidgetInfo};
 
+use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
 use crate::look::{FACE, S4};
@@ -16,6 +17,15 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.bar != Some(false) {
         head(b, all, ui, cx);
     }
+    floats(b, ui, cx);
+    body(b, all, ui, cx);
+    if let Some(s) = b.chrome.as_ref().and_then(|c| c.search.as_ref()) {
+        ui.add_space(8.0);
+        float(ui, cx, |ui, cx| super::form::search(s, ui, cx));
+    }
+}
+
+fn body(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     let cap = match b.width {
         Some(ScreenWidth::Narrow) => 40.0 * S4,
         Some(ScreenWidth::Medium) => 55.0 * S4,
@@ -81,6 +91,83 @@ fn head(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
+fn float(ui: &mut Ui, cx: &mut Cx<'_>, f: impl FnOnce(&mut Ui, &mut Cx<'_>)) {
+    let frame: Frame = cx.look.floating(ui).unwrap_or_else(|| cx.look.surface(ui, None));
+    let most = ui.available_width() - frame.total_margin().sum().x;
+    frame.show(ui, |ui| {
+        ui.set_max_width(most.max(0.0));
+        f(ui, cx);
+    });
+}
+
+fn floats(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if let Some(a) = b.chrome.as_ref().and_then(|c| c.corner.as_ref()) {
+        ui.with_layout(Layout::right_to_left(Align::Min), |ui| float(ui, cx, |ui, cx| menu::act(ui, cx, a)));
+    }
+    if let Some(c) = &b.call {
+        ui.vertical_centered(|ui| float(ui, cx, |ui, cx| call(c, ui, cx)));
+    }
+    if let Some(p) = &b.pill {
+        ui.vertical_centered(|ui| float(ui, cx, |ui, cx| pill(p, ui, cx)));
+    }
+}
+
+pub(crate) fn reopen(b: &mut Block, open: bool) -> Built {
+    if let Block::Screen(s) = b {
+        s.pill.iter_mut().for_each(|p| p.open = Some(open));
+    }
+    Built::new(serde_json::to_value(&*b).unwrap_or_default())
+}
+
+fn pill(p: &ScreenPill, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let open = p.open == Some(true);
+    let mut said = p.avatars.iter().flatten().cloned().collect::<Vec<_>>();
+    said.push(p.title.clone());
+    let r = ui.add(Button::new(bidi::text(ui, said.join("  "))).frame(false));
+    let name = p.title.clone();
+    r.widget_info(|| WidgetInfo::selected(Role::Button, true, open, name.clone()));
+    cx.rec.tap(&p.title, r.rect, true);
+    if r.clicked() {
+        cx.rec.did(act::Did::Pill(!open));
+    }
+}
+
+fn call(c: &ScreenCall, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let id = egui::Id::unique(("blocks-call-from", &c.title));
+    let now = cx.now;
+    let from = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(id, || now));
+    let t = f64::from(u32::try_from(c.since).unwrap_or(u32::MAX)) + (now - from).max(0.0);
+    let clock = format!("{:02.0}:{:02.0}", (t / 60.0).floor(), (t % 60.0).floor());
+    ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
+        wave(ui, cx);
+        let shown = format!("{}  {clock}", c.avatar.as_deref().unwrap_or_default());
+        let r = act::pressed(ui, cx, Some(&c.tap.label), true, act::sends(&c.tap), Button::new(bidi::text(ui, shown.trim())).frame(false).truncate());
+        let name = format!("{}, {clock}, {}", c.title, c.tap.label);
+        r.widget_info(|| WidgetInfo::labeled(Role::Button, true, name.clone()));
+        if r.clicked() {
+            act::run(ui, cx, &c.tap);
+        }
+        act::short(ui, cx, &c.end);
+    });
+    ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+}
+
+fn wave(ui: &mut Ui, cx: &Cx<'_>) {
+    let tone = cx.look.tone(ui, Some(&blocks::Tone::Ok));
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(22.0, 16.0), egui::Sense::hover());
+    if cx.look.still {
+        ui.painter().circle_filled(rect.center(), 4.0, tone);
+        return;
+    }
+    for (i, x) in [3.0_f32, 8.0, 13.0, 18.0].into_iter().enumerate() {
+        let k = f64::from(u8::try_from(i).unwrap_or_default());
+        let h: f32 = if ((cx.now * 4.0).floor() + k) % 2.0 < 1.0 { 14.0 } else { 6.0 };
+        let at = egui::pos2(rect.left() + x, rect.center().y);
+        ui.painter().line_segment([at - egui::vec2(0.0, h / 2.0), at + egui::vec2(0.0, h / 2.0)], (3.0, tone));
+    }
+    ui.ctx().request_repaint_after(std::time::Duration::from_millis(250));
+}
+
 fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     let edge = |x: &Block| match x {
         Block::Section(s) => match s.side {
@@ -91,18 +178,26 @@ fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
         _ => None,
     };
     let pick = |at: Option<bool>| all.iter().filter(|x| edge(x) == at).cloned().collect::<Vec<Block>>();
-    let (start, rest, end) = (pick(Some(true)), pick(None), pick(Some(false)));
+    let (start, rest, mut end) = (pick(Some(true)), pick(None), pick(Some(false)));
+    let shut = b.pill.as_ref().is_some_and(|p| p.open != Some(true));
+    let hid = if shut { std::mem::take(&mut end) } else { vec![] };
     let (rails, main): (Vec<Block>, Vec<Block>) = rest.into_iter().partition(rail);
-    if b.focus == Some(true) || (start.is_empty() && end.is_empty()) || main.is_empty() {
+    if b.focus == Some(true) || (start.is_empty() && end.is_empty() && hid.is_empty()) || main.is_empty() {
         return cx.blocks(ui, all);
     }
     cx.blocks(ui, &rails);
+    sides(start, main, end, ui, cx);
+    cx.blocks(ui, &hid);
+}
+
+fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let avail = ui.available_width();
     if avail >= WIDE {
         let gap = ui.spacing().item_spacing.x * 2.0;
-        let sides = [&start, &end].iter().filter(|c| !c.is_empty()).count();
-        let main_w = ((avail - gap) * if sides > 1 { 0.5 } else { 0.68 }).max(240.0).floor();
-        let side_w = ((avail - gap - main_w) / if sides > 1 { 2.0 } else { 1.0 }).max(180.0).floor();
+        let two = !start.is_empty() && !end.is_empty();
+        let gaps = if two { gap * 2.0 } else { gap };
+        let main_w = ((avail - gaps) * if two { 0.5 } else { 0.68 }).max(240.0).floor();
+        let side_w = ((avail - gaps - main_w) / if two { 2.0 } else { 1.0 }).max(180.0).floor();
         ui.horizontal_top(|ui| {
             let cols = [(&start, side_w), (&main, main_w), (&end, side_w)];
             for (i, (col, w)) in cols.into_iter().filter(|(c, _)| !c.is_empty()).enumerate() {

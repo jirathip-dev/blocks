@@ -2,6 +2,7 @@ import { deepStrictEqual, ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { webkit } from "playwright";
+import { box } from "./box.ts";
 import { defaultPair } from "../../src/gen/schemes.ts";
 import { css } from "../../src/theme.ts";
 
@@ -27,13 +28,6 @@ async function drawn(name, width) {
   return page;
 }
 
-const box = (page, sel) =>
-  page.evaluate((sel) => {
-    const e = document.querySelector(sel);
-    if (!e) return null;
-    const r = e.getBoundingClientRect();
-    return { left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), height: Math.round(r.height), open: e.matches(":popover-open") };
-  }, sel);
 
 test("at 1440 a start-side column sits left of the main one at its width, its title rows keep to two lines, and no drawer buttons show", async () => {
   const page = await drawn("screen-projects", 1440);

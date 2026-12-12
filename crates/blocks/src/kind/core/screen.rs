@@ -5,16 +5,44 @@ use serde::{Deserialize, Serialize};
 use crate::expr::{Expr, Lit, State};
 use crate::kind::sample::field;
 use crate::kind::{
-    Act, Block, Button, Figure, Card, Composer, ComposerChip, Confirm, Fields, Form, Label, List, Locale, Message, NavPhone, Pending, Role, Row,
-    SearchField, Section, SectionEdge, SectionFold, Shown, Stat, Submit, Tap, Text, Tone, Toned,
+    Act, Block, Button, ButtonStyle, Card, Figure, Choice, ChoiceOption, Composer, ComposerChip, Confirm, Fields, Form, Hero, Label, List, Locale, Message,
+    Modal, ModalPhone, ModalVariant, NavPhone, Pending, Role, Row, SearchField, Section, SectionEdge, SectionFold, SectionFoot, Shown,
+    Stat, Submit, Tap, Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
 
+wire! {
+    /// A titleless screen's floating glass chrome: `corner` a round icon button at the top end, `search` a search pill pinned to the bottom that the blocks scroll under.
+    pub struct ScreenChrome {
+        corner: Option<Act>,
+        search: Option<SearchField>,
+    }
+}
+
+wire! {
+    /// A centred floating glass pill over the main column, its `avatars` then its `title`: a tap shows or hides the screen's end column (the inspector, shown when `open`), which opens as a sheet at phone widths.
+    pub struct ScreenPill {
+        title: String,
+        avatars: Option<Vec<String>>,
+        open: Option<bool>,
+    }
+}
+
+wire! {
+    /// A floating glass voice call pill under the header: the `avatar`, a live audio waveform (a steady dot under reduced motion), the time counting up as mm:ss from `since` seconds and an End button doing `end`; a tap on the rest does `tap`, and its name is `title`, the time and the tap's label.
+    pub struct ScreenCall {
+        title: String,
+        since: u64,
+        tap: Act,
+        end: Act,
+        avatar: Option<String>,
+    }
+}
 words!(ScreenWidth { Narrow, Medium, Wide });
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header).
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -44,6 +72,9 @@ kind! {
         personas: Option<Vec<Fields>>,
         threads: Option<Vec<Fields>>,
         locale: Option<Locale>,
+        chrome: Option<ScreenChrome>,
+        pill: Option<ScreenPill>,
+        call: Option<ScreenCall>,
     }
 }
 
@@ -55,24 +86,105 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    vec![
-        Block::Screen(Box::new(screen)),
-        found(),
-        side(),
-        rail(),
-        projects(true),
-        projects(false),
-        taps(),
-        menus(),
-        bar(),
-        crumbs(),
-        opened(),
-        bare(),
-        column(),
-        stacked("two", &["Ana", "Ben"]),
-        stacked("three", &["Ana", "Ben", "Chai"]),
-        stacked("six", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"]),
-    ]
+    let mut all = vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), opened(), bare(), column(), stacked("two", &["Ana", "Ben"]), stacked("three", &["Ana", "Ben", "Chai"]), stacked("six", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"])];
+    all.extend([home(), split(true), split(false), call(false), call(true)]);
+    all
+}
+
+fn icon(label: &str, icon: &str, action: &str) -> Act {
+    Act {
+        icon: Some(icon.into()),
+        ..act(label, action)
+    }
+}
+
+fn home() -> Block {
+    let chats = [("home-c1", "Scout", "14:32"), ("home-c2", "Harbour Rd crew", "13:05"), ("home-c3", "Invoices", "Tue"), ("home-c4", "Bird watch", "Mon")];
+    let rows = chats.iter().map(|(id, t, v)| Block::Row(Box::new(Row::new(*t).id(*id).value(Shown::Text((*v).into())))));
+    let chrome = ScreenChrome {
+        corner: Some(icon("Settings", "gear", "settings")),
+        search: Some(SearchField::new("q").label("Search chats").placeholder("Search chats").filters("home-chats")),
+    };
+    let blocks = vec![Block::List(Box::new(List::new(rows.collect::<Vec<_>>()).id("home-chats")))];
+    Block::Screen(Box::new(Screen::new().id("chats").chrome(chrome).blocks(blocks)))
+}
+
+fn split(open: bool) -> Block {
+    let at = if open { "si" } else { "ss" };
+    let chats = [("Scout", true), ("Harbour Rd crew", false), ("Invoices", false)];
+    let chat_rows = chats.iter().enumerate().map(|(n, (t, on))| {
+        let row = Row::new(*t).id(format!("{at}-c{n}"));
+        Block::Row(Box::new(if *on { row.current(true) } else { row }))
+    });
+    let foot = SectionFoot {
+        profile: icon("Ana Marlow", "user", "profile"),
+        quick: icon("Quick create", "plus", "quick"),
+    };
+    let start = Section::new(vec![Block::List(Box::new(List::new(chat_rows.collect::<Vec<_>>()).id(format!("{at}-chats"))))])
+        .id(format!("{at}-start"))
+        .header("Chats")
+        .side(SectionEdge::Start)
+        .drawer("☰ Chats")
+        .bar(vec![icon("Search", "search", "search"), icon("New chat", "chat", "new-chat")])
+        .foot(foot);
+    let say = Text::new().id(format!("{at}-say")).markdown("Done. Five shifts, Ana on Monday and Thursday.");
+    let hero = Hero::new("Scout").id(format!("{at}-hero")).subtitle("Your crew's assistant");
+    let shared = rows(&format!("{at}-shared"), &[(&format!("{at}-files"), "Files"), (&format!("{at}-links"), "Links")]);
+    let end = Section::new(vec![Block::Hero(Box::new(hero)), shared])
+        .id(format!("{at}-end"))
+        .header("Details")
+        .side(SectionEdge::End)
+        .drawer("Details");
+    let pill = ScreenPill {
+        title: "Scout".into(),
+        avatars: Some(vec!["S".into()]),
+        open: Some(open),
+    };
+    let blocks = vec![Block::Section(Box::new(start)), Block::Text(Box::new(say)), Block::Section(Box::new(end))];
+    let id = if open { "inspector" } else { "inspector-shut" };
+    Block::Screen(Box::new(Screen::new().id(id).pill(pill).blocks(blocks)))
+}
+
+fn call(sheet: bool) -> Block {
+    let call = ScreenCall {
+        title: "Call with Scout".into(),
+        since: 134,
+        tap: act("Call settings", "call-settings"),
+        end: act("End", "end-call"),
+        avatar: Some("🐦".into()),
+    };
+    let blocks = if sheet {
+        vec![settings()]
+    } else {
+        let say = Text::new().id("cp-say").markdown("Van 7 is back in service, so the Tuesday run is covered.");
+        vec![Block::Text(Box::new(say))]
+    };
+    let id = if sheet { "call-sheet" } else { "call" };
+    Block::Screen(Box::new(Screen::new().id(id).title("Scout").back("Chats").call(call).blocks(blocks)))
+}
+
+fn settings() -> Block {
+    let pick = |id: &str, header: &str, selected: &str, opts: &[(&str, &str)]| {
+        let opts = opts.iter().map(|(value, label)| ChoiceOption {
+            value: (*value).into(),
+            label: (*label).into(),
+            ..ChoiceOption::default()
+        });
+        let choice = Choice::new(opts.collect::<Vec<_>>()).id(id).name(id).selected(selected).action(id);
+        Block::Section(Box::new(Section::new(vec![Block::Choice(Box::new(choice))]).id(format!("{id}-s")).header(header)))
+    };
+    let blocks = vec![
+        pick("cs-mic", "Microphone", "on", &[("on", "On"), ("muted", "Muted")]),
+        pick("cs-out", "Audio output", "speaker", &[("speaker", "Speaker"), ("phone", "iPhone"), ("airpods", "AirPods")]),
+        pick("cs-noise", "Noise isolation", "voice", &[("standard", "Standard"), ("voice", "Voice isolation")]),
+        Block::Button(Box::new(Button::new("End call").id("cs-end").action("end-call").style(ButtonStyle::Plain))),
+    ];
+    let modal = Modal::new("Call settings", blocks)
+        .id("cs-settings")
+        .variant(ModalVariant::Side)
+        .phone(ModalPhone::Sheet)
+        .close("call-settings-close");
+    Block::Modal(Box::new(modal))
 }
 
 fn stacked(id: &str, names: &[&str]) -> Block {

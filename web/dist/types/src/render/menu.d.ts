@@ -14,4 +14,5 @@ export declare function menu(name: string, label: string, acts: Act[], cls: stri
 export declare function options(name: string, said: string, all: PickOption[], now: unknown, pick: (value: string) => void, c: Ctx, into: HTMLElement, button: HTMLElement): void;
 export declare function peeked(cls: string, l: Label, mark: <E extends HTMLElement>(e: E, l: Label) => E): DocumentFragment | null;
 export declare function asDrawer(panel: HTMLElement, id?: string): HTMLElement;
+export declare const drawerShown: (d: HTMLElement) => boolean;
 export declare function drawerOpener(cls: string, id: string, name: string | null, ...kids: (Node | string)[]): HTMLButtonElement;

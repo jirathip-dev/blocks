@@ -10,6 +10,14 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let cols = b.get("columns") == Some(&Value::Bool(true));
     w.open_block("section", if cols { "sec cl" } else { "sec" }, b, &attrs);
     let fold = b.get("fold").and_then(|f| f.get("open")).and_then(Value::as_bool);
+    let bar = list(b, "bar");
+    if !bar.is_empty() {
+        w.open("div", "sbar", &[]);
+        for a in bar.iter().filter(|a| a.is_object()) {
+            super::screen::pressed(w, a, "scr-rnd", true);
+        }
+        w.close("div");
+    }
     if let Some(head) = get(b, "header").filter(|h| !h.is_empty()) {
         let k = match head.split(' ').next().unwrap_or_default() {
             "waiting" | "blocked" => "needs",
@@ -45,6 +53,15 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     if let Some(f) = get(b, "footer").filter(|f| !f.is_empty()) {
         w.el("p", "m foot", f);
+    }
+    if let Some(f) = b.get("foot").filter(|f| f.is_object()) {
+        w.open("div", "sfoot", &[]);
+        for (k, cls, round) in [("profile", "sfp", false), ("quick", "scr-rnd", true)] {
+            if let Some(a) = f.get(k).filter(|a| a.is_object()) {
+                super::screen::pressed(w, a, cls, round);
+            }
+        }
+        w.close("div");
     }
     w.close("section");
 }

@@ -1,0 +1,76 @@
+use blocks::site;
+use blocks::{samples, Block, Built};
+
+fn page(id: &str) -> String {
+    let b = samples()
+        .into_iter()
+        .find_map(|(_, b)| matches!(&b, Block::Screen(s) if s.id.as_deref() == Some(id)).then_some(b))
+        .unwrap_or_else(|| panic!("no sample screen {id}"));
+    site::fragment(&Built::new(serde_json::to_value(b).unwrap()), "/act")
+}
+
+#[test]
+fn a_titleless_screen_draws_no_bar_a_named_round_corner_button_and_a_bottom_search_pill_after_the_blocks() {
+    let p = page("chats");
+    assert!(!p.contains("class=\"tabh\""), "{p}");
+    let at = |s: &str| p.find(s).unwrap_or_else(|| panic!("{s} in {p}"));
+    assert!(
+        p.contains("<div class=\"scr-corner\"><button class=\"scr-rnd\" aria-label=\"Settings\""),
+        "{p}"
+    );
+    assert!(p.contains("<svg"), "{p}");
+    assert!(at("class=\"scr-corner\"") < at("data-id=\"home-chats\""), "{p}");
+    assert!(at("data-id=\"home-chats\"") < at("class=\"scr-find\""), "{p}");
+    assert!(p.contains("fd sr solo"), "{p}");
+    assert!(p.contains("placeholder=\"Search chats\""), "{p}");
+}
+
+#[test]
+fn a_start_column_draws_its_round_bar_above_its_header_and_its_footer_with_the_profile_then_the_quick_action() {
+    let p = page("inspector");
+    let at = |s: &str| p.find(s).unwrap_or_else(|| panic!("{s} in {p}"));
+    assert!(at("class=\"sbar\"") < at(">Chats</h3>"), "{p}");
+    for name in ["Search", "New chat", "Quick create"] {
+        assert!(
+            p.contains(&format!("class=\"scr-rnd\" aria-label=\"{name}\"")),
+            "{name} in {p}"
+        );
+    }
+    assert!(
+        at("class=\"sfoot\"") < at("Ana Marlow") && at("Ana Marlow") < at("aria-label=\"Quick create\""),
+        "{p}"
+    );
+}
+
+#[test]
+fn the_header_pill_opens_its_inspector_column_as_drawn_shut_or_open_and_as_a_sheet_without_its_own_drawer_button() {
+    let open = page("inspector");
+    assert!(open.contains("<aside class=\"scr-side insp\" aria-label=\"Details\" id=\"scr-inspector-end\" popover=\"\" tabindex=\"-1\">"), "{open}");
+    assert!(open.contains("<button class=\"scr-pill\" type=\"button\" aria-label=\"Scout\" aria-expanded=\"true\" aria-controls=\"scr-inspector-end\" popovertarget=\"scr-inspector-end\">"), "{open}");
+    assert!(!open.contains(">Details</button>"), "{open}");
+    let at = |s: &str| open.find(s).unwrap_or_else(|| panic!("{s} in {open}"));
+    assert!(
+        at("class=\"scr-main\"") < at("class=\"scr-pill\"")
+            && at("class=\"scr-pill\"") < at("<aside class=\"scr-side insp\""),
+        "{open}"
+    );
+    let shut = page("inspector-shut");
+    assert!(shut.contains("<aside class=\"scr-side insp shut\""), "{shut}");
+    assert!(shut.contains("aria-expanded=\"false\""), "{shut}");
+}
+
+#[test]
+fn the_call_pill_draws_its_time_as_given_and_is_named_apart_from_its_end_button() {
+    let p = page("call");
+    assert!(
+        p.contains("aria-label=\"Call with Scout, 02:14, Call settings\""),
+        "{p}"
+    );
+    assert!(p.contains("<span class=\"scr-time\">02:14</span>"), "{p}");
+    assert!(p.contains("class=\"scr-wave\" aria-hidden=\"true\""), "{p}");
+    assert!(p.contains("class=\"scr-dot\""), "{p}");
+    let at = |s: &str| p.find(s).unwrap_or_else(|| panic!("{s} in {p}"));
+    assert!(at("class=\"tabh\"") < at("class=\"scr-call-at\""), "{p}");
+    assert!(at("class=\"scr-ctap\"") < at("class=\"scr-end\""), "{p}");
+    assert!(p.contains("call-settings") && p.contains("end-call"), "{p}");
+}

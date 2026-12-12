@@ -91,6 +91,9 @@ export function peeked(cls: string, l: Label, mark: (l: Label) => ReactNode[]): 
 /// The attributes that make a panel a drawer with the id `id` when `on`, opened by `drawerOpener`.
 export const asDrawer = (on: boolean, id?: string) => (on ? { id, popover: "auto" } : {});
 
+/// Whether the drawer `d` is open over the page.
+export const drawerShown = (d: HTMLElement) => d.matches(":popover-open");
+
 /// The button with the classes `cls` and `kids`, named `name` when given, that opens the drawer `id`.
 export const drawerOpener = (cls: string, id: string, name: string | null, ...kids: ReactNode[]) =>
   h("button", cls, { type: "button", popoverTarget: id, "aria-label": name ?? undefined, "aria-haspopup": "dialog" }, ...kids);

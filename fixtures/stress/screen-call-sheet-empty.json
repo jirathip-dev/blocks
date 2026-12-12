@@ -1,0 +1,20 @@
+{
+  "back": "Chats",
+  "blocks": [],
+  "call": {
+    "avatar": "🐦",
+    "end": {
+      "action": "end-call",
+      "label": "End"
+    },
+    "since": 134,
+    "tap": {
+      "action": "call-settings",
+      "label": "Call settings"
+    },
+    "title": "Call with Scout"
+  },
+  "id": "call-sheet",
+  "title": "Scout",
+  "type": "screen"
+}

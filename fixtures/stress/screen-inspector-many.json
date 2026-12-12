@@ -1,0 +1,6079 @@
+{
+  "blocks": [
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-0",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-0",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-0",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-0",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-0",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-1",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-2",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-2",
+          "rows": [
+            {
+              "id": "si-files-2",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-2",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-2",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-3",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-3",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-3",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-3",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-3",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-4",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-5",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-5",
+          "rows": [
+            {
+              "id": "si-files-5",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-5",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-5",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-6",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-6",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-6",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-6",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-6",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-7",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-8",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-8",
+          "rows": [
+            {
+              "id": "si-files-8",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-8",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-8",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-9",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-9",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-9",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-9",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-9",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-10",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-11",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-11",
+          "rows": [
+            {
+              "id": "si-files-11",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-11",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-11",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-12",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-12",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-12",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-12",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-12",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-13",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-14",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-14",
+          "rows": [
+            {
+              "id": "si-files-14",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-14",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-14",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-15",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-15",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-15",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-15",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-15",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-16",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-17",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-17",
+          "rows": [
+            {
+              "id": "si-files-17",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-17",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-17",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-18",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-18",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-18",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-18",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-18",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-19",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-20",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-20",
+          "rows": [
+            {
+              "id": "si-files-20",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-20",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-20",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-21",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-21",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-21",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-21",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-21",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-22",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-23",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-23",
+          "rows": [
+            {
+              "id": "si-files-23",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-23",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-23",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-24",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-24",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-24",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-24",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-24",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-25",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-26",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-26",
+          "rows": [
+            {
+              "id": "si-files-26",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-26",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-26",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-27",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-27",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-27",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-27",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-27",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-28",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-29",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-29",
+          "rows": [
+            {
+              "id": "si-files-29",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-29",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-29",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-30",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-30",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-30",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-30",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-30",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-31",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-32",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-32",
+          "rows": [
+            {
+              "id": "si-files-32",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-32",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-32",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-33",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-33",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-33",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-33",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-33",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-34",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-35",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-35",
+          "rows": [
+            {
+              "id": "si-files-35",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-35",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-35",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-36",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-36",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-36",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-36",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-36",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-37",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-38",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-38",
+          "rows": [
+            {
+              "id": "si-files-38",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-38",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-38",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-39",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-39",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-39",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-39",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-39",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-40",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-41",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-41",
+          "rows": [
+            {
+              "id": "si-files-41",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-41",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-41",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-42",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-42",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-42",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-42",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-42",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-43",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-44",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-44",
+          "rows": [
+            {
+              "id": "si-files-44",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-44",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-44",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-45",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-45",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-45",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-45",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-45",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-46",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-47",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-47",
+          "rows": [
+            {
+              "id": "si-files-47",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-47",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-47",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-48",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-48",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-48",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-48",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-48",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-49",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-50",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-50",
+          "rows": [
+            {
+              "id": "si-files-50",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-50",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-50",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-51",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-51",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-51",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-51",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-51",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-52",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-53",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-53",
+          "rows": [
+            {
+              "id": "si-files-53",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-53",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-53",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-54",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-54",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-54",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-54",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-54",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-55",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-56",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-56",
+          "rows": [
+            {
+              "id": "si-files-56",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-56",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-56",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-57",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-57",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-57",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-57",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-57",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-58",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-59",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-59",
+          "rows": [
+            {
+              "id": "si-files-59",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-59",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-59",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-60",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-60",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-60",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-60",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-60",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-61",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-62",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-62",
+          "rows": [
+            {
+              "id": "si-files-62",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-62",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-62",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-63",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-63",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-63",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-63",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-63",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-64",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-65",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-65",
+          "rows": [
+            {
+              "id": "si-files-65",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-65",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-65",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-66",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-66",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-66",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-66",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-66",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-67",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-68",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-68",
+          "rows": [
+            {
+              "id": "si-files-68",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-68",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-68",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-69",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-69",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-69",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-69",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-69",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-70",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-71",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-71",
+          "rows": [
+            {
+              "id": "si-files-71",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-71",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-71",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-72",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-72",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-72",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-72",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-72",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-73",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-74",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-74",
+          "rows": [
+            {
+              "id": "si-files-74",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-74",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-74",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-75",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-75",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-75",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-75",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-75",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-76",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-77",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-77",
+          "rows": [
+            {
+              "id": "si-files-77",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-77",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-77",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-78",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-78",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-78",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-78",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-78",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-79",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-80",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-80",
+          "rows": [
+            {
+              "id": "si-files-80",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-80",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-80",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-81",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-81",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-81",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-81",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-81",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-82",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-83",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-83",
+          "rows": [
+            {
+              "id": "si-files-83",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-83",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-83",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-84",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-84",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-84",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-84",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-84",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-85",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-86",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-86",
+          "rows": [
+            {
+              "id": "si-files-86",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-86",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-86",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-87",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-87",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-87",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-87",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-87",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-88",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-89",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-89",
+          "rows": [
+            {
+              "id": "si-files-89",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-89",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-89",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-90",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-90",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-90",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-90",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-90",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-91",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-92",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-92",
+          "rows": [
+            {
+              "id": "si-files-92",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-92",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-92",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-93",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-93",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-93",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-93",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-93",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-94",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-95",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-95",
+          "rows": [
+            {
+              "id": "si-files-95",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-95",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-95",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-96",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-96",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-96",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-96",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-96",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-97",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-98",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-98",
+          "rows": [
+            {
+              "id": "si-files-98",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-98",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-98",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-99",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-99",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-99",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-99",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-99",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-100",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-101",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-101",
+          "rows": [
+            {
+              "id": "si-files-101",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-101",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-101",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-102",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-102",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-102",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-102",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-102",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-103",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-104",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-104",
+          "rows": [
+            {
+              "id": "si-files-104",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-104",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-104",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-105",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-105",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-105",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-105",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-105",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-106",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-107",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-107",
+          "rows": [
+            {
+              "id": "si-files-107",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-107",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-107",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-108",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-108",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-108",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-108",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-108",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-109",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-110",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-110",
+          "rows": [
+            {
+              "id": "si-files-110",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-110",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-110",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-111",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-111",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-111",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-111",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-111",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-112",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-113",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-113",
+          "rows": [
+            {
+              "id": "si-files-113",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-113",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-113",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-114",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-114",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-114",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-114",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-114",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-115",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-116",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-116",
+          "rows": [
+            {
+              "id": "si-files-116",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-116",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-116",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-117",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-117",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-117",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-117",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-117",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-118",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-119",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-119",
+          "rows": [
+            {
+              "id": "si-files-119",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-119",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-119",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-120",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-120",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-120",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-120",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-120",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-121",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-122",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-122",
+          "rows": [
+            {
+              "id": "si-files-122",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-122",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-122",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-123",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-123",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-123",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-123",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-123",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-124",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-125",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-125",
+          "rows": [
+            {
+              "id": "si-files-125",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-125",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-125",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-126",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-126",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-126",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-126",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-126",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-127",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-128",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-128",
+          "rows": [
+            {
+              "id": "si-files-128",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-128",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-128",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-129",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-129",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-129",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-129",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-129",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-130",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-131",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-131",
+          "rows": [
+            {
+              "id": "si-files-131",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-131",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-131",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-132",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-132",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-132",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-132",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-132",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-133",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-134",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-134",
+          "rows": [
+            {
+              "id": "si-files-134",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-134",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-134",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-135",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-135",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-135",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-135",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-135",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-136",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-137",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-137",
+          "rows": [
+            {
+              "id": "si-files-137",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-137",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-137",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-138",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-138",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-138",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-138",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-138",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-139",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-140",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-140",
+          "rows": [
+            {
+              "id": "si-files-140",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-140",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-140",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-141",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-141",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-141",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-141",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-141",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-142",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-143",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-143",
+          "rows": [
+            {
+              "id": "si-files-143",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-143",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-143",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-144",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-144",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-144",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-144",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-144",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-145",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-146",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-146",
+          "rows": [
+            {
+              "id": "si-files-146",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-146",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-146",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-147",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-147",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-147",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-147",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-147",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-148",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-149",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-149",
+          "rows": [
+            {
+              "id": "si-files-149",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-149",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-149",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-150",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-150",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-150",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-150",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-150",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-151",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-152",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-152",
+          "rows": [
+            {
+              "id": "si-files-152",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-152",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-152",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-153",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-153",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-153",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-153",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-153",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-154",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-155",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-155",
+          "rows": [
+            {
+              "id": "si-files-155",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-155",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-155",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-156",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-156",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-156",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-156",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-156",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-157",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-158",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-158",
+          "rows": [
+            {
+              "id": "si-files-158",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-158",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-158",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-159",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-159",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-159",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-159",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-159",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-160",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-161",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-161",
+          "rows": [
+            {
+              "id": "si-files-161",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-161",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-161",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-162",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-162",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-162",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-162",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-162",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-163",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-164",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-164",
+          "rows": [
+            {
+              "id": "si-files-164",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-164",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-164",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-165",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-165",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-165",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-165",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-165",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-166",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-167",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-167",
+          "rows": [
+            {
+              "id": "si-files-167",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-167",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-167",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-168",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-168",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-168",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-168",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-168",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-169",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-170",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-170",
+          "rows": [
+            {
+              "id": "si-files-170",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-170",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-170",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-171",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-171",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-171",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-171",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-171",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-172",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-173",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-173",
+          "rows": [
+            {
+              "id": "si-files-173",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-173",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-173",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-174",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-174",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-174",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-174",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-174",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-175",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-176",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-176",
+          "rows": [
+            {
+              "id": "si-files-176",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-176",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-176",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-177",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-177",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-177",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-177",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-177",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-178",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-179",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-179",
+          "rows": [
+            {
+              "id": "si-files-179",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-179",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-179",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-180",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-180",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-180",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-180",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-180",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-181",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-182",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-182",
+          "rows": [
+            {
+              "id": "si-files-182",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-182",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-182",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-183",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-183",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-183",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-183",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-183",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-184",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-185",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-185",
+          "rows": [
+            {
+              "id": "si-files-185",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-185",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-185",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-186",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-186",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-186",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-186",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-186",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-187",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-188",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-188",
+          "rows": [
+            {
+              "id": "si-files-188",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-188",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-188",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-189",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-189",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-189",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-189",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-189",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-190",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-191",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-191",
+          "rows": [
+            {
+              "id": "si-files-191",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-191",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-191",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-192",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-192",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-192",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-192",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-192",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-193",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-194",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-194",
+          "rows": [
+            {
+              "id": "si-files-194",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-194",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-194",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-195",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-195",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-195",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-195",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-195",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-196",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "si-hero-197",
+          "subtitle": "Your crew's assistant",
+          "title": "Scout",
+          "type": "hero"
+        },
+        {
+          "id": "si-shared-197",
+          "rows": [
+            {
+              "id": "si-files-197",
+              "title": "Files",
+              "type": "row"
+            },
+            {
+              "id": "si-links-197",
+              "title": "Links",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "Details",
+      "header": "Details",
+      "id": "si-end-197",
+      "side": "end",
+      "type": "section"
+    },
+    {
+      "bar": [
+        {
+          "action": "search",
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "action": "new-chat",
+          "icon": "chat",
+          "label": "New chat"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "si-chats-198",
+          "rows": [
+            {
+              "current": true,
+              "id": "si-c0-198",
+              "title": "Scout",
+              "type": "row"
+            },
+            {
+              "id": "si-c1-198",
+              "title": "Harbour Rd crew",
+              "type": "row"
+            },
+            {
+              "id": "si-c2-198",
+              "title": "Invoices",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ Chats",
+      "foot": {
+        "profile": {
+          "action": "profile",
+          "icon": "user",
+          "label": "Ana Marlow"
+        },
+        "quick": {
+          "action": "quick",
+          "icon": "plus",
+          "label": "Quick create"
+        }
+      },
+      "header": "Chats",
+      "id": "si-start-198",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "id": "si-say-199",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday.",
+      "type": "text"
+    }
+  ],
+  "id": "inspector",
+  "pill": {
+    "avatars": [
+      "S"
+    ],
+    "open": true,
+    "title": "Scout"
+  },
+  "type": "screen"
+}

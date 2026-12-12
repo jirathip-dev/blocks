@@ -7,6 +7,7 @@ import { btn, el, h, labelled } from "../dom.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { avatars } from "../stack.ts";
 import { ticked } from "../text.ts";
+import { call, corner, find, pill } from "../chrome.ts";
 import { openAt } from "../../opened.ts";
 
 const widths = new Set(["narrow", "medium", "wide"]);
@@ -54,16 +55,17 @@ function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx): HT
   const opens: HTMLElement[] = [];
   const side = (bs: Blk[], at: boolean): HTMLElement[] => {
     if (!bs.length) return [];
-    const k = sideColumn(bs, at, String(b.id ?? "screen"));
+    const k = sideColumn(bs, at, String(b.id ?? "screen"), at ? undefined : b.pill);
     const col = el("aside", k.cls);
     col.setAttribute("aria-label", k.label);
     col.append(...kids(bs, c));
     if (k.drawer === null) return [col];
-    opens.push(drawerOpener("scr-open", k.id, null, k.drawer));
+    if (k.drawer) opens.push(drawerOpener("scr-open", k.id, null, k.drawer));
     return [asDrawer(col, k.id)];
   };
   const box = el("div", "scr-cols");
   const [left, right] = [side(start, true), side(end, false)];
+  if (b.pill) main.prepend(pill(b.pill, right[0] ?? null));
   box.append(...opens, ...left, main, ...right);
   return box;
 }
@@ -74,14 +76,18 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   if (b.narrow) s.classList.add("narrow");
   if (b.width && widths.has(b.width)) s.dataset["width"] = b.width;
   const head = bar(b, c);
+  if (b.chrome?.corner) head.push(corner(b.chrome.corner, c));
+  if (b.call) head.push(call(b.call, c));
+  const foot = b.chrome?.search ? [find(b.chrome.search, c)] : [];
   const split = columns(b);
   if (split) {
     const [rails, start, mains, end] = split;
     s.classList.add("split");
-    s.append(...head, ...kids(rails, c), cols(b, [start, mains, end], c));
+    s.append(...head, ...kids(rails, c), cols(b, [start, mains, end], c), ...foot);
     return opened(s, b);
   }
-  s.append(...head, ...kids(b.blocks, c));
+  if (b.pill) head.push(pill(b.pill, null));
+  s.append(...head, ...kids(b.blocks, c), ...foot);
   if (b.focus) {
     const pinned = new Set<Element>(s.querySelector(":scope > .tkb") ? head : []);
     const m = el("div", "msgs");

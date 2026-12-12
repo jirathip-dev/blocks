@@ -1,0 +1,86 @@
+{
+  "kind": "screen",
+  "id": "call-sheet",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Scout",
+  "children": [
+    {
+      "kind": "modal",
+      "id": "cs-settings",
+      "variant": "side",
+      "drawn": "native",
+      "role": "dialog",
+      "name": "Call settings",
+      "children": [
+        {
+          "kind": "section",
+          "id": "cs-mic-s",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "Microphone",
+          "children": [
+            {
+              "kind": "choice",
+              "id": "cs-mic",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "cs-mic",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "cs-out-s",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "Audio output",
+          "children": [
+            {
+              "kind": "choice",
+              "id": "cs-out",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "cs-out",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "cs-noise-s",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "Noise isolation",
+          "children": [
+            {
+              "kind": "choice",
+              "id": "cs-noise",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "cs-noise",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "button",
+          "id": "cs-end",
+          "variant": "plain",
+          "drawn": "native",
+          "role": "button",
+          "name": "End call",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

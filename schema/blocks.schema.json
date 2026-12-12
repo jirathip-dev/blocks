@@ -9152,7 +9152,7 @@
     },
     "Screen": {
       "additionalProperties": true,
-      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text).",
+      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header).",
       "properties": {
         "actions": {
           "items": {
@@ -9202,6 +9202,26 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "call": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenCall"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chrome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenChrome"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "done": {
@@ -9282,6 +9302,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "pill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenPill"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "refresh": {
@@ -9381,6 +9411,91 @@
           ]
         }
       },
+      "type": "object"
+    },
+    "ScreenCall": {
+      "description": "A floating glass voice call pill under the header: the `avatar`, a live audio waveform (a steady dot under reduced motion), the time counting up as mm:ss from `since` seconds and an End button doing `end`; a tap on the rest does `tap`, and its name is `title`, the time and the tap's label.",
+      "properties": {
+        "avatar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end": {
+          "$ref": "#/$defs/Act"
+        },
+        "since": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tap": {
+          "$ref": "#/$defs/Act"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "since",
+        "tap",
+        "end"
+      ],
+      "type": "object"
+    },
+    "ScreenChrome": {
+      "description": "A titleless screen's floating glass chrome: `corner` a round icon button at the top end, `search` a search pill pinned to the bottom that the blocks scroll under.",
+      "properties": {
+        "corner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Act"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "search": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SearchField"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ScreenPill": {
+      "description": "A centred floating glass pill over the main column, its `avatars` then its `title`: a tap shows or hides the screen's end column (the inspector, shown when `open`), which opens as a sheet at phone widths.",
+      "properties": {
+        "avatars": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
       "type": "object"
     },
     "ScreenWidth": {
@@ -9660,8 +9775,17 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
+      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
       "properties": {
+        "bar": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
@@ -9694,6 +9818,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "foot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFoot"
             },
             {
               "type": "null"
@@ -9825,6 +9959,22 @@
       },
       "required": [
         "open"
+      ],
+      "type": "object"
+    },
+    "SectionFoot": {
+      "description": "A start column's footer pinned to its bottom: the `profile` button at the start and one round `quick` action at the end.",
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/Act"
+        },
+        "quick": {
+          "$ref": "#/$defs/Act"
+        }
+      },
+      "required": [
+        "profile",
+        "quick"
       ],
       "type": "object"
     },

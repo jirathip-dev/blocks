@@ -22,6 +22,14 @@ final class SearchTests: XCTestCase {
         XCTAssertEqual(seeks(screen, state: ["who": .string("hanoi")])["people"]?.n, 0)
     }
 
+    func testATitlelessScreensSearchPillFiltersTheListItNames() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../..")
+        let screen = try JSONDecoder().decode(
+            JSONValue.self, from: Data(contentsOf: root.appendingPathComponent("fixtures/blocks/screen-chats.json")))
+        let found = seeks(screen, state: ["q": .string("bird")])["home-chats"]
+        XCTAssertEqual(found.map { "\($0.name) \($0.n) of \($0.m)" }, "q 1 of 4")
+    }
+
     func testTheListDrawsOnlyTheRowsItsSearchKeeps() throws {
         let block = try JSONDecoder().decode(Block.self, from: Data(admin.utf8))
         let steps = try JSONDecoder().decode([Step].self, from: Data(#"[{"shot": {"name": "start"}}, {"type": {"id": "find", "text": "chai"}}, {"shot": {"name": "chai"}}]"#.utf8))

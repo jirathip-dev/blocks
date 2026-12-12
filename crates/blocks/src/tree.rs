@@ -402,20 +402,7 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         (false, true) => Drawn::Native,
         (false, false) => Drawn::Fallback,
     };
-    let under: Vec<&Value> = match (drawn, v.as_object()) {
-        (Drawn::Native, Some(_)) if shut(v) => vec![],
-        (Drawn::Native, Some(o)) => columns(v).map_or_else(
-            || children(o).collect(),
-            |c| [c.rails, c.start, c.main, c.side].concat(),
-        ),
-        (Drawn::Fallback, _) => v
-            .get("blocks")
-            .and_then(Value::as_array)
-            .into_iter()
-            .flatten()
-            .collect(),
-        _ => vec![],
-    };
+    let (under, veiled) = beneath(v, drawn);
     let (role, name) = a11y(v);
     Node {
         role: role.into(),
@@ -430,7 +417,50 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
             let all = v.get("fields").and_then(Value::as_array).into_iter().flatten();
             all.map(|f| field(f, t, hide)).collect()
         }),
-        children: under.into_iter().map(|c| node(c, kinds, types, hide)).collect(),
+        children: under
+            .into_iter()
+            .map(|c| {
+                let n = node(c, kinds, types, hide);
+                if veiled.iter().any(|x| std::ptr::eq(*x, c)) {
+                    veil(n)
+                } else {
+                    n
+                }
+            })
+            .collect(),
+    }
+}
+
+fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
+    let mut veiled: Vec<&Value> = vec![];
+    let under: Vec<&Value> = match (drawn, v.as_object()) {
+        (Drawn::Native, Some(_)) if shut(v) => vec![],
+        (Drawn::Native, Some(o)) => columns(v).map_or_else(
+            || children(o).collect(),
+            |c| {
+                if v.get("pill").is_some_and(|p| p.get("open") != Some(&Value::Bool(true))) {
+                    veiled.clone_from(&c.side);
+                }
+                [c.rails, c.start, c.main, c.side].concat()
+            },
+        ),
+        (Drawn::Fallback, _) => v
+            .get("blocks")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .collect(),
+        _ => vec![],
+    };
+    (under, veiled)
+}
+
+fn veil(n: Node) -> Node {
+    Node {
+        drawn: Drawn::Hidden,
+        fields: None,
+        children: vec![],
+        ..n
     }
 }
 

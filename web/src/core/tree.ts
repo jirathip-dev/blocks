@@ -26,12 +26,13 @@ export function columns(b: Blk): [Blk[], Blk[], Blk[], Blk[]] | null {
   return (start?.length || end?.length) && main.length ? [rest.filter(rail), start ?? [], main, end ?? []] : null;
 }
 
-/// A side column as drawn: its classes (`start`, and `rail` when every section in it is folded shut), the id its drawer opens by and the drawer button's label from its first section with `drawer`.
-export function sideColumn(bs: Blk[], start: boolean, screen: string): { cls: string; id: string; drawer: string | null; label: string } {
+/// A side column as drawn: its classes (`start`, `rail` when every section in it is folded shut, `insp` and `shut` for a header pill's inspector), the id its drawer opens by and the drawer button's label from its first section with `drawer` (empty under a pill, which opens it).
+export function sideColumn(bs: Blk[], start: boolean, screen: string, pill?: { open?: boolean | null } | null): { cls: string; id: string; drawer: string | null; label: string } {
   const shut = (x: Blk) => isBlk(x["fold"]) && x["fold"]["open"] === false;
   const rail = bs.length > 0 && bs.every(shut);
-  const cls = ["scr-side", ...(start ? ["start"] : []), ...(rail ? ["rail"] : [])].join(" ");
-  const drawer = bs.map((x) => str(x, "drawer")).find((d) => d !== null) ?? null;
+  const insp = pill ? ["insp", ...(pill.open === true ? [] : ["shut"])] : [];
+  const cls = ["scr-side", ...(start ? ["start"] : []), ...(rail ? ["rail"] : []), ...insp].join(" ");
+  const drawer = pill ? "" : (bs.map((x) => str(x, "drawer")).find((d) => d !== null) ?? null);
   return { cls, id: `scr-${screen}-${start ? "start" : "end"}`, drawer, label: bs.map((x) => String(x["header"] ?? "")).join(", ") };
 }
 
@@ -67,7 +68,13 @@ function node(v: unknown, kinds: readonly string[], state: State): TreeNode {
   const shown = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state) : true;
   const off = shown === null || shown === false;
   const drawn: TreeDrawn = off ? "hidden" : kinds.includes(kind) ? "native" : "fallback";
-  return { kind, id: str(b, "id"), variant, drawn, role: role(b, kind), name: named(b, kind), children: under(b, drawn).map((c) => node(c, kinds, state)) };
+  const split = drawn === "native" ? columns(b) : null;
+  const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
+  const kid = (c: unknown): TreeNode => {
+    const n = node(c, kinds, state);
+    return veiled.some((x) => x === c) ? { ...n, drawn: "hidden", children: [] } : n;
+  };
+  return { kind, id: str(b, "id"), variant, drawn, role: role(b, kind), name: named(b, kind), children: under(b, drawn).map(kid) };
 }
 
 /// The tree a renderer drawing `kinds` natively must draw for `screen`, roles and names included, as the crate's `tree::expect`: no rect, no text.

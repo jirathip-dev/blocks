@@ -3,6 +3,7 @@ import SwiftUI
 
 internal struct RowBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.pillRows) private var pills
     @Environment(\.behaved) private var behaved
     @Environment(\.route) private var route
     @Environment(\.commandRow) private var commandRow
@@ -31,9 +32,8 @@ internal struct RowBlock: View {
             } else if block.tap == nil {
                 line(more: true)
             } else {
-                let confirm = Confirmation(nil, label: nil, destructive: block.style?.rawValue == "destructive")
                 let here = block.tap?.sheet != nil && block.tap?.sheet == route.detail
-                let source = Source(tap: block.tap, confirm: confirm)
+                let source = Source(tap: block.tap, confirm: Confirmation(nil, label: nil, destructive: block.style?.rawValue == "destructive"))
                 HStack(spacing: 0) {
                     ActButton(source: source) { line(more: false) }
                     more
@@ -90,7 +90,7 @@ internal struct RowBlock: View {
             trailing
         }
         .padding(.leading, CGFloat(block.indent ?? 0) * 18).padding(.horizontal, 12).frame(minHeight: 44)
-        .background(block.current == true ? palette.line : .clear)
+        .background(block.current == true ? palette.line : .clear, in: pills ? AnyShape(Capsule()) : AnyShape(Rectangle()))
         .contentShape(.rect)
         .overlay(alignment: .leading) {
             if block.changed == true {

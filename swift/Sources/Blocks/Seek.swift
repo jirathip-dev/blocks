@@ -38,6 +38,9 @@ public func seeks(_ screen: JSONValue, state: BlockState) -> [String: Seek] {
                 if let name = f.string("name"), let id = f.string("filters") { aims.append((name, id)) }
             }
         }
+        if v.type == "screen", let s = v["chrome"]?["search"], let name = s.string("name"), let id = s.string("filters") {
+            aims.append((name, id))
+        }
         v.list("blocks").forEach(walk)
     }
     walk(screen)

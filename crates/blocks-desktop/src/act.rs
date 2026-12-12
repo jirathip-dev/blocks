@@ -21,6 +21,7 @@ pub(crate) enum Did {
     Event(Event),
     Set(Vec<Set>),
     Pick(Option<String>, String, Value),
+    Pill(bool),
 }
 
 pub(crate) fn press(ui: &mut Ui, cx: &mut Cx<'_>, action: Option<&str>, b: Button<'_>) -> bool {
@@ -80,6 +81,26 @@ pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
     let pressed = match a.icon.as_deref().and_then(glyph) {
         Some(glyph) => icon(ui, cx, (Some(key), on, action), glyph, &a.label),
         None => press_as(ui, cx, Some(key), on, action, Button::new(bidi::text(ui, &a.label))),
+    };
+    if pressed {
+        run(ui, cx, a);
+    }
+}
+
+pub(crate) fn short(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
+    let action = sends(a);
+    let key = action.unwrap_or(&a.label);
+    let on = cx.act_on(action);
+    let pressed = match a.icon.as_deref().and_then(glyph) {
+        Some(glyph) => icon(ui, cx, (Some(key), on, action), glyph, &a.label),
+        None => press_as(
+            ui,
+            cx,
+            Some(key),
+            on,
+            action,
+            Button::new(bidi::text(ui, &a.label)).truncate(),
+        ),
     };
     if pressed {
         run(ui, cx, a);

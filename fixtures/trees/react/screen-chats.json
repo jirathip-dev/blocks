@@ -1,0 +1,56 @@
+{
+  "kind": "screen",
+  "id": "chats",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "chats",
+  "children": [
+    {
+      "kind": "list",
+      "id": "home-chats",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "home-chats",
+      "children": [
+        {
+          "kind": "row",
+          "id": "home-c1",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Scout",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "home-c2",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Harbour Rd crew",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "home-c3",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Invoices",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "home-c4",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Bird watch",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

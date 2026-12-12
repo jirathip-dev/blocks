@@ -384,7 +384,13 @@ export type SceneRepo = { blocks: Band[]; color?: string | null; id: string; sub
 
 export type SceneRow = { blocked_by?: number | null; figure?: Figure | null; host?: string | null; id: string; needs?: number | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; value?: string | null };
 
-export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; done?: Submit | null; figure?: Figure | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
+export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; call?: ScreenCall | null; chrome?: ScreenChrome | null; done?: Submit | null; figure?: Figure | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; pill?: ScreenPill | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
+
+export type ScreenCall = { avatar?: string | null; end: Act; since: number; tap: Act; title: string };
+
+export type ScreenChrome = { corner?: Act | null; search?: SearchField | null };
+
+export type ScreenPill = { avatars?: string[] | null; open?: boolean | null; title: string };
 
 export type ScreenWidth = "narrow" | "medium" | "wide";
 
@@ -394,13 +400,15 @@ export type Secret = { action: string; id?: string | null; label?: string | null
 
 export type SecretField = { checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
 
-export type Section = { blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; footer?: string | null; header?: string | null; id?: string | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
+export type Section = { bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; header?: string | null; id?: string | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 
 export type SectionColumn = { fill?: number | null; max?: number | null; min?: number | null; width?: number | null };
 
 export type SectionEdge = "end" | "start";
 
 export type SectionFold = { open: boolean };
+
+export type SectionFoot = { profile: Act; quick: Act };
 
 export type SectionSide = boolean | SectionEdge;
 

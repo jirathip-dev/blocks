@@ -1,0 +1,49 @@
+{
+  "blocks": [
+    {
+      "id": "home-chats",
+      "rows": [
+        {
+          "id": "home-c1",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row",
+          "value": "14:32"
+        },
+        {
+          "id": "home-c2",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row",
+          "value": "13:05"
+        },
+        {
+          "id": "home-c3",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row",
+          "value": "Tue"
+        },
+        {
+          "id": "home-c4",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row",
+          "value": "Mon"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "chrome": {
+    "corner": {
+      "action": "settings",
+      "icon": "gear",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    "search": {
+      "filters": "home-chats",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "q",
+      "placeholder": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  },
+  "id": "chats",
+  "type": "screen"
+}

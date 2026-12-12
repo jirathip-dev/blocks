@@ -10,7 +10,7 @@ use serde_json::Value;
 use crate::act::{Did, Event};
 use crate::art::{Art, Plain};
 use crate::cx::{ids, Arrivals, Cx, Ground, Local, Scoped};
-use crate::draw::kinds;
+use crate::draw::{kinds, reopen};
 use crate::drawn::{Drawn, Rec};
 use crate::island::{Clash, Extensions, Island, Live, Out, Styled};
 use crate::look::Look;
@@ -199,8 +199,7 @@ impl Stage {
         let own = matches!(h.block, Block::Screen(_)).then(|| screen.clone());
         self.drawn = Some(drawn);
         self.loading = picture::loading(ui.ctx());
-        let mut out = vec![];
-        let mut changed = false;
+        let (mut out, mut changed) = (vec![], false);
         for d in did {
             changed |= !matches!(d, Did::Event(_));
             match d {
@@ -219,6 +218,7 @@ impl Stage {
                         self.state.insert(s.key, to);
                     }
                 }
+                Did::Pill(open) => self.held.iter_mut().for_each(|h| h.built = reopen(&mut h.block, open)),
                 Did::Pick(scope, name, value) => {
                     self.state.insert(name.clone(), lit(&Value::Null, &value));
                     self.scoped.pick(scope, name, value);
