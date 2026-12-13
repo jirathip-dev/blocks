@@ -437,3 +437,70 @@ fn a_button_or_act_naming_a_form_sends_its_values_and_an_empty_allowed_submit_se
         ]
     );
 }
+
+#[test]
+fn a_code_field_takes_digits_fills_from_paste_and_submits_once_full() {
+    let empty: [blocks::Action; 0] = [];
+    let prefilled = Drive::new(&serde_json::json!([
+        {"type": "text", "name": "code", "label": "Pairing code", "code": 6, "value": "482913"}
+    ]));
+    assert_eq!(prefilled.sent, empty);
+
+    let mut typed = Drive::new(&serde_json::json!([
+        {"type": "text", "name": "code", "label": "Pairing code", "code": 6}
+    ]));
+    typed.click("code", true);
+    typed.typed("0a4b8");
+    assert_eq!(typed.stage.state()["code"], blocks::expr::Lit::Str("048".into()));
+    assert_eq!(typed.sent, empty);
+    typed.typed("291");
+    assert_eq!(typed.sent.len(), 1);
+    assert_eq!(typed.sent[0].action, "save");
+    assert_eq!(typed.sent[0].values.get("code"), Some(&serde_json::json!("048291")));
+    typed.typed("9");
+    assert_eq!(typed.sent.len(), 1);
+
+    let mut pasted = Drive::new(&serde_json::json!([
+        {"type": "text", "name": "code", "label": "Pairing code", "code": 6}
+    ]));
+    pasted.click("code", true);
+    pasted.typed("12");
+    assert_eq!(pasted.sent, empty);
+    pasted.run(vec![egui::Event::Paste("482-913".into())]);
+    pasted.run(vec![]);
+    assert_eq!(pasted.sent.len(), 1);
+    assert_eq!(pasted.sent[0].action, "save");
+    assert_eq!(pasted.sent[0].values.get("code"), Some(&serde_json::json!("482913")));
+
+    let mut gated = Drive::block(serde_json::json!({
+        "type": "form",
+        "id": "f",
+        "enabled": {"eq": [{"len": {"get": "code"}}, 6]},
+        "submit": {"action": "pair", "label": "Pair"},
+        "fields": [{"type": "text", "name": "code", "label": "Pairing code", "code": 6}]
+    }));
+    gated.click("code", true);
+    gated.typed("482913");
+    assert_eq!(gated.sent.len(), 1);
+    assert_eq!(gated.sent[0].action, "pair");
+    assert_eq!(gated.sent[0].values.get("code"), Some(&serde_json::json!("482913")));
+
+    let mut live = Drive::block(serde_json::json!({
+        "type": "form",
+        "id": "f",
+        "action": "pair",
+        "fields": [
+            {"type": "text", "name": "code", "label": "Pairing code", "code": 6},
+            {"type": "text", "name": "other", "label": "Other"}
+        ]
+    }));
+    live.click("code", true);
+    live.typed("123");
+    live.click("other", true);
+    assert_eq!(live.sent, empty);
+    live.click("code", true);
+    live.typed("456");
+    assert_eq!(live.sent.len(), 1);
+    assert_eq!(live.sent[0].action, "pair");
+    assert_eq!(live.sent[0].values.get("code"), Some(&serde_json::json!("123456")));
+}

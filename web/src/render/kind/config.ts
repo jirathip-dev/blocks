@@ -19,8 +19,9 @@ export function config(b: Form, c: Ctx): HTMLElement {
     say("fn", "saving…");
     void c.act({ action: a, block: b.id, values: v }).then((ok) => (ok ? (say(was, said), sent(d.row, c.store)) : say("fn err", "not saved")));
   };
+  let send = () => {};
   const all = b.fields.map((x) => {
-    const d: Drawn = field(x, key, c, b.action && !b.autosave ? () => live(d) : undefined);
+    const d: Drawn = field(x, key, c, b.action && !b.autosave ? () => live(d) : undefined, b.id ?? undefined, b.submit ? () => send() : undefined);
     const i = d.row.querySelector<HTMLElement>("input, select");
     if (i && x.open && !focused.has(key + x.name)) {
       focused.add(key + x.name);
@@ -37,7 +38,11 @@ export function config(b: Form, c: Ctx): HTMLElement {
   const hold = () => go.toggleAttribute("disabled", !!s.off || all.some((d) => d.held?.()));
   for (const e of ["input", "change"]) f.addEventListener(e, hold);
   hold();
-  go.onclick = () => void c.act({ action: s.action, block: b.id, values: { ...s.values, ...values(all) } }, go).then((ok) => ok && sent(f, c.store));
+  send = () => {
+    if (go.hasAttribute("disabled")) return;
+    void c.act({ action: s.action, block: b.id, values: { ...s.values, ...values(all) } }, go).then((ok) => ok && sent(f, c.store));
+  };
+  go.onclick = send;
   f.append(footer(b, c, go, "bar"));
   return f;
 }

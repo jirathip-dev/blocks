@@ -14,7 +14,7 @@ const note = (x: Field, def: string | null, was: string): [string, string] =>
 
 type Wait = { up: number; failed: number };
 /// Where a form's fields put what they send and the files they wait on.
-export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait): void; form: string; block?: string | undefined; send?: ((name: string, v: unknown) => unknown) | undefined; solo?: boolean };
+export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait): void; form: string; block?: string | undefined; send?: ((name: string, v: unknown) => unknown) | undefined; submit?: ((name: string, v: unknown) => void) | undefined; solo?: boolean };
 
 function controlCx(x: Field, key: string, cx: Ctx, held: Held) {
   const hold = (sent: unknown, w: Wait) => {
@@ -22,7 +22,7 @@ function controlCx(x: Field, key: string, cx: Ctx, held: Held) {
     held.wait(x.name, w);
     cx.put(x.name, lit(x, sent), held.form);
   };
-  return { locale: cx.locale, key, value: cx.held(x.name, held.form), put: (to: Lit) => cx.put(x.name, to, held.form), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
+  return { locale: cx.locale, key, value: cx.held(x.name, held.form), put: (to: Lit) => cx.put(x.name, to, held.form), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), submit: held.submit && ((v: unknown) => held.submit?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
 }
 
 const rowClass = (x: Field, row: string | undefined, solo: boolean | undefined, chg: boolean) =>
@@ -104,25 +104,33 @@ export function form({ b, hooks }: V<Form>) {
   const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, cx, form));
   const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
-  const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), form, block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
+  const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
+  const send = (extra?: Record<string, unknown>) => {
+    if (!s || off || s.off || holding(b.fields, cx, form)) return;
+    const v = { ...values(b.fields, sent.current, cx, form), ...extra };
+    if (!s.empty && Object.values(v).every((x) => !String(x || "").trim())) return;
+    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
+  };
+  const held: Held = {
+    sent: sent.current,
+    wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })),
+    form,
+    block: b.id ?? undefined,
+    send: out,
+    submit: s ? (n, v) => send({ [n]: v }) : undefined,
+    solo: !s && b.fields.length === 1,
+  };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
   const [cls, grid] = cols(b);
   const wide = `${cls}${b.inline ? " inline" : ""}`;
   if (!s) return h("div", `form as-surface${wide}`, { ...hooks, ...heard, "data-id": b.id ?? "", style: grid }, ...rows, saved);
-  const send = () => {
-    const v = values(b.fields, sent.current, cx, form);
-    if (holding(b.fields, cx, form)) return;
-    if (!s.empty && Object.values(v).every((x) => !String(x || "").trim())) return;
-    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
-  };
   const enter = (e: KeyboardEvent) => {
     if (e.key !== "Enter" || !(e.target instanceof HTMLInputElement) || e.target.type === "checkbox") return;
     e.preventDefault();
     send();
   };
   const busy = cx.busy.has(b.id ?? s.action);
-  const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
-  const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
+  const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: () => send() }, off);
   return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": b.id ?? "", style: grid, "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, saved, footer(b, cx, go));
 }
 

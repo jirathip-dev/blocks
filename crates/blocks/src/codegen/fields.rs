@@ -36,6 +36,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
     let multi = PickerField::sample_multi();
     let currency = TextField::sample_currency();
     let locked = TextField::sample_locked();
+    let code = TextField::sample_code();
     for f in Field::samples().into_iter().chain([
         check.into(),
         segmented.into(),
@@ -44,6 +45,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
         multi.into(),
         currency.into(),
         locked.into(),
+        code.into(),
     ]) {
         let filled = serde_json::to_value(&f)?;
         let text = |k| filled.get(k).and_then(Value::as_str);
@@ -53,6 +55,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
             .or(filled.get("range").map(|_| "range"))
             .or(filled.get("multi").map(|_| "multi"))
             .or(filled.get("currency").map(|_| "currency"))
+            .or(filled.get("code").map(|_| "code"))
             .or(filled.get("enabled").map(|_| "locked"));
         let kind = look.map_or_else(|| kind.to_string(), |a| format!("{kind}-{a}"));
         let screen = Built::of(&screen(&kind, &filled)?);
@@ -84,7 +87,10 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
             _ => &[],
         };
         o.retain(|k, _| {
-            ["type", "name", "label", "options", "as", "multi", "create", "currency"].contains(&k.as_str())
+            [
+                "type", "name", "label", "options", "as", "multi", "create", "currency", "code",
+            ]
+            .contains(&k.as_str())
                 || need.contains(&k.as_str())
         });
         o.insert("name".into(), format!("{name}-empty").into());

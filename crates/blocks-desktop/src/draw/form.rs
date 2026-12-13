@@ -185,17 +185,23 @@ fn plain_input(
     (r, Value::from(v))
 }
 
-fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
+fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled: &mut bool) -> (Response, Value) {
     let name = f.name();
     let held = cx.held(name).unwrap_or(&Value::Null);
     let changed = f.is_changed(cx.held(name));
-    let warn = changed && bad_note(f, cx).is_none();
+    let bad = bad_note(f, cx).is_some();
+    let warn = changed && !bad;
     let amber = warn.then(|| cx.look.tone(ui, Some(&blocks::Tone::Warn)));
     let text = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let (r, v) = match f {
         Field::Toggle(t) => toggle_row(t, held, ui, cx, on, inline, (changed, warn)),
         Field::Picker(p) if p.searched() => warn_scope(ui, amber, |ui| combo::picker(p, held, ui, cx, on)),
         Field::Picker(p) => picker_input(p, name, &text, ui, cx, on, warn),
+        Field::Text(t) if t.code.is_some_and(|n| n > 0) => {
+            let (r, v, done) = combo::code(t, t.code.unwrap_or(1), held, ui, cx, on, (warn, bad));
+            *filled = done;
+            (r, v)
+        }
         Field::Text(t) if t.currency.is_some() => {
             warn_scope(ui, amber, |ui| combo::money(t, t.currency.as_deref().unwrap_or_default(), held, ui, cx, on))
         }
@@ -221,7 +227,8 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Re
 }
 
 pub(super) fn search(s: &blocks::SearchField, ui: &mut Ui, cx: &mut Cx<'_>) {
-    input(&Field::Search(s.clone()), ui, cx, true, false);
+    let mut filled = false;
+    input(&Field::Search(s.clone()), ui, cx, true, false, &mut filled);
 }
 
 fn toggle_control(ui: &mut Ui, cx: &Cx<'_>, as_check: bool, v: &mut bool, on: bool, warn: bool) -> Response {
@@ -526,28 +533,36 @@ fn label_with_badge(text: &str, badge: Option<&blocks::Label>, changed: bool, ui
 
 fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     let checked = b.fields.iter().any(|f| cx.say(f.name()).is_some());
-    let open = if checked { cx.up } else { cx.on };
+    let open = if checked || b.submit.is_some() { cx.up } else { cx.on };
     if b.fields.is_empty() && b.submit.is_none() {
         ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
     }
     let live = b.action.as_deref().filter(|_| b.submit.is_none() && b.autosave.is_none());
+    let pending_id = ui.scope_id().with("code-auto-submit");
+    let pending = ui.data_mut(|d| d.remove_temp::<bool>(pending_id)).unwrap_or_default();
     let mut values = Fields::new();
+    let mut auto_submit = false;
     if b.inline == Some(true) {
-        ui.horizontal_wrapped(|ui| fields(b, ui, cx, open, live, &mut values));
+        ui.horizontal_wrapped(|ui| fields(b, ui, cx, open, live, &mut values, &mut auto_submit));
     } else {
-        fields(b, ui, cx, open, live, &mut values);
+        fields(b, ui, cx, open, live, &mut values, &mut auto_submit);
     }
     if let Some(a) = &b.autosave {
         super::save::save(a, values.clone(), ui, cx);
     }
     let Some(s) = &b.submit else { return };
+    if auto_submit {
+        ui.data_mut(|d| d.insert_temp(pending_id, true));
+        ui.ctx().request_repaint();
+    }
     let held = b.fields.iter().any(|f| match f {
         Field::Tick(t) => t.holds(cx.held(&t.name).unwrap_or(&Value::Null)),
         _ => false,
     });
     let on = cx.on && s.off != Some(true) && !held;
     let (me, label) = (cx.me, Button::new(bidi::text(ui, &s.label)));
-    if act::press_as(ui, cx, me, on, Some(&s.action), label) && (s.empty == Some(true) || !values.values().all(blank)) {
+    let pressed = act::press_as(ui, cx, me, on, Some(&s.action), label);
+    if (pressed || (on && pending)) && (s.empty == Some(true) || !values.values().all(blank)) {
         b.fields.iter().for_each(|f| forget(ui, f.name()));
         let mut all = s.values.clone().unwrap_or_default();
         all.extend(values);
@@ -558,20 +573,27 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
-fn cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
+fn cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled: &mut bool) -> (Response, Value) {
     let skip_label = matches!(f, Field::Tick(_) | Field::Toggle(_))
         || matches!(f, Field::Search(s) if s.label.as_deref().is_none_or(str::is_empty));
     if !skip_label {
         label_with_badge(f.label(), each!(f, x => x.badge.as_ref()), false, ui, cx);
     }
-    let (r, v) = input(f, ui, cx, on, inline);
+    let (r, v) = input(f, ui, cx, on, inline, filled);
     if let Some(n) = note(f, ui, cx) {
         bidi::para(ui, n);
     }
     (r, v)
 }
 
-fn inline_cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, edge: f32) -> (Response, Value) {
+fn inline_cell(
+    f: &Field,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    on: bool,
+    edge: f32,
+    filled: &mut bool,
+) -> (Response, Value) {
     let name = f.name();
     let (id, row_id) = (ui.scope_id().with(("inline", name)), ui.scope_id().with(("inline row", name)));
     let (wide, row): (f32, f32) = ui.data(|d| (d.get_temp(id).unwrap_or_default(), d.get_temp(row_id).unwrap_or_default()));
@@ -580,11 +602,11 @@ fn inline_cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, edge: f32) -> 
     }
     let full = edge - ui.max_rect().left();
     let stacked = row > full;
-    let draw = |ui: &mut Ui, cx: &mut Cx<'_>| {
+    let mut draw = |ui: &mut Ui, cx: &mut Cx<'_>| {
         if each!(f, x => x.divider) == Some(true) {
             ui.separator();
         }
-        cell(f, ui, cx, on, true)
+        cell(f, ui, cx, on, true, filled)
     };
     let cell = if stacked {
         ui.vertical(|ui| {
@@ -607,7 +629,15 @@ fn inline_cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, edge: f32) -> 
     cell.inner
 }
 
-fn fields(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>, open: bool, live: Option<&str>, values: &mut Fields) {
+fn fields(
+    b: &Form,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    open: bool,
+    live: Option<&str>,
+    values: &mut Fields,
+    auto_submit: &mut bool,
+) {
     let edge = ui.max_rect().right();
     for f in &b.fields {
         let name = f.name();
@@ -615,16 +645,21 @@ fn fields(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>, open: bool, live: Option<&str>
             continue;
         }
         let on = open && !cx.off(name);
+        let mut filled = false;
         let (r, v) = if b.inline == Some(true) {
-            inline_cell(f, ui, cx, on, edge)
+            inline_cell(f, ui, cx, on, edge, &mut filled)
         } else {
-            cell(f, ui, cx, on, false)
+            cell(f, ui, cx, on, false, &mut filled)
         };
+        if filled {
+            *auto_submit = true;
+        }
         let typed = !matches!(f, Field::Toggle(_) | Field::Picker(_) | Field::Slider(_) | Field::Colour(_));
         if let Some(me) = cx.me.filter(|_| typed) {
             cx.rec.field(me, r.rect, open);
         }
         let commit = match f {
+            Field::Text(t) if t.code.is_some_and(|n| n > 0) => filled,
             Field::Slider(_) => r.drag_stopped() || (r.changed() && !r.dragged()),
             Field::Tick(_) => r.lost_focus() || (r.changed() && !r.has_focus()),
             Field::Search(_) => r.changed(),

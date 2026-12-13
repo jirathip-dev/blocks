@@ -1,0 +1,17 @@
+{
+  "fields": [
+    {
+      "code": 6,
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "code",
+      "type": "text",
+      "value": "482913"
+    }
+  ],
+  "id": "code",
+  "submit": {
+    "action": "pair",
+    "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+  },
+  "type": "form"
+}

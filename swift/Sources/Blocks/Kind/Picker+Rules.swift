@@ -51,4 +51,32 @@ extension TextField {
     public static func ungrouped(_ shown: String) -> Double? {
         Double(shown.filter { $0 != "," }.trimmingCharacters(in: .whitespaces)).flatMap { $0.isFinite ? $0 : nil }
     }
+
+    /// What a `code` field keeps from `text`, as the crate's `TextField::digits`: up to `length` (at least one) ASCII digits in order, replacing `previous` when a full code is pasted over it.
+    public static func digits(_ text: String, length: UInt8, replacing previous: String = "") -> String {
+        let limit = Int(Swift.max(UInt8(1), length))
+        let kept = Array(text.unicodeScalars.filter { ("0"..."9").contains($0) })
+        guard kept.count > limit, !previous.isEmpty else {
+            return String(kept.prefix(limit).map(Character.init))
+        }
+        let prev = Array(previous.unicodeScalars.filter { ("0"..."9").contains($0) })
+        let added: ArraySlice<Unicode.Scalar>
+        if kept.starts(with: prev) {
+            added = kept.dropFirst(prev.count)
+        } else if kept.count >= prev.count, kept.suffix(prev.count).elementsEqual(prev) {
+            added = kept.dropLast(prev.count)
+        } else {
+            var head = 0
+            while head < prev.count, head < kept.count, prev[head] == kept[head] { head += 1 }
+            var tail = 0
+            while tail < prev.count - head, tail < kept.count - head,
+                prev[prev.count - 1 - tail] == kept[kept.count - 1 - tail]
+            {
+                tail += 1
+            }
+            added = kept[head..<(kept.count - tail)]
+        }
+        let chosen = added.count >= limit ? added.prefix(limit) : kept.prefix(limit)
+        return String(chosen.map(Character.init))
+    }
 }

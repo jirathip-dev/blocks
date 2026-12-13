@@ -411,3 +411,25 @@ fn a_currency_field_groups_what_is_typed_and_reads_back_the_raw_number() {
         Err(vec![("x".to_string(), Misfit::Number)])
     );
 }
+
+#[test]
+fn a_code_field_keeps_its_digits_with_leading_zeroes_and_reads_one_string() {
+    for (typed, kept) in [
+        ("482-913", "482913"),
+        ("00482913", "004829"),
+        ("ab12 3", "123"),
+        ("", ""),
+    ] {
+        assert_eq!(TextField::digits(typed, 6), kept, "{typed}");
+    }
+    let pin = TextField::new("x").code(6);
+    assert_eq!(one::<String, _>(json!({"x": "048291"}), &pin), Ok("048291".into()));
+    assert_eq!(one::<Option<String>, _>(json!({"x": ""}), &pin), Ok(None));
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    for bad in [json!("12345"), json!("1234567"), json!("12345a"), json!(482_913)] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &pin), shape, "{bad}");
+    }
+    let both = TextField::new("x").code(6).currency("THB");
+    assert_eq!(one::<String, _>(json!({"x": "048291"}), &both), Ok("048291".into()));
+    assert_eq!(one::<String, _>(json!({"x": 482_913}), &both), shape);
+}

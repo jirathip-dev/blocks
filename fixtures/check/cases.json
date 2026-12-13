@@ -3259,6 +3259,28 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/form-code.json",
+    "screen": {
+      "fields": [
+        {
+          "code": 6,
+          "label": "Pairing code",
+          "name": "code",
+          "type": "text",
+          "value": "482913"
+        }
+      ],
+      "id": "code",
+      "submit": {
+        "action": "pair",
+        "label": "Pair"
+      },
+      "type": "form"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/form-contact.json",
     "screen": {
       "autosave": {
@@ -13265,7 +13287,7 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/74"
+          "/blocks/75"
         ],
         "fault": "twice",
         "id": "hint"
@@ -13273,7 +13295,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/91"
+          "/blocks/92"
         ],
         "fault": "twice",
         "id": "say"
@@ -13282,7 +13304,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/91"
+          "/blocks/92"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -13290,7 +13312,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/103"
+          "/blocks/104"
         ],
         "fault": "twice",
         "id": "bar"
@@ -13298,7 +13320,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/105"
+          "/blocks/106"
         ],
         "fault": "twice",
         "id": "side"
@@ -13306,7 +13328,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/112"
+          "/blocks/113"
         ],
         "fault": "twice",
         "id": "lines"
@@ -13314,7 +13336,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/129"
+          "/blocks/130"
         ],
         "fault": "twice",
         "id": "chat"
@@ -13322,7 +13344,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/152"
+          "/blocks/153"
         ],
         "fault": "twice",
         "id": "bare"
@@ -17703,6 +17725,26 @@
             }
           ],
           "id": "changed",
+          "type": "form"
+        },
+        {
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "code": 6,
+              "label": "Pairing code",
+              "name": "code",
+              "type": "text",
+              "value": "482913"
+            }
+          ],
+          "id": "code",
+          "submit": {
+            "action": "pair",
+            "label": "Pair"
+          },
           "type": "form"
         },
         {

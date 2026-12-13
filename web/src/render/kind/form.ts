@@ -23,7 +23,10 @@ export function form(b: Form, c: Ctx): HTMLElement {
   f.dataset["id"] = b.id ?? "";
   const s = b.submit;
   const live = s || b.autosave ? undefined : b.action;
-  const all = b.fields.map((x) => field(x, `draft:${c.screen}:${String(b.id)}:`, c, live ? (v) => c.act({ action: live, block: b.id, values: { [x.name]: v } }) : undefined, b.id ?? undefined));
+  let send = () => {};
+  const all = b.fields.map((x) =>
+    field(x, `draft:${c.screen}:${String(b.id)}:`, c, live ? (v) => c.act({ action: live, block: b.id, values: { [x.name]: v } }) : undefined, b.id ?? undefined, s ? () => send() : undefined),
+  );
   f.append(...all.map((d) => d.row));
   readable(f, () => (blocked(all) ? null : values(all)));
   if (!s && all.length === 1) all[0]?.row.classList.add("solo");
@@ -41,9 +44,9 @@ export function form(b: Form, c: Ctx): HTMLElement {
     wait.className = `say-busy${bad ? " bad" : ""}`;
     wait.textContent = bad ? word(fc0, "stuck") : up ? fill(word(fc0, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   };
-  const send = () => {
+  send = () => {
     const v = values(all);
-    if (f.hasAttribute("data-busy")) return;
+    if (f.hasAttribute("data-busy") || go.hasAttribute("disabled")) return;
     const state = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, lit(null, x)]));
     if ((!s.empty && Object.values(v).every((x) => !String(x || "").trim())) || Object.keys(view(b, state).says).length) return;
     face.textContent = "sending…";
@@ -175,11 +178,11 @@ function wireControl(x: Field, node: HTMLElement, label: string, nameIt: boolean
 }
 
 /// A field as a `.fd` label: its name and note, then the control its type's view draws; `set` hears each committed value.
-export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string): Drawn {
+export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string, submit?: () => void): Drawn {
   const query = x.type === "picker" ? x.query : undefined;
   const ask = query ? (q: string) => c.act({ action: query, values: { [x.name]: q } }) : undefined;
   let sync = () => {};
-  const fc = { locale: c.locale ?? {}, store: c.store, key, set: set ? (val: unknown) => (sync(), set(val)) : undefined, ask, screen: c.screen, block, file: c.file };
+  const fc = { locale: c.locale ?? {}, store: c.store, key, set: set ? (val: unknown) => (sync(), set(val)) : undefined, ask, screen: c.screen, block, file: c.file, submit };
   const w = (k: string) => word(fc, k);
   const v: FieldView = views[x.type] ?? text;
   const grp = v.group?.(x) === true;

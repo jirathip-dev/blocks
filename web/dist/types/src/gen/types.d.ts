@@ -1889,6 +1889,7 @@ export type TextField = {
     badge?: Label | null;
     changed?: boolean | null;
     checks?: Check[] | null;
+    code?: number | null;
     currency?: string | null;
     default?: FieldDefault | null;
     divider?: boolean | null;

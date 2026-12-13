@@ -4347,6 +4347,26 @@
       "type": "form"
     },
     {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "code": 6,
+          "label": "Pairing code",
+          "name": "code",
+          "type": "text",
+          "value": "482913"
+        }
+      ],
+      "id": "code",
+      "submit": {
+        "action": "pair",
+        "label": "Pair"
+      },
+      "type": "form"
+    },
+    {
       "action": "save",
       "fallback": {
         "title": "config"

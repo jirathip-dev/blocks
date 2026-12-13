@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-text-code",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-text-code",
+  "children": [
+    {
+      "kind": "form",
+      "id": "text-code",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "text-code",
+      "fields": [
+        {
+          "name": "code-empty",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Pairing code"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Pairing code"
+        },
+        {
+          "name": "code-error",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Pairing code"
+        },
+        {
+          "name": "code-was",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Pairing code"
+        },
+        {
+          "name": "code-doc",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Pairing code"
+        },
+        {
+          "name": "code-label",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

@@ -2,8 +2,12 @@ import Blocks
 import SwiftUI
 
 extension Blocks.TextField: FieldKind {
-    internal var start: JSONValue? { value?.json }
+    internal var start: JSONValue? {
+        if let code, code > 0 { return value.map { .string(Blocks.TextField.digits($0.option, length: code)) } }
+        return value?.json
+    }
     internal var edit: FieldEdit {
+        if let code, code > 0 { return .code(self) }
         if currency != nil { return .money(self) }
         return lines == nil ? .type(secure: false, hint: placeholder, number: keyboard == .number) : .lines(self)
     }
@@ -142,5 +146,103 @@ internal struct MoneyRow: View {
         let v = Blocks.TextField.ungrouped(shown).map(JSONValue.number) ?? .null
         edits[field.name] = v
         edit([field.name: Lit(v)])
+    }
+}
+
+/// A one-time code drawn as one box a digit: takes ASCII digits only, fills from paste or `.oneTimeCode`, and submits its form once full.
+internal struct CodeRow: View {
+    @Environment(\.look) private var look
+    @Environment(\.behaved) private var behaved
+    @Environment(\.edit) private var edit
+    @Environment(\.submitForm) private var submitForm
+    @State private var focused = false
+    @State private var text: String
+    @State private var last: String
+    internal let field: Blocks.TextField
+    @Binding internal var edits: [String: JSONValue]
+
+    internal init(field: Blocks.TextField, edits: Binding<[String: JSONValue]>) {
+        self.field = field
+        _edits = edits
+        let count = Swift.max(UInt8(1), field.code ?? 1)
+        let start = edits.wrappedValue[field.name]?.string ?? field.value?.option ?? ""
+        let clean = Blocks.TextField.digits(start, length: count)
+        _text = State(initialValue: clean)
+        _last = State(initialValue: clean)
+    }
+
+    private var note: (text: String, tint: Color)? {
+        let palette = look.palette
+        if behaved.edited.contains(field.name), let say = behaved.view.says[field.name] { return (say, palette.red) }
+        if let error = field.error { return (error, palette.red) }
+        if let def = field.defaultNote(.string(text)) { return (def, palette.amber) }
+        if let was = field.was { return ("\(fieldWord("was")) \(was)", palette.lead) }
+        return field.doc.map { ($0, palette.mute) }
+    }
+
+    internal var body: some View {
+        let palette = look.palette
+        let count = Int(Swift.max(UInt8(1), field.code ?? 1))
+        let changed = field.isChanged(.string(text))
+        let def = field.defaultNote(.string(text))
+        let hasError = (behaved.edited.contains(field.name) && behaved.view.says[field.name] != nil) || field.error != nil
+        let warn = changed && !hasError
+        let hint = changed ? (def ?? fieldWord("changed")) : ""
+        let chars = Array(text)
+        let active = Swift.min(chars.count, count - 1)
+        VStack(alignment: .leading, spacing: Scale.pad) {
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
+            if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
+            HStack(spacing: Scale.gap) {
+                ForEach(0..<count, id: \.self) { index in
+                    let on = focused && index == active
+                    let stroke = on ? palette.lead : hasError ? palette.red : warn ? palette.amber : palette.edge
+                    Text(index < chars.count ? String(chars[index]) : "")
+                        .ui(Scale.title, .semibold, look)
+                        .monospacedDigit()
+                        .foregroundStyle(warn ? palette.amber : palette.foreground)
+                        .frame(minWidth: 0, maxWidth: 44, minHeight: 44)
+                        .background(palette.background.opacity(Scale.blink), in: .rect(cornerRadius: look.radius(Scale.cell)))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: look.radius(Scale.cell))
+                                .strokeBorder(stroke, lineWidth: on ? Token.ring : 1)
+                        }
+                }
+            }
+            .accessibilityHidden(true)
+            .overlay { input(hint: hint).opacity(0.02) }
+        }
+        .disabled(behaved.view.disabled.contains(field.name))
+        .onChange(of: text) { _, typed in commit(typed) }
+    }
+
+    @ViewBuilder private func input(hint: String) -> some View {
+        let box = SwiftUI.TextField("", text: $text, onEditingChanged: { focused = $0 })
+            .textFieldStyle(.plain)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(.rect)
+            .accessibilityLabel(field.label ?? field.name)
+            .accessibilityValue(text)
+            .accessibilityHint(hint)
+        #if os(iOS)
+            box.keyboardType(.numberPad).textContentType(.oneTimeCode)
+        #elseif os(macOS)
+            box.textContentType(.oneTimeCode)
+        #else
+            box
+        #endif
+    }
+
+    private func commit(_ typed: String) {
+        let count = Swift.max(UInt8(1), field.code ?? 1)
+        let kept = Blocks.TextField.digits(typed, length: count, replacing: last)
+        if kept != typed { text = kept }
+        let filled = kept.count == Int(count) && kept != last
+        last = kept
+        edits[field.name] = .string(kept)
+        edit([field.name: .string(kept)])
+        if filled { submitForm?([field.name: .string(kept)]) }
     }
 }

@@ -1,0 +1,13 @@
+.fd:has(>.otp){flex-wrap:wrap;padding-block:var(--s1)}
+.form.say:has(.otp){flex-wrap:wrap}
+.form.say .fd:has(>.otp){flex:1 0 100%}
+.otp{position:relative;flex:1 1 100%;display:flex;min-width:0}
+.otb{display:flex;flex:1;gap:var(--s2);min-width:0}
+.otc{flex:1 1 0;min-width:0;max-width:var(--hit);height:var(--hit);display:flex;align-items:center;justify-content:center;font-size:var(--fs-input);font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);box-sizing:border-box}
+.otp:has(>input:focus) .otc.on{border-color:var(--l);outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}
+.otp>input{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:text}
+.cfg .otp>input{height:100%}
+.otp:has(>input:disabled) .otc{color:var(--mute);opacity:.6}
+.otp:has(>input:disabled)>input{cursor:default}
+.fd.err .otc{border-color:var(--r)}
+.fd.chg:not(.err) .otc{border-color:var(--a);color:var(--fk-a)}

@@ -136,3 +136,25 @@ fn a_popover_badge_on_date_range_and_slider_keeps_aria_labels() {
         "{more}"
     );
 }
+
+#[test]
+fn a_text_field_with_code_draws_one_box_a_digit_with_one_time_code_autofill() {
+    let form = blocks::Block::Form(Box::new(
+        blocks::Form::new(vec![blocks::TextField::new("code")
+            .label("Pairing code")
+            .value(blocks::FieldValue::Text("048291".into()))
+            .code(6_u8)
+            .into()])
+        .id("pair")
+        .submit(blocks::Submit {
+            label: "Pair".into(),
+            action: "pair".into(),
+            ..blocks::Submit::default()
+        }),
+    ));
+    let html = site::fragment(&Built::new(serde_json::to_value(&form).unwrap()), "/act");
+    assert!(
+        html.contains(r#"<span class="otp" data-code="6"><span class="otb" aria-hidden="true"><span class="otc">0</span><span class="otc">4</span><span class="otc">8</span><span class="otc">2</span><span class="otc">9</span><span class="otc">1</span></span><input name="code" form="b-f1" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" value="048291"></span>"#),
+        "{html}"
+    );
+}

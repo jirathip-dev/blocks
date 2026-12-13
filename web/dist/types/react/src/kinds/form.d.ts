@@ -12,6 +12,7 @@ export type Held = {
     form: string;
     block?: string | undefined;
     send?: ((name: string, v: unknown) => unknown) | undefined;
+    submit?: ((name: string, v: unknown) => void) | undefined;
     solo?: boolean;
 };
 export declare function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]): import("react").ReactElement<{

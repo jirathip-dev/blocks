@@ -526,7 +526,7 @@ export type Terminal = { cols: number; cursor: TermCursor; earlier?: Page | null
 
 export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; parts?: Part[] | null; show?: Expr | null; size?: number | null; streaming?: boolean | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
 
-export type TextField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; currency?: string | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type TextField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; code?: number | null; currency?: string | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
 
 export type TextStyle = "body" | "footnote";
 

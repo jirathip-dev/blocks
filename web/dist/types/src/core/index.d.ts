@@ -28,6 +28,7 @@ export { actions, check, imageUrl, linkable } from "./check.ts";
 export { hits, said, type Seek, seeks, typing } from "./field/match.ts";
 export { choices, searched, segments, shortlist } from "./field/picker.ts";
 export { caret, grouped, kept, ungrouped } from "./field/currency.ts";
+export { codeDigits } from "./field/code.ts";
 export { along, reads } from "./field/slider.ts";
 export { tickHeld } from "./field/tick.ts";
 export { dayShown, dayStart } from "./field/date.ts";

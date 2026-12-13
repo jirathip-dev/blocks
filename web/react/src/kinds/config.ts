@@ -72,11 +72,22 @@ export function config({ b, hooks }: V<Form>) {
   const commit = useRef(save);
   commit.current = save;
   useHeard(b, root, commit);
-  const held: Held = { sent: sent.current, wait: (n, w) => w.up + w.failed === 0 && save(n, sent.current[n]), form, block: b.id ?? undefined };
-  const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held, notes[x.name]));
   const s = b.submit;
-  const go = () => s && void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...values(b.fields, sent.current, cx, form) } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
-  const bar = s ? footer(b, cx, btn(s.label, "", undefined, s.action, { onClick: go }, !!s.off || holding(b.fields, cx, form)), "bar") : null;
+  const go = (extra?: Record<string, unknown>) => {
+    if (!s || s.off || holding(b.fields, cx, form)) return;
+    const v = { ...values(b.fields, sent.current, cx, form), ...extra };
+    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
+  };
+  const held: Held = {
+    sent: sent.current,
+    wait: (n, w) => w.up + w.failed === 0 && save(n, sent.current[n]),
+    form,
+    block: b.id ?? undefined,
+    send: !s && b.action && !b.autosave ? save : undefined,
+    submit: s ? (n, v) => go({ [n]: v }) : undefined,
+  };
+  const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held, notes[x.name]));
+  const bar = s ? footer(b, cx, btn(s.label, "", undefined, s.action, { onClick: () => go() }, !!s.off || holding(b.fields, cx, form)), "bar") : null;
   const [wide, grid] = cols(b);
   const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
   return h("div", `form cfg as-surface${wide}`, { ...hooks, ...heard, ref: root, "data-id": b.id ?? "", style: grid }, ...rows, saved, bar);

@@ -1,0 +1,9 @@
+{
+  "fields": [],
+  "id": "code",
+  "submit": {
+    "action": "pair",
+    "label": "Pair"
+  },
+  "type": "form"
+}

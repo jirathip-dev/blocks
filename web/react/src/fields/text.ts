@@ -1,5 +1,5 @@
-import { createElement, useLayoutEffect, useRef } from "react";
-import { caret, type Field, grouped, kept, type TextField, ungrouped } from "../../../src/core/index.ts";
+import { type ClipboardEvent, createElement, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { caret, codeDigits, type Field, grouped, kept, type TextField, ungrouped } from "../../../src/core/index.ts";
 import { h } from "../h.ts";
 import { edged, input } from "./_input.ts";
 import type { FieldCx, FieldView } from "./_view.ts";
@@ -43,13 +43,69 @@ function Money({ x, c, attrs, code }: { x: TextField; c: FieldCx; attrs: Record<
   return h("span", "cur", { "aria-invalid": bad }, h("span", "cuc", null, code), h("input", "", box));
 }
 
+function Code({ x, c, attrs, count }: { x: TextField; c: FieldCx; attrs: Record<string, unknown>; count: number }) {
+  const len = Math.max(1, count);
+  const [focused, setFocused] = useState(false);
+  const value = codeDigits(c.value == null ? "" : String(c.value), len);
+  const prev = useRef(value);
+  const pending = useRef<string | null>(null);
+  useEffect(() => {
+    prev.current = value;
+    if (pending.current !== null && pending.current === value) {
+      const to = pending.current;
+      pending.current = null;
+      if (c.submit) c.submit(to);
+      else c.send?.(to);
+    }
+  }, [value]);
+  const apply = (raw: string) => {
+    const next = codeDigits(raw, len);
+    c.put(next);
+    const filled = next.length === len && next !== prev.current;
+    prev.current = next;
+    if (filled) pending.current = next;
+  };
+  const onPaste = (e: ClipboardEvent<HTMLInputElement>) => {
+    const pasted = e.clipboardData?.getData("text");
+    if (pasted == null) return;
+    e.preventDefault();
+    const i = e.currentTarget;
+    const digits = codeDigits(pasted, len);
+    const start = i.selectionStart ?? value.length;
+    const end = i.selectionEnd ?? value.length;
+    apply(digits.length >= len ? digits : value.slice(0, start) + digits + value.slice(end));
+  };
+  const { "aria-invalid": bad, ...own } = attrs;
+  const at = Math.min(value.length, len - 1);
+  const cells = Array.from({ length: len }, (_, i) => h("span", focused && i === at ? "otc on" : "otc", { key: i }, value[i] ?? ""));
+  const box = {
+    ...own,
+    type: "text",
+    inputMode: "numeric",
+    autoComplete: "one-time-code",
+    pattern: "[0-9]*",
+    value,
+    "data-was": codeDigits(String(x.value ?? ""), len),
+    "data-draft": c.key + x.name,
+    onChange: (e: { target: { value: string } }) => apply(e.target.value),
+    onPaste,
+    onFocus: () => setFocused(true),
+    onBlur: () => setFocused(false),
+  };
+  return h("span", "otp", { "data-code": String(len), "aria-invalid": bad }, h("span", "otb", { "aria-hidden": "true" }, ...cells), h("input", "", box));
+}
+
 export const text: FieldView<Extract<Field, { type: "text" }>> = {
   draw: (x, c, attrs) => {
+    if (x.code != null && x.code > 0) return createElement(Code, { x, c, attrs, count: x.code });
     if (x.currency) return createElement(Money, { x, c, attrs, code: x.currency });
     if (x.lines != null) return createElement(Box, { x, c, attrs, lines: x.lines });
     const one = input(x, c, attrs, false, x.placeholder ?? "");
     const kept = String(x.value ?? "");
     return x.enabled === false && kept ? edged(one, kept, c) : one;
   },
-  sent: (x, v) => (x.currency ? (ungrouped(v == null ? "" : String(v)) ?? undefined) : v),
+  sent: (x, v) => {
+    if (x.code != null && x.code > 0) return codeDigits(v == null ? "" : String(v), Math.max(1, x.code));
+    return x.currency ? (ungrouped(v == null ? "" : String(v)) ?? undefined) : v;
+  },
 };

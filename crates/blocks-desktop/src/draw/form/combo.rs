@@ -190,3 +190,112 @@ pub(super) fn range(d: &DateField, text: &str, ui: &mut Ui, cx: &mut Cx<'_>, on:
     let v = if a.is_empty() && b.is_empty() { String::new() } else { format!("{a}/{b}") };
     (ra.union(rb), Value::from(v))
 }
+
+struct CodePaint {
+    rect: egui::Rect,
+    count: u8,
+    box_w: f32,
+    box_h: f32,
+    gap: f32,
+    focused: bool,
+    warn: bool,
+    bad: bool,
+}
+
+fn paint_code(ui: &Ui, cx: &Cx<'_>, text: &str, p: &CodePaint) {
+    let n = usize::from(p.count);
+    let active = text.chars().count().min(n.saturating_sub(1));
+    let look = cx.look;
+    let bg = ui.visuals().extreme_bg_color;
+    let fg = if p.warn { look.tone(ui, Some(&blocks::Tone::Warn)) } else { look.fg(ui) };
+    let base = if p.bad {
+        look.tone(ui, Some(&blocks::Tone::Bad))
+    } else if p.warn {
+        look.tone(ui, Some(&blocks::Tone::Warn))
+    } else {
+        look.edge(ui)
+    };
+    let radius = look.radius();
+    let font = egui::FontId::monospace(18.0);
+    for i in 0..n {
+        let x = p.rect.left() + f32::from(u8::try_from(i).unwrap_or(0)) * (p.box_w + p.gap);
+        let cell = egui::Rect::from_min_size(egui::pos2(x, p.rect.top()), egui::vec2(p.box_w, p.box_h));
+        let on_box = p.focused && i == active;
+        let stroke = if on_box {
+            egui::Stroke::new(2.0, look.link(ui))
+        } else {
+            egui::Stroke::new(1.0, base)
+        };
+        ui.painter().rect(cell, radius, bg, stroke, egui::StrokeKind::Inside);
+        if let Some(c) = text.chars().nth(i) {
+            let mut buf = [0u8; 4];
+            let s = c.encode_utf8(&mut buf);
+            ui.painter().text(cell.center(), egui::Align2::CENTER_CENTER, s, font.clone(), fg);
+        }
+    }
+}
+
+pub(super) fn code(
+    t: &TextField,
+    len: u8,
+    held: &Value,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    on: bool,
+    (warn, bad): (bool, bool),
+) -> (Response, Value, bool) {
+    let count = len.max(1);
+    let nf = f32::from(count);
+    let gap = ui.spacing().item_spacing.x;
+    let spans = gap * f32::from(count.saturating_sub(1));
+    let box_w = ((ui.available_width() - spans) / nf).clamp(0.0, 44.0);
+    let box_h = 44.0;
+    let total_w = box_w * nf + spans;
+    let id = ui.scope_id().with(("hush", &t.name));
+    let start = held.as_str().map_or_else(
+        || if held.is_null() { String::new() } else { held.to_string() },
+        String::from,
+    );
+    let prev = ui.data(|d| d.get_temp::<String>(id)).unwrap_or_else(|| TextField::digits(&start, count));
+    let mut text = prev.clone();
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(total_w, box_h), egui::Sense::hover());
+    let pasted = ui.input(|i| {
+        i.events.iter().rev().find_map(|e| match e {
+            egui::Event::Paste(s) => Some(s.clone()),
+            _ => None,
+        })
+    });
+    let mut r = ui
+        .scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
+            let s = ui.style_mut();
+            s.visuals.selection.bg_fill = egui::Color32::TRANSPARENT;
+            s.visuals.text_cursor.stroke = egui::Stroke::NONE;
+            bidi::edit(ui, &mut text, on, |e| {
+                e.frame(egui::Frame::NONE)
+                    .text_color(egui::Color32::TRANSPARENT)
+                    .min_size(egui::vec2(total_w, box_h))
+                    .desired_width(total_w)
+            })
+        })
+        .inner;
+    cx.rec.field(&t.name, rect, on);
+    let full_paste = pasted
+        .filter(|_| r.has_focus())
+        .map(|s| TextField::digits(&s, count))
+        .filter(|d| d.len() == usize::from(count));
+    let clean = full_paste.unwrap_or_else(|| TextField::digits(&text, count));
+    if clean != text {
+        if let Some(mut state) = TextEditState::load(ui.ctx(), r.id) {
+            state.cursor.set_char_range(Some(CCursorRange::one(CCursor::new(clean.chars().count()))));
+            state.store(ui.ctx(), r.id);
+        }
+        text = clean;
+    }
+    let filled = text.len() == usize::from(count) && text != prev;
+    if text != prev {
+        r.mark_changed();
+    }
+    ui.data_mut(|d| d.insert_temp(id, text.clone()));
+    paint_code(ui, cx, &text, &CodePaint { rect, count, box_w, box_h, gap, focused: r.has_focus(), warn, bad });
+    (r, Value::from(text), filled)
+}

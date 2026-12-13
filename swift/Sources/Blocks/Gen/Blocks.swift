@@ -4941,6 +4941,7 @@ public struct TextField: Codable, Equatable, Sendable {
     public var badge: Label?
     public var changed: Bool?
     public var checks: [Check]?
+    public var code: UInt8?
     public var currency: String?
     public var `default`: FieldDefault?
     public var divider: Bool?
@@ -4958,10 +4959,11 @@ public struct TextField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, currency: String? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, code: UInt8? = nil, currency: String? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
         self.badge = badge
         self.changed = changed
         self.checks = checks
+        self.code = code
         self.currency = currency
         self.`default` = `default`
         self.divider = divider

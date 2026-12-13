@@ -38,5 +38,6 @@ export const sent = (box: Element, store: Store) =>
     store.put(k, null);
     document.querySelectorAll<HTMLInputElement>(`[data-draft="${CSS.escape(k)}"]`).forEach((x) => {
       x.value = x.dataset["was"] ?? "";
+      x.dispatchEvent(new Event("draft-reset"));
     });
   });

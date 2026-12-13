@@ -1,0 +1,69 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "code": 6,
+          "label": "Pairing code",
+          "name": "code-empty",
+          "type": "text"
+        },
+        {
+          "code": 6,
+          "label": "Pairing code",
+          "name": "code",
+          "type": "text",
+          "value": "482913"
+        },
+        {
+          "code": 6,
+          "error": "Check this one",
+          "label": "Pairing code",
+          "name": "code-error",
+          "type": "text",
+          "value": "482913"
+        },
+        {
+          "code": 6,
+          "label": "Pairing code",
+          "name": "code-was",
+          "type": "text",
+          "value": "482913",
+          "was": "the old value"
+        },
+        {
+          "code": 6,
+          "doc": "A line that says what it is for",
+          "label": "Pairing code",
+          "name": "code-doc",
+          "type": "text",
+          "value": "482913"
+        },
+        {
+          "code": 6,
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "name": "code-label",
+          "type": "text",
+          "value": "482913"
+        }
+      ],
+      "id": "text-code",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-text-code",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

@@ -3,8 +3,8 @@ import type { Field, Locale } from "../../gen/types.ts";
 import { words } from "../../gen/words.ts";
 import type { Store } from "../ctx.ts";
 
-/// What a form hands each field's view: the screen's locale, the drafts' store and key, the app's file handler, in a live form `set` for each committed value, and `ask` for a picker's `query`.
-export type FieldCtx = { locale: Locale; store: Store; key: string; screen: string; block?: string | undefined; file?: OnFile | undefined; set?: ((value: unknown) => unknown) | undefined; ask?: ((q: string) => unknown) | undefined; note?: HTMLElement | undefined };
+/// What a form hands each field's view: the screen's locale, the drafts' store and key, the app's file handler, in a live form `set` for each committed value, `submit` to submit its form, and `ask` for a picker's `query`.
+export type FieldCtx = { locale: Locale; store: Store; key: string; screen: string; block?: string | undefined; file?: OnFile | undefined; set?: ((value: unknown) => unknown) | undefined; submit?: (() => void) | undefined; ask?: ((q: string) => unknown) | undefined; note?: HTMLElement | undefined };
 /// What a field's view gives its form: its control, the value to send (`undefined` leaves the field out), the files the submit waits on, and whether it holds the submit.
 export type FieldOut = { el: HTMLElement; sent(): unknown; busy?(): { up: number; failed: number }; held?(): boolean };
 /// One field type's HTML view, the class its row adds, whether it is a group that draws its own error, and whether it draws its whole row with the note it is handed.

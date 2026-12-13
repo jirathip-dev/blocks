@@ -12535,7 +12535,7 @@
     },
     "TextField": {
       "additionalProperties": true,
-      "description": "A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number. A locked one (`enabled` false) holding a value draws a copy button inside its trailing edge.",
+      "description": "A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -12559,6 +12559,15 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "code": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
             "null"
           ]
         },

@@ -9,6 +9,7 @@ export type FieldCtx = {
     block?: string | undefined;
     file?: OnFile | undefined;
     set?: ((value: unknown) => unknown) | undefined;
+    submit?: (() => void) | undefined;
     ask?: ((q: string) => unknown) | undefined;
     note?: HTMLElement | undefined;
 };

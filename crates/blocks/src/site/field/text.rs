@@ -4,6 +4,10 @@ use crate::behave;
 use crate::site::write::{get, shown, W};
 
 pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
+    if let Some(n) = x.get("code").and_then(Value::as_u64).filter(|&n| n > 0) {
+        code_view(w, x, attrs, n);
+        return;
+    }
     if let Some(code) = get(x, "currency") {
         let mut attrs = attrs.to_vec();
         attrs.push(("inputmode", "decimal"));
@@ -42,5 +46,39 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     if let Some(m) = &max {
         w.el("span", "mc", &format!("{}/{m}", value.encode_utf16().count()));
     }
+    w.close("span");
+}
+
+fn code_view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)], n: u64) {
+    let len = u8::try_from(n).unwrap_or(u8::MAX).max(1);
+    let value = crate::TextField::digits(&shown(x.get("value")), len);
+    let count = len.to_string();
+    let hints = behave::hints(x);
+    let mut attrs = attrs.to_vec();
+    attrs.extend([
+        ("type", "text"),
+        ("inputmode", "numeric"),
+        ("autocomplete", "one-time-code"),
+        ("pattern", "[0-9]*"),
+    ]);
+    attrs.extend(
+        hints
+            .iter()
+            .filter(|(k, _)| !matches!(*k, "type" | "maxlength" | "pattern"))
+            .map(|(k, v)| (*k, v.as_str())),
+    );
+    if !value.is_empty() {
+        attrs.push(("value", &value));
+    }
+    w.open("span", "otp", &[("data-code", count.as_str())]);
+    w.open("span", "otb", &[("aria-hidden", "true")]);
+    let mut chars = value.chars();
+    for _ in 0..usize::from(len) {
+        let mut buf = [0_u8; 4];
+        let s = chars.next().map_or("", |c| c.encode_utf8(&mut buf));
+        w.el("span", "otc", s);
+    }
+    w.close("span");
+    w.open("input", "", &attrs);
     w.close("span");
 }

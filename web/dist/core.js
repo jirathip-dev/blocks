@@ -12012,6 +12012,14 @@ var defs = {
           "null"
         ]
       },
+      "code": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "currency": {
         "type": [
           "string",
@@ -13893,6 +13901,11 @@ function caret(shown2, count) {
   return shown2.length;
 }
 
+// src/core/field/code.ts
+function codeDigits(text5, len) {
+  return text5.replace(/[^0-9]/g, "").slice(0, Math.max(1, len));
+}
+
 // src/core/field/slider.ts
 var reads = (x, n) => {
   const t = String(Number(n.toFixed(6)));
@@ -14064,6 +14077,7 @@ export {
   choice,
   choices,
   choose,
+  codeDigits,
   columns,
   composer,
   config,

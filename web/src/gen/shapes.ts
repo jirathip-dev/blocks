@@ -10857,6 +10857,14 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "code": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "currency": {
         "type": [
           "string",

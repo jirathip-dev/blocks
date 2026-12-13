@@ -3,7 +3,7 @@ use crate::expr::Expr;
 use crate::kind::{Check, FieldValue, Keyboard};
 
 field! {
-    /// A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number. A locked one (`enabled` false) holding a value draws a copy button inside its trailing edge.
+    /// A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button.
     pub struct TextField {
         value: Option<FieldValue>,
         placeholder: Option<String>,
@@ -11,6 +11,7 @@ field! {
         lines: Option<u8>,
         max: Option<u32>,
         currency: Option<String>,
+        code: Option<u8>,
     }
 }
 
@@ -20,6 +21,15 @@ impl TextField {
 
     /// The words it draws itself.
     pub const WORDS: &[Word] = &[];
+
+    /// The ASCII digits kept from `text` for a `code` field of `len` boxes, at most `len` (at least one).
+    #[must_use]
+    pub fn digits(text: &str, len: u8) -> String {
+        text.chars()
+            .filter(char::is_ascii_digit)
+            .take(usize::from(len.max(1)))
+            .collect()
+    }
 
     /// What a `currency` field shows for the typed `text`: its digits grouped in threes (`12,500.5`), a leading `-` and the first `.` kept as typed, anything else dropped.
     #[must_use]
@@ -90,15 +100,34 @@ impl TextField {
             .value(FieldValue::Number(12_500.into()))
             .currency("THB")
     }
+
+    #[cfg(feature = "schema")]
+    pub(crate) fn sample_code() -> Self {
+        TextField::new("code")
+            .label("Pairing code")
+            .value(FieldValue::Text("482913".into()))
+            .code(6_u8)
+    }
 }
 
 #[cfg(feature = "input")]
 impl crate::kind::Sends for TextField {
     fn refuses(&self, sent: &serde_json::Value) -> Option<crate::kind::Misfit> {
-        self.currency.as_ref()?;
-        crate::kind::sent::number(sent)
-            .err()
-            .filter(|_| !crate::kind::sent::blank(sent))
+        if let Some(len) = self.code.filter(|&n| n > 0) {
+            if crate::kind::sent::blank(sent) {
+                return None;
+            }
+            let ok = sent
+                .as_str()
+                .is_some_and(|s| s.len() == usize::from(len) && s.bytes().all(|b| b.is_ascii_digit()));
+            return (!ok).then_some(crate::kind::Misfit::Shape);
+        }
+        if self.currency.is_some() {
+            return crate::kind::sent::number(sent)
+                .err()
+                .filter(|_| !crate::kind::sent::blank(sent));
+        }
+        None
     }
 
     fn keep(&mut self, sent: &serde_json::Value) {

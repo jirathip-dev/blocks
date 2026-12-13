@@ -13,6 +13,7 @@ export type FieldCx = {
         failed: number;
     }): void;
     send?: ((value: unknown) => unknown) | undefined;
+    submit?: ((value: unknown) => void) | undefined;
     found?: Seek | undefined;
     note?: ReactNode;
     badge?: ReactNode;

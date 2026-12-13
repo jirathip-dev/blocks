@@ -55,6 +55,7 @@ pub(super) fn sample() -> Vec<Block> {
             }),
         )),
         changed_sample(),
+        code_sample(),
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),
         )),
@@ -76,6 +77,18 @@ pub(super) fn sample() -> Vec<Block> {
             .action("toggle-plan"),
         )),
     ]
+}
+
+fn code_sample() -> Block {
+    Block::Form(Box::new(
+        Form::new(vec![TextField::new("code")
+            .label("Pairing code")
+            .value(FieldValue::Text("482913".into()))
+            .code(6_u8)
+            .into()])
+        .id("code")
+        .submit(Submit { label: "Pair".into(), action: "pair".into(), ..Submit::default() }),
+    ))
 }
 
 fn changed_sample() -> Block {

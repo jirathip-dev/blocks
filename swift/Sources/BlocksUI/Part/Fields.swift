@@ -31,9 +31,15 @@ internal struct FieldsBlock: View {
         return Binding {
             own
         } set: { edits in
-            let changed = edits.filter { own[$0.key] != $0.value }
+            let changed = edits.filter { key, value in
+                guard own[key] != value else { return false }
+                if case .text(let t) = block.fields.first(where: { $0.kind.name == key }), let code = t.code, code > 0 {
+                    return (value.string?.count ?? 0) == Int(code)
+                }
+                return true
+            }
             own = edits
-            act(BlockAction(action: action, values: changed))
+            if !changed.isEmpty { act(BlockAction(action: action, values: changed)) }
         }
     }
 
@@ -82,9 +88,23 @@ internal struct FieldsBlock: View {
                 }
             }
         }
-        .environment(\.uploads, uploads).environment(\.formId, block.id)
+        .environment(\.uploads, uploads).environment(\.formId, block.id).environment(\.submitForm, submitForm)
         .onChange(of: edits.wrappedValue, initial: true) { _, now in publish(now) }
         .onChange(of: uploads.wrappedValue) { _, _ in publish(edits.wrappedValue) }
+    }
+
+    private var submitForm: (@MainActor ([String: JSONValue]) -> Void)? {
+        guard let submit = block.submit else { return nil }
+        return { extra in
+            let merged = block.fieldValues.merging(own) { $1 }.merging(uploadValues) { $1 }.merging(extra) { $1 }
+            let off: Bool = block.id.map { id in
+                let nextState = behaved.state.merging(merged.mapValues(Lit.init)) { $1 }
+                let json = (try? JSONValue(block)) ?? .null
+                return Behaviour(json, state: nextState).disabled.contains(id)
+            } ?? false
+            guard !off, waits == nil, !held, submit.off != true else { return }
+            if let sent = Source(action: submit.action, values: submit.values).sent(values: merged) { act(sent) }
+        }
     }
 
     private var uploadValues: [String: JSONValue] {
@@ -97,5 +117,16 @@ internal struct FieldsBlock: View {
         guard let id = block.id else { return }
         forms?.values[id] = block.fieldValues.merging(now) { $1 }.merging(uploadValues) { $1 }
         if waits != nil || held { forms?.busy.insert(id) } else { forms?.busy.remove(id) }
+    }
+}
+
+private struct SubmitFormKey: EnvironmentKey {
+    fileprivate static var defaultValue: (@MainActor ([String: JSONValue]) -> Void)? { nil }
+}
+
+extension EnvironmentValues {
+    internal var submitForm: (@MainActor ([String: JSONValue]) -> Void)? {
+        get { self[SubmitFormKey.self] }
+        set { self[SubmitFormKey.self] = newValue }
     }
 }

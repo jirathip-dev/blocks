@@ -1,0 +1,17 @@
+{
+  "type": "form",
+  "id": "code",
+  "submit": {
+    "label": "Pair",
+    "action": "pair"
+  },
+  "fields": [
+    {
+      "type": "text",
+      "name": "code",
+      "label": "Pairing code",
+      "value": "482913",
+      "code": 6
+    }
+  ]
+}
