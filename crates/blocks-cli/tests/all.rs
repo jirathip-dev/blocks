@@ -10,4 +10,5 @@ mod read;
 mod scaffold;
 mod skill;
 mod skill_eval;
+mod stress;
 mod theme;

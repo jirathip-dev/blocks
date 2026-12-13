@@ -26,6 +26,7 @@ fn runs<'a>(
                 },
                 screen: fx.path.clone(),
                 size: (*size).into(),
+                scheme: None,
                 css: config.css.clone(),
                 scripts: config.scripts.clone(),
                 kinds: config.kinds.clone(),

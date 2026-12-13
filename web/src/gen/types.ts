@@ -366,7 +366,9 @@ export type Plan = { banner?: string | null; out: string; runs: PlanRun[]; theme
 
 export type PlanClock = { elapsed?: number | null; now: string };
 
-export type PlanRun = { clock?: PlanClock | null; css: string[]; kinds: string[]; name: string; probes: boolean; screen: string; scripts: string[]; size: string; steps: Step[] };
+export type PlanRun = { clock?: PlanClock | null; css: string[]; kinds: string[]; name: string; probes: boolean; scheme?: PlanScheme | null; screen: string; scripts: string[]; size: string; steps: Step[] };
+
+export type PlanScheme = "light" | "dark";
 
 export type PlanTheme = { css: string; json: string };
 

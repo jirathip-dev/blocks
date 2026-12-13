@@ -9,6 +9,7 @@ mod sarif;
 mod shape;
 pub mod skill;
 pub mod states;
+pub mod stress;
 
 pub use cx::lint_with;
 pub use judge::{judge, tighten};

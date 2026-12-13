@@ -14,6 +14,7 @@ mod placeholder;
 pub(crate) mod repo;
 mod skill_stale;
 mod state_fixtures;
+mod stress;
 #[cfg(feature = "testing")]
 mod testing;
 mod tone_unknown;

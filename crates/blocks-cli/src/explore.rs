@@ -138,6 +138,7 @@ fn harness(config: &Config, worn: &Worn, walks: &[Drawn], out: &str) -> Result<V
             name: d.run.clone(),
             screen: d.fx.path.clone(),
             size: draw::PHONE.into(),
+            scheme: None,
             css: config.css.clone(),
             scripts: config.scripts.clone(),
             kinds: config.kinds.clone(),

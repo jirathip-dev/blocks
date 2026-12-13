@@ -1252,11 +1252,13 @@ export type PlanRun = {
     kinds: string[];
     name: string;
     probes: boolean;
+    scheme?: PlanScheme | null;
     screen: string;
     scripts: string[];
     size: string;
     steps: Step[];
 };
+export type PlanScheme = "light" | "dark";
 export type PlanTheme = {
     css: string;
     json: string;

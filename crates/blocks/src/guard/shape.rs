@@ -269,13 +269,24 @@ impl Default for PlanClock {
     }
 }
 
-/// One screen drawn at one size with the app's CSS, scripts and kinds at the run's fixed `clock`; the probes run when `probes` is set.
+/// The color scheme a harness run is drawn in: light or dark.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "lowercase")]
+pub enum PlanScheme {
+    Light,
+    Dark,
+}
+
+/// One screen drawn at one size with the app's CSS, scripts and kinds at the run's fixed `clock` and optional color `scheme`; the probes run when `probes` is set.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema), schemars(rename = "PlanRun"))]
 pub struct Run {
     pub name: String,
     pub screen: String,
     pub size: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scheme: Option<PlanScheme>,
     pub css: Vec<String>,
     pub scripts: Vec<String>,
     pub kinds: Vec<String>,

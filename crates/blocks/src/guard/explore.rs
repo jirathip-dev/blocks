@@ -24,7 +24,9 @@ pub struct Walk {
     pub seen: Vec<Seen>,
 }
 
-fn pool() -> [String; 6] {
+/// Default text inputs `walk` types into form fields, including unbroken Thai text, Baht amounts and Buddhist-Era dates.
+#[must_use]
+pub fn pool() -> [String; 10] {
     [
         String::new(),
         "a".into(),
@@ -32,6 +34,10 @@ fn pool() -> [String; 6] {
         "ada@".into(),
         "ada@example.com".into(),
         "Ada Лавлейс 愛達 لافليس".into(),
+        super::stress::THAI_ORG.into(),
+        super::stress::THAI_INVOICE.into(),
+        super::stress::THAI_BAHT.into(),
+        super::stress::THAI_BE_DATE.into(),
     ]
 }
 

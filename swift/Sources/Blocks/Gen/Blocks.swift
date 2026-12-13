@@ -3413,22 +3413,32 @@ public struct PlanRun: Codable, Equatable, Sendable {
     public var kinds: [String]
     public var name: String
     public var probes: Bool
+    public var scheme: PlanScheme?
     public var screen: String
     public var scripts: [String]
     public var size: String
     public var steps: [Step]
 
-    public init(clock: PlanClock? = nil, css: [String], kinds: [String], name: String, probes: Bool, screen: String, scripts: [String], size: String, steps: [Step]) {
+    public init(clock: PlanClock? = nil, css: [String], kinds: [String], name: String, probes: Bool, scheme: PlanScheme? = nil, screen: String, scripts: [String], size: String, steps: [Step]) {
         self.clock = clock
         self.css = css
         self.kinds = kinds
         self.name = name
         self.probes = probes
+        self.scheme = scheme
         self.screen = screen
         self.scripts = scripts
         self.size = size
         self.steps = steps
     }
+}
+
+public struct PlanScheme: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let light = Self(rawValue: "light")
+    public static let dark = Self(rawValue: "dark")
+    public static let all: [Self] = [.light, .dark]
 }
 
 public struct PlanTheme: Codable, Equatable, Sendable {

@@ -15,6 +15,7 @@ mod scaffold;
 mod scaffold_templates;
 mod skill;
 mod skill_eval;
+mod stress;
 mod sum;
 mod theme;
 
@@ -28,7 +29,7 @@ use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--stress [--shot [<fixture>…] | --shots <dir>]] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default, PartialEq, Eq)]
 pub(crate) enum Format {
@@ -43,6 +44,8 @@ struct Flags {
     base: Option<String>,
     all: bool,
     render: bool,
+    stress: bool,
+    stress_shot: bool,
     states: bool,
     css: Vec<String>,
     explore: bool,
@@ -64,7 +67,7 @@ struct Flags {
     help: bool,
 }
 
-/// `blocks check` lints, draws with `--render`, verifies a live mounted shell in `WebKit` with `--app <url>`, and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks scaffold` lists or emits guard-verified starter screens; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules, scaffolds and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
+/// `blocks check` lints, draws with `--render`, runs Thai/mobile/dark-mode/cardinality stress with `--stress`, verifies a live mounted shell in `WebKit` with `--app <url>`, and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks scaffold` lists or emits guard-verified starter screens; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules, scaffolds and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
 pub fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match run(&args) {
@@ -79,17 +82,17 @@ pub fn main() -> ExitCode {
     }
 }
 
-fn value(it: &mut std::slice::Iter<String>, flag: &str) -> Result<String, String> {
+fn value<'a>(it: &mut impl Iterator<Item = &'a String>, flag: &str) -> Result<String, String> {
     it.next().cloned().ok_or_else(|| format!("{flag} needs a value"))
 }
 
-fn number(it: &mut std::slice::Iter<String>, flag: &str) -> Result<u64, String> {
+fn number<'a>(it: &mut impl Iterator<Item = &'a String>, flag: &str) -> Result<u64, String> {
     let v = value(it, flag)?;
     v.parse().map_err(|_| format!("{flag} {v}: not a whole number"))
 }
 
 fn flags(args: &[String]) -> Result<Flags, String> {
-    let mut it = args.iter();
+    let mut it = args.iter().peekable();
     let mut f = Flags::default();
     while let Some(a) = it.next() {
         match a.as_str() {
@@ -97,13 +100,19 @@ fn flags(args: &[String]) -> Result<Flags, String> {
             "--base" => f.base = Some(value(&mut it, a)?),
             "--all" => f.all = true,
             "--render" => f.render = true,
+            "--stress" => f.stress = true,
             "--states" => f.states = true,
             "--css" => f.css.push(value(&mut it, a)?),
             "--explore" => f.explore = true,
             "--seed" => f.seed = number(&mut it, a)?,
             "--minutes" => f.minutes = Some(number(&mut it, a)?),
             "--replay" => f.replay = Some(value(&mut it, a)?),
-            "--shot" => f.shot.push(value(&mut it, a)?),
+            "--shot" => {
+                f.stress_shot = true;
+                if it.peek().is_some_and(|next| !next.starts_with('-')) {
+                    f.shot.push(value(&mut it, a)?);
+                }
+            }
             "--tighten" => f.tighten = true,
             "--out" => f.out = Some(value(&mut it, a)?),
             "--app" => f.app = Some(value(&mut it, a)?),
@@ -125,6 +134,9 @@ fn flags(args: &[String]) -> Result<Flags, String> {
             other if !other.starts_with('-') => f.targets.push(other.to_owned()),
             other => return Err(format!("{other}: unknown flag; {USAGE}")),
         }
+    }
+    if f.stress_shot && f.shot.is_empty() && !f.stress {
+        return Err("--shot needs a value".into());
     }
     Ok(f)
 }
@@ -225,7 +237,7 @@ fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
         }
         return Some(check_app(f, url));
     }
-    if f.max_routes.is_some() || !f.skip.is_empty() || f.shots.is_some() || f.no_schema {
+    if f.max_routes.is_some() || !f.skip.is_empty() || f.no_schema || (f.shots.is_some() && !f.stress) {
         return Some(Err(
             "--max-routes, --skip, --shots and --no-schema require --app <url>".into()
         ));
@@ -248,6 +260,17 @@ fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
     None
 }
 
+fn retain_named(screens: &mut BTreeMap<String, files::Fixture>, names: &[String]) -> Result<(), String> {
+    for n in names {
+        if !screens.contains_key(n) {
+            return Err(format!("--shot {n}: no such fixture"));
+        }
+    }
+    let keep: BTreeSet<&str> = names.iter().map(String::as_str).collect();
+    screens.retain(|name, _| keep.contains(name.as_str()));
+    Ok(())
+}
+
 fn check(args: &[String]) -> Result<bool, String> {
     let f = flags(args)?;
     if let Some(res) = check_dispatch(&f) {
@@ -257,13 +280,16 @@ fn check(args: &[String]) -> Result<bool, String> {
     let layout = files::layout(&config)?;
     let worn = theme::load(&config)?;
     let mut scope = Scope {
-        rendered: f.render,
+        rendered: f.render || f.stress,
         states: f.states || config.states,
         ..Scope::default()
     };
     let mut screens = files::screens(&config, &mut scope.skipped)?;
-    if !f.shot.is_empty() {
+    if !f.shot.is_empty() && !f.stress {
         return write(f.out.as_ref(), &draw::shots(&config, &worn, &screens, &f.shot)?).map(|()| true);
+    }
+    if f.stress && !f.shot.is_empty() {
+        retain_named(&mut screens, &f.shot)?;
     }
     if let Some(file) = &f.replay {
         let (name, found) = explore::replay(&config, &worn, &screens, file, f.render)?;
@@ -301,6 +327,15 @@ fn check(args: &[String]) -> Result<bool, String> {
         .collect();
     if f.render {
         found.extend(draw::render(&config, &worn, &screens)?);
+    }
+    if f.stress {
+        found.extend(stress::run(
+            &config,
+            &worn,
+            &screens,
+            f.shots.as_deref(),
+            f.stress_shot,
+        )?);
     }
     if f.explore {
         let how = (f.seed, f.minutes, f.render);
