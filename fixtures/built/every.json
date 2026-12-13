@@ -4690,6 +4690,11 @@
       "type": "text"
     },
     {
+      "id": "code",
+      "markdown": "Run:\n```sh\njust gen\n```",
+      "type": "text"
+    },
+    {
       "fallback": {
         "title": "images"
       },

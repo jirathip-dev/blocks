@@ -12396,6 +12396,16 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/text-code.json",
+    "screen": {
+      "id": "code",
+      "markdown": "Run:\n```sh\njust gen\n```",
+      "type": "text"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/text-parts.json",
     "screen": {
       "id": "parts",
@@ -13294,8 +13304,16 @@
       },
       {
         "at": [
+          "/blocks/66",
+          "/blocks/82"
+        ],
+        "fault": "twice",
+        "id": "code"
+      },
+      {
+        "at": [
           "/blocks/7/blocks/2",
-          "/blocks/92"
+          "/blocks/93"
         ],
         "fault": "twice",
         "id": "say"
@@ -13304,7 +13322,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/92"
+          "/blocks/93"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -13312,7 +13330,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/104"
+          "/blocks/105"
         ],
         "fault": "twice",
         "id": "bar"
@@ -13320,7 +13338,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/106"
+          "/blocks/107"
         ],
         "fault": "twice",
         "id": "side"
@@ -13328,7 +13346,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/113"
+          "/blocks/114"
         ],
         "fault": "twice",
         "id": "lines"
@@ -13336,7 +13354,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/130"
+          "/blocks/131"
         ],
         "fault": "twice",
         "id": "chat"
@@ -13344,7 +13362,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/153"
+          "/blocks/154"
         ],
         "fault": "twice",
         "id": "bare"
@@ -18068,6 +18086,11 @@
               ]
             }
           ],
+          "type": "text"
+        },
+        {
+          "id": "code",
+          "markdown": "Run:\n```sh\njust gen\n```",
           "type": "text"
         },
         {

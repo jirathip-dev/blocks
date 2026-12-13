@@ -1,0 +1,5 @@
+{
+  "type": "text",
+  "id": "code",
+  "markdown": "Run:\n```sh\njust gen\n```"
+}

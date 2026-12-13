@@ -6,6 +6,7 @@ import { apply } from "../core/apply.ts";
 import { type Blk, blks, isBlk } from "../core/tree.ts";
 import { linkable } from "../render/act.ts";
 import { type Ctx, obj, type Post, posted, type Store } from "../render/ctx.ts";
+import { wireCopy } from "../render/text.ts";
 import { type Drawn, stream } from "../stream.ts";
 import { plain, type Theme } from "../theme.ts";
 import { type AppBlocks, host } from "./host.ts";
@@ -119,7 +120,9 @@ function fields(root: HTMLElement, th: 0 | 1) {
 function wire(root: HTMLElement, model: Block) {
   for (const b of root.querySelectorAll<HTMLElement>(".pvo")) if (b.nextElementSibling instanceof HTMLElement) peek(b, b.nextElementSibling);
   rows(root);
-  fields(root, obj(obj(model)["locale"])["lang"] === "th" ? 1 : 0);
+  const th = obj(obj(model)["locale"])["lang"] === "th";
+  fields(root, th ? 1 : 0);
+  wireCopy(root, th);
 }
 
 /// Takes over a page `site` wrote without redrawing it: its forms post in place and the stream patches it; false: it stays static.

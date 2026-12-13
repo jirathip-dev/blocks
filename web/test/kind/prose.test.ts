@@ -22,7 +22,7 @@ test("apply grows a prose block by every fixtures/append case, or is undefined w
 function boot(screen) {
   const B = window.B;
   const root = document.getElementById("root");
-  const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} }, held: new Map() };
+  const ctx = { screen: "s", locale: screen.locale, act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} }, held: new Map() };
   window.model = screen;
   window.draw = (b) => B.render(b, ctx);
   const p = B.patcher({ root, draw: window.draw, grow: B.grow, model: () => window.model });
@@ -136,11 +136,100 @@ test("a code part with fold 3 shows 3 of its 5 lines and one control that opens 
     root.replaceChildren(window.B.render(screen, ctx));
     return { shut, opened, repainted: look() };
   }, thread([{ type: "prose", id: "p", parts: [code(five)] }]));
-  deepStrictEqual(got.shut, { text: "1\n2\n3\nShow all 5 lines", controls: ["Show all 5 lines"] });
-  deepStrictEqual(got.opened, { text: five, controls: [] });
+  deepStrictEqual(got.shut, { text: "sh\ncopy\n1\n2\n3\nShow all 5 lines", controls: ["Show all 5 lines"] });
+  deepStrictEqual(got.opened, { text: `sh\ncopy\n${five}`, controls: [] });
   deepStrictEqual(got.repainted, got.opened);
   const short = await grown(thread([{ type: "prose", id: "p", parts: [code("1\n2\n3")] }]), []);
   ok(!short.html.includes("summary") && short.html.includes("1\n2\n3"), short.html);
   const streamed = await grown(thread([{ type: "prose", id: "p", parts: [code("1\n2\n3")], streaming: true }]), [[{ op: "append", id: "p", text: "\n4" }]]);
   ok(streamed.same && streamed.html.includes("Show all 4 lines"), streamed.html);
+});
+
+async function runProseCopy(screen) {
+  const copied = [], timers = new Map();
+  let seq = 1;
+  const origSet = window.setTimeout, origClear = window.clearTimeout;
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (t) => void copied.push(t) } });
+  window.setTimeout = (fn, ms) => (timers.set(seq, { fn, ms }), seq++);
+  window.clearTimeout = (id) => void timers.delete(id);
+  try {
+    window.boot(screen);
+    window.ops([{ op: "append", id: "p", text: "\n}" }]);
+    const boxes = [...document.querySelectorAll('[data-id="p"] .pcode')];
+    const lr = boxes[0].querySelector(".pcode-l").getBoundingClientRect();
+    const br = boxes[0].querySelector(".cpy").getBoundingClientRect();
+    const labels = () => boxes.map((b) => b.querySelector(".cpy").textContent);
+    const before = labels();
+    boxes[0].querySelector(".cpy").click();
+    await Promise.resolve();
+    const afterFirst = labels(), firstMs = Array.from(timers.values(), (t) => t.ms);
+    boxes[0].querySelector(".cpy").click();
+    await Promise.resolve();
+    const pendingAfterDouble = timers.size;
+    boxes[1].querySelector(".cpy").click();
+    boxes[2].querySelector(".cpy").click();
+    await Promise.resolve();
+    const foldStillShut = !boxes[1].querySelector("details").open, afterAll = labels();
+    for (const t of timers.values()) t.fn();
+    return {
+      beside: br.left >= lr.right && Math.abs(br.top - lr.top) < br.height,
+      langs: boxes.map((b) => b.querySelector(".pcode-l")?.textContent ?? null),
+      before, afterFirst, firstMs, pendingAfterDouble, foldStillShut, afterAll, restored: labels(), copied,
+    };
+  } finally {
+    window.setTimeout = origSet;
+    window.clearTimeout = origClear;
+  }
+}
+
+test("each prose code part draws Copy beside its language, copies its full text even while folded or after streaming, and resets after 1.5s", async () => {
+  const screen = thread([
+    {
+      type: "prose",
+      id: "p",
+      streaming: true,
+      parts: [
+        { part: "code", lang: "rust", text: "fn main() {}" },
+        { part: "code", lang: "sh", text: "1\n2\n3\n4\n5", fold: 3 },
+        { part: "code", text: "fn a() {" },
+      ],
+    },
+  ]);
+  const r = await page.evaluate(runProseCopy, screen);
+  deepStrictEqual(r, {
+    beside: true,
+    langs: ["rust", "sh", null],
+    before: ["Copy", "Copy", "Copy"],
+    afterFirst: ["Copied", "Copy", "Copy"],
+    firstMs: [1500],
+    pendingAfterDouble: 1,
+    foldStillShut: true,
+    afterAll: ["Copied", "Copied", "Copied"],
+    restored: ["Copy", "Copy", "Copy"],
+    copied: ["fn main() {}", "fn main() {}", "1\n2\n3\n4\n5", "fn a() {\n}"],
+  });
+});
+
+async function runFoldZeroAndThai([foldScreen, thScreen]) {
+  const copied = [];
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (t) => void copied.push(t) } });
+  window.boot(foldScreen);
+  for (const btn of document.querySelectorAll('[data-id="p"] .cpy')) btn.click();
+  await Promise.resolve();
+  window.boot(thScreen);
+  window.ops([{ op: "append", id: "p", parts: [{ part: "code", text: "ok" }] }]);
+  const thBtn = document.querySelector('[data-id="p"] .cpy');
+  const beforeTh = thBtn?.textContent ?? null;
+  thBtn?.click();
+  await Promise.resolve();
+  return { copied, beforeTh, afterTh: thBtn?.textContent ?? null };
+}
+
+test("fold 0 copies without a leading newline, fold 1 keeps a real leading newline, and streaming grow keeps Thai labels", async () => {
+  const foldScreen = thread([
+    { type: "prose", id: "p", parts: [{ part: "code", text: "a\nb", fold: 0 }, { part: "code", text: "\nb", fold: 1 }] },
+  ]);
+  const thScreen = { ...thread([{ type: "prose", id: "p", streaming: true, parts: [{ part: "para", spans: [{ text: "เริ่ม" }] }] }]), locale: { lang: "th" } };
+  const r = await page.evaluate(runFoldZeroAndThai, [foldScreen, thScreen]);
+  deepStrictEqual(r, { copied: ["a\nb", "\nb", "ok"], beforeTh: "คัดลอก", afterTh: "คัดลอกแล้ว" });
 });

@@ -71,12 +71,12 @@ internal struct ProseBlock: View {
             let lines = code.text.split(separator: "\n", omittingEmptySubsequences: false)
             if let fold = code.fold.map(Int.init), lines.count > fold, !folds.open.contains(key) {
                 VStack(alignment: .leading, spacing: Scale.pad) {
-                    self.code(lines.prefix(fold).joined(separator: "\n"), lang: code.lang, caret: nil)
+                    ProseCode(shown: lines.prefix(fold).joined(separator: "\n"), copy: code.text, lang: code.lang, caret: nil)
                     Button("Show all \(lines.count) lines") { folds.flip(key) }.ui(Token.fs, .regular, look)
                         .foregroundStyle(palette.foreground).frame(minHeight: 44)
                 }
             } else {
-                self.code(code.text, lang: code.lang, caret: caret)
+                ProseCode(shown: code.text, copy: code.text, lang: code.lang, caret: caret)
             }
         case .rule: Rectangle().fill(palette.edge).frame(height: 1)
         case .para(let para): Spans(spans: para.spans, caret: caret).ui(15, .regular, look)
@@ -122,13 +122,57 @@ extension ProseBlock {
         }
         .overlay { Rectangle().stroke(look.palette.edge, lineWidth: 1) }
     }
+}
 
-    private func code(_ text: String, lang: String?, caret: Color?) -> some View {
-        Text(Spans.caret(AttributedString(text), caret)).font(.system(size: 13, design: .monospaced))
-            .frame(maxWidth: .infinity, alignment: .leading).padding(12).background(look.palette.background)
-            .overlay(alignment: .topTrailing) {
-                Text(lang ?? "").ui(11, .regular, look).foregroundStyle(look.palette.mute).padding(6)
+internal struct ProseCode: View {
+    @Environment(\.look) private var look
+    @State private var copied = false
+    @State private var reset: Task<Void, Never>?
+    internal let shown: String
+    internal let copy: String
+    internal let lang: String?
+    internal let caret: Color?
+
+    internal var body: some View {
+        let label = lang.flatMap { $0.isEmpty ? nil : $0 }
+        let corner = look.radius(Token.s2)
+        VStack(alignment: .leading, spacing: 0) {
+            if label != nil || Clipboard.can {
+                HStack(spacing: Scale.gap) {
+                    Spacer(minLength: 0)
+                    if let label {
+                        Text(label).ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute)
+                    }
+                    if Clipboard.can {
+                        Button {
+                            Clipboard.copy(copy)
+                            copied = true
+                            reset?.cancel()
+                            reset = Task {
+                                try? await Task.sleep(for: .seconds(Scale.copied))
+                                if !Task.isCancelled { copied = false }
+                            }
+                        } label: {
+                            LookText(.button, fieldWord(copied ? "copied" : "copy"), Scale.count)
+                                .frame(minWidth: 44, minHeight: 44)
+                                .plainButton(radius: corner)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(look.palette.mute)
+                        .accessibilityLabel(fieldWord(copied ? "copied" : "copy"))
+                    }
+                }
+                .padding(.horizontal, Token.s2)
+                Rectangle().fill(look.palette.edge).frame(height: 1)
             }
+            Text(Spans.caret(AttributedString(shown), caret)).font(.system(size: Token.fs, design: .monospaced))
+                .frame(maxWidth: .infinity, alignment: .leading).padding(Token.s2)
+        }
+        .background(look.palette.card)
+        .overlay { RoundedRectangle(cornerRadius: corner).stroke(look.palette.edge, lineWidth: 1) }
+        .clipShape(RoundedRectangle(cornerRadius: corner))
+        .onDisappear { reset?.cancel() }
     }
 }
 

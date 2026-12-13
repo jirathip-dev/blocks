@@ -60,10 +60,10 @@ fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_
                 .and_then(|n| usize::try_from(n).ok())
                 .filter(|n| lines > *n && !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
             let Some(n) = shut else {
-                return code(lang.as_deref(), text, at.0, ui, look, end);
+                return code((lang.as_deref(), text, text), at, ui, cx, end);
             };
             let head: Vec<&str> = text.split('\n').take(n).collect();
-            code(lang.as_deref(), &head.join("\n"), at.0, ui, look, false);
+            code((lang.as_deref(), &head.join("\n"), text), at, ui, cx, false);
             let more = Button::new(bidi::text(ui, format!("Show all {lines} lines")));
             if act::press(ui, cx, None, more) {
                 ui.data_mut(|d| d.insert_temp(at.1, true));
@@ -193,7 +193,16 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], style: &TextStyle, end: bool) {
     }
 }
 
-fn code(lang: Option<&str>, text: &str, at: usize, ui: &mut Ui, look: &Look, end: bool) {
+const COPIED: f64 = 1.5;
+
+fn code((lang, shown, full): (Option<&str>, &str, &str), (at, key): (usize, Id), ui: &mut Ui, cx: &Cx<'_>, end: bool) {
+    let look = cx.look;
+    let id = key.with("copied");
+    let now = ui.input(|i| i.time);
+    let since = ui.data(|d| d.get_temp::<f64>(id)).map(|t| now - t).filter(|s| (0.0..COPIED).contains(s));
+    if let Some(s) = since {
+        ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED - s));
+    }
     let frame = Frame::group(ui.style())
         .fill(look.card(ui))
         .stroke((1.0, look.line(ui)))
@@ -206,18 +215,21 @@ fn code(lang: Option<&str>, text: &str, at: usize, ui: &mut Ui, look: &Look, end
                 bidi::label(ui, RichText::new(l).small().monospace().color(look.mute(ui)));
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                let label = cx.locale().word(if since.is_some() { "copied" } else { "copy" });
                 if ui
-                    .add(Button::new(bidi::text(ui, RichText::new("Copy").small().color(look.mute(ui)))).frame(false))
+                    .add(Button::new(bidi::text(ui, RichText::new(label).small().color(look.mute(ui)))).frame(false))
                     .clicked()
                 {
-                    ui.ctx().copy_text(text.to_owned());
+                    ui.ctx().copy_text(full.to_owned());
+                    ui.data_mut(|d| d.insert_temp(id, now));
+                    ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED));
                 }
             });
         });
         ui.separator();
         ScrollArea::horizontal().id_salt(("code", at)).show(ui, |ui| {
             ui.horizontal(|ui| {
-                bidi::label(ui, RichText::new(text).monospace().color(ink(ui, look)));
+                bidi::label(ui, RichText::new(shown).monospace().color(ink(ui, look)));
                 if end {
                     caret(ui, look);
                 }

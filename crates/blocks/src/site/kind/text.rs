@@ -9,6 +9,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     let source = shown(b.get("markdown"));
     w.open_block("div", "txt", b, &[("data-md", &source)]);
-    w.raw(&md(&source));
+    let html = md(&source, w.locale.word("copy"));
+    w.raw(&html);
     w.close("div");
 }

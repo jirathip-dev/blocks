@@ -35,3 +35,57 @@ test("a text block draws in its tone's colour, the one the other kinds use, and 
   deepStrictEqual(drawn, want);
   deepStrictEqual(plain, around);
 });
+
+test("a markdown text block draws Copy beside each code fence's language, copies its text, and resets after 1.5s", async () => {
+  const r = await web.page.evaluate(async () => {
+    const B = window.B;
+    const copied = [];
+    const timers = [];
+    const origSet = window.setTimeout;
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (t) => void copied.push(t) } });
+    window.setTimeout = (fn, ms) => (timers.push({ fn, ms }), timers.length);
+    try {
+      const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} } };
+      const root = document.getElementById("root");
+      const md = "Run:\n```sh\njust gen\necho ok\n```\nPlain:\n```\nno-lang\n```";
+      root.replaceChildren(B.render({ type: "screen", id: "s", blocks: [{ type: "text", id: "t", markdown: md }] }, ctx));
+      const boxes = [...root.querySelectorAll(".pcode")];
+      const langRect = boxes[0].querySelector(".pcode-l").getBoundingClientRect();
+      const btnRect = boxes[0].querySelector(".cpy").getBoundingClientRect();
+      const beside = btnRect.left >= langRect.right && Math.abs(btnRect.top - langRect.top) < btnRect.height;
+      const labels = () => boxes.map((b) => b.querySelector(".cpy").textContent);
+      const before = labels();
+      boxes[0].querySelector(".cpy").click();
+      await Promise.resolve();
+      const mid = labels();
+      boxes[1].querySelector(".cpy").click();
+      await Promise.resolve();
+      const both = labels();
+      const waits = timers.map((t) => t.ms);
+      for (const t of timers) t.fn();
+      return {
+        beside,
+        langs: boxes.map((b) => b.querySelector(".pcode-l")?.textContent ?? null),
+        before,
+        mid,
+        both,
+        after: labels(),
+        waits,
+        copied,
+      };
+    } finally {
+      window.setTimeout = origSet;
+    }
+  });
+  deepStrictEqual(r, {
+    beside: true,
+    langs: ["sh", null],
+    before: ["Copy", "Copy"],
+    mid: ["Copied", "Copy"],
+    both: ["Copied", "Copied"],
+    after: ["Copy", "Copy"],
+    waits: [1500, 1500],
+    copied: ["just gen\necho ok", "no-lang"],
+  });
+});
+

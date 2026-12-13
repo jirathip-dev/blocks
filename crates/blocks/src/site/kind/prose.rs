@@ -47,8 +47,20 @@ fn pre(w: &mut W<'_>, lang: &str, text: &str) {
     w.close("pre");
 }
 
+fn code_head(w: &mut W<'_>, lang: Option<&str>) {
+    w.open("div", "pcode-h", &[]);
+    if let Some(l) = lang.filter(|s| !s.is_empty()) {
+        w.el("span", "pcode-l", l);
+    }
+    w.open("button", "cpy", &[("type", "button")]);
+    w.el("span", "as-button-label", w.locale.word("copy"));
+    w.close("button");
+    w.close("div");
+}
+
 fn code(w: &mut W<'_>, p: &Value) {
-    let lang = get(p, "lang").map(|l| format!("lang-{l}")).unwrap_or_default();
+    let raw_lang = get(p, "lang").filter(|s| !s.is_empty());
+    let lang = raw_lang.map(|l| format!("lang-{l}")).unwrap_or_default();
     let text = shown(p.get("text"));
     let lines: Vec<&str> = text.split('\n').collect();
     let fold = p.get("fold").and_then(Value::as_u64).and_then(|n| usize::try_from(n).ok());
@@ -56,10 +68,17 @@ fn code(w: &mut W<'_>, p: &Value) {
         .and_then(|n| lines.split_at_checked(n))
         .filter(|(_, rest)| !rest.is_empty())
     else {
-        return pre(w, &lang, &text);
+        w.open("div", "pcode", &[]);
+        code_head(w, raw_lang);
+        pre(w, &lang, &text);
+        w.close("div");
+        return;
     };
-    w.open("div", "pfolded", &[]);
-    pre(w, &lang, &head.join("\n"));
+    w.open("div", "pcode pfolded", &[]);
+    code_head(w, raw_lang);
+    if !head.is_empty() {
+        pre(w, &lang, &head.join("\n"));
+    }
     w.open("details", "", &[]);
     w.el("summary", "pfold", &format!("Show all {} lines", lines.len()));
     pre(w, &lang, &rest.join("\n"));

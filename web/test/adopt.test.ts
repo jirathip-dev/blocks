@@ -134,3 +134,54 @@ test("adopt wires SSR row.buttons ResizeObserver folding", () => {
     globalThis.ResizeObserver = origRO;
   }
 });
+
+const codeBox = (head, tail, lang) => {
+  const box = mk("div", tail ? "pcode pfolded" : "pcode");
+  const hdr = mk("div", "pcode-h");
+  const btn = mk("button", "cpy", { type: "button" });
+  const lbl = mk("span", "as-button-label");
+  lbl.textContent = "Copy";
+  btn.append(lbl);
+  hdr.append(btn);
+  const pre = (t) => {
+    const p = mk("pre", ""), c = mk("code", `lang-${lang}`);
+    c.textContent = t;
+    p.append(c);
+    return p;
+  };
+  box.append(hdr, pre(head));
+  if (tail) {
+    const det = mk("details", ""), sum = mk("summary", "pfold");
+    sum.textContent = "Show all 4 lines";
+    det.append(sum, pre(tail));
+    box.append(det);
+  }
+  return { box, btn, lbl };
+};
+
+test("adopt wires SSR prose and text code Copy buttons to copy full text and reset after 1.5s", async () => {
+  const copied = [], timers = [];
+  const origSetTimeout = globalThis.setTimeout;
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { clipboard: { writeText: async (t) => void copied.push(t) } } });
+  globalThis.setTimeout = (f, ms) => (timers.push([f, ms]), timers.length);
+  try {
+    data.textContent = JSON.stringify({ type: "screen", blocks: [] });
+    delete data.dataset.stream;
+    const folded = codeBox("a\nb", "c\nd", "rust");
+    const fence = codeBox("just gen", null, "sh");
+    main.replaceChildren(folded.box, fence.box);
+    deepStrictEqual(adopt(), true);
+    let stopped = 0;
+    folded.btn.onclick({ stopPropagation: () => (stopped += 1) });
+    fence.btn.onclick({ stopPropagation: () => (stopped += 1) });
+    await tick();
+    deepStrictEqual([stopped, copied, folded.lbl.textContent, fence.lbl.textContent], [2, ["a\nb\nc\nd", "just gen"], "Copied", "Copied"]);
+    deepStrictEqual(timers.map(([, ms]) => ms), [1500, 1500]);
+    for (const [fn] of timers) fn();
+    deepStrictEqual([folded.lbl.textContent, fence.lbl.textContent], ["Copy", "Copy"]);
+  } finally {
+    globalThis.setTimeout = origSetTimeout;
+  }
+});
+
+

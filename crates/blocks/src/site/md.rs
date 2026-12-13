@@ -1,24 +1,45 @@
 use super::write::esc;
 
-pub(super) fn md(s: &str) -> String {
+fn split_fence(part: &str) -> (&str, &str) {
+    let (lang, rest) = match part.split_once('\n') {
+        Some((head, tail))
+            if !head.is_empty()
+                && head
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'+' | b'-')) =>
+        {
+            (head, tail)
+        }
+        _ => ("", part.strip_prefix('\n').unwrap_or(part)),
+    };
+    (lang, rest.strip_suffix('\n').unwrap_or(rest))
+}
+
+pub(super) fn md(s: &str, copy: &str) -> String {
     s.split("```")
         .enumerate()
         .map(|(i, part)| {
-            let lang = part.trim_start_matches(|c: char| c.is_ascii_lowercase());
-            let part = if i == 0 {
-                part
-            } else {
-                lang.strip_prefix('\n').unwrap_or(lang)
-            };
             if i % 2 == 1 {
-                let body = part.strip_suffix('\n').unwrap_or(part);
+                let (lang, body) = split_fence(part);
+                let tag = if lang.is_empty() {
+                    String::new()
+                } else {
+                    format!("<span class=\"pcode-l\">{}</span>", esc(lang))
+                };
+                let cls = if lang.is_empty() {
+                    String::new()
+                } else {
+                    format!(" class=\"lang-{}\"", esc(lang))
+                };
                 return format!(
-                    "<div class=cb><pre>{}</pre><button type=button class=cpy><span>copy</span></button></div>",
+                    "<div class=\"pcode\"><div class=\"pcode-h\">{tag}<button class=\"cpy\" type=\"button\"><span class=\"as-button-label\">{}</span></button></div><pre><code{cls}>{}</code></pre></div>",
+                    esc(copy),
                     esc(body)
                 );
             }
+            let plain = if i > 0 { part.strip_prefix('\n').unwrap_or(part) } else { part };
             let t = links(pairs(
-                pairs(pairs(esc(part), "`", '`', "code"), "**", '*', "b"),
+                pairs(pairs(esc(plain), "`", '`', "code"), "**", '*', "b"),
                 "~~",
                 '~',
                 "s",

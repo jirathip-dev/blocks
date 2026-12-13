@@ -39,4 +39,10 @@ export declare const avatars: (f: Figure, key: string, th: boolean, cls?: string
 export declare const figure: (f: Figure, cls: string) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
-export declare function md(s: unknown, refs: boolean): ReactNode[];
+export declare function CodeCopy({ text, th }: {
+    text: string;
+    th: boolean;
+}): import("react").ReactElement<{
+    className: string | undefined;
+}, string | import("react").JSXElementConstructor<any>>;
+export declare function md(s: unknown, refs: boolean, th?: boolean): ReactNode[];

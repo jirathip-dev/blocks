@@ -106,7 +106,10 @@
     "plot": [
       "surface"
     ],
-    "prose": [],
+    "prose": [
+      "button",
+      "button-label"
+    ],
     "row": [
       "button",
       "button-label",
@@ -159,7 +162,10 @@
       "surface"
     ],
     "terminal": [],
-    "text": [],
+    "text": [
+      "button",
+      "button-label"
+    ],
     "timeline": [
       "button"
     ],

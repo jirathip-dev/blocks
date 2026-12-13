@@ -2,7 +2,7 @@ export type * from "../gen/types.ts";
 export * from "../gen/hooks.ts";
 export * from "../gen/schemes.ts";
 export { actionOf, evaluate, find, lit, start, view, type State, type View } from "./eval.ts";
-export { figured, hitRuns, toneGlyph, value } from "./text.ts";
+export { figured, hitRuns, splitFence, toneGlyph, value } from "./text.ts";
 export { columns, expect, named, navDrawer, role, sideColumn, tree } from "./tree.ts";
 export { gate, type Miss } from "./gate.ts";
 export { choose, css, gated, tiles, type Look, type Pair, type Scale } from "./look.ts";

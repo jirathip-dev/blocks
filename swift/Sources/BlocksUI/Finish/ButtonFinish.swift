@@ -27,3 +27,9 @@ internal struct CardButton: View {
             .accessibilityLabel(title)
     }
 }
+
+extension View {
+    internal func plainButton(radius: CGFloat) -> some View {
+        finished(.ground(.button, radius: radius)) { $0 }
+    }
+}

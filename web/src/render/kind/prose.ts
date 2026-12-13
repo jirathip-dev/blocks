@@ -2,7 +2,8 @@ import type { Append } from "../../core/kind/prose.ts";
 import type { CellAlign, Part, Span, Text as TextBlock } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
-import { el, h } from "../dom.ts";
+import { btn, el, h } from "../dom.ts";
+import { copyWord, wireCopy } from "../text.ts";
 
 const MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"], ["s", "strike"]] as const;
 const HEADS = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
@@ -42,13 +43,20 @@ function table(p: Table): HTMLElement {
   return h("div", "ptable", h("table", "", h("thead", "", row("th", p.head)), h("tbody", "", ...p.rows.map((r) => row("td", r)))));
 }
 
-const pre = (p: Code, text: string) => h("pre", "", h("code", p.lang != null ? `lang-${p.lang}` : "", text));
+const pre = (p: Code, text: string) => h("pre", "", h("code", p.lang ? `lang-${p.lang}` : "", text));
 
-function code(p: Code, key: string, c?: Ctx): HTMLElement {
+const thai = new WeakSet<HTMLElement>();
+
+function code(p: Code, key: string, c?: Ctx, th = c?.locale?.lang === "th"): HTMLElement {
+  const head = h("div", "pcode-h", ...(p.lang ? [h("span", "pcode-l", p.lang)] : []), btn(copyWord("copy", th), "cpy"));
   const lines = p.text.split("\n");
   const n = p.fold ?? lines.length;
-  const e = lines.length > n ? h("div", "pfolded", pre(p, lines.slice(0, n).join("\n")), rest(p, lines.slice(n), lines.length, key, c)) : pre(p, p.text);
+  const e =
+    lines.length > n
+      ? h("div", "pcode pfolded", head, ...(n > 0 ? [pre(p, lines.slice(0, n).join("\n"))] : []), rest(p, lines.slice(n), lines.length, key, c))
+      : h("div", "pcode", head, pre(p, p.text));
   if (p.fold != null) e.dataset["fold"] = "";
+  wireCopy(e, th);
   return e;
 }
 
@@ -59,7 +67,7 @@ function rest(p: Code, tail: string[], all: number, key: string, c?: Ctx): HTMLE
   return more;
 }
 
-function part(p: Part, key = "", c?: Ctx): HTMLElement {
+function part(p: Part, key = "", c?: Ctx, th = c?.locale?.lang === "th"): HTMLElement {
   switch (p.part) {
     case "heading":
       return h(HEADS[Math.min(6, Math.max(1, p.level)) - 1] ?? "h2", "", ...spans(p.spans));
@@ -70,7 +78,7 @@ function part(p: Part, key = "", c?: Ctx): HTMLElement {
     case "list":
       return list(p);
     case "code":
-      return code(p, key, c);
+      return code(p, key, c, th);
     case "rule":
       return el("hr");
     case "table":
@@ -80,6 +88,7 @@ function part(p: Part, key = "", c?: Ctx): HTMLElement {
 
 export function prose(b: TextBlock, c: Ctx): HTMLElement {
   const e = h("div", "prose", ...(b.parts ?? []).map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c)));
+  if (c.locale?.lang === "th") thai.add(e);
   if (b.streaming) e.setAttribute("aria-busy", "true");
   return e;
 }
@@ -87,13 +96,14 @@ export function prose(b: TextBlock, c: Ctx): HTMLElement {
 const last = (n: Node | null): Text | null => (n instanceof Text ? n : n?.lastChild ? last(n.lastChild) : null);
 
 /// Grows a drawn prose `el` by an `append` in place: the parts before `keep` and every text node but the last stay; false when it cannot.
-export function grow(el: HTMLElement, op: Append): boolean {
+export function grow(el: HTMLElement, op: Append, c?: Ctx): boolean {
   if (el.querySelector("[data-fold]") || op.parts?.some((p) => p.part === "code" && p.fold != null)) return false;
   if (op.keep != null) {
     if (op.keep > el.children.length) return false;
     while (el.children.length > op.keep) el.lastElementChild?.remove();
   }
-  el.append(...(op.parts ?? []).map((p) => part(p)));
+  const th = c?.locale?.lang === "th" || thai.has(el) || (el.closest("[lang]")?.getAttribute("lang")?.startsWith("th") ?? false);
+  el.append(...(op.parts ?? []).map((p) => part(p, "", c, th)));
   const t = op.text ? last(el.lastElementChild) : null;
   if (t) t.data += op.text;
   return !op.text || t !== null;

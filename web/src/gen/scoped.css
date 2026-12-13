@@ -1253,14 +1253,13 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .prose{line-height:1.5}
 .prose blockquote{margin:var(--s2) 0;padding-left:var(--s3);border-left:2px solid var(--edge);color:var(--mute)}
 .prose hr{border:0;border-top:1px solid var(--edge)}
-.prose[aria-busy=true]>:is(p,h1,h2,h3,h4,h5,h6,blockquote):last-child::after,.prose[aria-busy=true]>pre:last-child>code::after,.prose[aria-busy=true]>:is(ul,ol):last-child>li:last-child::after,.prose[aria-busy=true]>.ptable:last-child tr:last-child>:last-child::after,.prose[aria-busy=true]:empty::before{content:"";display:inline-block;width:var(--s2);height:var(--fs);margin-left:var(--s1);vertical-align:text-bottom;background:var(--l)}
+.prose[aria-busy=true]>:is(p,h1,h2,h3,h4,h5,h6,blockquote):last-child::after,.prose[aria-busy=true]>.pcode:last-child>pre>code::after,.prose[aria-busy=true]>:is(ul,ol):last-child>li:last-child::after,.prose[aria-busy=true]>.ptable:last-child tr:last-child>:last-child::after,.prose[aria-busy=true]:empty::before{content:"";display:inline-block;width:var(--s2);height:var(--fs);margin-left:var(--s1);vertical-align:text-bottom;background:var(--l)}
 .prose[aria-busy=true]:empty{display:block;min-height:calc(var(--fs) * 1.5)}
 .prose[aria-busy=true]:empty::before{margin-left:0}
-@media (prefers-reduced-motion:no-preference){.prose[aria-busy=true]>:is(p,h1,h2,h3,h4,h5,h6,blockquote):last-child::after,.prose[aria-busy=true]>pre:last-child>code::after,.prose[aria-busy=true]>:is(ul,ol):last-child>li:last-child::after,.prose[aria-busy=true]>.ptable:last-child tr:last-child>:last-child::after,.prose[aria-busy=true]:empty::before{animation:b-caret calc(var(--build) * 5 * var(--motion,1)) steps(1) infinite}}
+@media (prefers-reduced-motion:no-preference){.prose[aria-busy=true]>:is(p,h1,h2,h3,h4,h5,h6,blockquote):last-child::after,.prose[aria-busy=true]>.pcode:last-child>pre>code::after,.prose[aria-busy=true]>:is(ul,ol):last-child>li:last-child::after,.prose[aria-busy=true]>.ptable:last-child tr:last-child>:last-child::after,.prose[aria-busy=true]:empty::before{animation:b-caret calc(var(--build) * 5 * var(--motion,1)) steps(1) infinite}}
 @keyframes b-caret{50%{opacity:0}}
-.pfolded>pre,.pfolded>details>pre{margin:0}
 .pfolded{margin:var(--s3) 0}
-.pfold{display:flex;align-items:center;min-height:var(--hit);color:var(--l);cursor:pointer}
+.pfold{display:flex;align-items:center;min-height:var(--hit);padding:0 var(--s2);color:var(--l);cursor:pointer}
 .pfolded>details[open]>summary{display:none}
 .pfolded>details>pre{padding-top:0}
 .pfolded:has(>details[open])>pre{padding-bottom:0}
@@ -1879,9 +1878,11 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .txo{margin-top:var(--s1);font-size:var(--fs-meta);color:var(--mute)}
 .txt{margin:var(--s1) 0}
 .txt:is(.ok,.done){color:var(--g)}.txt:is(.warn,.needs){color:var(--a)}.txt:is(.bad,.fail){color:var(--r)}.txt.info{color:var(--link)}.txt.working{color:var(--c)}.txt.accent{color:var(--l)}.txt:is(.mute,.idle){color:var(--mute)}
-.cb{position:relative}
-.cb>.cpy{position:absolute;top:0;right:0}
-.cb>pre{padding-right:calc(6ch + var(--s4))}
+.pcode{margin:var(--s2) 0;background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
+.pcode-h{display:flex;align-items:center;justify-content:flex-end;gap:var(--s2);padding:0 var(--s2);border-bottom:1px solid var(--edge)}
+.pcode-l{color:var(--mute);font-size:var(--fs-meta)}
+.pcode .cpy{flex:none;color:var(--mute);font-size:var(--fs-meta)}
+.pcode>pre,.pcode>details>pre{margin:0;background:none;border-radius:0}
 :scope{--tm-wash:16%;--tm-as:calc(var(--hit) * 2 + var(--s3) * 2);--tm-full:100cqw}
 .tm{container-type:inline-size;margin:var(--seam) 0;background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
 .tmh{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);min-height:var(--ctl);padding:var(--s1) var(--s3);border-bottom:1px solid var(--line)}

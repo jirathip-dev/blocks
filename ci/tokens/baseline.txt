@@ -213,15 +213,11 @@ swift/Sources/BlocksUI/Kind/List.swift radius: 16
 swift/Sources/BlocksUI/Kind/Media.swift .ui(13
 swift/Sources/BlocksUI/Kind/Media.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(.leading, 12
-swift/Sources/BlocksUI/Kind/Prose.swift .padding(12
-swift/Sources/BlocksUI/Kind/Prose.swift .padding(6
-swift/Sources/BlocksUI/Kind/Prose.swift .ui(11
 swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
 swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
 swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
 swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
 swift/Sources/BlocksUI/Kind/Prose.swift maxWidth: 720
-swift/Sources/BlocksUI/Kind/Prose.swift size: 13
 swift/Sources/BlocksUI/Kind/Prose.swift spacing: 12
 swift/Sources/BlocksUI/Kind/Prose.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Prose.swift spacing: 8
@@ -542,7 +538,6 @@ web/src/css/kind/table.css min-width 160px
 web/src/css/kind/table.css width 1.2ch
 web/src/css/kind/table.css width 240px
 web/src/css/kind/table.css width 48px
-web/src/css/kind/text.css padding-right 6ch
 web/src/css/kind/timeline.css --bh 28px
 web/src/css/kind/timeline.css --day 100cqw
 web/src/css/kind/timeline.css --day 24px

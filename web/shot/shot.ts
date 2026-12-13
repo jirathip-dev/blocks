@@ -160,7 +160,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
         return (await t.count()) ? t : on(id);
       };
       const live = async (t) => (await t.isVisible()) && (await t.isEnabled());
-      const tap = s.tap?.menu ? void (await menuTap(page, s.tap, report.dropped)) : s.tap && ((await on(s.tap.id).locator("[data-submit]").count()) ? on(s.tap.id).locator("[data-submit]").first() : await hit(s.tap.id, "self::button or self::a or self::summary or @role='button'"));
+      const tap = s.tap?.menu ? void (await menuTap(page, s.tap, report.dropped)) : s.tap && ((await on(s.tap.id).locator("[data-submit], details:not([open]) > summary.pfold").count()) ? on(s.tap.id).locator("[data-submit], details:not([open]) > summary.pfold").first() : await hit(s.tap.id, "self::button or self::a or self::summary or @role='button'"));
       const type = s.type && (await hit(s.type.id, "self::input or self::textarea"));
       if (tap) await ((await live(tap)) ? tap.click() : report.dropped.push(`tap ${s.tap.id}`));
       if (type) await ((await live(type)) && (await type.isEditable().catch(() => false)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));

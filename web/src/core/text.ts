@@ -55,3 +55,12 @@ export function hitRuns(text: string, hits: readonly (readonly number[])[]): { t
   if (at < cps.length) out.push({ text: cps.slice(at).join(""), hit: false });
   return out;
 }
+
+/// Splits a fenced markdown code slice into its optional language tag and code body.
+export function splitFence(part: string): [string, string] {
+  const nl = part.indexOf("\n");
+  const head = nl >= 0 ? part.slice(0, nl) : "";
+  const lang = /^[a-z0-9_+-]+$/i.test(head) ? head : "";
+  const rest = lang ? part.slice(nl + 1) : part.startsWith("\n") ? part.slice(1) : part;
+  return [lang, rest.endsWith("\n") ? rest.slice(0, -1) : rest];
+}

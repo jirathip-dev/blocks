@@ -472,6 +472,13 @@ function hitRuns(text5, hits2) {
   if (at2 < cps.length) out.push({ text: cps.slice(at2).join(""), hit: false });
   return out;
 }
+function splitFence(part) {
+  const nl = part.indexOf("\n");
+  const head = nl >= 0 ? part.slice(0, nl) : "";
+  const lang = /^[a-z0-9_+-]+$/i.test(head) ? head : "";
+  const rest = lang ? part.slice(nl + 1) : part.startsWith("\n") ? part.slice(1) : part;
+  return [lang, rest.endsWith("\n") ? rest.slice(0, -1) : rest];
+}
 
 // src/core/gate.ts
 var RAD = Math.PI / 180;
@@ -14202,6 +14209,7 @@ export {
   sideTabs,
   sidebar,
   sized2 as sized,
+  splitFence,
   start,
   stat,
   status,

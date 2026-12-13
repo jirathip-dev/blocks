@@ -77,5 +77,6 @@ pub(super) fn sample() -> Vec<Block> {
     vec![
         text("note", "**Hello**"),
         Block::Text(Box::new(Text::new().id("parts").parts(parts))),
+        text("code", "Run:\n```sh\njust gen\n```"),
     ]
 }

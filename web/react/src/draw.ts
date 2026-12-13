@@ -1,5 +1,5 @@
-import { createElement, type MouseEvent, type ReactNode, useEffect } from "react";
-import { type Act, actionOf, type Figure, figured, imageUrl, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
+import { createElement, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { type Act, actionOf, type Figure, figured, imageUrl, type Label, linkable, splitFence, type Tap, toneGlyph, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h } from "./h.ts";
@@ -7,6 +7,7 @@ import { peeked } from "./menu.ts";
 import { hue, initial } from "../../src/core/kind/message.ts";
 import { arrival, arriving, said, stack } from "../../src/core/stack.ts";
 import type { Chip, Person } from "../../src/gen/types.ts";
+import { words } from "../../src/gen/words.ts";
 
 /// A kind's view props: its block and the hooks for its root.
 export type V<T> = { b: T; hooks: Attrs };
@@ -126,17 +127,38 @@ function inline(s: string, stages: Stage[]): ReactNode[] {
   return [...got, ...next(s.slice(at))];
 }
 
+/// A code block's Copy button that writes `text` to the clipboard and shows Copied for a moment.
+export function CodeCopy({ text, th }: { text: string; th: boolean }) {
+  const [said, say] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const copy = (e: MouseEvent) => {
+    e.stopPropagation();
+    void navigator.clipboard?.writeText(text).then(() => {
+      say(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => say(false), 1500);
+    });
+  };
+  return h("button", "cpy", { type: "button", onClick: copy }, h("span", "as-button-label", null, words[said ? "copied" : "copy"]?.[th ? 1 : 0] ?? ""));
+}
+
 /// Markdown as the HTML renderer's `md` writes it, drawn as elements: code blocks, `code`, **bold**, links and, with `refs`, thread refs.
-export function md(s: unknown, refs: boolean): ReactNode[] {
+export function md(s: unknown, refs: boolean, th = false): ReactNode[] {
   const link = new RegExp(String.raw`\[([^\]]+)\]\((https?:[^)\s]+)\)|(https?:\/\/[^\s<]*[^\s<.,;:!?)])|\b(${refs ? "t\\d+" : "(?!)"})\b`, "g");
   const stages: Stage[] = [
     [/`([^`]+)`/g, (m, n) => h("code", "", null, ...n(m[1] ?? ""))],
     [/\*\*([^*]+)\*\*/g, (m, n) => h("b", "", null, ...n(m[1] ?? ""))],
+    [/~~([^~]+)~~/g, (m, n) => h("s", "", null, ...n(m[1] ?? ""))],
     [link, (m, n) => (m[4] ? h("a", "", { href: "#", "data-thread": m[4] }, m[4]) : h("a", "", out(m[2] ?? m[3] ?? ""), ...n(m[1] ?? m[3] ?? "")))],
     [/\n/g, () => h("br", "", null)],
   ];
-  const cb = (part: string) => h("div", "cb", null, h("pre", "", null, part.replace(/\n$/, "")), h("button", "cpy", { type: "button" }, h("span", "", null, "copy")));
+  const cb = (part: string) => {
+    const [lang, body] = splitFence(part);
+    const head = h("div", "pcode-h", null, lang ? h("span", "pcode-l", null, lang) : null, createElement(CodeCopy, { text: body, th }));
+    return h("div", "pcode", null, head, h("pre", "", null, h("code", lang ? `lang-${lang}` : "", null, body)));
+  };
   return String(s ?? "")
-    .split(/```(?:[a-z]*)\n?/)
-    .flatMap((part, i) => (i % 2 ? [cb(part)] : inline(part, stages)));
+    .split("```")
+    .flatMap((part, i) => (i % 2 ? [cb(part)] : inline(i > 0 && part.startsWith("\n") ? part.slice(1) : part, stages)));
 }

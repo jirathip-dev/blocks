@@ -9,3 +9,4 @@ export declare function hitRuns(text: string, hits: readonly (readonly number[])
     text: string;
     hit: boolean;
 }[];
+export declare function splitFence(part: string): [string, string];
