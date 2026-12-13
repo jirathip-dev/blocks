@@ -1,5 +1,7 @@
 export const words: Record<string, [en: string, th: string]> = {
   was: ["was", "เดิม"],
+  changed: ["changed", "เปลี่ยนแล้ว"],
+  default: ["default", "ค่าเริ่มต้น"],
   and: [" and ", " และ "],
   more: [" and {n} more", " และอีก {n} คน"],
   unread: ["{n} unread", "ยังไม่อ่าน {n}"],

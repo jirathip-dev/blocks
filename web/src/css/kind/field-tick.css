@@ -8,4 +8,5 @@
 .tk .fn{display:block;font-size:var(--fs-meta);color:var(--mute);text-align:end}
 .tk .fn:empty{display:none}
 .tk .fn.was{color:var(--l)}
+.tk .fn.def{color:var(--fk-a)}
 .tk .fn.err{color:var(--r)}

@@ -110,93 +110,172 @@ pub(super) fn forget(ui: &Ui, key: &str) {
     ui.data_mut(|d| d.remove::<String>(ui.scope_id().with(("hush", key))));
 }
 
-fn note(f: &Field, ui: &Ui, cx: &Cx<'_>) -> Option<RichText> {
+fn bad_note<'a>(f: &'a Field, cx: &'a Cx<'_>) -> Option<&'a str> {
     let name = f.name();
     let edited = cx.held(name).is_some_and(|v| !v.is_null());
-    let (error, was, doc) = each!(f, x => (x.error.as_deref(), x.was.as_deref(), x.doc.as_deref()));
-    let bad = error.or_else(|| cx.say(name).filter(|_| edited));
+    let error = each!(f, x => x.error.as_deref());
+    error.or_else(|| cx.say(name).filter(|_| edited))
+}
+
+fn note(f: &Field, ui: &Ui, cx: &Cx<'_>) -> Option<RichText> {
     let look = cx.look;
-    if let Some(e) = bad {
+    if let Some(e) = bad_note(f, cx) {
         return Some(RichText::new(e).color(look.tone(ui, Some(&blocks::Tone::Bad))));
     }
+    if let Some(t) = f.default_note(cx.held(f.name()), cx.locale()) {
+        return Some(RichText::new(t).color(look.tone(ui, Some(&blocks::Tone::Warn))));
+    }
+    let (was, doc) = each!(f, x => (x.was.as_deref(), x.doc.as_deref()));
     was.map(|w| format!("was {w}"))
         .or_else(|| doc.map(String::from))
         .map(|t| RichText::new(t).color(look.mute(ui)))
 }
 
+fn warn_scope<R>(ui: &mut Ui, amber: Option<egui::Color32>, draw: impl FnOnce(&mut Ui) -> R) -> R {
+    let Some(amber) = amber else {
+        return draw(ui);
+    };
+    ui.scope(|ui| {
+        let s = ui.style_mut();
+        s.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, amber);
+        s.visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.5, amber);
+        s.visuals.widgets.active.bg_stroke = egui::Stroke::new(1.5, amber);
+        s.visuals.selection.stroke = egui::Stroke::new(1.5, amber);
+        s.visuals.override_text_color = Some(amber);
+        draw(ui)
+    })
+    .inner
+}
+
+fn plain_input(
+    f: &Field,
+    mut v: String,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    on: bool,
+    amber: Option<egui::Color32>,
+) -> (Response, Value) {
+    let name = f.name();
+    let hint = match f {
+        Field::Text(t) => t.placeholder.as_deref(),
+        Field::Search(t) => t.placeholder.as_deref(),
+        _ => None,
+    };
+    let (hint, wide) = (bidi::text(ui, hint.unwrap_or_default()), ui.available_width());
+    let search = matches!(f, Field::Search(_));
+    let copy = (matches!(f, Field::Text(_)) && f.locked() && !v.is_empty()).then(|| room(ui, &[["copy", "copied"]]));
+    let shown = v.clone();
+    let r = warn_scope(ui, amber, |ui| {
+        bidi::edit(ui, &mut v, on, |e| {
+            let e = e.hint_text(hint).desired_width(wide);
+            match copy {
+                _ if search => e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 }),
+                Some(pad) => e.margin(trailing(pad)),
+                None => e,
+            }
+        })
+    });
+    if search {
+        magnifier(ui, &r, cx);
+    }
+    if copy.is_some() {
+        trail(ui, r.rect, name, &shown, None);
+    }
+    cx.rec.field(name, r.rect, on);
+    (r, Value::from(v))
+}
+
 fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
     let name = f.name();
     let held = cx.held(name).unwrap_or(&Value::Null);
+    let changed = f.is_changed(cx.held(name));
+    let warn = changed && bad_note(f, cx).is_none();
+    let amber = warn.then(|| cx.look.tone(ui, Some(&blocks::Tone::Warn)));
     let text = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let (r, v) = match f {
-        Field::Toggle(t) => toggle_row(t, held, ui, cx, on, inline),
-        Field::Picker(p) if p.searched() => combo::picker(p, held, ui, cx, on),
-        Field::Picker(p) => picker_input(p, name, &text, ui, on),
-        Field::Text(t) if t.currency.is_some() => combo::money(t, t.currency.as_deref().unwrap_or_default(), held, ui, cx, on),
-        Field::Date(d) if d.range == Some(true) => combo::range(d, &text, ui, cx, on),
-        Field::Secret(s) => return secret(s, ui, cx, on),
-        Field::Slider(s) => slider(s, held, ui, cx, on),
-        Field::Tick(t) => tick(t, held, ui, cx, on),
+        Field::Toggle(t) => toggle_row(t, held, ui, cx, on, inline, (changed, warn)),
+        Field::Picker(p) if p.searched() => warn_scope(ui, amber, |ui| combo::picker(p, held, ui, cx, on)),
+        Field::Picker(p) => picker_input(p, name, &text, ui, cx, on, warn),
+        Field::Text(t) if t.currency.is_some() => {
+            warn_scope(ui, amber, |ui| combo::money(t, t.currency.as_deref().unwrap_or_default(), held, ui, cx, on))
+        }
+        Field::Date(d) if d.range == Some(true) => warn_scope(ui, amber, |ui| combo::range(d, &text, ui, cx, on)),
+        Field::Secret(s) => warn_scope(ui, amber, |ui| secret(s, ui, cx, on)),
+        Field::Slider(s) => slider(s, held, ui, cx, on, warn),
+        Field::Tick(t) => tick(t, held, ui, cx, on, warn),
         Field::Colour(c) => colour(c, &text, ui, cx, on),
         Field::Text(_) | Field::Search(_) | Field::Upload(_) | Field::Scan(_) | Field::Date(_) | Field::Signature(_) | Field::Other(_) => {
-            let mut v = text;
-            let hint = match f {
-                Field::Text(t) => t.placeholder.as_deref(),
-                Field::Search(t) => t.placeholder.as_deref(),
-                _ => None,
-            };
-            let (hint, wide) = (bidi::text(ui, hint.unwrap_or_default()), ui.available_width());
-            let search = matches!(f, Field::Search(_));
-            let copy = (matches!(f, Field::Text(_)) && f.locked() && !v.is_empty()).then(|| room(ui, &[["copy", "copied"]]));
-            let shown = v.clone();
-            let r = bidi::edit(ui, &mut v, on, |e| {
-                let e = e.hint_text(hint).desired_width(wide);
-                match copy {
-                    _ if search => e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 }),
-                    Some(pad) => e.margin(trailing(pad)),
-                    None => e,
-                }
-            });
-            if search {
-                magnifier(ui, &r, cx);
-            }
-            if copy.is_some() {
-                trail(ui, r.rect, name, &shown, None);
-            }
-            cx.rec.field(name, r.rect, on);
-            (r, Value::from(v))
+            plain_input(f, text, ui, cx, on, amber)
         }
     };
-    if r.changed() {
+    if changed {
+        let desc = f
+            .default_note(cx.held(name), cx.locale())
+            .unwrap_or_else(|| cx.locale().word("changed").to_owned());
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_description(desc));
+    }
+    if r.changed() && !matches!(f, Field::Secret(_)) {
         act::pick(cx, name, v.clone());
     }
     (r, v)
 }
 
-
 pub(super) fn search(s: &blocks::SearchField, ui: &mut Ui, cx: &mut Cx<'_>) {
     input(&Field::Search(s.clone()), ui, cx, true, false);
 }
 
-fn toggle_row(t: &blocks::ToggleField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool, inline: bool) -> (Response, Value) {
+fn toggle_control(ui: &mut Ui, cx: &Cx<'_>, as_check: bool, v: &mut bool, on: bool, warn: bool) -> Response {
+    if !as_check {
+        return toggle_switch(ui, cx, v, on, warn);
+    }
+    if !warn {
+        return ui.add_enabled(on, Checkbox::without_text(v));
+    }
+    let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+    ui.scope(|ui| {
+        let s = ui.style_mut();
+        s.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, amber);
+        s.visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.5, amber);
+        s.visuals.widgets.active.bg_stroke = egui::Stroke::new(1.5, amber);
+        s.visuals.widgets.inactive.fg_stroke.color = amber;
+        s.visuals.widgets.hovered.fg_stroke.color = amber;
+        s.visuals.widgets.active.fg_stroke.color = amber;
+        ui.add_enabled(on, Checkbox::without_text(v))
+    })
+    .inner
+}
+
+fn toggle_row(
+    t: &blocks::ToggleField,
+    held: &Value,
+    ui: &mut Ui,
+    cx: &Cx<'_>,
+    on: bool,
+    inline: bool,
+    (changed, warn): (bool, bool),
+) -> (Response, Value) {
     let mut v = held.as_bool().unwrap_or_default();
+    let as_check = t.look == Some(blocks::ToggleLook::Check);
     let text = t.label.as_deref().unwrap_or(&t.name);
     if inline {
         bidi::label(ui, RichText::new(text).color(cx.look.fg(ui)));
+        if changed {
+            super::row::changed_dot(ui, cx);
+        }
         if let Some(l) = &t.badge {
             super::card::pill(l, ui, cx);
         }
-        return (toggle_switch(ui, cx, &mut v, on), Value::Bool(v));
+        return (toggle_control(ui, cx, as_check, &mut v, on, warn), Value::Bool(v));
     }
     let r = ui
         .horizontal(|ui| {
             ui.set_min_width(ui.available_width());
             ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-                let r = toggle_switch(ui, cx, &mut v, on);
+                let r = toggle_control(ui, cx, as_check, &mut v, on, warn);
                 ui.with_layout(Layout::top_down(Align::Min), |ui| {
                     ui.set_width(ui.available_width().max(0.0));
                     ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
-                    label_with_badge(text, t.badge.as_ref(), ui, cx);
+                    label_with_badge(text, t.badge.as_ref(), changed, ui, cx);
                 });
                 r
             })
@@ -206,23 +285,41 @@ fn toggle_row(t: &blocks::ToggleField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, o
     (r, Value::Bool(v))
 }
 
-fn picker_input(p: &blocks::PickerField, name: &str, text: &str, ui: &mut Ui, on: bool) -> (Response, Value) {
+fn picker_input(
+    p: &blocks::PickerField,
+    name: &str,
+    text: &str,
+    ui: &mut Ui,
+    cx: &Cx<'_>,
+    on: bool,
+    warn: bool,
+) -> (Response, Value) {
     let mut v = text.to_owned();
     let cur = text.to_owned();
     let opts = p.options.iter().flatten().filter(|o| o.as_str() != text);
     let opts: Vec<&String> = std::iter::once(&cur).chain(opts).filter(|o| !o.is_empty()).collect();
-    let r = ui.add_enabled_ui(on, |ui| {
-        let c = ComboBox::from_id_salt(name)
-            .selected_text(bidi::text(ui, text))
-            .popup_style(StyleModifier::from(ui.style().as_ref().clone()));
-        c.show_ui(ui, |ui| {
-            for o in opts {
-                let t = bidi::text(ui, o);
-                ui.selectable_value(&mut v, o.clone(), t);
-            }
+    let popup = StyleModifier::from(ui.style().as_ref().clone());
+    let selected = bidi::text(ui, text);
+    let r = ui.scope(|ui| {
+        if warn {
+            let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+            let s = ui.style_mut();
+            s.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, amber);
+            s.visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.5, amber);
+            s.visuals.widgets.active.bg_stroke = egui::Stroke::new(1.5, amber);
+            s.visuals.override_text_color = Some(amber);
+        }
+        ui.add_enabled_ui(on, |ui| {
+            let c = ComboBox::from_id_salt(name).selected_text(selected).popup_style(popup);
+            c.show_ui(ui, |ui| {
+                for o in opts {
+                    let t = bidi::text(ui, o);
+                    ui.selectable_value(&mut v, o.clone(), t);
+                }
+            })
         })
     });
-    let mut r = r.inner.response;
+    let mut r = r.inner.inner.response;
     if p.clear == Some(true) && !text.is_empty() {
         let x = ui.add_enabled(on, Button::new(bidi::text(ui, "✕")).small());
         if x.clicked() {
@@ -268,7 +365,7 @@ fn colour(c: &ColourField, text: &str, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> (R
     (r, Value::from(v))
 }
 
-fn toggle_switch(ui: &mut Ui, cx: &Cx<'_>, on_val: &mut bool, enabled: bool) -> Response {
+fn toggle_switch(ui: &mut Ui, cx: &Cx<'_>, on_val: &mut bool, enabled: bool, warn: bool) -> Response {
     let size = vec2(36.0, 20.0);
     let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
     let (rect, mut r) = ui.allocate_exact_size(size, sense);
@@ -280,9 +377,18 @@ fn toggle_switch(ui: &mut Ui, cx: &Cx<'_>, on_val: &mut bool, enabled: bool) -> 
         r = r.on_hover_cursor(egui::CursorIcon::PointingHand);
     }
     r.widget_info(|| egui::WidgetInfo::selected(egui::Role::Switch, enabled, *on_val, ""));
-    let fill = if *on_val { cx.look.link(ui) } else { cx.look.edge(ui) };
+    let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+    let fill = if *on_val {
+        if warn { amber } else { cx.look.link(ui) }
+    } else {
+        cx.look.edge(ui)
+    };
     let radius = egui::CornerRadius::same(10);
     ui.painter().rect_filled(rect, radius, fill);
+    if warn && !*on_val {
+        ui.painter()
+            .rect_stroke(rect, radius, egui::Stroke::new(1.0, amber), egui::StrokeKind::Inside);
+    }
     let knob_x = if *on_val { rect.right() - 10.0 } else { rect.left() + 10.0 };
     ui.painter()
         .circle_filled(egui::pos2(knob_x, rect.center().y), 7.5, egui::Color32::WHITE);
@@ -296,34 +402,49 @@ fn magnifier(ui: &Ui, r: &Response, cx: &Cx<'_>) {
     ui.painter().line_segment([c + vec2(3.3, 3.3), c + vec2(6.5, 6.5)], ink);
 }
 
-fn slider(s: &SliderField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> (Response, Value) {
+fn slider(s: &SliderField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool, warn: bool) -> (Response, Value) {
     let mut v = held.as_f64().unwrap_or_else(|| s.start());
-    bidi::para(ui, RichText::new(s.said(v)).color(cx.look.fg(ui)));
+    let ink = if warn { cx.look.tone(ui, Some(&blocks::Tone::Warn)) } else { cx.look.fg(ui) };
+    bidi::para(ui, RichText::new(s.said(v)).color(ink));
     let step = s.step.as_ref().map_or(1.0, Num::get);
-    let bar = Slider::new(&mut v, s.min.get()..=s.max.get()).step_by(step).show_value(false);
-    let r = ui.add_enabled(on, bar);
-    (r, serde_json::from_str(&SliderField::number(v)).unwrap_or_default())
+    let r = ui.scope(|ui| {
+        if warn {
+            let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+            let st = ui.style_mut();
+            st.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, amber);
+            st.visuals.widgets.inactive.fg_stroke.color = amber;
+            st.visuals.widgets.hovered.fg_stroke.color = amber;
+            st.visuals.widgets.active.fg_stroke.color = amber;
+            st.visuals.selection.bg_fill = amber;
+        }
+        let bar = Slider::new(&mut v, s.min.get()..=s.max.get()).step_by(step).show_value(false);
+        ui.add_enabled(on, bar)
+    });
+    (r.inner, serde_json::from_str(&SliderField::number(v)).unwrap_or_default())
 }
 
-fn tick(t: &TickField, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
+fn tick(t: &TickField, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, warn: bool) -> (Response, Value) {
     let mut ticked = *held != Value::Bool(false);
     let start = || t.value.as_ref().and_then(|v| serde_json::to_value(v).ok()).unwrap_or_default();
     let shown = if ticked { held.clone() } else { start() };
     let mut text = shown.as_str().map_or_else(|| if shown.is_null() { String::new() } else { shown.to_string() }, String::from);
     let look = cx.look;
     let r = ui.horizontal(|ui| {
-        let r = ui.add_enabled(on, Checkbox::without_text(&mut ticked));
+        let r = toggle_control(ui, cx, true, &mut ticked, on, warn);
         let wide = ui.spacing().interact_size.x * 2.0;
         let title = ui.vertical(|ui| {
             ui.set_width((ui.available_width() - wide).max(0.0));
             ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
-            label_with_badge(t.label.as_deref().unwrap_or(&t.name), t.badge.as_ref(), ui, cx);
+            label_with_badge(t.label.as_deref().unwrap_or(&t.name), t.badge.as_ref(), false, ui, cx);
             if let Some(sub) = &t.subtitle {
                 bidi::para(ui, RichText::new(sub).color(look.mute(ui)));
             }
         });
         let hint = bidi::text(ui, t.placeholder.as_deref().unwrap_or_default());
-        let e = bidi::edit(ui, &mut text, on && ticked, |e| e.hint_text(hint).desired_width(wide));
+        let amber = warn.then(|| look.tone(ui, Some(&blocks::Tone::Warn)));
+        let e = warn_scope(ui, amber, |ui| {
+            bidi::edit(ui, &mut text, on && ticked, |e| e.hint_text(hint).desired_width(wide))
+        });
         cx.rec.field(&t.name, e.rect, on && ticked);
         title.response.union(r).union(e)
     });
@@ -350,10 +471,17 @@ fn secret(s: &SecretField, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response,
     (r, if text.is_empty() { Value::Null } else { Value::from(text) })
 }
 
-fn label_with_badge(text: &str, badge: Option<&blocks::Label>, ui: &mut Ui, cx: &Cx<'_>) {
+fn label_with_badge(text: &str, badge: Option<&blocks::Label>, changed: bool, ui: &mut Ui, cx: &Cx<'_>) {
     let label = RichText::new(text).color(cx.look.fg(ui));
     let Some(l) = badge else {
-        bidi::label(ui, label);
+        if changed {
+            ui.horizontal(|ui| {
+                bidi::label(ui, label);
+                super::row::changed_dot(ui, cx);
+            });
+        } else {
+            bidi::label(ui, label);
+        }
         return;
     };
     let shown = crate::text::shown(&l.text, cx.values(), cx.now);
@@ -368,7 +496,8 @@ fn label_with_badge(text: &str, badge: Option<&blocks::Label>, ui: &mut Ui, cx: 
     let lw = bidi::text(ui, label.clone())
         .into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Body)
         .size()
-        .x;
+        .x
+        + if changed { 10.0 } else { 0.0 };
     let pw = bidi::text(ui, rt)
         .into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Small)
         .size()
@@ -377,10 +506,20 @@ fn label_with_badge(text: &str, badge: Option<&blocks::Label>, ui: &mut Ui, cx: 
     if lw + ui.spacing().item_spacing.x + pw <= ui.available_width() {
         ui.horizontal(|ui| {
             bidi::label(ui, label);
+            if changed {
+                super::row::changed_dot(ui, cx);
+            }
             super::card::pill(l, ui, cx);
         });
     } else {
-        bidi::label(ui, label);
+        if changed {
+            ui.horizontal(|ui| {
+                bidi::label(ui, label);
+                super::row::changed_dot(ui, cx);
+            });
+        } else {
+            bidi::label(ui, label);
+        }
         super::card::pill(l, ui, cx);
     }
 }
@@ -423,7 +562,7 @@ fn cell(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool) -> (Res
     let skip_label = matches!(f, Field::Tick(_) | Field::Toggle(_))
         || matches!(f, Field::Search(s) if s.label.as_deref().is_none_or(str::is_empty));
     if !skip_label {
-        label_with_badge(f.label(), each!(f, x => x.badge.as_ref()), ui, cx);
+        label_with_badge(f.label(), each!(f, x => x.badge.as_ref()), false, ui, cx);
     }
     let (r, v) = input(f, ui, cx, on, inline);
     if let Some(n) = note(f, ui, cx) {

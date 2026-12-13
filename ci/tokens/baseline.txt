@@ -235,7 +235,6 @@ swift/Sources/BlocksUI/Kind/Row+Parts.swift radius: 12
 swift/Sources/BlocksUI/Kind/Row+Parts.swift y: -6
 swift/Sources/BlocksUI/Kind/Row+Parts.swift y: 8
 swift/Sources/BlocksUI/Kind/Row.swift .padding(.horizontal, 12
-swift/Sources/BlocksUI/Kind/Row.swift .padding(.vertical, 10
 swift/Sources/BlocksUI/Kind/Row.swift .ui(12
 swift/Sources/BlocksUI/Kind/Row.swift .ui(12
 swift/Sources/BlocksUI/Kind/Row.swift .ui(13
@@ -252,7 +251,6 @@ swift/Sources/BlocksUI/Kind/Row.swift width: 10
 swift/Sources/BlocksUI/Kind/Row.swift width: 28
 swift/Sources/BlocksUI/Kind/Row.swift width: 28
 swift/Sources/BlocksUI/Kind/Row.swift width: 28
-swift/Sources/BlocksUI/Kind/Row.swift width: 3
 swift/Sources/BlocksUI/Kind/Run.swift .padding(10
 swift/Sources/BlocksUI/Kind/Run.swift .ui(12
 swift/Sources/BlocksUI/Kind/Run.swift .ui(12

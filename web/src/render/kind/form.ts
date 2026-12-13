@@ -1,3 +1,4 @@
+import { defaultNote, isChanged } from "../../core/field/changed.ts";
 import { fill } from "../../core/field/files.ts";
 import { lit, view } from "../../core/eval.ts";
 import { formColumns } from "../../core/kind/form.ts";
@@ -91,7 +92,70 @@ export function footer(b: Form, c: Ctx, go: HTMLElement, cls = ""): HTMLElement 
   return h("div", `${cls} foot`.trim(), offable(x, a), go);
 }
 
-const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""]);
+const note = (x: Field, def: string | null, was: string): [string, string] =>
+  x.error ? ["fn err", x.error] : def != null ? ["fn def", def] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""];
+
+function changedDot(label: string): HTMLElement {
+  const d = el("span", "b-changed");
+  d.setAttribute("role", "img");
+  d.setAttribute("aria-label", label);
+  d.title = label;
+  return d;
+}
+
+function ariaTarget(control: HTMLElement): HTMLElement {
+  return control.matches("input, select, textarea")
+    ? control
+    : (control.querySelector<HTMLElement>("[role=radiogroup], input[name], select[name], input, select, textarea") ?? control);
+}
+
+function syncDot(x: Field, fk: HTMLElement | null, chg: boolean, dot: HTMLElement | null, label: string): HTMLElement | null {
+  if (x.type !== "toggle" || !fk) return dot;
+  if (chg && !dot) {
+    const d = changedDot(label);
+    fk.append(d);
+    return d;
+  }
+  if (!chg && dot) dot.remove();
+  return chg ? dot : null;
+}
+
+function makeSync(
+  x: Field,
+  shown: Field,
+  row: HTMLElement,
+  fk: HTMLElement | null,
+  noteEl: HTMLElement,
+  target: HTMLElement,
+  read: () => unknown,
+  w: (k: string) => string,
+): () => void {
+  let dot: HTMLElement | null = null;
+  return () => {
+    const now = read() ?? "";
+    const chg = isChanged(x, now);
+    const def = defaultNote(x, now, w);
+    const [cls, say] = note(shown, def, w("was"));
+    noteEl.className = cls;
+    noteEl.textContent = say;
+    row.classList.toggle("chg", chg);
+    dot = syncDot(x, fk, chg, dot, w("changed"));
+    const desc = chg ? (def ?? w("changed")) : null;
+    if (desc) target.setAttribute("aria-description", desc);
+    else target.removeAttribute("aria-description");
+  };
+}
+
+function rowShell(v: FieldView, x: Field, grp: boolean, out: HTMLElement, noteEl: HTMLElement): [HTMLElement, HTMLElement | null] {
+  if (v.whole) return [out, null];
+  const label = x.label ?? x.name;
+  const [tag, pop] = fieldBadge(x);
+  const fk = h("span", "fk", label);
+  const row = h(grp || pop ? "div" : "label", rowClass(x, v.row), h("span", "fl", fk, ...tag, noteEl));
+  wireControl(x, out, label, !grp && pop);
+  row.append(out);
+  return [row, fk];
+}
 
 const fieldBadge = (x: Field): [Array<string | HTMLElement | DocumentFragment>, boolean] => {
   const b = x.badge ? badge("b-field__badge", x.badge) : null;
@@ -114,21 +178,20 @@ function wireControl(x: Field, node: HTMLElement, label: string, nameIt: boolean
 export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unknown, block?: string): Drawn {
   const query = x.type === "picker" ? x.query : undefined;
   const ask = query ? (q: string) => c.act({ action: query, values: { [x.name]: q } }) : undefined;
-  const fc = { locale: c.locale ?? {}, store: c.store, key, set, ask, screen: c.screen, block, file: c.file };
+  let sync = () => {};
+  const fc = { locale: c.locale ?? {}, store: c.store, key, set: set ? (val: unknown) => (sync(), set(val)) : undefined, ask, screen: c.screen, block, file: c.file };
+  const w = (k: string) => word(fc, k);
   const v: FieldView = views[x.type] ?? text;
-  const group = Boolean(v.group?.(x));
-  const label = x.label ?? x.name;
-  const [cls, say] = note(group ? { ...x, error: null } : x, word(fc, "was"));
-  if (v.whole) {
-    const out = v.draw(x, { ...fc, note: h("span", cls, say) });
-    return { row: out.el, name: x.name, sent: out.sent, held: out.held };
+  const grp = v.group?.(x) === true;
+  const noteEl = h("span", "fn", "");
+  const out = v.whole ? v.draw(x, { ...fc, note: noteEl }) : v.draw(x, fc);
+  const [row, fk] = rowShell(v, x, grp, out.el, noteEl);
+  sync = makeSync(x, grp ? { ...x, error: null } : x, row, fk, noteEl, ariaTarget(out.el), out.sent, w);
+  sync();
+  if (x.default != null && x.changed == null) {
+    for (const e of ["input", "change", "field"]) row.addEventListener(e, sync);
   }
-  const [tag, pop] = fieldBadge(x);
-  const l = h(group || pop ? "div" : "label", rowClass(x, v.row), h("span", "fl", h("span", "fk", label), ...tag, h("span", cls, say)));
-  const out = v.draw(x, fc);
-  wireControl(x, out.el, label, !group && pop);
-  l.append(out.el);
-  return { row: l, name: x.name, sent: out.sent, busy: out.busy };
+  return v.whole ? { row, name: x.name, sent: out.sent, held: out.held } : { row, name: x.name, sent: out.sent, busy: out.busy };
 }
 
 /// The values the fields send, as an action's `values` (a toggle is a bool, an upload its ids, an empty secret is left out).

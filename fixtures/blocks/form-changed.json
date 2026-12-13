@@ -1,0 +1,58 @@
+{
+  "type": "form",
+  "id": "changed",
+  "action": "recalc",
+  "fields": [
+    {
+      "type": "text",
+      "name": "drift",
+      "label": "Drift %",
+      "value": "0.008",
+      "keyboard": "number",
+      "default": {
+        "value": "0.005",
+        "label": "company 0.005 %"
+      }
+    },
+    {
+      "type": "picker",
+      "name": "mode",
+      "label": "Mode",
+      "value": "Manual",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "default": "Auto"
+    },
+    {
+      "type": "slider",
+      "name": "margin",
+      "label": "Margin",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "value": 30,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "toggle",
+      "name": "safety",
+      "label": "Safety briefing",
+      "value": true,
+      "as": "check",
+      "changed": true
+    },
+    {
+      "type": "toggle",
+      "name": "override",
+      "label": "Auto-adjust",
+      "value": false,
+      "default": {
+        "value": true,
+        "label": "company on"
+      }
+    }
+  ]
+}

@@ -3040,6 +3040,69 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/form-changed.json",
+    "screen": {
+      "action": "recalc",
+      "fields": [
+        {
+          "default": {
+            "label": "company 0.005 %",
+            "value": "0.005"
+          },
+          "keyboard": "number",
+          "label": "Drift %",
+          "name": "drift",
+          "type": "text",
+          "value": "0.008"
+        },
+        {
+          "default": "Auto",
+          "label": "Mode",
+          "name": "mode",
+          "options": [
+            "Auto",
+            "Manual"
+          ],
+          "type": "picker",
+          "value": "Manual"
+        },
+        {
+          "default": 15,
+          "label": "Margin",
+          "max": 100,
+          "min": 0,
+          "name": "margin",
+          "step": 5,
+          "type": "slider",
+          "unit": "%",
+          "value": 30
+        },
+        {
+          "as": "check",
+          "changed": true,
+          "label": "Safety briefing",
+          "name": "safety",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "default": {
+            "label": "company on",
+            "value": true
+          },
+          "label": "Auto-adjust",
+          "name": "override",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "id": "changed",
+      "type": "form"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/form-contact.json",
     "screen": {
       "autosave": {
@@ -6712,6 +6775,18 @@
         }
       ],
       "type": "prose"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/row-changed.json",
+    "screen": {
+      "changed": true,
+      "id": "changed",
+      "subtitle": "Overridden for this job",
+      "title": "Safety briefing",
+      "type": "row"
     }
   },
   {
@@ -12519,7 +12594,7 @@
       {
         "at": [
           "/blocks/46",
-          "/blocks/53"
+          "/blocks/54"
         ],
         "fault": "twice",
         "id": "chips"
@@ -12527,15 +12602,23 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/58"
+          "/blocks/59"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
+          "/blocks/47",
+          "/blocks/62"
+        ],
+        "fault": "twice",
+        "id": "changed"
+      },
+      {
+        "at": [
           "/blocks/7/blocks/1",
-          "/blocks/69"
+          "/blocks/71"
         ],
         "fault": "twice",
         "id": "hint"
@@ -12543,7 +12626,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/84"
+          "/blocks/86"
         ],
         "fault": "twice",
         "id": "say"
@@ -12552,7 +12635,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/84"
+          "/blocks/86"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -12560,7 +12643,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/96"
+          "/blocks/98"
         ],
         "fault": "twice",
         "id": "bar"
@@ -12568,7 +12651,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/98"
+          "/blocks/100"
         ],
         "fault": "twice",
         "id": "side"
@@ -12576,7 +12659,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/105"
+          "/blocks/107"
         ],
         "fault": "twice",
         "id": "lines"
@@ -12584,7 +12667,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/121"
+          "/blocks/123"
         ],
         "fault": "twice",
         "id": "chat"
@@ -12592,7 +12675,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/143"
+          "/blocks/145"
         ],
         "fault": "twice",
         "id": "bare"
@@ -12608,6 +12691,10 @@
       {
         "fault": "state",
         "key": "email"
+      },
+      {
+        "fault": "state",
+        "key": "mode"
       },
       {
         "fault": "state",
@@ -16137,6 +16224,13 @@
           "type": "row"
         },
         {
+          "changed": true,
+          "id": "changed",
+          "subtitle": "Overridden for this job",
+          "title": "Safety briefing",
+          "type": "row"
+        },
+        {
           "avatars": [
             "JK",
             "AL"
@@ -16708,6 +16802,67 @@
             }
           ],
           "id": "contact",
+          "type": "form"
+        },
+        {
+          "action": "recalc",
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "default": {
+                "label": "company 0.005 %",
+                "value": "0.005"
+              },
+              "keyboard": "number",
+              "label": "Drift %",
+              "name": "drift",
+              "type": "text",
+              "value": "0.008"
+            },
+            {
+              "default": "Auto",
+              "label": "Mode",
+              "name": "mode",
+              "options": [
+                "Auto",
+                "Manual"
+              ],
+              "type": "picker",
+              "value": "Manual"
+            },
+            {
+              "default": 15,
+              "label": "Margin",
+              "max": 100,
+              "min": 0,
+              "name": "margin",
+              "step": 5,
+              "type": "slider",
+              "unit": "%",
+              "value": 30
+            },
+            {
+              "as": "check",
+              "changed": true,
+              "label": "Safety briefing",
+              "name": "safety",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "default": {
+                "label": "company on",
+                "value": true
+              },
+              "label": "Auto-adjust",
+              "name": "override",
+              "type": "toggle",
+              "value": false
+            }
+          ],
+          "id": "changed",
           "type": "form"
         },
         {

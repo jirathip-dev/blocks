@@ -1968,6 +1968,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -1975,6 +1981,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -2469,6 +2485,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -2476,6 +2498,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -3411,6 +3443,17 @@
         }
       ],
       "description": "A form's field: an object whose `type` names its type (each may carry an optional `badge` drawn beside its label); any other `type` is kept whole and drawn as text."
+    },
+    "FieldDefault": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FieldValue"
+        },
+        {
+          "$ref": "#/$defs/NamedDefault"
+        }
+      ],
+      "description": "A field's default: a bare value, or a value paired with a short `label` shown when overridden."
     },
     "FieldDrawn": {
       "description": "How a renderer drew a field: its type's own view, a plain text input, or not at all.",
@@ -6559,6 +6602,24 @@
       ],
       "type": "object"
     },
+    "NamedDefault": {
+      "description": "A field's default value paired with the short note shown when overridden (e.g. \"company 0.005 %\").",
+      "properties": {
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/FieldValue"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
     "NamedTool": {
       "description": "A tool in the app's words: its mark kind, the word on its button and an icon beside it.",
       "properties": {
@@ -7266,6 +7327,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -7273,6 +7340,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -7869,6 +7946,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -7888,6 +7971,16 @@
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -9046,6 +9139,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -9053,6 +9152,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -9775,6 +9884,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -9782,6 +9897,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -9949,6 +10074,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -9956,6 +10087,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -10501,6 +10642,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -10508,6 +10655,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -10621,6 +10778,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -10628,6 +10791,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -12291,6 +12464,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -12304,6 +12483,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -12442,6 +12631,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -12449,6 +12644,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -12963,6 +13168,12 @@
             }
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -12970,6 +13181,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {
@@ -13439,6 +13660,12 @@
             "null"
           ]
         },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
@@ -13446,6 +13673,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "divider": {

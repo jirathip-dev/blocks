@@ -1,7 +1,8 @@
 use serde_json::Value;
 
-use crate::site::write::{badge, get, on, shown, W};
+use crate::site::write::{get, on, shown, W};
 
+mod changed;
 mod colour;
 mod date;
 mod picker;
@@ -32,30 +33,22 @@ const VIEWS: &[(&str, &str, View)] = &[
     ("signature", " up", signature::view),
 ];
 
-fn note(w: &W<'_>, x: &Value) -> (&'static str, String) {
-    let was = x.get("was").filter(|v| !v.is_null());
-    match (get(x, "error").filter(|e| !e.is_empty()), was) {
-        (Some(e), _) => ("fn err", e.to_owned()),
-        (None, Some(v)) => ("fn was", format!("{} {}", w.locale.word("was"), shown(Some(v)))),
-        (None, None) => ("fn", get(x, "doc").unwrap_or_default().to_owned()),
-    }
-}
-
 pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)], solo: &str) {
     let name = shown(x.get("name"));
     let kind = get(x, "type").unwrap_or_default();
     let plain: View = plain::view;
     let (tg, view) = VIEWS.iter().find(|v| v.0 == kind).map_or(("", plain), |v| (v.1, v.2));
     let error = get(x, "error").filter(|e| !e.is_empty());
-    let (note_cls, note) = note(w, x);
+    let m = changed::meta(w, x);
     let hidden = w.view.hidden.contains(&name);
     if kind == "tick" {
-        tick::row(w, x, tie, (note_cls, &note), hidden);
+        tick::row(w, x, tie, &m, hidden);
         return;
     }
     let row = format!(
-        "fd{tg}{}{}{}{solo}",
+        "fd{tg}{}{}{}{}{solo}",
         if error.is_some() { " err" } else { "" },
+        if m.changed { " chg" } else { "" },
         if on(x, "open") { " open" } else { "" },
         if on(x, "divider") { " dv" } else { "" },
     );
@@ -63,16 +56,13 @@ pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)], solo: &str) 
     let pop = x.pointer("/badge/popover").is_some_and(Value::is_object);
     let tag = if group || pop { "div" } else { "label" };
     w.open(tag, &row, if hidden { &[("hidden", "")] } else { &[] });
-    w.open("span", "fl", &[]);
-    let label = get(x, "label").map_or_else(|| name.clone(), String::from);
-    w.el("span", "fk", &label);
-    badge(w, "b-field__badge", x.get("badge"));
-    w.el("span", note_cls, &note);
-    w.close("span");
+    let label = get(x, "label").unwrap_or(&name);
+    changed::head(w, label, x.get("badge"), kind == "toggle", &m);
     let mut attrs: Vec<(&str, &str)> = vec![("name", &name)];
     attrs.extend_from_slice(tie);
-    attrs.extend((!group && pop).then_some(("aria-label", label.as_str())));
+    attrs.extend((!group && pop).then_some(("aria-label", label)));
     attrs.extend(error.is_some().then_some(("aria-invalid", "true")));
+    attrs.extend(m.desc.as_deref().map(|d| ("aria-description", d)));
     attrs.extend(on(x, "open").then_some(("autofocus", "")));
     view(w, x, &attrs);
     w.close(tag);

@@ -301,6 +301,57 @@ fn a_date_range_sends_its_first_and_last_day_as_an_interval() {
     assert_eq!(d.save(), serde_json::json!({"off": "2026-12-24/2026-12-26"}));
 }
 
+fn changed_screen() -> serde_json::Value {
+    serde_json::json!({
+        "type": "screen",
+        "id": "s",
+        "blocks": [
+            {"type": "row", "id": "r1", "title": "Safety briefing", "changed": true},
+            {"type": "row", "id": "r2", "title": "Unchanged row"},
+            {
+                "type": "form",
+                "id": "f",
+                "fields": [
+                    {"type": "text", "name": "drift", "label": "Drift", "keyboard": "number", "value": "0.008", "default": {"value": "0.005", "label": "company 0.005 %"}},
+                    {"type": "picker", "name": "mode", "label": "Mode", "options": ["Auto", "Manual"], "value": "Manual", "default": "Auto"},
+                    {"type": "slider", "name": "margin", "label": "Margin", "min": 0, "max": 100, "unit": "%", "value": 30, "default": 15},
+                    {"type": "toggle", "name": "safety", "label": "Safety check", "as": "check", "value": true, "changed": true},
+                    {"type": "toggle", "name": "shutoff", "label": "Auto shutoff", "value": false, "default": {"value": true, "label": "company on"}},
+                    {"type": "text", "name": "steady", "label": "Steady", "value": "same", "default": "same"}
+                ]
+            }
+        ]
+    })
+}
+
+#[test]
+fn changed_row_and_toggles_draw_changed_dot_and_changed_fields_draw_default_notes_and_descriptions() {
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(changed_screen()).unwrap()));
+    let update = crate::support::pass(&mut stage);
+    let shown = labels(&update);
+    for want in ["company 0.005 %", "default Auto", "default 15\u{a0}%", "company on"] {
+        assert!(shown.iter().any(|l| l == want), "{want} not in {shown:?}");
+    }
+    assert!(!shown.iter().any(|l| l == "default same"), "{shown:?}");
+    let dots: Vec<_> = update
+        .nodes
+        .iter()
+        .filter(|(_, n)| n.role() == egui::accesskit::Role::Image && n.label() == Some("changed"))
+        .collect();
+    assert_eq!(dots.len(), 3, "row + check toggle + switch toggle dots: {dots:?}");
+    let descs: Vec<_> = update.nodes.iter().filter_map(|(_, n)| n.description()).collect();
+    for want in [
+        "company 0.005 %",
+        "default Auto",
+        "default 15\u{a0}%",
+        "changed",
+        "company on",
+    ] {
+        assert!(descs.contains(&want), "{want} not in {descs:?}");
+    }
+}
+
 #[test]
 fn a_locked_text_holding_a_value_copies_it_and_says_copied_for_a_moment() {
     use crate::support::run::run;

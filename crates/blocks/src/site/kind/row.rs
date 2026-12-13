@@ -134,6 +134,23 @@ fn hit_runs(sub: &Value) -> Option<Vec<(String, bool)>> {
     Some(crate::hit_runs(spans, n).into_iter().map(|(r, hit)| (piece(r), hit)).collect())
 }
 
+fn subtitle(w: &mut W<'_>, sub: &Value) {
+    if let Some(runs) = hit_runs(sub) {
+        w.open("span", &format!("rs b-row__subtitle {} hit", toned(Some(sub)).1), &[]);
+        for (text, hit) in runs {
+            if hit {
+                w.el("b", "", &text);
+            } else {
+                w.text(&text);
+            }
+        }
+        w.close("span");
+    } else {
+        let cls = format!("rs b-row__subtitle {}", toned(Some(sub)).1);
+        ticked(w, "span", &cls, if sub.is_object() { sub.get("text") } else { Some(sub) });
+    }
+}
+
 pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
     if let Some(t) = b.get("tick").filter(|t| t.is_object()) {
         tick(w, b, t);
@@ -145,28 +162,17 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
     if let Some(k) = get(b, "key") {
         w.el("span", "rk b-row__key", k);
     }
-    w.el("span", "rt b-row__title as-title-label", &shown(b.get("title")));
+    w.open("span", "rt b-row__title as-title-label", &[]);
+    w.text(&shown(b.get("title")));
+    if on(b, "changed") {
+        let said = w.locale.word("changed");
+        w.open("span", "b-changed", &[("role", "img"), ("aria-label", said), ("title", said)]);
+        w.close("span");
+    }
+    w.close("span");
     badge(w, "b-row__badge", b.get("badge"));
-    if let Some(sub) = b.get("subtitle").filter(|v| sub && !v.is_null()) {
-        if let Some(runs) = hit_runs(sub) {
-            w.open("span", &format!("rs b-row__subtitle {} hit", toned(Some(sub)).1), &[]);
-            for (text, hit) in runs {
-                if hit {
-                    w.el("b", "", &text);
-                } else {
-                    w.text(&text);
-                }
-            }
-            w.close("span");
-        } else {
-            let cls = format!("rs b-row__subtitle {}", toned(Some(sub)).1);
-            ticked(
-            w,
-            "span",
-            &cls,
-                if sub.is_object() { sub.get("text") } else { Some(sub) },
-            );
-        }
+    if let Some(s) = b.get("subtitle").filter(|v| sub && !v.is_null()) {
+        subtitle(w, s);
     }
     for m in list(b, "meta").iter().filter(|_| sub) {
         let cls = format!("rs b-row__meta {}", toned(Some(m)).1);

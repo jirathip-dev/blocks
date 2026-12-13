@@ -1,5 +1,5 @@
 import { isValidElement, type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
-import { type Field, fill, type Form, formColumns, haptic, type Lit, lit } from "../../../src/core/index.ts";
+import { defaultNote, type Field, fill, type Form, formColumns, haptic, isChanged, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { act, badge, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
@@ -9,7 +9,8 @@ import { h } from "../h.ts";
 import { useAutosave } from "../save.ts";
 
 const viewOf = (x: Field): FieldView => views[x.type] ?? text;
-const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""]);
+const note = (x: Field, def: string | null, was: string): [string, string] =>
+  x.error ? ["fn err", x.error] : def != null ? ["fn def", def] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""];
 
 type Wait = { up: number; failed: number };
 /// Where a form's fields put what they send and the files they wait on.
@@ -24,33 +25,41 @@ function controlCx(x: Field, key: string, cx: Ctx, held: Held) {
   return { locale: cx.locale, key, value: cx.held(x.name, held.form), put: (to: Lit) => cx.put(x.name, to, held.form), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
 }
 
-const rowClass = (x: Field, row: string | undefined, solo: boolean | undefined) => `fd${row ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
+const rowClass = (x: Field, row: string | undefined, solo: boolean | undefined, chg: boolean) =>
+  `fd${row ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${chg ? " chg" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
 
-function fieldHead(x: Field, cx: Ctx, label: string, cls: string, say: string, whole?: boolean): [ReactNode, boolean, ReactNode] {
+function fieldHead(x: Field, cx: Ctx, label: string, chg: boolean, changedWord: string, cls: string, say: string, whole?: boolean): [ReactNode, boolean, ReactNode] {
   const tag = x.badge ? badge("b-field__badge", x.badge, cx) : null;
   const pop = isValidElement(tag) && tag.type !== "span";
   if (whole) return [tag, pop, null];
-  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label), tag ? " " : null, tag, h("span", cls, null, say))];
+  const dot = x.type === "toggle" && chg ? h("span", "b-changed", { role: "img", "aria-label": changedWord, title: changedWord }) : null;
+  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label, dot), tag ? " " : null, tag, h("span", cls, null, say))];
 }
 
-const fieldAttrs = (x: Field, cx: Ctx, label: string, nameIt: boolean) => ({
+const fieldAttrs = (x: Field, cx: Ctx, label: string, nameIt: boolean, desc: string | undefined) => ({
   name: x.name,
   disabled: cx.v.disabled.has(x.name) || undefined,
   "aria-invalid": x.error ? "true" : undefined,
   "aria-label": nameIt ? label : undefined,
+  "aria-description": desc,
 });
 
 /// A field as a `.fd` label: its name and note (`shown` over it), then the control its type's view draws.
 export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]) {
   const v = viewOf(x);
+  const w = (k: string) => word(cx, k);
+  const now = cx.held(x.name, held.form);
+  const chg = isChanged(x, now);
+  const def = defaultNote(x, now, w);
   const group = Boolean(v.group?.(x));
   const label = x.label ?? x.name;
-  const [cls, say] = shown ?? note(group ? { ...x, error: null } : x, word(cx, "was"));
+  const [cls, say] = shown ?? note(group ? { ...x, error: null } : x, def, w("was"));
   const said = Object.prototype.hasOwnProperty.call(cx.edits[held.form] ?? {}, x.name) ? cx.v.says[x.name] : undefined;
-  const [tag, pop, head] = fieldHead(x, cx, label, cls, say, v.whole);
-  const attrs = fieldAttrs(x, cx, label, !group && pop);
+  const [tag, pop, head] = fieldHead(x, cx, label, chg, w("changed"), cls, say, v.whole);
+  const desc = chg ? (def ?? w("changed")) : undefined;
+  const attrs = fieldAttrs(x, cx, label, !group && pop, desc);
   const control = v.draw(x, { ...controlCx(x, key, cx, held), note: h("span", cls, null, say), badge: tag }, attrs);
-  return h(group || v.whole || pop ? "div" : "label", rowClass(x, v.row, held.solo), { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
+  return h(group || v.whole || pop ? "div" : "label", rowClass(x, v.row, held.solo, chg), { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
 }
 
 /// Whether a field's view holds the submit at its value in local state.

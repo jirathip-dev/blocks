@@ -1,6 +1,8 @@
 /// Every word a field draws itself, by key.
 public let fieldWords: [String: (en: String, th: String)] = [
     "was": (en: "was", th: "เดิม"),
+    "changed": (en: "changed", th: "เปลี่ยนแล้ว"),
+    "default": (en: "default", th: "ค่าเริ่มต้น"),
     "and": (en: " and ", th: " และ "),
     "more": (en: " and {n} more", th: " และอีก {n} คน"),
     "unread": (en: "{n} unread", th: "ยังไม่อ่าน {n}"),

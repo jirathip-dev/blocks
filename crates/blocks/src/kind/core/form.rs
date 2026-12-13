@@ -1,7 +1,7 @@
 use crate::kind::sample::field;
 use crate::kind::{
-    Act, Autosave, Block, Field, FieldValue, Label, PickerField, PickerLook, SaveState, Submit, ToggleField,
-    ToggleLook, Tone,
+    Act, Autosave, Block, Field, FieldDefault, FieldValue, Keyboard, Label, NamedDefault, PickerField, PickerLook,
+    SaveState, SliderField, Submit, TextField, ToggleField, ToggleLook, Tone,
 };
 
 listed! { 7: Form(Form) = "form", 8: #[doc = "Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only."] Config(Form) = "config" }
@@ -54,6 +54,7 @@ pub(super) fn sample() -> Vec<Block> {
                 ..Autosave::default()
             }),
         )),
+        changed_sample(),
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),
         )),
@@ -75,6 +76,51 @@ pub(super) fn sample() -> Vec<Block> {
             .action("toggle-plan"),
         )),
     ]
+}
+
+fn changed_sample() -> Block {
+    let drift = TextField::new("drift")
+        .label("Drift %")
+        .keyboard(Keyboard::Number)
+        .value(FieldValue::Text("0.008".into()))
+        .default(FieldDefault::Named(NamedDefault {
+            value: FieldValue::Text("0.005".into()),
+            label: Some("company 0.005 %".into()),
+        }));
+    let mode = PickerField::new("mode")
+        .label("Mode")
+        .options(vec!["Auto".into(), "Manual".into()])
+        .value(FieldValue::Text("Manual".into()))
+        .default("Auto");
+    let margin = SliderField::new("margin", 0, 100)
+        .label("Margin")
+        .step(5)
+        .unit("%")
+        .value(30)
+        .default(FieldDefault::Value(FieldValue::Number(15.into())));
+    let safety = ToggleField::new("safety")
+        .label("Safety briefing")
+        .look(ToggleLook::Check)
+        .value(FieldValue::Flag(true))
+        .changed(true);
+    let override_auto = ToggleField::new("override")
+        .label("Auto-adjust")
+        .value(FieldValue::Flag(false))
+        .default(FieldDefault::Named(NamedDefault {
+            value: FieldValue::Flag(true),
+            label: Some("company on".into()),
+        }));
+    Block::Form(Box::new(
+        Form::new(vec![
+            drift.into(),
+            mode.into(),
+            margin.into(),
+            safety.into(),
+            override_auto.into(),
+        ])
+        .id("changed")
+        .action("recalc"),
+    ))
 }
 
 fn check_item(name: &str, label: &str, doc: &str, chip: &str, tone: Tone, on: bool) -> Field {

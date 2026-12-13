@@ -134,10 +134,13 @@ fn doc() -> Row {
 
 fn crit() -> Row {
     let said = |id: &str, name: &str, text: &str| {
-        let m = Message::new(Role::Agent, name).id(id).blocks(vec![super::super::sample::text(&format!("{id}-t"), text)]);
+        let m = Message::new(Role::Agent, name)
+            .id(id)
+            .blocks(vec![super::super::sample::text(&format!("{id}-t"), text)]);
         Block::Message(Box::new(m))
     };
-    let menu = ["Mark unread", "Pin", "Rename", "Hide"].map(|l| act(l, &format!("{}-crit", l.to_lowercase().replace(' ', "-"))));
+    let menu = ["Mark unread", "Pin", "Rename", "Hide"]
+        .map(|l| act(l, &format!("{}-crit", l.to_lowercase().replace(' ', "-"))));
     Row::new("Design crit")
         .id("peek")
         .figure(stack(&["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"]))
@@ -167,6 +170,10 @@ pub(super) fn sample() -> Vec<Block> {
         ..Label::default()
     };
     let hit = Row::new("Somchai").id("hit").subtitle(Toned::Label(snippet)).value(Shown::Text("2m".into()));
+    let changed = Row::new("Safety briefing")
+        .id("changed")
+        .subtitle(Toned::Text("Overridden for this job".into()))
+        .changed(true);
     vec![
         Block::Row(Box::new(build().key("#686").badge(passed))),
         Block::Row(Box::new(doc())),
@@ -174,6 +181,7 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Row(Box::new(hit)),
         Block::Row(Box::new(order())),
         Block::Row(Box::new(backlog())),
+        Block::Row(Box::new(changed)),
     ]
 }
 

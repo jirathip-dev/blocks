@@ -1903,6 +1903,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -1910,6 +1916,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -2396,6 +2412,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -2403,6 +2425,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -3297,6 +3329,16 @@ export const defs: Record<string, Shape> = {
       },
       {
         "$ref": "#/$defs/OtherField"
+      }
+    ]
+  },
+  "FieldDefault": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/FieldValue"
+      },
+      {
+        "$ref": "#/$defs/NamedDefault"
       }
     ]
   },
@@ -6127,6 +6169,23 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "NamedDefault": {
+    "properties": {
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "$ref": "#/$defs/FieldValue"
+      }
+    },
+    "required": [
+      "value"
+    ],
+    "type": "object"
+  },
   "NamedTool": {
     "properties": {
       "icon": {
@@ -6544,6 +6603,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -6551,6 +6616,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -7056,6 +7131,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -7075,6 +7156,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -8021,6 +8112,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -8028,6 +8125,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -8734,6 +8841,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -8741,6 +8854,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -8906,6 +9029,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -8913,6 +9042,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -9388,6 +9527,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9395,6 +9540,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -9507,6 +9662,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9514,6 +9675,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -10590,6 +10761,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10603,6 +10780,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -10738,6 +10925,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10745,6 +10938,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -11201,6 +11404,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -11208,6 +11417,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -11592,6 +11811,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -11599,6 +11824,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {

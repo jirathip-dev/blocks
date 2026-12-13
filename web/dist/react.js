@@ -1030,6 +1030,8 @@ function value2(v) {
 // src/gen/words.ts
 var words2 = {
   was: ["was", "\u0E40\u0E14\u0E34\u0E21"],
+  changed: ["changed", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E25\u0E49\u0E27"],
+  default: ["default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
   and: [" and ", " \u0E41\u0E25\u0E30 "],
   more: [" and {n} more", " \u0E41\u0E25\u0E30\u0E2D\u0E35\u0E01 {n} \u0E04\u0E19"],
   unread: ["{n} unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19 {n}"],
@@ -2392,7 +2394,7 @@ function useAutosave(a, cx, block, values4) {
 
 // react/src/kinds/form.ts
 import { isValidElement, useContext as useContext11, useEffect as useEffect6, useRef as useRef14, useState as useState17 } from "react";
-import { fill as fill6, formColumns, haptic as haptic4, lit } from "./core.js";
+import { defaultNote, fill as fill6, formColumns, haptic as haptic4, isChanged, lit } from "./core.js";
 
 // react/src/fields/_view.ts
 var word2 = (c, key4) => words2[key4]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
@@ -2572,7 +2574,7 @@ function Combo({ x, c, attrs }) {
   const chip3 = (o) => h("span", "chip", { key: o }, h("span", "", null, o), h("button", "cbx", { type: "button", "aria-label": fill2(w("pickDrop"), { x: o }), onClick: () => s.drop(o) }));
   const add = (n) => n === s.hits.length;
   const row6 = (o, n) => h("div", [add(n) ? "add" : "", n === s.on ? "on" : ""].filter(Boolean).join(" "), { key: `${n}:${o}`, id: `${id}:${n}`, role: "option", "aria-selected": String(n === s.on), onMouseDown: (e) => e.preventDefault(), onClick: () => s.pick(o) }, add(n) ? fill2(w("pickAdd"), { q: o }) : o);
-  const own4 = { name: `${x.name}:q`, value: s.text, placeholder: w("pickFind"), autoComplete: "off", disabled: attrs["disabled"], role: "combobox", "aria-label": x.label ?? x.name, "aria-autocomplete": "list" };
+  const own4 = { name: `${x.name}:q`, value: s.text, placeholder: w("pickFind"), autoComplete: "off", disabled: attrs["disabled"], role: "combobox", "aria-label": x.label ?? x.name, "aria-autocomplete": "list", "aria-description": attrs["aria-description"] };
   const live3 = { "aria-expanded": String(s.open), "aria-controls": id, "aria-activedescendant": s.open && s.on >= 0 ? `${id}:${s.on}` : void 0 };
   const on = { onFocus: s.focus, onBlur: s.blur, onChange: (e) => s.typed(e.target.value), onKeyDown: s.keys };
   const held5 = { type: "hidden", hidden: true, value: JSON.stringify(s.multi ? s.picked : s.value), "data-draft": c.key + x.name, "data-was": s.multi ? JSON.stringify(x.values ?? []) : JSON.stringify(String(x.value ?? "")) };
@@ -3068,7 +3070,7 @@ var views = { colour: colour3, date, picker, scan, search, secret, signature, sl
 
 // react/src/kinds/form.ts
 var viewOf = (x) => views[x.type] ?? text2;
-var note = (x, was) => x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""];
+var note = (x, def, was) => x.error ? ["fn err", x.error] : def != null ? ["fn def", def] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""];
 function controlCx(x, key4, cx, held5) {
   const hold = (sent4, w) => {
     held5.sent[x.name] = sent4;
@@ -3077,29 +3079,36 @@ function controlCx(x, key4, cx, held5) {
   };
   return { locale: cx.locale, key: key4, value: cx.held(x.name, held5.form), put: (to2) => cx.put(x.name, to2, held5.form), screen: cx.screen, block: held5.block, file: cx.file, hold, send: held5.send && ((v) => held5.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : void 0 };
 }
-var rowClass = (x, row6, solo) => `fd${row6 ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
-function fieldHead(x, cx, label5, cls, say2, whole) {
+var rowClass = (x, row6, solo, chg) => `fd${row6 ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${chg ? " chg" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
+function fieldHead(x, cx, label5, chg, changedWord, cls, say2, whole) {
   const tag = x.badge ? badge("b-field__badge", x.badge, cx) : null;
   const pop = isValidElement(tag) && tag.type !== "span";
   if (whole) return [tag, pop, null];
-  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label5), tag ? " " : null, tag, h("span", cls, null, say2))];
+  const dot2 = x.type === "toggle" && chg ? h("span", "b-changed", { role: "img", "aria-label": changedWord, title: changedWord }) : null;
+  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label5, dot2), tag ? " " : null, tag, h("span", cls, null, say2))];
 }
-var fieldAttrs = (x, cx, label5, nameIt) => ({
+var fieldAttrs = (x, cx, label5, nameIt, desc) => ({
   name: x.name,
   disabled: cx.v.disabled.has(x.name) || void 0,
   "aria-invalid": x.error ? "true" : void 0,
-  "aria-label": nameIt ? label5 : void 0
+  "aria-label": nameIt ? label5 : void 0,
+  "aria-description": desc
 });
 function field(x, key4, cx, held5, shown8) {
   const v = viewOf(x);
+  const w = (k) => word2(cx, k);
+  const now2 = cx.held(x.name, held5.form);
+  const chg = isChanged(x, now2);
+  const def = defaultNote(x, now2, w);
   const group3 = Boolean(v.group?.(x));
   const label5 = x.label ?? x.name;
-  const [cls, say2] = shown8 ?? note(group3 ? { ...x, error: null } : x, word2(cx, "was"));
+  const [cls, say2] = shown8 ?? note(group3 ? { ...x, error: null } : x, def, w("was"));
   const said8 = Object.prototype.hasOwnProperty.call(cx.edits[held5.form] ?? {}, x.name) ? cx.v.says[x.name] : void 0;
-  const [tag, pop, head6] = fieldHead(x, cx, label5, cls, say2, v.whole);
-  const attrs = fieldAttrs(x, cx, label5, !group3 && pop);
+  const [tag, pop, head6] = fieldHead(x, cx, label5, chg, w("changed"), cls, say2, v.whole);
+  const desc = chg ? def ?? w("changed") : void 0;
+  const attrs = fieldAttrs(x, cx, label5, !group3 && pop, desc);
   const control = v.draw(x, { ...controlCx(x, key4, cx, held5), note: h("span", cls, null, say2), badge: tag }, attrs);
-  return h(group3 || v.whole || pop ? "div" : "label", rowClass(x, v.row, held5.solo), { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head6, control, said8 ? h("span", "fe", null, said8) : null);
+  return h(group3 || v.whole || pop ? "div" : "label", rowClass(x, v.row, held5.solo, chg), { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head6, control, said8 ? h("span", "fe", null, said8) : null);
 }
 var holding = (fields2, cx, form2) => fields2.some((x) => viewOf(x).held?.(x, cx.held(x.name, form2)) === true);
 function values3(fields2, sent4, cx, form2) {
@@ -6180,7 +6189,9 @@ function row2({ b, hooks: hooks4 }) {
   const open2 = last !== void 0 && last.state === "needs" !== flip2;
   const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const badge4 = b.badge ? [" ", badge("b-row__badge", b.badge, cx)] : [];
-  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked2(sub, cx)) : null, ...open2 ? [] : (b.meta ?? []).map((m) => typeof m === "string" ? { text: m } : m).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked2(m.text, cx))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const changed = word2(cx, "changed");
+  const changedDot = b.changed ? h("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
+  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked2(sub, cx)) : null, ...open2 ? [] : (b.meta ?? []).map((m) => typeof m === "string" ? { text: m } : m).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked2(m.text, cx))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts2 = [tick2(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across2 && b.id ? unread(b, cx.locale.lang === "th") : "";
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0 };

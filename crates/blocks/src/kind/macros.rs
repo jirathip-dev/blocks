@@ -105,6 +105,8 @@ macro_rules! field {
                 $($body)*
                 doc: Option<String>,
                 was: Option<String>,
+                changed: Option<bool>,
+                default: Option<$crate::kind::FieldDefault>,
                 error: Option<String>,
                 open: Option<bool>,
                 enabled: Option<Expr>,

@@ -48,16 +48,24 @@ internal struct DateRow: View {
         return lo...Swift.max(lo, DateField.day(field.max) ?? .distantFuture)
     }
 
+    private var current: JSONValue? { now.map(JSONValue.string) }
+
     private var note: (text: String, tint: Color)? {
         let palette = look.palette
         if behaved.edited.contains(field.name), let say = behaved.view.says[field.name] { return (say, palette.red) }
         if let error = field.error { return (error, palette.red) }
+        if let def = field.defaultNote(current) { return (def, palette.amber) }
         if let was = field.was { return ("\(fieldWords["was"]?.en ?? "was") \(was)", palette.lead) }
         return field.doc.map { ($0, palette.mute) }
     }
 
     internal var body: some View {
         let palette = look.palette
+        let changed = field.isChanged(current)
+        let def = field.defaultNote(current)
+        let hasError = (behaved.edited.contains(field.name) && behaved.view.says[field.name] != nil) || field.error != nil
+        let warn = changed && !hasError
+        let hint = changed ? (def ?? fieldWord("changed")) : ""
         HStack {
             VStack(alignment: .leading, spacing: Scale.pad) {
                 FieldBadgeRow(badge: field.badge) {
@@ -68,16 +76,16 @@ internal struct DateRow: View {
             Spacer(minLength: Scale.gap)
             if field.range == true, let e = ends {
                 HStack(spacing: Scale.pad) {
-                    picker(Binding { e.from } set: { set("\(DateField.iso($0))/\(DateField.iso(Swift.max($0, e.to)))") })
+                    picker(Binding { e.from } set: { set("\(DateField.iso($0))/\(DateField.iso(Swift.max($0, e.to)))") }, warn: warn, hint: hint)
                     Text("–").foregroundStyle(palette.mute)
-                    picker(Binding { e.to } set: { set("\(DateField.iso(Swift.min(e.from, $0)))/\(DateField.iso($0))") }, label: fieldWord("to"))
+                    picker(Binding { e.to } set: { set("\(DateField.iso(Swift.min(e.from, $0)))/\(DateField.iso($0))") }, label: fieldWord("to"), warn: warn, hint: hint)
                 }
             } else if field.range != true, let day = DateField.day(now) {
-                picker(Binding { day } set: { set(DateField.iso($0)) })
+                picker(Binding { day } set: { set(DateField.iso($0)) }, warn: warn, hint: hint)
             } else {
                 Button(fieldWord("day")) { set(field.range == true ? "\(DateField.iso(first))/\(DateField.iso(first))" : DateField.iso(first)) }
-                    .buttonStyle(.plain).ui(Scale.cell, .regular, look).foregroundStyle(palette.lead)
-                    .accessibilityLabel(field.label ?? field.name)
+                    .buttonStyle(.plain).ui(Scale.cell, .regular, look).foregroundStyle(warn ? palette.amber : palette.lead)
+                    .accessibilityLabel(field.label ?? field.name).accessibilityHint(hint)
             }
         }
         .disabled(behaved.view.disabled.contains(field.name))
@@ -95,9 +103,11 @@ internal struct DateRow: View {
         return Swift.min(Swift.max(near, range.lowerBound), range.upperBound)
     }
 
-    private func picker(_ picked: Binding<Date>, label: String? = nil) -> some View {
+    private func picker(_ picked: Binding<Date>, label: String? = nil, warn: Bool, hint: String) -> some View {
+        let palette = look.palette
         let p = DatePicker(label ?? field.label ?? field.name, selection: picked, in: range, displayedComponents: .date)
-            .labelsHidden().accessibilityLabel(label ?? field.label ?? field.name)
+            .labelsHidden().accessibilityLabel(label ?? field.label ?? field.name).accessibilityHint(hint)
+            .tint(warn ? palette.amber : palette.lead)
             .environment(\.timeZone, TimeZone(identifier: "UTC") ?? .current)
         #if os(watchOS)
             return p

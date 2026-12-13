@@ -9,3 +9,9 @@
 .ml{flex:1 1 100%;display:flex;flex-direction:column;gap:var(--s1);min-width:0}
 .ml textarea{box-sizing:border-box;width:100%;resize:none;overflow-y:auto;font:inherit;font-size:var(--fs-input);line-height:1.4;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s1) var(--s2)}
 .ml .mc{align-self:flex-end;color:var(--mute);font-size:var(--fs-meta);font-variant-numeric:tabular-nums}
+.b-changed{display:inline-block;flex:none;width:calc(var(--s1) + var(--ring));height:calc(var(--s1) + var(--ring));border-radius:var(--s2);background:var(--l);vertical-align:middle;margin-inline-start:var(--s1)}
+.fd .fl:has(>.fn.def:not(:empty)){display:flex;flex-direction:column;flex:1;min-width:0}
+.fd .fl:has(>.fn.def:not(:empty))>.fk{flex:none}
+.fd .fn.def:not(:empty){display:block;font-size:var(--fs-meta);color:var(--fk-a)}
+.fd.chg:not(.err) input:not([type=checkbox]):not([type=radio]):not([type=range]),.fd.chg:not(.err) select,.fd.chg:not(.err) textarea{border-color:var(--a);color:var(--fk-a)}
+.fd.chg:not(.err) input[type=checkbox]{accent-color:var(--a)}

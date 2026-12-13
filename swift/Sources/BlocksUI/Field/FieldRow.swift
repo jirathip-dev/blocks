@@ -20,6 +20,8 @@ internal protocol FieldKind {
     var doc: String? { get }
     var was: String? { get }
     var error: String? { get }
+    var changed: Bool? { get }
+    var `default`: FieldDefault? { get }
     var enabled: Expr? { get }
     var start: JSONValue? { get }
     var edit: FieldEdit { get }
@@ -55,23 +57,5 @@ extension Field {
         #endif
         case .otherField(let v): PlainField(json: v)
         }
-    }
-}
-
-/// A field of a type this renderer has no view for: drawn as a one-line text input.
-internal struct PlainField: FieldKind {
-    internal let json: JSONValue
-    internal var name: String { json.string("name") ?? "" }
-    internal var label: String? { json.string("label") }
-    internal var badge: Blocks.Label? { try? json["badge"]?.decode(Blocks.Label.self) }
-    internal var doc: String? { json.string("doc") }
-    internal var was: String? { json.string("was") }
-    internal var error: String? { json.string("error") }
-    internal var enabled: Expr? { try? json["enabled"]?.decode(Expr.self) }
-    internal var start: JSONValue? { json["value"] }
-    internal var edit: FieldEdit { .type(secure: false, hint: json.string("placeholder"), number: false) }
-
-    internal func shown(_ value: JSONValue?, edited: Bool) -> String {
-        value?.string ?? value?.number?.formatted() ?? json.string("placeholder") ?? ""
     }
 }

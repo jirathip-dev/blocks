@@ -84,9 +84,12 @@ internal struct RowBlock: View {
             VStack(alignment: .leading, spacing: 2) {
                 if let title = block.title {
                     let keyed = block.key.map { Text("\(Text($0).foregroundStyle(palette.mute)) \(title)") }
-                    (keyed ?? Text(title)).ui(15, commandRow != nil && commandRow == block.id ? .semibold : .medium, look).lineLimit(1)
-                    .foregroundStyle(
-                        style == "destructive" ? palette.red : style == "link" ? palette.link : palette.foreground)
+                    HStack(spacing: Scale.gap) {
+                        (keyed ?? Text(title)).ui(15, commandRow != nil && commandRow == block.id ? .semibold : .medium, look).lineLimit(1)
+                            .foregroundStyle(
+                                style == "destructive" ? palette.red : style == "link" ? palette.link : palette.foreground)
+                        if block.changed == true { ChangedDot() }
+                    }
                     .frame(idealWidth: ideal, alignment: .leading)
                 }
                 ForEach(lines.indices, id: \.self) { n in
@@ -118,11 +121,6 @@ internal struct RowBlock: View {
         .padding(.leading, CGFloat(block.indent ?? 0) * 18).padding(.horizontal, 12).frame(minHeight: 44)
         .background(block.current == true ? palette.line : .clear, in: pills ? AnyShape(Capsule()) : AnyShape(Rectangle()))
         .contentShape(.rect)
-        .overlay(alignment: .leading) {
-            if block.changed == true {
-                RoundedRectangle(cornerRadius: look.radius(2)).fill(palette.lead).frame(width: 3).padding(.vertical, 10)
-            }
-        }
         .modifier(Lifted(lifted: block.lifted == true))
     }
 

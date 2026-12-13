@@ -126,6 +126,16 @@ function tick(b: Row, c: Ctx): HTMLElement[] {
   return [l];
 }
 
+function changedDot(b: Row, c: Ctx): HTMLElement[] {
+  if (!b.changed) return [];
+  const d = el("span", "b-changed");
+  const w = words["changed"]?.[c.locale?.lang === "th" ? 1 : 0] ?? "changed";
+  d.setAttribute("role", "img");
+  d.setAttribute("aria-label", w);
+  d.title = w;
+  return [d];
+}
+
 export function row(b: Row, c: Ctx): HTMLElement {
   const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
   const rounds = b.rounds ?? [];
@@ -139,7 +149,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
   const badge = b.badge == null ? null : tone(b.badge);
   const fig = b.figure == null ? null : figure(b.figure, `${c.screen}:${String(b.id)}`, c);
   if (fig instanceof Element) fig.classList.add("b-row__figure");
-  const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? ""));
+  const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? "", ...changedDot(b, c)));
   if (badge) main.append(" ", tagged("b-row__badge", badge));
   if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, ...marked(sub)));
   if (!open) for (const m of (b.meta ?? []).map(tone)) main.append(h("span", `rs b-row__meta ${m.tone ?? ""}`, ticked(m.text)));

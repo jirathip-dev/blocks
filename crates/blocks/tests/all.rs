@@ -1,6 +1,7 @@
 mod append;
 mod boxplot;
 mod catalog;
+mod changed;
 mod check;
 mod chip;
 mod diff;

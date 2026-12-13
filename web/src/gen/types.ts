@@ -72,7 +72,7 @@ export type ChoiceDefault = { label?: string | null; until: string; value: strin
 
 export type ChoiceOption = { acts?: Act[] | null; confirm?: Confirm | null; label: string; src?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
 
-export type ColourField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; palette?: SeriesHue[] | null; show?: Expr | null; value?: SeriesHue | null; was?: string | null };
+export type ColourField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; palette?: SeriesHue[] | null; show?: Expr | null; value?: SeriesHue | null; was?: string | null };
 
 export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; facet?: boolean | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; pin?: Align | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 
@@ -90,7 +90,7 @@ export type Confirm = { destructive?: boolean | null; message?: string | null; o
 
 export type CursorShape = "block" | "bar" | "underline";
 
-export type DateField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max?: string | null; min?: string | null; name: string; open?: boolean | null; range?: boolean | null; show?: Expr | null; today?: boolean | null; value?: string | null; was?: string | null };
+export type DateField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max?: string | null; min?: string | null; name: string; open?: boolean | null; range?: boolean | null; show?: Expr | null; today?: boolean | null; value?: string | null; was?: string | null };
 
 export type DaySpan = { end: string; id?: string | null; row?: string | null; start: string };
 
@@ -121,6 +121,8 @@ export type FaceName = "kook" | "owo" | "zap" | "tin" | "bit" | "dj" | "moss" | 
 export type Fallback = { subtitle?: string | null; tap?: Tap | null; title: string };
 
 export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | ({ type: "date" } & DateField) | ({ type: "colour" } & ColourField) | ({ type: "signature" } & SignatureField) | (OtherField & { [key: string]: unknown });
+
+export type FieldDefault = FieldValue | NamedDefault;
 
 export type FieldDrawn = "native" | "plain" | "hidden";
 
@@ -274,6 +276,8 @@ export type More = string | Page;
 
 export type Named = { chart: ChartKind; currency?: string | null; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
 
+export type NamedDefault = { label?: string | null; value: FieldValue };
+
 export type NamedTool = { icon?: string | null; kind: MarkKind; label?: string | null };
 
 export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavLink[] | null; groups: NavGroup[]; id?: string | null; label: string; phone?: NavPhone | null; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
@@ -302,7 +306,7 @@ export type Op = { op: "merge"; fields: Record<string, unknown>; id: string } | 
 
 export type Other = { for?: string | null; placeholder?: string | null };
 
-export type OtherField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; type: string; was?: string | null };
+export type OtherField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; type: string; was?: string | null };
 
 export type Page = { action: string; cursor: string };
 
@@ -330,7 +334,7 @@ export type PickOption = { label: string; value: string };
 
 export type Picked = string | string[];
 
-export type PickerField = { as?: PickerLook | null; badge?: Label | null; checks?: Check[] | null; clear?: boolean | null; create?: boolean | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; multi?: boolean | null; name: string; open?: boolean | null; options?: string[] | null; query?: string | null; search?: boolean | null; show?: Expr | null; value?: FieldValue | null; values?: string[] | null; was?: string | null };
+export type PickerField = { as?: PickerLook | null; badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; clear?: boolean | null; create?: boolean | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; multi?: boolean | null; name: string; open?: boolean | null; options?: string[] | null; query?: string | null; search?: boolean | null; show?: Expr | null; value?: FieldValue | null; values?: string[] | null; was?: string | null };
 
 export type PickerLook = "dropdown" | "segmented";
 
@@ -380,7 +384,7 @@ export type Run = { action: string; command: string; dir?: string | null; id?: s
 
 export type SaveState = "saved" | "dirty" | "saving" | "conflict";
 
-export type ScanField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; file?: FileRef | null; label?: string | null; max?: number | null; name: string; open?: boolean | null; show?: Expr | null; was?: string | null };
+export type ScanField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; file?: FileRef | null; label?: string | null; max?: number | null; name: string; open?: boolean | null; show?: Expr | null; was?: string | null };
 
 export type Scene = { id?: string | null; label?: string | null; lanes?: Lane[] | null; load?: Load | null; repos?: SceneRepo[] | null; show?: Expr | null; weather?: Weather | null };
 
@@ -402,11 +406,11 @@ export type ScreenSearch = { action: string; placeholder?: string | null; result
 
 export type ScreenWidth = "narrow" | "medium" | "wide";
 
-export type SearchField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; filters?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: string | null; was?: string | null };
+export type SearchField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; filters?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: string | null; was?: string | null };
 
 export type Secret = { action: string; id?: string | null; label?: string | null; name: string; placeholder?: string | null; set?: boolean | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
-export type SecretField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
+export type SecretField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
 
 export type Section = { bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; header?: string | null; id?: string | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 
@@ -438,11 +442,11 @@ export type Severity = "error" | "warn";
 
 export type Shown = string | number | Bound | Time;
 
-export type SignatureField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; file?: FileRef | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; typed?: boolean | null; was?: string | null };
+export type SignatureField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; file?: FileRef | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; typed?: boolean | null; was?: string | null };
 
 export type Sky = "clear" | "windy" | "fog" | "storm";
 
-export type SliderField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max: number; min: number; name: string; open?: boolean | null; show?: Expr | null; step?: number | null; unit?: string | null; value?: number | null; was?: string | null };
+export type SliderField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max: number; min: number; name: string; open?: boolean | null; show?: Expr | null; step?: number | null; unit?: string | null; value?: number | null; was?: string | null };
 
 export type SortDir = "asc" | "desc";
 
@@ -518,11 +522,11 @@ export type Terminal = { cols: number; cursor: TermCursor; earlier?: Page | null
 
 export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; parts?: Part[] | null; show?: Expr | null; size?: number | null; streaming?: boolean | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
 
-export type TextField = { badge?: Label | null; checks?: Check[] | null; currency?: string | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type TextField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; currency?: string | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
 
 export type TextStyle = "body" | "footnote";
 
-export type TickField = { badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; name: string; on?: boolean | null; open?: boolean | null; placeholder?: string | null; show?: Expr | null; sub?: string | null; value?: FieldValue | null; was?: string | null };
+export type TickField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; name: string; on?: boolean | null; open?: boolean | null; placeholder?: string | null; show?: Expr | null; sub?: string | null; value?: FieldValue | null; was?: string | null };
 
 export type Tile = { label: string; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value: Shown };
 
@@ -538,7 +542,7 @@ export type Timings = { first_paint_ms: number; frames_over_budget?: number | nu
 
 export type Toast = { fallback?: Fallback | null; haptic?: Haptic | null; id?: string | null; show?: Expr | null; title: string; tone?: Tone | null; undo?: Undo | null };
 
-export type ToggleField = { as?: ToggleLook | null; badge?: Label | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type ToggleField = { as?: ToggleLook | null; badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
 
 export type ToggleLook = "switch" | "check";
 
@@ -562,7 +566,7 @@ export type TreeNode = { children: TreeNode[]; drawn: TreeDrawn; fields?: FieldN
 
 export type Undo = { action: string; confirm?: Confirm | null; label?: string | null; values?: Record<string, unknown> | null };
 
-export type UploadField = { accept?: Accept[] | null; badge?: Label | null; capture?: boolean | null; checks?: Check[] | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; files?: FileRef[] | null; label?: string | null; many?: boolean | null; mb?: number | null; name: string; open?: boolean | null; show?: Expr | null; style?: UploadStyle | null; was?: string | null };
+export type UploadField = { accept?: Accept[] | null; badge?: Label | null; capture?: boolean | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; files?: FileRef[] | null; label?: string | null; many?: boolean | null; mb?: number | null; name: string; open?: boolean | null; show?: Expr | null; style?: UploadStyle | null; was?: string | null };
 
 export type UploadStyle = "files" | "photo";
 

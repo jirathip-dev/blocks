@@ -33,4 +33,5 @@ export { tickHeld } from "./field/tick.ts";
 export { dayShown, dayStart } from "./field/date.ts";
 export { swatches } from "./field/colour.ts";
 export { accepts, fill, held, hint, ids, pick, picked, refused, scanHeld, scanHint, scanLine, scanned, scanner, send, sized, status, waits, type FileRow, type FileState, type OnFile, type Picked, type ScanRow } from "./field/files.ts";
+export { defaultNote, isChanged } from "./field/changed.ts";
 export type { Fault } from "../gen/shapes.ts";

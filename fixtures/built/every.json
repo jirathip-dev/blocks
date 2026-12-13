@@ -3512,6 +3512,13 @@
       "type": "row"
     },
     {
+      "changed": true,
+      "id": "changed",
+      "subtitle": "Overridden for this job",
+      "title": "Safety briefing",
+      "type": "row"
+    },
+    {
       "avatars": [
         "JK",
         "AL"
@@ -4083,6 +4090,67 @@
         }
       ],
       "id": "contact",
+      "type": "form"
+    },
+    {
+      "action": "recalc",
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "default": {
+            "label": "company 0.005 %",
+            "value": "0.005"
+          },
+          "keyboard": "number",
+          "label": "Drift %",
+          "name": "drift",
+          "type": "text",
+          "value": "0.008"
+        },
+        {
+          "default": "Auto",
+          "label": "Mode",
+          "name": "mode",
+          "options": [
+            "Auto",
+            "Manual"
+          ],
+          "type": "picker",
+          "value": "Manual"
+        },
+        {
+          "default": 15,
+          "label": "Margin",
+          "max": 100,
+          "min": 0,
+          "name": "margin",
+          "step": 5,
+          "type": "slider",
+          "unit": "%",
+          "value": 30
+        },
+        {
+          "as": "check",
+          "changed": true,
+          "label": "Safety briefing",
+          "name": "safety",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "default": {
+            "label": "company on",
+            "value": true
+          },
+          "label": "Auto-adjust",
+          "name": "override",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "id": "changed",
       "type": "form"
     },
     {

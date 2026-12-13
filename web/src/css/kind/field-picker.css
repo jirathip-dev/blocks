@@ -32,3 +32,6 @@
 .cur{flex:2;display:flex;align-items:center;gap:var(--s1);min-width:0}
 .cur>.cuc{flex:none;color:var(--mute);font-size:var(--fs-meta)}
 .fd .cur>input{flex:1;min-width:0;text-align:end;font-variant-numeric:tabular-nums}
+.fd.chg:not(.err) .sgt{box-shadow:inset 0 0 0 1px var(--a)}
+.fd.chg:not(.err) .sgt>label:has(>input:checked){background:var(--fk-a);color:var(--bg)}
+.fd.chg:not(.err) .cb .chip{box-shadow:inset 0 0 0 1px var(--a);color:var(--fk-a)}

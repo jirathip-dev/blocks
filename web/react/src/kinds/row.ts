@@ -13,6 +13,7 @@ import { menu } from "../menu.ts";
 import { Across, Tiles } from "./list.ts";
 import { Peek } from "../peek.ts";
 import { meter, percent } from "./steps.ts";
+import { word as fieldWord } from "../fields/_view.ts";
 
 function marked(l: Label, cx: Ctx) {
   return typeof l.text === "string" && l.hits?.length ? hitRuns(l.text, l.hits).map((r) => (r.hit ? h("b", "", null, r.text) : r.text)) : [ticked(l.text, cx)];
@@ -106,7 +107,9 @@ export function row({ b, hooks }: V<Row>) {
   const open = last !== undefined && (last.state === "needs") !== flip;
   const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const badge = b.badge ? [" ", tagged("b-row__badge", b.badge, cx)] : [];
-  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? ""), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, ...(open ? [] : (b.meta ?? []).map((m) => (typeof m === "string" ? { text: m } : m)).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked(m.text, cx)))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const changed = fieldWord(cx, "changed");
+  const changedDot = b.changed ? h("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
+  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, ...(open ? [] : (b.meta ?? []).map((m) => (typeof m === "string" ? { text: m } : m)).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked(m.text, cx)))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts = [tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across && b.id ? unread(b, cx.locale.lang === "th") : "";
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined, "aria-description": told || undefined };

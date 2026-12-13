@@ -36,6 +36,12 @@ button:disabled{cursor:not-allowed}
 .ml{flex:1 1 100%;display:flex;flex-direction:column;gap:var(--s1);min-width:0}
 .ml textarea{box-sizing:border-box;width:100%;resize:none;overflow-y:auto;font:inherit;font-size:var(--fs-input);line-height:1.4;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s1) var(--s2)}
 .ml .mc{align-self:flex-end;color:var(--mute);font-size:var(--fs-meta);font-variant-numeric:tabular-nums}
+.b-changed{display:inline-block;flex:none;width:calc(var(--s1) + var(--ring));height:calc(var(--s1) + var(--ring));border-radius:var(--s2);background:var(--l);vertical-align:middle;margin-inline-start:var(--s1)}
+.fd .fl:has(>.fn.def:not(:empty)){display:flex;flex-direction:column;flex:1;min-width:0}
+.fd .fl:has(>.fn.def:not(:empty))>.fk{flex:none}
+.fd .fn.def:not(:empty){display:block;font-size:var(--fs-meta);color:var(--fk-a)}
+.fd.chg:not(.err) input:not([type=checkbox]):not([type=radio]):not([type=range]),.fd.chg:not(.err) select,.fd.chg:not(.err) textarea{border-color:var(--a);color:var(--fk-a)}
+.fd.chg:not(.err) input[type=checkbox]{accent-color:var(--a)}
 .mnu{flex-direction:column;box-sizing:border-box;min-inline-size:calc(var(--hit) * 4);max-inline-size:min(calc(var(--hit) * 8),calc(100% - 2 * var(--s4)));max-block-size:calc(100% * .6);overflow:auto;margin:auto;padding:var(--s1) 0;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
 .mnu:popover-open{display:flex}
 @supports (position-area:block-end){.mnu{inset:auto;margin:var(--s1) 0;position-area:block-end span-inline-start;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}}
@@ -268,13 +274,17 @@ button.tag.hue:active{background:var(--hue);color:var(--ink)}
 .cfg .fk{flex:none;max-width:100%;color:var(--fg)}
 .cfg .fn{flex-basis:100%;display:block;font-size:var(--fs-meta);color:var(--mute)}
 .cfg .fn.was{color:var(--l)}
+.cfg .fn.def{color:var(--fk-a)}
 .cfg .fn.err{color:var(--r)}
 .cfg input:not([type=checkbox]),.cfg select{box-sizing:border-box;width:100%;height:calc(var(--ctl) + var(--s2));border-radius:var(--radius);background:var(--bg)}
 .cfg input::placeholder{color:var(--mute)}
 .cfg .fd.err input,.cfg .fd.err select{box-shadow:inset 3px 0 0 var(--r)}
+.cfg .fd.chg:not(.err) input:not([type=checkbox]),.cfg .fd.chg:not(.err) select{box-shadow:inset var(--mark) 0 0 var(--a)}
 .cfg input:focus-visible,.cfg select:focus-visible,.cfg .fd.open input,.cfg .fd.open select{outline:2px solid var(--l);outline-offset:-1px}
 .cfg input[role=switch]{appearance:none;margin:0;width:36px;height:20px;border-radius:var(--radius);cursor:pointer;background:linear-gradient(var(--bg),var(--bg)) no-repeat 3px 50%/14px 14px,var(--edge)}
 .cfg input[role=switch]:checked{background-position:calc(100% - 3px) 50%;background-color:var(--l)}
+.cfg .fd.chg:not(.err) input[role=switch]{box-shadow:inset 0 0 0 1px var(--a)}
+.cfg .fd.chg:not(.err) input[role=switch]:checked{background-color:var(--a)}
 .cfg input[role=switch]:focus-visible{outline:2px solid var(--l);outline-offset:2px}
 .cfg .bar{display:flex;justify-content:flex-end;gap:var(--s3);padding-top:var(--s2)}
 @container (max-width:480px){.cfg .fd:not(.tg){grid-template-columns:minmax(0,1fr)}}
@@ -463,6 +473,9 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .cur{flex:2;display:flex;align-items:center;gap:var(--s1);min-width:0}
 .cur>.cuc{flex:none;color:var(--mute);font-size:var(--fs-meta)}
 .fd .cur>input{flex:1;min-width:0;text-align:end;font-variant-numeric:tabular-nums}
+.fd.chg:not(.err) .sgt{box-shadow:inset 0 0 0 1px var(--a)}
+.fd.chg:not(.err) .sgt>label:has(>input:checked){background:var(--fk-a);color:var(--bg)}
+.fd.chg:not(.err) .cb .chip{box-shadow:inset 0 0 0 1px var(--a);color:var(--fk-a)}
 .scd{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--fg)}
 .scd::backdrop{background:var(--scrim)}
 .scw{container-type:inline-size;height:100%;min-height:0}
@@ -588,6 +601,8 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .fs:has(input:disabled) .fsv{color:var(--mute)}
 .fs:has(input:disabled) input{cursor:default}
 .fd.sl.err .fs{box-shadow:inset var(--mark) 0 0 var(--r);padding-left:var(--s3)}
+.fd.sl.chg:not(.err) .fsv{color:var(--fk-a)}
+.fd.sl.chg:not(.err) .fst>b,.fd.sl.chg:not(.err) .fsb{background:var(--a)}
 .fs>.fe{padding:0;box-shadow:none;border:0}
 @media (max-width:600px){.fd.sl{flex-direction:column;align-items:stretch}}
 .fd.tk,.cfg .fd.tk{display:flex;align-items:start;gap:var(--s2);padding:var(--s2) 0}
@@ -600,6 +615,7 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .tk .fn{display:block;font-size:var(--fs-meta);color:var(--mute);text-align:end}
 .tk .fn:empty{display:none}
 .tk .fn.was{color:var(--l)}
+.tk .fn.def{color:var(--fk-a)}
 .tk .fn.err{color:var(--r)}
 .fd.up{align-items:start;padding:var(--s2) 0}
 .fd.up>.fu{flex:2}
@@ -653,6 +669,7 @@ font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-
 .form.inline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
 .form.inline>.fd{flex:0 1 auto;gap:var(--s2);border:0;min-width:0}
 .form.inline>.fd>.fl{flex:none;display:flex;align-items:center;gap:var(--s2)}
+.form.inline>.fd>.fl:has(>.fn.def:not(:empty)){flex-direction:column;align-items:flex-start}
 .form.inline .fk{flex:none;white-space:nowrap;color:var(--mute)}
 .form.inline .fn:empty{display:none}
 .form.inline>.fd>select,.form.inline>.fd>input:not([type=checkbox]),.form.inline .pk,.form.inline .dtr,.form.inline .dtf,.form.inline>.fd>.sg,.form.inline>.fd>.swb{flex:none}

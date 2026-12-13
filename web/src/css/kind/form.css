@@ -14,6 +14,7 @@
 .form.inline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
 .form.inline>.fd{flex:0 1 auto;gap:var(--s2);border:0;min-width:0}
 .form.inline>.fd>.fl{flex:none;display:flex;align-items:center;gap:var(--s2)}
+.form.inline>.fd>.fl:has(>.fn.def:not(:empty)){flex-direction:column;align-items:flex-start}
 .form.inline .fk{flex:none;white-space:nowrap;color:var(--mute)}
 .form.inline .fn:empty{display:none}
 .form.inline>.fd>select,.form.inline>.fd>input:not([type=checkbox]),.form.inline .pk,.form.inline .dtr,.form.inline .dtf,.form.inline>.fd>.sg,.form.inline>.fd>.swb{flex:none}

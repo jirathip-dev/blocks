@@ -32,6 +32,7 @@ internal struct LinesRow: View {
         let palette = look.palette
         if behaved.edited.contains(field.name), let say = behaved.view.says[field.name] { return (say, palette.red) }
         if let error = field.error { return (error, palette.red) }
+        if let def = field.defaultNote(.string(text)) { return (def, palette.amber) }
         if let was = field.was { return ("\(fieldWords["was"]?.en ?? "was") \(was)", palette.lead) }
         return field.doc.map { ($0, palette.mute) }
     }
@@ -39,6 +40,10 @@ internal struct LinesRow: View {
     internal var body: some View {
         let palette = look.palette
         let lines = Int(Swift.max(1, field.lines ?? 1))
+        let changed = field.isChanged(.string(text))
+        let def = field.defaultNote(.string(text))
+        let hasError = (behaved.edited.contains(field.name) && behaved.view.says[field.name] != nil) || field.error != nil
+        let warn = changed && !hasError
         VStack(alignment: .leading, spacing: Scale.pad) {
             FieldBadgeRow(badge: field.badge) {
                 Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
@@ -46,7 +51,12 @@ internal struct LinesRow: View {
             if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint) }
             SwiftUI.TextField(field.placeholder ?? "", text: $text, axis: .vertical)
                 .lineLimit(lines...(lines * 2)).ui(Scale.cell, .regular, look).accessibilityLabel(field.label ?? field.name)
+                .accessibilityHint(changed ? (def ?? fieldWord("changed")) : "")
+                .foregroundStyle(warn ? palette.amber : palette.foreground)
                 .padding(Scale.gap).background(palette.background.opacity(Scale.blink), in: .rect(cornerRadius: look.radius(Scale.cell)))
+                .overlay {
+                    if warn { RoundedRectangle(cornerRadius: look.radius(Scale.cell)).strokeBorder(palette.amber, lineWidth: 1) }
+                }
             if let max = field.max {
                 Text("\(text.utf16.count)/\(max)").ui(Scale.count, .regular, look).foregroundStyle(palette.mute)
                     .frame(maxWidth: .infinity, alignment: .trailing)
@@ -81,16 +91,25 @@ internal struct MoneyRow: View {
         _text = State(initialValue: Blocks.TextField.grouped(start?.string ?? start?.number.map { FieldValue.number($0).option } ?? ""))
     }
 
+    private var now: JSONValue {
+        Blocks.TextField.ungrouped(text).map(JSONValue.number) ?? .string(text)
+    }
+
     private var note: (text: String, tint: Color)? {
         let palette = look.palette
         if behaved.edited.contains(field.name), let say = behaved.view.says[field.name] { return (say, palette.red) }
         if let error = field.error { return (error, palette.red) }
+        if let def = field.defaultNote(now) { return (def, palette.amber) }
         if let was = field.was { return ("\(fieldWord("was")) \(was)", palette.lead) }
         return field.doc.map { ($0, palette.mute) }
     }
 
     internal var body: some View {
         let palette = look.palette
+        let changed = field.isChanged(now)
+        let def = field.defaultNote(now)
+        let hasError = (behaved.edited.contains(field.name) && behaved.view.says[field.name] != nil) || field.error != nil
+        let warn = changed && !hasError
         VStack(alignment: .leading, spacing: Scale.pad) {
             FieldBadgeRow(badge: field.badge) {
                 Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
@@ -100,6 +119,8 @@ internal struct MoneyRow: View {
                 Text(field.currency ?? "").ui(Scale.cell, .regular, look).foregroundStyle(palette.mute).accessibilityHidden(true)
                 let input = SwiftUI.TextField(field.placeholder ?? "", text: $text)
                     .ui(Scale.cell, .regular, look).monospacedDigit().accessibilityLabel(field.label ?? field.name)
+                    .accessibilityHint(changed ? (def ?? fieldWord("changed")) : "")
+                    .foregroundStyle(warn ? palette.amber : palette.foreground)
                 #if os(iOS)
                     input.keyboardType(.decimalPad)
                 #else
@@ -107,6 +128,9 @@ internal struct MoneyRow: View {
                 #endif
             }
             .padding(Scale.gap).background(palette.background.opacity(Scale.blink), in: .rect(cornerRadius: look.radius(Scale.cell)))
+            .overlay {
+                if warn { RoundedRectangle(cornerRadius: look.radius(Scale.cell)).strokeBorder(palette.amber, lineWidth: 1) }
+            }
         }
         .disabled(behaved.view.disabled.contains(field.name))
         .onChange(of: text) { _, typed in commit(typed) }

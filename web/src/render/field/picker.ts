@@ -31,6 +31,7 @@ export const picker: FieldView<Extract<Field, { type: "picker" }>> = {
     clr.setAttribute("aria-label", word(c, "clear"));
     clr.onclick = () => {
       s.value = "";
+      s.dispatchEvent(new CustomEvent("field", { bubbles: true, detail: { name: x.name, value: "" } }));
       c.set?.("");
     };
     return { el: h("span", "pk", s, clr), sent: () => s.value };

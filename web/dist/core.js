@@ -3056,6 +3056,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -3063,6 +3069,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -3549,6 +3565,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -3556,6 +3578,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -4450,6 +4482,16 @@ var defs = {
       },
       {
         "$ref": "#/$defs/OtherField"
+      }
+    ]
+  },
+  "FieldDefault": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/FieldValue"
+      },
+      {
+        "$ref": "#/$defs/NamedDefault"
       }
     ]
   },
@@ -7280,6 +7322,23 @@ var defs = {
     ],
     "type": "object"
   },
+  "NamedDefault": {
+    "properties": {
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "$ref": "#/$defs/FieldValue"
+      }
+    },
+    "required": [
+      "value"
+    ],
+    "type": "object"
+  },
   "NamedTool": {
     "properties": {
       "icon": {
@@ -7697,6 +7756,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -7704,6 +7769,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -8209,6 +8284,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -8228,6 +8309,16 @@ var defs = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -9174,6 +9265,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9181,6 +9278,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -9887,6 +9994,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -9894,6 +10007,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -10059,6 +10182,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10066,6 +10195,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -10541,6 +10680,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10548,6 +10693,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -10660,6 +10815,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -10667,6 +10828,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -11743,6 +11914,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -11756,6 +11933,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -11891,6 +12078,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -11898,6 +12091,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -12354,6 +12557,12 @@ var defs = {
           }
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -12361,6 +12570,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -12745,6 +12964,12 @@ var defs = {
           "null"
         ]
       },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
@@ -12752,6 +12977,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "divider": {
@@ -13572,6 +13807,68 @@ function scanLine(r, w) {
   return [head, r.pages ? fill2(w(r.pages > 1 ? "scannedN" : "scanned1"), { n: r.pages, kb: Math.max(1, Math.round(r.size / 1024)) }) : ""].filter(Boolean).join(" \xB7 ");
 }
 var scanHint = (x, w, on) => on ? fill2(w("scanHint"), { max: x.max ?? 20 }) : w("scanOff");
+
+// src/core/field/changed.ts
+function defaultValue(d) {
+  return typeof d === "object" && d !== null && "value" in d ? d.value : d;
+}
+function defaultLabel(d) {
+  return typeof d === "object" && d !== null && "label" in d && typeof d.label === "string" && d.label.length > 0 ? d.label : null;
+}
+function initialValue(x) {
+  if (x.type === "toggle") return x.value === true;
+  if (x.type === "slider") return x.value ?? x.min;
+  if (x.type === "tick") return x.on === true ? x.value ?? "" : false;
+  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "colour") return x.value ?? null;
+  return null;
+}
+function asText(now2) {
+  if (typeof now2 === "string") return now2;
+  if (typeof now2 === "number" || typeof now2 === "boolean") return String(now2);
+  return "";
+}
+function matchesDefault(now2, want, currency) {
+  if (typeof want === "boolean") return now2 === true === want;
+  if (typeof want === "number") {
+    let got = null;
+    if (typeof now2 === "number") got = now2;
+    else if (typeof now2 === "string") {
+      if (currency) got = ungrouped(now2);
+      else {
+        const t = now2.trim();
+        got = t.length > 0 ? Number(t) : null;
+      }
+    }
+    return got != null && Number.isFinite(got) && got === want;
+  }
+  return asText(now2) === want;
+}
+function isSlider(x) {
+  return x.type === "slider" && "min" in x && typeof x.min === "number" && "max" in x && typeof x.max === "number";
+}
+function currencyOf(x) {
+  return x.type === "text" && "currency" in x && typeof x.currency === "string" ? x.currency : null;
+}
+function isChanged(x, current) {
+  if (x.changed === true) return true;
+  if (x.changed === false) return false;
+  if (x.default == null) return false;
+  const now2 = current !== void 0 && current !== null ? current : initialValue(x);
+  return !matchesDefault(now2, defaultValue(x.default), currencyOf(x) != null);
+}
+function defaultNote(x, current, word) {
+  if (!isChanged(x, current) || x.default == null) return null;
+  const label = defaultLabel(x.default);
+  if (label != null) return label;
+  const v = defaultValue(x.default);
+  const code = currencyOf(x);
+  let shown2;
+  if (isSlider(x) && typeof v === "number") shown2 = reads(x, v);
+  else if (code != null && typeof v === "number") shown2 = `${code} ${grouped2(String(v))}`;
+  else if (typeof v === "boolean") shown2 = v ? "on" : "off";
+  else shown2 = String(v);
+  return `${word("default")} ${shown2}`;
+}
 export {
   accepts,
   actionOf,
@@ -13599,6 +13896,7 @@ export {
   curves,
   dayShown,
   dayStart,
+  defaultNote,
   defaultPair,
   defaultStyle,
   diagram,
@@ -13648,6 +13946,7 @@ export {
   images,
   import_,
   initial,
+  isChanged,
   island,
   kept,
   keyrow,

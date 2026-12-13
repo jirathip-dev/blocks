@@ -130,6 +130,14 @@ fn side(ui: &mut Ui, text: RichText) {
     });
 }
 
+pub(super) fn changed_dot(ui: &mut Ui, cx: &Cx<'_>) -> Response {
+    let (rect, r) = ui.allocate_exact_size(vec2(6.0, 6.0), Sense::hover());
+    ui.painter().circle_filled(rect.center(), 3.0, cx.look.lead(ui));
+    let name = cx.locale().word("changed");
+    r.widget_info(|| WidgetInfo::labeled(egui::Role::Image, true, name));
+    r.on_hover_text(name)
+}
+
 fn dot(ui: &mut Ui, cx: &Cx<'_>) {
     let tall = ui.text_style_height(&TextStyle::Body);
     let (at, r) = ui.allocate_exact_size(vec2(RING * 4.0, tall), Sense::hover());
@@ -193,11 +201,17 @@ fn left_col(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     ui.vertical(|ui| {
         ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
         let title = RichText::new(&b.title).color(look.fg(ui));
-        if let Some(k) = &b.key {
+        let changed = b.changed == Some(true);
+        if b.key.is_some() || changed {
             ui.horizontal(|ui| {
                 ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
-                bidi::label(ui, RichText::new(k).color(look.mute(ui)));
+                if let Some(k) = &b.key {
+                    bidi::label(ui, RichText::new(k).color(look.mute(ui)));
+                }
                 bidi::label(ui, title);
+                if changed {
+                    changed_dot(ui, cx);
+                }
             });
         } else {
             bidi::label(ui, title);

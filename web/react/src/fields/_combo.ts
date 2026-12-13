@@ -64,7 +64,7 @@ export function Combo({ x, c, attrs }: { x: PickerField; c: FieldCx; attrs: Reco
   const add = (n: number) => n === s.hits.length;
   const row = (o: string, n: number) =>
     h("div", [add(n) ? "add" : "", n === s.on ? "on" : ""].filter(Boolean).join(" "), { key: `${n}:${o}`, id: `${id}:${n}`, role: "option", "aria-selected": String(n === s.on), onMouseDown: (e: { preventDefault(): void }) => e.preventDefault(), onClick: () => s.pick(o) }, add(n) ? fill(w("pickAdd"), { q: o }) : o);
-  const own = { name: `${x.name}:q`, value: s.text, placeholder: w("pickFind"), autoComplete: "off", disabled: attrs["disabled"], role: "combobox", "aria-label": x.label ?? x.name, "aria-autocomplete": "list" };
+  const own = { name: `${x.name}:q`, value: s.text, placeholder: w("pickFind"), autoComplete: "off", disabled: attrs["disabled"], role: "combobox", "aria-label": x.label ?? x.name, "aria-autocomplete": "list", "aria-description": attrs["aria-description"] };
   const live = { "aria-expanded": String(s.open), "aria-controls": id, "aria-activedescendant": s.open && s.on >= 0 ? `${id}:${s.on}` : undefined };
   const on = { onFocus: s.focus, onBlur: s.blur, onChange: (e: { target: { value: string } }) => s.typed(e.target.value), onKeyDown: s.keys };
   const held = { type: "hidden", hidden: true, value: JSON.stringify(s.multi ? s.picked : s.value), "data-draft": c.key + x.name, "data-was": s.multi ? JSON.stringify(x.values ?? []) : JSON.stringify(String(x.value ?? "")) };

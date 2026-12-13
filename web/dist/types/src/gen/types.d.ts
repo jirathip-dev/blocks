@@ -290,7 +290,9 @@ export type ChoiceOption = {
 };
 export type ColourField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -360,7 +362,9 @@ export type Confirm = {
 export type CursorShape = "block" | "bar" | "underline";
 export type DateField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -495,6 +499,7 @@ export type Field = ({
 } & SignatureField) | (OtherField & {
     [key: string]: unknown;
 });
+export type FieldDefault = FieldValue | NamedDefault;
 export type FieldDrawn = "native" | "plain" | "hidden";
 export type FieldNode = {
     drawn: FieldDrawn;
@@ -952,6 +957,10 @@ export type Named = {
     title: string;
     x: string[];
 };
+export type NamedDefault = {
+    label?: string | null;
+    value: FieldValue;
+};
 export type NamedTool = {
     icon?: string | null;
     kind: MarkKind;
@@ -1067,7 +1076,9 @@ export type Other = {
 };
 export type OtherField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1164,9 +1175,11 @@ export type Picked = string | string[];
 export type PickerField = {
     as?: PickerLook | null;
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
     clear?: boolean | null;
     create?: boolean | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1347,7 +1360,9 @@ export type Run = {
 export type SaveState = "saved" | "dirty" | "saving" | "conflict";
 export type ScanField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1453,7 +1468,9 @@ export type ScreenSearch = {
 export type ScreenWidth = "narrow" | "medium" | "wide";
 export type SearchField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1480,7 +1497,9 @@ export type Secret = {
 };
 export type SecretField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1560,7 +1579,9 @@ export type Severity = "error" | "warn";
 export type Shown = string | number | Bound | Time;
 export type SignatureField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1576,7 +1597,9 @@ export type SignatureField = {
 export type Sky = "clear" | "windy" | "fog" | "storm";
 export type SliderField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1850,8 +1873,10 @@ export type Text = {
 };
 export type TextField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
     currency?: string | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1870,7 +1895,9 @@ export type TextField = {
 export type TextStyle = "body" | "footnote";
 export type TickField = {
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -1949,7 +1976,9 @@ export type Toast = {
 export type ToggleField = {
     as?: ToggleLook | null;
     badge?: Label | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;
@@ -2017,7 +2046,9 @@ export type UploadField = {
     accept?: Accept[] | null;
     badge?: Label | null;
     capture?: boolean | null;
+    changed?: boolean | null;
     checks?: Check[] | null;
+    default?: FieldDefault | null;
     divider?: boolean | null;
     doc?: string | null;
     enabled?: Expr | null;

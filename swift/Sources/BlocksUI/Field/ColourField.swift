@@ -25,23 +25,32 @@ internal struct ColourRow: View {
 
     internal var body: some View {
         let palette = look.palette
+        let current = now.map(JSONValue.string)
+        let changed = field.isChanged(current)
+        let def = field.defaultNote(current)
+        let warn = changed && field.error == nil
         VStack(alignment: .leading, spacing: Scale.pad) {
             FieldBadgeRow(badge: field.badge) {
                 Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
             }
-            if let error = field.error { Text(error).ui(Scale.count, .regular, look).foregroundStyle(palette.red) }
+            if let error = field.error {
+                Text(error).ui(Scale.count, .regular, look).foregroundStyle(palette.red)
+            } else if let def {
+                Text(def).ui(Scale.count, .regular, look).foregroundStyle(palette.amber)
+            }
             HStack(spacing: 0) {
                 ForEach(field.swatches, id: \.slot) { s in
                     let on = now == s.hue.rawValue
                     Button { set(s.hue.rawValue) } label: {
                         Circle().fill(palette.series(s.slot)).frame(width: Scale.icon, height: Scale.icon)
-                            .overlay { if on { Circle().strokeBorder(palette.foreground, lineWidth: Token.ring) } }
+                            .overlay { if on { Circle().strokeBorder(warn ? palette.amber : palette.foreground, lineWidth: Token.ring) } }
                             .frame(minWidth: 44, minHeight: 44)
                     }
                     .buttonStyle(.plain).accessibilityLabel(s.hue.rawValue).accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
             .accessibilityElement(children: .contain).accessibilityLabel(field.label ?? field.name)
+            .accessibilityHint(changed ? (def ?? fieldWord("changed")) : "")
         }
         .disabled(behaved.view.disabled.contains(field.name))
     }

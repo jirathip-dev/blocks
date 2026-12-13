@@ -110,6 +110,19 @@ internal struct PhaseDot: View {
     }
 }
 
+internal struct ChangedDot: View {
+    @Environment(\.look) private var look
+
+    internal var body: some View {
+        Circle()
+            .fill(look.palette.lead)
+            .frame(width: Scale.gap, height: Scale.gap)
+            .accessibilityElement()
+            .accessibilityAddTraits(.isImage)
+            .accessibilityLabel(fieldWord("changed"))
+    }
+}
+
 internal struct AvatarRow: View {
     @Environment(\.look) private var look
     internal let avatars: [String]

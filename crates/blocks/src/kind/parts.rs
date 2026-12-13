@@ -376,6 +376,89 @@ pub enum FieldValue {
     Flag(bool),
 }
 
+impl Default for FieldValue {
+    fn default() -> Self {
+        Self::Text(String::new())
+    }
+}
+
+wire! {
+    /// A field's default value paired with the short note shown when overridden (e.g. "company 0.005 %").
+    pub struct NamedDefault {
+        value: FieldValue,
+        label: Option<String>,
+    }
+}
+
+/// A field's default: a bare value, or a value paired with a short `label` shown when overridden.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum FieldDefault {
+    Value(FieldValue),
+    Named(NamedDefault),
+}
+
+impl FieldDefault {
+    /// The underlying default value the field is compared against.
+    #[must_use]
+    pub fn value(&self) -> &FieldValue {
+        match self {
+            Self::Value(v) => v,
+            Self::Named(n) => &n.value,
+        }
+    }
+
+    /// The custom short note naming the default, when supplied.
+    #[must_use]
+    pub fn label(&self) -> Option<&str> {
+        match self {
+            Self::Value(_) => None,
+            Self::Named(n) => n.label.as_deref().filter(|s| !s.is_empty()),
+        }
+    }
+
+    /// The underlying default value formatted as plain text.
+    #[must_use]
+    pub fn shown(&self) -> String {
+        match self.value() {
+            FieldValue::Text(s) => s.clone(),
+            FieldValue::Number(n) => n.to_string(),
+            FieldValue::Flag(b) => if *b { "on" } else { "off" }.into(),
+        }
+    }
+}
+
+impl From<FieldValue> for FieldDefault {
+    fn from(v: FieldValue) -> Self {
+        Self::Value(v)
+    }
+}
+
+impl From<NamedDefault> for FieldDefault {
+    fn from(n: NamedDefault) -> Self {
+        Self::Named(n)
+    }
+}
+
+impl From<&str> for FieldDefault {
+    fn from(s: &str) -> Self {
+        Self::Value(FieldValue::Text(s.into()))
+    }
+}
+
+impl From<String> for FieldDefault {
+    fn from(s: String) -> Self {
+        Self::Value(FieldValue::Text(s))
+    }
+}
+
+impl From<bool> for FieldDefault {
+    fn from(b: bool) -> Self {
+        Self::Value(FieldValue::Flag(b))
+    }
+}
+
 wire! {
     /// A screen's bar of unsaved changes.
     pub struct Pending {

@@ -44,10 +44,19 @@ internal struct FieldRow: View {
         let palette = look.palette
         let held = copyable
         let off = behaved.view.disabled.contains(name)
-        let title = Text(field.label ?? name).ui(14, .regular, look).foregroundStyle(palette.mute)
+        let changed = field.isChanged(value)
+        let def = field.defaultNote(value)
+        let hasError = (behaved.edited.contains(name) && behaved.view.says[name] != nil) || field.error != nil
+        let warn = changed && !hasError
+        let hint = changed ? (def ?? fieldWord("changed")) : ""
+        let title = HStack(spacing: Scale.gap) {
+            Text(field.label ?? name).ui(14, .regular, look).foregroundStyle(palette.mute)
+            if field is ToggleField, changed { ChangedDot() }
+        }
         let shown = revealed ? held ?? "" : field.shown(value, edited: edits[name] != nil)
-        let valueText = Text(shown).ui(14, .regular, look)
-        let check = Image(systemName: value?.bool == true ? "checkmark.square.fill" : "square").foregroundStyle(palette.lead)
+        let valueText = Text(shown).ui(14, .regular, look).foregroundStyle(warn ? palette.amber : palette.foreground)
+        let check = Image(systemName: value?.bool == true ? "checkmark.square.fill" : "square")
+            .foregroundStyle(warn ? palette.amber : palette.lead)
         return HStack(spacing: Scale.gap) {
             if let badge = field.badge, badge.popover != nil {
                 HStack {
@@ -55,6 +64,7 @@ internal struct FieldRow: View {
                         Button(action: tap) { check }
                             .buttonStyle(.plain).disabled(off)
                             .accessibilityLabel(field.label ?? name)
+                            .accessibilityHint(hint)
                             .accessibilityAddTraits(value?.bool == true ? .isSelected : [])
                     }
                     stack {
@@ -67,6 +77,7 @@ internal struct FieldRow: View {
                         Button(action: tap) { valueText }
                             .buttonStyle(.plain).disabled(off)
                             .accessibilityLabel(shown.isEmpty ? (field.label ?? name) : "\(field.label ?? name), \(shown)")
+                            .accessibilityHint(hint)
                     }
                 }
             } else {
@@ -79,14 +90,18 @@ internal struct FieldRow: View {
                     }
                     .contentShape(.rect)
                 }
-                .buttonStyle(.plain).disabled(off)
+                .buttonStyle(.plain).disabled(off).accessibilityHint(hint)
             }
             if let held { FieldCopy(value: held, reveal: field is SecretField ? $revealed : nil) }
         }
         .padding(.horizontal, 12).frame(minHeight: 38).padding(.vertical, note == nil ? 0 : 4)
         .background(palette.background.opacity(0.5), in: .rect(cornerRadius: look.radius(10)))
         .overlay {
-            if focus == name { RoundedRectangle(cornerRadius: look.radius(10)).strokeBorder(palette.lead, lineWidth: 2) }
+            if focus == name {
+                RoundedRectangle(cornerRadius: look.radius(10)).strokeBorder(palette.lead, lineWidth: 2)
+            } else if warn {
+                RoundedRectangle(cornerRadius: look.radius(Scale.meta)).strokeBorder(palette.amber, lineWidth: 1)
+            }
         }
         .id(name)
         .alert(field.label ?? name, isPresented: typing) { editor }
@@ -122,6 +137,7 @@ internal struct FieldRow: View {
         let palette = look.palette
         if behaved.edited.contains(name), let say = behaved.view.says[name] { return (say, palette.red) }
         if let error = field.error { return (error, palette.red) }
+        if let def = field.defaultNote(value) { return (def, palette.amber) }
         if let was = field.was { return ("\(fieldWords["was"]?.en ?? "was") \(was)", palette.lead) }
         return field.doc.map { ($0, palette.mute) }
     }

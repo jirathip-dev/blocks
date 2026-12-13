@@ -35,10 +35,17 @@ internal struct ChooseRow: View {
         return hits.map { ($0, $0) } + (add.map { [(fieldWord("pickAdd", ["q": $0]), $0)] } ?? [])
     }
 
+    private var changed: Bool { field.isChanged(now) }
+    private var defNote: String? { field.defaultNote(now) }
+    private var warn: Bool {
+        changed && !((behaved.edited.contains(field.name) && behaved.view.says[field.name] != nil) || field.error != nil)
+    }
+
     private var note: (text: String, tint: Color)? {
         let palette = look.palette
         if behaved.edited.contains(field.name), let say = behaved.view.says[field.name] { return (say, palette.red) }
         if let error = field.error { return (error, palette.red) }
+        if let def = defNote { return (def, palette.amber) }
         if let was = field.was { return ("\(fieldWord("was")) \(was)", palette.lead) }
         return field.doc.map { ($0, palette.mute) }
     }
@@ -69,12 +76,13 @@ internal struct ChooseRow: View {
             HStack(spacing: Scale.pad) {
                 ForEach(picked, id: \.self) { x in
                     HStack(spacing: Scale.pad) {
-                        Text(x).ui(Scale.meta, .regular, look)
+                        Text(x).ui(Scale.meta, .regular, look).foregroundStyle(warn ? palette.amber : palette.foreground)
                         Button { set(picked.filter { $0 != x }) } label: { Image(systemName: "xmark").ui(Scale.count, .regular, look) }
                             .buttonStyle(.plain).accessibilityLabel(fieldWord("pickDrop", ["x": x]))
                     }
                     .padding(.horizontal, Scale.gap).padding(.vertical, Scale.pad)
                     .background(palette.background.opacity(Scale.blink), in: .capsule)
+                    .overlay { if warn { Capsule().strokeBorder(palette.amber, lineWidth: 1) } }
                 }
             }
         }
@@ -85,8 +93,12 @@ internal struct ChooseRow: View {
         let shown = field.multi == true ? nil : picked.first
         let input = SwiftUI.TextField(shown ?? fieldWord("pickFind"), text: $q)
             .ui(Scale.cell, .regular, look).accessibilityLabel(field.label ?? field.name)
+            .accessibilityHint(changed ? (defNote ?? fieldWord("changed")) : "")
             .focused($typing).onSubmit(pickLit).onChange(of: q) { lit = 0 }
             .padding(Scale.gap).background(palette.background.opacity(Scale.blink), in: .rect(cornerRadius: look.radius(Scale.cell)))
+            .overlay {
+                if warn { RoundedRectangle(cornerRadius: look.radius(Scale.cell)).strokeBorder(palette.amber, lineWidth: 1) }
+            }
         #if os(watchOS)
             return input
         #else

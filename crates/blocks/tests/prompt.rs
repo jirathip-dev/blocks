@@ -21,7 +21,7 @@ fn near(text: &str, measured: usize) {
 #[test]
 fn the_prompt_stays_near_the_measured_sizes() {
     near(&prompt(&catalog("say")), 1915);
-    near(&prompt(&catalog("ask")), 3773);
+    near(&prompt(&catalog("ask")), 4344);
     let kinds: Vec<String> = Block::KINDS
         .iter()
         .map(|k| format!("{k:?}: {{\"actions\": [\"a\", \"b\"]}}"))

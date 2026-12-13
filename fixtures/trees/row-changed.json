@@ -1,0 +1,9 @@
+{
+  "kind": "row",
+  "id": "changed",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Safety briefing",
+  "children": []
+}
