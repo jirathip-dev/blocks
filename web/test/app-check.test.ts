@@ -1,11 +1,11 @@
 import { ok, strictEqual } from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { runDriver } from "./driver.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const driver = join(root, "crates/blocks-cli/templates/app/driver.mjs");
@@ -328,29 +328,7 @@ function crawl(scenario, opts = {}) {
     shots: opts.shots ?? null,
     extra_dirs: [join(root, "web")],
   };
-  return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ["--no-warnings", driver, JSON.stringify(cfg)], {
-      cwd: root,
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-    let stdout = "";
-    let stderr = "";
-    child.stdout.on("data", (chunk) => {
-      stdout += String(chunk);
-    });
-    child.stderr.on("data", (chunk) => {
-      stderr += String(chunk);
-    });
-    child.on("error", reject);
-    child.on("close", (code) => {
-      try {
-        strictEqual(code, 0, `driver stderr: ${stderr}`);
-        resolve(JSON.parse(stdout));
-      } catch (e) {
-        reject(e);
-      }
-    });
-  });
+  return runDriver(driver, cfg, root);
 }
 
 function allFindings(out) {

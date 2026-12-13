@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 18. A new error fails `blocks check`; a warning never fails.
+Guard version 19. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -21,6 +21,10 @@ Guard version 18. A new error fails `blocks check`; a warning never fails.
 | `chips/too-many` | error | 16 | a chips block with more than 10 options | Use a `PickerField` (searchable picker) instead of a multi-row chip wall. |
 | `render/clipped-text` | error | 2 | text is cut by its box with no ellipsis | Let the text wrap, or shorten it. |
 | `render/console` | error | 1 | a console error or an uncaught exception | Fix the script error; the message is in the finding. |
+| `contract/lost-confirm` | error | 19 | an action that required confirmation in the pre-refactor inventory lost its confirmation flow | Restore `confirm` on the refactored action so destructive or confirmed operations still ask before running. |
+| `contract/missing-action` | error | 19 | an action, button, menu item or link from the pre-refactor inventory is missing | Restore the missing action (directly or inside a toolbar overflow menu, split button menu, tab or modal) or pass `--waivers <file>` (default `<repo>/.blocks/contract-waivers.json`) with a non-empty `reason`. |
+| `contract/missing-data` | error | 19 | a table column, stat, summary or displayed data field from the pre-refactor inventory is missing | Restore the missing data item (in a table, stat, DescriptionList, collapsible section, hover card, tab or modal) or pass `--waivers <file>` (default `<repo>/.blocks/contract-waivers.json`) with a non-empty `reason`. |
+| `contract/missing-field` | error | 19 | an input, select or filter field from the pre-refactor inventory is missing | Restore the missing field (in a form, FilterBar facet, table column facet, collapsible section or modal) or pass `--waivers <file>` (default `<repo>/.blocks/contract-waivers.json`) with a non-empty `reason`. |
 | `render/contrast` | error | 2 | text under 4.5:1 against what is drawn behind it (3:1 from 24 px, or 18.66 px bold); text over an image is skipped and counted | Use a token pair the scheme gate passes: `--fg` on `--bg`, or a tone's own pair. |
 | `lint/dead-control` | error | 7 | a button, a tappable or chevron row, a link or an act whose action is missing, blank or not one of the host's `handlers` | Send an action the host lists in `.blocks/guard.json`'s `handlers`, or give the `tap` somewhere to go; else draw it as text. |
 | `lint/depth` | error | 1 | blocks nested deeper than 6 | Flatten it: open the inner part as a sheet or a screen of its own with `tap.open`. |
@@ -3829,4 +3833,4 @@ Correct:
 }
 ```
 
-No pair: `guard/baseline-grew`, `guard/baseline-stale`, `guard/capability-undeclared`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `css/no-restyle`, `guard/seed-missing`, `explore/sent-differs`, skill/stale, `guard/state-fixtures`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.
+No pair: `guard/baseline-grew`, `guard/baseline-stale`, `guard/capability-undeclared`, `contract/lost-confirm`, `contract/missing-action`, `contract/missing-data`, `contract/missing-field`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `css/no-restyle`, `guard/seed-missing`, `explore/sent-differs`, skill/stale, `guard/state-fixtures`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.

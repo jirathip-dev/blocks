@@ -4,6 +4,7 @@ mod eval;
 mod explore;
 mod fetch;
 mod files;
+mod inventory;
 mod mcp;
 mod mcp_catalog;
 mod mcp_guard;
@@ -27,10 +28,10 @@ use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default, PartialEq, Eq)]
-enum Format {
+pub(crate) enum Format {
     #[default]
     Text,
     Json,
@@ -57,6 +58,9 @@ struct Flags {
     skip: Vec<String>,
     shots: Option<String>,
     no_schema: bool,
+    contract: Option<String>,
+    waivers: Option<String>,
+    targets: Vec<String>,
     help: bool,
 }
 
@@ -107,6 +111,8 @@ fn flags(args: &[String]) -> Result<Flags, String> {
             "--skip" => f.skip.push(value(&mut it, a)?),
             "--shots" => f.shots = Some(value(&mut it, a)?),
             "--no-schema" => f.no_schema = true,
+            "--contract" => f.contract = Some(value(&mut it, a)?),
+            "--waivers" => f.waivers = Some(value(&mut it, a)?),
             "--json" => f.format = Format::Json,
             "--format" => {
                 f.format = match value(&mut it, a)?.as_str() {
@@ -116,6 +122,7 @@ fn flags(args: &[String]) -> Result<Flags, String> {
                     other => return Err(format!("--format {other}: not text, json or sarif")),
                 }
             }
+            other if !other.starts_with('-') => f.targets.push(other.to_owned()),
             other => return Err(format!("{other}: unknown flag; {USAGE}")),
         }
     }
@@ -125,6 +132,7 @@ fn flags(args: &[String]) -> Result<Flags, String> {
 fn run(args: &[String]) -> Result<bool, String> {
     match args.split_first() {
         Some((cmd, _)) if cmd == "--help" || cmd == "-h" => write(None, &format!("{USAGE}\n")).map(|()| true),
+        Some((cmd, rest)) if cmd == "inventory" => inventory::run(rest),
         Some((cmd, rest)) if cmd == "check" => check(rest),
         Some((cmd, rest)) if cmd == "skill" => skill::run(rest),
         Some((cmd, rest)) if cmd == "scaffold" => scaffold::run(rest),
@@ -206,13 +214,36 @@ fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
     if f.help {
         return Some(write(None, &format!("{USAGE}\n")).map(|()| true));
     }
+    if f.app.is_some() && f.contract.is_some() {
+        return Some(Err("--app and --contract cannot be combined".into()));
+    }
     if let Some(url) = f.app.clone() {
+        if !f.targets.is_empty() || f.waivers.is_some() {
+            return Some(Err(
+                "--waivers and positional targets require --contract <before.inventory.json>".into(),
+            ));
+        }
         return Some(check_app(f, url));
     }
     if f.max_routes.is_some() || !f.skip.is_empty() || f.shots.is_some() || f.no_schema {
         return Some(Err(
             "--max-routes, --skip, --shots and --no-schema require --app <url>".into()
         ));
+    }
+    if let Some(contract) = &f.contract {
+        return Some(inventory::check_contract(
+            contract,
+            &f.targets,
+            f.waivers.as_deref(),
+            &f.format,
+            f.out.as_ref(),
+        ));
+    }
+    if f.waivers.is_some() {
+        return Some(Err("--waivers requires --contract <before.inventory.json>".into()));
+    }
+    if let Some(first) = f.targets.first() {
+        return Some(Err(format!("{first}: unknown flag; {USAGE}")));
     }
     None
 }

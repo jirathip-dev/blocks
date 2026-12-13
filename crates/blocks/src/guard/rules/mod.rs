@@ -15,6 +15,10 @@ mod catalog_size;
 mod chips_too_many;
 mod clipped_text;
 mod console;
+mod contract_lost_confirm;
+mod contract_missing_action;
+mod contract_missing_data;
+mod contract_missing_field;
 mod contrast;
 mod dead_control;
 mod depth;
@@ -96,6 +100,10 @@ pub static RULES: &[&Rule] = &[
     &chips_too_many::RULE,
     &clipped_text::RULE,
     &console::RULE,
+    &contract_lost_confirm::RULE,
+    &contract_missing_action::RULE,
+    &contract_missing_data::RULE,
+    &contract_missing_field::RULE,
     &contrast::RULE,
     &dead_control::RULE,
     &depth::RULE,
@@ -222,6 +230,10 @@ pub const VERSION: u16 = newest(&[
     chips_too_many::RULE.since,
     clipped_text::RULE.since,
     console::RULE.since,
+    contract_lost_confirm::RULE.since,
+    contract_missing_action::RULE.since,
+    contract_missing_data::RULE.since,
+    contract_missing_field::RULE.since,
     contrast::RULE.since,
     dead_control::RULE.since,
     depth::RULE.since,

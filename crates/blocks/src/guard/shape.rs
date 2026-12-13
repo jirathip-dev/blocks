@@ -355,6 +355,7 @@ pub(super) fn doc(id: &str) -> &'static str {
         | "lint/glance-heavy"
         | "lint/island-unsized"
         | "nav/depth" => "skill/blocks/rules/compose.md",
+        _ if id.starts_with("contract/") => "skill/blocks/rules/refactor-contract.md",
         _ if id.starts_with("css/") => "skill/blocks/rules/anti-patterns.md",
         _ if id.starts_with("render/") => "skill/blocks/rules/quality.md",
         _ if id.starts_with("guard/") || id.starts_with("explore/") => "skill/blocks/rules/compose.md",

@@ -29,6 +29,10 @@ const WAIVER_KEYS: &[&str] = &[
     "$ignore",
     "$waive",
     "$suppress",
+    "contractwaive",
+    "contractwaiver",
+    "contractwaivers",
+    "contractignore",
 ];
 
 const INLINE_DIRECTIVES: &[&str] = &[
@@ -38,6 +42,8 @@ const INLINE_DIRECTIVES: &[&str] = &[
     "guard-ignore",
     "guard-disable",
     "guard-waive",
+    "contract-waive",
+    "contract-ignore",
     "no-guard",
 ];
 

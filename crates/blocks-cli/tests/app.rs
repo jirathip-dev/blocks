@@ -8,11 +8,11 @@ use std::thread;
 
 use serde_json::{json, Value};
 
-fn repo_root() -> PathBuf {
+pub(crate) fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
-fn blocks_cmd(cwd: &Path, args: &[&str]) -> (i32, String, String) {
+pub(crate) fn blocks_cmd(cwd: &Path, args: &[&str]) -> (i32, String, String) {
     let out = Command::new(env!("CARGO_BIN_EXE_blocks"))
         .args(args)
         .current_dir(cwd)

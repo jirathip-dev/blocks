@@ -2,6 +2,7 @@ mod app;
 mod check;
 mod eval;
 mod guard_strict;
+mod inventory;
 mod mcp;
 mod new;
 mod prompt;

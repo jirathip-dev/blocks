@@ -267,7 +267,7 @@ fn initialize(params: &Value) -> Result<Value, (i32, String)> {
         instructions: "Use list_kinds and get_kind to inspect Blocks' compiled block and field catalog, \
                        list_theme_axes for style axes and CSS tokens, list_rules/get_rule for guard rules, \
                        search_patterns for examples and anti-patterns, scaffold_screen for 0-finding starter screens, \
-                       and check_screen to lint a Screen JSON.",
+                       check_screen to lint a Screen JSON, and inventory_screen/check_contract for zero-loss refactor parity checks.",
     })
 }
 
@@ -285,6 +285,8 @@ fn call_tool(params: &Value) -> Result<Value, (i32, String)> {
         "list_rules" => mcp_guard::list_rules(args),
         "get_rule" => mcp_guard::get_rule(args),
         "check_screen" => mcp_guard::check_screen(args),
+        "inventory_screen" => mcp_guard::inventory_screen(args),
+        "check_contract" => mcp_guard::check_contract(args),
         "search_patterns" => mcp_guard::search_patterns(args),
         "scaffold_screen" => scaffold::mcp_scaffold_screen(args),
         other => return Err((ERR_INVALID_PARAMS, format!("unknown tool `{other}`"))),
@@ -405,9 +407,22 @@ fn tool_def(
     }
 }
 
+fn prop_screen_arg(description: &'static str) -> PropSchema {
+    PropSchema {
+        kind: Value::Array(vec![
+            Value::String("string".to_owned()),
+            Value::String("object".to_owned()),
+            Value::String("array".to_owned()),
+        ]),
+        description,
+        items: None,
+    }
+}
+
 fn tool_defs() -> Vec<ToolDef> {
     let mut defs = catalog_tool_defs();
     defs.extend(guard_tool_defs());
+    defs.extend(contract_tool_defs());
     defs.push(scaffold_tool_def());
     defs
 }
@@ -498,6 +513,45 @@ fn guard_tool_defs() -> Vec<ToolDef> {
                 ("limit", prop("integer", "Maximum hits to return (default 10, max 50).")),
             ]),
             vec!["query"],
+        ),
+    ]
+}
+
+fn contract_tool_defs() -> Vec<ToolDef> {
+    vec![
+        tool_def(
+            "inventory_screen",
+            "Extract a deterministic, canonical capability & data inventory JSON (actions, fields, data, views) from one or more Blocks Screen/Modal JSON payloads.",
+            BTreeMap::from([
+                (
+                    "screen",
+                    prop_screen_arg("Blocks Screen/Modal JSON string, object, or array of screen objects."),
+                ),
+                (
+                    "source",
+                    prop("string", "Optional source label recorded in the emitted inventory manifest."),
+                ),
+            ]),
+            vec!["screen"],
+        ),
+        tool_def(
+            "check_contract",
+            "Run the Zero-Loss Refactor Contract Gate (`blocks check --contract`) comparing refactored Blocks Screen JSON against a before-inventory manifest, reporting preserved/relocated/waived items and hard errors (`contract/missing-action`, `contract/missing-field`, `contract/missing-data`, `contract/lost-confirm`).",
+            BTreeMap::from([
+                (
+                    "before",
+                    prop_json_or_str("Canonical before-refactor inventory JSON string or object produced by `blocks inventory` or `inventory_screen`."),
+                ),
+                (
+                    "screen",
+                    prop_screen_arg("Refactored Blocks Screen/Modal JSON string, object, or array of screen objects."),
+                ),
+                (
+                    "waivers",
+                    prop_json_or_str("Optional contract waivers JSON string or object (each waiver requires a non-empty `reason`)."),
+                ),
+            ]),
+            vec!["before", "screen"],
         ),
     ]
 }

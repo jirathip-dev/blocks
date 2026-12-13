@@ -6,4 +6,6 @@ LICENSE
 README.md
 src/*.rs
 templates/app/*
+templates/inventory/*
 templates/kind/*
+templates/playwright.mjs

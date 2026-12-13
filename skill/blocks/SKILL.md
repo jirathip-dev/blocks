@@ -5,7 +5,7 @@ description: Build a blocks screen as data: the kinds and their fields, the guar
 
 # blocks
 
-A screen is data: a `screen` or `modal` block of typed blocks, checked, then drawn by a renderer. Start a new screen from a page in `examples/` (each has no guard finding), build it from the kinds below, keep it clear of the rules in `rules.md`, and check static fixtures with `blocks check` or a live mounted app shell in WebKit (`1440×900` and `390×844`) with `blocks check --app <url> [--max-routes <n>] [--skip <pattern>] [--shots <dir>] [--json] [--no-schema]`. Setting up and reading the guard: `docs/guard.md` and `docs/guard/commands.md` in the blocks repo.
+A screen is data: a `screen` or `modal` block of typed blocks, checked, then drawn by a renderer. Start a new screen from a page in `examples/` (each has no guard finding), build it from the kinds below, keep it clear of the rules in `rules.md`, check static fixtures with `blocks check`, verify zero-loss refactors with `blocks inventory <source>` + `blocks check --contract <before.inventory.json>`, or crawl a live mounted app shell in WebKit (`1440×900` and `390×844`) with `blocks check --app <url> [--max-routes <n>] [--skip <pattern>] [--shots <dir>] [--json] [--no-schema]`. Setting up and reading the guard: `docs/guard.md` and `docs/guard/commands.md` in the blocks repo.
 
 ## Kinds
 
@@ -61,6 +61,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`rules/steering.md`](rules/steering.md): 10-verb craft steering vocabulary, 8-item Cognitive Load rubric, and Surface Mode to theme preset mapping
 - [`rules/design-read.md`](rules/design-read.md): 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check
 - [`rules/delivery-gate.md`](rules/delivery-gate.md): mandatory pre-review PASS/FAIL Delivery Gate checklist and `blocks check --hook` workspace setup
+- [`rules/refactor-contract.md`](rules/refactor-contract.md): 2-step Zero-Loss Refactor Contract Gate (`blocks inventory` → redesign → `blocks check --contract`), waivers, and MCP tools
 - [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes
 
 ## More

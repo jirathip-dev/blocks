@@ -97,6 +97,7 @@ fn blocks_check_fails_with_skill_stale_when_components_misses_a_kind() {
         "steering.md",
         "design-read.md",
         "delivery-gate.md",
+        "refactor-contract.md",
     ] {
         std::fs::write(app.join("skill/blocks/rules").join(name), "# ok\n").unwrap();
     }

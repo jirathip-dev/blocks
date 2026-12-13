@@ -1,6 +1,7 @@
 mod board;
 mod capabilities;
 mod catalog_media;
+mod contract;
 mod example;
 mod explore;
 mod finding;
@@ -41,18 +42,16 @@ fn files(dir: &str) -> Vec<PathBuf> {
 #[test]
 fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
     let mut ids = BTreeSet::new();
+    let engines = [
+        "lint", "render", "css", "explore", "guard", "catalog", "theme", "nav", "chips", "shell", "skill", "contract",
+    ];
     for r in RULES {
         assert!(ids.insert(r.id), "{}: the id twice", r.id);
         assert!(!r.what.trim().is_empty(), "{}: no what", r.id);
         assert!(r.fix.ends_with('.') && r.fix.len() > 10, "{}: no fix sentence", r.id);
         assert!((1..=VERSION).contains(&r.since), "{}: since {}", r.id, r.since);
         let (engine, name) = r.id.split_once('/').unwrap();
-        assert!(
-            ["lint", "render", "css", "explore", "guard", "catalog", "theme", "nav", "chips", "shell", "skill"]
-                .contains(&engine),
-            "{}",
-            r.id
-        );
+        assert!(engines.contains(&engine), "{}", r.id);
         assert!(
             !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c == '-'),
             "{}",
@@ -163,12 +162,13 @@ fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String
         "theme/stale",
         "theme/unpinned",
     ];
-    let want: BTreeSet<&str> = RULES.iter().map(|r| r.id).filter(|id| !none.contains(id)).collect();
+    let no_pair = |id: &str| none.contains(&id) || id.starts_with("contract/");
+    let want: BTreeSet<&str> = RULES.iter().map(|r| r.id).filter(|id| !no_pair(id)).collect();
     assert_eq!(paired, want);
     let md = std::fs::read_to_string(root().join("skill/blocks/rules.md")).unwrap();
     let listed = RULES
         .iter()
-        .filter(|r| none.contains(&r.id))
+        .filter(|r| no_pair(r.id))
         .map(|r| {
             if r.id.split_once('/').is_some_and(|(dir, _)| root().join(dir).is_dir()) {
                 r.id.to_string()

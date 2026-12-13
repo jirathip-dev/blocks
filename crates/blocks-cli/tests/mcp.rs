@@ -141,6 +141,8 @@ fn mcp_handshake_and_tools_list() {
         "list_rules",
         "get_rule",
         "check_screen",
+        "inventory_screen",
+        "check_contract",
         "search_patterns",
         "scaffold_screen",
     ] {
@@ -481,6 +483,156 @@ fn mcp_check_screen_passing_and_failing_payloads() {
     assert_eq!(bad_layout["layout"]["valid"], false);
     assert_eq!(bad_layout["look"]["valid"], false);
 
+    assert_eq!(mcp.close(), 0);
+}
+
+fn contract_before_screen() -> Value {
+    json!({
+        "type": "screen",
+        "id": "orders",
+        "blocks": [
+            { "type": "button", "id": "b1", "label": "Save", "action": "save" },
+            { "type": "button", "id": "b2", "label": "Delete", "action": "delete_item", "tone": "danger", "confirm": { "title": "Delete?", "ok": "Delete" } },
+            { "type": "stat", "id": "st1", "label": "Total", "value": "$100" }
+        ]
+    })
+}
+
+#[test]
+fn mcp_inventory_and_check_contract_relocation_and_loss() {
+    let mut mcp = McpClient::spawn();
+    let inv = mcp.call_ok(
+        "inventory_screen",
+        &json!({ "screen": contract_before_screen(), "source": "orders.json" }),
+    );
+    assert_eq!(inv["sources"], json!(["orders.json"]));
+    assert_eq!(inv["actions"].as_array().unwrap().len(), 2);
+
+    let relocated_screen = json!({
+        "type": "screen",
+        "id": "orders",
+        "blocks": [
+            {
+                "type": "toolbar",
+                "id": "tb",
+                "primary": [{ "type": "button", "id": "b1", "label": "Save", "action": "save" }],
+                "overflow": [{ "label": "Delete", "action": "delete_item", "destructive": true, "confirm": { "title": "Delete?", "ok": "Delete" } }]
+            },
+            {
+                "type": "description-list",
+                "id": "dl",
+                "items": [{ "key": "total", "label": "Total", "value": "$100" }]
+            }
+        ]
+    });
+    let pass_res = mcp.call_ok("check_contract", &json!({ "before": inv, "screen": relocated_screen }));
+    assert_eq!(pass_res["pass"], true, "{pass_res}");
+    assert!(pass_res["relocated"].as_array().unwrap().len() >= 2, "{pass_res}");
+
+    let broken_screen = json!({
+        "type": "screen",
+        "id": "orders",
+        "blocks": [{ "type": "button", "id": "b1", "label": "Save", "action": "save" }]
+    });
+    let fail_res = mcp.call_ok("check_contract", &json!({ "before": inv, "screen": broken_screen }));
+    assert_eq!(fail_res["pass"], false, "{fail_res}");
+    let rules: Vec<&str> = fail_res["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["rule"].as_str().unwrap())
+        .collect();
+    assert!(rules.contains(&"contract/missing-action"), "{rules:?}");
+    assert!(rules.contains(&"contract/missing-data"), "{rules:?}");
+    assert_eq!(mcp.close(), 0);
+}
+
+#[test]
+fn mcp_check_contract_waivers_and_inline_rejection() {
+    let mut mcp = McpClient::spawn();
+    let inv = mcp.call_ok(
+        "inventory_screen",
+        &json!({ "screen": contract_before_screen(), "source": "orders.json" }),
+    );
+    let broken_screen = json!({
+        "type": "screen",
+        "id": "orders",
+        "blocks": [{ "type": "button", "id": "b1", "label": "Save", "action": "save" }]
+    });
+    let waived_res = mcp.call_ok(
+        "check_contract",
+        &json!({
+            "before": inv,
+            "screen": broken_screen,
+            "waivers": {
+                "waivers": [
+                    { "rule": "contract/missing-action", "target": "delete_item", "reason": "Moved to admin" },
+                    { "rule": "contract/missing-data", "target": "Total", "reason": "Shown in summary bar" }
+                ]
+            }
+        }),
+    );
+    assert_eq!(waived_res["pass"], true, "{waived_res}");
+    assert_eq!(waived_res["waived"].as_array().unwrap().len(), 2);
+
+    let (is_err, bad_waiver) = mcp.call_tool(
+        "check_contract",
+        &json!({
+            "before": inv,
+            "screen": broken_screen,
+            "waivers": { "waivers": [{ "rule": "contract/missing-action", "target": "delete_item", "reason": " " }] }
+        }),
+    );
+    assert!(is_err, "{bad_waiver}");
+
+    let inline_res = mcp.call_ok(
+        "check_contract",
+        &json!({
+            "before": inv,
+            "screen": { "type": "screen", "id": "orders", "contractWaiver": "skip", "blocks": [] }
+        }),
+    );
+    assert_eq!(inline_res["pass"], false);
+    assert!(inline_res["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|f| f["rule"] == "guard/no-inline-waiver"));
+    assert_eq!(mcp.close(), 0);
+}
+
+#[test]
+fn mcp_check_contract_jsonc_comment_waiver_and_valid_json_urls() {
+    let mut mcp = McpClient::spawn();
+    let inv = mcp.call_ok(
+        "inventory_screen",
+        &json!({ "screen": contract_before_screen(), "source": "orders.json" }),
+    );
+    let jsonc = "// blocks-ignore contract/missing-action\n{\"type\":\"screen\",\"id\":\"orders\",\"blocks\":[]}";
+    let comment_res = mcp.call_ok("check_contract", &json!({ "before": inv, "screen": jsonc }));
+    assert_eq!(comment_res["pass"], false, "{comment_res}");
+    assert_eq!(comment_res["findings"].as_array().unwrap().len(), 1, "{comment_res}");
+    assert_eq!(comment_res["findings"][0]["rule"], "guard/no-inline-waiver");
+
+    let valid_with_url = serde_json::to_string(&json!({
+        "type": "screen",
+        "id": "orders",
+        "state": { "doc": "https://example.com/blocks-ignore" },
+        "blocks": [
+            { "type": "button", "id": "b1", "label": "Save", "action": "save" },
+            { "type": "button", "id": "b2", "label": "Delete", "action": "delete_item", "tone": "danger", "confirm": { "title": "Delete?", "ok": "Delete" } },
+            { "type": "stat", "id": "st1", "label": "Total", "value": "$100" }
+        ]
+    }))
+    .unwrap();
+    let ok_res = mcp.call_ok("check_contract", &json!({ "before": inv, "screen": valid_with_url }));
+    assert_eq!(ok_res["pass"], true, "{ok_res}");
+    assert_eq!(ok_res["findings"].as_array().unwrap().len(), 0, "{ok_res}");
+
+    let (non_object_err, _) = mcp.call_tool("inventory_screen", &json!({ "screen": [1, "bad"] }));
+    assert!(non_object_err);
+    let (wrong_kind_err, _) = mcp.call_tool("inventory_screen", &json!({ "screen": [{ "type": "button" }] }));
+    assert!(wrong_kind_err);
     assert_eq!(mcp.close(), 0);
 }
 

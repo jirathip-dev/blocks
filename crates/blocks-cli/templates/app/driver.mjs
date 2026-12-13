@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { loadPlaywright } from "../playwright.mjs";
 
 const VIEWPORTS = [
   { name: "desktop", size: "1440x900", width: 1440, height: 900 },
@@ -19,54 +19,6 @@ const FIX = {
   "app/unwired-upload": "Pass a `file` callback to `mount({ ..., file })` or mark an explicit opt-out attribute.",
   "app/duplicate-chrome": "Render only one sidebar nav (.sd) at a time; remove duplicate navigation chrome from the screen.",
 };
-
-function loadPlaywright(extraDirs) {
-  const cwd = process.cwd();
-  const baseReq = createRequire(join(cwd, "package.json"));
-  const envPath = process.env.BLOCKS_PLAYWRIGHT;
-  if (envPath) {
-    try {
-      return baseReq(resolve(envPath));
-    } catch {
-      const r = createRequire(join(resolve(envPath), "package.json"));
-      return r(".");
-    }
-  }
-  try {
-    return baseReq("playwright");
-  } catch {}
-  const subdirs = [
-    "node_modules/playwright",
-    "web/node_modules/playwright",
-    "app/node_modules/playwright",
-    "ui/node_modules/playwright",
-    "client/node_modules/playwright",
-    "frontend/node_modules/playwright",
-  ];
-  const roots = new Set();
-  for (const start of [cwd, ...(extraDirs ?? [])]) {
-    let cur = resolve(start);
-    for (let i = 0; i < 6; i++) {
-      roots.add(cur);
-      const next = dirname(cur);
-      if (next === cur) break;
-      cur = next;
-    }
-  }
-  for (const root of roots) {
-    for (const sub of subdirs) {
-      const cand = join(root, sub);
-      if (existsSync(join(cand, "package.json"))) {
-        try {
-          return createRequire(join(cand, "package.json"))(".");
-        } catch {}
-      }
-    }
-  }
-  throw new Error(
-    "Playwright is not installed or could not be found (checked node_modules/playwright and web/node_modules/playwright; set BLOCKS_PLAYWRIGHT or NODE_PATH)",
-  );
-}
 
 function shapeOf(raw) {
   if (raw === null) return "null";

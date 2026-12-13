@@ -15,6 +15,7 @@ Both `design` and `impl` lanes must complete this PASS/FAIL checklist before req
 | **5. Anti-slop clean** | Zero nested cards (`lint/nesting`, no `card` box soup), zero pill soup (`chips/too-many` ≤ 10, restrained `badges`, `nav/group-too-long` ≤ 12), zero AI boilerplate copy (`lint/placeholder`, `clarify`), zero custom CSS restyling (`css/no-restyle`, `css/private-selector`, `css/raw-colour`). | `blocks check --render` + `rules/anti-patterns.md` check. |
 | **6. Cognitive Load ≤ 4** | ≤ 4 primary visual groups per viewport; Purpose Gate passed; zero Placebo Controls; all 8 `critique` rubric items green (`rules/steering.md`). | Manual `critique` audit against `rules/steering.md` & `rules/design-read.md`. |
 | **7. Platform parity** | Pure Blocks JSON + pinned theme tokens; no CSS-only layout dependencies breaking Web DOM/React, SwiftUI, or desktop (`adapt`). | Schema-valid Blocks JSON + zero private CSS overrides. |
+| **8. Refactor contract** | When refactoring an existing screen, 100% of actions, fields, displayed data, and destructive confirmations are preserved or explicitly waived with a human `reason` (`rules/refactor-contract.md`). | `blocks inventory <before>` + `blocks check --contract <before.inventory.json>` exits **0**. |
 
 ---
 

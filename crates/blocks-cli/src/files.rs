@@ -60,7 +60,7 @@ pub(crate) fn layout(config: &Config) -> Result<Option<(String, Vec<Capability>)
     Ok(Some((path.to_owned(), caps)))
 }
 
-fn has_comment_waiver(text: &str) -> bool {
+pub(crate) fn has_comment_waiver(text: &str) -> bool {
     let lc = text.to_ascii_lowercase();
     let has_comment = lc.contains("//") || lc.contains("/*");
     let has_directive = [
@@ -70,6 +70,8 @@ fn has_comment_waiver(text: &str) -> bool {
         "guard-ignore",
         "guard-disable",
         "guard-waive",
+        "contract-waive",
+        "contract-ignore",
         "no-guard",
     ]
     .iter()

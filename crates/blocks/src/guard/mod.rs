@@ -1,3 +1,4 @@
+pub mod contract;
 pub mod css;
 mod cx;
 pub mod explore;

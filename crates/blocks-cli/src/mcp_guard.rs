@@ -1,12 +1,14 @@
 use std::collections::BTreeMap;
 
-use blocks::guard::{self, Rule, Severity};
+use blocks::guard::contract::{self, ContractWaivers, Inventory, RelocatedItem, WaivedItem};
+use blocks::guard::{self, Finding, Rule, Severity};
 use blocks::layout::{self, Contract};
 use blocks::theme::{self, LookCode, PerMode, Scheme, Style};
 use blocks::Built;
 use serde::Serialize;
 use serde_json::{Map, Value};
 
+use crate::files;
 use crate::gen::skill as gen;
 
 #[derive(Serialize)]
@@ -558,6 +560,140 @@ fn validate_look_value(val: &Value) -> LookCheckOut {
             error: Some(format!("invalid style: {e}")),
         },
     }
+}
+
+#[derive(Serialize)]
+struct CheckContractOut {
+    pass: bool,
+    guard_version: u16,
+    errors: usize,
+    warnings: usize,
+    preserved: usize,
+    relocated: Vec<RelocatedItem>,
+    waived: Vec<WaivedItem>,
+    findings: Vec<CheckFinding>,
+}
+
+pub(crate) fn inventory_screen(args: &Map<String, Value>) -> Result<Value, String> {
+    let raw = parse_json_arg(args, "screen")?.ok_or_else(|| "missing required argument `screen`".to_owned())?;
+    let source = args
+        .get("source")
+        .and_then(Value::as_str)
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or("screen.json");
+    let screens: Vec<Built> = split_screens(raw)?.into_iter().map(Built::new).collect();
+    let pairs: Vec<(&str, &Built)> = screens.iter().map(|b| (source, b)).collect();
+    let inv = contract::extract_many(&pairs);
+    serde_json::to_value(inv).map_err(|e| e.to_string())
+}
+
+pub(crate) fn check_contract(args: &Map<String, Value>) -> Result<Value, String> {
+    let before_val = parse_json_arg(args, "before")?.ok_or_else(|| "missing required argument `before`".to_owned())?;
+    let mut before: Inventory =
+        serde_json::from_value(before_val).map_err(|e| format!("invalid `before` inventory: {e}"))?;
+    before.canonicalize();
+
+    let raw_screen_text = args.get("screen").and_then(Value::as_str);
+    let screen_val = match parse_json_arg(args, "screen") {
+        Ok(Some(v)) => v,
+        Ok(None) => return Err("missing required argument `screen`".to_owned()),
+        Err(_) if raw_screen_text.is_some_and(files::has_comment_waiver) => {
+            return comment_waiver_contract_out();
+        }
+        Err(e) => return Err(e),
+    };
+    let screens: Vec<Built> = split_screens(screen_val)?.into_iter().map(Built::new).collect();
+    let waivers = match parse_json_arg(args, "waivers")? {
+        Some(v) => serde_json::from_value::<ContractWaivers>(v).map_err(|e| format!("invalid `waivers`: {e}"))?,
+        None => ContractWaivers::default(),
+    };
+
+    let pairs: Vec<(&str, &Built)> = screens.iter().map(|b| ("screen.json", b)).collect();
+    let after = contract::extract_many(&pairs);
+    let mut report = contract::check(&before, &after, &waivers, "screen.json");
+    for built in &screens {
+        report.findings.extend(contract::inline_waivers(built, "screen.json"));
+    }
+    let (findings, errors, warnings) = format_findings(report.findings);
+    serde_json::to_value(CheckContractOut {
+        pass: errors == 0,
+        guard_version: guard::VERSION,
+        errors,
+        warnings,
+        preserved: report.preserved,
+        relocated: report.relocated,
+        waived: report.waived,
+        findings,
+    })
+    .map_err(|e| e.to_string())
+}
+
+fn comment_waiver_contract_out() -> Result<Value, String> {
+    let seen = guard::Seen {
+        rule: "guard/no-inline-waiver".to_owned(),
+        at: "screen.json".to_owned(),
+        detail: "inline waiver comment in `screen.json`".to_owned(),
+        ..guard::Seen::default()
+    };
+    let raw: Vec<Finding> = guard::finding(seen, "screen.json").into_iter().collect();
+    let (findings, errors, warnings) = format_findings(raw);
+    serde_json::to_value(CheckContractOut {
+        pass: false,
+        guard_version: guard::VERSION,
+        errors,
+        warnings,
+        preserved: 0,
+        relocated: vec![],
+        waived: vec![],
+        findings,
+    })
+    .map_err(|e| e.to_string())
+}
+
+fn is_screen_root(val: &Value) -> bool {
+    matches!(
+        val.as_object().and_then(|o| o.get("type")).and_then(Value::as_str),
+        Some("screen" | "modal" | "sheet")
+    )
+}
+
+fn split_screens(raw: Value) -> Result<Vec<Value>, String> {
+    match raw {
+        Value::Array(items) if !items.is_empty() => {
+            if items.iter().all(is_screen_root) {
+                Ok(items)
+            } else {
+                Err("each entry in `screen` array must be a `screen`, `modal`, or `sheet` JSON object".to_owned())
+            }
+        }
+        Value::Array(_) => Err("`screen` array must not be empty".to_owned()),
+        Value::Object(_) if is_screen_root(&raw) => Ok(vec![raw]),
+        _ => Err("`screen` must be a `screen`, `modal`, or `sheet` JSON object or non-empty array of them".to_owned()),
+    }
+}
+
+fn format_findings(items: Vec<Finding>) -> (Vec<CheckFinding>, usize, usize) {
+    let mut out = Vec::with_capacity(items.len());
+    let mut errors = 0usize;
+    let mut warnings = 0usize;
+    for f in items {
+        if f.severity == Severity::Error {
+            errors += 1;
+        } else {
+            warnings += 1;
+        }
+        let skill_ref = f.doc.unwrap_or_else(|| format!("skill/blocks/rules.md#{}", f.rule));
+        out.push(CheckFinding {
+            rule: f.rule,
+            severity: severity_str(f.severity),
+            at: f.at,
+            message: f.message,
+            fix: f.fix,
+            skill_ref,
+            resource_uri: "blocks://skill/rules.md",
+        });
+    }
+    (out, errors, warnings)
 }
 
 fn check_schemes(val: &Value, fills: theme::Fills) -> Result<(), String> {

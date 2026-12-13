@@ -23,7 +23,8 @@ const HEAD: &str = "---\nname: blocks\ndescription: Build a blocks screen as dat
 example screens that pass them. Use it when writing or changing a screen.\n---\n\n# blocks\n\n\
 A screen is data: a `screen` or `modal` block of typed blocks, checked, then drawn by a renderer. Start a new screen \
 from a page in `examples/` (each has no guard finding), build it from the kinds below, keep it clear of the rules in \
-`rules.md`, and check static fixtures with `blocks check` or a live mounted app shell in WebKit (`1440×900` and \
+`rules.md`, check static fixtures with `blocks check`, verify zero-loss refactors with `blocks inventory <source>` + \
+`blocks check --contract <before.inventory.json>`, or crawl a live mounted app shell in WebKit (`1440×900` and \
 `390×844`) with `blocks check --app <url> [--max-routes <n>] [--skip <pattern>] [--shots <dir>] [--json] [--no-schema]`. \
 Setting up and reading the guard: `docs/guard.md` and `docs/guard/commands.md` in the blocks repo.\n\n\
 ## Kinds\n\n";
@@ -205,6 +206,7 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
          - [`rules/steering.md`](rules/steering.md): 10-verb craft steering vocabulary, 8-item Cognitive Load rubric, and Surface Mode to theme preset mapping\n\
          - [`rules/design-read.md`](rules/design-read.md): 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check\n\
          - [`rules/delivery-gate.md`](rules/delivery-gate.md): mandatory pre-review PASS/FAIL Delivery Gate checklist and `blocks check --hook` workspace setup\n\
+         - [`rules/refactor-contract.md`](rules/refactor-contract.md): 2-step Zero-Loss Refactor Contract Gate (`blocks inventory` → redesign → `blocks check --contract`), waivers, and MCP tools\n\
          - [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes\n\
          \n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n\
          - [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write\n\
