@@ -6230,7 +6230,7 @@ export const defs: Record<string, Shape> = {
       },
       "footer": {
         "items": {
-          "$ref": "#/$defs/NavLink"
+          "$ref": "#/$defs/NavFooter"
         },
         "type": [
           "array",
@@ -6314,6 +6314,60 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "count"
+    ],
+    "type": "object"
+  },
+  "NavFooter": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "href": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
     ],
     "type": "object"
   },

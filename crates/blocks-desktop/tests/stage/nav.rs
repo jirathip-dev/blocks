@@ -1,4 +1,4 @@
-use crate::support::{click, frame};
+use crate::support::{click, frame, node_at, tap};
 use blocks_desktop::Stage;
 
 #[test]
@@ -135,4 +135,39 @@ fn a_bar_link_draws_its_named_icon_in_the_links_colour() {
         _ => None,
     });
     assert_eq!(folder, Some(egui::epaint::ColorMode::Solid(ink(&shapes, "Blog"))));
+}
+
+#[test]
+fn a_footer_item_with_a_menu_opens_its_acts_and_fires_the_picked_one() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    let nav = serde_json::json!({
+        "type": "nav",
+        "id": "side",
+        "label": "main",
+        "groups": [{"links": [{"label": "Home", "href": "#home"}]}],
+        "footer": [{
+            "label": "Account",
+            "menu": [
+                {"label": "Settings", "action": "open-settings"},
+                {"label": "OneDrive · connected", "action": "onedrive"},
+                {"label": "Sign out", "action": "sign-out", "tone": "bad"}
+            ]
+        }]
+    });
+    stage.set(Some(&serde_json::from_value(nav).unwrap()));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let btn = update
+        .nodes
+        .iter()
+        .find_map(|(_, n)| (n.role() == egui::accesskit::Role::Button && n.label() == Some("Account")).then_some(n))
+        .expect("Account menu button");
+    let _ = click(&ctx, &mut stage, btn.bounds().unwrap());
+    let (open, _) = frame(&ctx, &mut stage, vec![]);
+    let events = tap(&ctx, &mut stage, node_at(&open, "OneDrive · connected"));
+    assert!(
+        matches!(&events[..], [blocks_desktop::Event::Act(a)] if a.action == "onedrive" && a.block.as_deref() == Some("side")),
+        "{events:?}"
+    );
 }

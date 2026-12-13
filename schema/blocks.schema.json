@@ -6646,7 +6646,7 @@
     },
     "Nav": {
       "additionalProperties": true,
-      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, on a phone a bottom tab bar of icons, with `phone` \"labelled\" each icon over its label, or with `phone` \"drawer\" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
+      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, whose footer items can link or open a `menu` popover above them; on a phone a bottom tab bar of icons, with `phone` \"labelled\" each icon over its label, or with `phone` \"drawer\" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
       "properties": {
         "brand": {
           "anyOf": [
@@ -6666,7 +6666,7 @@
         },
         "footer": {
           "items": {
-            "$ref": "#/$defs/NavLink"
+            "$ref": "#/$defs/NavFooter"
           },
           "type": [
             "array",
@@ -6752,6 +6752,61 @@
       },
       "required": [
         "count"
+      ],
+      "type": "object"
+    },
+    "NavFooter": {
+      "description": "A footer row: a link, or with `menu` an entry that opens a menu of acts above it.",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavBadge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "href": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "menu": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
       ],
       "type": "object"
     },

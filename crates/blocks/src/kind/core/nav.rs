@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::kind::{Block, Fields, Fit, Tone};
+use crate::kind::{Act, Block, Fields, Fit, Tone};
 
 listed! { 26: Nav(Nav) = "nav", 37: #[doc = "The nav kind's side nav under its older name: write `nav`."] Sidebar(Nav) = "sidebar" }
 old! { "sidebar" => "`nav`", gone: 4 }
@@ -30,6 +30,19 @@ wire! {
 }
 
 wire! {
+    /// A footer row: a link, or with `menu` an entry that opens a menu of acts above it.
+    pub struct NavFooter {
+        label: String,
+        href: Option<String>,
+        icon: Option<String>,
+        image: Option<String>,
+        current: Option<bool>,
+        badge: Option<NavBadge>,
+        menu: Option<Vec<Act>>,
+    }
+}
+
+wire! {
     /// A group's row: a link, or with `children` a parent that opens to show its links.
     pub struct NavItem {
         label: String,
@@ -52,13 +65,13 @@ wire! {
 }
 
 kind! {
-    /// Navigation: a side nav (an icon rail that opens on hover or pin, on a phone a bottom tab bar of icons, with `phone` "labelled" each icon over its label, or with `phone` "drawer" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
+    /// Navigation: a side nav (an icon rail that opens on hover or pin, whose footer items can link or open a `menu` popover above them; on a phone a bottom tab bar of icons, with `phone` "labelled" each icon over its label, or with `phone` "drawer" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
     pub struct Nav {
         id: Option<String>,
         label: String,
         brand: Option<NavLink>,
         groups: Vec<NavGroup>,
-        footer: Option<Vec<NavLink>>,
+        footer: Option<Vec<NavFooter>>,
         empty: Option<String>,
         pinned: Option<bool>,
         variant: Option<NavVariant>,
@@ -77,7 +90,7 @@ impl Nav {
     pub fn links(&self) -> impl Iterator<Item = NavItem> + '_ {
         let footer = self.footer.iter().flatten().map(|l| NavItem {
             label: l.label.clone(),
-            href: Some(l.href.clone()),
+            href: l.href.clone(),
             icon: l.icon.clone(),
             image: l.image.clone(),
             current: l.current,
@@ -97,8 +110,11 @@ impl Nav {
         if self.phone.is_some() {
             return Some("a bar with `phone`".into());
         }
-        let parent = self.groups.iter().flat_map(|g| &g.links).any(|l| l.children.is_some());
-        parent.then(|| "a bar with `children` on an item".into())
+        if self.groups.iter().flat_map(|g| &g.links).any(|l| l.children.is_some()) {
+            return Some("a bar with `children` on an item".into());
+        }
+        let menu = self.footer.iter().flatten().any(|l| l.menu.is_some());
+        menu.then(|| "a bar with `menu` on a footer item".into())
     }
 }
 
@@ -168,6 +184,18 @@ fn item(l: NavLink) -> NavItem {
     }
 }
 
+fn footer_link(l: NavLink) -> NavFooter {
+    NavFooter {
+        label: l.label,
+        href: Some(l.href),
+        icon: l.icon,
+        image: l.image,
+        current: l.current,
+        badge: l.badge,
+        menu: None,
+    }
+}
+
 pub(super) fn side() -> Nav {
     let home = NavLink {
         image: Some("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==".into()),
@@ -210,7 +238,7 @@ pub(super) fn side() -> Nav {
     Nav::new("main", groups)
         .id("side")
         .brand(link("Workspace", "◈", "#home"))
-        .footer(vec![link("Settings", "⚙", "#settings")])
+        .footer(vec![footer_link(link("Settings", "⚙", "#settings"))])
         .empty("No pages yet")
 }
 

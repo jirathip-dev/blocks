@@ -1,9 +1,10 @@
-import { sideCount, sideIcon, sideSheet, sideTabs } from "../../core/kind/sidebar.ts";
-import type { NavBadge, Nav, NavItem, NavLink } from "../../gen/types.ts";
-import { linkable } from "../act.ts";
+import { actionOf } from "../../core/eval.ts";
+import { type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "../../core/kind/sidebar.ts";
+import type { Nav, NavBadge, NavFooter, NavItem, NavLink } from "../../gen/types.ts";
+import { fire, linkable, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
-import { asDrawer } from "../menu.ts";
+import { asDrawer, menu } from "../menu.ts";
 import { behave } from "../../sidebar.ts";
 import { sheet } from "./sheet.ts";
 import { svgIcon } from "../icon.ts";
@@ -16,7 +17,7 @@ function badge(b: NavBadge | null | undefined): HTMLElement[] {
   return [h("span", b.tone === "bad" ? "tag bad" : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said))];
 }
 
-const icon = (l: NavLink | NavItem): Element => {
+const icon = (l: NavLink | NavItem | NavFooter): Element => {
   if (l.image) return hidden(Object.assign(el("img", "sdi"), { src: l.image, alt: "" }));
   const line = svgIcon(l.icon, "sdi");
   if (line) return line;
@@ -24,7 +25,7 @@ const icon = (l: NavLink | NavItem): Element => {
   return hidden(h("i", initials ? "sdi av" : "sdi", g));
 };
 
-function link(l: NavLink | NavItem, child: boolean): HTMLElement {
+function link(l: NavLink | NavItem | NavFooter, child: boolean): HTMLElement {
   const a = linkable(l.href ?? "") ? Object.assign(el("a", "sdk"), { href: l.href ?? "" }) : el("span", "sdk");
   if (l.current) a.setAttribute("aria-current", "page");
   a.title = l.label;
@@ -36,6 +37,33 @@ function button(cls: string, name: string, ...text: string[]): HTMLButtonElement
   const b = Object.assign(h("button", cls, ...text.map((t) => h("span", "", t))), { type: "button" as const });
   b.setAttribute("aria-label", name);
   return b;
+}
+
+function groupList(b: Nav, id: string, c: Ctx): HTMLElement[] {
+  return b.groups.flatMap((g, gi) => {
+    if (!g.links.length) return [];
+    const sec = el("section", "sdgr");
+    if (g.title) {
+      const t = h("h3", "sdgt", g.title);
+      t.id = `${id}-t${gi}`;
+      sec.setAttribute("aria-labelledby", t.id);
+      sec.append(t);
+    }
+    sec.append(h("ul", "", ...g.links.map((l, li) => h("li", "", ...(l.children ? parent(l, `${id}-g${gi}-${li}`, c) : [link(l, false)])))));
+    return [sec];
+  });
+}
+
+function runGo(where: SideGo | undefined, root: HTMLElement, b: Nav, c: Ctx, off: Set<string>) {
+  if (typeof where === "string") location.assign(where);
+  else if (typeof where === "number") c.menu?.[where]?.go();
+  else if (where) {
+    const k = actionOf(where);
+    if (k !== undefined && off.has(k)) return;
+    const url = urlOf(where.tap);
+    if (url) location.assign(url);
+    else fire(where, root, c, b.id);
+  }
 }
 
 export function sidebar(b: Nav, c: Ctx): HTMLElement {
@@ -51,42 +79,33 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
     o.setAttribute("aria-haspopup", "dialog");
     return o;
   };
-  const owner = new Map<HTMLElement, NavItem>();
-  const tab = (l: NavLink | NavItem) => {
-    if (!("children" in l && l.children)) return link(l, false);
-    const o = opener(l.children.some((k) => k.current) ? "sdk sdm in" : "sdk sdm", l.label, icon(l), h("span", "sdl", l.label), ...badge(l.badge));
+  const owner = new Map<HTMLElement, NavItem | NavFooter>();
+  const tab = (l: NavItem | NavFooter) => {
+    const has = ("children" in l && !!l.children) || ("menu" in l && !!l.menu?.length);
+    if (!has) return link(l, false);
+    const inner = "children" in l && l.children?.some((k) => k.current);
+    const o = opener(inner ? "sdk sdm in" : "sdk sdm", l.label, icon(l), h("span", "sdl", l.label), ...badge(l.badge));
     owner.set(o, l);
     return o;
   };
   const show = (by: HTMLElement | null) => {
     root.querySelector(":scope>dialog")?.remove();
     if (!by) return;
-    const { sheet: s, to, here } = sideSheet(b, owner.get(by) ?? null, shell.map((m) => m.label));
+    const off = new Set(Array.from(panel.querySelectorAll<HTMLButtonElement>(".sdf .mnu button[data-act]:disabled"), (x) => x.dataset["act"]).filter((k): k is string => !!k));
+    const { sheet: s, to, here } = sideSheet(b, owner.get(by) ?? null, shell.map((m) => m.label), "More", off);
     const go = (t: unknown) => {
       const at = typeof t === "object" && t && "values" in t && typeof t.values === "object" && t.values && "at" in t.values ? t.values.at : null;
-      const where = typeof at === "number" ? to[at] : undefined;
-      if (typeof where === "string") location.assign(where);
-      else if (where !== undefined) shell[where]?.go();
+      runGo(typeof at === "number" ? to[at] : undefined, root, b, c, off);
     };
     const d = sheet(s, { ...c, tap: go });
     if (here) d.querySelector(`[data-id="${CSS.escape(here)}"]`)?.setAttribute("aria-current", "page");
     root.append(d);
   };
   const brand = b.brand ? [Object.assign(link(b.brand, false), { className: "sdk sdb" })] : [];
-  const groups = b.groups.flatMap((g, gi) => {
-    if (!g.links.length) return [];
-    const sec = el("section", "sdgr");
-    if (g.title) {
-      const t = h("h3", "sdgt", g.title);
-      t.id = `${id}-t${gi}`;
-      sec.setAttribute("aria-labelledby", t.id);
-      sec.append(t);
-    }
-    sec.append(h("ul", "", ...g.links.map((l, li) => h("li", "", ...(l.children ? parent(l, `${id}-g${gi}-${li}`, c) : [link(l, false)])))));
-    return [sec];
-  });
+  const groups = groupList(b, id, c);
   panel.append(h("div", "sdh", ...brand, button("sdpin", "pin sidebar", "pin", "unpin")), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
-  if (b.footer?.length) panel.append(h("div", "sdf", h("ul", "", ...b.footer.map((l) => h("li", "", link(l, false))))));
+  if (b.footer?.length)
+    panel.append(h("div", "sdf", h("ul", "", ...b.footer.map((l, fi) => h("li", "", ...(l.menu?.length ? menu(`foot-${fi}`, l.label, l.menu, "sdk", c, { block: b.id, title: l.label, kids: [icon(l), h("span", "sdl", l.label), ...badge(l.badge)] }) : [link(l, false)]))))));
   const phone = b.phone === "drawer";
   if (phone) {
     root.dataset["phone"] = "drawer";

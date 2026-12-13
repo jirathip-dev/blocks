@@ -277,7 +277,7 @@ var actionOf = (a) => {
   return typeof k === "string" ? k : void 0;
 };
 var acts = (b) => {
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 var plain = (v) => v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null;
@@ -7384,7 +7384,7 @@ var defs = {
       },
       "footer": {
         "items": {
-          "$ref": "#/$defs/NavLink"
+          "$ref": "#/$defs/NavFooter"
         },
         "type": [
           "array",
@@ -7468,6 +7468,60 @@ var defs = {
     },
     "required": [
       "count"
+    ],
+    "type": "object"
+  },
+  "NavFooter": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "href": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
     ],
     "type": "object"
   },
@@ -13451,20 +13505,22 @@ var sideTabs = (b, extra = false) => {
 var sideIcon = (l) => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/.test(l.icon ?? "")];
 var sideCount = (b) => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
 var isParent = (l) => "children" in l && !!l.children?.length;
-function sideSheet(b, only, extra = [], word = "More") {
+var isMenu = (l) => "menu" in l && !!l.menu?.length;
+function sideSheet(b, only, extra = [], word = "More", off2) {
   const id = b.id ?? "side";
   const to = [];
   let n = 0;
   let here = null;
-  const row2 = (title, go, current, badge) => {
+  const row2 = (title, go, current, badge, bad = false) => {
     const rid = `${id}-r${n++}`;
     if (current) here = rid;
     const tap = go === null ? {} : { tap: { action: "side", values: { at: to.push(go) - 1 } }, accessory: "chevron" };
-    return { type: "row", id: rid, title, ...badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}, ...tap };
+    return { type: "row", id: rid, title, ...bad ? { style: "destructive" } : {}, ...badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}, ...tap };
   };
   const named4 = (l) => l.icon && !sideIcon(l)[1] && !lineIcon(l.icon) ? `${l.icon}  ${l.label}` : l.label;
   const list3 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row2(named4(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : [];
-  if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: list3("only", only.children ?? []) }, to, here };
+  const actList = (k, acts2) => acts2.length ? [{ type: "list", id: `${id}-${k}`, rows: acts2.map((a) => row2(a.label, actionOf(a) && off2?.has(actionOf(a) ?? "") ? null : a, false, null, a.tone === "bad")) }] : [];
+  if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: isMenu(only) ? actList("only", only.menu) : list3("only", ("children" in only ? only.children : null) ?? []) }, to, here };
   const { tabs } = sideTabs(b, extra.length > 0);
   const blocks = b.groups.flatMap((g, gi) => {
     const left = g.links.filter((l) => !tabs.includes(l));
@@ -13472,7 +13528,9 @@ function sideSheet(b, only, extra = [], word = "More") {
     const inner = [...list3(`g${gi}`, left.filter((l) => !isParent(l))), ...parents];
     return g.title && inner.length ? [{ type: "section", id: `${id}-g${gi}s`, header: g.title, blocks: inner }] : inner;
   });
-  const foot = list3("foot", (b.footer ?? []).filter((l) => !tabs.includes(l)));
+  const footLeft = (b.footer ?? []).filter((l) => !tabs.includes(l));
+  const footMenus = footLeft.filter(isMenu).map((l, fi) => ({ type: "section", id: `${id}-fp${fi}`, header: l.label, blocks: actList(`fp${fi}l`, l.menu) }));
+  const foot = [...list3("foot", footLeft.filter((l) => !isMenu(l))), ...footMenus];
   const rows = extra.map((t, i) => row2(t, i));
   const menu = rows.length ? [{ type: "list", id: `${id}-menu`, rows }] : [];
   return { sheet: { id: `${id}-sheet`, title: word, blocks: [...blocks, ...foot, ...menu] }, to, here };

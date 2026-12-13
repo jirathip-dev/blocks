@@ -610,18 +610,28 @@ function wired(button4, popover) {
     popover.showPopover();
   };
   const moves3 = arrows(popover);
+  const keys3 = (e) => {
+    if (e.key === "Escape" && popover.matches(":popover-open")) {
+      e.preventDefault();
+      e.stopPropagation();
+      popover.hidePopover();
+      button4.focus();
+      return;
+    }
+    moves3(e);
+  };
   const picks = (e) => {
     if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem], [role=menuitemradio]")) return;
     popover.hidePopover();
     button4.focus();
   };
   popover.addEventListener("toggle", toggled2);
-  popover.addEventListener("keydown", moves3);
+  popover.addEventListener("keydown", keys3);
   popover.addEventListener("click", picks, true);
   button4.addEventListener("keydown", opens2);
   return () => {
     popover.removeEventListener("toggle", toggled2);
-    popover.removeEventListener("keydown", moves3);
+    popover.removeEventListener("keydown", keys3);
     popover.removeEventListener("click", picks, true);
     button4.removeEventListener("keydown", opens2);
   };
@@ -690,7 +700,7 @@ function Menu({ name, label: label5, acts: acts2, cls, on }) {
   return createElement2(
     Fragment,
     null,
-    h("button", `${cls} mnb`.trim(), { type: "button", ref: button4, popoverTarget: id, "aria-haspopup": "menu", "aria-label": on.said, "data-menu": name }, h("span", "as-button-label", null, label5)),
+    h("button", `${cls} mnb`.trim(), { type: "button", ref: button4, popoverTarget: id, "aria-haspopup": "menu", "aria-expanded": on.title ? "false" : void 0, "aria-label": on.said, title: on.title, "data-menu": name }, ...on.kids ?? [h("span", "as-button-label", null, label5)]),
     h("span", on.bare ? "mnu" : "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label5 }, on.first && opened3 ? btn(on.first.label, "mni mnf", void 0, void 0, { key: "first", role: "menuitem", onClick: on.first.go }) : null, ...entries(acts2, cx, on.block, !!on.first))
   );
 }
@@ -5514,7 +5524,7 @@ import { linkable as linkable8, sideCount as sideCount2 } from "./core.js";
 
 // react/src/kinds/sidebar.ts
 import { createElement as createElement24, useContext as useContext24, useLayoutEffect as useLayoutEffect9, useRef as useRef23, useState as useState23 } from "react";
-import { linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs } from "./core.js";
+import { actionOf as actionOf5, haptic as haptic7, linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs } from "./core.js";
 
 // src/sidebar.ts
 var HOVER_IN = 150;
@@ -5590,13 +5600,41 @@ function toggles(root, signal, open2) {
     g.addEventListener("click", flip2, { signal });
   }
 }
+function watchMenus(panel, signal, open2, close3) {
+  for (const p of panel.querySelectorAll(".sdf .mnu"))
+    p.addEventListener("toggle", () => p.matches(":popover-open") ? open2() : close3(), { signal });
+}
+function sheets(root, signal, sheet2) {
+  const openers = Array.from(root.querySelectorAll(".sdm"));
+  let menu3;
+  const lit3 = (by) => openers.forEach((o) => o.setAttribute("aria-expanded", String(o === by)));
+  for (const o of openers)
+    o.addEventListener("click", () => {
+      menu3 = o;
+      lit3(o);
+      sheet2(o);
+    }, { signal });
+  root.addEventListener(
+    "close",
+    (e) => {
+      if (!(e.target instanceof HTMLDialogElement)) return;
+      lit3(null);
+      sheet2(null);
+      menu3?.focus();
+    },
+    { capture: true, signal }
+  );
+  root.addEventListener("click", (e) => {
+    const d3 = e.target instanceof Element ? e.target.closest("dialog") : null;
+    if (d3 && e.target instanceof Element && (e.target === d3 || e.target.closest(".row.tap"))) d3.close();
+  }, { signal });
+  lit3(null);
+}
 function behave(root, key4, store, asked2, sheet2, open2) {
   const q = (s) => root.querySelector(s);
   const [panel, pin2] = [q(".sdp"), q(".sdpin")];
   if (!panel || !pin2) return () => {
   };
-  const openers = Array.from(root.querySelectorAll(".sdm"));
-  let menu3;
   const life = new AbortController();
   const { signal } = life;
   const on = (e, type, f) => e?.addEventListener(type, f, { signal });
@@ -5613,33 +5651,22 @@ function behave(root, key4, store, asked2, sheet2, open2) {
     pin2.setAttribute("aria-pressed", String(pinned));
     pin2.setAttribute("aria-label", pinned ? "unpin sidebar" : "pin sidebar");
   };
-  const shut3 = () => to2("rail");
-  const lit3 = (by) => {
-    for (const o of openers) o.setAttribute("aria-expanded", String(o === by));
-  };
+  const menuOpen = () => Boolean(panel.querySelector(".sdf .mnu:popover-open"));
   const hover = (s, ms) => (e) => {
     const mouse = !(e instanceof PointerEvent) || e.pointerType === "mouse";
     const inside = s === "rail" && e instanceof FocusEvent && e.relatedTarget instanceof Node && panel.contains(e.relatedTarget);
-    if (!mouse || inside || pinned || fly.open() || shown8 !== (s === "open" ? "rail" : "open")) return;
+    if (!mouse || inside || pinned || fly.open() || menuOpen() || shown8 !== (s === "open" ? "rail" : "open")) return;
     clearTimeout(timer);
     timer = setTimeout(() => to2(s), ms);
   };
-  for (const o of openers)
-    on(o, "click", () => {
-      menu3 = o;
-      lit3(o);
-      sheet2(o);
-    });
-  root.addEventListener(
-    "close",
-    (e) => {
-      if (!(e.target instanceof HTMLDialogElement)) return;
-      lit3(null);
-      sheet2(null);
-      menu3?.focus();
-    },
-    { capture: true, signal }
-  );
+  const drop3 = () => {
+    if (!menuOpen() && !pinned && shown8 === "open" && !panel.matches(":hover") && !panel.contains(document.activeElement)) {
+      clearTimeout(timer);
+      timer = setTimeout(() => to2("rail"), HOVER_OUT);
+    }
+  };
+  watchMenus(panel, signal, () => clearTimeout(timer), drop3);
+  sheets(root, signal, sheet2);
   on(pin2, "click", () => {
     pinned = !pinned;
     store.put(key4, pinned ? "1" : "0");
@@ -5649,18 +5676,13 @@ function behave(root, key4, store, asked2, sheet2, open2) {
   on(panel, "focusin", hover("open", HOVER_IN));
   on(panel, "pointerleave", hover("rail", HOVER_OUT));
   on(panel, "focusout", hover("rail", HOVER_OUT));
-  on(root, "click", (e) => {
-    const d3 = e.target instanceof Element ? e.target.closest("dialog") : null;
-    if (d3 && e.target instanceof Element && (e.target === d3 || e.target.closest(".row"))) d3.close();
-  });
   on(root, "keydown", (e) => {
-    if (e.key === "Escape" && shown8 !== "rail") {
+    if (e.key === "Escape" && shown8 !== "rail" && !menuOpen()) {
       e.preventDefault();
-      shut3();
+      to2("rail");
     }
   });
   toggles(root, signal, open2);
-  lit3(null);
   to2("rail");
   return () => {
     fly.shut();
@@ -5714,6 +5736,30 @@ function parent(l, id) {
   ];
 }
 var button3 = (cls, name, ...text5) => h("button", cls, { type: "button", "aria-label": name }, ...text5.map((t) => h("span", "", null, t)));
+var groupList = (b, id) => b.groups.flatMap(
+  (g, gi) => g.links.length ? [
+    h(
+      "section",
+      "sdgr",
+      { "aria-labelledby": g.title ? `${id}-t${gi}` : void 0 },
+      g.title ? h("h3", "sdgt", { id: `${id}-t${gi}` }, g.title) : null,
+      h("ul", "", null, ...g.links.map((l, li2) => h("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li2}`) : [link(l, false)])))
+    )
+  ] : []
+);
+function runGo(where, b, cx) {
+  if (typeof where === "string") location.assign(where);
+  else if (where && typeof where === "object") {
+    const k = actionOf5(where);
+    if (k !== void 0 && cx.v.acts.has(k)) return;
+    const url2 = urlOf(where.tap);
+    if (url2) location.assign(url2);
+    else if (where.tap) {
+      haptic7(where.haptic);
+      cx.tap(where.tap);
+    } else void cx.act({ action: where.action ?? "", block: b.id, values: where.values, confirm: where.confirm, haptic: where.haptic, form: where.form });
+  }
+}
 function sidebar({ b, hooks: hooks4 }) {
   const cx = useContext24(Cx);
   const ref3 = useRef23(null);
@@ -5723,34 +5769,26 @@ function sidebar({ b, hooks: hooks4 }) {
   const parents = useRef23(/* @__PURE__ */ new Map());
   const show2 = useRef23((by) => setOnly(by ? parents.current.get(by.title) ?? null : void 0));
   useLayoutEffect9(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept3, b.pinned === true, show2.current) : void 0, [b]);
-  const open2 = only === void 0 ? null : sideSheet(b, only);
+  const open2 = only === void 0 ? null : sideSheet(b, only, [], "More", cx.v.acts);
   useLayoutEffect9(() => {
     if (open2?.here) ref3.current?.querySelector(`dialog [data-id="${CSS.escape(open2.here)}"]`)?.setAttribute("aria-current", "page");
   });
   const go3 = (t) => {
     const at3 = t.values?.["at"];
-    const where = typeof at3 === "number" ? open2?.to[at3] : void 0;
-    if (typeof where === "string") location.assign(where);
+    runGo(typeof at3 === "number" ? open2?.to[at3] : void 0, b, cx);
   };
   const opener2 = (cls, name, ...inner) => h("button", cls, { type: "button", title: name, "aria-label": name, "aria-haspopup": "dialog", "aria-expanded": "false" }, ...inner);
+  parents.current.clear();
   const tab = (l) => {
-    if (!("children" in l && l.children)) return link(l, false);
+    const has3 = "children" in l && !!l.children || "menu" in l && !!l.menu?.length;
+    if (!has3) return link(l, false);
+    const inner = "children" in l && l.children?.some((k) => k.current);
     parents.current.set(l.label, l);
-    return opener2(l.children.some((k) => k.current) ? "sdk sdm in" : "sdk sdm", l.label, icon2(l), h("span", "sdl", null, l.label), badge2(l.badge));
+    return opener2(inner ? "sdk sdm in" : "sdk sdm", l.label, icon2(l), h("span", "sdl", null, l.label), badge2(l.badge));
   };
-  const groups2 = b.groups.flatMap(
-    (g, gi) => g.links.length ? [
-      h(
-        "section",
-        "sdgr",
-        { "aria-labelledby": g.title ? `${id}-t${gi}` : void 0 },
-        g.title ? h("h3", "sdgt", { id: `${id}-t${gi}` }, g.title) : null,
-        h("ul", "", null, ...g.links.map((l, li2) => h("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li2}`) : [link(l, false)])))
-      )
-    ] : []
-  );
+  const groups2 = groupList(b, id);
   const phone2 = b.phone === "drawer";
-  const foot3 = b.footer?.length ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l) => h("li", "", null, link(l, false))))) : null;
+  const foot3 = b.footer?.length ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l, fi) => h("li", "", null, l.menu?.length ? menu(`foot-${fi}`, l.label, l.menu, "sdk", { block: b.id, title: l.label, kids: [icon2(l), h("span", "sdl", null, l.label), badge2(l.badge)] }) : link(l, false))))) : null;
   return h(
     "div",
     "sd",
@@ -5759,7 +5797,7 @@ function sidebar({ b, hooks: hooks4 }) {
     h(
       "div",
       "sdp",
-      { id, ...asDrawer(phone2) },
+      { id, ...asDrawer(phone2, id) },
       h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button3("sdpin", "pin sidebar", "pin", "unpin")),
       h("div", "sdg", null, ...groups2.length ? groups2 : [h("p", "empty", null, b.empty ?? "No pages yet")]),
       foot3
@@ -5949,7 +5987,7 @@ function prose({ b, hooks: hooks4 }) {
 
 // react/src/kinds/row.ts
 import { createElement as createElement28, Fragment as Fragment5, useContext as useContext27, useEffect as useEffect11, useRef as useRef26, useState as useState24 } from "react";
-import { actionOf as actionOf5, haptic as haptic7, hitRuns } from "./core.js";
+import { actionOf as actionOf6, haptic as haptic8, hitRuns } from "./core.js";
 
 // src/held.ts
 var HOLD = 400;
@@ -6125,12 +6163,12 @@ function round3(d3, now2, cx) {
   return h("li", `rd ${d3.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d3.state }), h("div", "rdx", null, l, body4));
 }
 var word3 = /^[\w-]+$/;
-var go = (x, b, cx) => () => x.tap ? (haptic7(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
+var go = (x, b, cx) => () => x.tap ? (haptic8(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
 function pressable(a, i, b, cx) {
   const url2 = urlOf(a.tap);
   const bad = a.tone === "bad" ? "bad" : "";
   if (!a.icon) return createElement28(Fragment5, { key: i }, act(a, bad, cx, url2, url2 ? void 0 : go(a, b, cx)));
-  const k = actionOf5(a);
+  const k = actionOf6(a);
   const face6 = svgIcon(a.icon) ?? h("span", "as-button-label", null, word3.test(a.icon) ? a.label : a.icon);
   const own4 = { key: i, "aria-label": a.label, title: a.label, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
   const cls = `ia ${bad}`.trim();
@@ -6241,15 +6279,15 @@ function scene({ b, hooks: hooks4 }) {
 
 // react/src/kinds/screen.ts
 import { cloneElement, useContext as useContext30, useEffect as useEffect13, useLayoutEffect as useLayoutEffect11, useMemo as useMemo3, useRef as useRef27, useState as useState26 } from "react";
-import { apple, columns, faceName as faceName3, haptic as haptic9, initial as initial3, linkable as linkable11, navDrawer, pressed as pressed2, sideColumn, typing as typing4 } from "./core.js";
+import { apple, columns, faceName as faceName3, haptic as haptic10, initial as initial3, linkable as linkable11, navDrawer, pressed as pressed2, sideColumn, typing as typing4 } from "./core.js";
 
 // react/src/chrome.ts
 import { createElement as createElement29, useEffect as useEffect12, useState as useState25 } from "react";
-import { actionOf as actionOf6, haptic as haptic8 } from "./core.js";
+import { actionOf as actionOf7, haptic as haptic9 } from "./core.js";
 function pressed(a, cls, cx, round4 = false, inner, name) {
-  const k = actionOf6(a);
+  const k = actionOf7(a);
   const url2 = urlOf(a.tap);
-  const go3 = () => a.tap ? (haptic8(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
+  const go3 = () => a.tap ? (haptic9(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
   const svg2 = svgIcon(a.icon);
   const kids3 = inner ?? (svg2 && round4 ? [svg2] : [svg2, h("span", "", null, a.label)]);
   const attrs = { "data-action": sends2(a.tap, a.action), "data-act": k || void 0, "aria-label": name ?? (svg2 && round4 ? a.label : void 0) };
@@ -6405,7 +6443,7 @@ function useMoves(root, b, find3, setMoving) {
 }
 var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer";
 function controls(b, cx, float2) {
-  const go3 = (m) => () => m.tap ? (haptic9(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic, form: m.form });
+  const go3 = (m) => () => m.tap ? (haptic10(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic, form: m.form });
   const button4 = (a, cls) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go3(a));
   const iconic = (a) => {
     const x = button4(a, "b-screen__actions");
@@ -7924,7 +7962,7 @@ function zooms(ax, px2, set, wrap, grid5) {
 
 // react/src/kinds/toast.ts
 import { createElement as createElement30, useContext as useContext38, useEffect as useEffect15, useState as useState29 } from "react";
-import { haptic as haptic10, toneGlyph as toneGlyph2 } from "./core.js";
+import { haptic as haptic11, toneGlyph as toneGlyph2 } from "./core.js";
 function line4(t, cls, attrs, undo = null) {
   const tone3 = t.tone === "working" || toneGlyph2.has(t.tone ?? "") ? t.tone ?? "" : "";
   const dots3 = tone3 === "working" ? [h("b", "", null, "\u2022"), h("b", "", null, "\u2022"), h("b", "", null, "\u2022")] : [toneGlyph2.get(tone3) ?? ""];
@@ -7934,7 +7972,7 @@ function toast({ b, hooks: hooks4 }) {
   const cx = useContext38(Cx);
   const [busy2, setBusy] = useState29(false);
   const [gone2, setGone] = useState29(false);
-  useEffect15(() => haptic10(b.haptic), [b.id]);
+  useEffect15(() => haptic11(b.haptic), [b.id]);
   if (gone2) return null;
   if (!b.title) return createElement30(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
   const u = b.undo;

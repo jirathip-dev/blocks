@@ -143,7 +143,7 @@ export const actionOf = (a: Rec): string | undefined => {
   return typeof k === "string" ? k : undefined;
 };
 const acts = (b: Rec): Rec[] => {
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...(b["type"] === "row" ? list(b["buttons"]) : []), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...(b["type"] === "row" ? list(b["buttons"]) : []), ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 const plain = (v: unknown): Lit => (v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null);

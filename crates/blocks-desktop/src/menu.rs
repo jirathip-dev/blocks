@@ -142,6 +142,15 @@ pub(crate) fn acts(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said
     }
 }
 
+pub(crate) fn acts_above(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said: Option<&str>, list: &[Act]) {
+    if list.is_empty() {
+        return;
+    }
+    if let Some(a) = acts_at(ui, cx, name, b, said, list, &ABOVE).1 {
+        act::run(ui, cx, a);
+    }
+}
+
 pub(crate) fn grows(
     ui: &mut Ui,
     cx: &mut Cx<'_>,

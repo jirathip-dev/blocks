@@ -110,7 +110,7 @@ fn tab_bar(w: &mut W<'_>, b: &Value, id: &str) {
     w.open("ul", "sdtb", &[]);
     for l in &tabs {
         w.open("li", "", &[]);
-        if l.get("children").is_some_and(Value::is_array) {
+        if l.get("children").is_some_and(Value::is_array) || !list(l, "menu").is_empty() {
             opener(w, l, &to, id, list(l, "children").iter().any(|k| on(k, "current")));
         } else {
             side_link(w, l, "sdk", false);
@@ -123,6 +123,22 @@ fn tab_bar(w: &mut W<'_>, b: &Value, id: &str) {
         w.close("li");
     }
     w.close("ul");
+}
+
+fn foot_menu(w: &mut W<'_>, b: &Value, l: &Value, fi: usize, acts: &[Value]) {
+    let label = get(l, "label").unwrap_or_default();
+    let name = format!("foot-{fi}");
+    let t = crate::site::menu::Trigger {
+        name: &name,
+        label,
+        cls: "sdk",
+        title: Some(label),
+    };
+    let on = crate::site::menu::On {
+        block: b.get("id"),
+        said: None,
+    };
+    crate::site::menu::menu_with(w, &t, acts, &on, |w| inner(w, l, false));
 }
 
 fn panel(b: &Value) -> String {
@@ -143,6 +159,27 @@ pub(super) fn opener_of(w: &mut W<'_>, blocks: &[Value]) {
 
 pub(super) fn drawer(b: &Value) -> bool {
     ["nav", "sidebar"].contains(&get(b, "type").unwrap_or_default()) && get(b, "variant") != Some("bar") && get(b, "phone") == Some("drawer")
+}
+
+fn footer(w: &mut W<'_>, b: &Value) {
+    let items = list(b, "footer");
+    if items.is_empty() {
+        return;
+    }
+    w.open("div", "sdf", &[]);
+    w.open("ul", "", &[]);
+    for (fi, l) in items.iter().enumerate() {
+        w.open("li", "", &[]);
+        let acts = list(l, "menu");
+        if acts.is_empty() {
+            side_link(w, l, "sdk", false);
+        } else {
+            foot_menu(w, b, l, fi, acts);
+        }
+        w.close("li");
+    }
+    w.close("ul");
+    w.close("div");
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
@@ -189,18 +226,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         w.close("section");
     }
     w.close("div");
-    let footer = list(b, "footer");
-    if !footer.is_empty() {
-        w.open("div", "sdf", &[]);
-        w.open("ul", "", &[]);
-        for l in footer {
-            w.open("li", "", &[]);
-            side_link(w, l, "sdk", false);
-            w.close("li");
-        }
-        w.close("ul");
-        w.close("div");
-    }
+    footer(w, b);
     w.close("div");
     w.close("div");
 }

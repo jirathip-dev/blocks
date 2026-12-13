@@ -5,6 +5,8 @@ import { type Attrs } from "./h.ts";
 type On = {
     block?: string | null | undefined;
     said?: string;
+    title?: string;
+    kids?: ReactNode[];
     first?: {
         label: string;
         go: () => void;

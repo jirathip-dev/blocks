@@ -2517,7 +2517,7 @@ public struct NamedTool: Codable, Equatable, Sendable {
 public struct Nav: Codable, Equatable, Sendable {
     public var brand: NavLink?
     public var empty: String?
-    public var footer: [NavLink]?
+    public var footer: [NavFooter]?
     public var groups: [NavGroup]
     public var id: String?
     public var label: String
@@ -2526,7 +2526,7 @@ public struct Nav: Codable, Equatable, Sendable {
     public var show: Expr?
     public var variant: NavVariant?
 
-    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavLink]? = nil, groups: [NavGroup], id: String? = nil, label: String, phone: NavPhone? = nil, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
+    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavFooter]? = nil, groups: [NavGroup], id: String? = nil, label: String, phone: NavPhone? = nil, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
         self.brand = brand
         self.empty = empty
         self.footer = footer
@@ -2547,6 +2547,26 @@ public struct NavBadge: Codable, Equatable, Sendable {
     public init(count: UInt64, tone: Tone? = nil) {
         self.count = count
         self.tone = tone
+    }
+}
+
+public struct NavFooter: Codable, Equatable, Sendable {
+    public var badge: NavBadge?
+    public var current: Bool?
+    public var href: String?
+    public var icon: String?
+    public var image: String?
+    public var label: String
+    public var menu: [Act]?
+
+    public init(badge: NavBadge? = nil, current: Bool? = nil, href: String? = nil, icon: String? = nil, image: String? = nil, label: String, menu: [Act]? = nil) {
+        self.badge = badge
+        self.current = current
+        self.href = href
+        self.icon = icon
+        self.image = image
+        self.label = label
+        self.menu = menu
     }
 }
 

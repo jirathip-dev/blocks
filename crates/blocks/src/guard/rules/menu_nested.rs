@@ -13,7 +13,7 @@ pub(super) const RULE: Rule = Rule {
 
 pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     for b in &cx.blocks {
-        let owners = ["actions", "swipe"].into_iter().flat_map(|k| list(b.o, k));
+        let owners = ["actions", "swipe", "footer"].into_iter().flat_map(|k| list(b.o, k));
         let owners = owners.chain(b.o.get("button").and_then(Value::as_object));
         let entries = list(b.o, "menu").chain(owners.flat_map(|a| list(a, "menu")));
         for e in entries.filter(|e| list(e, "menu").next().is_some()) {

@@ -34,11 +34,19 @@ fn acts(o: &serde_json::Map<String, Value>) -> Vec<&Value> {
         .get("buttons")
         .filter(|_| crate::kind::Row::holds_acts(o, "buttons"))
         .and_then(Value::as_array);
+    let foot_menus = o
+        .get("footer")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|f| f.get("menu")?.as_array())
+        .flatten();
     let mut all: Vec<&Value> = ["actions", "swipe", "menu"]
         .iter()
         .filter_map(|k| o.get(*k)?.as_array())
         .chain(row_buttons)
         .flatten()
+        .chain(foot_menus)
         .chain(std::iter::once("button").chain(Word::ALL).filter_map(|k| o.get(k)))
         .collect();
     let menus: Vec<&Value> = all.iter().filter_map(|a| a.get("menu")?.as_array()).flatten().collect();

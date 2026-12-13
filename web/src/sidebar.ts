@@ -79,13 +79,43 @@ function toggles(root: HTMLElement, signal: AbortSignal, open?: Set<string>) {
   }
 }
 
+function watchMenus(panel: HTMLElement, signal: AbortSignal, open: () => void, close: () => void) {
+  for (const p of panel.querySelectorAll<HTMLElement>(".sdf .mnu"))
+    p.addEventListener("toggle", () => (p.matches(":popover-open") ? open() : close()), { signal });
+}
+
+function sheets(root: HTMLElement, signal: AbortSignal, sheet: (by: HTMLElement | null) => void) {
+  const openers = Array.from(root.querySelectorAll<HTMLElement>(".sdm"));
+  let menu: HTMLElement | undefined;
+  const lit = (by: HTMLElement | null) => openers.forEach((o) => o.setAttribute("aria-expanded", String(o === by)));
+  for (const o of openers)
+    o.addEventListener("click", () => {
+      menu = o;
+      lit(o);
+      sheet(o);
+    }, { signal });
+  root.addEventListener(
+    "close",
+    (e) => {
+      if (!(e.target instanceof HTMLDialogElement)) return;
+      lit(null);
+      sheet(null);
+      menu?.focus();
+    },
+    { capture: true, signal },
+  );
+  root.addEventListener("click", (e) => {
+    const d = e.target instanceof Element ? e.target.closest("dialog") : null;
+    if (d && e.target instanceof Element && (e.target === d || e.target.closest(".row.tap"))) d.close();
+  }, { signal });
+  lit(null);
+}
+
 /// Runs a drawn sidebar under `root`: hover and focus open the rail, a group in the closed rail flies out beside it on hover or click, pin pushes the page and is kept in `store` under `key` (the screen's `asked` pin until then), a phone tab calls `sheet` with itself to open its sheet and with null once that sheet closes; returns its undo.
 export function behave(root: HTMLElement, key: string, store: Store, asked: boolean, sheet: (by: HTMLElement | null) => void, open?: Set<string>): () => void {
   const q = (s: string) => root.querySelector<HTMLElement>(s);
   const [panel, pin] = [q(".sdp"), q(".sdpin")];
   if (!panel || !pin) return () => {};
-  const openers = Array.from(root.querySelectorAll<HTMLElement>(".sdm"));
-  let menu: HTMLElement | undefined;
   const life = new AbortController();
   const { signal } = life;
   const on = <K extends keyof HTMLElementEventMap>(e: HTMLElement | null, type: K, f: (ev: HTMLElementEventMap[K]) => void) => e?.addEventListener(type, f, { signal });
@@ -102,33 +132,22 @@ export function behave(root: HTMLElement, key: string, store: Store, asked: bool
     pin.setAttribute("aria-pressed", String(pinned));
     pin.setAttribute("aria-label", pinned ? "unpin sidebar" : "pin sidebar");
   };
-  const shut = () => to("rail");
-  const lit = (by: HTMLElement | null) => {
-    for (const o of openers) o.setAttribute("aria-expanded", String(o === by));
-  };
+  const menuOpen = () => Boolean(panel.querySelector(".sdf .mnu:popover-open"));
   const hover = (s: Shown, ms: number) => (e: PointerEvent | FocusEvent) => {
     const mouse = !(e instanceof PointerEvent) || e.pointerType === "mouse";
     const inside = s === "rail" && e instanceof FocusEvent && e.relatedTarget instanceof Node && panel.contains(e.relatedTarget);
-    if (!mouse || inside || pinned || fly.open() || shown !== (s === "open" ? "rail" : "open")) return;
+    if (!mouse || inside || pinned || fly.open() || menuOpen() || shown !== (s === "open" ? "rail" : "open")) return;
     clearTimeout(timer);
     timer = setTimeout(() => to(s), ms);
   };
-  for (const o of openers)
-    on(o, "click", () => {
-      menu = o;
-      lit(o);
-      sheet(o);
-    });
-  root.addEventListener(
-    "close",
-    (e) => {
-      if (!(e.target instanceof HTMLDialogElement)) return;
-      lit(null);
-      sheet(null);
-      menu?.focus();
-    },
-    { capture: true, signal },
-  );
+  const drop = () => {
+    if (!menuOpen() && !pinned && shown === "open" && !panel.matches(":hover") && !panel.contains(document.activeElement)) {
+      clearTimeout(timer);
+      timer = setTimeout(() => to("rail"), HOVER_OUT);
+    }
+  };
+  watchMenus(panel, signal, () => clearTimeout(timer), drop);
+  sheets(root, signal, sheet);
   on(pin, "click", () => {
     pinned = !pinned;
     store.put(key, pinned ? "1" : "0");
@@ -138,18 +157,13 @@ export function behave(root: HTMLElement, key: string, store: Store, asked: bool
   on(panel, "focusin", hover("open", HOVER_IN));
   on(panel, "pointerleave", hover("rail", HOVER_OUT));
   on(panel, "focusout", hover("rail", HOVER_OUT));
-  on(root, "click", (e) => {
-    const d = e.target instanceof Element ? e.target.closest("dialog") : null;
-    if (d && e.target instanceof Element && (e.target === d || e.target.closest(".row"))) d.close();
-  });
   on(root, "keydown", (e) => {
-    if (e.key === "Escape" && shown !== "rail") {
+    if (e.key === "Escape" && shown !== "rail" && !menuOpen()) {
       e.preventDefault();
-      shut();
+      to("rail");
     }
   });
   toggles(root, signal, open);
-  lit(null);
   to("rail");
   return () => {
     fly.shut();

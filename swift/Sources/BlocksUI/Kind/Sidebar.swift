@@ -8,15 +8,20 @@ internal struct Entry {
     let image: String?
     let current: Bool
     let badge: NavBadge?
+    let menu: [Act]
     var parent = false
     var inner = false
 
     init(_ l: NavLink) {
-        (label, href, icon, image, current, badge) = (l.label, l.href, l.icon, l.image, l.current == true, l.badge)
+        (label, href, icon, image, current, badge, menu) = (l.label, l.href, l.icon, l.image, l.current == true, l.badge, [])
+    }
+
+    init(_ f: NavFooter) {
+        (label, href, icon, image, current, badge, menu) = (f.label, f.href, f.icon, f.image, f.current == true, f.badge, f.menu ?? [])
     }
 
     init(_ i: NavItem) {
-        (label, href, icon, image, current, badge) = (i.label, i.href, i.icon, i.image, i.current == true, i.badge)
+        (label, href, icon, image, current, badge, menu) = (i.label, i.href, i.icon, i.image, i.current == true, i.badge, [])
         (parent, inner) = (i.children != nil, i.children?.contains { $0.current == true } == true)
     }
 
@@ -73,8 +78,17 @@ internal struct SidebarBlock: View {
         let (tabs, rest) = cut
         let open = folds.open.contains(key)
         return HStack(spacing: 0) {
-            ForEach(Array(tabs.enumerated()), id: \.offset) { _, e in
-                if e.parent { opener(e.label, filled: e.inner || open) { icon(e) } } else { tab(e) }
+            ForEach(Array(tabs.enumerated()), id: \.offset) { i, e in
+                if e.parent {
+                    opener(e.label, filled: e.inner || open) { icon(e) }
+                } else if !e.menu.isEmpty {
+                    MenuButton(name: "foot-\(i)", said: e.said, acts: e.menu) {
+                        icon(e).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+                    }
+                    .frame(maxWidth: .infinity).foregroundStyle(look.palette.lead).help(e.label)
+                } else {
+                    tab(e)
+                }
             }
             if !rest.isEmpty {
                 opener("More", filled: open || rest.contains { $0.current || $0.inner }) {
@@ -131,8 +145,18 @@ internal struct SidebarBlock: View {
                     }
                 }
             }
-            ForEach(Array((block.footer ?? []).enumerated()), id: \.offset) { _, link in
-                if !skip.contains(Entry(link).key) { row(Entry(link), labels: labels) }
+            ForEach(Array((block.footer ?? []).enumerated()), id: \.offset) { fi, link in
+                let entry = Entry(link)
+                if !skip.contains(entry.key) {
+                    if !entry.menu.isEmpty {
+                        MenuButton(name: "foot-\(fi)", said: entry.said, acts: entry.menu) {
+                            line(entry, labels: labels).contentShape(.rect)
+                        }
+                        .help(entry.label)
+                    } else {
+                        row(entry, labels: labels)
+                    }
+                }
             }
         }
         .padding(.vertical, Token.s2)

@@ -47,6 +47,7 @@ pub(super) fn acts(o: &Fields) -> Vec<&Fields> {
         .iter()
         .filter(|k| **k != "buttons" || Row::holds_acts(o, k))
         .flat_map(|k| list(o, k))
+        .chain(list(o, "footer").flat_map(|f| list(f, "menu")))
         .collect();
     all.extend(o.get("button").and_then(Value::as_object));
     let menus: Vec<&Fields> = all.iter().flat_map(|a| list(a, "menu")).collect();

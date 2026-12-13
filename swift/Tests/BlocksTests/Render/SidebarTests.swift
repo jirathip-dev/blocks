@@ -130,4 +130,68 @@ extension RenderTests {
         XCTAssertGreaterThan(open, shut, "More unfolds the links behind it")
         XCTAssertEqual(try pixels(BlocksView(try side(5), source: .core).opened(["sidebar:side"]), ink), try pixels(BlocksView(try side(5), source: .core), ink), "five links leave nothing behind More")
     }
+
+    func testAFooterItemWithAMenuDrawsInTheRailThePhoneBarAndOverflowAndBehaveSeesItsActs() throws {
+        let make = { (n: Int) -> Block in
+            let links = (0..<n).map { ##"{"label": "P\##($0)", "href": "#p\##($0)", "icon": "•"}"## }
+            return try self.block(
+                ##"{"type": "sidebar", "id": "side", "label": "main", "groups": [{"links": [\##(links.joined(separator: ","))]}], "footer": [{"label": "Account", "icon": "user", "menu": [{"label": "Settings", "tap": {"url": "#settings"}}, {"label": "OneDrive · connected", "action": "onedrive", "enabled": {"get": "ok"}}, {"label": "Sign out", "action": "signout", "tone": "bad"}]}]}"##)
+        }
+        guard case .sidebar(let few) = try make(3), case .sidebar(let full) = try make(6) else { return XCTFail("not a sidebar") }
+        let fewCut = SidebarBlock.cut(few)
+        XCTAssertEqual(fewCut.tabs.map(\.label), ["P0", "P1", "P2", "Account"])
+        XCTAssertEqual(fewCut.tabs.last?.menu.map(\.label), ["Settings", "OneDrive · connected", "Sign out"])
+        XCTAssertTrue(fewCut.rest.isEmpty)
+        let fullCut = SidebarBlock.cut(full)
+        XCTAssertEqual(fullCut.tabs.map(\.label), ["P0", "P1", "P2", "P3"])
+        XCTAssertEqual(fullCut.rest.map(\.label), ["P4", "P5", "Account"])
+        XCTAssertEqual(fullCut.rest.last?.menu.map(\.label), ["Settings", "OneDrive · connected", "Sign out"])
+
+        let grounds = [0xff, 0xf6, 0x1f, 0x16]
+        let ink = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in
+            a > 200 && !grounds.contains { n in [r, g, b].allSatisfy { abs(Int($0) - n) < 4 } }
+        }
+        let inRail = 0...(64.0 / 1440)
+        XCTAssertGreaterThan(try pixels(BlocksView(.sidebar(full), source: .core), width: 1440, columns: inRail, ink), 0, "footer menu draws in the rail")
+        let shut = try pixels(BlocksView(.sidebar(full), source: .core), ink)
+        let open = try pixels(BlocksView(.sidebar(full), source: .core).opened(["sidebar:side"]), ink)
+        XCTAssertGreaterThan(shut, 0, "tab bar draws at 390")
+        XCTAssertGreaterThan(open, shut, "More unfolds the footer menu behind it")
+        XCTAssertGreaterThan(try pixels(BlocksView(.sidebar(few), source: .core), ink), 0, "footer menu tab draws in the bar when <= 5")
+
+        let raw = try JSONEncoder().encode(Block.screen(Screen(blocks: [.sidebar(full)], id: "s", title: "Home")))
+        let json = try JSONDecoder().decode(JSONValue.self, from: raw)
+        let off = Behaviour(json, state: ["ok": .bool(false)])
+        let on = Behaviour(json, state: ["ok": .bool(true)])
+        XCTAssertTrue(off.acts.contains("onedrive"), "disabled footer menu act is listed in acts")
+        XCTAssertFalse(on.acts.contains("onedrive"), "enabled footer menu act is not disabled")
+
+        final class Seen { var menus: [DrawnMenu] = [] }
+        let menusOf = { (view: AnyView, width: CGFloat) -> [DrawnMenu] in
+            let seen = Seen()
+            let root = view.frame(width: width, height: 600, alignment: .topLeading).reportsBlocks()
+                .overlayPreferenceValue(DrawnMenus.self) { menus in
+                    seen.menus = menus
+                    return Color.clear
+                }
+            _ = ImageRenderer(content: root).cgImage
+            return seen.menus
+        }
+        let screenOf = { (s: Nav) in
+            Block.screen(Screen(blocks: [.sidebar(s)], id: "s", state: ["ok": .bool(false)], title: "Home"))
+        }
+        for (label, found) in [
+            ("rail", menusOf(AnyView(BlocksView(screenOf(full), source: .core)), 1440)),
+            ("bar", menusOf(AnyView(BlocksView(screenOf(few), source: .core)), 390)),
+            ("overflow", menusOf(AnyView(BlocksView(screenOf(full), source: .core).opened(["sidebar:side"])), 390)),
+        ] {
+            XCTAssertEqual(found.count, 1, label)
+            let menu = try XCTUnwrap(found.first, label)
+            XCTAssertEqual(menu.said, "Account", label)
+            XCTAssertEqual(menu.entries.map(\.label), ["Settings", "OneDrive · connected", "Sign out"], label)
+            XCTAssertEqual(menu.entries.map(\.off), [false, true, false], label)
+            XCTAssertEqual(menu.entries.map { $0.sent?.action }, [nil, "onedrive", "signout"], label)
+            XCTAssertEqual(menu.entries.compactMap { $0.sent?.block }, ["side", "side"], label)
+        }
+    }
 }

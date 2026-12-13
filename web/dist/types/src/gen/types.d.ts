@@ -969,7 +969,7 @@ export type NamedTool = {
 export type Nav = {
     brand?: NavLink | null;
     empty?: string | null;
-    footer?: NavLink[] | null;
+    footer?: NavFooter[] | null;
     groups: NavGroup[];
     id?: string | null;
     label: string;
@@ -981,6 +981,15 @@ export type Nav = {
 export type NavBadge = {
     count: number;
     tone?: Tone | null;
+};
+export type NavFooter = {
+    badge?: NavBadge | null;
+    current?: boolean | null;
+    href?: string | null;
+    icon?: string | null;
+    image?: string | null;
+    label: string;
+    menu?: Act[] | null;
 };
 export type NavGroup = {
     links: NavItem[];

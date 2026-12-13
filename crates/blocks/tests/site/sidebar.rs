@@ -125,3 +125,51 @@ fn phone_labelled_marks_the_nav_so_the_tab_bar_shows_labels_and_tabs_or_none_mar
         assert!(!h.contains("data-phone"), "{h}");
     }
 }
+
+#[test]
+fn a_footer_item_with_a_menu_writes_a_popover_menu_in_the_rail_and_an_opener_in_the_tab_bar() {
+    let b = Built::new(serde_json::json!({
+        "type": "nav",
+        "id": "side",
+        "label": "main",
+        "groups": [{"links": [{"label": "Home", "href": "#home", "icon": "H"}]}],
+        "footer": [{
+            "label": "Account",
+            "icon": "AC",
+            "menu": [
+                {"label": "Settings", "tap": {"url": "#settings"}},
+                {"label": "OneDrive · connected", "action": "onedrive"},
+                {"label": "Sign out", "action": "sign-out", "tone": "bad"}
+            ]
+        }]
+    }));
+    let h = site::fragment(&b, "/act");
+    assert!(
+        h.contains("<button class=\"sdk mnb\" type=\"button\" popovertarget=\"m-side-side-foot-0\" aria-haspopup=\"menu\" data-menu=\"foot-0\" aria-expanded=\"false\" title=\"Account\">"),
+        "{h}"
+    );
+    assert!(
+        h.contains("<span class=\"mnu as-surface\" id=\"m-side-side-foot-0\" popover=\"\" role=\"menu\" aria-label=\"Account\">"),
+        "{h}"
+    );
+    assert!(
+        h.contains("<a class=\"btn mni\" role=\"menuitem\" href=\"#settings\"") && h.contains(">Settings</span></a>"),
+        "{h}"
+    );
+    assert!(
+        h.contains("<button class=\"mni\" role=\"menuitem\" type=\"submit\"")
+            && h.contains("data-action=\"onedrive\"")
+            && h.contains(">OneDrive · connected</span></button>"),
+        "{h}"
+    );
+    assert!(
+        h.contains("<span class=\"mnr\" role=\"separator\"></span>")
+            && h.contains("class=\"mni bad\"")
+            && h.contains("Sign out"),
+        "{h}"
+    );
+    assert!(
+        h.contains("<a class=\"sdk sdm\" href=\"#sd-side\" aria-label=\"Account\" title=\"Account\" aria-controls=\"sd-side\" aria-haspopup=\"dialog\">"),
+        "{h}"
+    );
+}

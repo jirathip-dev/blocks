@@ -7,15 +7,32 @@ pub(crate) struct On<'a> {
     pub(crate) said: Option<&'a str>,
 }
 
+pub(crate) struct Trigger<'a> {
+    pub(crate) name: &'a str,
+    pub(crate) label: &'a str,
+    pub(crate) cls: &'a str,
+    pub(crate) title: Option<&'a str>,
+}
+
 pub(crate) fn menu(w: &mut W<'_>, name: &str, label: &str, acts: &[Value], cls: &str, on: &On<'_>) {
     let part = w.part();
+    let t = Trigger {
+        name,
+        label,
+        cls,
+        title: None,
+    };
+    menu_with(w, &t, acts, on, |w| w.el("span", part, label));
+}
+
+pub(crate) fn menu_with(w: &mut W<'_>, t: &Trigger<'_>, acts: &[Value], on: &On<'_>, body: impl FnOnce(&mut W<'_>)) {
     if acts.is_empty() {
         return;
     }
     let block = on.block.and_then(Value::as_str).filter(|s| !s.is_empty());
     let id: String = match block {
-        Some(b) => format!("m-{}-{b}-{name}", w.screen()),
-        None => format!("m-{}-{name}", w.screen()),
+        Some(b) => format!("m-{}-{b}-{}", w.screen(), t.name),
+        None => format!("m-{}-{}", w.screen(), t.name),
     }
     .chars()
     .map(|c| {
@@ -30,17 +47,21 @@ pub(crate) fn menu(w: &mut W<'_>, name: &str, label: &str, acts: &[Value], cls: 
         ("type", "button"),
         ("popovertarget", id.as_str()),
         ("aria-haspopup", "menu"),
-        ("data-menu", name),
+        ("data-menu", t.name),
     ];
     button.extend(on.said.map(|s| ("aria-label", s)));
-    w.open("button", format!("{cls} mnb").trim(), &button);
-    w.el("span", part, label);
+    if let Some(title) = t.title {
+        button.push(("aria-expanded", "false"));
+        button.push(("title", title));
+    }
+    w.open("button", format!("{} mnb", t.cls).trim(), &button);
+    body(w);
     w.close("button");
     let pop = [
         ("id", id.as_str()),
         ("popover", ""),
         ("role", "menu"),
-        ("aria-label", on.said.unwrap_or(label)),
+        ("aria-label", on.said.unwrap_or(t.label)),
     ];
     w.open("span", "mnu as-surface", &pop);
     let bad = |a: &Value| get(a, "tone") == Some("bad");

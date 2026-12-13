@@ -37,5 +37,4 @@ web/src/scan/index.ts: function adjust: over 60 lines
 web/src/scan/page.ts: function corners: complexity over 20
 web/src/shell/adopt.ts: function adopt: over 60 lines
 web/src/shell/look.ts: function: complexity over 20
-web/src/sidebar.ts: function behave: over 60 lines
 web/src/stream.ts: function stream: over 60 lines

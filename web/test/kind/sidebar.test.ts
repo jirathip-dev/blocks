@@ -17,12 +17,16 @@ const SCREEN = { type: "screen", id: "s", title: "Inbox", blocks: [side, { type:
 
 function boot([screen, adapter]) {
   const B = window.B;
+  window.__sent = [];
   const store = { get: (k) => localStorage.getItem(k), put: (k, v) => (v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v)) };
-  const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store, held: new Map() };
+  const ctx = { screen: "s", act: async (a) => (window.__sent.push(a), true), tap: (t) => window.__sent.push({ tap: t }), open: new Set(), theme: B.plain, store, held: new Map() };
   document.addEventListener("click", (e) => e.target.closest?.("a[href]") && e.preventDefault());
   const root = document.getElementById("root");
-  if (adapter === "react") window.R.boot(root, screen, { sent: () => true, dropped: () => {}, file: () => {} });
-  else root.replaceChildren(B.render(screen, ctx));
+  if (adapter === "react") window.R.boot(root, screen, { sent: (a) => (window.__sent.push(a), true), dropped: () => {}, file: () => {} });
+  else {
+    root.replaceChildren(B.render(screen, ctx));
+    B.behave(root, () => screen)();
+  }
 }
 
 let browser;
@@ -375,3 +379,115 @@ test("mic, phone and send draw as built-in line icons, not their words", async (
   deepStrictEqual(drawn, [["svg", true, ""], ["svg", true, ""], ["svg", true, ""]]);
   await page.close();
 });
+
+const accountMenu = [
+  { label: "Settings", tap: { url: "#settings" } },
+  { label: "OneDrive · connected", action: "onedrive" },
+  { label: "Sign out", action: "signout", tone: "bad" },
+];
+const withAccount = (n, extra = {}) => {
+  const links = Array.from({ length: n }, (_, i) => ({ label: `P${i}`, href: `#p${i}`, icon: "•" }));
+  const nav = { type: "sidebar", id: "side", label: "main", groups: [{ links }], footer: [{ label: "Account", icon: "user", menu: accountMenu }], ...extra };
+  return { ...SCREEN, blocks: [nav, SCREEN.blocks[1]] };
+};
+
+for (const adapter of ["html", "react"]) {
+  test(`${adapter}: at 1440 a footer item with a menu opens a popover above it in the rail and open sidebar, Escape closes the menu first, and picking an entry fires its action`, async () => {
+    const page = await open(1440, adapter, withAccount(6));
+    const trigger = page.locator(".sdp .sdf button.sdk.mnb");
+    const popId = await trigger.getAttribute("popovertarget");
+    const pop = page.locator(`#${popId}`);
+    deepStrictEqual([await trigger.getAttribute("title"), await trigger.getAttribute("aria-haspopup"), await trigger.getAttribute("aria-expanded")], ["Account", "menu", "false"]);
+    await trigger.click();
+    strictEqual(await pop.evaluate((e) => e.matches(":popover-open")), true);
+    strictEqual(await trigger.getAttribute("aria-expanded"), "true");
+    const [btnBox, popBox] = [await trigger.boundingBox(), await pop.boundingBox()];
+    ok(popBox.y + popBox.height <= btnBox.y + 1, `popover opens above footer item: ${JSON.stringify({ popBox, btnBox })}`);
+    ok(popBox.y >= 0 && popBox.x >= 0 && popBox.x + popBox.width <= 1440, `popover stays in viewport: ${JSON.stringify(popBox)}`);
+    deepStrictEqual(await pop.evaluate((e) => [getComputedStyle(e, "::backdrop").backgroundColor, document.querySelectorAll("dialog[open]").length]), ["rgba(0, 0, 0, 0)", 0]);
+    deepStrictEqual(
+      await pop.locator("[role=menuitem], [role=separator]").evaluateAll((es) => es.map((e) => [e.getAttribute("role"), e.textContent, e.getAttribute("href"), e.classList.contains("bad")])),
+      [
+        ["menuitem", "Settings", "#settings", false],
+        ["menuitem", "OneDrive · connected", null, false],
+        ["separator", "", null, false],
+        ["menuitem", "Sign out", null, true],
+      ],
+    );
+    await pop.getByRole("menuitem", { name: "OneDrive · connected" }).click();
+    strictEqual(await pop.evaluate((e) => e.matches(":popover-open")), false);
+    deepStrictEqual(await page.evaluate(() => window.__sent.map((a) => [a.action, a.block])), [["onedrive", "side"]]);
+
+    await page.mouse.move(30, 300);
+    await page.clock.runFor(200);
+    strictEqual(await state(page), "open");
+    await trigger.click();
+    const openPop = await pop.boundingBox();
+    await page.mouse.move(openPop.x + openPop.width / 2, openPop.y + openPop.height / 2);
+    await page.clock.runFor(400);
+    deepStrictEqual([await state(page), await pop.evaluate((e) => e.matches(":popover-open"))], ["open", true], "moving into the popover keeps both sidebar and popover open");
+    await page.keyboard.press("Escape");
+    deepStrictEqual([await pop.evaluate((e) => e.matches(":popover-open")), await state(page)], [false, "open"], "Escape closes the popover before collapsing the open sidebar");
+    await page.keyboard.press("Escape");
+    strictEqual(await state(page), "rail");
+    await page.close();
+  });
+
+  test(`${adapter}: at 390 a footer menu lives under More when links overflow, or as its own tab when <= 5, and fires its actions or links`, async () => {
+    let page = await open(390, adapter, withAccount(6));
+    deepStrictEqual(await bar(page), ["P0", "P1", "P2", "P3", "More"]);
+    await page.getByRole("button", { name: "More", exact: true }).click();
+    deepStrictEqual([await title(page), await sheet(page)], ["More", ["P4", "P5", "Account", "Settings", "OneDrive · connected", "Sign out"]]);
+    await page.locator("dialog[open] .row", { hasText: "OneDrive · connected" }).click();
+    deepStrictEqual([await shut(page), await page.evaluate(() => window.__sent.map((a) => [a.action, a.block]))], [true, [["onedrive", "side"]]]);
+    await page.getByRole("button", { name: "More", exact: true }).click();
+    await page.locator("dialog[open] .row", { hasText: "Settings" }).click();
+    deepStrictEqual([await shut(page), await page.evaluate(() => location.hash)], [true, "#settings"]);
+    await page.close();
+
+    page = await open(390, adapter, withAccount(3));
+    deepStrictEqual(await bar(page), ["P0", "P1", "P2", "Account"]);
+    await page.locator(".sdtb").getByRole("button", { name: "Account" }).click();
+    deepStrictEqual([await title(page), await sheet(page)], ["Account", ["Settings", "OneDrive · connected", "Sign out"]]);
+    await page.locator("dialog[open] .row", { hasText: "Sign out" }).click();
+    deepStrictEqual([await shut(page), await page.evaluate(() => window.__sent.map((a) => [a.action, a.block]))], [true, [["signout", "side"]]]);
+    await page.close();
+  });
+
+  test(`${adapter}: at 390 phone drawer opens the footer menu popover above it and fires its action`, async () => {
+    const page = await open(390, adapter, withAccount(3, { phone: "drawer" }));
+    await page.locator(".sdo").click();
+    const trigger = page.locator(".sdp .sdf button.sdk.mnb");
+    const pop = page.locator(`#${await trigger.getAttribute("popovertarget")}`);
+    await trigger.click();
+    strictEqual(await pop.evaluate((e) => e.matches(":popover-open")), true);
+    const [btnBox, popBox] = [await trigger.boundingBox(), await pop.boundingBox()];
+    ok(popBox.y + popBox.height <= btnBox.y + 1, `drawer footer popover opens above trigger: ${JSON.stringify({ popBox, btnBox })}`);
+    await pop.getByRole("menuitem", { name: "OneDrive · connected" }).click();
+    strictEqual(await pop.evaluate((e) => e.matches(":popover-open")), false);
+    deepStrictEqual(await page.evaluate(() => window.__sent.map((a) => [a.action, a.block])), [["onedrive", "side"]]);
+    await page.close();
+  });
+
+  test(`${adapter}: at 390 a disabled footer menu act renders inactive in the phone sheet and does not fire`, async () => {
+    const guarded = [
+      { label: "Settings", tap: { url: "#settings" } },
+      { label: "OneDrive · connected", action: "onedrive", enabled: { get: "ok" } },
+      { label: "Sign out", action: "signout", tone: "bad" },
+    ];
+    const screen = {
+      ...withAccount(3),
+      state: { ok: false },
+      blocks: [{ ...withAccount(3).blocks[0], footer: [{ label: "Account", icon: "user", menu: guarded }] }, SCREEN.blocks[1]],
+    };
+    const page = await open(390, adapter, screen);
+    await page.locator(".sdtb").getByRole("button", { name: "Account" }).click();
+    const row = page.locator("dialog[open] .row", { hasText: "OneDrive · connected" });
+    deepStrictEqual(await row.evaluate((e) => [e.classList.contains("tap"), e.querySelector(".rc") !== null]), [false, false]);
+    await row.click();
+    deepStrictEqual([await shut(page), await page.evaluate(() => window.__sent)], [false, []]);
+    await page.locator("dialog[open] .row", { hasText: "Sign out" }).click();
+    deepStrictEqual([await shut(page), await page.evaluate(() => window.__sent.map((a) => [a.action, a.block]))], [true, [["signout", "side"]]]);
+    await page.close();
+  });
+}

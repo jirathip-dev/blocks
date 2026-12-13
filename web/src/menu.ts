@@ -33,18 +33,28 @@ export function wired(button: HTMLElement, popover: HTMLElement): () => void {
     popover.showPopover();
   };
   const moves = arrows(popover);
+  const keys = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && popover.matches(":popover-open")) {
+      e.preventDefault();
+      e.stopPropagation();
+      popover.hidePopover();
+      button.focus();
+      return;
+    }
+    moves(e);
+  };
   const picks = (e: Event) => {
     if (!(e.target instanceof Element) || !e.target.closest("[role=menuitem], [role=menuitemradio]")) return;
     popover.hidePopover();
     button.focus();
   };
   popover.addEventListener("toggle", toggled);
-  popover.addEventListener("keydown", moves);
+  popover.addEventListener("keydown", keys);
   popover.addEventListener("click", picks, true);
   button.addEventListener("keydown", opens);
   return () => {
     popover.removeEventListener("toggle", toggled);
-    popover.removeEventListener("keydown", moves);
+    popover.removeEventListener("keydown", keys);
     popover.removeEventListener("click", picks, true);
     button.removeEventListener("keydown", opens);
   };

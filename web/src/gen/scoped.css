@@ -1485,6 +1485,7 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .sdh,.sdf{flex:none;padding:var(--s2)}
 .sdh{display:flex;align-items:center;min-height:var(--hit);border-bottom:1px solid var(--line)}
 .sdf{border-top:1px solid var(--line)}
+@supports (position-area:block-start){.sdf .mnu{position-area:block-start span-inline-end;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline}}
 .sdg{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 var(--s2)}
 .sdgr{padding:var(--s2) 0}
 .sdgr+.sdgr{border-top:1px solid var(--line)}

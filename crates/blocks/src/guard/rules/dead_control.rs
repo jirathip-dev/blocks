@@ -64,7 +64,11 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
             .collect();
         let links = nav
             .into_iter()
-            .flat_map(|o| list(o, "footer").chain(o.get("brand").and_then(Value::as_object)))
+            .flat_map(|o| {
+                list(o, "footer")
+                    .filter(|f| !filled(f.get("menu")))
+                    .chain(o.get("brand").and_then(Value::as_object))
+            })
             .chain(items.iter().flat_map(|i| list(i, "children")))
             .chain(items.iter().copied().filter(|i| !i.contains_key("children")));
         for l in links.filter(|l| !filled(l.get("href"))) {

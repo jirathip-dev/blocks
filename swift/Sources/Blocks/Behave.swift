@@ -247,7 +247,8 @@ public struct Behaviour: Equatable, Sendable {
             }
         }
         if failing, let id { disabled.insert(id) }
-        let all = b.list("actions") + b.list("swipe") + b.list("menu") + (b.string("type") == "row" ? b.list("buttons") : []) + (["button"] + Word.all).compactMap { b[$0] }
+        let foot = b.list("footer").flatMap { $0.list("menu") }
+        let all = b.list("actions") + b.list("swipe") + b.list("menu") + (b.string("type") == "row" ? b.list("buttons") : []) + foot + (["button"] + Word.all).compactMap { b[$0] }
         for a in all + all.flatMap({ $0.list("menu") }) where Self.holds(a["enabled"], state) == false {
             if let key = a.string("action") ?? a["tap"]?.string("action") { acts.insert(key) }
         }

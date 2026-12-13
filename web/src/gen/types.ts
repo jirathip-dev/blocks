@@ -280,9 +280,11 @@ export type NamedDefault = { label?: string | null; value: FieldValue };
 
 export type NamedTool = { icon?: string | null; kind: MarkKind; label?: string | null };
 
-export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavLink[] | null; groups: NavGroup[]; id?: string | null; label: string; phone?: NavPhone | null; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
+export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavFooter[] | null; groups: NavGroup[]; id?: string | null; label: string; phone?: NavPhone | null; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
 
 export type NavBadge = { count: number; tone?: Tone | null };
+
+export type NavFooter = { badge?: NavBadge | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; menu?: Act[] | null };
 
 export type NavGroup = { links: NavItem[]; title?: string | null };
 

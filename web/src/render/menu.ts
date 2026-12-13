@@ -25,15 +25,19 @@ export function items<E extends HTMLElement>(pop: E, acts: Act[], c: Ctx, block?
   return pop;
 }
 
-/// The menu `name`: its button showing `label` (named `said`, or `open` while open, the label wearing the button label finish) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added as it first opens), each sending its own tap or action on `block`; nothing for no entries.
-export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; open?: string; first?: { label: string; go: () => void } | undefined } = {}): HTMLElement[] {
+/// The menu `name`: its button showing `label` (or `on.kids` when given, named `said`, or `open` while open, the label wearing the button label finish) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added as it first opens), each sending its own tap or action on `block`; nothing for no entries.
+export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; open?: string; title?: string; kids?: Node[]; first?: { label: string; go: () => void } | undefined } = {}): HTMLElement[] {
   if (!acts.length && !on.first) return [];
   const id = popoverId(c.screen, on.block ? `${on.block}-${name}` : name);
-  const button = Object.assign(h("button", `${cls} mnb`.trim(), h("span", "as-button-label", label)), { type: "button" });
+  const button = Object.assign(h("button", `${cls} mnb`.trim(), ...(on.kids ?? [h("span", "as-button-label", label)])), { type: "button" as const });
   button.setAttribute("popovertarget", id);
   button.setAttribute("aria-haspopup", "menu");
   button.dataset["menu"] = name;
   if (on.said) button.setAttribute("aria-label", on.said);
+  if (on.title) {
+    button.title = on.title;
+    button.setAttribute("aria-expanded", "false");
+  }
   const pop = Object.assign(items(el("span", "mnu as-surface"), acts, c, on.block, !!on.first), { id, popover: "auto" });
   pop.setAttribute("aria-label", on.said ?? label);
   const first = on.first;

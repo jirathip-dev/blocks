@@ -1,10 +1,10 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 
 use blocks::theme::{icon as named, Icon, IconMark, ICON_GRID, ICON_STROKE};
-use blocks::{Nav, NavBadge, NavLink};
+use blocks::{Act, Nav, NavBadge, NavFooter, NavLink};
 use egui::epaint::PathShape;
 use egui::load::TexturePoll;
-use egui::{vec2, Color32, Image, ImageSource, Rect, RichText, Sense, Stroke, StrokeKind, Ui};
+use egui::{vec2, Button, Color32, Image, ImageSource, Rect, RichText, Sense, Stroke, StrokeKind, Ui};
 
 use crate::bidi;
 use crate::cx::{Cx, Draw};
@@ -25,6 +25,19 @@ impl<'a> From<&'a NavLink> for Link<'a> {
         Self {
             label: &l.label,
             href: Some(&l.href),
+            icon: l.icon.as_deref(),
+            image: l.image.as_deref(),
+            current: l.current == Some(true),
+            badge: l.badge.as_ref(),
+        }
+    }
+}
+
+impl<'a> From<&'a NavFooter> for Link<'a> {
+    fn from(l: &'a NavFooter) -> Self {
+        Self {
+            label: &l.label,
+            href: l.href.as_deref(),
             icon: l.icon.as_deref(),
             image: l.image.as_deref(),
             current: l.current == Some(true),
@@ -67,10 +80,29 @@ pub(super) fn side(b: &Nav, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     if let Some(footer) = b.footer.as_ref().filter(|f| !f.is_empty()) {
         ui.separator();
-        for l in footer {
-            row(ui, cx, &Link::from(l), true);
+        for (fi, l) in footer.iter().enumerate() {
+            if let Some(acts) = l.menu.as_deref().filter(|m| !m.is_empty()) {
+                foot_menu(ui, cx, fi, l, acts);
+            } else {
+                row(ui, cx, &Link::from(l), true);
+            }
         }
     }
+}
+
+fn foot_menu(ui: &mut Ui, cx: &mut Cx<'_>, fi: usize, l: &NavFooter, acts: &[Act]) {
+    let item = Link::from(l);
+    ui.horizontal_wrapped(|ui| {
+        let ink = if item.current { cx.look.link(ui) } else { cx.look.fg(ui) };
+        icon(ui, &item, ink);
+        let text = RichText::new(&l.label).color(ink);
+        let text = if item.current { text.strong() } else { text };
+        let b = Button::new(bidi::text(ui, text)).frame(false);
+        crate::menu::acts_above(ui, cx, &format!("foot-{fi}"), b, None, acts);
+        if let Some(b) = item.badge {
+            bidi::label(ui, RichText::new(count(b.count)).small().color(cx.look.tone(ui, b.tone.as_ref())));
+        }
+    });
 }
 
 fn row(ui: &mut Ui, cx: &Cx<'_>, l: &Link<'_>, with_icon: bool) {
