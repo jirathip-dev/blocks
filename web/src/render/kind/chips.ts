@@ -1,3 +1,4 @@
+import { toneVar } from "../../core/text.ts";
 import type { Act, Choice } from "../../gen/types.ts";
 import { fire, offable, sends, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
@@ -9,7 +10,9 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
   const name = b.name ?? "choice";
   const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
   for (const o of b.options) {
-    const x = btn(o.label, [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? ""].join(" ").trim(), undefined, b.action, "as-chip-label");
+    const tv = toneVar(o.tone, "var(--l)");
+    const x = btn(o.label, [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].filter(Boolean).join(" "), undefined, b.action, "as-chip-label");
+    if (tv) x.style.setProperty("--t", tv);
     x.setAttribute("aria-pressed", String(sel.includes(o.value)));
     x.onclick = () => {
       const next = o.value === "all" ? [o.value] : sel.includes(o.value) ? sel.filter((v) => v !== o.value) : [...sel.filter((v) => v !== "all"), o.value];

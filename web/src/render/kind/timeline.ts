@@ -1,5 +1,5 @@
 import { type BarGrab, barName, barSeries, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../core/kind/timeline.ts";
-import { value } from "../../core/text.ts";
+import { toneVar, value } from "../../core/text.ts";
 import type { DaySpan, Gesture, Shown, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
 import { acts } from "../act.ts";
@@ -62,7 +62,8 @@ function barWrap(x: TimeBar, s: number, e: number, home: { o: number; d: number 
   const cats = barSeries(x.series);
   const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
   const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
-  const style: Record<string, number | string> = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
+  const tv = cats.length === 0 ? toneVar(x.tone) : undefined;
+  const style: Record<string, number | string> = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : tv ? { ...home, y, gap, tt: tv } : { ...home, y, gap };
   const w = vars(el("div", cls.filter(Boolean).join(" ")), style);
   if (cats.length > 1) {
     const bg = el("div", "tmbg");

@@ -13,6 +13,7 @@ pub(crate) mod repo;
 mod skill_stale;
 #[cfg(feature = "testing")]
 mod testing;
+mod tone_unknown;
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};

@@ -1,3 +1,4 @@
+import { toneVar } from "../../core/text.ts";
 import type { Card } from "../../gen/types.ts";
 import { toggle } from "../act.ts";
 import { kids } from "../block.ts";
@@ -7,27 +8,34 @@ import { menu } from "../menu.ts";
 import { badge, chips } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
 
+function cardFold(b: Card, k: HTMLElement, c: Ctx, shut: boolean): HTMLElement {
+  const fold = b.fold;
+  const line = el("div", "fold");
+  line.tabIndex = 0;
+  line.setAttribute("role", "button");
+  line.setAttribute("aria-expanded", String(!shut));
+  line.append(h("span", "fl", fold?.line ?? ""));
+  line.onclick = (e) => {
+    if (!(e.target instanceof Element && e.target.closest("button"))) toggle(k, b.id, c, true);
+  };
+  const main = fold?.main;
+  if (main && shut) {
+    const m = btn(main.label, "main", undefined, main.action);
+    m.onclick = () => c.act({ action: main.action, block: main.block, values: { ...main.values, choice: main.value } }, m);
+    line.append(m);
+  }
+  return line;
+}
+
 export function card(b: Card, c: Ctx): HTMLElement {
-  const k = el("div", `card as-surface ${b.tone ?? ""} k-${b.kind ?? ""}`);
+  const cv = toneVar(b.tone);
+  const k = el("div", `card as-surface ${b.tone ?? ""}${cv ? " toned" : ""} k-${b.kind ?? ""}`);
+  if (cv) k.style.setProperty("--cd-t", cv);
   k.dataset["id"] = b.id ?? "";
   const fold = b.fold ?? null;
-  const main = fold?.main ?? null;
-  const shut = fold && !c.open.has(String(b.id));
+  const shut = Boolean(fold && !c.open.has(String(b.id)));
   if (fold) {
-    const line = el("div", "fold");
-    line.tabIndex = 0;
-    line.setAttribute("role", "button");
-    line.setAttribute("aria-expanded", String(!shut));
-    line.append(h("span", "fl", fold.line));
-    line.onclick = (e) => {
-      if (!(e.target instanceof Element && e.target.closest("button"))) toggle(k, b.id, c, true);
-    };
-    if (main && shut) {
-      const m = btn(main.label, "main", undefined, main.action);
-      m.onclick = () => c.act({ action: main.action, block: main.block, values: { ...main.values, choice: main.value } }, m);
-      line.append(m);
-    }
-    k.append(line);
+    k.append(cardFold(b, k, c, shut));
     if (shut) return k;
   }
   const avatars = (b.avatars ?? []).filter(Boolean);
@@ -35,6 +43,8 @@ export function card(b: Card, c: Ctx): HTMLElement {
   const head = el("div", "ch");
   if (b.dot) {
     const dot = el("i", `b-card__dot ${b.dot}`);
+    const dv = toneVar(b.dot);
+    if (dv) dot.style.setProperty("--tc", dv);
     dot.setAttribute("aria-hidden", "true");
     head.append(dot);
   }
@@ -57,7 +67,10 @@ export function card(b: Card, c: Ctx): HTMLElement {
   k.append(...chips("div", "b-card__badges", "b-card__badge", badges, c));
   if (b.subtitle) {
     const s = tone(b.subtitle);
-    k.append(h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), ticked(s.text)));
+    const p = h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), ticked(s.text));
+    const sv = toneVar(s.tone);
+    if (sv) p.style.setProperty("--tc", sv);
+    k.append(p);
   }
   const headed = Boolean(b.title || b.badge || b.dot || avatars.length || headButtons || badges.length || b.subtitle);
   if (b.divider && headed && b.blocks?.length) k.append(el("hr", "b-card__divider"));

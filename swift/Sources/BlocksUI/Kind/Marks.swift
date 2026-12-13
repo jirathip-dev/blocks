@@ -69,6 +69,7 @@ extension Palette {
         case "info": cyan
         case "accent": purple
         case "ink": lead
+        case let other?: tones[other] ?? red
         default: red
         }
     }

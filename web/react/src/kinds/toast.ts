@@ -1,15 +1,17 @@
 import { createElement, type ReactNode, useContext, useEffect, useState } from "react";
-import { haptic, type Toast, toneGlyph } from "../../../src/core/index.ts";
+import { haptic, type Toast, toneGlyph, toneVar } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { Fallen } from "../block.ts";
 import { btn, type V } from "../draw.ts";
-import { type Attrs, h } from "../h.ts";
-
+import { type Attrs, h, styled } from "../h.ts";
 
 function line(t: Toast, cls: string, attrs: Attrs | null, undo: ReactNode = null) {
-  const tone = t.tone === "working" || toneGlyph.has(t.tone ?? "") ? (t.tone ?? "") : "";
+  const tt = toneVar(t.tone, "var(--l)");
+  const tf = toneVar(t.tone, "var(--fg)");
+  const tone = t.tone === "working" || toneGlyph.has(t.tone ?? "") || tt ? (t.tone ?? "") : "";
   const dots = tone === "working" ? [h("b", "", null, "•"), h("b", "", null, "•"), h("b", "", null, "•")] : [toneGlyph.get(tone) ?? ""];
-  return h("div", ["tst", cls, tone].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots), h("span", "tsx", null, t.title), undo);
+  const own = tt && tf ? styled(attrs ?? {}, { "--tt": tt, "--tf": tf }) : attrs;
+  return h("div", ["tst", cls, tone].filter(Boolean).join(" "), own, h("i", "tsg", { "aria-hidden": "true" }, ...dots), h("span", "tsx", null, t.title), undo);
 }
 
 export function toast({ b, hooks }: V<Toast>) {

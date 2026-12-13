@@ -27,6 +27,7 @@ pub(super) struct Cx<'a> {
     pub(super) catalog: Option<&'a Catalog>,
     pub(super) handlers: Option<&'a [String]>,
     pub(super) placeholders: &'a [String],
+    pub(super) tones: &'a [String],
     pub(super) capabilities: Option<&'a [Capability]>,
     pub(super) blocks: Vec<Node<'a>>,
 }
@@ -146,6 +147,7 @@ impl<'a> Cx<'a> {
             catalog: None,
             handlers: None,
             placeholders: &[],
+            tones: &[],
             capabilities: None,
             blocks: vec![],
         };
@@ -202,17 +204,19 @@ impl<'a> Cx<'a> {
     }
 }
 
-/// What `lint_for` sees on `screen`, also holding blocks to the capabilities declared in `layout.json`.
+/// What `lint_for` sees on `screen`, also holding blocks to the capabilities declared in `layout.json` and extra `tones` in the pinned theme.
 pub fn lint_with(
     screen: &Built,
     app: &[&str],
     handlers: Option<&[String]>,
     placeholders: &[String],
     capabilities: Option<&[Capability]>,
+    tones: &[String],
 ) -> Vec<super::Seen> {
     let mut cx = Cx::new(screen, app);
     cx.handlers = handlers;
     cx.placeholders = placeholders;
     cx.capabilities = capabilities;
+    cx.tones = tones;
     super::seen(&cx)
 }

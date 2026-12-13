@@ -20,6 +20,8 @@ const watch = (on: () => void) => {
   return () => m.removeEventListener("change", on);
 };
 
+const toneVars = (tones: Record<string, string> | undefined) => (tones ? Object.fromEntries(Object.entries(tones).map(([k, v]) => [`--tone-${k}`, v])) : undefined);
+
 /// Draws a checked screen and draws it again when handed the next one, keeping each unchanged block as it was.
 export function BlocksView(p: BlocksViewProps): ReactNode {
   const last = useRef<Built | undefined>(undefined);
@@ -27,6 +29,6 @@ export function BlocksView(p: BlocksViewProps): ReactNode {
   const { cx, ask } = useCx(p, screen);
   const dark = useSyncExternalStore(watch, () => matchMedia(DARK).matches, () => false);
   const s = p.look?.[p.mode === "dark" || (p.mode !== "light" && dark) ? "dark" : "light"];
-  const style = s ? { ...s.tokens, colorScheme: s["color-scheme"] } : undefined;
+  const style = s ? { ...s.tokens, ...toneVars(s.tones), colorScheme: s["color-scheme"] } : undefined;
   return h("div", "b-view", { style }, createElement(Cx.Provider, { value: cx }, createElement(Block, { b: screen })), ask, p.command ? createElement(Palette, { p, c: p.command }) : null);
 }

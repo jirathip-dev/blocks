@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Cell, CellBadge, Column, Table, TableRow } from "../../src/core/index.ts";
+import { type Cell, type CellBadge, type Column, type Table, type TableRow } from "../../src/core/index.ts";
 import { type CellEdit } from "../../src/core/kind/table.ts";
 import { type Fill } from "../../src/gesture.ts";
 import { type Attrs } from "./h.ts";

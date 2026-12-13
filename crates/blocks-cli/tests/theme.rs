@@ -450,3 +450,56 @@ fn render_and_shots_hand_the_harness_the_pinned_theme_or_the_no_theme_banner_in_
     let plan = plan_of(&chosen, &["check", "--render"]);
     assert_eq!((plan.get("banner"), plan.get("theme")), (None, None));
 }
+
+#[test]
+fn check_flags_undeclared_tones_and_accepts_those_declared_by_the_pinned_theme() {
+    let mut themes = Themes::new("extra-tones");
+    let orange_screen = serde_json::to_string_pretty(&json!({
+        "type": "screen",
+        "id": "quotes",
+        "title": "Quotes",
+        "blocks": [{
+            "type": "row",
+            "id": "q1",
+            "title": "Q-1042",
+            "badge": { "text": "Budgetary", "tone": "orange" }
+        }]
+    }))
+    .unwrap();
+
+    let plain = App::bumped("tones-plain", &themes, "acme", None);
+    plain.write("screens/quotes.json", &orange_screen);
+    let (code, json, _) = plain.check();
+    assert_eq!(code, 1, "{json}");
+    let new_rules: Vec<&str> = json["new"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["rule"].as_str().unwrap())
+        .collect();
+    assert!(new_rules.contains(&"lint/tone-unknown"), "{json}");
+
+    std::fs::write(
+        themes.dir.join("themes/acme/variants/apps.json"),
+        serde_json::to_string_pretty(&json!({
+            "format": 1,
+            "brand": "acme",
+            "tones": {
+                "orange": { "light": "#c2410c", "dark": "#fb923c" }
+            }
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    themes.commit("add apps variant with orange tone");
+
+    let apps = App::bumped("tones-apps", &themes, "acme", Some("apps"));
+    apps.write("screens/quotes.json", &orange_screen);
+    assert!(apps.read("web/tokens.css").contains("--tone-orange: #c2410c;"));
+    assert!(apps.read("web/tokens.css").contains("--tone-orange: #fb923c;"));
+    let theme_json: Value = serde_json::from_str(&apps.read("apple/theme.json")).unwrap();
+    assert_eq!(theme_json["schemes"]["light"]["tones"]["orange"], "#c2410c");
+    assert_eq!(theme_json["schemes"]["dark"]["tones"]["orange"], "#fb923c");
+    let (code, json, err) = apps.check();
+    assert_eq!(code, 0, "{err}\n{json}");
+}

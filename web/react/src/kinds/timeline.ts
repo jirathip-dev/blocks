@@ -1,5 +1,5 @@
 import { type ReactNode, type RefObject, useContext, useLayoutEffect, useRef, useState } from "react";
-import { type DaySpan, type Gesture, type Shown, type Tap, type TimeBar, type Timeline, type TimeRow, value } from "../../../src/core/index.ts";
+import { type DaySpan, type Gesture, type Shown, type Tap, type TimeBar, type Timeline, type TimeRow, toneVar, value } from "../../../src/core/index.ts";
 import { type BarGrab, barName, barSeries, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../../src/core/kind/timeline.ts";
 import { type Driven, gestured, type Held, held } from "../../../src/gesture.ts";
 import { type Ctx, Cx } from "../act.ts";
@@ -106,7 +106,8 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, wires: W
   });
   const bg = cats.length > 1 ? h("div", "tmbg", { "aria-hidden": "true" }, ...cats.map((k) => h("i", "", vars({ k: `var(--cat-${k})` })))) : null;
   const items = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own), ...grips];
-  const style: Record<string, number | string> = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
+  const tv = cats.length === 0 ? toneVar(x.tone) : undefined;
+  const style: Record<string, number | string> = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : tv ? { ...home, y, gap, tt: tv } : { ...home, y, gap };
   return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...items), h("span", "tmtag", { ref: tip, ...vars({ o: home.o, y }) })];
 }
 

@@ -29,11 +29,11 @@ mod pinned;
 mod scheme;
 mod series;
 mod style;
+mod tone;
 
-pub use brand::*;
 pub use code::{CodeError, LookCode, SchemeName};
 pub use finish::{At, Axis, Finish, LabelCase, LabelRole, On, Rule, Variant};
 pub use gate::{gate, gate_series, Miss};
-pub use scheme::{default, Hex, Mode, PerMode, Scheme, Tokens, DEFAULT_STYLE};
 pub use style::{Affix, Easing, Format, Scale, Style, StyleLabel};
-pub use {axis::*, css::css, icon::*, pack::check_pack, pack::Theme, pinned::resolve, pinned::Pinned, series::*};
+pub use {axis::*, brand::*, css::css, icon::*, scheme::*, series::*, tone::*};
+pub use {pack::check_pack, pack::Theme, pinned::resolve, pinned::Pinned};

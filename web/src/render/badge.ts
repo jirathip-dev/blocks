@@ -1,6 +1,6 @@
 import type { Chip, Label } from "../gen/types.ts";
 import { fill, hueClass } from "../core/chip.ts";
-import { toneGlyph } from "../core/text.ts";
+import { toneGlyph, toneVar } from "../core/text.ts";
 import { acts, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { el, h, href } from "./dom.ts";
@@ -8,6 +8,8 @@ import { peeked } from "./menu.ts";
 import { ticked } from "./text.ts";
 
 const marked = <E extends HTMLElement>(e: E, l: Label): E => {
+  const tv = toneVar(l.tone);
+  if (tv) e.style.setProperty("--tc", tv);
   const g = l.glyph || toneGlyph.get(l.tone ?? "");
   e.append(ticked(l.text));
   if (g) {

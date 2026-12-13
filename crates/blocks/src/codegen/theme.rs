@@ -25,7 +25,7 @@ fn schemes_ts() -> serde_json::Result<String> {
         .join(" | ");
     Ok(format!(
         "export type Mode = \"dark\" | \"light\";\n\nexport type Token = {tokens};\n\n\
-         export type Scheme = {{ label: string; \"color-scheme\": Mode; tokens: Record<Token, string> }};\n\n\
+         export type Scheme = {{ label: string; \"color-scheme\": Mode; tokens: Record<Token, string>; tones?: Record<string, string> }};\n\n\
          export const defaultPair: Record<Mode, Scheme> = {};\n\n\
          export const defaultStyle: Record<string, string> = {};\n\n\
          export const rules = {{\n{}}};\n\n\

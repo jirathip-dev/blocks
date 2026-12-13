@@ -63,6 +63,7 @@ mod text_wall;
 mod theme_stale;
 mod theme_unpinned;
 mod title_long;
+mod tone_unknown;
 mod tree;
 mod truncated;
 mod unanswered;
@@ -140,6 +141,7 @@ pub static RULES: &[&Rule] = &[
     &theme_stale::RULE,
     &theme_unpinned::RULE,
     &title_long::RULE,
+    &tone_unknown::RULE,
     &tree::RULE,
     &truncated::RULE,
     &unanswered::RULE,
@@ -190,6 +192,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     tap_empty::check,
     text_wall::check,
     title_long::check,
+    tone_unknown::check,
     untitled::check,
 ];
 
@@ -260,6 +263,7 @@ pub const VERSION: u16 = newest(&[
     theme_stale::RULE.since,
     theme_unpinned::RULE.since,
     title_long::RULE.since,
+    tone_unknown::RULE.since,
     tree::RULE.since,
     truncated::RULE.since,
     unanswered::RULE.since,

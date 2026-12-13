@@ -12,13 +12,9 @@ pub use judge::{judge, tighten};
 pub use pin::{Commit, Pin, Repo, Sum, Theme};
 pub use rules::{RULES, VERSION};
 pub use sarif::{sarif, Sarif};
-pub use shape::{
-    Baseline, Config, Finding, Hatch, Held, Ignore, Ignored, Known, Opened, Outcome, Plan, PlanClock, PlanTheme,
-    Reason, Rule, Run, Scope, Seen, Severity,
-};
+pub use shape::*;
 
-use crate::built::Built;
-use crate::catalog::Catalog;
+use crate::{built::Built, catalog::Catalog};
 
 /// The table row of rule `id`.
 pub fn rule(id: &str) -> Option<&'static Rule> {
@@ -32,7 +28,7 @@ pub fn lint(screen: &Built, app: &[&str]) -> Vec<Seen> {
 
 /// What `lint` sees on `screen`, holding each action to the host's `handlers` when it declares them and its text to the app's own `placeholders` too.
 pub fn lint_for(screen: &Built, app: &[&str], handlers: Option<&[String]>, placeholders: &[String]) -> Vec<Seen> {
-    lint_with(screen, app, handlers, placeholders, None)
+    lint_with(screen, app, handlers, placeholders, None, &[])
 }
 
 /// The escape hatches on `screen`, given the app's own kinds: each island, web view and app block, by its block.

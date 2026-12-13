@@ -1,9 +1,9 @@
 import { type KeyboardEvent, useContext, useRef, useState } from "react";
-import type { Heat } from "../../../src/core/index.ts";
+import { type Heat, toneVar } from "../../../src/core/index.ts";
 import { NONE, num, peak, peakWord, picked, range, said, step, TONES, th, unit, values } from "../../../src/core/kind/heat.ts";
 import { Cx } from "../act.ts";
 import { sends, type V } from "../draw.ts";
-import { h } from "../h.ts";
+import { h, styled } from "../h.ts";
 
 type At = [number, number];
 type St = { b: Heat; sel: At | null; tab: At; over: At | null };
@@ -42,10 +42,12 @@ export function heat({ b, hooks }: V<Heat>) {
   const set = (o: Partial<St>) => setMine((m) => ({ ...(m.b === b ? m : fresh()), ...o }));
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const tone = b.tone && TONES.includes(b.tone) ? ` hk-${b.tone}` : "";
+  const tv = toneVar(b.tone, "var(--c)");
+  const root = styled(hooks, tv ? { "--k": tv } : undefined);
   const at = st.over ?? st.sel;
   const o = h("div", "hmo", { "aria-live": "polite" }, ...(at ? readout(b, at, "") : readout(b, peak(b), peakWord(b))));
   const title = h("div", "hmt", null, b.title);
-  if (!b.grid.some((r) => r.cells.some((c) => c.value != null || c.label != null))) return h("div", `card heat as-surface${tone}`, hooks, title, o, h("div", "hme", null, b.empty ?? "No data yet"));
+  if (!b.grid.some((r) => r.cells.some((c) => c.value != null || c.label != null))) return h("div", `card heat as-surface${tone}`, root, title, o, h("div", "hme", null, b.empty ?? "No data yet"));
   const r = range(b), action = sends(b.tap);
   const cell = (row: Heat["grid"][number], ri: number, col: string, ci: number) => {
     const c = row.cells[ci] ?? NONE;
@@ -83,5 +85,5 @@ export function heat({ b, hooks }: V<Heat>) {
   const head = h("tr", "", null, h("td", "", null), ...b.columns.map((c) => h("th", "", { key: c, scope: "col" }, c)));
   const body = b.grid.map((row, ri) => h("tr", "", { key: row.name }, h("th", "", { scope: "row" }, row.name), ...b.columns.map((col, ci) => cell(row, ri, col, ci))));
   const table = h("table", "", null, h("thead", "", null, head), h("tbody", "", null, ...body));
-  return h("div", `card heat as-surface${tone}`, { ...hooks, onKeyDown: keys }, title, o, h("div", "hmw", null, table), legend(b));
+  return h("div", `card heat as-surface${tone}`, { ...root, onKeyDown: keys }, title, o, h("div", "hmw", null, table), legend(b));
 }

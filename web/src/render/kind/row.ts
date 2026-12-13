@@ -1,4 +1,4 @@
-import { hitRuns } from "../../core/text.ts";
+import { hitRuns, toneVar } from "../../core/text.ts";
 import type { Act, Figure, Label, Round, Row, Tap } from "../../gen/types.ts";
 import { acts, fire, offable, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
@@ -184,12 +184,25 @@ export function row(b: Row, c: Ctx): HTMLElement {
   if (fig instanceof Element) fig.classList.add("b-row__figure");
   const main = h("span", "rm", ...(b.key == null ? [] : [h("span", "rk b-row__key", b.key)]), h("span", "rt b-row__title as-title-label", b.title ?? "", ...changedDot(b, c)));
   if (badge) main.append(" ", tagged("b-row__badge", badge));
-  if (sub) main.append(h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, ...marked(sub)));
-  if (!open) for (const m of (b.meta ?? []).map(tone)) main.append(h("span", `rs b-row__meta ${m.tone ?? ""}`, ticked(m.text)));
+  if (sub) {
+    const sv = toneVar(sub.tone);
+    const e = h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sv ? " toned" : ""}${sub.hits?.length ? " hit" : ""}`, ...marked(sub));
+    if (sv) e.style.setProperty("--tc", sv);
+    main.append(e);
+  }
+  if (!open)
+    for (const m of (b.meta ?? []).map(tone)) {
+      const mv = toneVar(m.tone);
+      const e = h("span", `rs b-row__meta ${m.tone ?? ""}${mv ? " toned" : ""}`, ticked(m.text));
+      if (mv) e.style.setProperty("--tc", mv);
+      main.append(e);
+    }
   main.append(...chips("span", "rcp b-row__badges", "b-row__chip", b.badges, c));
   if (b.bar) {
+    const v = percent(b.bar);
     const x = meter("span", "rpg", b.bar, el("b"));
-    x.setAttribute("style", `--v:${percent(b.bar)}`);
+    const bv = v !== 0 ? toneVar(b.bar.tone) : undefined;
+    x.setAttribute("style", bv ? `--v:${v};--tk:${bv}` : `--v:${v}`);
     main.append(x);
   }
   r.replaceChildren(...rail(b), ...tick(b, c), ...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...buttons(b, c), ...trail(b, c), ...dot(b, c));

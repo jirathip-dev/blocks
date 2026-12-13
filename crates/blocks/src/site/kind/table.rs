@@ -57,7 +57,11 @@ fn badge(w: &mut W<'_>, b: &CellBadge) {
     } else {
         format!("tag {tone} tbdg")
     };
+    let style = crate::site::write::tone_style("--tc", &tone, None);
     let mut attrs = vec![];
+    if let Some(s) = style.as_deref() {
+        attrs.push(("style", s));
+    }
     if let Some(h) = b.hint.as_deref().filter(|s| !s.is_empty()) {
         attrs.push(("title", h));
         attrs.push(("aria-description", h));
@@ -69,25 +73,29 @@ fn badge(w: &mut W<'_>, b: &CellBadge) {
 
 fn value(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, v: Option<&Cell>, text: &str) {
     match v.map(Cell::plain) {
-        Some(CellValue::Label(l)) => w.el(
-            "span",
-            &format!("tag {}", l.tone.as_ref().map(word).unwrap_or_default()),
-            text,
-        ),
+        Some(CellValue::Label(l)) => {
+            let tone = l.tone.as_ref().map(word).unwrap_or_default();
+            let style = crate::site::write::tone_style("--tc", &tone, None);
+            let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+            w.open("span", &format!("tag {tone}"), &at);
+            w.text(text);
+            w.close("span");
+        }
         Some(CellValue::Number(n)) if c.kind == ColumnKind::Bar => {
             let full = (n.as_f64().unwrap_or_default() / t.bar_max(c)).clamp(0.0, 1.0) * 100.0;
-            w.open(
-                "span",
-                &format!("tbb {}", c.tone.as_ref().map(word).unwrap_or_default()),
-                &[],
-            );
+            let tone = c.tone.as_ref().map(word).unwrap_or_default();
+            let style = crate::site::write::tone_style("--tc", &tone, None);
+            let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+            w.open("span", &format!("tbb {tone}"), &at);
             w.raw(&format!("<i style=\"width:{full:.1}%\"></i></span>"));
             w.text(text);
         }
         Some(CellValue::Points(ps)) if c.kind == ColumnKind::Spark && !ps.is_empty() => {
             let tone = c.tone.as_ref().map(word).unwrap_or_default();
+            let style = crate::site::write::tone_style("--tc", &tone, None)
+                .map_or_else(String::new, |s| format!(" style=\"{s}\""));
             w.raw(&format!(
-                "<svg class=\"tbsp {tone}\" viewBox=\"0 0 100 24\" preserveAspectRatio=\"none\" role=\"img\" aria-label=\"{}\"><polyline points=\"{}\"/></svg>",
+                "<svg class=\"tbsp {tone}\" viewBox=\"0 0 100 24\" preserveAspectRatio=\"none\" role=\"img\" aria-label=\"{}\"{style}><polyline points=\"{}\"/></svg>",
                 esc(text),
                 spark(&ps)
             ));
@@ -163,7 +171,14 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
     let Some(r) = rows.get(at) else { return };
     let cols: Vec<&Column> = t.laid(&sent(t));
     let roles = Table::roles(&cols);
-    w.open("tr", &tr(r, "grp"), &[("data-id", &r.id)]);
+    let rstyle = r
+        .tone
+        .as_ref()
+        .map(word)
+        .and_then(|s| crate::site::write::tone_style("--t", &s, None));
+    let mut rat = vec![("data-id", r.id.as_str())];
+    rat.extend(rstyle.as_deref().map(|s| ("style", s)));
+    w.open("tr", &tr(r, "grp"), &rat);
     for (i, (c, role)) in cols.iter().zip(&roles).enumerate() {
         if i > 0 && r.cells.contains_key(&c.id) {
             cell(w, t, r, c, role);
@@ -237,7 +252,14 @@ fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column]
         if shut {
             continue;
         }
-        w.open("tr", &tr(r, if r.tap.is_some() { "tap" } else { "" }), &[("data-id", &r.id)]);
+        let rstyle = r
+            .tone
+            .as_ref()
+            .map(word)
+            .and_then(|s| crate::site::write::tone_style("--t", &s, None));
+        let mut rat = vec![("data-id", r.id.as_str())];
+        rat.extend(rstyle.as_deref().map(|s| ("style", s)));
+        w.open("tr", &tr(r, if r.tap.is_some() { "tap" } else { "" }), &rat);
         for (c, role) in cols.iter().zip(roles) {
             cell(w, t, r, c, role);
         }

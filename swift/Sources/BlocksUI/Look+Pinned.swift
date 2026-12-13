@@ -9,6 +9,7 @@ public struct PinnedThemeError: Error, Equatable, Sendable {
 private struct Resolved: Decodable {
     struct Mode: Decodable {
         let tokens: [String: String]
+        let tones: [String: String]?
     }
 
     let schemes: [String: Mode]
@@ -21,7 +22,9 @@ extension Look {
     public init(pinned json: Data, dark: Bool, still: Bool = false) throws {
         let theme = try JSONDecoder().decode(Resolved.self, from: json)
         let mode = dark ? "dark" : "light"
-        guard let tokens = theme.schemes[mode]?.tokens, let palette = Palette(tokens: tokens, dark: dark) else {
+        guard let scheme = theme.schemes[mode],
+            let palette = Palette(tokens: scheme.tokens, dark: dark, tones: scheme.tones ?? [:])
+        else {
             throw PinnedThemeError(mode: mode)
         }
         var tiles = Tiles.default

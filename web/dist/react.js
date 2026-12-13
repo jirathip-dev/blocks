@@ -336,6 +336,10 @@ var word = (lang, key4, vars2) => {
   const s = words[key4]?.[lang === "th" ? 1 : 0] ?? "";
   return vars2 ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars2[k] ?? "")) : s;
 };
+var BUILTIN_TONES = /* @__PURE__ */ new Set(["ok", "warn", "bad", "info", "mute", "accent", "working", "needs", "done", "fail", "idle", "ink", "merged"]);
+var TONE_NAME = /^[a-z][a-z0-9-]{0,31}$/;
+var isCustomTone = (tone3) => typeof tone3 === "string" && TONE_NAME.test(tone3) && !BUILTIN_TONES.has(tone3);
+var toneVar = (tone3, fallback) => isCustomTone(tone3) ? fallback ? `var(--tone-${tone3},${fallback})` : `var(--tone-${tone3})` : void 0;
 function value(v) {
   if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - now()) / 6e4))}m`);
   if (isBlk(v) && "since" in v) {
@@ -1133,6 +1137,8 @@ function wire(list4, tree, size, o, refuse, done) {
 // react/src/h.ts
 import { createElement } from "react";
 var h = (tag2, cls, attrs, ...kids3) => createElement(tag2, { ...attrs, className: [attrs?.className, cls].filter(Boolean).join(" ") || void 0 }, ...kids3);
+var isStyle = (v) => typeof v === "object" && v !== null;
+var styled = (attrs, add) => add ? { ...attrs, style: { ...isStyle(attrs["style"]) ? attrs["style"] : void 0, ...add } } : attrs;
 
 // react/src/arrange.ts
 function Arrange(p) {
@@ -1273,7 +1279,7 @@ import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
 import { createElement as createElement3, useEffect as useEffect3, useRef as useRef4, useState as useState4 } from "react";
-import { actionOf as actionOf2, figured, imageUrl, linkable as linkable2, splitFence, toneGlyph, value as value3 } from "./core.js";
+import { actionOf as actionOf2, figured, imageUrl, linkable as linkable2, splitFence, toneGlyph, toneVar as toneVar3, value as value3 } from "./core.js";
 
 // src/core/chip.ts
 var linear = (c) => {
@@ -1293,7 +1299,7 @@ function hueClass(f) {
 
 // react/src/menu.ts
 import { createElement as createElement2, Fragment, useContext, useEffect as useEffect2, useRef as useRef3, useState as useState3 } from "react";
-import { actionOf, haptic as haptic2, value as value2 } from "./core.js";
+import { actionOf, haptic as haptic2, toneVar as toneVar2, value as value2 } from "./core.js";
 
 // src/menu.ts
 var MOVES = {
@@ -1449,7 +1455,10 @@ var opener = (e) => {
 function peeked(cls, l, mark4, attrs = {}) {
   const p = l.popover;
   if (!p) return null;
-  const items = p.items.map((i, n) => h("span", `pvi ${i.tone ?? ""}`.trim(), { key: n }, ...mark4(i)));
+  const items = p.items.map((i, n) => {
+    const tv = toneVar2(i.tone);
+    return h("span", `pvi ${i.tone ?? ""}`.trim(), { key: n, style: tv ? { "--tc": tv } : void 0 }, ...mark4(i));
+  });
   return createElement2(
     Fragment,
     null,
@@ -1695,7 +1704,8 @@ function ticked2(v, cx) {
 function tag(cls, l, cx, attrs = {}) {
   const g = l.glyph || toneGlyph.get(l.tone ?? "");
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
-  return h("span", all, attrs, g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked2(l.text, cx));
+  const tv = toneVar3(l.tone);
+  return h("span", all, styled(attrs, tv ? { "--tc": tv } : void 0), g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked2(l.text, cx));
 }
 function badge(cls, l, cx, attrs = {}) {
   const marked3 = (m) => {
@@ -1703,15 +1713,18 @@ function badge(cls, l, cx, attrs = {}) {
     return [g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked2(m.text, cx)];
   };
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
-  return peeked(all, l, marked3, attrs) ?? h("span", all, attrs, ...marked3(l));
+  const tv = toneVar3(l.tone);
+  const own4 = styled(attrs, tv ? { "--tc": tv } : void 0);
+  return peeked(all, l, marked3, own4) ?? h("span", all, own4, ...marked3(l));
 }
 var stop = (e) => e.stopPropagation();
 function chip(cls, b, cx) {
   const f = fill(b.color);
   const hued = [cls, hueClass(f)].filter(Boolean).join(" ");
-  const style = f ? { "--hue": f.hue } : void 0;
+  const tv = toneVar3(b.tone);
+  const style = f || tv ? { ...f ? { "--hue": f.hue } : void 0, ...tv ? { "--tc": tv } : void 0 } : void 0;
   const tap = b.tap;
-  if (!tap) return badge(hued, b, cx, { style });
+  if (!tap) return badge(hued, b, cx, { style: f ? { "--hue": f.hue } : void 0 });
   const g = b.glyph || toneGlyph.get(b.tone ?? "");
   const kids3 = [g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked2(b.text, cx)];
   const all = ["tag", hued, b.tone ?? "", b.mono ? "mono" : "", "tgp"].filter(Boolean).join(" ");
@@ -1794,7 +1807,7 @@ import { useContext as useContext2, useState as useState5 } from "react";
 var TONES = { ok: "--g", warn: "--a", bad: "--r", info: "--c", accent: "--p", mute: "--mute" };
 var close = (v) => Math.abs(v - Math.round(v)) < 1e-6;
 var decimals = (v) => [0, 1].find((d3) => close(v * 10 ** d3)) ?? 2;
-var colour = (tone3) => `var(${TONES[tone3 ?? ""] ?? "--l"})`;
+var colour = (tone3) => TONES[tone3 ?? ""] ? `var(${TONES[tone3 ?? ""]})` : toneVar(tone3, "var(--l)") ?? "var(--l)";
 var values = (x) => [x.min, x.q1, x.median, x.q3, x.max, ...x.outliers ?? []];
 function places2(p) {
   return p.boxes.reduce((d3, x) => Math.max(d3, ...values(x).map(decimals)), 0);
@@ -1900,11 +1913,13 @@ function button({ b, hooks: hooks4 }) {
 
 // react/src/kinds/card.ts
 import { useContext as useContext4, useState as useState6 } from "react";
+import { toneVar as toneVar4 } from "./core.js";
 function card({ b, hooks: hooks4 }) {
   const cx = useContext4(Cx);
   const [open2, setOpen] = useState6(false);
-  const cls = `card as-surface ${b.tone ?? ""} k-${b.kind ?? ""}`;
-  const attrs = { ...hooks4, "data-id": b.id ?? "" };
+  const tv = toneVar4(b.tone);
+  const cls = `card as-surface ${b.tone ?? ""}${tv ? " toned" : ""} k-${b.kind ?? ""}`;
+  const attrs = styled({ ...hooks4, "data-id": b.id ?? "" }, tv ? { "--cd-t": tv } : void 0);
   const fold4 = b.fold ?? null;
   const main = fold4?.main ?? null;
   const shut3 = fold4 !== null && !open2;
@@ -1915,7 +1930,8 @@ function card({ b, hooks: hooks4 }) {
   if (shut3) return h("div", cls, attrs, line5);
   const avatars2 = (b.avatars ?? []).filter(Boolean);
   const badges = b.badges ?? [];
-  const dot2 = b.dot ? h("i", `b-card__dot ${b.dot}`, { "aria-hidden": "true" }) : null;
+  const dtv = toneVar4(b.dot);
+  const dot2 = b.dot ? h("i", `b-card__dot ${b.dot}`, { "aria-hidden": "true", style: dtv ? { "--tc": dtv } : void 0 }) : null;
   const avs = avatars2.length ? h("div", "b-card__avatars", null, ...avatars2.map((a) => h("span", "b-card__avatar", null, a))) : null;
   const badge4 = b.badge ? [" ", badge("b-card__badge", b.badge, cx)] : [];
   const meta = b.meta ? [" ", h("span", "m", null, ticked2(b.meta, cx))] : [];
@@ -1925,7 +1941,8 @@ function card({ b, hooks: hooks4 }) {
   const head6 = b.title || b.badge || b.dot || avatars2.length || headButtons ? h("div", "ch", null, dot2, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta, avs, headButtons ? bar6 : null) : null;
   const pills2 = chips("div", "b-card__badges", "b-card__badge", badges, cx);
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
-  const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), null, ticked2(s.text, cx)) : null;
+  const stv = toneVar4(s?.tone);
+  const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), stv ? { style: { "--tc": stv } } : null, ticked2(s.text, cx)) : null;
   const headed = Boolean(b.title || b.badge || b.dot || avatars2.length || headButtons || badges.length || b.subtitle);
   const rule = b.divider && headed && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
   return h("div", cls, attrs, line5, head6, pills2, sub, rule, ...kids2(b.blocks), headButtons ? null : bar6);
@@ -2084,7 +2101,10 @@ function label(c, x, long) {
   const y = Number(m[1]) + (c.era === "be" ? 543 : 0);
   return `${name} ${long ? y : String(y % 100).padStart(2, "0")}`;
 }
-var tint = (tone3, i) => `var(${TONES2[tone3 ?? ""] ?? ORDER[i % ORDER.length]})`;
+var tint = (tone3, i) => {
+  const fb = `var(${ORDER[i % ORDER.length]})`;
+  return TONES2[tone3 ?? ""] ? `var(${TONES2[tone3 ?? ""]})` : toneVar(tone3, fb) ?? fb;
+};
 var at2 = (s, i) => s.values[i];
 var isEmpty = (c) => c.x.length === 0 || c.series.every((s) => !s.values.length);
 var pickOf = (c) => isEmpty(c) || c.x.indexOf(c.selected ?? "") < 0 ? null : c.x.indexOf(c.selected ?? "");
@@ -2149,6 +2169,7 @@ function trace(c, s, lo, hi) {
 
 // react/src/kinds/heat.ts
 import { useContext as useContext5, useRef as useRef5, useState as useState7 } from "react";
+import { toneVar as toneVar5 } from "./core.js";
 
 // src/core/kind/heat.ts
 var num4 = (x) => String(Math.round(x * 100) / 100 + 0);
@@ -2228,10 +2249,12 @@ function heat({ b, hooks: hooks4 }) {
   const set = (o2) => setMine((m) => ({ ...m.b === b ? m : fresh(), ...o2 }));
   const buttons2 = useRef5(/* @__PURE__ */ new Map());
   const tone3 = b.tone && TONES3.includes(b.tone) ? ` hk-${b.tone}` : "";
+  const tv = toneVar5(b.tone, "var(--c)");
+  const root = styled(hooks4, tv ? { "--k": tv } : void 0);
   const at3 = st.over ?? st.sel;
   const o = h("div", "hmo", { "aria-live": "polite" }, ...at3 ? readout3(b, at3, "") : readout3(b, peak(b), peakWord(b)));
   const title = h("div", "hmt", null, b.title);
-  if (!b.grid.some((r2) => r2.cells.some((c) => c.value != null || c.label != null))) return h("div", `card heat as-surface${tone3}`, hooks4, title, o, h("div", "hme", null, b.empty ?? "No data yet"));
+  if (!b.grid.some((r2) => r2.cells.some((c) => c.value != null || c.label != null))) return h("div", `card heat as-surface${tone3}`, root, title, o, h("div", "hme", null, b.empty ?? "No data yet"));
   const r = range2(b), action = sends2(b.tap);
   const cell4 = (row6, ri, col, ci) => {
     const c = row6.cells[ci] ?? NONE;
@@ -2269,7 +2292,7 @@ function heat({ b, hooks: hooks4 }) {
   const head6 = h("tr", "", null, h("td", "", null), ...b.columns.map((c) => h("th", "", { key: c, scope: "col" }, c)));
   const body5 = b.grid.map((row6, ri) => h("tr", "", { key: row6.name }, h("th", "", { scope: "row" }, row6.name), ...b.columns.map((col, ci) => cell4(row6, ri, col, ci))));
   const table5 = h("table", "", null, h("thead", "", null, head6), h("tbody", "", null, ...body5));
-  return h("div", `card heat as-surface${tone3}`, { ...hooks4, onKeyDown: keys3 }, title, o, h("div", "hmw", null, table5), legend(b));
+  return h("div", `card heat as-surface${tone3}`, { ...root, onKeyDown: keys3 }, title, o, h("div", "hmw", null, table5), legend(b));
 }
 
 // src/core/kind/plot.ts
@@ -2639,7 +2662,7 @@ function chart2({ b, hooks: hooks4 }) {
 
 // react/src/kinds/chips.ts
 import { useContext as useContext7 } from "react";
-import { actionOf as actionOf3, haptic as haptic3 } from "./core.js";
+import { actionOf as actionOf3, haptic as haptic3, toneVar as toneVar7 } from "./core.js";
 
 // react/src/icon.ts
 import { lineIcon } from "./core.js";
@@ -2650,10 +2673,11 @@ function svgIcon(name, cls = "") {
 }
 
 // react/src/settled.ts
-import { settledGlyph } from "./core.js";
+import { settledGlyph, toneVar as toneVar6 } from "./core.js";
 function settled(s, kids3) {
   if (!s) return kids3;
-  const line5 = [h("i", "stm", { key: "m", "aria-hidden": "true", "data-tone": s.tone ?? void 0 }, settledGlyph(s.tone)), h("span", "stt", { key: "t" }, s.text)];
+  const tv = toneVar6(s.tone);
+  const line5 = [h("i", "stm", { key: "m", "aria-hidden": "true", "data-tone": s.tone ?? void 0, style: tv ? { "--tc": tv } : void 0 }, settledGlyph(s.tone)), h("span", "stt", { key: "t" }, s.text)];
   if (s.reopen == null) return [h("div", "stl", { key: "stl" }, ...line5)];
   return [h("details", "stx", { key: "stx" }, h("summary", "stl", null, ...line5, h("span", "sto", { key: "o" }, s.reopen)), h("div", "stb", null, ...kids3))];
 }
@@ -2668,8 +2692,9 @@ function chips2({ b, hooks: hooks4 }) {
     if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: b.multi ? next : v } });
   };
   const chip3 = (o) => {
-    const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? ""].join(" ").trim();
-    const x = btn(o.label, cls, void 0, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), onClick: () => pick2(o) }, false, "as-chip-label");
+    const tv = toneVar7(o.tone, "var(--l)");
+    const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].join(" ").trim();
+    const x = btn(o.label, cls, void 0, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : void 0, onClick: () => pick2(o) }, false, "as-chip-label");
     return o.acts?.length ? h("span", "tab", { key: o.value }, x, ...o.acts.map((a, i) => act2(a, i, b, cx))) : x;
   };
   return h("div", "chips", hooks4, ...settled(b.settled, b.options.map(chip3)));
@@ -4325,7 +4350,7 @@ import { haptic as haptic5 } from "./core.js";
 
 // react/src/kinds/media.ts
 import { createElement as createElement23, Fragment as Fragment3, useContext as useContext15, useLayoutEffect as useLayoutEffect4, useReducer, useRef as useRef19, useState as useState22 } from "react";
-import { word as word4 } from "./core.js";
+import { toneVar as toneVar8, word as word4 } from "./core.js";
 
 // src/core/kind/media.ts
 var SMALL = 0.02;
@@ -4641,6 +4666,7 @@ var HINT = "pick a tool, then drag on the photo";
 var ref = () => ({ current: null });
 var pc3 = (v) => `${(v ?? 0) * 100}%`;
 var tone2 = (m) => typeof m.tone === "string" && TONES4.includes(m.tone) ? ` mk-${m.tone}` : "";
+var markTone = (m) => toneVar8(m.tone, "var(--r)");
 var str = (v) => typeof v === "string" ? v : void 0;
 var idle = (e) => (e.dataset["phase"] ?? "idle") === "idle";
 var merged = (m, c) => c?.at ? { ...m, at: c.at, ...c.to ? { to: c.to } : {} } : m;
@@ -4666,9 +4692,14 @@ function shape(m, w2, ht) {
 function label2(m) {
   if (m.kind !== "pin" && m.kind !== "text") return null;
   const kids3 = m.kind === "pin" ? [h("i", "mkpd", null), m.text ? h("span", "mkn", null, m.text) : null] : [h("span", "mkt", null, m.text ?? "")];
-  return h("span", `mkla${tone2(m)}`, { "aria-hidden": "true", "data-mark": m.id || void 0, style: { left: pc3(m.at[0]), top: pc3(m.at[1]) } }, ...kids3);
+  const tv = markTone(m);
+  return h("span", `mkla${tone2(m)}`, { "aria-hidden": "true", "data-mark": m.id || void 0, style: { left: pc3(m.at[0]), top: pc3(m.at[1]), ...tv ? { "--mk": tv } : void 0 } }, ...kids3);
 }
-var painted = (b, m, cls = "", g) => ({ art: h("g", `mkd${tone2(m)}${m.fixed ? " fixed" : ""}${cls}`, g ? { ref: g } : null, ...shape(m, b.width, b.height)), top: label2(m) });
+var painted = (b, m, cls = "", g) => {
+  const tv = markTone(m);
+  const attrs = g || tv ? { ...g ? { ref: g } : void 0, ...tv ? { style: { "--mk": tv } } : void 0 } : null;
+  return { art: h("g", `mkd${tone2(m)}${m.fixed ? " fixed" : ""}${cls}`, attrs, ...shape(m, b.width, b.height)), top: label2(m) };
+};
 function frame2(b, img, art, top4, o = {}) {
   const svg2 = h("svg", "mkv", { viewBox: `0 0 ${b.width} ${b.height}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...art);
   const z = h("div", "mkz", { ref: o.z, style: { aspectRatio: `${b.width} / ${b.height}` } }, img, svg2, o.under, h("div", "mko", null, ...top4));
@@ -5598,6 +5629,7 @@ function message({ b, hooks: hooks4 }) {
 
 // react/src/kinds/modal.ts
 import { useContext as useContext23, useLayoutEffect as useLayoutEffect8, useRef as useRef24 } from "react";
+import { toneVar as toneVar9 } from "./core.js";
 
 // src/core/kind/modal.ts
 var MIN = { w: 280, h: 200, margin: 16 };
@@ -5620,7 +5652,7 @@ var floats = (b) => variant(b) === "dialog" && !wide(b) || variant(b) === "tool"
 var moves = (b) => variant(b) === "tool" || variant(b) === "dialog" && b.drag === true;
 var sheeted = (b) => variant(b) === "side" && b.phone === "sheet";
 var swipes = (b) => floats(b) || sheeted(b);
-var tabOf = (b) => b.tab ? { cls: `mdtab ${b.tab.tone ?? ""}`.trim(), label: b.tab.label, flag: b.tab.flag ?? null } : null;
+var tabOf = (b) => b.tab ? { cls: `mdtab ${b.tab.tone ?? ""}`.trim(), label: b.tab.label, flag: b.tab.flag ?? null, tone: b.tab.tone ?? null } : null;
 var aside = (x) => x.type === "section" && x.side === true;
 function split(b) {
   if (variant(b) === "alert") return null;
@@ -5970,6 +6002,8 @@ function tabbed(s) {
   const t = tabOf(s.b);
   if (!t) return null;
   const x = Object.assign(document.createElement("button"), { type: "button", className: t.cls });
+  const tv = toneVar(t.tone);
+  if (tv) x.style.setProperty("--tc", tv);
   x.setAttribute("aria-haspopup", "dialog");
   x.append(Object.assign(document.createElement("span"), { textContent: t.label }));
   if (t.flag) x.append(Object.assign(document.createElement("span"), { className: "mdtab-f", textContent: t.flag }));
@@ -6175,7 +6209,8 @@ function modal2({ b, hooks: hooks4 }) {
     v === "tool" ? btn("\u2013", "mdn", void 0, void 0, { "aria-label": "minimise" }) : null,
     btn("\xD7", "mdx", void 0, void 0, { "aria-label": "close" })
   );
-  const status2 = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked2(b.status.text, cx)) : null;
+  const stv = toneVar9(b.status?.tone);
+  const status2 = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", stv ? { style: { "--tc": stv } } : null), ticked2(b.status.text, cx)) : null;
   const foot3 = cancel != null || ok != null || status2 ? h("footer", "mdf", null, status2, cancel != null ? btn(cancel, "mdc", void 0, void 0, {}) : null, ok != null ? btn(ok, `mdo${b.destructive ? " bad" : ""}`, void 0, b.done?.action, {}) : null) : null;
   return h(
     "dialog",
@@ -6192,11 +6227,11 @@ function modal2({ b, hooks: hooks4 }) {
 
 // react/src/kinds/nav.ts
 import { createElement as createElement27 } from "react";
-import { linkable as linkable8, sideCount as sideCount2 } from "./core.js";
+import { linkable as linkable8, sideCount as sideCount2, toneVar as toneVar11 } from "./core.js";
 
 // react/src/kinds/sidebar.ts
 import { createElement as createElement26, useContext as useContext24, useLayoutEffect as useLayoutEffect9, useRef as useRef25, useState as useState25 } from "react";
-import { actionOf as actionOf5, haptic as haptic7, linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs, word as word5 } from "./core.js";
+import { actionOf as actionOf5, haptic as haptic7, linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs, toneVar as toneVar10, word as word5 } from "./core.js";
 
 // src/sidebar.ts
 var HOVER_IN = 150;
@@ -6381,7 +6416,8 @@ var kept3 = {
 var badge2 = (b) => {
   if (!b) return null;
   const [shown9, said8] = sideCount(b);
-  return h("span", b.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown9), h("span", "b-sr", null, said8));
+  const tv = toneVar10(b.tone);
+  return h("span", b.tone ? `tag ${b.tone}` : "tag", tv ? { style: { "--tc": tv } } : null, h("span", "", { "aria-hidden": "true" }, shown9), h("span", "b-sr", null, said8));
 };
 var icon2 = (l) => {
   if (l.image) return h("img", "sdi", { src: l.image, alt: "", "aria-hidden": "true" });
@@ -6483,7 +6519,8 @@ function sidebar({ b, hooks: hooks4 }) {
 var badge3 = (l) => {
   if (!l.badge) return null;
   const [shown9, said8] = sideCount2(l.badge);
-  return h("span", l.badge.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown9), h("span", "b-sr", null, said8));
+  const tv = toneVar11(l.badge.tone);
+  return h("span", l.badge.tone ? `tag ${l.badge.tone}` : "tag", tv ? { style: { "--tc": tv } } : null, h("span", "", { "aria-hidden": "true" }, shown9), h("span", "b-sr", null, said8));
 };
 var link2 = (l, cls = "") => h(
   linkable8(l.href ?? "") ? "a" : "span",
@@ -6664,7 +6701,7 @@ function prose({ b, hooks: hooks4 }) {
 
 // react/src/kinds/row.ts
 import { createElement as createElement31, Fragment as Fragment5, useContext as useContext28, useEffect as useEffect13, useRef as useRef28, useState as useState26 } from "react";
-import { actionOf as actionOf6, haptic as haptic8, hitRuns } from "./core.js";
+import { actionOf as actionOf6, haptic as haptic8, hitRuns, toneVar as toneVar13 } from "./core.js";
 
 // src/held.ts
 var HOLD = 400;
@@ -6770,6 +6807,7 @@ function Peek({ b, from, done }) {
 
 // react/src/kinds/steps.ts
 import { createElement as createElement30, useContext as useContext27 } from "react";
+import { toneVar as toneVar12 } from "./core.js";
 var WORD = { done: "done", now: "current", todo: "to do" };
 function stage(s, i, n, at3, cx) {
   const state3 = ["done", "now", "todo"][Math.sign(i - at3) + 1] ?? "todo";
@@ -6801,8 +6839,10 @@ function meter(tag2, base, r, more, ...kids3) {
 }
 function bar3(r) {
   const v = percent(r);
+  const tv = toneVar12(r.tone);
+  const more = tv ? { style: v !== 0 ? { "--tk": tv, "--tx": tv } : { "--tx": tv } } : null;
   const t = h("span", "pgt", null, h("b", "", { style: { "--v": v } }));
-  return meter("div", "pgr", r, null, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
+  return meter("div", "pgr", r, more, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
 }
 function steps2({ b, hooks: hooks4 }) {
   const cx = useContext27(Cx);
@@ -6904,10 +6944,19 @@ function row3({ b, hooks: hooks4 }) {
   const last = rounds[rounds.length - 1];
   const open2 = last !== void 0 && last.state === "needs" !== flip2;
   const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
+  const stv = toneVar13(sub?.tone);
   const badge4 = b.badge ? [" ", badge("b-row__badge", b.badge, cx)] : [];
   const changed = word3(cx, "changed");
   const changedDot = b.changed ? h("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
-  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked2(sub, cx)) : null, ...open2 ? [] : (b.meta ?? []).map((m) => typeof m === "string" ? { text: m } : m).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked2(m.text, cx))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const barStyle = b.bar ? (() => {
+    const v = percent(b.bar);
+    const btv = v !== 0 ? toneVar13(b.bar.tone) : void 0;
+    return { "--v": v, ...btv ? { "--tk": btv } : void 0 };
+  })() : void 0;
+  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${stv ? " toned" : ""}${sub.hits?.length ? " hit" : ""}`, stv ? { style: { "--tc": stv } } : null, ...marked2(sub, cx)) : null, ...open2 ? [] : (b.meta ?? []).map((m) => typeof m === "string" ? { text: m } : m).map((m, i) => {
+    const mtv = toneVar13(m.tone);
+    return h("span", `rs b-row__meta ${m.tone ?? ""}${mtv ? " toned" : ""}`, { key: `m${i}`, style: mtv ? { "--tc": mtv } : void 0 }, ticked2(m.text, cx));
+  }), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: barStyle }, h("b", "", null)) : null);
   const parts2 = [rail(b), tick2(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across2 && b.id ? unread(b, cx.locale.lang === "th") : "";
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0 };
@@ -6960,7 +7009,7 @@ function scene({ b, hooks: hooks4 }) {
 
 // react/src/kinds/screen.ts
 import { cloneElement, useContext as useContext31, useEffect as useEffect15, useLayoutEffect as useLayoutEffect11, useMemo as useMemo3, useRef as useRef29, useState as useState28 } from "react";
-import { apple, columns, faceName as faceName3, haptic as haptic10, initial as initial3, linkable as linkable11, navDrawer, pressed as pressed2, sideColumn, typing as typing4 } from "./core.js";
+import { apple, columns, faceName as faceName3, haptic as haptic10, initial as initial3, linkable as linkable11, navDrawer, pressed as pressed2, sideColumn, toneVar as toneVar14, typing as typing4 } from "./core.js";
 
 // react/src/chrome.ts
 import { createElement as createElement32, Fragment as Fragment6, useEffect as useEffect14, useState as useState27 } from "react";
@@ -7162,7 +7211,8 @@ function words4(b, cx) {
   const mark4 = b.mark ? h("span", "sbm", null, b.mark) : null;
   const trail2 = (b.trail ?? []).flatMap((t) => [h("span", "sbc", null, t), h("span", "sbs", { "aria-hidden": "true" }, "/")]);
   const aside2 = b.aside ? h("span", "sba", null, b.aside) : null;
-  const status2 = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked2(b.status.text, cx)) : null;
+  const stv = toneVar14(b.status?.tone);
+  const status2 = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", stv ? { style: { "--tc": stv } } : null), ticked2(b.status.text, cx)) : null;
   const stack2 = b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th") : null;
   return { mark: mark4, trail: trail2, stack: stack2, aside: aside2, status: status2 };
 }
@@ -7458,6 +7508,7 @@ function section2({ b, hooks: hooks4 }) {
 
 // react/src/kinds/stat.ts
 import { useContext as useContext34 } from "react";
+import { toneVar as toneVar15 } from "./core.js";
 function stat({ b, hooks: hooks4 }) {
   const cx = useContext34(Cx);
   const pick2 = b.items && b.pick?.name ? b.pick : void 0;
@@ -7474,6 +7525,8 @@ function stat({ b, hooks: hooks4 }) {
     const unit4 = i.unit ? [" ", h("small", "", null, i.unit)] : [];
     const id = pick2 && "id" in i && i.id ? i.id : void 0;
     const cls = `st as-surface ${i.tone ?? ""}`;
+    const tv = toneVar15(i.tone);
+    const style = tv ? { "--st-c": tv } : void 0;
     if (pick2 && id) {
       const on = picked3 === id;
       const props = {
@@ -7481,18 +7534,19 @@ function stat({ b, hooks: hooks4 }) {
         "data-pick": pick2.name,
         "data-tile": id,
         "aria-pressed": on ? "true" : "false",
+        style,
         onClick: () => cx.put(pick2.name, on ? null : id)
       };
       return h("button", cls, props, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
     }
-    return h("div", cls, null, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
+    return h("div", cls, style ? { style } : null, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
   };
   return h("div", "stats", hooks4, ...(b.items ?? [b]).map(tile));
 }
 
 // react/src/kinds/table.ts
 import { useContext as useContext35, useLayoutEffect as useLayoutEffect13, useReducer as useReducer3, useRef as useRef32 } from "react";
-import { word as word7 } from "./core.js";
+import { toneVar as toneVar17, word as word7 } from "./core.js";
 
 // react/src/columns.ts
 var pinClass = { start: " pin-s", end: " pin-e" };
@@ -7523,6 +7577,7 @@ function facetPanel(b, x, on, tick4, clear) {
 }
 
 // react/src/table-cell.ts
+import { toneVar as toneVar16 } from "./core.js";
 var thai = () => document.documentElement.lang.startsWith("th");
 var shown7 = (c, v) => cellText(c, v, thai());
 var pk = (p) => `${p.row}
@@ -7530,7 +7585,9 @@ ${p.col}`;
 var isIds = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 var isEdit = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 function badgeNode(b) {
-  return h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.hint ? { title: b.hint, "aria-description": b.hint } : null, b.text);
+  const tv = toneVar16(b.tone);
+  const attrs = b.hint || tv ? { title: b.hint || void 0, "aria-description": b.hint || void 0, style: tv ? { "--tc": tv } : void 0 } : null;
+  return h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", attrs, b.text);
 }
 function wrapCell(kids3, typed3, badge4, ing, bad, edit2) {
   if (!badge4) return [...typed3 ? [h("span", "tbf", null, ...kids3)] : kids3, ...edit2];
@@ -7792,17 +7849,25 @@ function group2(v, d3, i) {
     const wait = sub && cellRole(v.b, x) === "app" && items.some((it) => waits3(v, it));
     return cell3("td", x, d3.role[j] ?? "meta", sub ? [sub[1]] : [], !sub, { className: wait ? "wait" : void 0 });
   });
-  return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id }, d3.handles ? grip2(v, r) : null, d3.pick ? h("td", "tbc", null) : null, ...tds);
+  const rtv = toneVar17(r.tone);
+  return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : void 0 }, d3.handles ? grip2(v, r) : null, d3.pick ? h("td", "tbc", null) : null, ...tds);
 }
 function content(v, r, x, typed3) {
   const raw = at(r, x.id), c = cellValue(raw), t = shown7(x, raw);
   if (x.kind === "check" && (typeof c === "boolean" || typed3)) return [box3(v, r, x, c === true, typed3)];
   if (c === void 0) return [];
-  if (Array.isArray(c)) return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
-  if (typeof c === "object") return [h("span", `tag ${c.tone ?? ""}`, null, t)];
+  if (Array.isArray(c)) {
+    const tv2 = toneVar17(x.tone);
+    return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t, style: tv2 ? { "--tc": tv2 } : void 0 }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
+  }
+  if (typeof c === "object") {
+    const tv2 = toneVar17(c.tone);
+    return [h("span", `tag ${c.tone ?? ""}`, tv2 ? { style: { "--tc": tv2 } } : null, t)];
+  }
   if (x.kind !== "bar") return [t];
   const max = x.max ?? Math.max(1, ...v.b.rows.map((r2) => cellValue(at(r2, x.id))).filter((n) => typeof n === "number"));
-  return [h("span", `tbb ${x.tone ?? ""}`, null, h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%` } })), t];
+  const tv = toneVar17(x.tone);
+  return [h("span", `tbb ${x.tone ?? ""}`, tv ? { style: { "--tc": tv } } : null, h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%` } })), t];
 }
 function marks2(v, r, x, wait, out2, ing) {
   const p = pk({ row: r.id, col: x.id }), f = v.st.fill;
@@ -7840,7 +7905,8 @@ function item2(v, d3, r) {
   const tds = d3.cols.map((x, i) => own2(v, d3, r, x, i, wait));
   const edit2 = d3.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named(b, r)}`, ...go2(v, () => st.sheet = r.id) }, "\u203A")) : null;
   const pick2 = d3.pick ? h("td", "tbc", null, pickTick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
-  return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d3.ed ? () => v.tap(tap) : void 0 }, d3.handles ? grip2(v, r) : null, pick2, ...tds, edit2);
+  const rtv = toneVar17(r.tone);
+  return h("tr", cls, { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : void 0, onClick: tap && !d3.ed ? () => v.tap(tap) : void 0 }, d3.handles ? grip2(v, r) : null, pick2, ...tds, edit2);
 }
 function body4(v, d3) {
   const { b, st } = v;
@@ -8234,15 +8300,17 @@ function typing5(b, box4, push, refit) {
 
 // react/src/kinds/text.ts
 import { createElement as createElement33, useContext as useContext37 } from "react";
+import { toneVar as toneVar18 } from "./core.js";
 function text4({ b, hooks: hooks4 }) {
   const cx = useContext37(Cx);
   if (b.parts) return createElement33(prose, { b, hooks: hooks4 });
-  return h("div", "txt", { ...hooks4, "data-md": b.markdown ?? "" }, ...md(b.markdown, cx.screen.startsWith("thread-"), cx.locale.lang === "th"));
+  const tv = toneVar18(b.tone);
+  return h("div", `txt ${b.tone ?? ""}`.trimEnd(), styled({ ...hooks4, "data-md": b.markdown ?? "" }, tv ? { "--txt-c": tv } : void 0), ...md(b.markdown, cx.screen.startsWith("thread-"), cx.locale.lang === "th"));
 }
 
 // react/src/kinds/timeline.ts
 import { useContext as useContext38, useLayoutEffect as useLayoutEffect15, useRef as useRef34, useState as useState30 } from "react";
-import { value as value5 } from "./core.js";
+import { toneVar as toneVar19, value as value5 } from "./core.js";
 var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var STEPS7 = [48, 32, 24, 16, 8, 4];
 var WD = "SMTWTFS";
@@ -8331,7 +8399,8 @@ function bar5(b, x, y, gap, ax, wires) {
   });
   const bg = cats.length > 1 ? h("div", "tmbg", { "aria-hidden": "true" }, ...cats.map((k) => h("i", "", vars({ k: `var(--cat-${k})` })))) : null;
   const items = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own4), ...grips];
-  const style = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
+  const tv = cats.length === 0 ? toneVar19(x.tone) : void 0;
+  const style = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : tv ? { ...home, y, gap, tt: tv } : { ...home, y, gap };
   return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w2, ...vars(style) }, ...items), h("span", "tmtag", { ref: tip, ...vars({ o: home.o, y }) })];
 }
 function draw2(b, r, ax, gesture, wires) {
@@ -8466,11 +8535,14 @@ function zooms(ax, px2, set, wrap, grid5) {
 
 // react/src/kinds/toast.ts
 import { createElement as createElement34, useContext as useContext39, useEffect as useEffect17, useState as useState31 } from "react";
-import { haptic as haptic11, toneGlyph as toneGlyph2 } from "./core.js";
+import { haptic as haptic11, toneGlyph as toneGlyph2, toneVar as toneVar20 } from "./core.js";
 function line4(t, cls, attrs, undo = null) {
-  const tone3 = t.tone === "working" || toneGlyph2.has(t.tone ?? "") ? t.tone ?? "" : "";
+  const tt = toneVar20(t.tone, "var(--l)");
+  const tf = toneVar20(t.tone, "var(--fg)");
+  const tone3 = t.tone === "working" || toneGlyph2.has(t.tone ?? "") || tt ? t.tone ?? "" : "";
   const dots3 = tone3 === "working" ? [h("b", "", null, "\u2022"), h("b", "", null, "\u2022"), h("b", "", null, "\u2022")] : [toneGlyph2.get(tone3) ?? ""];
-  return h("div", ["tst", cls, tone3].filter(Boolean).join(" "), attrs, h("i", "tsg", { "aria-hidden": "true" }, ...dots3), h("span", "tsx", null, t.title), undo);
+  const own4 = tt && tf ? styled(attrs ?? {}, { "--tt": tt, "--tf": tf }) : attrs;
+  return h("div", ["tst", cls, tone3].filter(Boolean).join(" "), own4, h("i", "tsg", { "aria-hidden": "true" }, ...dots3), h("span", "tsx", null, t.title), undo);
 }
 function toast({ b, hooks: hooks4 }) {
   const cx = useContext39(Cx);
@@ -8807,13 +8879,14 @@ var watch = (on) => {
   m.addEventListener("change", on);
   return () => m.removeEventListener("change", on);
 };
+var toneVars = (tones) => tones ? Object.fromEntries(Object.entries(tones).map(([k, v]) => [`--tone-${k}`, v])) : void 0;
 function BlocksView(p) {
   const last = useRef37(void 0);
   const screen2 = useMemo4(() => last.current = share(last.current, p.screen), [p.screen]);
   const { cx, ask } = useCx(p, screen2);
   const dark = useSyncExternalStore(watch, () => matchMedia(DARK).matches, () => false);
   const s = p.look?.[p.mode === "dark" || p.mode !== "light" && dark ? "dark" : "light"];
-  const style = s ? { ...s.tokens, colorScheme: s["color-scheme"] } : void 0;
+  const style = s ? { ...s.tokens, ...toneVars(s.tones), colorScheme: s["color-scheme"] } : void 0;
   return h("div", "b-view", { style }, createElement39(Cx.Provider, { value: cx }, createElement39(Block, { b: screen2 })), ask, p.command ? createElement39(Palette, { p, c: p.command }) : null);
 }
 export {

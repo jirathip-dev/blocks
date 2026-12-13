@@ -1,13 +1,13 @@
 :root{--cd-wash:8%;--cd-round:50%;--cd-av:22px}
 .card{color:var(--fg);padding:var(--s2);margin:var(--seam) 0}
 .card.accent{border-top:3px solid var(--g)}
-.card.warn{box-shadow:inset 3px 0 0 var(--a)}
+.card.warn,.card.toned{box-shadow:inset 3px 0 0 var(--cd-t,var(--a))}
 .card.bad{border-color:var(--r);background:color-mix(in oklab,var(--r) var(--cd-wash),var(--card))}
 .card.pending{opacity:.55}
 .ch{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
 .ch>b{color:var(--fg)}
 .card.warn .ch>b,.card.bad .ch>b{color:var(--fg)}
-.b-card__dot{flex:none;width:var(--s2);height:var(--s2);border-radius:var(--cd-round);background:var(--mute)}
+.b-card__dot{flex:none;width:var(--s2);height:var(--s2);border-radius:var(--cd-round);background:var(--tc,var(--mute))}
 .b-card__dot:is(.ok,.working){background:var(--g)}
 .b-card__dot:is(.warn,.needs){background:var(--a)}
 .b-card__dot:is(.bad,.fail){background:var(--r)}
@@ -25,4 +25,5 @@
 .fold{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);cursor:pointer}
 .fold .fl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fold .main{max-width:40%}
+.b-card__subtitle{color:var(--tc,var(--mute))}
 .b-card__divider{border:0;border-top:1px solid var(--line);margin:var(--s2) 0}

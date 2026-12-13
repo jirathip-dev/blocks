@@ -230,3 +230,103 @@ fn names_follow_the_scheme_name_rule() {
         assert!(Name::try_from(bad.to_owned()).is_err(), "{bad}");
     }
 }
+
+#[test]
+fn a_brand_and_variant_declare_named_extra_tones_that_css_json_and_site_draw() {
+    let mut base: serde_json::Value = serde_json::from_slice(&bytes("acme/theme.json")).unwrap();
+    base["tones"] = serde_json::json!({
+        "orange": { "light": "#c2410c", "dark": "#fb923c" }
+    });
+    let brand = Brand::read(serde_json::to_vec(&base).unwrap().as_slice()).unwrap();
+    let pinned = resolve(brand.clone(), &name("acme"), None).unwrap();
+    assert_eq!(pinned.tones(), vec!["orange".to_owned()]);
+    assert_eq!(pinned.schemes().light.tones["orange"].as_str(), "#c2410c");
+    assert_eq!(pinned.schemes().dark.tones["orange"].as_str(), "#fb923c");
+    let css = pinned.css();
+    assert!(css.contains("--tone-orange: #c2410c;"), "{css}");
+    assert!(css.contains("--tone-orange: #fb923c;"), "{css}");
+    let json = pinned.json();
+    assert_eq!(Pinned::read(&json).unwrap(), pinned);
+
+    let variant_json = br##"{
+        "format": 1,
+        "brand": "acme",
+        "tones": {
+            "orange": { "dark": "#fdba74" },
+            "plum": { "light": "#7e22ce", "dark": "#d8b4fe" }
+        }
+    }"##;
+    let v = ThemeVariant::read(variant_json).unwrap();
+    let varied = resolve(brand, &name("acme"), Some(v)).unwrap();
+    assert_eq!(varied.tones(), vec!["orange".to_owned(), "plum".to_owned()]);
+    assert_eq!(varied.schemes().light.tones["orange"].as_str(), "#c2410c");
+    assert_eq!(varied.schemes().dark.tones["orange"].as_str(), "#fdba74");
+    assert_eq!(varied.schemes().light.tones["plum"].as_str(), "#7e22ce");
+    assert_eq!(varied.schemes().dark.tones["plum"].as_str(), "#d8b4fe");
+    assert_eq!(Pinned::read(&varied.json()).unwrap(), varied);
+
+    let screen = serde_json::json!({
+        "type": "screen",
+        "id": "quotes",
+        "title": "Quotes",
+        "blocks": [
+            { "type": "row", "id": "r1", "title": "Q-1", "badge": { "text": "Budgetary", "tone": "orange" } },
+            { "type": "stat", "id": "s1", "items": [{ "label": "Budgetary", "value": 4, "tone": "orange" }] },
+            { "type": "chart", "id": "c1", "chart": "bar", "title": "Pipeline", "x": ["Jan"], "series": [{ "name": "Budgetary", "values": [12], "tone": "orange" }] },
+            { "type": "media", "id": "m1", "src": "/photo.png", "alt": "Site", "width": 200, "height": 100, "marks": [{ "id": "k1", "kind": "pin", "at": [0.5, 0.5], "tone": "orange" }] },
+            { "type": "table", "id": "tb1", "columns": [{ "id": "v", "label": "Value", "kind": "text" }], "rows": [{ "id": "r1", "cells": { "v": { "value": "100", "badge": { "text": "AUTO", "tone": "orange" } } } }] }
+        ]
+    });
+    let html = blocks::site::fragment(&blocks::Built::new(screen), "/act");
+    assert!(html.contains("--tc:var(--tone-orange)"), "{html}");
+    assert!(
+        html.contains("<span class=\"tag orange tbdg\" style=\"--tc:var(--tone-orange)\">AUTO</span>"),
+        "{html}"
+    );
+    assert!(html.contains("--st-c:var(--tone-orange)"), "{html}");
+    assert!(html.contains("--k:var(--tone-orange,var(--l))"), "{html}");
+    assert!(html.contains("--mk:var(--tone-orange,var(--r))"), "{html}");
+}
+
+#[test]
+fn extra_tone_names_shapes_contrast_and_mode_parity_are_gated() {
+    let base: serde_json::Value = serde_json::from_slice(&bytes("acme/theme.json")).unwrap();
+    for bad_name in [
+        "ok", "warn", "bad", "info", "accent", "mute", "ink", "merged", "Orange", "-a", "",
+    ] {
+        let mut t = base.clone();
+        t["tones"] = serde_json::json!({ bad_name: { "light": "#c2410c", "dark": "#fb923c" } });
+        assert!(Brand::read(&serde_json::to_vec(&t).unwrap()).is_err(), "{bad_name}");
+    }
+    let mut dim = base.clone();
+    dim["tones"] = serde_json::json!({ "pale": { "light": "#fefefe", "dark": "#181818" } });
+    let b = Brand::read(&serde_json::to_vec(&dim).unwrap()).unwrap();
+    let e = resolve(b, &name("acme"), None).unwrap_err();
+    assert!(
+        matches!(e, ThemeError::Gate(_)) && e.to_string().contains("--tone-pale"),
+        "{e}"
+    );
+
+    let half_variant = br##"{"format": 1, "brand": "acme", "tones": {"plum": {"light": "#7e22ce"}}}"##;
+    let b = Brand::read(&bytes("acme/theme.json")).unwrap();
+    let v = ThemeVariant::read(half_variant).unwrap();
+    assert!(resolve(b, &name("acme"), Some(v)).is_err());
+
+    let empty_tone = br#"{"format": 1, "brand": "acme", "tones": {"orange": {}}}"#;
+    assert!(ThemeVariant::read(empty_tone).is_err());
+
+    let mut base_ok = base;
+    base_ok["tones"] = serde_json::json!({ "orange": { "light": "#c2410c", "dark": "#fb923c" } });
+    let pinned = resolve(
+        Brand::read(&serde_json::to_vec(&base_ok).unwrap()).unwrap(),
+        &name("acme"),
+        None,
+    )
+    .unwrap();
+    let mut raw: serde_json::Value = serde_json::from_str(&pinned.json()).unwrap();
+    raw["schemes"]["dark"]["tones"]
+        .as_object_mut()
+        .unwrap()
+        .remove("orange");
+    assert!(Pinned::read(&raw.to_string()).is_err());
+}

@@ -65,6 +65,7 @@ internal struct ToastBlock<Parts: View>: View {
         case "ok": return (palette.green, "✓")
         case "warn": return (palette.amber, "!")
         case "bad": return (palette.red, "×")
+        case let other?: return (palette.tones[other] ?? palette.lead, "")
         default: return (palette.lead, "")
         }
     }

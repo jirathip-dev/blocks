@@ -175,8 +175,12 @@ fn hit_runs(sub: &Value) -> Option<Vec<(String, bool)>> {
 }
 
 fn subtitle(w: &mut W<'_>, sub: &Value) {
+    let tone = toned(Some(sub)).1;
+    let style = crate::site::write::tone_style("--tc", &tone, None);
+    let toned = if style.is_some() { " toned" } else { "" };
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
     if let Some(runs) = hit_runs(sub) {
-        w.open("span", &format!("rs b-row__subtitle {} hit", toned(Some(sub)).1), &[]);
+        w.open("span", &format!("rs b-row__subtitle {tone}{toned} hit"), &at);
         for (text, hit) in runs {
             if hit {
                 w.el("b", "", &text);
@@ -186,8 +190,8 @@ fn subtitle(w: &mut W<'_>, sub: &Value) {
         }
         w.close("span");
     } else {
-        let cls = format!("rs b-row__subtitle {}", toned(Some(sub)).1);
-        ticked(w, "span", &cls, if sub.is_object() { sub.get("text") } else { Some(sub) });
+        let cls = format!("rs b-row__subtitle {tone}{toned}");
+        crate::site::write::ticked_at(w, "span", &cls, &at, if sub.is_object() { sub.get("text") } else { Some(sub) });
     }
 }
 
@@ -218,12 +222,22 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
         subtitle(w, s);
     }
     for m in list(b, "meta").iter().filter(|_| sub) {
-        let cls = format!("rs b-row__meta {}", toned(Some(m)).1);
-        ticked(w, "span", &cls, if m.is_object() { m.get("text") } else { Some(m) });
+        let tone = toned(Some(m)).1;
+        let style = crate::site::write::tone_style("--tc", &tone, None);
+        let toned = if style.is_some() { " toned" } else { "" };
+        let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+        let cls = format!("rs b-row__meta {tone}{toned}");
+        crate::site::write::ticked_at(w, "span", &cls, &at, if m.is_object() { m.get("text") } else { Some(m) });
     }
     chips(w, "span", "rcp b-row__badges", "b-row__chip", list(b, "badges"), b.get("id"));
     if let Some(r) = b.get("bar").filter(|r| r.is_object()) {
-        let v = format!("--v:{}", super::steps::value(r));
+        let val = super::steps::value(r);
+        let tk = if val == 0 {
+            None
+        } else {
+            get(r, "tone").and_then(|t| crate::site::write::tone_style("--tk", t, None))
+        };
+        let v = tk.map_or_else(|| format!("--v:{val}"), |t| format!("--v:{val};{t}"));
         super::steps::meter(w, "span", "rpg", r, &[("style", &v)]);
         w.el("b", "", "");
         w.close("span");

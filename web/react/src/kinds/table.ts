@@ -1,5 +1,5 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
-import { type Cell, type Column, type Tap, type Table, type TableRow, type TableSort, word } from "../../../src/core/index.ts";
+import { type Cell, type Column, type Tap, type Table, type TableRow, type TableSort, toneVar, word } from "../../../src/core/index.ts";
 import { along, atEnd, cellRole as role, drawn, type Facets, faceted, fillScope, fillTargets, grid as rules, itemsOf, laid, type Layout, layoutOf, named, readLayout, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
 import { at, cellBadge, cellValue, keepBadge, total, unit } from "../../../src/core/table.ts";
 import { applyFill, type Driven, edited, type Fill, gestured, type Held, held, ticked, tryFillKey } from "../../../src/gesture.ts";
@@ -237,7 +237,8 @@ function group(v: View, d: Shown, i: number): ReactNode {
     const wait = sub && role(v.b, x) === "app" && items.some((it) => waits(v, it));
     return cell("td", x, d.role[j] ?? "meta", sub ? [sub[1]] : [], !sub, { className: wait ? "wait" : undefined });
   });
-  return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id }, d.handles ? grip(v, r) : null, d.pick ? h("td", "tbc", null) : null, ...tds);
+  const rtv = toneVar(r.tone);
+  return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : undefined }, d.handles ? grip(v, r) : null, d.pick ? h("td", "tbc", null) : null, ...tds);
 }
 
 function content(v: View, r: TableRow, x: Column, typed: boolean): ReactNode[] {
@@ -246,11 +247,18 @@ function content(v: View, r: TableRow, x: Column, typed: boolean): ReactNode[] {
     t = shown(x, raw);
   if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(v, r, x, c === true, typed)];
   if (c === undefined) return [];
-  if (Array.isArray(c)) return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
-  if (typeof c === "object") return [h("span", `tag ${c.tone ?? ""}`, null, t)];
+  if (Array.isArray(c)) {
+    const tv = toneVar(x.tone);
+    return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t, style: tv ? { "--tc": tv } : undefined }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
+  }
+  if (typeof c === "object") {
+    const tv = toneVar(c.tone);
+    return [h("span", `tag ${c.tone ?? ""}`, tv ? { style: { "--tc": tv } } : null, t)];
+  }
   if (x.kind !== "bar") return [t];
   const max = x.max ?? Math.max(1, ...v.b.rows.map((r) => cellValue(at(r, x.id))).filter((n) => typeof n === "number"));
-  return [h("span", `tbb ${x.tone ?? ""}`, null, h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%` } })), t];
+  const tv = toneVar(x.tone);
+  return [h("span", `tbb ${x.tone ?? ""}`, tv ? { style: { "--tc": tv } } : null, h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%` } })), t];
 }
 
 function marks(v: View, r: TableRow, x: Column, wait: boolean, out: boolean, ing: boolean): string {
@@ -293,7 +301,8 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
   const tds = d.cols.map((x, i) => own(v, d, r, x, i, wait));
   const edit = d.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named(b, r)}`, ...go(v, () => (st.sheet = r.id)) }, "›")) : null;
   const pick = d.pick ? h("td", "tbc", null, pickTick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => (on ? st.sel.add(r.id) : st.sel.delete(r.id)))) : null;
-  return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d.ed ? () => v.tap(tap) : undefined }, d.handles ? grip(v, r) : null, pick, ...tds, edit);
+  const rtv = toneVar(r.tone);
+  return h("tr", cls, { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : undefined, onClick: tap && !d.ed ? () => v.tap(tap) : undefined }, d.handles ? grip(v, r) : null, pick, ...tds, edit);
 }
 
 function body(v: View, d: Shown): ReactNode {

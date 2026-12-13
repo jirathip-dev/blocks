@@ -13,6 +13,11 @@ fn num(x: f64) -> String {
 }
 
 fn colour(tone: Option<&Tone>) -> String {
+    if let Some(Tone::Other(name)) = tone {
+        if let Some(tv) = crate::site::write::tone_var(name, Some("var(--l)")) {
+            return format!("--k:{tv}");
+        }
+    }
     let k = match tone {
         Some(Tone::Ok) => "--g",
         Some(Tone::Warn) => "--a",

@@ -69,6 +69,7 @@ Guard version 17. A new error fails `blocks check`; a warning never fails.
 | `theme/stale` | error | 6 | a generated theme file is not what the pinned theme writes | Run `blocks theme write` and commit the result; never edit the file. |
 | `theme/unpinned` | warn | 6 | no theme pinned: the screens are drawn in Blocks' default look | Pin the app's theme (docs/theme.md), or set `"theme": "default"` to keep Blocks' default. |
 | `lint/title-long` | error | 1 | a title, header or question over 60 characters | Shorten it to 60 characters or fewer; move the detail to `subtitle` or to a `text` block. |
+| `lint/tone-unknown` | error | 16 | a `tone` that is neither a built-in role nor declared in the pinned theme's `tones` | Use a built-in tone (ok, warn, bad, info, accent, mute) or declare it under `tones` in the pinned theme. |
 | `render/tree` | error | 2 | the drawn tree is not the one the crate expects: a block missing, or a fallback where a view was expected | Register the kind's view, or send a kind this renderer draws. |
 | `render/truncated` | warn | 2 | a title or label ends in an ellipsis | Shorten it, or let it take two lines. |
 | `explore/unanswered` | error | 1 | the answerer gave no answer to an action the screen declares | Handle the action in the app, or remove the control. |
@@ -3628,6 +3629,52 @@ Correct:
   ],
   "id": "s",
   "title": "Waiting lanes",
+  "type": "screen"
+}
+```
+
+### `lint/tone-unknown`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "badge": {
+        "text": "Budgetary",
+        "tone": "orange"
+      },
+      "id": "q1",
+      "subtitle": "Office fit-out",
+      "title": "Q-1042",
+      "type": "row"
+    }
+  ],
+  "id": "s",
+  "title": "Quotes",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "badge": {
+        "text": "Budgetary",
+        "tone": "warn"
+      },
+      "id": "q1",
+      "subtitle": "Office fit-out",
+      "title": "Q-1042",
+      "type": "row"
+    }
+  ],
+  "id": "s",
+  "title": "Quotes",
   "type": "screen"
 }
 ```

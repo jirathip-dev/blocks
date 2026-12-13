@@ -31,6 +31,13 @@ impl Worn {
             }
         }
     }
+
+    pub(crate) fn tones(&self) -> Vec<String> {
+        match self {
+            Self::Pinned(p) => p.1.tones(),
+            Self::Unpinned | Self::Default => vec![],
+        }
+    }
 }
 
 fn sum(f: &Fetched) -> String {

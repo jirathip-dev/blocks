@@ -1,10 +1,13 @@
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use super::brand::over;
 use super::css::axes;
 use super::{
-    gate, Accent, Brand, Corners, Current, Easing, Family, FontsOver, Format, Frames, Mode, Name, Over, PerMode, Scale,
-    Scheme, Sizes, Style, StyleOver, ThemeError, ThemeFormat, ThemeVariant, Tokens, TypeDesign,
+    gate, Accent, Brand, Corners, Current, Easing, Family, FontsOver, Format, Frames, Hex, Mode, Name, Over, PerMode,
+    Scale, Scheme, Sizes, Style, StyleOver, ThemeError, ThemeFormat, ThemeVariant, Tokens, ToneName, ToneOver,
+    TypeDesign,
 };
 
 const CODE: &str = "ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -31,6 +34,11 @@ impl TryFrom<Raw> for Pinned {
     type Error = ThemeError;
 
     fn try_from(raw: Raw) -> Result<Self, ThemeError> {
+        if !raw.schemes.light.tones.keys().eq(raw.schemes.dark.tones.keys()) {
+            return Err(ThemeError::Read(
+                "tones: light and dark schemes must declare the same tone names".into(),
+            ));
+        }
         let mut misses = vec![];
         for (mode, scheme) in [(Mode::Light, &raw.schemes.light), (Mode::Dark, &raw.schemes.dark)] {
             misses.extend(gate(scheme, raw.style.fills).into_iter().map(|m| (mode, m)));
@@ -49,12 +57,15 @@ impl From<Pinned> for Raw {
     }
 }
 
-fn scheme(label: &str, mode: Mode, tokens: Tokens) -> Scheme {
+type ToneMap = BTreeMap<ToneName, Hex>;
+
+fn scheme(label: &str, mode: Mode, tokens: Tokens, tones: ToneMap) -> Scheme {
     let name = if mode == Mode::Dark { "dark" } else { "light" };
     Scheme {
         label: format!("{label} {name}"),
         mode,
         tokens,
+        tones,
     }
 }
 
@@ -70,12 +81,37 @@ fn chosen(brand: &Brand, under: &Name, variant: Option<ThemeVariant>) -> Result<
             brand: under.clone(),
             label: None,
             colours: Over::default(),
+            tones: BTreeMap::new(),
             fonts: FontsOver::default(),
             radius: None,
             space: None,
             style: StyleOver::default(),
         }),
     }
+}
+
+fn merged_tones(
+    base: BTreeMap<ToneName, PerMode<Hex>>,
+    over: BTreeMap<ToneName, ToneOver>,
+) -> Result<PerMode<ToneMap>, ThemeError> {
+    let mut light = BTreeMap::new();
+    let mut dark = BTreeMap::new();
+    for (name, pair) in base {
+        light.insert(name.clone(), pair.light);
+        dark.insert(name, pair.dark);
+    }
+    for (name, patch) in over {
+        if let Some(h) = patch.light {
+            light.insert(name.clone(), h);
+        }
+        if let Some(h) = patch.dark {
+            dark.insert(name.clone(), h);
+        }
+        if !light.contains_key(&name) || !dark.contains_key(&name) {
+            return Err(ThemeError::Read(format!("tones.{name}: must set both light and dark")));
+        }
+    }
+    Ok(PerMode { dark, light })
 }
 
 fn merged(b: StyleOver, o: StyleOver, type_: TypeDesign, space: Scale, radius: Scale) -> Result<Style, ThemeError> {
@@ -119,6 +155,7 @@ pub fn resolve(brand: Brand, under: &Name, variant: Option<ThemeVariant>) -> Res
     };
     let light = colours(&brand.colours.light, &v.colours.light)?;
     let dark = colours(&brand.colours.dark, &v.colours.dark)?;
+    let tones = merged_tones(brand.tones, v.tones)?;
     let style = merged(
         brand.style,
         v.style,
@@ -129,8 +166,8 @@ pub fn resolve(brand: Brand, under: &Name, variant: Option<ThemeVariant>) -> Res
     Pinned::try_from(Raw {
         format: brand.format,
         schemes: PerMode {
-            light: scheme(&label, Mode::Light, light),
-            dark: scheme(&label, Mode::Dark, dark),
+            light: scheme(&label, Mode::Light, light, tones.light),
+            dark: scheme(&label, Mode::Dark, dark, tones.dark),
         },
         label,
         style,
@@ -140,11 +177,16 @@ pub fn resolve(brand: Brand, under: &Name, variant: Option<ThemeVariant>) -> Res
 }
 
 fn vars(s: &Scheme, indent: &str) -> String {
-    s.tokens
+    let mut out: String = s
+        .tokens
         .all()
         .iter()
         .map(|(k, v)| format!("{indent}{k}: {};\n", v.as_str()))
-        .collect()
+        .collect();
+    for (name, hex) in &s.tones {
+        out.push_str(&format!("{indent}--tone-{name}: {};\n", hex.as_str()));
+    }
+    out
 }
 
 fn text_stack(type_: TypeDesign) -> Option<&'static str> {
@@ -173,6 +215,12 @@ impl Pinned {
     #[must_use]
     pub const fn style(&self) -> &Style {
         &self.0.style
+    }
+
+    /// The extra named tone roles this theme declares.
+    #[must_use]
+    pub fn tones(&self) -> Vec<String> {
+        self.0.schemes.light.tones.keys().map(ToString::to_string).collect()
     }
 
     /// The resolved theme as JSON, for code that cannot read CSS.

@@ -434,9 +434,13 @@ fn search_button(w: &mut W<'_>, id: &str) {
 }
 
 pub(super) fn status(w: &mut W<'_>, st: &Value) {
-    let cls = get(st, "tone").map_or_else(|| "sbl".to_owned(), |t| format!("sbl {t}"));
+    let tone = get(st, "tone");
+    let cls = tone.map_or_else(|| "sbl".to_owned(), |t| format!("sbl {t}"));
+    let style = tone.and_then(|t| crate::site::write::tone_style("--tc", t, None));
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
     w.open("span", &cls, &[]);
-    w.el("i", "sbd", "");
+    w.open("i", "sbd", &at);
+    w.close("i");
     match st.get("text") {
         Some(Value::String(t)) => w.text(t),
         t => ticked(w, "span", "", t),

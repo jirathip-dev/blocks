@@ -1,5 +1,5 @@
 import { asks, type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../core/kind/media.ts";
-import { word } from "../../core/text.ts";
+import { toneVar, word } from "../../core/text.ts";
 import type { Gesture, Mark, MarkKind, Media } from "../../gen/types.ts";
 import { gestured, held, zoomed } from "../../gesture.ts";
 import type { Ctx } from "../ctx.ts";
@@ -20,6 +20,7 @@ const svg = <K extends keyof SVGElementTagNameMap>(t: K, a: Record<string, strin
 };
 const pc = (v: number | undefined) => `${(v ?? 0) * 100}%`;
 const tone = (m: Mark) => (typeof m.tone === "string" && TONES.includes(m.tone) ? ` mk-${m.tone}` : "");
+const markTone = (m: Mark) => toneVar(m.tone, "var(--r)");
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 
 function shape(g: SVGGElement, m: Drawn, w: number, ht: number) {
@@ -45,13 +46,16 @@ function label(m: Drawn): HTMLElement | null {
   l.setAttribute("aria-hidden", "true");
   if (m.id) l.dataset["mark"] = m.id;
   Object.assign(l.style, { left: pc(m.at[0]), top: pc(m.at[1]) });
+  const tv = markTone(m);
+  if (tv) l.style.setProperty("--mk", tv);
   if (m.kind === "pin") l.append(el("i", "mkpd"), ...(m.text ? [h("span", "mkn", m.text)] : []));
   else l.append(h("span", "mkt", m.text ?? ""));
   return l;
 }
 
 function painted(art: SVGSVGElement, top: HTMLElement, b: Media, m: Drawn, cls = "") {
-  const g = svg("g", { class: `mkd${tone(m)}${m.fixed ? " fixed" : ""}${cls}` });
+  const tv = markTone(m);
+  const g = svg("g", { class: `mkd${tone(m)}${m.fixed ? " fixed" : ""}${cls}`, ...(tv ? { style: `--mk:${tv}` } : {}) });
   art.append(g);
   let l: HTMLElement | null = null;
   const move = (d: Drawn) => {

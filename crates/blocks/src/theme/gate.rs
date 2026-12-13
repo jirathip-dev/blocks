@@ -127,11 +127,17 @@ pub fn gate(s: &Scheme, fills: Fills) -> Vec<Miss> {
         for k in ["--g", "--a", "--r"] {
             checks.push((format!("{k} on {b}"), ratio(c(k), c(b)), 3.0));
         }
+        for (name, hex) in &s.tones {
+            checks.push((format!("--tone-{name} on {b}"), ratio(hex.rgb(), c(b)), 3.0));
+        }
     }
     checks.push(("--bg on --l".to_owned(), ratio(bg, c("--l")), 4.5));
     if fills == Fills::Solid {
         for k in ["--link", "--g", "--a", "--r", "--p", "--c"] {
             checks.push((format!("--bg on {k}"), ratio(bg, c(k)), 4.5));
+        }
+        for (name, hex) in &s.tones {
+            checks.push((format!("--bg on --tone-{name}"), ratio(bg, hex.rgb()), 4.5));
         }
     }
     for k in ["--fg", "--mute", "--l"] {

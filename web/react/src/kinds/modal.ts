@@ -1,5 +1,5 @@
 import { useContext, useLayoutEffect, useRef } from "react";
-import type { Block, Modal } from "../../../src/core/index.ts";
+import { type Block, type Modal, toneVar } from "../../../src/core/index.ts";
 import { boxed, moves, split, swipes, variant } from "../../../src/core/kind/modal.ts";
 import { framed } from "../../../src/modal.ts";
 import { Cx } from "../act.ts";
@@ -51,7 +51,8 @@ export function modal({ b, hooks }: V<Modal>) {
           v === "tool" ? btn("–", "mdn", undefined, undefined, { "aria-label": "minimise" }) : null,
           btn("×", "mdx", undefined, undefined, { "aria-label": "close" }),
         );
-  const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked(b.status.text, cx)) : null;
+  const stv = toneVar(b.status?.tone);
+  const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", stv ? { style: { "--tc": stv } } : null), ticked(b.status.text, cx)) : null;
   const foot =
     cancel != null || ok != null || status
       ? h("footer", "mdf", null, status, cancel != null ? btn(cancel, "mdc", undefined, undefined, {}) : null, ok != null ? btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action, {}) : null)

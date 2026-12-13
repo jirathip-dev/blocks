@@ -1,3 +1,4 @@
+import { toneVar } from "../../core/text.ts";
 import type { Stat } from "../../gen/types.ts";
 import { el, h, nodes } from "../dom.ts";
 import { ticked } from "../text.ts";
@@ -21,6 +22,8 @@ export function stat(b: Stat): HTMLElement {
     } else {
       tile = el("div", cls);
     }
+    const tv = toneVar(i.tone);
+    if (tv) tile.style.setProperty("--st-c", tv);
     tile.append(h("b", "b-stat__value", ticked(i.value)));
     if (i.unit) tile.append(" ", h("small", "", i.unit));
     tile.append(h("span", "m", i.label ?? ""));

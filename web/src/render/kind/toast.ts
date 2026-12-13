@@ -1,5 +1,5 @@
 import { haptic } from "../../core/haptic.ts";
-import { toneGlyph } from "../../core/text.ts";
+import { toneGlyph, toneVar } from "../../core/text.ts";
 import type { Toast } from "../../gen/types.ts";
 import { fallback } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
@@ -9,9 +9,15 @@ import { btn, h } from "../dom.ts";
 /// A toast's tick, glyph and text, in its tone: `ok`, `warn`, `bad`, `working` (three stepping dots), else plain.
 export function line(t: Toast, cls: string): HTMLElement {
   const tone = t.tone === "working" || toneGlyph.has(t.tone ?? "") ? (t.tone ?? "") : "";
+  const tv = toneVar(t.tone);
   const glyph = tone === "working" ? h("i", "tsg", h("b", "", "•"), h("b", "", "•"), h("b", "", "•")) : h("i", "tsg", toneGlyph.get(tone) ?? "");
   glyph.setAttribute("aria-hidden", "true");
-  return h("div", ["tst", cls, tone].filter(Boolean).join(" "), glyph, h("span", "tsx", t.title));
+  const e = h("div", ["tst", cls, tone || (tv ? t.tone : "")].filter(Boolean).join(" "), glyph, h("span", "tsx", t.title));
+  if (tv) {
+    e.style.setProperty("--tt", `var(--tone-${t.tone},var(--l))`);
+    e.style.setProperty("--tf", `var(--tone-${t.tone},var(--fg))`);
+  }
+  return e;
 }
 
 /// Sends an undo from its button `b`, showing `label…` while it goes; `sent` runs once it went.

@@ -1,0 +1,17 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Quotes",
+  "blocks": [
+    {
+      "type": "row",
+      "id": "q1",
+      "title": "Q-1042",
+      "subtitle": "Office fit-out",
+      "badge": {
+        "text": "Budgetary",
+        "tone": "warn"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { typing } from "../../core/field/match.ts";
 import { faceName } from "../../core/kind/face.ts";
 import { initial } from "../../core/kind/message.ts";
 import { apple, pressed } from "../../core/keys.ts";
+import { toneVar } from "../../core/text.ts";
 import { type Blk, columns, navDrawer, sideColumn } from "../../core/tree.ts";
 import type { Act, Block, Figure, Nav, Screen, ScreenSearch } from "../../gen/types.ts";
 import { fire, linkable, offable, sends, urlOf } from "../act.ts";
@@ -80,7 +81,16 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
   const ham = navOpener(b);
   const mark = b.mark ? [h("span", "sbm", b.mark)] : [];
   const aside = b.aside ? [h("span", "sba", b.aside)] : [];
-  const status = b.status ? [h("span", `sbl ${b.status.tone ?? ""}`.trim(), el("i", "sbd"), ticked(b.status.text))] : [];
+  const status = b.status
+    ? [
+        (() => {
+          const dot = el("i", "sbd");
+          const tv = toneVar(b.status.tone);
+          if (tv) dot.style.setProperty("--tc", tv);
+          return h("span", `sbl ${b.status.tone ?? ""}`.trim(), dot, ticked(b.status.text));
+        })(),
+      ]
+    : [];
   head.append(...(ham ? [ham] : []), ...back, ...mark, ...trail(b, c), ...faces(b), title, ...aside, ...acts, ...status, ...(b.search ? [opener()] : []));
   return b.bar !== false && (b.title || b.back || b.actions?.length || ham || b.search) ? [head] : [];
 }

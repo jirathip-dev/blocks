@@ -185,7 +185,12 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let Ok(h) = serde_json::from_value::<Heat>(b.clone()) else {
         return fallback(w, b);
     };
-    w.open_block("div", &format!("card heat as-surface{}", tone(&h)), b, &[]);
+    let style = match h.tone.as_ref() {
+        Some(HeatTone::Other(name)) => crate::site::write::tone_style("--k", name, Some("var(--c)")),
+        _ => None,
+    };
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+    w.open_block("div", &format!("card heat as-surface{}", tone(&h)), b, &at);
     w.el("div", "hmt", &h.title);
     readout(w, &h);
     if h.drawn() {

@@ -49,4 +49,20 @@ final class PinnedTests: XCTestCase {
         }
         XCTAssertThrowsError(try Look(pinned: Data(#"{"schemes": {}, "style": {}}"#.utf8), dark: true))
     }
+
+    func testLookPinnedDecodesAndResolvesExtraTones() throws {
+        let base = try Data(contentsOf: fixtures.appendingPathComponent("theme-repo/gen/acme.json"))
+        var obj = try XCTUnwrap(JSONSerialization.jsonObject(with: base) as? [String: Any])
+        var schemes = try XCTUnwrap(obj["schemes"] as? [String: [String: Any]])
+        schemes["light"]?["tones"] = ["orange": "#c2410c"]
+        schemes["dark"]?["tones"] = ["orange": "#fb923c"]
+        obj["schemes"] = schemes
+        let data = try JSONSerialization.data(withJSONObject: obj)
+        let light = try Look(pinned: data, dark: false)
+        let dark = try Look(pinned: data, dark: true)
+        XCTAssertNotNil(light.palette.tones["orange"])
+        XCTAssertNotNil(dark.palette.tones["orange"])
+        XCTAssertNotEqual(light.palette.tones["orange"], dark.palette.tones["orange"])
+    }
 }
+

@@ -17,8 +17,11 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     };
     let tone = get(b, "tone").unwrap_or_default();
     let glyph = tone_glyph(tone).unwrap_or_default();
-    let tone = if glyph.is_empty() { "" } else { tone };
-    w.open_block("div", format!("tst inl {tone}").trim_end(), b, &[]);
+    let tv = crate::site::write::tone_var(tone, None);
+    let tone = if glyph.is_empty() && tv.is_none() { "" } else { tone };
+    let style = tv.map(|v| format!("--tt:{v};--tf:{v}"));
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+    w.open_block("div", format!("tst inl {tone}").trim_end(), b, &at);
     w.open("i", "tsg", &[("aria-hidden", "true")]);
     w.text(glyph);
     w.close("i");

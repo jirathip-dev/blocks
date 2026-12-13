@@ -143,7 +143,11 @@ fn bar(w: &mut W<'_>, r: &Value) {
     let v = value(r);
     let label = get(r, "label").unwrap_or_default();
     let sub = get(r, "sub").filter(|s| !s.is_empty());
-    meter(w, "div", "pgr", r, &[]);
+    let style = get(r, "tone")
+        .and_then(|t| crate::site::write::tone_var(t, None))
+        .map(|tv| if v == 0 { format!("--tx:{tv}") } else { format!("--tk:{tv};--tx:{tv}") });
+    let more: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+    meter(w, "div", "pgr", r, &more);
     w.el("span", "pgn", label);
     w.el("span", "pgv", &format!("{v}%"));
     w.open("span", "pgt", &[("style", &format!("--v:{v}"))]);

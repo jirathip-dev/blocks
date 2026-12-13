@@ -192,7 +192,7 @@ internal struct SidebarBlock: View {
                 Spacer(minLength: 0)
                 if let badge = e.badge {
                     Text(badge.count > 99 ? "99+" : String(badge.count)).ui(Token.meta, .regular, look)
-                        .foregroundStyle(badge.tone == .bad ? look.palette.red : look.palette.mute)
+                        .foregroundStyle(look.palette.tone(badge.tone?.rawValue) ?? look.palette.mute)
                 }
             }
         }

@@ -14,23 +14,24 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         .iter()
         .filter(|i| i.is_object())
     {
-        let cls = format!("st as-surface {}", shown(i.get("tone")));
+        let tone = shown(i.get("tone"));
+        let cls = format!("st as-surface {tone}");
+        let style = crate::site::write::tone_style("--st-c", &tone, None);
         let tile_pick = pick.and_then(|(name, def)| Some((name, def, get(i, "id").filter(|id| !id.is_empty())?)));
         let tag = if let Some((name, def, id)) = tile_pick {
             let pressed = if def == Some(id) { "true" } else { "false" };
-            w.open(
-                "button",
-                &cls,
-                &[
-                    ("type", "button"),
-                    ("data-pick", name),
-                    ("data-tile", id),
-                    ("aria-pressed", pressed),
-                ],
-            );
+            let mut attrs = vec![
+                ("type", "button"),
+                ("data-pick", name),
+                ("data-tile", id),
+                ("aria-pressed", pressed),
+            ];
+            attrs.extend(style.as_deref().map(|s| ("style", s)));
+            w.open("button", &cls, &attrs);
             "button"
         } else {
-            w.open("div", &cls, &[]);
+            let attrs: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+            w.open("div", &cls, &attrs);
             "div"
         };
         ticked(w, "b", "b-stat__value", i.get("value"));

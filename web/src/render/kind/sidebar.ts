@@ -1,6 +1,7 @@
 import { actionOf } from "../../core/eval.ts";
 import { word } from "../../core/text.ts";
 import { type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "../../core/kind/sidebar.ts";
+import { toneVar } from "../../core/text.ts";
 import type { Nav, NavBadge, NavFooter, NavItem, NavLink } from "../../gen/types.ts";
 import { fire, linkable, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
@@ -15,7 +16,10 @@ const hidden = <E extends Element>(e: E) => (e.setAttribute("aria-hidden", "true
 function badge(b: NavBadge | null | undefined): HTMLElement[] {
   if (!b) return [];
   const [shown, said] = sideCount(b);
-  return [h("span", b.tone === "bad" ? "tag bad" : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said))];
+  const s = h("span", b.tone ? `tag ${b.tone}` : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said));
+  const tv = toneVar(b.tone);
+  if (tv) s.style.setProperty("--tc", tv);
+  return [s];
 }
 
 const icon = (l: NavLink | NavItem | NavFooter): Element => {

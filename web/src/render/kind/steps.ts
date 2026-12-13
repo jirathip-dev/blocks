@@ -1,3 +1,4 @@
+import { toneVar } from "../../core/text.ts";
 import type { Bar, Stage, Steps } from "../../gen/types.ts";
 import { acts, sends, urlOf } from "../act.ts";
 import { fallback } from "../block.ts";
@@ -57,6 +58,11 @@ export function meter(tag: "div" | "span", base: string, r: Bar, ...kids: (Node 
 function bar(r: Bar): HTMLElement {
   const v = percent(r);
   const row = meter("div", "pgr", r, h("span", "pgn", r.label), h("span", "pgv", `${v}%`));
+  const tv = toneVar(r.tone);
+  if (tv) {
+    if (v !== 0) row.style.setProperty("--tk", tv);
+    row.style.setProperty("--tx", tv);
+  }
   const t = h("span", "pgt", el("b"));
   t.setAttribute("style", `--v:${v}`);
   row.append(t);

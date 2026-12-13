@@ -3,7 +3,7 @@
 summary.stl{cursor:pointer}
 .stl::-webkit-details-marker{display:none}
 summary.stl:focus-visible{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}
-.stm{flex:none;font-style:normal;font-weight:700;color:var(--l)}
+.stm{flex:none;font-style:normal;font-weight:700;color:var(--tc,var(--l))}
 .stm[data-tone=ok],.stm[data-tone=done]{color:var(--g)}
 .stm[data-tone=warn],.stm[data-tone=needs]{color:var(--a)}
 .stm[data-tone=bad],.stm[data-tone=fail]{color:var(--r)}

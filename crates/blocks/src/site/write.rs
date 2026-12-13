@@ -361,9 +361,29 @@ pub(crate) fn toned(v: Option<&Value>) -> (String, String) {
 }
 
 pub(crate) fn ticked(w: &mut W<'_>, tag: &str, cls: &str, v: Option<&Value>) {
-    w.open(tag, cls, &[]);
+    ticked_at(w, tag, cls, &[], v);
+}
+
+pub(crate) fn ticked_at(w: &mut W<'_>, tag: &str, cls: &str, at: &[(&str, &str)], v: Option<&Value>) {
+    w.open(tag, cls, at);
     tick_text(w, v);
     w.close(tag);
+}
+
+pub(crate) fn custom_tone(tone: &str) -> Option<&str> {
+    crate::theme::ToneName::try_from(tone.to_owned()).ok().map(|_| tone)
+}
+
+pub(crate) fn tone_var(tone: &str, fallback: Option<&str>) -> Option<String> {
+    let name = custom_tone(tone)?;
+    Some(match fallback {
+        Some(fb) => format!("var(--tone-{name},{fb})"),
+        None => format!("var(--tone-{name})"),
+    })
+}
+
+pub(crate) fn tone_style(var: &str, tone: &str, fallback: Option<&str>) -> Option<String> {
+    tone_var(tone, fallback).map(|v| format!("{var}:{v}"))
 }
 
 fn tick_text(w: &mut W<'_>, v: Option<&Value>) {
@@ -412,14 +432,22 @@ fn chip(w: &mut W<'_>, cls: &str, c: &Value, block: Option<&Value>) {
         Some(_) => format!("{cls} hue"),
         None => cls.to_owned(),
     };
-    let mut at: Vec<(&str, &str)> = hue.iter().map(|h| ("style", h.as_str())).collect();
+    let tone = toned(Some(c)).1;
+    let tc = tone_style("--tc", &tone, None);
+    let style = match (hue.as_deref(), tc.as_deref()) {
+        (Some(h), Some(t)) => Some(format!("{h};{t}")),
+        (Some(h), None) => Some(h.to_owned()),
+        (None, Some(t)) => Some(t.to_owned()),
+        (None, None) => None,
+    };
     let Some(t) = c.get("tap").filter(|t| t.is_object()) else {
+        let at: Vec<(&str, &str)> = hue.iter().map(|h| ("style", h.as_str())).collect();
         badge_inline(w, &cls, c, &at);
         return;
     };
+    let mut at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
     let go = w.tap(Some(t), block);
     let tag = if go_attrs(&go, &mut at) { "a" } else { "button" };
-    let tone = toned(Some(c)).1;
     let mono = if c.get("mono") == Some(&Value::Bool(true)) {
         "mono"
     } else {
@@ -447,7 +475,9 @@ pub(crate) fn badge_span(w: &mut W<'_>, cls: &str, b: &Value) {
         .filter(|s| !s.is_empty())
         .collect::<Vec<_>>()
         .join(" ");
-    w.open("span", &all, &[]);
+    let style = tone_style("--tc", &tone, None);
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+    w.open("span", &all, &at);
     marked(w, b, &tone);
     w.close("span");
 }
@@ -465,8 +495,22 @@ pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value, at: &[(&str, &st
         .filter(|s| !s.is_empty())
         .collect::<Vec<_>>()
         .join(" ");
+    let tc = tone_style("--tc", &tone, None);
+    let merged = tc.as_deref().map(|t| {
+        at.iter()
+            .find(|(k, _)| *k == "style")
+            .map_or_else(|| t.to_owned(), |(_, old)| format!("{old};{t}"))
+    });
+    let mut own: Vec<(&str, &str)> = at
+        .iter()
+        .copied()
+        .filter(|(k, _)| merged.is_none() || *k != "style")
+        .collect();
+    if let Some(s) = merged.as_deref() {
+        own.push(("style", s));
+    }
     let Some(pop) = pop else {
-        w.open("span", &all, at);
+        w.open("span", &all, &own);
         marked(w, b, &tone);
         w.close("span");
         return;
@@ -479,23 +523,29 @@ pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value, at: &[(&str, &st
         ("aria-haspopup", "dialog"),
         ("aria-expanded", "false"),
     ];
-    attrs.extend_from_slice(at);
+    attrs.extend_from_slice(&own);
     w.open("button", &all, &attrs);
     marked(w, b, &tone);
     w.close("button");
+    badge_popover(w, b, pop, &id);
+}
+
+fn badge_popover(w: &mut W<'_>, b: &Value, pop: &Value, id: &str) {
     let title = get(pop, "title").filter(|t| !t.is_empty());
     let name = title.map_or_else(|| shown(b.get("text")), str::to_owned);
     w.open(
         "span",
         "pov as-surface",
-        &[("id", &id), ("popover", ""), ("role", "dialog"), ("aria-label", &name)],
+        &[("id", id), ("popover", ""), ("role", "dialog"), ("aria-label", &name)],
     );
     if let Some(t) = title {
         w.el("b", "pvt", t);
     }
     for i in pop.get("items").and_then(Value::as_array).into_iter().flatten() {
         let tone = toned(Some(i)).1;
-        w.open("span", format!("pvi {tone}").trim(), &[]);
+        let style = tone_style("--tc", &tone, None);
+        let iat: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+        w.open("span", format!("pvi {tone}").trim(), &iat);
         marked(w, i, &tone);
         w.close("span");
     }

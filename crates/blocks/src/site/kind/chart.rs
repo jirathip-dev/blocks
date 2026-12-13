@@ -18,6 +18,12 @@ fn num(x: f64) -> String {
 
 
 pub(super) fn colour(tone: Option<&Tone>, i: usize) -> String {
+    let fb = ORDER.get(i % ORDER.len()).copied().unwrap_or("--l");
+    if let Some(Tone::Other(name)) = tone {
+        if let Some(tv) = crate::site::write::tone_var(name, Some(&format!("var({fb})"))) {
+            return format!("--k:{tv}");
+        }
+    }
     let token = match tone {
         Some(Tone::Ok) => "--g",
         Some(Tone::Warn) => "--a",
@@ -25,7 +31,7 @@ pub(super) fn colour(tone: Option<&Tone>, i: usize) -> String {
         Some(Tone::Info) => "--c",
         Some(Tone::Accent) => "--p",
         Some(Tone::Mute) => "--mute",
-        _ => ORDER.get(i % ORDER.len()).copied().unwrap_or("--l"),
+        _ => fb,
     };
     format!("--k:var({token})")
 }

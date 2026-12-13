@@ -69,10 +69,12 @@ export function gate(s: Scheme, fills: "tint" | "outline" | "solid"): Miss[] {
   for (const b of ["--bg", "--card"] as const) {
     for (const k of text) checks.push({ what: `${k} on ${b}`, got: ratio(c(k), c(b)), min: 4.5 });
     for (const k of states) checks.push({ what: `${k} on ${b}`, got: ratio(c(k), c(b)), min: 3 });
+    for (const [name, hex] of Object.entries(s.tones ?? {})) checks.push({ what: `--tone-${name} on ${b}`, got: ratio(rgb(hex), c(b)), min: 3 });
   }
   checks.push({ what: "--bg on --l", got: ratio(bg, c("--l")), min: 4.5 });
   if (fills === "solid") {
     for (const k of ["--link", "--g", "--a", "--r", "--p", "--c"] as const) checks.push({ what: `--bg on ${k}`, got: ratio(bg, c(k)), min: 4.5 });
+    for (const [name, hex] of Object.entries(s.tones ?? {})) checks.push({ what: `--bg on --tone-${name}`, got: ratio(bg, rgb(hex)), min: 4.5 });
   }
   for (const k of ["--fg", "--mute", "--l"] as const) checks.push({ what: `${k} on ${needs[0]}`, got: ratio(c(k), needs[1]), min: 4.5 });
   for (const [k, on, tint] of tints) checks.push({ what: `${k} on ${on}`, got: ratio(c(k), tint), min: 3 });

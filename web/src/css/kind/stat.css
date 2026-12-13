@@ -1,6 +1,6 @@
 .stats{display:flex;flex-wrap:wrap;gap:var(--seam);margin:var(--seam) 0}
 .st{flex:1 1 0;min-width:max-content;overflow-wrap:normal;display:flex;flex-direction:column;padding:var(--s2)}
-.st b{font-size:var(--fs)}.st .m{font-size:var(--fs-meta)}
+.st b{font-size:var(--fs);color:var(--st-c,inherit)}.st .m{font-size:var(--fs-meta)}
 .st:is(.ok,.working) b{color:var(--g)}.st:is(.warn,.needs) b{color:var(--a)}.st:is(.bad,.fail) b{color:var(--r)}.st.done b{color:var(--l)}.st.info b{color:var(--c)}.st.accent b{color:var(--p)}.st:is(.mute,.idle) b{color:var(--mute)}
 button.st{flex:1 1 calc(var(--hit) * 2 + var(--s4));min-width:min(100%,calc(var(--hit) * 2 + var(--s4)));min-height:var(--hit);height:auto;align-items:flex-start;justify-content:flex-start;text-align:start;text-transform:none;white-space:normal;overflow-wrap:anywhere;color:var(--fg);line-height:normal}
 button.st::before,button.st::after{content:none}

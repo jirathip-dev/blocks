@@ -1,6 +1,7 @@
 import type { Named, PointMove, Series, Tone } from "../../gen/types.ts";
 import type { Nudge, Rules } from "../gesture.ts";
 import { SIGN } from "../table.ts";
+import { toneVar } from "../text.ts";
 
 /// What a chart's move grabs, as the crate's `PointGrab`: one point, by its series' name and its x.
 export type PointGrab = { series: string; at: string };
@@ -187,7 +188,10 @@ export function label(c: Named, x: string, long: boolean): string {
 }
 
 /// A series' colour token: its tone's, else the next in the order.
-export const tint = (tone: Tone | null | undefined, i: number) => `var(${TONES[tone ?? ""] ?? ORDER[i % ORDER.length]})`;
+export const tint = (tone: Tone | null | undefined, i: number) => {
+  const fb = `var(${ORDER[i % ORDER.length]})`;
+  return TONES[tone ?? ""] ? `var(${TONES[tone ?? ""]})` : (toneVar(tone, fb) ?? fb);
+};
 
 export const at = (s: Series, i: number): number | undefined => s.values[i];
 export const isEmpty = (c: Named) => c.x.length === 0 || c.series.every((s) => !s.values.length);

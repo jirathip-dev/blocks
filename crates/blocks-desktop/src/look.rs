@@ -181,14 +181,25 @@ impl Look {
         }
     }
 
-    fn tokens_for(&self, dark: bool) -> &Tokens {
+    fn scheme_for(&self, dark: bool) -> &Scheme {
         let dark = self.mode.map_or(dark, |m| m == Mode::Dark);
-        let s = if dark { &self.schemes.dark } else { &self.schemes.light };
-        &s.tokens
+        if dark {
+            &self.schemes.dark
+        } else {
+            &self.schemes.light
+        }
+    }
+
+    fn tokens_for(&self, dark: bool) -> &Tokens {
+        &self.scheme_for(dark).tokens
+    }
+
+    fn scheme(&self, ui: &Ui) -> &Scheme {
+        self.scheme_for(ui.visuals().dark_mode)
     }
 
     fn tokens(&self, ui: &Ui) -> &Tokens {
-        self.tokens_for(ui.visuals().dark_mode)
+        &self.scheme(ui).tokens
     }
 
     pub(crate) fn bg(&self, ui: &Ui) -> Color32 {
@@ -286,7 +297,8 @@ impl Look {
     }
 
     pub(crate) fn tone(&self, ui: &Ui, tone: Option<&Tone>) -> Color32 {
-        let t = self.tokens(ui);
+        let s = self.scheme(ui);
+        let t = &s.tokens;
         let hex = match tone {
             Some(Tone::Ok | Tone::Done) => &t.g,
             Some(Tone::Warn | Tone::Needs) => &t.a,
@@ -294,7 +306,8 @@ impl Look {
             Some(Tone::Info | Tone::Working) => &t.c,
             Some(Tone::Accent) => &t.p,
             Some(Tone::Mute | Tone::Idle) => &t.mute,
-            _ => &t.fg,
+            Some(Tone::Other(name)) => s.tones.get(name.as_str()).unwrap_or(&t.fg),
+            None => &t.fg,
         };
         color(hex.as_str())
     }
@@ -349,7 +362,7 @@ impl Look {
                     | Tone::Working
                     | Tone::Accent
             )
-        );
+        ) || matches!(tone, Some(Tone::Other(name)) if self.scheme(ui).tones.contains_key(name.as_str()));
         let fill = if colored {
             self.tint(ui, ink, 0.14)
         } else {
@@ -378,7 +391,8 @@ impl Look {
     }
 
     pub(crate) fn series(&self, ui: &Ui, tone: Option<&Tone>, i: usize) -> Color32 {
-        let t = self.tokens(ui);
+        let s = self.scheme(ui);
+        let t = &s.tokens;
         let order = [&t.l, &t.c, &t.a, &t.p, &t.g];
         let hex = match tone {
             Some(Tone::Ok) => &t.g,
@@ -387,6 +401,10 @@ impl Look {
             Some(Tone::Info) => &t.c,
             Some(Tone::Accent) => &t.p,
             Some(Tone::Mute) => &t.mute,
+            Some(Tone::Other(name)) => s
+                .tones
+                .get(name.as_str())
+                .unwrap_or_else(|| order.get(i % order.len()).copied().unwrap_or(&t.l)),
             _ => order.get(i % order.len()).copied().unwrap_or(&t.l),
         };
         color(hex.as_str())

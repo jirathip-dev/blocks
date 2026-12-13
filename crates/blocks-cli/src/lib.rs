@@ -153,6 +153,7 @@ fn check(args: &[String]) -> Result<bool, String> {
         retain_changed(mb, f.render, &config, layout_path, &mut screens)?;
     }
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
+    let tones = worn.tones();
     let mut held = Held::default();
     for (name, fx) in &screens {
         scope.fixtures.insert(name.clone(), fx.path.clone());
@@ -176,6 +177,7 @@ fn check(args: &[String]) -> Result<bool, String> {
             config.handlers.as_deref(),
             &config.placeholders,
             caps,
+            &tones,
         ) {
             let rule = seen.rule.clone();
             found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
@@ -205,14 +207,14 @@ fn retain_changed(
 ) -> Result<(), String> {
     let changed = files::changed(mb)?;
     let looks = config.css.iter().chain(&config.scripts).chain(&config.inputs);
-    let redraw = layout_path.is_some_and(|p| changed.contains(p.trim_start_matches("./")))
+    let redraw = theme::moved(mb)?
+        || layout_path.is_some_and(|p| changed.contains(p.trim_start_matches("./")))
         || (render
-            && (theme::moved(mb)?
-                || looks.map(|p| p.trim_end_matches('/')).any(|p| {
-                    changed
-                        .iter()
-                        .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
-                })));
+            && looks.map(|p| p.trim_end_matches('/')).any(|p| {
+                changed
+                    .iter()
+                    .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+            }));
     screens.retain(|name, fx| {
         redraw
             || [fx.path.clone(), files::baseline_path(name), files::ignore_path(name)]

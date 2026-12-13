@@ -32,6 +32,7 @@ export declare const tabOf: (b: Modal) => {
     cls: string;
     label: string;
     flag: string | null;
+    tone: import("../index.ts").Tone | null;
 } | null;
 export declare function split(b: Modal): [Block[], Block[], Block[]] | null;
 export declare function clamp(p: Place, vw: number, vh: number): Place;

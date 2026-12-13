@@ -33,7 +33,10 @@ fn draw_actions(w: &mut W<'_>, buttons: &[Value]) {
 fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, avatars: &[&str], actions: &[Value]) {
     w.open("div", "ch", &[]);
     if let Some(d) = dot {
-        w.open("i", &format!("b-card__dot {d}"), &[("aria-hidden", "true")]);
+        let style = crate::site::write::tone_style("--tc", d, None);
+        let mut at = vec![("aria-hidden", "true")];
+        at.extend(style.as_deref().map(|s| ("style", s)));
+        w.open("i", &format!("b-card__dot {d}"), &at);
         w.close("i");
     }
     w.el("b", "b-card__title as-title-label", &shown(b.get("title")));
@@ -56,8 +59,12 @@ fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, 
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let cls = format!("card as-surface {} k-{}", shown(b.get("tone")), shown(b.get("kind")));
-    w.open_block("div", &cls, b, &[]);
+    let tone = shown(b.get("tone"));
+    let style = crate::site::write::tone_style("--cd-t", &tone, None);
+    let custom_cls = if style.is_some() { " toned" } else { "" };
+    let cls = format!("card as-surface {tone}{custom_cls} k-{}", shown(b.get("kind")));
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+    w.open_block("div", &cls, b, &at);
     if let Some(fold) = b.get("fold").filter(|f| f.is_object()) {
         draw_fold(w, fold);
         w.close("div");
@@ -83,7 +90,11 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     chips(w, "div", "b-card__badges", "b-card__badge", badges, b.get("id"));
     if let Some(s) = sub {
         let (text, tone) = toned(Some(s));
-        w.el("p", format!("m b-card__subtitle {tone}").trim_end(), &text);
+        let sub_style = crate::site::write::tone_style("--tc", &tone, None);
+        let sub_at: Vec<(&str, &str)> = sub_style.iter().map(|st| ("style", st.as_str())).collect();
+        w.open("p", format!("m b-card__subtitle {tone}").trim_end(), &sub_at);
+        w.text(&text);
+        w.close("p");
     }
     let blocks = list(b, "blocks");
     let headed = titled

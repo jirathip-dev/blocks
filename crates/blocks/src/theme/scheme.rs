@@ -1,8 +1,9 @@
+use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
-use super::Easing;
+use super::{Easing, ToneName};
 
 /// A colour as `#rrggbb` or `#rrggbbaa`: nothing else parses.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -140,6 +141,8 @@ pub struct Scheme {
     #[serde(rename = "color-scheme")]
     pub mode: Mode,
     pub tokens: Tokens,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub tones: BTreeMap<ToneName, Hex>,
 }
 
 const DEFAULT_LIGHT: [&str; 19] = [
@@ -229,6 +232,7 @@ fn neutral(label: &str, mode: Mode, hex: &[&str; 19]) -> Scheme {
         label: label.to_owned(),
         mode,
         tokens,
+        tones: BTreeMap::new(),
     }
 }
 

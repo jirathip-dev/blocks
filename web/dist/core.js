@@ -561,6 +561,10 @@ var toneGlyph = /* @__PURE__ */ new Map([
   ["warn", "!"],
   ["bad", "\xD7"]
 ]);
+var BUILTIN_TONES = /* @__PURE__ */ new Set(["ok", "warn", "bad", "info", "mute", "accent", "working", "needs", "done", "fail", "idle", "ink", "merged"]);
+var TONE_NAME = /^[a-z][a-z0-9-]{0,31}$/;
+var isCustomTone = (tone) => typeof tone === "string" && TONE_NAME.test(tone) && !BUILTIN_TONES.has(tone);
+var toneVar = (tone, fallback3) => isCustomTone(tone) ? fallback3 ? `var(--tone-${tone},${fallback3})` : `var(--tone-${tone})` : void 0;
 var GLYPH = { working: "\u25CF", needs: "!", fail: "\u2717", done: "\u2713", merged: "\u2713", idle: "\u25CB" };
 var WORD = { working: "working", needs: "needs you", fail: "failed", done: "done", merged: "merged", idle: "idle" };
 var TONE = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
@@ -670,10 +674,12 @@ function gate(s, fills) {
   for (const b of ["--bg", "--card"]) {
     for (const k of text5) checks.push({ what: `${k} on ${b}`, got: ratio(c(k), c(b)), min: 4.5 });
     for (const k of states) checks.push({ what: `${k} on ${b}`, got: ratio(c(k), c(b)), min: 3 });
+    for (const [name, hex] of Object.entries(s.tones ?? {})) checks.push({ what: `--tone-${name} on ${b}`, got: ratio(rgb(hex), c(b)), min: 3 });
   }
   checks.push({ what: "--bg on --l", got: ratio(bg, c("--l")), min: 4.5 });
   if (fills === "solid") {
     for (const k of ["--link", "--g", "--a", "--r", "--p", "--c"]) checks.push({ what: `--bg on ${k}`, got: ratio(bg, c(k)), min: 4.5 });
+    for (const [name, hex] of Object.entries(s.tones ?? {})) checks.push({ what: `--bg on --tone-${name}`, got: ratio(bg, rgb(hex)), min: 4.5 });
   }
   for (const k of ["--fg", "--mute", "--l"]) checks.push({ what: `${k} on ${needs[0]}`, got: ratio(c(k), needs[1]), min: 4.5 });
   for (const [k, on, tint] of tints) checks.push({ what: `${k} on ${on}`, got: ratio(c(k), tint), min: 3 });
@@ -710,12 +716,13 @@ function axes(s) {
   return out;
 }
 var vars = (t) => Object.entries(t).map(([k, v]) => `${k}:${v}`);
+var schemeVars = (s) => [...vars(s.tokens), ...Object.entries(s.tones ?? {}).map(([k, v]) => `--tone-${k}:${v}`)];
 function css(look, style = {}) {
-  if ("tokens" in look) return `:root{${vars(look.tokens).join(";")};color-scheme:${look["color-scheme"]}}`;
-  const all = (t) => vars(t).map((d) => `${d};`).join("");
+  if ("tokens" in look) return `:root{${schemeVars(look).join(";")};color-scheme:${look["color-scheme"]}}`;
+  const all = (entries) => entries.map((d) => `${d};`).join("");
   const head = `color-scheme:light dark;--space:${style.space ?? 1};--motion:${style.motion ?? 1};`;
   const tiles2 = { ...defaultStyle, "--radius": `${(style.radius ?? 0) * 12}px`, "--ease": curves[style.easing ?? "standard"] };
-  return `:root{${head}${all(tiles2)}${all(look.light.tokens)}}@media (prefers-color-scheme: dark){:root{${all(look.dark.tokens)}}}${axes(style)}`;
+  return `:root{${head}${all(vars(tiles2))}${all(schemeVars(look.light))}}@media (prefers-color-scheme: dark){:root{${all(schemeVars(look.dark))}}}${axes(style)}`;
 }
 var tiles = `:where(:root){${vars(defaultStyle).join(";")}}`;
 var choose = (setting, dark, schemes = {}) => (setting !== null && Object.prototype.hasOwnProperty.call(schemes, setting) ? schemes[setting] : void 0) ?? defaultPair[dark ? "dark" : "light"];
@@ -14623,6 +14630,7 @@ export {
   import_,
   initial,
   isChanged,
+  isCustomTone,
   island,
   kept,
   keyrow,
@@ -14708,6 +14716,7 @@ export {
   tokenShortcut,
   tokens,
   toneGlyph,
+  toneVar,
   tool,
   tree,
   typing,

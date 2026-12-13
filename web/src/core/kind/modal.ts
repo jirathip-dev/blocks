@@ -44,7 +44,7 @@ const sheeted = (b: Modal) => variant(b) === "side" && b.phone === "sheet";
 export const swipes = (b: Modal) => floats(b) || sheeted(b);
 
 /// Its edge tab's classes, label and flag chip; null when it has no tab.
-export const tabOf = (b: Modal) => (b.tab ? { cls: `mdtab ${b.tab.tone ?? ""}`.trim(), label: b.tab.label, flag: b.tab.flag ?? null } : null);
+export const tabOf = (b: Modal) => (b.tab ? { cls: `mdtab ${b.tab.tone ?? ""}`.trim(), label: b.tab.label, flag: b.tab.flag ?? null, tone: b.tab.tone ?? null } : null);
 
 const aside = (x: Block) => x.type === "section" && x.side === true;
 /// Its blocks as columns: the `side` sections before the first other block, the other blocks, the later `side` sections; null with no side section or nothing else.

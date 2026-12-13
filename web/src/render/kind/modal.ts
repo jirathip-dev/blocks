@@ -1,4 +1,5 @@
 import { boxed, moves, split, swipes, variant } from "../../core/kind/modal.ts";
+import { toneVar } from "../../core/text.ts";
 import type { Act, Block, Label, Modal } from "../../gen/types.ts";
 import { type Done, framed, type Kept } from "../../modal.ts";
 import { fire, offable, sends, urlOf } from "../act.ts";
@@ -12,7 +13,12 @@ const at = <E extends HTMLElement>(e: E, attrs: Record<string, string>) => {
   return e;
 };
 
-const status = (s: Label) => h("span", `sbl ${s.tone ?? ""}`.trim(), el("i", "sbd"), ticked(s.text));
+const status = (s: Label) => {
+  const dot = el("i", "sbd");
+  const tv = toneVar(s.tone);
+  if (tv) dot.style.setProperty("--tc", tv);
+  return h("span", `sbl ${s.tone ?? ""}`.trim(), dot, ticked(s.text));
+};
 
 /// A modal's frame around `inner`, live once it is on the page: what the kind draws and what the shell's own sheets wear; `lead` goes before the title, `acts` after it.
 export function box(b: Modal, inner: HTMLElement[], o: { done: Done; store?: Kept | undefined; lead?: HTMLElement | undefined; acts?: HTMLElement[] }): HTMLDialogElement {

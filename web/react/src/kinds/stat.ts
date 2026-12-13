@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import type { Stat, Tile } from "../../../src/core/index.ts";
+import { type Stat, type Tile, toneVar } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { ticked, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -20,6 +20,8 @@ export function stat({ b, hooks }: V<Stat>) {
     const unit = i.unit ? [" ", h("small", "", null, i.unit)] : [];
     const id = pick && "id" in i && i.id ? i.id : undefined;
     const cls = `st as-surface ${i.tone ?? ""}`;
+    const tv = toneVar(i.tone);
+    const style = tv ? { "--st-c": tv } : undefined;
     if (pick && id) {
       const on = picked === id;
       const props = {
@@ -27,11 +29,12 @@ export function stat({ b, hooks }: V<Stat>) {
         "data-pick": pick.name,
         "data-tile": id,
         "aria-pressed": on ? "true" : "false",
+        style,
         onClick: () => cx.put(pick.name, on ? null : id),
       };
       return h("button", cls, props, h("b", "b-stat__value", null, ticked(i.value, cx)), ...unit, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark : null);
     }
-    return h("div", cls, null, h("b", "b-stat__value", null, ticked(i.value, cx)), ...unit, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark : null);
+    return h("div", cls, style ? { style } : null, h("b", "b-stat__value", null, ticked(i.value, cx)), ...unit, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark : null);
   };
   return h("div", "stats", hooks, ...(b.items ?? [b]).map(tile));
 }

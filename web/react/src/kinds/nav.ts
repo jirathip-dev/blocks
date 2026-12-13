@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { linkable, type Nav, type NavFooter, type NavItem, type NavLink, sideCount } from "../../../src/core/index.ts";
+import { linkable, type Nav, type NavFooter, type NavItem, type NavLink, sideCount, toneVar } from "../../../src/core/index.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
 import { svgIcon } from "../icon.ts";
@@ -8,7 +8,8 @@ import { sidebar } from "./sidebar.ts";
 const badge = (l: NavLink | NavItem | NavFooter) => {
   if (!l.badge) return null;
   const [shown, said] = sideCount(l.badge);
-  return h("span", l.badge.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown), h("span", "b-sr", null, said));
+  const tv = toneVar(l.badge.tone);
+  return h("span", l.badge.tone ? `tag ${l.badge.tone}` : "tag", tv ? { style: { "--tc": tv } } : null, h("span", "", { "aria-hidden": "true" }, shown), h("span", "b-sr", null, said));
 };
 
 const link = (l: NavLink | NavItem | NavFooter, cls = "") =>

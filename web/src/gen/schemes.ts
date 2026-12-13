@@ -2,7 +2,7 @@ export type Mode = "dark" | "light";
 
 export type Token = "--bg" | "--card" | "--edge" | "--line" | "--scrim" | "--fg" | "--mute" | "--l" | "--link" | "--g" | "--a" | "--r" | "--p" | "--c" | "--fk-l" | "--fk-p" | "--fk-c" | "--fk-g" | "--fk-a";
 
-export type Scheme = { label: string; "color-scheme": Mode; tokens: Record<Token, string> };
+export type Scheme = { label: string; "color-scheme": Mode; tokens: Record<Token, string>; tones?: Record<string, string> };
 
 export const defaultPair: Record<Mode, Scheme> = {
   "dark": {

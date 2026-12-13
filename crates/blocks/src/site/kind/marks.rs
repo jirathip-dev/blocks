@@ -22,6 +22,12 @@ fn tone(m: &Mark) -> String {
     }
 }
 
+fn mark_style(m: &Mark) -> Option<String> {
+    let t = serde_json::to_value(&m.tone).ok();
+    let t = t.as_ref().and_then(serde_json::Value::as_str)?;
+    crate::site::write::tone_style("--mk", t, Some("var(--r)"))
+}
+
 fn both(out: &mut String, tag: &str, attrs: &str) {
     for cls in ["mkh", "mki"] {
         out.push_str(&format!(r#"<{tag} {attrs} class="{cls}"/>"#));
@@ -39,8 +45,9 @@ fn shape(out: &mut String, m: &Mark, w: f64, h: f64) {
         (x2 - x1).abs(),
         (y2 - y1).abs()
     );
+    let style = mark_style(m).map_or_else(String::new, |s| format!(r#" style="{s}""#));
     out.push_str(&format!(
-        r#"<g class="mkd{}{}">"#,
+        r#"<g class="mkd{}{}"{style}>"#,
         tone(m),
         if m.fixed == Some(true) { " fixed" } else { "" }
     ));
@@ -92,7 +99,8 @@ fn label(w: &mut W<'_>, m: &Mark) {
     if !matches!(m.kind, MarkKind::Pin | MarkKind::Text) {
         return;
     }
-    let style = format!("left:{}%;top:{}%", x * 100.0, y * 100.0);
+    let extra = mark_style(m).map_or_else(String::new, |s| format!(";{s}"));
+    let style = format!("left:{}%;top:{}%{extra}", x * 100.0, y * 100.0);
     w.open(
         "span",
         &format!("mkla{}", tone(m)),

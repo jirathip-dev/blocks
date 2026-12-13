@@ -8,6 +8,7 @@ export type Pos = {
 export declare const shown: (c: Column, v: Cell | undefined) => string;
 export declare const pk: (p: Pos) => string;
 export declare const isIds: (v: unknown) => v is string[];
+export declare const withTone: <E extends HTMLElement>(e: E, prop: string, t: string | null | undefined) => E;
 export declare function spark(x: Column, v: number[], said: string): SVGSVGElement;
 export declare const isEdit: (v: unknown) => v is CellEdit;
 export declare function wrapCell(kids: (Node | string)[], typed: boolean, badge: CellBadge | undefined): (Node | string)[];

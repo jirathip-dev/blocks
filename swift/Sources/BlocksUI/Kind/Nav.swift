@@ -39,7 +39,7 @@ internal struct NavBlock: View {
                     link(item.label, href: item.href).underline(current)
                     if let badge = item.badge {
                         Text(badge.count > 99 ? "99+" : String(badge.count)).ui(Token.meta, .regular, look)
-                            .foregroundStyle(badge.tone == .bad ? look.palette.red : look.palette.mute)
+                            .foregroundStyle(look.palette.tone(badge.tone?.rawValue) ?? look.palette.mute)
                     }
                 }
                 .ui(Token.fs, .regular, look)

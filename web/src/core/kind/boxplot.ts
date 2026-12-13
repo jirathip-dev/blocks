@@ -1,10 +1,11 @@
 import type { Boxplot, Fallback, PlotBox, Tone } from "../../gen/types.ts";
+import { toneVar } from "../text.ts";
 
 const TONES: Record<string, string> = { ok: "--g", warn: "--a", bad: "--r", info: "--c", accent: "--p", mute: "--mute" };
 
 const close = (v: number) => Math.abs(v - Math.round(v)) < 1e-6;
 export const decimals = (v: number) => [0, 1].find((d) => close(v * 10 ** d)) ?? 2;
-export const colour = (tone: Tone | null | undefined) => `var(${TONES[tone ?? ""] ?? "--l"})`;
+export const colour = (tone: Tone | null | undefined) => (TONES[tone ?? ""] ? `var(${TONES[tone ?? ""]})` : (toneVar(tone, "var(--l)") ?? "var(--l)"));
 const values = (x: PlotBox) => [x.min, x.q1, x.median, x.q3, x.max, ...(x.outliers ?? [])];
 
 function places(p: Boxplot): number {

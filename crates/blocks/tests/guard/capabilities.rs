@@ -8,7 +8,7 @@ use blocks::{
 };
 
 fn built_cap_findings(built: &Built, declared: Option<&[Capability]>) -> Vec<(String, String)> {
-    guard::lint_with(built, &[], None, &[], declared)
+    guard::lint_with(built, &[], None, &[], declared, &[])
         .into_iter()
         .filter(|s| s.rule == "guard/capability-undeclared")
         .map(|s| (s.at, s.detail))

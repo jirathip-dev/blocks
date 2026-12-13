@@ -12,16 +12,22 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     for o in list(b, "options").iter().filter(|o| o.is_object()) {
         let v = o.get("value").cloned().unwrap_or(Value::Null);
         let pressed = sel.contains(&v);
-        let at = [("aria-pressed", if pressed { "true" } else { "false" })];
-        let v = fields(&[b.get("values"), o.get("values"), Some(&one(&shown(b.get("name")), Some(&v)))]);
         let tone = get(o, "tone").unwrap_or_default();
-        let cls = [if pressed { "on as-tint" } else { "" }, tone].join(" ");
+        let style = crate::site::write::tone_style("--t", tone, Some("var(--l)"));
+        let mut at = vec![("aria-pressed", if pressed { "true" } else { "false" })];
+        at.extend(style.as_deref().map(|s| ("style", s)));
+        let v = fields(&[b.get("values"), o.get("values"), Some(&one(&shown(b.get("name")), Some(&v)))]);
+        let cls = [if pressed { "on as-tint" } else { "" }, tone, if style.is_some() { "toned" } else { "" }]
+            .into_iter()
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ");
         let acts = list(o, "acts");
         if !acts.is_empty() {
             w.open("span", "tab", &[]);
         }
         w.label = "as-chip-label";
-        w.submit(&shown(o.get("label")), cls.trim(), b.get("id"), &shown(b.get("action")), &v, &at);
+        w.submit(&shown(o.get("label")), &cls, b.get("id"), &shown(b.get("action")), &v, &at);
         if !acts.is_empty() {
             for a in acts.iter().filter(|a| a.is_object()) {
                 act(w, a, b.get("id"));

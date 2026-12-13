@@ -122,6 +122,11 @@ fn bar(w: &mut W<'_>, x: &TimeBar, y: i64, gap: i64, f: i64, t: i64) {
     .collect();
     let extra = match cats.as_slice() {
         [k] => format!(";--k:var(--cat-{k})"),
+        [] => tone
+            .as_ref()
+            .and_then(Value::as_str)
+            .and_then(|t| crate::site::write::tone_style("--tt", t, None))
+            .map_or_else(String::new, |s| format!(";{s}")),
         _ => String::new(),
     };
     let style = format!("--o:{o};--d:{d};--y:{y};--gap:{gap}{extra}");

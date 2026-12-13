@@ -106,13 +106,14 @@ internal struct ChartModel {
     }
 
     internal static func colour(_ tone: Tone?, _ i: Int, _ p: Palette) -> Color {
-        switch tone {
-        case .ok: p.green
-        case .warn: p.amber
-        case .bad: p.red
-        case .info: p.cyan
-        case .accent: p.purple
-        case .mute: p.mute
+        switch tone?.rawValue {
+        case "ok": p.green
+        case "warn": p.amber
+        case "bad": p.red
+        case "info": p.cyan
+        case "accent": p.purple
+        case "mute": p.mute
+        case let other?: p.tones[other] ?? [p.lead, p.cyan, p.amber, p.purple, p.green][i % 5]
         default: [p.lead, p.cyan, p.amber, p.purple, p.green][i % 5]
         }
     }

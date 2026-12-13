@@ -81,12 +81,14 @@ internal struct HeatModel {
     }
 
     internal func tone(_ p: Palette) -> Color {
-        switch heat.tone {
-        case .ok: p.green
-        case .warn: p.amber
-        case .bad: p.red
-        case .accent: p.purple
-        case .mute: p.mute
+        switch heat.tone?.rawValue {
+        case "ok": p.green
+        case "warn": p.amber
+        case "bad": p.red
+        case "accent": p.purple
+        case "mute": p.mute
+        case "info": p.cyan
+        case let other?: p.tones[other] ?? p.cyan
         default: p.cyan
         }
     }

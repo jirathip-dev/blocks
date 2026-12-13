@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { type Act, actionOf, type Choice, haptic } from "../../../src/core/index.ts";
+import { type Act, actionOf, type Choice, haptic, toneVar } from "../../../src/core/index.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { btn, out, sends, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -15,8 +15,9 @@ export function chips({ b, hooks }: V<Choice>) {
     if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: b.multi ? next : v } });
   };
   const chip = (o: Choice["options"][number]) => {
-    const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? ""].join(" ").trim();
-    const x = btn(o.label, cls, undefined, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), onClick: () => pick(o) }, false, "as-chip-label");
+    const tv = toneVar(o.tone, "var(--l)");
+    const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].join(" ").trim();
+    const x = btn(o.label, cls, undefined, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : undefined, onClick: () => pick(o) }, false, "as-chip-label");
     return o.acts?.length ? h("span", "tab", { key: o.value }, x, ...o.acts.map((a, i) => act(a, i, b, cx))) : x;
   };
   return h("div", "chips", hooks, ...settled(b.settled, b.options.map(chip)));

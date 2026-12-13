@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import type { Bar, Steps } from "../../../src/core/index.ts";
+import { type Bar, type Steps } from "../../../src/core/index.ts";
 import { type V } from "../draw.ts";
 import { type Attrs } from "../h.ts";
 export declare const percent: (r: Bar) => number;

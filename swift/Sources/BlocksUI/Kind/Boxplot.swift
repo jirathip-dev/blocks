@@ -39,13 +39,14 @@ internal struct BoxplotModel {
     }
 
     internal func colour(_ tone: Tone?, _ p: Palette) -> Color {
-        switch tone {
-        case .ok: p.green
-        case .warn: p.amber
-        case .bad: p.red
-        case .info: p.cyan
-        case .accent: p.purple
-        case .mute: p.mute
+        switch tone?.rawValue {
+        case "ok": p.green
+        case "warn": p.amber
+        case "bad": p.red
+        case "info": p.cyan
+        case "accent": p.purple
+        case "mute": p.mute
+        case let other?: p.tones[other] ?? p.lead
         default: p.lead
         }
     }

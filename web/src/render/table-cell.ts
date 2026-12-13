@@ -2,6 +2,7 @@ import type { Cell, CellBadge, Column, Table, TableRow } from "../gen/types.ts";
 import { btn, el, h } from "./dom.ts";
 import { pin } from "./columns.ts";
 import { atEnd as end, type CellEdit, cellText, chunks, fillScope, fillStatus, fillTargets, sparkPoints } from "../core/kind/table.ts";
+import { toneVar } from "../core/text.ts";
 import { commitFill, type Fill, wireFill } from "../gesture.ts";
 
 /// A table cell's place: its row id and column id.
@@ -11,6 +12,7 @@ const thai = () => document.documentElement.lang.startsWith("th");
 export const shown = (c: Column, v: Cell | undefined) => cellText(c, v, thai());
 export const pk = (p: Pos) => `${p.row}\n${p.col}`;
 export const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
+export const withTone = <E extends HTMLElement>(e: E, prop: string, t: string | null | undefined): E => { const tv = toneVar(t); if (tv) e.style.setProperty(prop, tv); return e; };
 const NS = "http://www.w3.org/2000/svg";
 
 export function spark(x: Column, v: number[], said: string): SVGSVGElement {
@@ -19,12 +21,14 @@ export function spark(x: Column, v: number[], said: string): SVGSVGElement {
   line.setAttribute("points", sparkPoints(v));
   svg.append(line);
   for (const [k, a] of Object.entries({ class: `tbsp ${x.tone ?? ""}`, viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": said })) svg.setAttribute(k, a);
+  const tv = toneVar(x.tone);
+  if (tv) svg.setAttribute("style", `--tc:${tv}`);
   return svg;
 }
 export const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 
 function badgeEl(b: CellBadge): HTMLElement {
-  const e = h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.text);
+  const e = withTone(h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.text), "--tc", b.tone);
   if (b.hint) {
     e.title = b.hint;
     e.setAttribute("aria-description", b.hint);

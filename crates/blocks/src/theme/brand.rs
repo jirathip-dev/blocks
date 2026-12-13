@@ -6,7 +6,7 @@ use serde_json::Value;
 
 use super::{
     default, Backdrop, Buttons, Figures, Fills, Hex, LabelRole, Marks, Miss, Mode, PerMode, Scale, SchemeName,
-    Sections, StyleLabel, Surface, Tokens, TypeDesign,
+    Sections, StyleLabel, Surface, Tokens, ToneName, TypeDesign,
 };
 
 /// A brand's or a variant's name: `[a-z0-9][a-z0-9-]{0,31}` and never `default`, as a scheme name.
@@ -134,6 +134,8 @@ pub struct Brand {
     pub format: ThemeFormat,
     pub label: String,
     pub colours: PerMode<Tokens>,
+    #[serde(default)]
+    pub tones: BTreeMap<ToneName, PerMode<Hex>>,
     pub fonts: Fonts,
     pub radius: Scale,
     pub space: Scale,
@@ -147,6 +149,14 @@ pub struct Brand {
 pub struct Over {
     pub dark: BTreeMap<String, Hex>,
     pub light: BTreeMap<String, Hex>,
+}
+
+/// One extra tone role in a variant: either or both modes, each its brand's when left out.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields, default)]
+pub struct ToneOver {
+    pub dark: Option<Hex>,
+    pub light: Option<Hex>,
 }
 
 /// A variant's fonts: each key its brand's when left out.
@@ -169,6 +179,8 @@ pub struct ThemeVariant {
     pub label: Option<String>,
     #[serde(default)]
     pub colours: Over,
+    #[serde(default)]
+    pub tones: BTreeMap<ToneName, ToneOver>,
     #[serde(default)]
     pub fonts: FontsOver,
     #[serde(default)]
@@ -238,10 +250,16 @@ impl ThemeVariant {
         let any = &default().light.tokens;
         over(any, &v.colours.light)?;
         over(any, &v.colours.dark)?;
+        for (name, tone) in &v.tones {
+            if tone.light.is_none() && tone.dark.is_none() {
+                return Err(ThemeError::Read(format!("tones.{name}: sets neither light nor dark")));
+            }
+        }
         let fonts = &v.fonts;
         let set = v.label.is_some()
             || !v.colours.light.is_empty()
             || !v.colours.dark.is_empty()
+            || !v.tones.is_empty()
             || fonts.type_.is_some()
             || fonts.text.is_some()
             || fonts.code.is_some()

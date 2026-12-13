@@ -1,5 +1,5 @@
 import { createElement, Fragment, type MouseEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, haptic, type Label, type PickOption, value } from "../../src/core/index.ts";
+import { type Act, actionOf, haptic, type Label, type PickOption, toneVar, value } from "../../src/core/index.ts";
 import { peek, popoverId, wired } from "../../src/menu.ts";
 import { Cx, type Ctx } from "./act.ts";
 import { btn, sends, urlOf } from "./draw.ts";
@@ -79,7 +79,10 @@ const opener = (e: HTMLButtonElement | null) => {
 export function peeked(cls: string, l: Label, mark: (l: Label) => ReactNode[], attrs: Attrs = {}): ReactNode {
   const p = l.popover;
   if (!p) return null;
-  const items = p.items.map((i, n) => h("span", `pvi ${i.tone ?? ""}`.trim(), { key: n }, ...mark(i)));
+  const items = p.items.map((i, n) => {
+    const tv = toneVar(i.tone);
+    return h("span", `pvi ${i.tone ?? ""}`.trim(), { key: n, style: tv ? { "--tc": tv } : undefined }, ...mark(i));
+  });
   return createElement(
     Fragment,
     null,

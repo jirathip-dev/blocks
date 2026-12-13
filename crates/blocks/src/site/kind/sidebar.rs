@@ -35,8 +35,16 @@ pub(super) fn badge(w: &mut W<'_>, l: &Value) {
         return;
     };
     let count = b.get("count").and_then(Value::as_u64).unwrap_or_default();
-    let bad = get(b, "tone") == Some("bad");
-    w.open("span", if bad { "tag bad" } else { "tag" }, &[]);
+    let tone = get(b, "tone").unwrap_or_default();
+    let bad = tone == "bad";
+    let cls = if tone.is_empty() {
+        "tag".to_owned()
+    } else {
+        format!("tag {tone}")
+    };
+    let style = crate::site::write::tone_style("--tc", tone, None);
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+    w.open("span", &cls, &at);
     w.open("span", "", &[("aria-hidden", "true")]);
     w.text(&if count > 99 { "99+".into() } else { count.to_string() });
     w.close("span");

@@ -1,5 +1,5 @@
 import { createElement, type ReactNode, useContext } from "react";
-import type { Bar, Stage, Steps } from "../../../src/core/index.ts";
+import { type Bar, type Stage, type Steps, toneVar } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { Fallen } from "../block.ts";
 import { out, press, sends, urlOf, type V } from "../draw.ts";
@@ -41,8 +41,10 @@ export function meter(tag: "div" | "span", base: string, r: Bar, more: Attrs | n
 
 function bar(r: Bar) {
   const v = percent(r);
+  const tv = toneVar(r.tone);
+  const more = tv ? { style: v !== 0 ? { "--tk": tv, "--tx": tv } : { "--tx": tv } } : null;
   const t = h("span", "pgt", null, h("b", "", { style: { "--v": v } }));
-  return meter("div", "pgr", r, null, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
+  return meter("div", "pgr", r, more, h("span", "pgn", null, r.label), h("span", "pgv", null, `${v}%`), t, r.sub ? h("span", "pgs", null, r.sub) : null);
 }
 
 export function steps({ b, hooks }: V<Steps>) {

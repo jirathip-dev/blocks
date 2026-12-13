@@ -1,8 +1,8 @@
 import { createElement, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, type Figure, figured, imageUrl, type Label, linkable, splitFence, type Tap, toneGlyph, value } from "../../src/core/index.ts";
+import { type Act, actionOf, type Figure, figured, imageUrl, type Label, linkable, splitFence, type Tap, toneGlyph, toneVar, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
-import { type Attrs, h } from "./h.ts";
+import { type Attrs, h, styled } from "./h.ts";
 import { peeked } from "./menu.ts";
 import { hue, initial } from "../../src/core/kind/message.ts";
 import { arrival, arriving, said, stack } from "../../src/core/stack.ts";
@@ -48,7 +48,8 @@ export function ticked(v: unknown, cx: Ctx): ReactNode {
 export function tag(cls: string, l: Label, cx: Ctx, attrs: Attrs = {}): ReactNode {
   const g = l.glyph || toneGlyph.get(l.tone ?? "");
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
-  return h("span", all, attrs, g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked(l.text, cx));
+  const tv = toneVar(l.tone);
+  return h("span", all, styled(attrs, tv ? { "--tc": tv } : undefined), g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked(l.text, cx));
 }
 
 /// A row's or card's badge: its glyph (explicit or its tone's), hidden from a screen reader, then its text; with a preview, a button that opens it anchored beside it.
@@ -58,7 +59,9 @@ export function badge(cls: string, l: Label, cx: Ctx, attrs: Attrs = {}): ReactN
     return [g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked(m.text, cx)];
   };
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
-  return peeked(all, l, marked, attrs) ?? h("span", all, attrs, ...marked(l));
+  const tv = toneVar(l.tone);
+  const own = styled(attrs, tv ? { "--tc": tv } : undefined);
+  return peeked(all, l, marked, own) ?? h("span", all, own, ...marked(l));
 }
 
 const stop = (e: MouseEvent) => e.stopPropagation();
@@ -66,9 +69,10 @@ const stop = (e: MouseEvent) => e.stopPropagation();
 function chip(cls: string, b: Chip, cx: Ctx): ReactNode {
   const f = fill(b.color);
   const hued = [cls, hueClass(f)].filter(Boolean).join(" ");
-  const style = f ? { "--hue": f.hue } : undefined;
+  const tv = toneVar(b.tone);
+  const style = f || tv ? { ...(f ? { "--hue": f.hue } : undefined), ...(tv ? { "--tc": tv } : undefined) } : undefined;
   const tap = b.tap;
-  if (!tap) return badge(hued, b, cx, { style });
+  if (!tap) return badge(hued, b, cx, { style: f ? { "--hue": f.hue } : undefined });
   const g = b.glyph || toneGlyph.get(b.tone ?? "");
   const kids = [g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(b.text, cx)];
   const all = ["tag", hued, b.tone ?? "", b.mono ? "mono" : "", "tgp"].filter(Boolean).join(" ");

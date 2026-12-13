@@ -1,4 +1,5 @@
 import { sideCount } from "../../core/kind/sidebar.ts";
+import { toneVar } from "../../core/text.ts";
 import type { Nav, NavFooter, NavItem, NavLink } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
@@ -18,7 +19,10 @@ function link(l: NavLink | NavItem | NavFooter, cls = ""): HTMLElement {
   a.append(l.label);
   if (l.badge) {
     const [shown, said] = sideCount(l.badge);
-    a.append(h("span", l.badge.tone === "bad" ? "tag bad" : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said)));
+    const b = h("span", l.badge.tone ? `tag ${l.badge.tone}` : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said));
+    const tv = toneVar(l.badge.tone);
+    if (tv) b.style.setProperty("--tc", tv);
+    a.append(b);
   }
   return a;
 }

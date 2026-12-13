@@ -1,4 +1,5 @@
 import { NONE, num, peak, peakWord, picked, range, said, step, th, TONES, unit, values } from "../../core/kind/heat.ts";
+import { toneVar } from "../../core/text.ts";
 import type { Heat } from "../../gen/types.ts";
 import { sends } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
@@ -39,6 +40,8 @@ function legend(b: Heat): HTMLElement {
 
 export function heat(b: Heat, ctx: Ctx): HTMLElement {
   const root = h("div", `card heat as-surface${b.tone && TONES.includes(b.tone) ? ` hk-${b.tone}` : ""}`, h("div", "hmt", b.title));
+  const tv = toneVar(b.tone, "var(--c)");
+  if (tv) root.style.setProperty("--k", tv);
   const o = h("div", "hmo");
   o.setAttribute("aria-live", "polite");
   root.append(o);

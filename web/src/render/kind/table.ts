@@ -9,7 +9,7 @@ import { stick } from "../../pin.ts";
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
-import { attachFill, cell, fillBar, fillButton, isEdit, isIds, pk, type Pos, press, sheetVal, shown, slide, spark, sync, wrapCell } from "../table-cell.ts";
+import { attachFill, cell, fillBar, fillButton, isEdit, isIds, pk, type Pos, press, sheetVal, shown, slide, spark, sync, withTone, wrapCell } from "../table-cell.ts";
 type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string };
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const states = new Map<string, St>();
@@ -169,7 +169,7 @@ function fold(v: View, r: TableRow): HTMLElement[] {
 function group(v: View, d: Shown, i: number): HTMLElement {
   const r = d.rows[i] ?? { id: "", cells: {} };
   const items = itemsOf(d.rows, i);
-  const tr = h("tr", `grp ${tone(r)}`.trim(), ...(d.handles ? [grip(v, r)] : []), ...(d.pick ? [el("td", "tbc")] : []));
+  const tr = withTone(h("tr", `grp ${tone(r)}`.trim(), ...(d.handles ? [grip(v, r)] : []), ...(d.pick ? [el("td", "tbc")] : [])), "--t", r.tone);
   tr.dataset["id"] = r.id;
   d.cols.forEach((x, j) => {
     if (j === 0 || r.cells[x.id] !== undefined) {
@@ -190,12 +190,12 @@ function kids(v: View, r: TableRow, x: Column, typed: boolean): (Element | strin
   if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(v, r, x, c === true, typed)];
   if (c === undefined) return [];
   if (Array.isArray(c)) return x.kind === "spark" && c.length ? [spark(x, c, t)] : [t];
-  if (typeof c === "object") return [h("span", `tag ${c.tone ?? ""}`, t)];
+  if (typeof c === "object") return [withTone(h("span", `tag ${c.tone ?? ""}`, t), "--tc", c.tone)];
   if (x.kind !== "bar") return [t];
   const max = x.max ?? Math.max(1, ...v.b.rows.map((r) => cellValue(at(r, x.id))).filter((n) => typeof n === "number"));
   const fill = el("i");
   fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%`;
-  return [h("span", `tbb ${x.tone ?? ""}`, fill), t];
+  return [withTone(h("span", `tbb ${x.tone ?? ""}`, fill), "--tc", x.tone), t];
 }
 
 function sendFill(v: View, col: string, value: Cell, ids: string[]) {
@@ -231,7 +231,7 @@ function marks(v: View, td: HTMLElement, r: TableRow, x: Column, wait: boolean):
 
 function item(v: View, d: Shown, r: TableRow): HTMLElement {
   const { b, st } = v;
-  const tr = h("tr", [r.tap && !d.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : "", tone(r)].filter(Boolean).join(" "));
+  const tr = withTone(h("tr", [r.tap && !d.ed ? "tap" : "", st.changed.has(r.id) ? "chg" : "", st.fresh.has(r.id) ? "b-late" : "", st.sel.has(r.id) ? "sel" : "", tone(r)].filter(Boolean).join(" ")), "--t", r.tone);
   tr.dataset["id"] = r.id;
   if (r.tap && !d.ed) press(tr, () => v.c.tap(r.tap));
   if (d.handles) tr.append(grip(v, r));

@@ -2,11 +2,16 @@ use super::finish::write;
 use super::{At, Axis, Finish, On, PerMode, Scheme, Style, AXES, DEFAULT_STYLE};
 
 fn vars(s: &Scheme) -> String {
-    s.tokens
+    let mut out: String = s
+        .tokens
         .all()
         .iter()
         .map(|(k, v)| format!("{k}:{};", v.as_str()))
-        .collect()
+        .collect();
+    for (name, hex) in &s.tones {
+        out.push_str(&format!("--tone-{name}:{};", hex.as_str()));
+    }
+    out
 }
 
 /// Every token as a CSS variable: the tile style and the light scheme on `:root`, the dark one under `prefers-color-scheme: dark`, then the style's axes.

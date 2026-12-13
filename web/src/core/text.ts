@@ -15,6 +15,16 @@ export const toneGlyph = new Map([
   ["bad", "×"],
 ]);
 
+const BUILTIN_TONES = new Set(["ok", "warn", "bad", "info", "mute", "accent", "working", "needs", "done", "fail", "idle", "ink", "merged"]);
+const TONE_NAME = /^[a-z][a-z0-9-]{0,31}$/;
+
+/// Whether `tone` is a custom theme tone role name (neither built in nor malformed).
+export const isCustomTone = (tone: string | null | undefined): tone is string => typeof tone === "string" && TONE_NAME.test(tone) && !BUILTIN_TONES.has(tone);
+
+/// A CSS variable reference for a custom tone (`var(--tone-<name>)`, with optional fallback), else undefined.
+export const toneVar = (tone: string | null | undefined, fallback?: string): string | undefined =>
+  isCustomTone(tone) ? (fallback ? `var(--tone-${tone},${fallback})` : `var(--tone-${tone})`) : undefined;
+
 const GLYPH: Record<string, string> = { working: "●", needs: "!", fail: "✗", done: "✓", merged: "✓", idle: "○" };
 const WORD: Record<string, string> = { working: "working", needs: "needs you", fail: "failed", done: "done", merged: "merged", idle: "idle" };
 const TONE: Record<string, string> = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };

@@ -1,5 +1,5 @@
 import { createElement, Fragment, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef, useState } from "react";
-import { type Mark, type MarkKind, type Media, word } from "../../../src/core/index.ts";
+import { type Mark, type MarkKind, type Media, toneVar, word } from "../../../src/core/index.ts";
 import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../../src/core/kind/media.ts";
 import type { Nudge } from "../../../src/core/gesture.ts";
 import { type Driven, gestured, type Held, held, zoomed } from "../../../src/gesture.ts";
@@ -25,6 +25,7 @@ type View = { b: Media; lang: string | null | undefined; k: string; v: Local; sh
 const ref = <E = HTMLElement>(): Ref<E> => ({ current: null });
 const pc = (v: number | undefined) => `${(v ?? 0) * 100}%`;
 const tone = (m: Mark) => (typeof m.tone === "string" && TONES.includes(m.tone) ? ` mk-${m.tone}` : "");
+const markTone = (m: Mark) => toneVar(m.tone, "var(--r)");
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 const idle = (e: HTMLElement) => (e.dataset["phase"] ?? "idle") === "idle";
 const merged = (m: Mark, c: MarkChange | null): Drawn => (c?.at ? { ...m, at: c.at, ...(c.to ? { to: c.to } : {}) } : m);
@@ -63,10 +64,15 @@ function shape(m: Drawn, w: number, ht: number): ReactNode[] {
 function label(m: Drawn): ReactNode {
   if (m.kind !== "pin" && m.kind !== "text") return null;
   const kids = m.kind === "pin" ? [h("i", "mkpd", null), m.text ? h("span", "mkn", null, m.text) : null] : [h("span", "mkt", null, m.text ?? "")];
-  return h("span", `mkla${tone(m)}`, { "aria-hidden": "true", "data-mark": m.id || undefined, style: { left: pc(m.at[0]), top: pc(m.at[1]) } }, ...kids);
+  const tv = markTone(m);
+  return h("span", `mkla${tone(m)}`, { "aria-hidden": "true", "data-mark": m.id || undefined, style: { left: pc(m.at[0]), top: pc(m.at[1]), ...(tv ? { "--mk": tv } : undefined) } }, ...kids);
 }
 
-const painted = (b: Media, m: Drawn, cls = "", g?: Ref<Element>) => ({ art: h("g", `mkd${tone(m)}${m.fixed ? " fixed" : ""}${cls}`, g ? { ref: g } : null, ...shape(m, b.width, b.height)), top: label(m) });
+const painted = (b: Media, m: Drawn, cls = "", g?: Ref<Element>) => {
+  const tv = markTone(m);
+  const attrs: Attrs | null = g || tv ? { ...(g ? { ref: g } : undefined), ...(tv ? { style: { "--mk": tv } } : undefined) } : null;
+  return { art: h("g", `mkd${tone(m)}${m.fixed ? " fixed" : ""}${cls}`, attrs, ...shape(m, b.width, b.height)), top: label(m) };
+};
 
 function frame(b: Media, img: ReactNode, art: ReactNode[], top: ReactNode[], o: { w?: Ref; z?: Ref; cls?: string; under?: ReactNode } = {}) {
   const svg = h("svg", "mkv", { viewBox: `0 0 ${b.width} ${b.height}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...art);

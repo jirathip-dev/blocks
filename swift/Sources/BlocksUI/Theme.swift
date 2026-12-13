@@ -29,29 +29,33 @@ public struct Palette: Sendable, Equatable {
     public var purple: Color
     public var cyan: Color
     public var dark: Bool
+    public var tones: [String: Color]
 
     /// An app's own colours, handed to BlocksUI.
     public init(
         background: Color, card: Color, edge: Color, line: Color, foreground: Color, mute: Color, lead: Color,
-        link: Color, green: Color, amber: Color, red: Color, purple: Color, cyan: Color, dark: Bool
+        link: Color, green: Color, amber: Color, red: Color, purple: Color, cyan: Color, dark: Bool,
+        tones: [String: Color] = [:]
     ) {
         (self.background, self.card, self.edge, self.line, self.foreground, self.mute, self.lead) =
             (background, card, edge, line, foreground, mute, lead)
         (self.link, self.green, self.amber, self.red, self.purple, self.cyan, self.dark) =
             (link, green, amber, red, purple, cyan, dark)
+        self.tones = tones
     }
 }
 
 extension Palette {
     /// A pack's scheme, from its `--bg`, `--fg`, … tokens; nil when one is missing or not `#rrggbb`.
-    public init?(tokens: [String: String], dark: Bool) {
+    public init?(tokens: [String: String], dark: Bool, tones: [String: String] = [:]) {
         let keys = ["--bg", "--card", "--edge", "--line", "--fg", "--mute", "--l", "--link", "--g", "--a", "--r", "--p", "--c"]
         let colors = keys.compactMap { key in tokens[key].flatMap(Color.hex) }
-        guard colors.count == keys.count else { return nil }
+        let extra = tones.compactMapValues(Color.hex)
+        guard colors.count == keys.count, extra.count == tones.count else { return nil }
         self.init(
             background: colors[0], card: colors[1], edge: colors[2], line: colors[3], foreground: colors[4],
             mute: colors[5], lead: colors[6], link: colors[7], green: colors[8], amber: colors[9], red: colors[10],
-            purple: colors[11], cyan: colors[12], dark: dark
+            purple: colors[11], cyan: colors[12], dark: dark, tones: extra
         )
     }
 }
@@ -79,22 +83,14 @@ public struct Look: Sendable {
     public var opaque = false
 
     public init(palette: Palette = .defaultDark, style: Style = .bundled, still: Bool = false, tiles: Tiles? = .default) {
-        self.palette = palette
-        self.style = style
-        self.still = still
-        self.tiles = tiles
+        (self.palette, self.style, self.still, self.tiles) = (palette, style, still, tiles)
     }
 }
 
-private struct LookKey: EnvironmentKey {
-    fileprivate static let defaultValue = Look()
-}
+private struct LookKey: EnvironmentKey { fileprivate static let defaultValue = Look() }
 
 extension EnvironmentValues {
-    public var look: Look {
-        get { self[LookKey.self] }
-        set { self[LookKey.self] = newValue }
-    }
+    public var look: Look { get { self[LookKey.self] } set { self[LookKey.self] = newValue } }
 }
 
 extension Palette {
@@ -118,6 +114,7 @@ extension Palette {
         case "working": cyan
         case "accent": lead
         case "mute", "idle": mute
+        case let other?: tones[other]
         default: nil
         }
     }

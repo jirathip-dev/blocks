@@ -1,5 +1,5 @@
 import { type ChangeEvent, createElement, Fragment, type MouseEvent, type TouchEvent, useContext, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, haptic, hitRuns, type Label, type Round, type Row } from "../../../src/core/index.ts";
+import { type Act, actionOf, haptic, hitRuns, type Label, type Round, type Row, toneVar } from "../../../src/core/index.ts";
 import { words } from "../../../src/gen/words.ts";
 import { svgIcon } from "../icon.ts";
 import { type Ctx, Cx } from "../act.ts";
@@ -108,10 +108,19 @@ export function row({ b, hooks }: V<Row>) {
   const last = rounds[rounds.length - 1];
   const open = last !== undefined && (last.state === "needs") !== flip;
   const sub = b.subtitle == null || open ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
+  const stv = toneVar(sub?.tone);
   const badge = b.badge ? [" ", tagged("b-row__badge", b.badge, cx)] : [];
   const changed = fieldWord(cx, "changed");
   const changedDot = b.changed ? h("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
-  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, ...(open ? [] : (b.meta ?? []).map((m) => (typeof m === "string" ? { text: m } : m)).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked(m.text, cx)))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
+  const barStyle = b.bar ? (() => {
+    const v = percent(b.bar);
+    const btv = v !== 0 ? toneVar(b.bar.tone) : undefined;
+    return { "--v": v, ...(btv ? { "--tk": btv } : undefined) };
+  })() : undefined;
+  const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${stv ? " toned" : ""}${sub.hits?.length ? " hit" : ""}`, stv ? { style: { "--tc": stv } } : null, ...marked(sub, cx)) : null, ...(open ? [] : (b.meta ?? []).map((m) => (typeof m === "string" ? { text: m } : m)).map((m, i) => {
+    const mtv = toneVar(m.tone);
+    return h("span", `rs b-row__meta ${m.tone ?? ""}${mtv ? " toned" : ""}`, { key: `m${i}`, style: mtv ? { "--tc": mtv } : undefined }, ticked(m.text, cx));
+  })), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: barStyle }, h("b", "", null)) : null);
   const parts = [rail(b), tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across && b.id ? unread(b, cx.locale.lang === "th") : "";
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined, "aria-description": told || undefined };

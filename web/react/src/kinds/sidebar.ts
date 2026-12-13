@@ -1,5 +1,5 @@
 import { createElement, type ReactNode, useContext, useLayoutEffect, useRef, useState } from "react";
-import { actionOf, haptic, linkable, type Nav, type NavBadge, type NavFooter, type NavItem, type NavLink, type SideGo, sideCount, sideIcon, sideSheet, sideTabs, word } from "../../../src/core/index.ts";
+import { actionOf, haptic, linkable, type Nav, type NavBadge, type NavFooter, type NavItem, type NavLink, type SideGo, sideCount, sideIcon, sideSheet, sideTabs, toneVar, word } from "../../../src/core/index.ts";
 import { behave } from "../../../src/sidebar.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
@@ -26,7 +26,8 @@ const kept = {
 const badge = (b: NavBadge | null | undefined) => {
   if (!b) return null;
   const [shown, said] = sideCount(b);
-  return h("span", b.tone === "bad" ? "tag bad" : "tag", null, h("span", "", { "aria-hidden": "true" }, shown), h("span", "b-sr", null, said));
+  const tv = toneVar(b.tone);
+  return h("span", b.tone ? `tag ${b.tone}` : "tag", tv ? { style: { "--tc": tv } } : null, h("span", "", { "aria-hidden": "true" }, shown), h("span", "b-sr", null, said));
 };
 
 const icon = (l: NavLink | NavItem | NavFooter) => {

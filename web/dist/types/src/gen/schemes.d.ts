@@ -4,6 +4,7 @@ export type Scheme = {
     label: string;
     "color-scheme": Mode;
     tokens: Record<Token, string>;
+    tones?: Record<string, string>;
 };
 export declare const defaultPair: Record<Mode, Scheme>;
 export declare const defaultStyle: Record<string, string>;

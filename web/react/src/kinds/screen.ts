@@ -1,5 +1,5 @@
 import { cloneElement, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { type Act, apple, type Block, columns, faceName, type Figure, haptic, initial, linkable, type Nav, navDrawer, pressed, type Screen, type ScreenSearch, sideColumn, typing } from "../../../src/core/index.ts";
+import { type Act, apple, type Block, columns, faceName, type Figure, haptic, initial, linkable, type Nav, navDrawer, pressed, type Screen, type ScreenSearch, sideColumn, toneVar, typing } from "../../../src/core/index.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, avatars, ticked, urlOf, type V } from "../draw.ts";
@@ -119,7 +119,8 @@ function words(b: Screen, cx: Ctx) {
   const mark = b.mark ? h("span", "sbm", null, b.mark) : null;
   const trail = (b.trail ?? []).flatMap((t) => [h("span", "sbc", null, t), h("span", "sbs", { "aria-hidden": "true" }, "/")]);
   const aside = b.aside ? h("span", "sba", null, b.aside) : null;
-  const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked(b.status.text, cx)) : null;
+  const stv = toneVar(b.status?.tone);
+  const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", stv ? { style: { "--tc": stv } } : null), ticked(b.status.text, cx)) : null;
   const stack = b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th") : null;
   return { mark, trail, stack, aside, status };
 }

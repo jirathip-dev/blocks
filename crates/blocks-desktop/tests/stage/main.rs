@@ -26,6 +26,7 @@ mod table;
 mod text;
 mod toast;
 mod tokens;
+mod tones;
 
 use blocks::behave::{start, view};
 use blocks::tree::{check, expect, Drawn as Way};
@@ -65,10 +66,8 @@ fn every_fixture_draws_the_tree_the_crate_expects_with_rects_and_author_ids() {
         every(&drawn.tree, &mut |n| {
             assert_eq!(n.rect.is_some(), n.drawn != Way::Hidden, "{name}: {n:?}");
             if let (Some(id), true) = (&n.id, n.drawn != Way::Hidden) {
-                assert!(
-                    authors.contains(&format!("block:{id}").as_str()),
-                    "{name}: no block:{id}"
-                );
+                let want_id = format!("block:{id}");
+                assert!(authors.contains(&want_id.as_str()), "{name}: no {want_id}");
                 assert!(drawn.blocks.contains(id) && drawn.hits.contains_key(id), "{name}: {id}");
             }
         });

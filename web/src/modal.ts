@@ -1,4 +1,5 @@
 import { bounds, clamp, floats, type Framed, gone, moves, opening, modal as rules, type ModalGrab, type Place, tabOf, TOOL, variant } from "./core/kind/modal.ts";
+import { toneVar } from "./core/text.ts";
 import type { Confirm, Modal } from "./gen/types.ts";
 import { btn, h } from "./render/dom.ts";
 import { steered } from "./gesture.ts";
@@ -203,6 +204,8 @@ function tabbed(s: Live): HTMLButtonElement | null {
   const t = tabOf(s.b);
   if (!t) return null;
   const x = Object.assign(document.createElement("button"), { type: "button", className: t.cls });
+  const tv = toneVar(t.tone);
+  if (tv) x.style.setProperty("--tc", tv);
   x.setAttribute("aria-haspopup", "dialog");
   x.append(Object.assign(document.createElement("span"), { textContent: t.label }));
   if (t.flag) x.append(Object.assign(document.createElement("span"), { className: "mdtab-f", textContent: t.flag }));

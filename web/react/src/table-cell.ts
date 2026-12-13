@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from "react";
-import type { Cell, CellBadge, Column, Table, TableRow } from "../../src/core/index.ts";
+import { type Cell, type CellBadge, type Column, type Table, type TableRow, toneVar } from "../../src/core/index.ts";
 import { atEnd, type CellEdit, cellText, chunks, fillStatus, fillTargets } from "../../src/core/kind/table.ts";
 import { commitFill, type Fill, wireFill } from "../../src/gesture.ts";
 import { pin } from "./columns.ts";
@@ -16,7 +16,9 @@ export const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every(
 export const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 
 function badgeNode(b: CellBadge): ReactNode {
-  return h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.hint ? { title: b.hint, "aria-description": b.hint } : null, b.text);
+  const tv = toneVar(b.tone);
+  const attrs: Attrs | null = b.hint || tv ? { title: b.hint || undefined, "aria-description": b.hint || undefined, style: tv ? { "--tc": tv } : undefined } : null;
+  return h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", attrs, b.text);
 }
 
 export function wrapCell(kids: ReactNode[], typed: boolean, badge: CellBadge | undefined, ing: boolean, bad: boolean, edit: ReactNode[]): ReactNode[] {

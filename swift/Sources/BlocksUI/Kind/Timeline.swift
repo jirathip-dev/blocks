@@ -345,6 +345,7 @@ internal struct TimelineBlock: View {
         case "info": return p.cyan
         case "accent": return p.purple
         case "mute": return p.edge
+        case let other?: return p.tones[other] ?? .clear
         default: return .clear
         }
     }

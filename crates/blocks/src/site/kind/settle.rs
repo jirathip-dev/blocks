@@ -13,8 +13,10 @@ fn glyph(tone: Option<&str>) -> &'static str {
 fn line(w: &mut W<'_>, s: &Value, tag: &str) {
     w.open(tag, "stl", &[]);
     let tone = get(s, "tone");
+    let style = tone.and_then(|t| crate::site::write::tone_style("--tc", t, None));
     let mut at = vec![("aria-hidden", "true")];
     at.extend(tone.map(|t| ("data-tone", t)));
+    at.extend(style.as_deref().map(|s| ("style", s)));
     w.open("i", "stm", &at);
     w.text(glyph(tone));
     w.close("i");
