@@ -1,11 +1,11 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
 import { type Cell, type Column, type Tap, type Table, type TableRow, type TableSort, word } from "../../../src/core/index.ts";
-import { along, atEnd, cellRole as role, chunks, drawn, type Facets, faceted, grid as rules, itemsOf, laid, type Layout, layoutOf, named, readLayout, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
+import { along, atEnd, cellRole as role, drawn, type Facets, faceted, fillScope, fillTargets, grid as rules, itemsOf, laid, type Layout, layoutOf, named, readLayout, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
 import { at, total, unit } from "../../../src/core/table.ts";
-import { type Driven, edited, gestured, type Held, held, ticked } from "../../../src/gesture.ts";
+import { applyFill, type Driven, edited, type Fill, gestured, type Held, held, ticked, tryFillKey } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
 import { bands, columnsPanel, facetPanel } from "../columns.ts";
-import { cell, isEdit, isIds, pk, type Pos, shown } from "../table-cell.ts";
+import { cell, fillBar, fillButton, fillHandle, isEdit, isIds, pk, type Pos, shown, slide } from "../table-cell.ts";
 import { stick } from "../../../src/pin.ts";
 import { options } from "../menu.ts";
 import { btn, type V } from "../draw.ts";
@@ -27,6 +27,7 @@ type St = {
   cur: Pos | null;
   focus: boolean;
   typed: (Pos & { value: Cell }) | null;
+  fill: Fill | null;
   no: string;
   sheet: string;
   open: (Pos & { typed: string | null }) | null;
@@ -154,24 +155,16 @@ function head(v: View, d: Shown): ReactNode {
     const label = [h("span", "", null, x.label), u ? h("span", "tbu", null, u) : null, h("i", "", null, on === "asc" ? "↑" : on === "desc" ? "↓" : "")];
     const cycle = () => (v.st.sort = on === "desc" ? null : { by: x.id, dir: on === "asc" ? "desc" : "asc" });
     const kids = x.sort === false ? label : [h("button", "tsh", { type: "button", ...go(v, cycle) }, ...label)];
-    return cell("th", x, "meta", kids, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : undefined });
+    const fs = v.b.edit ? fillScope(v.b, x) : null;
+    return cell("th", x, "meta", kids, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : undefined, "data-fill": fs ?? undefined });
   });
   return h("thead", "", null, bands(v.b, d.cols, d.handles, d.pick), h("tr", "", null, d.handles ? h("th", "tbg", null) : null, d.pick ? h("th", "tbc", null, every(v, d)) : null, ...ths));
 }
 
-function slide(v: View, order: string[] | null, g: string) {
-  const trs = Array.from(v.box.current?.querySelectorAll<HTMLElement>("tbody>tr") ?? []);
-  const [, all] = chunks(order ?? [], (i) => v.b.rows.some((r) => r.id === i && r.group));
-  const lifted = order ? (all.find((c) => c[0] === g) ?? [g]) : [];
-  let y = trs[0]?.offsetTop ?? 0;
-  for (const e of trs) {
-    e.style.transform = "";
-    e.classList.toggle("lift", lifted.includes(e.dataset["id"] ?? ""));
-  }
-  for (const e of (order ?? []).flatMap((id) => trs.find((t) => t.dataset["id"] === id) ?? [])) {
-    e.style.transform = `translateY(${y - e.offsetTop}px)`;
-    y += e.offsetHeight;
-  }
+function sendFill(v: View, col: string, value: Cell, ids: string[]) {
+  v.st.no = "";
+  applyFill(v.b, v.c, col, value, ids, (p, at) => (at === "refused" && (v.st.no = pk(p)), v.draw()), (p) => cellAt(v, p));
+  v.draw();
 }
 
 function grip(v: View, r: TableRow): ReactNode {
@@ -182,7 +175,7 @@ function grip(v: View, r: TableRow): ReactNode {
     if (!hd || !td || v.wired.has(hd)) return;
     v.wired.add(hd);
     const reach = (_: number, dy: number) => Math.round(dy / (td.offsetHeight || 1));
-    gestured(hd, v.c, { block: v.b, gesture: g, rules, grab: r.id, item: r.id, reach, show: (o) => slide(v, isIds(o) ? o : null, r.id) });
+    gestured(hd, v.c, { block: v.b, gesture: g, rules, grab: r.id, item: r.id, reach, show: (o) => slide(v.b, v.box.current, isIds(o) ? o : null, r.id) });
   };
   return h("td", "tbg", null, h("button", "b-hd", { type: "button", "aria-label": `Move ${named(v.b, r)}`, "data-act": g.action, ref: wire }, "≡"));
 }
@@ -258,11 +251,11 @@ function content(v: View, r: TableRow, x: Column, typed: boolean): ReactNode[] {
 }
 
 function marks(v: View, r: TableRow, x: Column, wait: boolean, out: boolean, ing: boolean): string {
-  const p = pk({ row: r.id, col: x.id });
-  return [out ? "sent" : "", wait ? "wait" : "", v.st.no === p ? "no" : "", ing ? "ing" : "", ing && v.st.bad.has(`c\n${p}`) ? "bad" : "", r.estimated?.includes(x.id) ? "est" : ""].filter(Boolean).join(" ");
+  const p = pk({ row: r.id, col: x.id }), f = v.st.fill;
+  return [out ? "sent" : "", wait ? "wait" : "", v.st.no === p ? "no" : "", ing ? "ing" : "", ing && v.st.bad.has(`c\n${p}`) ? "bad" : "", r.estimated?.includes(x.id) ? "est" : "", f?.row === r.id && f.col === x.id ? "fill-src" : "", f?.col === x.id && f.rows.includes(r.id) ? "fill" : ""].filter(Boolean).join(" ");
 }
 
-function aria(v: View, d: Shown, r: TableRow, x: Column, typed: boolean, out: boolean) {
+function aria(v: View, d: Shown, r: TableRow, x: Column, typed: boolean, out: boolean, fs: string | null) {
   const { b } = v;
   const c = at(r, x.id),
     t = shown(x, c),
@@ -272,6 +265,7 @@ function aria(v: View, d: Shown, r: TableRow, x: Column, typed: boolean, out: bo
     title: x.width && c !== undefined ? t : undefined,
     ...(d.ed ? { "data-c": x.id, tabIndex: d.tab === pk(p) ? 0 : -1, "aria-label": [x.label, named(b, r), ...(t ? [t] : [])].join(", ") } : {}),
     "data-act": typed && b.edit ? b.edit.action : undefined,
+    ...(fs ? { "data-fill": fs, "aria-keyshortcuts": "Control+D Meta+D Alt+ArrowDown" } : {}),
     ...(k === "fx" ? { "aria-readonly": "true", "aria-description": "worked out" } : {}),
     "aria-busy": out ? "true" : undefined,
   };
@@ -279,16 +273,13 @@ function aria(v: View, d: Shown, r: TableRow, x: Column, typed: boolean, out: bo
 
 function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean, lead: ReactNode[] = [], tail: ReactNode[] = []): ReactNode {
   const { b, st } = v;
-  const c = at(r, x.id),
-    k = role(b, x),
-    p = { row: r.id, col: x.id };
-  const typed = k === "ed" && !r.fixed;
-  const kids = content(v, r, x, typed);
-  const out = sent(v, r.id, x.id) !== undefined;
-  const ing = st.open !== null && pk(st.open) === pk(p);
-  const more = marks(v, r, x, k === "app" && wait, out, ing);
-  const attrs = { className: more || undefined, ...aria(v, d, r, x, typed, out) };
-  return cell("td", x, d.role[i] ?? "meta", [...lead, ...(typed && x.kind !== "check" ? [h("span", "tbf", null, ...kids)] : kids), ...tail, ...(ing ? input(v, r, x, false) : []), picker(v, r, x, false)], c === undefined && !typed, attrs);
+  const c = at(r, x.id), k = role(b, x), p = { row: r.id, col: x.id };
+  const typed = k === "ed" && !r.fixed, kids = content(v, r, x, typed);
+  const out = sent(v, r.id, x.id) !== undefined, ing = st.open !== null && pk(st.open) === pk(p);
+  const fs = d.ed && !r.group && typed ? fillScope(b, x) : null;
+  const fh = fs && fillTargets(b, d.rows, r.id, x.id).length ? fillHandle({ box: () => v.box.current, rows: () => shows(v).rows, b: () => v.b, row: r.id, col: x.id, show: (f) => ((st.fill = f), v.draw()), send: (val, ids) => sendFill(v, x.id, val, ids) }) : null;
+  const attrs = { className: marks(v, r, x, k === "app" && wait, out, ing) || undefined, ...aria(v, d, r, x, typed, out, fs) };
+  return cell("td", x, d.role[i] ?? "meta", [...lead, ...(typed && x.kind !== "check" ? [h("span", "tbf", null, ...kids)] : kids), ...tail, fh, ...(ing ? input(v, r, x, false) : []), picker(v, r, x, false)], c === undefined && !typed, attrs);
 }
 
 function item(v: View, d: Shown, r: TableRow): ReactNode {
@@ -332,8 +323,9 @@ function live(v: View, r: TableRow): TableRow {
     const s = sent(v, r.id, x.id);
     if (s !== undefined) cells[x.id] = s;
   }
-  const t = v.st.typed;
+  const t = v.st.typed, f = v.st.fill;
   if (t?.row === r.id) cells[t.col] = t.value;
+  if (f && f.rows.includes(r.id)) cells[f.col] = f.value;
   return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
 }
 
@@ -367,16 +359,15 @@ function open(v: View, p: Pos, typed: string | null = null) {
 function keys(v: View): Attrs {
   const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
   const onKeyDown = (e: KeyboardEvent) => {
-    const td = e.target instanceof HTMLElement && e.target.matches("td[data-c]") ? e.target : null;
-    const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"]) return;
-    const p = { row, col: td.dataset["c"] };
-    const m = moves[e.key];
-    const d = shows(v),
-      ids = along(d.rows, p.col),
-      cols = d.cols.map((i) => i.id);
-    if (m) (v.st.cur = { row: fit(ids, row, m[0]), col: fit(cols, p.col, m[1]) }), (v.st.focus = true);
-    else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check"))) open(v, p);
+    const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
+    const row = td?.parentElement?.dataset["id"], col = td?.dataset["c"];
+    if (!td || !row || !col) return;
+    const p = { row, col }, d = shows(v);
+    if (tryFillKey(e, v.b, d.rows, p, (val, ids) => ((v.st.open = null), (v.st.cur = p), (v.st.focus = true), sendFill(v, col, val, ids)))) return;
+    if (e.target !== td) return;
+    const m = moves[e.key], ids = along(d.rows, col), cols = d.cols.map((i) => i.id);
+    if (m) (v.st.cur = { row: fit(ids, row, m[0]), col: fit(cols, col, m[1]) }), (v.st.focus = true);
+    else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === col && x.kind === "check"))) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, e.key);
     else return;
     e.preventDefault();
@@ -385,7 +376,7 @@ function keys(v: View): Attrs {
   const onClick = (e: MouseEvent) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu"))) return;
+    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh"))) return;
     v.st.cur = { row, col: td.dataset["c"] };
     open(v, v.st.cur);
     v.draw();
@@ -411,17 +402,15 @@ function sheet(v: View, d: Shown): ReactNode {
   const tap = r.tap;
   const top = h("div", "b-sheet__head", null, h("b", "b-sheet__title", null, named(b, r), where), tap ? btn("open", "", undefined, undefined, { onClick: () => v.tap(tap) }) : null, btn("done", "", undefined, undefined, go(v, () => (st.sheet = ""))));
   const fields = b.columns.map((x) => {
-    const k = role(b, x),
-      u = unit(x);
-    const typed = k === "ed" && !r.fixed;
-    const out = sent(v, r.id, x.id) !== undefined;
+    const k = role(b, x), u = unit(x), typed = k === "ed" && !r.fixed, out = sent(v, r.id, x.id) !== undefined;
     const tickable = typed && x.kind === "check";
     const ing = typed && !tickable && x.kind !== "pick" && !out && rules.word(b, { row: r.id, column: x.id }) !== null;
     const bad = ing && st.bad.has(`f\n${pk({ row: r.id, col: x.id })}`);
     const flips = tickable ? { onClick: () => flip(v, { row: r.id, col: x.id }) } : null;
     const into = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), flips, ...field(v, r, x, typed, ing));
+    const fd = typed && fillScope(b, x) ? fillButton(b, d.rows, r, x, () => shows(v).rows.find((i) => i.id === r.id), (val, ids) => sendFill(v, x.id, val, ids)) : null;
     const cls = [out ? "sent" : "", k === "app" && waits(v, r) ? "wait" : ""].filter(Boolean).join(" ");
-    return h("label", `fd shf ${atEnd(x) ? "end" : "start"}`, { className: cls || undefined }, h("span", "fk", null, x.label, u ? h("span", "tbu", null, u) : null), into);
+    return h("label", `fd shf ${atEnd(x) ? "end" : "start"}`, { className: cls || undefined }, h("span", "fk", null, x.label, u ? h("span", "tbu", null, u) : null), into, fd);
   });
   return h("div", "tbsh", { key: `sheet${st.gen}` }, h("div", "b-sheet__card", { role: "dialog", "aria-label": `Edit ${named(b, r)}` }, top, ...fields));
 }
@@ -438,27 +427,8 @@ function state(b: Table, st: St): St {
 }
 
 const init = (b: Table, l: Layout): St => ({
-  b: null,
-  gen: 0,
-  sort: b.sort ?? null,
-  q: "",
-  hidden: new Set(l.hidden),
-  order: l.order,
-  facets: new Map(),
-  sel: new Set(),
-  menu: "",
-  seen: new Map(),
-  changed: new Set(),
-  fresh: new Set(),
-  cur: null,
-  focus: false,
-  typed: null,
-  no: "",
-  sheet: "",
-  open: null,
-  pick: "",
-  bad: new Set(),
-  fields: new Map(),
+  b: null, gen: 0, sort: b.sort ?? null, q: "", hidden: new Set(l.hidden), order: l.order, facets: new Map(), sel: new Set(), menu: "",
+  seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, focus: false, typed: null, fill: null, no: "", sheet: "", open: null, pick: "", bad: new Set(), fields: new Map(),
 });
 
 /// A table as the HTML renderer draws one; its reorder and cell edit run on the same gesture driver, wired from refs.
@@ -492,5 +462,5 @@ export function table({ b, hooks }: V<Table>) {
   const d = shows(v);
   const t = h("table", "", d.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head(v, d), body(v, d), foot(v, d));
   const cls = ["tbl as-surface", d.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
-  return h("div", cls, { ...hooks, ref: box, "data-phone": b.phone === "grid" ? "grid" : undefined }, ...bar(v, d), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d));
+  return h("div", cls, { ...hooks, ref: box, "data-phone": b.phone === "grid" ? "grid" : undefined }, ...bar(v, d), h("div", "tbw", { key: `w${st.gen}` }, t), fillBar(b, st.fill), sheet(v, d));
 }

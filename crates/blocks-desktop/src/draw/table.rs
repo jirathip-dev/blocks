@@ -1,9 +1,9 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::{
-    Align as Edge, Cell, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange, GridGrab, GridReach, SortDir, Table, TablePart,
-    TablePhone, TableRow, TableSort, Tap, Tone, Total,
+    Align as Edge, Cell, CellEdit, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange, GridGrab, GridReach, SortDir,
+    Table, TablePart, TablePhone, TableRow, TableSort, Tap, Tone, Total,
 };
 use egui::emath::Numeric;
 use egui::{ScrollArea, pos2, vec2, Align, Button, Checkbox, Grid, Key, Layout, Rect, RichText, Sense, Shape, Stroke, TextStyle, Ui, UiBuilder, WidgetInfo};
@@ -27,6 +27,10 @@ struct St {
     sel: BTreeSet<String>,
     menu: String,
     typing: Option<Typing>,
+    active: Option<(String, String)>,
+    fill: Option<FillDrag>,
+    fill_cancelled: bool,
+    ys: BTreeMap<String, (f32, f32)>,
 }
 
 #[derive(Clone)]
@@ -35,6 +39,15 @@ struct Typing {
     column: String,
     text: String,
     fresh: bool,
+}
+
+#[derive(Clone)]
+struct FillDrag {
+    row: String,
+    column: String,
+    value: Cell,
+    targets: Vec<String>,
+    count: usize,
 }
 
 struct Shown<'a> {
@@ -59,10 +72,16 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
         };
     }
     let d = shows(b, &mut st);
+    if ui.input(|i| i.key_pressed(Key::Escape)) && st.fill.is_some() {
+        st.fill = None;
+        st.fill_cancelled = true;
+    }
+    key_fill(b, &d, &mut st, ui, cx);
     bar(b, &d, &mut st, ui, cx);
     if !st.menu.is_empty() && st.sel.is_empty() && d.n > 0 {
         menu(b, &mut st, ui, cx);
     }
+    st.ys.clear();
     let pins: [f32; 2] = ui.data_mut(|m| m.get_temp(id.with("pins"))).unwrap_or_default();
     let pinned = pins[0] + pins[1] < ui.available_width() / 2.0;
     let first = d.cols.first().filter(|_| b.phone == Some(TablePhone::Grid) && d.cols.len() > 1);
@@ -90,6 +109,7 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
         }
         ui.data_mut(|m| m.insert_temp(id.with("pins"), w));
     });
+    finish_fill(b, &mut st, ui, cx);
     ui.data_mut(|m| m.insert_temp(kept, st.layout.clone()));
     if d.items.is_empty() {
         empty(b, &mut st, ui, cx);
@@ -156,7 +176,21 @@ fn shows<'a>(b: &'a Table, st: &mut St) -> Shown<'a> {
             }
         })
         .collect();
-    let rows: Vec<TableRow> = all.into_iter().zip(keep).filter_map(|(r, k)| k.then_some(r)).collect();
+    let preview = st.fill.as_ref().filter(|f| f.count > 0);
+    let rows: Vec<TableRow> = all
+        .into_iter()
+        .zip(keep)
+        .filter_map(|(mut r, k)| {
+            if !k {
+                return None;
+            }
+            if let Some(f) = preview.filter(|f| f.targets.iter().take(f.count).any(|id| id == &r.id)) {
+                r.cells.insert(f.column.clone(), f.value.clone());
+                r = b.worked(&r);
+            }
+            Some(r)
+        })
+        .collect();
     let items: Vec<TableRow> = rows.iter().filter(|r| !r.is_group()).cloned().collect();
     st.sel.retain(|s| items.iter().any(|r| &r.id == s));
     Shown {
@@ -463,7 +497,7 @@ fn group(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, i: usize, r: &Tab
                 bidi::label(ui, RichText::new(format!("{name}  {n}")).strong().color(look.fg(ui)));
             });
         } else if r.cells.contains_key(&c.id) {
-            field(b, r, c, None, st, ui, cx);
+            field(b, d, r, c, None, st, ui, cx);
         } else {
             let sub = c.total.as_ref().filter(|t| **t != Total::Count).and_then(|_| Table::subtotal(c, &d.rows, i));
             let text = sub.map(|(_, v)| v).unwrap_or_default();
@@ -488,6 +522,7 @@ fn fold(b: &Table, r: &TableRow, open: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn item(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, r: &TableRow, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let top = ui.cursor().top();
     if d.handles && on {
         grip(b, r, ui, cx);
     }
@@ -506,19 +541,31 @@ fn item(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, r: &TableRow, st: 
         cx.rec.action(a);
     }
     for c in cols {
-        field(b, r, c, tap, st, ui, cx);
+        field(b, d, r, c, tap, st, ui, cx);
     }
+    st.ys.insert(r.id.clone(), (top, ui.min_rect().bottom()));
 }
 
-fn field(b: &Table, r: &TableRow, c: &Column, tap: Option<&Tap>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn field(b: &Table, d: &Shown<'_>, r: &TableRow, c: &Column, tap: Option<&Tap>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
     let grab = GridGrab::Cell { row: r.id.clone(), column: c.id.clone() };
     let edits = b.edit.is_some() && b.word(&grab).is_some();
-    match c.kind {
-        ColumnKind::Check if edits => ticked(b, r, c, &grab, ui, cx),
-        ColumnKind::Pick if edits => picked(b, r, c, &grab, ui, cx),
-        _ if edits => typed(b, r, c, &grab, st, ui, cx),
-        _ => tapped(ui, cx, tap, |ui, cx| aligned(ui, c, |ui| cell(b, c, r, ui, cx))),
+    let targets = if edits && !r.is_group() { b.fill_targets(&d.rows, &r.id, &c.id) } else { vec![] };
+    let slot = ui.painter().add(Shape::Noop);
+    let res = ui
+        .scope(|ui| match c.kind {
+            ColumnKind::Check if edits => ticked(b, r, c, &grab, ui, cx),
+            ColumnKind::Pick if edits => picked(b, r, c, &grab, ui, cx),
+            _ if edits => typed(b, r, c, &grab, st, ui, cx),
+            _ => tapped(ui, cx, tap, |ui, cx| aligned(ui, c, |ui| cell(b, c, r, ui, cx))),
+        })
+        .response;
+    if !targets.is_empty() {
+        fill_grip(b, r, c, &targets, &res, st, ui, cx);
     }
+    if edits && !r.is_group() && (res.hovered() || res.has_focus()) {
+        st.active = Some((r.id.clone(), c.id.clone()));
+    }
+    paint_fill(slot, res.rect, r, c, st, ui, cx.look);
 }
 
 fn guessed(r: &TableRow, c: &Column, text: RichText, ui: &Ui, look: &Look) -> RichText {
@@ -642,6 +689,7 @@ fn typed(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, st: &mut St, ui: 
                 Some(Cell::Text(s)) => s.clone(),
                 _ => String::new(),
             };
+            st.active = Some((r.id.clone(), c.id.clone()));
             st.typing = Some(Typing { row: r.id.clone(), column: c.id.clone(), text: was, fresh: true });
         }
         return;
@@ -666,6 +714,147 @@ fn typed(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, st: &mut St, ui: 
         }
         Some(_) => st.typing = None,
         None => {}
+    }
+}
+
+fn fill_key(ui: &Ui) -> bool {
+    ui.input(|i| {
+        i.events.iter().any(|e| match e {
+            egui::Event::Key { key: Key::D, pressed: true, modifiers, .. } => {
+                modifiers.ctrl || modifiers.command || i.modifiers.ctrl || i.modifiers.command
+            }
+            egui::Event::Key { key: Key::ArrowDown, pressed: true, modifiers, .. } => modifiers.alt || i.modifiers.alt,
+            _ => false,
+        })
+    })
+}
+
+fn fill_value(b: &Table, r: &TableRow, c: &Column, st: &St) -> Option<Cell> {
+    if let Some(t) = st.typing.as_ref().filter(|t| t.row == r.id && t.column == c.id) {
+        if let Some(v) = c.parse(&t.text) {
+            return Some(v);
+        }
+    }
+    r.cells.get(&c.id).cloned().or_else(|| b.rows.iter().find(|x| x.id == r.id).and_then(|x| x.cells.get(&c.id).cloned()))
+}
+
+fn send_fill(b: &Table, column: &str, value: &Cell, targets: &[String], count: usize, cx: &mut Cx<'_>) {
+    let Some(edit) = &b.edit else { return };
+    for id in targets.iter().take(count) {
+        let change = GridChange::Cell(Box::new(CellEdit {
+            row: id.clone(),
+            column: column.to_owned(),
+            value: value.clone(),
+        }));
+        let v = serde_json::to_value(&change).unwrap_or_default();
+        act::send(cx, &edit.action, Fields::from_iter([(edit.name.clone(), v)]));
+    }
+}
+
+fn key_fill(b: &Table, d: &Shown<'_>, st: &mut St, ui: &Ui, cx: &mut Cx<'_>) {
+    if !cx.on || b.edit.is_none() || !fill_key(ui) {
+        return;
+    }
+    let at = st
+        .typing
+        .as_ref()
+        .map(|t| (t.row.clone(), t.column.clone()))
+        .or_else(|| st.active.clone());
+    let Some((row, col)) = at else { return };
+    let targets = b.fill_targets(&d.rows, &row, &col);
+    if targets.is_empty() {
+        return;
+    }
+    let (Some(c), Some(r)) = (b.columns.iter().find(|c| c.id == col), d.rows.iter().find(|r| r.id == row)) else {
+        return;
+    };
+    let Some(val) = fill_value(b, r, c, st) else { return };
+    let mut ids = targets;
+    if r.cells.get(&col) != Some(&val) {
+        ids.insert(0, row);
+    }
+    send_fill(b, &col, &val, &ids, ids.len(), cx);
+    st.typing = None;
+}
+
+fn fill_grip(b: &Table, r: &TableRow, c: &Column, targets: &[String], cell: &egui::Response, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
+    let rect = Rect::from_min_size(pos2(cell.rect.right() - 4.0, cell.rect.bottom() - 8.0), vec2(8.0, 8.0));
+    let grip = ui.interact(rect, ui.scope_id().with(("fill", &r.id, &c.id)), Sense::drag());
+    let said = format!("Fill down {}, {}", c.label, b.name(r));
+    ui.ctx().accesskit_node_builder(grip.id, |n| n.set_label(said.as_str()));
+    let mine = |p: &(String, String)| p.0 == r.id && p.1 == c.id;
+    let lit = cell.hovered()
+        || grip.hovered()
+        || grip.dragged()
+        || st.typing.as_ref().is_some_and(|t| t.row == r.id && t.column == c.id)
+        || st.active.as_ref().is_some_and(mine)
+        || st.fill.as_ref().is_some_and(|f| f.row == r.id && f.column == c.id);
+    if lit {
+        ui.painter().rect(rect, 0.0, cx.look.link(ui), Stroke::new(1.0, cx.look.card(ui)), egui::StrokeKind::Inside);
+    }
+    if cx.on && !st.fill_cancelled && (grip.drag_started() || grip.dragged()) && st.fill.is_none() {
+        if let Some(val) = fill_value(b, r, c, st) {
+            st.typing = None;
+            st.fill = Some(FillDrag {
+                row: r.id.clone(),
+                column: c.id.clone(),
+                value: val,
+                targets: targets.to_vec(),
+                count: 0,
+            });
+        }
+    }
+}
+
+fn paint_fill(slot: egui::layers::ShapeIdx, rect: Rect, r: &TableRow, c: &Column, st: &St, ui: &Ui, look: &Look) {
+    let Some(f) = &st.fill else { return };
+    if f.column != c.id {
+        return;
+    }
+    if f.row == r.id {
+        let edge = Shape::rect_stroke(rect, 0.0, Stroke::new(1.0, look.link(ui)), egui::StrokeKind::Inside);
+        ui.painter().set(slot, edge);
+    } else if f.targets.iter().take(f.count).any(|id| id == &r.id) {
+        let fill = Shape::rect_filled(rect, 0.0, look.accent_tint(ui));
+        let edge = Shape::rect_stroke(rect, 0.0, Stroke::new(1.0, look.link(ui)), egui::StrokeKind::Inside);
+        ui.painter().set(slot, Shape::Vec(vec![fill, edge]));
+    }
+}
+
+fn finish_fill(b: &Table, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let down = ui.input(|i| i.pointer.primary_down());
+    if !down {
+        st.fill_cancelled = false;
+    }
+    if st.fill.is_none() {
+        return;
+    }
+    if ui.input(|i| i.key_pressed(Key::Escape)) {
+        st.fill = None;
+        st.fill_cancelled = down;
+        return;
+    }
+    let pos = ui.input(|i| i.pointer.interact_pos());
+    if down {
+        if let (Some(f), Some(p)) = (st.fill.as_mut(), pos) {
+            f.count = f.targets.iter().enumerate().fold(0, |k, (i, id)| {
+                if st.ys.get(id).is_some_and(|(top, _)| p.y >= *top) {
+                    i + 1
+                } else {
+                    k
+                }
+            });
+        }
+        if let Some(f) = st.fill.as_ref().filter(|f| f.count > 0) {
+            if let Some(c) = b.columns.iter().find(|c| c.id == f.column) {
+                let text = Table::fill_status(c, &f.value, f.count, false);
+                bidi::label(ui, RichText::new(text).small().color(cx.look.mute(ui)));
+            }
+        }
+        return;
+    }
+    if let Some(f) = st.fill.take().filter(|f| f.count > 0) {
+        send_fill(b, &f.column, &f.value, &f.targets, f.count, cx);
     }
 }
 

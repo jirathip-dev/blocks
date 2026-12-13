@@ -14,6 +14,9 @@ export declare function shown(c: Column, v: Cell | undefined, thai?: boolean): s
 export declare function dated(v: string, be: boolean, thai: boolean): string;
 export declare function parse(c: Column, text: string): Cell | null;
 export declare const editable: (b: Table, c: Column) => boolean;
+export declare const fillScope: (b: Table, c: Column) => "group" | "all" | null;
+export declare function fillTargets(b: Table, rows: TableRow[], rowId: string, colId: string): string[];
+export declare const fillStatus: (c: Column, v: Cell, count: number, thai?: boolean) => string;
 export declare const named: (b: Table, r: TableRow) => string;
 export declare function worked(b: Table, r: TableRow): TableRow;
 export declare const tone: (r: TableRow) => string;

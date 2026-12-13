@@ -1,0 +1,1773 @@
+{
+  "columns": [
+    {
+      "edit": true,
+      "fill": false,
+      "id": "worker",
+      "kind": "text",
+      "label": "Worker",
+      "phone": "title",
+      "width": 18
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "id": "rate",
+      "kind": "number",
+      "label": "Daily rate",
+      "unit": "฿"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "fill": "group",
+      "id": "allowance",
+      "kind": "number",
+      "label": "Allowance",
+      "unit": "฿"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "fill": "all",
+      "id": "fuel",
+      "kind": "number",
+      "label": "Fuel",
+      "unit": "฿"
+    }
+  ],
+  "edit": {
+    "action": "set-rate",
+    "name": "cell"
+  },
+  "id": "rates",
+  "rows": [
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-0"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-1"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-2"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-3"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-4"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-5"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-6"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-7"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-8"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-9"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-10"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-11"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-12"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-13"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-14"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-15"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-16"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-17"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-18"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-19"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-20"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-21"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-22"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-23"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-24"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-25"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-26"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-27"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-28"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-29"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-30"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-31"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-32"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-33"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-34"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-35"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-36"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-37"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-38"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-39"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-40"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-41"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-42"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-43"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-44"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-45"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-46"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-47"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-48"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-49"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-50"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-51"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-52"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-53"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-54"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-55"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-56"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-57"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-58"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-59"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-60"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-61"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-62"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-63"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-64"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-65"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-66"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-67"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-68"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-69"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-70"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-71"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-72"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-73"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-74"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-75"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-76"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-77"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-78"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-79"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-80"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-81"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-82"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-83"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-84"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-85"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-86"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-87"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-88"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-89"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-90"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-91"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-92"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-93"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-94"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-95"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-96"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-97"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-98"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-99"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-100"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-101"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-102"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-103"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-104"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-105"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-106"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-107"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-108"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-109"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-110"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-111"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-112"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-113"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-114"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-115"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-116"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-117"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-118"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-119"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-120"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-121"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-122"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-123"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-124"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-125"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-126"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-127"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-128"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-129"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-130"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-131"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-132"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-133"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-134"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-135"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-136"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-137"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-138"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-139"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-140"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-141"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-142"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-143"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-144"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-145"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-146"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-147"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-148"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-149"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-150"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-151"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-152"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-153"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-154"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-155"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-156"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-157"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-158"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-159"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-160"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-161"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-162"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-163"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-164"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-165"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-166"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-167"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-168"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-169"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-170"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-171"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-172"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-173"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-174"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-175"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-176"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-177"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-178"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-179"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-180"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-181"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-182"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-183"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-184"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-185"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-186"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-187"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-188"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-189"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-190"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-191"
+    },
+    {
+      "cells": {
+        "worker": "Contractors"
+      },
+      "group": true,
+      "id": "g-con-192"
+    },
+    {
+      "cells": {
+        "allowance": 200,
+        "fuel": 180,
+        "rate": 1000,
+        "worker": "Somchai P."
+      },
+      "id": "w1-193"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 150,
+        "rate": 850,
+        "worker": "Nattaya K."
+      },
+      "id": "w2-194"
+    },
+    {
+      "cells": {
+        "allowance": 150,
+        "fuel": 100,
+        "rate": 850,
+        "worker": "Arthit W."
+      },
+      "id": "w3-195"
+    },
+    {
+      "cells": {
+        "worker": "Employees"
+      },
+      "group": true,
+      "id": "g-emp-196"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Wanida T."
+      },
+      "id": "w4-197"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Kittipong S."
+      },
+      "id": "w5-198"
+    },
+    {
+      "cells": {
+        "allowance": 100,
+        "fuel": 100,
+        "rate": 650,
+        "worker": "Pranee L."
+      },
+      "fixed": true,
+      "id": "w6-199"
+    }
+  ],
+  "title": "Workers & rates",
+  "type": "table"
+}

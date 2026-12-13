@@ -3,14 +3,14 @@ import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { at, total, unit } from "../../core/table.ts";
 import { word } from "../../core/text.ts";
-import { along, atEnd as end, cellRole as role, chunks, drawn, type Facets, faceted, grid as rules, itemsOf, laid, type Layout, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
+import { along, atEnd as end, cellRole as role, drawn, type Facets, faceted, fillScope, grid as rules, itemsOf, laid, type Layout, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
 import { bands, columnsPanel, facetPanel, keep, kept } from "../columns.ts";
 import { stick } from "../../pin.ts";
-import { edited, gestured, held, ticked } from "../../gesture.ts";
+import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
-import { cell, isEdit, isIds, pk, type Pos, press, shown, spark } from "../table-cell.ts";
-type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; no: string; sheet: string };
+import { attachFill, cell, fillBar, fillButton, isEdit, isIds, pk, type Pos, press, shown, slide, spark, sync } from "../table-cell.ts";
+type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string };
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const states = new Map<string, St>();
 type View = { b: Table; c: Ctx; st: St; q: HTMLInputElement; box: HTMLElement; draw: () => void };
@@ -137,36 +137,22 @@ function head(v: View, d: Shown): HTMLElement {
     const th = cell("th", x, "meta", x.sort === false ? label : [go(v, Object.assign(h("button", "tsh", ...label), { type: "button" }), cycle)], false);
     th.scope = "col";
     if (on) th.setAttribute("aria-sort", on === "asc" ? "ascending" : "descending");
+    const fs = v.b.edit ? fillScope(v.b, x) : null;
+    if (fs) th.dataset["fill"] = fs;
     out.append(th);
   }
   return h("thead", "", ...bands(v.b, d.cols, [...(d.handles ? ["tbg"] : []), ...(d.pick ? ["tbc"] : [])]), out);
 }
 
-function slide(v: View, order: string[] | null, g: string) {
-  const trs = Array.from(v.box.querySelectorAll<HTMLElement>("tbody>tr"));
-  const [, all] = chunks(order ?? [], (i) => v.b.rows.some((r) => r.id === i && r.group));
-  const lifted = order ? (all.find((c) => c[0] === g) ?? [g]) : [];
-  let y = trs[0]?.offsetTop ?? 0;
-  for (const e of trs) {
-    e.style.transform = "";
-    e.classList.toggle("lift", lifted.includes(e.dataset["id"] ?? ""));
-  }
-  for (const e of (order ?? []).flatMap((id) => trs.find((t) => t.dataset["id"] === id) ?? [])) {
-    e.style.transform = `translateY(${y - e.offsetTop}px)`;
-    y += e.offsetHeight;
-  }
-}
-
 function grip(v: View, r: TableRow): HTMLElement {
-  const td = el("td", "tbg");
-  const g = v.b.reorder;
+  const td = el("td", "tbg"), g = v.b.reorder;
   if (!g || !rules.word(v.b, r.id)) return td;
   const hd = Object.assign(el("button", "b-hd"), { type: "button", textContent: "≡" });
   hd.setAttribute("aria-label", `Move ${named(v.b, r)}`);
   hd.dataset["act"] = g.action;
   td.append(hd);
   const reach = (_: number, dy: number) => Math.round(dy / (td.offsetHeight || 1));
-  gestured(hd, v.c, { block: v.b, gesture: g, rules, grab: r.id, item: r.id, reach, show: (o) => slide(v, isIds(o) ? o : null, r.id) });
+  gestured(hd, v.c, { block: v.b, gesture: g, rules, grab: r.id, item: r.id, reach, show: (o) => slide(v.b, v.box, isIds(o) ? o : null, r.id) });
   return td;
 }
 
@@ -212,30 +198,35 @@ function kids(v: View, r: TableRow, x: Column, typed: boolean): (Element | strin
   return [h("span", `tbb ${x.tone ?? ""}`, fill), t];
 }
 
+function sendFill(v: View, col: string, value: Cell, ids: string[]) {
+  v.st.no = "";
+  applyFill(v.b, v.c, col, value, ids, (p, at) => (at === "refused" && (v.st.no = pk(p)), refresh(v)), (p) => cellAt(v, p));
+  refresh(v);
+}
+
 function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean): HTMLElement {
   const { b, st } = v;
   const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
   const typed = k === "ed" && !r.fixed, kid = kids(v, r, x, typed);
   const td = cell("td", x, d.role[i] ?? "meta", typed && x.kind !== "check" ? [h("span", "tbf", ...kid)] : kid, c === undefined && !typed);
   if (x.width && c !== undefined) td.title = t;
-  if (d.ed) {
-    td.dataset["c"] = x.id;
-    td.tabIndex = st.cur && pk(st.cur) === pk(p) ? 0 : -1;
-    td.setAttribute("aria-label", [x.label, named(b, r), ...(t ? [t] : [])].join(", "));
-  }
+  if (d.ed) (td.dataset["c"] = x.id), (td.tabIndex = st.cur && pk(st.cur) === pk(p) ? 0 : -1), td.setAttribute("aria-label", [x.label, named(b, r), ...(t ? [t] : [])].join(", "));
   if (typed && b.edit) td.dataset["act"] = b.edit.action;
+  attachFill(td, d.ed && !r.group && typed, d.rows, { box: () => v.box, rows: () => shows(v).rows, b: () => v.b, row: r.id, col: x.id, show: (f) => ((st.fill = f), refresh(v)), send: (val, ids) => sendFill(v, x.id, val, ids) });
   if (k === "fx") td.setAttribute("aria-readonly", "true"), td.setAttribute("aria-description", "worked out");
   marks(v, td, r, x, k === "app" && wait);
   return td;
 }
 
 function marks(v: View, td: HTMLElement, r: TableRow, x: Column, wait: boolean): void {
-  const out = sent(v, r.id, x.id) !== undefined;
+  const out = sent(v, r.id, x.id) !== undefined, f = v.st.fill;
   if (out) td.setAttribute("aria-busy", "true");
   td.classList.toggle("sent", out);
   td.classList.toggle("wait", wait);
   td.classList.toggle("no", v.st.no === pk({ row: r.id, col: x.id }));
   td.classList.toggle("est", r.estimated?.includes(x.id) === true);
+  td.classList.toggle("fill-src", f?.row === r.id && f.col === x.id);
+  td.classList.toggle("fill", f?.col === x.id && f.rows.includes(r.id));
 }
 
 function item(v: View, d: Shown, r: TableRow): HTMLElement {
@@ -292,8 +283,9 @@ function live(v: View, r: TableRow): TableRow {
     const s = sent(v, r.id, x.id);
     if (s !== undefined) cells[x.id] = s;
   }
-  const t = v.st.typed;
+  const t = v.st.typed, f = v.st.fill;
   if (t?.row === r.id) cells[t.col] = t.value;
+  if (f && f.rows.includes(r.id)) cells[f.col] = f.value;
   return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
 }
 
@@ -316,7 +308,7 @@ function shows(v: View): Shown {
 function state(b: Table, c: Ctx): St {
   const id = String(b.id ?? "");
   const l = kept(b, c);
-  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: "", hidden: new Set(l.hidden), order: l.order, facets: new Map(), sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, no: "", sheet: "" };
+  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: "", hidden: new Set(l.hidden), order: l.order, facets: new Map(), sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, fill: null, no: "", sheet: "" };
   states.set(id, st);
   const now = new Map(b.rows.map((r) => [r.id, JSON.stringify(r)]));
   if (st.seen.size && JSON.stringify([...now]) !== JSON.stringify([...st.seen])) {
@@ -328,19 +320,21 @@ function state(b: Table, c: Ctx): St {
   return st;
 }
 
-function sync(a: Element, b: Element) {
-  for (const n of a.getAttributeNames()) if (!b.hasAttribute(n)) a.removeAttribute(n);
-  for (const n of b.getAttributeNames()) a.setAttribute(n, b.getAttribute(n) ?? "");
-  a.replaceChildren(...b.childNodes);
-}
-
 function refresh(v: View) {
-  const t = v.box.querySelector("table");
-  const d = shows(v);
+  const t = v.box.querySelector("table"), d = shows(v);
   const now = Array.from(h("table", "", body(v, d), ...foot(v, d)).querySelectorAll("tbody>tr, tfoot>tr"));
   const old = Array.from(t?.querySelectorAll("tbody>tr:not(.tbmo), tfoot>tr") ?? []);
   if (!t || old.length !== now.length || old.some((r, i) => r.getAttribute("data-id") !== now[i]?.getAttribute("data-id"))) return v.draw();
-  old.forEach((r, i) => Array.from(r.children).forEach((c, j) => !c.querySelector(".tbi") && now[i]?.children[j] && sync(c, now[i].children[j])));
+  const busy = ".tbi, .tbfh[data-phase=pressed], .tbfh[data-phase=dragging], .tbfh[data-phase=previewing]";
+  old.forEach((r, i) => Array.from(r.children).forEach((c, j) => {
+    const nxt = now[i]?.children[j];
+    if (!nxt) return;
+    if (c.querySelector(busy)) c.classList.toggle("fill-src", nxt.classList.contains("fill-src"));
+    else sync(c, nxt);
+  }));
+  v.box.querySelector(".tbfs")?.remove();
+  const barEl = fillBar(v.b, v.st.fill)[0];
+  if (barEl) v.box.querySelector(".tbw")?.after(barEl);
   const fields = Array.from(sheet(v, d)[0]?.querySelectorAll(".shf") ?? []);
   v.box.querySelectorAll(".tbsh .shf").forEach((f, i) => !f.querySelector(".tbi") && fields[i] && sync(f, fields[i]));
 }
@@ -411,13 +405,15 @@ function open(v: View, p: Pos, o: Open = {}) {
 function keys(v: View, tb: HTMLElement) {
   const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
   tb.addEventListener("keydown", (e) => {
-    const td = e.target instanceof HTMLElement && e.target.matches("td[data-c]") ? e.target : null;
-    const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"]) return;
-    const p = { row, col: td.dataset["c"] };
-    const m = moves[e.key], d = shows(v), ids = along(d.rows, p.col), cols = d.cols.map((i) => i.id);
-    if (m) cursor(v, { row: ids[Math.max(0, Math.min(ids.length - 1, ids.indexOf(row) + m[0]))] ?? row, col: cols[Math.max(0, Math.min(cols.length - 1, cols.indexOf(p.col) + m[1]))] ?? p.col });
-    else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === p.col && x.kind === "check"))) open(v, p);
+    const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
+    const row = td?.parentElement?.dataset["id"], col = td?.dataset["c"];
+    if (!td || !row || !col) return;
+    const p = { row, col }, d = shows(v);
+    if (tryFillKey(e, v.b, d.rows, p, (val, ids) => (sendFill(v, col, val, ids), cursor(v, p)))) return;
+    if (e.target !== td) return;
+    const m = moves[e.key], ids = along(d.rows, col), cols = d.cols.map((i) => i.id);
+    if (m) cursor(v, { row: ids[Math.max(0, Math.min(ids.length - 1, ids.indexOf(row) + m[0]))] ?? row, col: cols[Math.max(0, Math.min(cols.length - 1, cols.indexOf(col) + m[1]))] ?? col });
+    else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === col && x.kind === "check"))) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, { typed: e.key });
     else return;
     e.preventDefault();
@@ -425,10 +421,25 @@ function keys(v: View, tb: HTMLElement) {
   tb.addEventListener("click", (e) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu"))) return;
+    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh"))) return;
     cursor(v, { row, col: td.dataset["c"] }, false);
     open(v, { row, col: td.dataset["c"] });
   });
+}
+
+function sheetField(v: View, d: Shown, r: TableRow, x: Column): HTMLElement {
+  const { b } = v, k = role(b, x), u = unit(x), typed = k === "ed" && !r.fixed;
+  const f = h("label", `fd shf ${end(x) ? "end" : "start"}`, h("span", "fk", x.label, ...(u ? [h("span", "tbu", u)] : [])));
+  const tickable = typed && x.kind === "check", pickable = typed && x.kind === "pick", choose = btn(shown(x, at(r, x.id)));
+  const into = h("span", "shv", ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : pickable ? [choose] : typed ? [] : [shown(x, at(r, x.id))]));
+  f.append(into);
+  if (tickable) into.onclick = () => flip(v, { row: r.id, col: x.id });
+  else if (pickable) choose.onclick = () => picker(v, { row: r.id, col: x.id }, into, choose);
+  else if (typed) open(v, { row: r.id, col: x.id }, { into, field: true });
+  if (typed && fillScope(b, x)) f.append(...fillButton(b, d.rows, r, x, into, () => shows(v).rows.find((i) => i.id === r.id), (val, ids) => sendFill(v, x.id, val, ids)));
+  if (sent(v, r.id, x.id) !== undefined) f.classList.add("sent");
+  if (k === "app" && waits(v, r)) f.classList.add("wait");
+  return f;
 }
 
 function sheet(v: View, d: Shown): HTMLElement[] {
@@ -441,43 +452,27 @@ function sheet(v: View, d: Shown): HTMLElement[] {
   const card = h("div", "b-sheet__card", h("div", "b-sheet__head", h("b", "b-sheet__title", named(b, r), ...where), ...(r.tap ? [press(btn("open"), () => v.c.tap(r.tap))] : []), go(v, btn("done"), () => (st.sheet = ""))));
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-label", `Edit ${named(b, r)}`);
-  for (const x of b.columns) {
-    const k = role(b, x), u = unit(x);
-    const f = h("label", `fd shf ${end(x) ? "end" : "start"}`, h("span", "fk", x.label, ...(u ? [h("span", "tbu", u)] : [])));
-    const typed = k === "ed" && !r.fixed;
-    const tickable = typed && x.kind === "check";
-    const pickable = typed && x.kind === "pick";
-    const choose = btn(shown(x, at(r, x.id)));
-    const into = h("span", "shv", ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : pickable ? [choose] : typed ? [] : [shown(x, at(r, x.id))]));
-    f.append(into);
-    if (tickable) into.onclick = () => flip(v, { row: r.id, col: x.id });
-    else if (pickable) choose.onclick = () => picker(v, { row: r.id, col: x.id }, into, choose);
-    else if (typed) open(v, { row: r.id, col: x.id }, { into, field: true });
-    if (sent(v, r.id, x.id) !== undefined) f.classList.add("sent");
-    if (k === "app" && waits(v, r)) f.classList.add("wait");
-    card.append(f);
-  }
+  for (const x of b.columns) card.append(sheetField(v, d, r, x));
   return [h("div", "tbsh", card)];
 }
 
 export function table(b: Table, c: Ctx): HTMLElement {
-  const box = el("div", "tbl as-surface");
-  const st = state(b, c);
+  const box = el("div", "tbl as-surface"), st = state(b, c);
   const q = Object.assign(el("input", "tbq"), { type: "search", placeholder: word(c.locale?.lang, "filter"), value: st.q });
   q.setAttribute("aria-label", `Filter ${b.title ?? "rows"}`);
   const v: View = { b, c, st, q, box, draw: () => {} };
   v.draw = () => {
-    const focused = document.activeElement === q;
-    const inside = document.activeElement?.tagName === "TD" && box.contains(document.activeElement);
+    const focused = document.activeElement === q, inside = document.activeElement?.tagName === "TD" && box.contains(document.activeElement);
     const d = shows(v);
     if (box.dataset["seek"] != null) box.dataset["hits"] = `${d.items.length}/${b.rows.filter((r) => !r.group).length}`;
     box.classList.toggle("bulk", d.sel > 0);
-    box.classList.toggle("ed", !!b.edit || !!b.reorder); if (b.phone === "grid") box.dataset["phone"] = "grid"; else delete box.dataset["phone"];
+    box.classList.toggle("ed", !!b.edit || !!b.reorder);
+    if (b.phone === "grid") box.dataset["phone"] = "grid"; else delete box.dataset["phone"];
     const tb = body(v, d);
     const t = h("table", "", h("caption", "", b.title ?? "Table"), head(v, d), tb, ...foot(v, d));
     const span = (d.handles ? 1 : 0) + (d.pick ? 1 : 0) + d.cols.length + (d.ed ? 1 : 0);
     const wrap = (kids: (Node | string)[], no: boolean) => h("tr", no ? "tbmo no" : "tbmo", Object.assign(h("td", "", ...kids), { colSpan: span }));
-    const lifted = () => !!box.querySelector(".tbi, .b-hd:is([data-phase=pressed],[data-phase=previewing],[data-phase=dragging])");
+    const lifted = () => !!box.querySelector(".tbi, :is(.b-hd,.tbfh):is([data-phase=pressed],[data-phase=previewing],[data-phase=dragging])");
     const mo = paged(c, { id: String(b.id ?? ""), page: b.more, n: b.rows.filter((r) => !r.group).length, root: t, held: lifted, wrap });
     if (mo) tb.append(mo);
     if (d.ed) {
@@ -486,7 +481,7 @@ export function table(b: Table, c: Ctx): HTMLElement {
       const first = tb.querySelector<HTMLElement>("td[data-c]");
       if (!tb.querySelector("td[tabindex='0']") && first) first.tabIndex = 0;
     }
-    box.replaceChildren(...bar(v, d), h("div", "tbw", t), ...sheet(v, d));
+    box.replaceChildren(...bar(v, d), h("div", "tbw", t), ...fillBar(b, st.fill), ...sheet(v, d));
     if (d.cols.some((x) => x.pin)) new ResizeObserver(() => stick(t)).observe(t);
     if (focused) q.focus();
     if (inside && st.cur) cursor(v, st.cur);

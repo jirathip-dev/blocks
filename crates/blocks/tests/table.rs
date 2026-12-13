@@ -1,8 +1,8 @@
 use blocks::gesture::{Rules, Word};
 use blocks::site::{self, Head, Look, Site};
 use blocks::{
-    apply, diff, samples, theme, Block, Built, Cell, CellEdit, Child, Column, ColumnKind, GridChange, GridGrab,
-    GridReach, Op, Screen, Table, TablePart, TablePhone, TableRow, Total,
+    apply, diff, samples, theme, Block, Built, Cell, CellEdit, Child, Column, ColumnFill, ColumnKind, FillScope,
+    GridChange, GridGrab, GridReach, Op, Screen, Table, TablePart, TablePhone, TableRow, Total,
 };
 
 fn invoices() -> Table {
@@ -384,4 +384,75 @@ fn html_row(html: &str, id: &str) -> String {
         .next()
         .unwrap()
         .into()
+}
+
+#[test]
+fn column_fill_wire_roundtrip_and_scopes() {
+    for (raw, want) in [
+        (serde_json::json!(false), ColumnFill::Flag(false)),
+        (serde_json::json!(true), ColumnFill::Flag(true)),
+        (serde_json::json!("group"), ColumnFill::Scope(FillScope::Group)),
+        (serde_json::json!("all"), ColumnFill::Scope(FillScope::All)),
+    ] {
+        let parsed: ColumnFill = serde_json::from_value(raw.clone()).unwrap();
+        assert_eq!(parsed, want);
+        assert_eq!(serde_json::to_value(&parsed).unwrap(), raw);
+    }
+    let rates = sample("rates");
+    assert_eq!(
+        Built::of(
+            &Screen::new()
+                .id("s")
+                .blocks(vec![Block::Table(Box::new(rates.clone()))])
+        )
+        .check(&[]),
+        vec![]
+    );
+    assert!(!rates.fillable(&rates.columns[0]));
+    assert!(rates.fillable(&rates.columns[1]));
+    let scopes: Vec<_> = rates.columns.iter().map(|c| rates.fill_scope(c)).collect();
+    assert_eq!(scopes, [None, Some("group"), Some("group"), Some("all")]);
+}
+
+#[test]
+fn column_fill_targets_respect_group_boundary_fold_and_opt_out() {
+    let mut rates = sample("rates");
+    let cases: &[(&str, &str, &[&str])] = &[
+        ("w1", "worker", &[]),
+        ("w1", "rate", &["w2", "w3"]),
+        ("w4", "rate", &["w5"]),
+        ("w1", "allowance", &["w2", "w3"]),
+        ("w1", "fuel", &["w2", "w3", "w4", "w5"]),
+        ("g-con", "rate", &[]),
+        ("w6", "rate", &[]),
+    ];
+    for &(row, col, want) in cases {
+        assert_eq!(rates.fill_targets(&rates.rows, row, col), want);
+    }
+    rates.rows[4].fold = Some(blocks::SectionFold { open: false });
+    assert_eq!(rates.fill_targets(&rates.rows, "w1", "fuel"), ["w2", "w3"]);
+    let ungrouped: Vec<TableRow> = rates.rows.iter().filter(|r| !r.is_group()).cloned().collect();
+    assert_eq!(rates.fill_targets(&ungrouped, "w1", "rate"), ["w2", "w3", "w4", "w5"]);
+}
+
+#[test]
+fn column_fill_status_and_site_html_attributes() {
+    let rates = sample("rates");
+    assert_eq!(
+        Table::fill_status(&rates.columns[1], &Cell::Number(1_000.into()), 4, false),
+        "1,000 → 4 rows · release to fill · Escape cancels"
+    );
+    assert_eq!(
+        Table::fill_status(&rates.columns[1], &Cell::Number(1_000.into()), 1, false),
+        "1,000 → 1 row · release to fill · Escape cancels"
+    );
+    let html = page(rates, "en");
+    for snippet in [
+        r#"scope="col" data-fill="group"><span>Daily rate</span>"#,
+        r#"scope="col" data-fill="group"><span>Allowance</span>"#,
+        r#"scope="col" data-fill="all"><span>Fuel</span>"#,
+        r#"scope="col" style="--w:18ch"><span>Worker</span>"#,
+    ] {
+        assert!(html.contains(snippet), "{snippet} missing from {html}");
+    }
 }

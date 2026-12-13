@@ -1765,6 +1765,7 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbl caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tbl th,.tbl td{padding:var(--s2) var(--s3);text-align:start;white-space:nowrap;border-bottom:1px solid var(--line);background:var(--card)}
 .tbl .end{text-align:end}
+.tbl td[data-fill]{position:relative}
 .tbl :is(th,td):first-child{position:sticky;left:0;z-index:1}
 .tbl .tbc{width:var(--s4);padding-inline-end:0}
 .tbl .tbc input{display:block;margin:0}
@@ -1818,6 +1819,11 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbl td.sent .tbf,.tbl :is(td,th).wait{color:var(--mute);font-weight:400}
 .tbl td.sent .tbf::after,.tbl td.wait:not(.nil)::after{content:" ↻";color:var(--mute)}
 .tbl td.no{box-shadow:inset var(--mark) 0 0 var(--r)}
+.tbl .tbfh{position:absolute;inset-inline-end:0;inset-block-end:0;width:var(--s2);height:var(--s2);background:var(--l);border:1px solid var(--card);cursor:ns-resize;opacity:0;transition:opacity calc(var(--enter) * var(--motion,1)) var(--ease)}
+.tbl td[data-fill]:is(:hover,:focus,:focus-within)>.tbfh,.tbl td.fill-src>.tbfh{opacity:1}
+.tbl td.fill{background:color-mix(in oklab,var(--l) var(--tb-wash),var(--card));box-shadow:inset var(--ring) 0 0 var(--l),inset calc(var(--ring) * -1) 0 0 var(--l)}
+.tbl td.fill-src{box-shadow:inset 0 0 0 var(--ring) var(--l)}
+.tbl .tbfs{display:flex;align-items:center;padding:var(--s2) var(--s3);border-top:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:var(--fs-meta);font-variant-numeric:tabular-nums}
 .tbl tr.grp>td{background:var(--bg);font-weight:600}
 .tbl tr.grp>td.nil{font-weight:400}
 .tbl tbody:has(>tr.grp)>tr:not(.grp)>.p-title{padding-inline-start:calc(var(--s3) * 2)}
@@ -1841,6 +1847,7 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbsh .fk{flex:1;text-align:start}
 .tbsh .shv{position:relative;flex:0 1 calc(100% / 2);min-height:var(--ctl);font-variant-numeric:tabular-nums}
 .tbsh .shv .tbi{position:static;height:calc(var(--ctl) + var(--s1));font-size:var(--fs-input)}
+.tbsh .shfd{flex:none;min-height:var(--hit);padding:0 var(--s2);font-size:var(--fs-meta)}
 .tbsh .shf.sent .shv,.tbsh .shf.wait .shv{color:var(--mute)}
 .tbsh .shf.wait .shv::after{content:" ↻"}
 @container (width < 600px){
@@ -1891,6 +1898,7 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbl:not([data-phone=grid]) .tbf{display:inline;margin:0;padding:0;box-shadow:none}
 .tbl:not([data-phone=grid]) td.ing>.tbf{visibility:visible}
 .tbl:not([data-phone=grid]) td.ing>:is(.tbi,.tbx){display:none}
+.tbl:not([data-phone=grid]) :is(.tbfh,.tbfs){display:none}
 .tbl:not([data-phone=grid]) tr.grp{align-items:center;background:var(--bg)}
 .tbl:not([data-phone=grid]) tr.grp::before,.tbl:not([data-phone=grid]) tr.grp>.p-meta{display:none}
 .tbl:not([data-phone=grid]) tr.grp>.p-value{font-weight:600}

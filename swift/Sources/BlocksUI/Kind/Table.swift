@@ -159,14 +159,15 @@ internal struct TableBlock: View {
                     }
                 }
             }
+            GridFillStatus(block: block, fill: grid.fill, thai: thai)
         }
-        .surface(look, radius: 0)
+        .surface(look, radius: 0).modifier(FillEscape(grid: $grid))
         .onChange(of: q) { ticked.formIntersection(kept.map(\.id)) }
         .onChange(of: facets) { ticked.formIntersection(kept.map(\.id)) }
         .onChange(of: block.rows) { grid.refused = nil }
         .modifier(PageSaid(count: block.rows.count, paging: block.more != nil))
         .sheet(isPresented: Binding { grid.sheet != nil } set: { if !$0 { grid.sheet = nil } }) {
-            if let r = rows.first(where: { $0.id == grid.sheet }) { TableSheet(block: block, row: r, thai: thai, grid: $grid) }
+            if let r = rows.first(where: { $0.id == grid.sheet }) { TableSheet(block: block, row: r, rows: rows, thai: thai, grid: $grid) }
         }
     }
 
@@ -359,11 +360,12 @@ internal struct TableGrid: View {
                             } else if j == 0, r.tap != nil, block.edit == nil {
                                 ActButton(source: Source(tap: r.tap)) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
                             } else {
-                                GridCell(block: block, row: r, col: c, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
+                                GridCell(block: block, row: r, col: c, rows: rows, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
                             }
                         }
                         .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid))
                         .modifier(RowTone(tone: r.tone, bar: j == 0))
+                        .modifier(RowTop(id: r.id, on: j == 0 && r.group != true))
                     }
                 }
                 .fontWeight(r.group == true ? .semibold : nil)
@@ -383,7 +385,7 @@ internal struct TableGrid: View {
                 }
             }
         }
-        .padding(12)
+        .padding(12).onPreferenceChange(GridRowTops.self) { grid.rowYs = $0 }
     }
 
     private func next(_ r: Blocks.TableRow) -> String? { items.firstIndex { $0.id == r.id }.flatMap { items.indices.contains($0 + 1) ? items[$0 + 1].id : nil } }

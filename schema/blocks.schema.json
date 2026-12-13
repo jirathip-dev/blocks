@@ -2102,7 +2102,7 @@
       "type": "object"
     },
     "Column": {
-      "description": "A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes and shows on a phone, a `facet` value filter and a `pin` to an edge.",
+      "description": "A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes, edits, fills down (`fill`) and shows on a phone, a `facet` value filter and a `pin` to an edge.",
       "properties": {
         "align": {
           "anyOf": [
@@ -2149,6 +2149,16 @@
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColumnFill"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "hide": {
@@ -2268,6 +2278,17 @@
         "columns"
       ],
       "type": "object"
+    },
+    "ColumnFill": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/FillScope"
+        }
+      ],
+      "description": "How an editable column fills down: omitted or `true` within its group (else all rows below), \"group\", \"all\", or `false` to opt out."
     },
     "ColumnKind": {
       "anyOf": [
@@ -3708,6 +3729,20 @@
         "id"
       ],
       "type": "object"
+    },
+    "FillScope": {
+      "anyOf": [
+        {
+          "enum": [
+            "group",
+            "all"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Finding": {
       "description": "A rule's verdict on one block of one file, carrying the rule's fix.",

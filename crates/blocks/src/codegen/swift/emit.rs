@@ -124,9 +124,10 @@ fn swift_words(name: &str, ws: &[&str]) -> String {
         .map(|w| format!(".{}", word(&camel(w, false))))
         .collect::<Vec<_>>()
         .join(", ");
+    let list = if ws.contains(&"all") { "allCases" } else { "all" };
     format!(
         "\npublic struct {name}: RawRepresentable, Hashable, {CODABLE} {{\n    public let rawValue: String\n    \
-         public init(rawValue: String) {{ self.rawValue = rawValue }}\n{}    public static let all: [Self] = [{all}]\n}}\n",
+         public init(rawValue: String) {{ self.rawValue = rawValue }}\n{}    public static let {list}: [Self] = [{all}]\n}}\n",
         lets.collect::<String>()
     )
 }

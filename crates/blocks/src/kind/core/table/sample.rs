@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use super::{Align, Cell, Column, ColumnBand, ColumnKind, ExportFormat, PhonePart, PickOption, Table, TablePart, TableRow, TableSelect, BulkAction, TableSort, SortDir, Total};
+use super::{Align, BulkAction, Cell, Column, ColumnBand, ColumnKind, ExportFormat, FillScope, PhonePart, PickOption, SortDir, Table, TablePart, TableRow, TableSelect, TableSort, Total};
 use crate::expr::{Expr, Lit};
 use crate::kind::{Block, Era, Gesture, Label, Page, SectionFold, Tap, Tone};
 
@@ -579,6 +579,66 @@ fn matrix() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn rates() -> Block {
+    let rate = |id: &str, label: &str, fill: Option<super::ColumnFill>| Column {
+        unit: Some("฿".into()),
+        digits: Some(0),
+        edit: Some(true),
+        fill,
+        ..col(id, label, ColumnKind::Number)
+    };
+    let columns = vec![
+        Column {
+            width: Some(18),
+            phone: Some(PhonePart::Title),
+            edit: Some(true),
+            fill: Some(false.into()),
+            ..col("worker", "Worker", ColumnKind::Text)
+        },
+        rate("rate", "Daily rate", None),
+        rate("allowance", "Allowance", Some(FillScope::Group.into())),
+        rate("fuel", "Fuel", Some(FillScope::All.into())),
+    ];
+    let group = |id: &str, name: &str| TableRow {
+        id: id.into(),
+        cells: [("worker".to_string(), Cell::Text(name.into()))].into(),
+        group: Some(true),
+        ..TableRow::default()
+    };
+    let worker = |id: &str, name: &str, daily: u32, allow: u32, fuel: u32| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("worker".to_string(), Cell::Text(name.into())),
+            ("rate".into(), Cell::Number(daily.into())),
+            ("allowance".into(), Cell::Number(allow.into())),
+            ("fuel".into(), Cell::Number(fuel.into())),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        group("g-con", "Contractors"),
+        worker("w1", "Somchai P.", 1_000, 200, 180),
+        worker("w2", "Nattaya K.", 850, 150, 150),
+        worker("w3", "Arthit W.", 850, 150, 100),
+        group("g-emp", "Employees"),
+        worker("w4", "Wanida T.", 650, 100, 100),
+        worker("w5", "Kittipong S.", 650, 100, 100),
+        TableRow {
+            fixed: Some(true),
+            ..worker("w6", "Pranee L.", 650, 100, 100)
+        },
+    ];
+    let table = Table::new(columns, rows)
+        .id("rates")
+        .title("Workers & rates")
+        .edit(Gesture {
+            action: "set-rate".into(),
+            name: "cell".into(),
+            enabled: None,
+        });
+    Block::Table(Box::new(table))
+}
+
 pub(in crate::kind::core) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged(), trend(), needs(), lines(), costs(), budget(), matrix()]
+    vec![table(), grid(), paged(), trend(), needs(), lines(), costs(), budget(), matrix(), rates()]
 }

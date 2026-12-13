@@ -175,8 +175,10 @@ fn head(w: &mut W<'_>, t: &Table, cols: &[&Column]) {
     for c in cols {
         let on = t.sort.as_ref().filter(|s| s.by == c.id).map(|s| s.dir == SortDir::Desc);
         let style = width(c);
+        let fill = t.edit.as_ref().and_then(|_| t.fill_scope(c));
         let mut attrs = vec![("scope", "col")];
         attrs.extend(on.map(|d| ("aria-sort", if d { "descending" } else { "ascending" })));
+        attrs.extend(fill.map(|f| ("data-fill", f)));
         attrs.extend(style.as_deref().map(|s| ("style", s)));
         w.open("th", &class(c, &PhonePart::Meta, false), &attrs);
         w.el("span", "", &c.label);

@@ -2084,6 +2084,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "fill": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ColumnFill"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "hide": {
         "type": [
           "boolean",
@@ -2199,6 +2209,16 @@ export const defs: Record<string, Shape> = {
       "columns"
     ],
     "type": "object"
+  },
+  "ColumnFill": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/FillScope"
+      }
+    ]
   },
   "ColumnKind": {
     "anyOf": [
@@ -3550,6 +3570,20 @@ export const defs: Record<string, Shape> = {
       "id"
     ],
     "type": "object"
+  },
+  "FillScope": {
+    "anyOf": [
+      {
+        "enum": [
+          "group",
+          "all"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Fold": {
     "properties": {

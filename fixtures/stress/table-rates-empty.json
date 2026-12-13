@@ -1,0 +1,47 @@
+{
+  "columns": [
+    {
+      "edit": true,
+      "fill": false,
+      "id": "worker",
+      "kind": "text",
+      "label": "Worker",
+      "phone": "title",
+      "width": 18
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "id": "rate",
+      "kind": "number",
+      "label": "Daily rate",
+      "unit": "฿"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "fill": "group",
+      "id": "allowance",
+      "kind": "number",
+      "label": "Allowance",
+      "unit": "฿"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "fill": "all",
+      "id": "fuel",
+      "kind": "number",
+      "label": "Fuel",
+      "unit": "฿"
+    }
+  ],
+  "edit": {
+    "action": "set-rate",
+    "name": "cell"
+  },
+  "id": "rates",
+  "rows": [],
+  "title": "Workers & rates",
+  "type": "table"
+}

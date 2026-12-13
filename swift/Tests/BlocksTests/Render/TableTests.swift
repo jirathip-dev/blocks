@@ -230,6 +230,64 @@ extension RenderTests {
         let amber = try near(Look(still: true).palette.amber)
         XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 390, amber), 0, "the warn cell label draws at phone width")
     }
+
+    func testColumnFillDefaultsOnRespectsGroupsOptOutAndDrawsWideAndPhone() throws {
+        let block = try fixture("table-rates")
+        guard case .table(var t) = block else { return XCTFail("table-rates is a table") }
+        let worker = try XCTUnwrap(t.columns.first { $0.id == "worker" })
+        let rate = try XCTUnwrap(t.columns.first { $0.id == "rate" })
+        let allowance = try XCTUnwrap(t.columns.first { $0.id == "allowance" })
+        let fuel = try XCTUnwrap(t.columns.first { $0.id == "fuel" })
+        XCTAssertFalse(t.fillable(worker))
+        XCTAssertNil(t.fillScope(worker))
+        XCTAssertTrue(t.fillable(rate))
+        XCTAssertEqual(t.fillScope(rate), "group")
+        XCTAssertEqual(t.fillScope(allowance), "group")
+        XCTAssertEqual(t.fillScope(fuel), "all")
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "w1", column: "worker"), [])
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "w1", column: "rate"), ["w2", "w3"])
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "w4", column: "rate"), ["w5"])
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "w1", column: "allowance"), ["w2", "w3"])
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "w1", column: "fuel"), ["w2", "w3", "w4", "w5"])
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "g-con", column: "rate"), [])
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "w6", column: "rate"), [])
+        XCTAssertEqual(
+            Blocks.Table.fillStatus(rate, .number(1000), count: 4),
+            "1,000 → 4 rows · release to fill · Escape cancels")
+        XCTAssertEqual(
+            Blocks.Table.fillStatus(rate, .number(1000), count: 1),
+            "1,000 → 1 row · release to fill · Escape cancels")
+        var st = GridState()
+        st.fill = GridFill(row: "w1", column: "rate", value: .number(1000), rows: ["w2", "w3"])
+        XCTAssertEqual(st.rows(t).first { $0.id == "w2" }?.cells["rate"], .number(1000))
+        XCTAssertEqual(st.rows(t).first { $0.id == "w4" }?.cells["rate"], .number(650))
+        t.rows[4].fold = SectionFold(open: false)
+        XCTAssertEqual(t.fillTargets(in: t.rows, row: "w1", column: "fuel"), ["w2", "w3"])
+        let ungrouped = t.rows.filter { $0.group != true }
+        XCTAssertEqual(t.fillTargets(in: ungrouped, row: "w1", column: "rate"), ["w2", "w3", "w4", "w5"])
+        var drag = FillSession()
+        let ys: [String: CGFloat] = ["w2": 180, "w3": 270]
+        XCTAssertEqual(drag.drag(targets: ["w2", "w3"], locationY: 190, translationY: 100, rowYs: ys), ["w2"])
+        XCTAssertEqual(drag.drag(targets: ["w2", "w3"], locationY: 280, translationY: 160, rowYs: ys), ["w2", "w3"])
+        XCTAssertTrue(drag.cancel())
+        XCTAssertEqual(drag.phase, .idle)
+        XCTAssertNil(drag.drag(targets: ["w2", "w3"], locationY: 280, translationY: 160, rowYs: ys))
+        XCTAssertEqual(drag.end(), [])
+        XCTAssertEqual(drag.drag(targets: ["w2", "w3"], locationY: 280, translationY: 160, rowYs: ys), ["w2", "w3"])
+        XCTAssertEqual(drag.end(), ["w2", "w3"])
+        let w1 = try XCTUnwrap(t.rows.first { $0.id == "w1" })
+        st.typed = CellEdit(row: "w1", column: "rate", value: .number(1200))
+        XCTAssertEqual(st.value(for: w1, column: rate), .number(1200))
+        st.typed = nil
+        st.out[GridState.key("w1", "rate")] = .number(1300)
+        XCTAssertEqual(st.value(for: w1, column: rate), .number(1300))
+        let view = BlocksView(block, source: .core).environment(\.look, Look(still: true))
+        let wide = NSHostingView(rootView: view.frame(width: 1440)).fittingSize.height
+        let phone = NSHostingView(rootView: view.frame(width: 390)).fittingSize.height
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 1440), 0)
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 390), 0)
+        XCTAssertGreaterThan(phone, wide)
+    }
 }
 
 private final class TableWindow: NSWindow {

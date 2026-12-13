@@ -1,16 +1,32 @@
 import Blocks
 import SwiftUI
 
-/// A table's gestures in flight: the order held, the cell typed into, the edits out, the one refused and the open sheet.
+/// A fill-down preview in flight: source cell, value to copy, and target row ids currently covered.
+internal struct GridFill: Equatable {
+    internal var row: String
+    internal var column: String
+    internal var value: Cell
+    internal var rows: [String]
+}
+
+/// A table's gestures in flight: the order held, the cell typed into, any fill drag, the edits out, the one refused and the open sheet.
 internal struct GridState: Equatable {
     internal var held: [String]?
     internal var typed: CellEdit?
+    internal var fill: GridFill?
+    internal var fillDrag = FillSession()
+    internal var rowYs: [String: CGFloat] = [:]
     internal var out: [String: Cell] = [:]
     internal var refused: String?
     internal var sheet: String?
 
     internal static func key(_ row: String, _ col: String) -> String { "\(row)\n\(col)" }
-    internal var busy: Bool { held != nil || typed != nil || sheet != nil }
+    internal var busy: Bool { held != nil || typed != nil || fill != nil || sheet != nil }
+
+    internal func value(for row: Blocks.TableRow, column col: Column) -> Cell? {
+        if let t = typed, t.row == row.id, t.column == col.id { return t.value }
+        return out[Self.key(row.id, col.id)] ?? row.cells[col.id]
+    }
 
     internal static func items(_ rows: [Blocks.TableRow], _ at: Int) -> [Blocks.TableRow] {
         Array(rows.dropFirst(at + 1).prefix { $0.group != true })
@@ -24,6 +40,7 @@ internal struct GridState: Equatable {
     internal func live(_ b: Blocks.Table, _ row: Blocks.TableRow) -> Blocks.TableRow {
         var r = row
         for c in b.columns { if let v = out[Self.key(r.id, c.id)] { r.cells[c.id] = v } }
+        if let f = fill, f.rows.contains(r.id) { r.cells[f.column] = f.value }
         if let t = typed, t.row == r.id { r.cells[t.column] = t.value }
         return b.worked(r)
     }
@@ -45,6 +62,45 @@ internal struct GridState: Equatable {
     }
 }
 
+internal struct GridRowTops: PreferenceKey {
+    internal static var defaultValue: [String: CGFloat] { [:] }
+
+    internal static func reduce(value: inout [String: CGFloat], nextValue: () -> [String: CGFloat]) {
+        value.merge(nextValue()) { $1 }
+    }
+}
+
+internal struct RowTop: ViewModifier {
+    internal let id: String
+    internal let on: Bool
+
+    internal func body(content: Content) -> some View {
+        if on {
+            content.background {
+                GeometryReader { g in Color.clear.preference(key: GridRowTops.self, value: [id: g.frame(in: .global).minY]) }
+            }
+        } else {
+            content
+        }
+    }
+}
+
+internal struct FillEscape: ViewModifier {
+    @Binding internal var grid: GridState
+
+    internal func body(content: Content) -> some View {
+        #if !os(watchOS)
+            content.onKeyPress(.escape) {
+                guard grid.fillDrag.cancel() || grid.fill != nil else { return .ignored }
+                grid.fill = nil
+                return .handled
+            }
+        #else
+            content
+        #endif
+    }
+}
+
 internal struct GridHandle: View {
     @Environment(\.look) private var look
     internal let block: Blocks.Table
@@ -62,6 +118,46 @@ internal struct GridHandle: View {
                         show: { if case .order(let o)? = $0 { grid.held = o } else { grid.held = nil } }))
         } else {
             Color.clear.frame(width: 44, height: 1)
+        }
+    }
+}
+
+internal struct GridFillHandle: View {
+    @Environment(\.look) private var look
+    internal let targets: [String]
+    internal let rowYs: [String: CGFloat]
+    @Binding internal var session: FillSession
+    internal let label: String
+    internal let active: Bool
+    internal let show: ([String]?) -> Void
+    internal let send: ([String]) -> Void
+
+    internal var body: some View {
+        Rectangle()
+            .fill(look.palette.link)
+            .frame(width: Token.s2, height: Token.s2)
+            .overlay(Rectangle().stroke(look.palette.card, lineWidth: 1))
+            .opacity(active ? 1 : 0)
+            .contentShape(Rectangle().inset(by: -Token.s2))
+            .modifier(Filled(targets: targets, rowYs: rowYs, session: $session, show: show, send: send))
+            .accessibilityLabel("Fill down \(label)")
+            .accessibilityAction(named: "Fill down") { send(targets) }
+    }
+}
+
+internal struct GridFillStatus: View {
+    @Environment(\.look) private var look
+    internal let block: Blocks.Table
+    internal let fill: GridFill?
+    internal let thai: Bool
+
+    internal var body: some View {
+        if let fill, !fill.rows.isEmpty, let col = block.columns.first(where: { $0.id == fill.column }) {
+            Text(Blocks.Table.fillStatus(col, fill.value, count: fill.rows.count, thai: thai))
+                .ui(Scale.meta, .regular, look)
+                .foregroundStyle(look.palette.mute)
+                .padding(.horizontal, Token.s2)
+                .padding(.vertical, Scale.pad)
         }
     }
 }
@@ -96,16 +192,72 @@ internal struct GroupCell: View {
 
 internal struct GridCell: View {
     @Environment(\.look) private var look
+    @Environment(\.act) private var act
+    @Environment(\.acted) private var acted
     internal let block: Blocks.Table
     internal let row: Blocks.TableRow
     internal let col: Column
+    internal let rows: [Blocks.TableRow]
     internal let thai: Bool
     internal let cursor: FocusState<String?>.Binding
     @Binding internal var grid: GridState
     internal let next: String?
+    internal var inSheet = false
+    @State private var over = false
+
+    private var targets: [String] {
+        guard block.edit != nil, !inSheet else { return [] }
+        return block.fillTargets(in: rows, row: row.id, column: col.id)
+    }
+
+    private var fillValue: Cell? { grid.value(for: row, column: col) }
 
     internal var body: some View {
         let k = GridState.key(row.id, col.id)
+        let isSrc = grid.fill?.row == row.id && grid.fill?.column == col.id
+        let isTarget = grid.fill?.column == col.id && grid.fill?.rows.contains(row.id) == true
+        let active = over || cursor.wrappedValue == k || isSrc
+        content(k)
+            .background(isTarget ? look.palette.link.opacity(Token.wash) : Color.clear)
+            .overlay {
+                if isSrc {
+                    Rectangle().stroke(look.palette.link, lineWidth: 1)
+                } else if isTarget {
+                    Rectangle().stroke(look.palette.link, style: StrokeStyle(lineWidth: 1, dash: [Scale.pad, Scale.pad]))
+                }
+            }
+            .overlay(alignment: .bottomTrailing) {
+                if !targets.isEmpty, let v = fillValue {
+                    GridFillHandle(
+                        targets: targets, rowYs: grid.rowYs, session: $grid.fillDrag, label: col.label, active: active,
+                        show: { ids in
+                            grid.fill = ids.flatMap { $0.isEmpty ? nil : GridFill(row: row.id, column: col.id, value: v, rows: $0) }
+                        },
+                        send: { ids in
+                            grid.fill = nil
+                            fillCells(block, col, v, ids, $grid, act: act, acted: acted)
+                        })
+                }
+            }
+            .onHover { over = $0 }
+            #if !os(watchOS)
+                .onKeyPress { press in
+                    if press.key == .escape, grid.fillDrag.cancel() || grid.fill != nil {
+                        grid.fill = nil
+                        return .handled
+                    }
+                    let d = press.key == KeyEquivalent("d") && (press.modifiers.contains(.control) || press.modifiers.contains(.command))
+                    let down = press.key == .downArrow && press.modifiers.contains(.option)
+                    guard (d || down), !targets.isEmpty, let v = fillValue else { return .ignored }
+                    if cursor.wrappedValue == k { cursor.wrappedValue = nil }
+                    fillCells(block, col, v, targets, $grid, act: act, acted: acted)
+                    return .handled
+                }
+            #endif
+    }
+
+    @ViewBuilder
+    private func content(_ k: String) -> some View {
         let est = row.estimated?.contains(col.id) == true
         if block.edit != nil, block.editable(col), row.fixed != true, col.kind == .check {
             Ticked(
@@ -142,8 +294,11 @@ internal struct GridCell: View {
 
 internal struct TableSheet: View {
     @Environment(\.look) private var look
+    @Environment(\.act) private var act
+    @Environment(\.acted) private var acted
     internal let block: Blocks.Table
     internal let row: Blocks.TableRow
+    internal let rows: [Blocks.TableRow]
     internal let thai: Bool
     @Binding internal var grid: GridState
     @FocusState private var cursor: String?
@@ -152,8 +307,19 @@ internal struct TableSheet: View {
         Form {
             Section {
                 ForEach(block.columns, id: \.id) { c in
+                    let targets = block.edit != nil ? block.fillTargets(in: rows, row: row.id, column: c.id) : []
                     LabeledContent([c.label, c.sign].compactMap { $0 }.joined(separator: " ")) {
-                        GridCell(block: block, row: row, col: c, thai: thai, cursor: $cursor, grid: $grid, next: nil)
+                        HStack(spacing: Scale.gap) {
+                            GridCell(block: block, row: row, col: c, rows: rows, thai: thai, cursor: $cursor, grid: $grid, next: nil, inSheet: true)
+                            if !targets.isEmpty, let v = grid.value(for: row, column: c) {
+                                Button("Fill down") {
+                                    let latest = grid.value(for: row, column: c) ?? v
+                                    if cursor == GridState.key(row.id, c.id) { cursor = nil }
+                                    fillCells(block, c, latest, targets, $grid, act: act, acted: acted)
+                                }
+                                .accessibilityLabel("Fill down \(c.label)")
+                            }
+                        }
                     }
                 }
             } header: {

@@ -41,7 +41,7 @@ async function markup(p, b) {
 
 test("each kind React draws natively writes the HTML renderer's markup: tags, classes, data-*, role, aria-* and own text, in order", async () => {
   const p = await page();
-  for (const b of [...native.map(fixture), ...["config-tomorrow-plan", "form-code", "table-grid", "table-matrix", "list-across", "row-peek", "row-chips", "row-avatar", "row-initials", "message-arriving", "message-owner", "screen-two", "screen-six", "stat-pick", "stat-pick-on"].map(fixture), ...fields, ...more]) {
+  for (const b of [...native.map(fixture), ...["config-tomorrow-plan", "form-code", "table-grid", "table-matrix", "table-rates", "list-across", "row-peek", "row-chips", "row-avatar", "row-initials", "message-arriving", "message-owner", "screen-two", "screen-six", "stat-pick", "stat-pick-on"].map(fixture), ...fields, ...more]) {
     const [want, got] = await markup(p, b);
     ok(want.length > 1, `${b.type} ${b.id}: drew nothing`);
     deepStrictEqual(got, want, `${b.type} ${b.id}`);

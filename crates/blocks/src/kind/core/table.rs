@@ -37,6 +37,28 @@ words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
 words!(TablePart { Count, Columns });
 words!(TablePhone { Cards, Grid });
+words!(FillScope { Group, All });
+
+/// How an editable column fills down: omitted or `true` within its group (else all rows below), "group", "all", or `false` to opt out.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum ColumnFill {
+    Flag(bool),
+    Scope(FillScope),
+}
+
+impl From<bool> for ColumnFill {
+    fn from(b: bool) -> Self {
+        Self::Flag(b)
+    }
+}
+
+impl From<FillScope> for ColumnFill {
+    fn from(s: FillScope) -> Self {
+        Self::Scope(s)
+    }
+}
 
 /// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -59,7 +81,7 @@ wire! {
 }
 
 wire! {
-    /// A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes and shows on a phone, a `facet` value filter and a `pin` to an edge.
+    /// A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes, edits, fills down (`fill`) and shows on a phone, a `facet` value filter and a `pin` to an edge.
     pub struct Column {
         id: String,
         label: String,
@@ -77,6 +99,7 @@ wire! {
         width: Option<u16>,
         phone: Option<PhonePart>,
         edit: Option<bool>,
+        fill: Option<ColumnFill>,
         options: Option<Vec<PickOption>>,
         facet: Option<bool>,
         pin: Option<Align>,
@@ -675,6 +698,60 @@ impl Table {
                 | ColumnKind::Pick
         );
         c.edit == Some(true) && !worked && typed
+    }
+
+    /// Whether a column fills down: editable and not opted out with `fill: false`.
+    pub fn fillable(&self, c: &Column) -> bool {
+        self.editable(c) && c.fill != Some(ColumnFill::Flag(false))
+    }
+
+    /// The fill scope of a fillable column (`"group"` or `"all"`), or `None` when fill-down is off.
+    pub fn fill_scope(&self, c: &Column) -> Option<&'static str> {
+        self.fillable(c).then_some(if c.fill == Some(ColumnFill::Scope(FillScope::All)) {
+            "all"
+        } else {
+            "group"
+        })
+    }
+
+    /// Row ids below `row` that filling down `column` writes to, stopping at the next group row unless `fill` is `"all"`.
+    pub fn fill_targets(&self, rows: &[TableRow], row: &str, column: &str) -> Vec<String> {
+        let Some(col) = self.column(column).filter(|c| self.fillable(c)) else {
+            return vec![];
+        };
+        let Some(at) = rows.iter().position(|r| r.id == row) else {
+            return vec![];
+        };
+        let Some(src) = rows.get(at) else {
+            return vec![];
+        };
+        if src.is_group() || src.fixed == Some(true) || !src.cells.contains_key(column) {
+            return vec![];
+        }
+        let all = col.fill == Some(ColumnFill::Scope(FillScope::All));
+        let mut out = vec![];
+        let mut shut = false;
+        for r in rows.iter().skip(at + 1) {
+            if r.is_group() {
+                if !all {
+                    break;
+                }
+                shut = r.is_shut();
+                continue;
+            }
+            if shut || r.fixed == Some(true) {
+                continue;
+            }
+            out.push(r.id.clone());
+        }
+        out
+    }
+
+    /// The status line shown while dragging a fill handle over `count` target rows.
+    pub fn fill_status(c: &Column, v: &Cell, count: usize, thai: bool) -> String {
+        let shown = c.shown(v, thai);
+        let noun = if count == 1 { "row" } else { "rows" };
+        format!("{shown} → {count} {noun} · release to fill · Escape cancels")
     }
 
     /// A row's name: its first column's cell as drawn, else its id.

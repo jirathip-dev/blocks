@@ -182,6 +182,44 @@ extension Table {
         c.edit == true && calc?[c.id] == nil && [.text, .number, .money, .date, .check, .pick].contains(c.kind)
     }
 
+    /// Whether a column fills down: editable and not opted out with `fill: false`.
+    public func fillable(_ c: Column) -> Bool {
+        editable(c) && c.fill != .bool(false)
+    }
+
+    /// The fill scope of a fillable column (`"group"` or `"all"`), or nil when fill-down is off.
+    public func fillScope(_ c: Column) -> String? {
+        guard fillable(c) else { return nil }
+        return c.fill == .fillScope(.all) ? "all" : "group"
+    }
+
+    /// Row ids below `row` that filling down `column` writes to, stopping at the next group row unless `fill` is `"all"`.
+    public func fillTargets(in rows: [TableRow], row: String, column id: String) -> [String] {
+        guard let col = column(id), fillable(col), let at = rows.firstIndex(where: { $0.id == row }) else { return [] }
+        let src = rows[at]
+        guard src.group != true, src.fixed != true, src.cells[id] != nil else { return [] }
+        let all = col.fill == .fillScope(.all)
+        var out: [String] = []
+        var isShut = false
+        for r in rows.dropFirst(at + 1) {
+            if r.group == true {
+                if !all { break }
+                isShut = r.shut
+                continue
+            }
+            if isShut || r.fixed == true { continue }
+            out.append(r.id)
+        }
+        return out
+    }
+
+    /// The status line shown while dragging a fill handle over `count` target rows.
+    public static func fillStatus(_ c: Column, _ v: Cell, count: Int, thai: Bool = false) -> String {
+        let text = c.shown(v, thai: thai) { Column.plain($0) ?? "" }
+        let noun = count == 1 ? "row" : "rows"
+        return "\(text) → \(count) \(noun) · release to fill · Escape cancels"
+    }
+
     /// A row's name: its first column's cell as drawn, else its id.
     public func name(_ r: TableRow) -> String {
         guard let c = columns.first else { return r.id }

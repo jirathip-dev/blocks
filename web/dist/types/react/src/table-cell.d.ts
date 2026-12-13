@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import type { Cell, Column } from "../../src/core/index.ts";
+import type { Cell, Column, Table, TableRow } from "../../src/core/index.ts";
 import { type CellEdit } from "../../src/core/kind/table.ts";
+import { type Fill } from "../../src/gesture.ts";
 import { type Attrs } from "./h.ts";
 export type Pos = {
     row: string;
@@ -13,3 +14,17 @@ export declare const isEdit: (v: unknown) => v is CellEdit;
 export declare function cell(tag: "td" | "th", c: Column, part: string, kids: ReactNode[], blank: boolean, attrs?: Attrs): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
+export declare function slide(b: Table, box: Element | null, order: string[] | null, g: string): void;
+export declare function fillBar(b: Table, f: Fill | null): ReactNode;
+type FillOps = {
+    box: () => Element | null;
+    rows: () => TableRow[];
+    b: () => Table;
+    row: string;
+    col: string;
+    show: (f: Fill | null) => void;
+    send: (v: Cell, ids: string[]) => void;
+};
+export declare function fillHandle(ops: FillOps): ReactNode;
+export declare function fillButton(b: Table, rows: TableRow[], r: TableRow, x: Column, liveRow: () => TableRow | undefined, send: (v: Cell, ids: string[]) => void): ReactNode;
+export {};

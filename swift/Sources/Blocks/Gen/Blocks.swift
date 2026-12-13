@@ -771,6 +771,7 @@ public struct Column: Codable, Equatable, Sendable {
     public var edit: Bool?
     public var era: Era?
     public var facet: Bool?
+    public var fill: ColumnFill?
     public var hide: Bool?
     public var id: String
     public var kind: ColumnKind
@@ -785,13 +786,14 @@ public struct Column: Codable, Equatable, Sendable {
     public var unit: String?
     public var width: Int?
 
-    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, facet: Bool? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, pin: Align? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
+    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, facet: Bool? = nil, fill: ColumnFill? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, pin: Align? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
         self.align = align
         self.currency = currency
         self.digits = digits
         self.edit = edit
         self.era = era
         self.facet = facet
+        self.fill = fill
         self.hide = hide
         self.id = id
         self.kind = kind
@@ -815,6 +817,22 @@ public struct ColumnBand: Codable, Equatable, Sendable {
     public init(columns: [String], label: String) {
         self.columns = columns
         self.label = label
+    }
+}
+
+public enum ColumnFill: Codable, Equatable, Sendable {
+    case bool(Bool)
+    case fillScope(FillScope)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? FillScope(from: decoder) { self = .fillScope(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no ColumnFill")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .bool(let v): try v.encode(to: encoder)
+        case .fillScope(let v): try v.encode(to: encoder)
+        }
     }
 }
 
@@ -1392,6 +1410,14 @@ public struct FileRef: Codable, Equatable, Sendable {
         self.name = name
         self.src = src
     }
+}
+
+public struct FillScope: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let group = Self(rawValue: "group")
+    public static let all = Self(rawValue: "all")
+    public static let allCases: [Self] = [.group, .all]
 }
 
 public struct Finding: Codable, Equatable, Sendable {

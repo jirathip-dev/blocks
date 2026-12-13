@@ -1,5 +1,7 @@
 import { type Event, type Nudge, type Phase, type Rules, same, step } from "./core/gesture.ts";
-import type { Confirm, Gesture } from "./gen/types.ts";
+import { fillTargets, grid as tableRules, parse } from "./core/kind/table.ts";
+import { at } from "./core/table.ts";
+import type { Cell, Column, Confirm, Gesture, Table, TableRow } from "./gen/types.ts";
 
 /// An item whose action is out: the data it was grabbed from, its candidate, and how its view draws it back.
 export type Held = { start: unknown; c: unknown; back: (ok: boolean) => void };
@@ -184,6 +186,7 @@ function sends<B extends Block, G, C>(el: HTMLElement | undefined, c: Driven, o:
   if (start === null) return null;
   const k = key(o.block, o.item);
   let p: Phase<C> = { at: "idle" };
+  let inflight: Promise<boolean> = Promise.resolve(false);
   const go = (e: Event<C>) => {
     const [next, fx] = step(p, e, start);
     p = next;
@@ -193,22 +196,24 @@ function sends<B extends Block, G, C>(el: HTMLElement | undefined, c: Driven, o:
     const h: Held = { start, c: fx.send, back };
     c.held?.set(k, h);
     say("sending");
-    void c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: fx.send } }, el).catch(() => false).then((ok) => {
+    inflight = c.act({ action: o.gesture.action, block: o.block.id, values: { [o.gesture.name]: fx.send } }, el).catch(() => false).then((ok) => {
       c.held?.delete(k);
       h.back(ok);
       say(ok ? o.rules.says(o.block, o.grab, fx.send) : "not changed");
+      return ok;
     });
   };
-  return { go, idle: () => p.at === "idle" };
+  return { go, idle: () => p.at === "idle", done: () => inflight };
 }
 
 /// Sets one cell at once to what `reach` gives, as a typed cell's Enter does: a tick box's click or Space.
-export function ticked<B extends Block, G, C>(el: HTMLElement | undefined, c: Driven, o: Omit<Typed<B, G, C>, "left">, reach: string): void {
+export function ticked<B extends Block, G, C>(el: HTMLElement | undefined, c: Driven, o: Omit<Typed<B, G, C>, "left">, reach: string): Promise<boolean> {
   const m = sends(el, c, o);
-  if (!m) return;
+  if (!m) return Promise.resolve(false);
   m.go({ on: "press" });
   m.go({ on: "move", c: o.rules.candidate(o.block, o.grab, reach) });
   m.go({ on: "release" });
+  return m.done();
 }
 
 /// Runs one cell's edit on its input, as `gestured` does a drag: typing previews, Enter, Tab or leaving sends once, Escape puts it back.
@@ -295,5 +300,129 @@ export function steered<B, G, R, C>(el: HTMLElement, o: Steered<B, G, R, C>): vo
     if (c === null) return go({ on: "cancel" });
     go({ on: "move", c });
     go({ on: "release" });
+  });
+}
+
+function pulled<C>(el: HTMLElement, o: { start: C; reach: (x: number, y: number, dy: number) => C | null; show: (c: C | null) => void; send: (c: C) => void }): void {
+  let p: Phase<C> = { at: "idle" };
+  let [x0, y0] = [0, 0];
+  const esc = (e: KeyboardEvent) => {
+    if (e.key !== "Escape") return;
+    e.preventDefault();
+    go({ on: "cancel" });
+  };
+  const go = (e: Event<C>) => {
+    const [next, fx] = step(p, e, o.start);
+    p = next;
+    el.dataset["phase"] = p.at;
+    if (p.at === "previewing") o.show(p.c);
+    if (p.at === "idle" || p.at === "dragging") o.show(null);
+    if (p.at === "idle") document.removeEventListener("keydown", esc, true);
+    if (!fx || fx === "tap") return;
+    document.removeEventListener("keydown", esc, true);
+    o.send(fx.send);
+    go({ on: "answer", ok: true });
+    go({ on: "settled" });
+  };
+  const live = () => p.at === "pressed" || p.at === "dragging" || p.at === "previewing";
+  el.style.touchAction = "none";
+  el.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || p.at !== "idle") return;
+    e.stopPropagation();
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    [x0, y0] = [e.clientX, e.clientY];
+    document.addEventListener("keydown", esc, true);
+    go({ on: "press" });
+  });
+  el.addEventListener("pointermove", (e) => {
+    const [dx, dy] = [e.clientX - x0, e.clientY - y0];
+    if (live() && (p.at !== "pressed" || Math.hypot(dx, dy) >= 4)) go({ on: "move", c: o.reach(e.clientX, e.clientY, dy) });
+  });
+  el.addEventListener("pointerup", () => live() && go({ on: "release" }));
+  el.addEventListener("pointercancel", () => go({ on: "cancel" }));
+}
+
+/// An active fill-down drag preview: source cell, copied value, and previewed target row ids.
+export type Fill = { row: string; col: string; value: Cell; rows: string[] };
+
+type FillKeyEvent = { ctrlKey: boolean; metaKey: boolean; altKey: boolean; key: string; target: EventTarget | null; preventDefault: () => void };
+
+const isFillKey = (e: FillKeyEvent) =>
+  ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "d") || (e.altKey && !e.ctrlKey && !e.metaKey && e.key === "ArrowDown");
+
+/// Commits a cell's edited or current value down to `targets`, cancelling any open input first.
+export function commitFill(b: Table, row: TableRow | undefined, col: Column | undefined, inp: HTMLInputElement | null, targets: string[], send: (v: Cell, ids: string[]) => void): boolean {
+  if (!row || !col || !targets.length) return false;
+  const saved = b.rows.find((r) => r.id === row.id)?.cells[col.id];
+  const val = (inp ? parse(col, inp.value) : null) ?? at(row, col.id);
+  if (val === undefined) return false;
+  if (inp) inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  send(val, inp && val !== saved ? [row.id, ...targets] : targets);
+  return true;
+}
+
+/// Handles Ctrl/⌘+D or Alt+↓ on a cell or its open input; returns true when handled.
+export function tryFillKey(e: FillKeyEvent, b: Table, rows: TableRow[], p: { row: string; col: string }, send: (v: Cell, ids: string[]) => void): boolean {
+  if (!isFillKey(e)) return false;
+  const x = b.columns.find((c) => c.id === p.col), src = rows.find((r) => r.id === p.row);
+  const inp = e.target instanceof HTMLInputElement && e.target.classList.contains("tbi") ? e.target : null;
+  if (!commitFill(b, src, x, inp, fillTargets(b, rows, p.row, p.col), send)) return false;
+  e.preventDefault();
+  return true;
+}
+
+const cellReach = (v: Cell): string => (typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : "");
+
+function fillCount(tbody: Element | null, targets: string[], y: number, dy: number): number {
+  if (!targets.length) return 0;
+  const byId = new Map(Array.from(tbody?.querySelectorAll<HTMLElement>("tr[data-id]") ?? []).map((tr) => [tr.dataset["id"] ?? "", tr]));
+  let measured = 0;
+  let hit = 0;
+  for (const id of targets) {
+    const r = byId.get(id)?.getBoundingClientRect();
+    if (!r || r.height <= 0) continue;
+    measured++;
+    if (y >= r.top) hit++;
+  }
+  return measured > 0 ? hit : dy <= 0 ? 0 : Math.min(targets.length, Math.round(dy / 44));
+}
+
+/// Sends one edit action per target row with `value` through the gesture driver.
+export async function applyFill(b: Table, c: Driven, col: string, value: Cell, ids: string[], onCell: (p: { row: string; col: string }, at: string) => void, cellEl: (p: { row: string; col: string }) => HTMLElement | undefined): Promise<void> {
+  const gesture = b.edit;
+  if (!gesture || !ids.length) return;
+  const reach = cellReach(value);
+  for (const row of ids) {
+    const p = { row, col };
+    await ticked(cellEl(p), c, { block: b, gesture, rules: tableRules, grab: { row, column: col }, item: `${p.row}\n${p.col}`, show: (at) => onCell(p, at) }, reach);
+  }
+}
+
+/// Wires pointer drag-to-fill on a cell's handle element.
+export function wireFill(el: HTMLElement, o: { box: () => Element | null; rows: () => TableRow[]; b: () => Table; row: string; col: string; show: (f: Fill | null) => void; send: (v: Cell, ids: string[]) => void }): void {
+  let active: { value: Cell; targets: string[] } | null = null;
+  const load = () => {
+    const b = o.b(), rows = o.rows(), r = rows.find((x) => x.id === o.row), v = r?.cells[o.col];
+    return v === undefined ? null : { value: v, targets: fillTargets(b, rows, o.row, o.col) };
+  };
+  pulled<string[]>(el, {
+    start: [],
+    reach: (_x, y, dy) => {
+      active ??= load();
+      const k = active ? fillCount(o.box()?.querySelector("tbody") ?? null, active.targets, y, dy) : 0;
+      return active && k > 0 ? active.targets.slice(0, k) : null;
+    },
+    show: (ids) => {
+      if (!ids || !ids.length) return ((active = null), o.show(null));
+      active ??= load();
+      o.show(active ? { row: o.row, col: o.col, value: active.value, rows: ids } : null);
+    },
+    send: (ids) => {
+      const cur = active ?? load();
+      active = null;
+      o.show(null);
+      if (cur && ids.length) o.send(cur.value, ids);
+    },
   });
 }

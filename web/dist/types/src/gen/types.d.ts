@@ -314,6 +314,7 @@ export type Column = {
     edit?: boolean | null;
     era?: Era | null;
     facet?: boolean | null;
+    fill?: ColumnFill | null;
     hide?: boolean | null;
     id: string;
     kind: ColumnKind;
@@ -332,6 +333,7 @@ export type ColumnBand = {
     columns: string[];
     label: string;
 };
+export type ColumnFill = boolean | FillScope;
 export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
 export type Composer = {
     action: string;
@@ -542,6 +544,7 @@ export type FileRef = {
     name?: string | null;
     src?: string | null;
 };
+export type FillScope = "group" | "all";
 export type Finding = {
     at: string;
     file: string;

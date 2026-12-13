@@ -325,3 +325,82 @@ fn at_390_a_phone_grid_table_pins_its_first_column_while_the_rest_scrolls_sidewa
     scroll_x(&mut p, over, -200.0);
     assert!(wb2 - x(&p, "24") > 20.0, "unpinned first column stayed put");
 }
+
+fn wide_rates() -> crate::support::run::Run {
+    let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
+    crate::support::run::sized(fixture("table-rates.json"), Some(wide))
+}
+
+fn rate_edits(column: &str, rows: &[&str], value: u64) -> Vec<(String, String, Value)> {
+    rows.iter()
+        .map(|row| {
+            (
+                "rates".into(),
+                "set-rate".into(),
+                json!({"cell": {"row": row, "column": column, "value": value}}),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn fill_down_keyboard_respects_group_boundary_all_opt_out_and_edit() {
+    let mut r = wide_rates();
+    assert!(!r.has("Fill down Worker, Somchai P."));
+    assert!(r.has("Fill down Daily rate, Somchai P."));
+    assert!(r.has("Fill down Fuel, Somchai P."));
+    r.press("Somchai P.");
+    assert_eq!(
+        sent(&r.pass(vec![key(egui::Key::D, egui::Modifiers::CTRL)])),
+        Vec::<(String, String, Value)>::new()
+    );
+    r.press("1,000");
+    let events = r.pass(vec![key(egui::Key::D, egui::Modifiers::CTRL)]);
+    assert_eq!(sent(&events), rate_edits("rate", &["w2", "w3"], 1000));
+    r.pass(vec![]);
+    r.press("180");
+    let events = r.pass(vec![key(egui::Key::ArrowDown, egui::Modifiers::ALT)]);
+    assert_eq!(sent(&events), rate_edits("fuel", &["w2", "w3", "w4", "w5"], 180));
+    r.pass(vec![]);
+    r.press("1,000");
+    r.pass(vec![
+        key(egui::Key::A, egui::Modifiers::COMMAND),
+        egui::Event::Text("1200".into()),
+    ]);
+    let edited = r.pass(vec![key(egui::Key::D, egui::Modifiers::CTRL)]);
+    assert_eq!(sent(&edited), rate_edits("rate", &["w1", "w2", "w3"], 1200));
+    let phone = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0));
+    let narrow = crate::support::run::sized(fixture("table-rates.json"), Some(phone));
+    assert!(narrow.has("Workers & rates") && narrow.has("Somchai P."));
+}
+
+#[test]
+fn fill_down_drag_previews_cancels_on_escape_and_fills_on_release() {
+    let mut r = wide_rates();
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+    let grip = r.node("Fill down Daily rate, Somchai P.").bounds().unwrap();
+    let start = egui::pos2(mid(grip.x0, grip.x1), mid(grip.y0, grip.y1));
+    let target = r.node("Wanida T.").bounds().unwrap();
+    let over = egui::pos2(start.x, mid(target.y0, target.y1));
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    let none = Vec::<(String, String, Value)>::new();
+    let status = "1,000 → 2 rows · release to fill · Escape cancels";
+    r.pass(vec![egui::Event::PointerMoved(start), button(start, true)]);
+    r.pass(vec![egui::Event::PointerMoved(over)]);
+    assert!(r.has(status));
+    assert_eq!(sent(&r.pass(vec![key(egui::Key::Escape, egui::Modifiers::NONE)])), none);
+    assert!(!r.has(status));
+    assert_eq!(sent(&r.pass(vec![egui::Event::PointerMoved(over)])), none);
+    assert!(!r.has(status));
+    assert_eq!(sent(&r.pass(vec![button(over, false)])), none);
+    r.pass(vec![egui::Event::PointerMoved(start), button(start, true)]);
+    r.pass(vec![egui::Event::PointerMoved(over)]);
+    assert!(r.has(status));
+    let done = r.pass(vec![button(over, false)]);
+    assert_eq!(sent(&done), rate_edits("rate", &["w2", "w3"], 1000));
+}

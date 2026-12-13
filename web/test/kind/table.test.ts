@@ -543,3 +543,106 @@ test("on a phone a pick cell is the row's tag, and its sheet field opens the sam
   deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [{ row: "crane", column: "ccy", value: "THB" }]);
   await page.close();
 });
+
+const rates = JSON.parse(read("../../../fixtures/blocks/table-rates.json"));
+
+test("editable columns default to fill within their group, fill: false opts out, and dragging previews, clamps, cancels on Escape, and sends one edit per filled row", async () => {
+  const { page } = await open({ block: rates });
+  strictEqual(await at(page, "w1", "worker").locator(".tbfh").count(), 0);
+  strictEqual(await at(page, "w1", "worker").getAttribute("data-fill"), null);
+  strictEqual(await at(page, "w1", "rate").getAttribute("data-fill"), "group");
+  strictEqual(await at(page, "w1", "fuel").getAttribute("data-fill"), "all");
+  strictEqual(await at(page, "w1", "rate").locator(".tbfh").count(), 1);
+  strictEqual(await at(page, "w3", "rate").locator(".tbfh").count(), 0);
+  const start = await at(page, "w1", "rate").locator(".tbfh").boundingBox();
+  const w3 = await at(page, "w3", "rate").boundingBox();
+  const w4 = await at(page, "w4", "rate").boundingBox();
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(w4.x + w4.width / 2, w4.y + w4.height / 2, { steps: 6 });
+  strictEqual(await page.locator(".tbfs").innerText(), "1,000 → 2 rows · release to fill · Escape cancels");
+  strictEqual(await at(page, "w2", "rate").innerText(), "1,000");
+  strictEqual(await at(page, "w3", "rate").innerText(), "1,000");
+  strictEqual(await at(page, "w4", "rate").innerText(), "650");
+  ok((await at(page, "w2", "rate").getAttribute("class")).includes("fill"));
+  ok(!(await at(page, "w4", "rate").getAttribute("class")).includes("fill"));
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  strictEqual(await page.locator(".tbfs").count(), 0);
+  strictEqual(await at(page, "w2", "rate").innerText(), "850");
+  deepStrictEqual(await page.evaluate(() => window.sent), []);
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(w3.x + w3.width / 2, w3.y + w3.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForFunction(() => window.sent.length === 2);
+  deepStrictEqual(await page.evaluate(() => window.sent), [
+    { action: "set-rate", block: "rates", values: { cell: { row: "w2", column: "rate", value: 1000 } } },
+    { action: "set-rate", block: "rates", values: { cell: { row: "w3", column: "rate", value: 1000 } } },
+  ]);
+  await page.close();
+});
+
+test("Ctrl+D and Alt+ArrowDown fill down within the group, cross groups for fill: all, skip fixed rows, and ignore fill: false", async () => {
+  const { page } = await open({ block: rates });
+  await at(page, "w1", "worker").focus();
+  await page.keyboard.press("Control+d");
+  await page.keyboard.press("Alt+ArrowDown");
+  deepStrictEqual(await page.evaluate(() => window.sent), []);
+  await at(page, "w1", "rate").focus();
+  await page.keyboard.press("Control+d");
+  await page.waitForFunction(() => window.sent.length === 2);
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [
+    { row: "w2", column: "rate", value: 1000 },
+    { row: "w3", column: "rate", value: 1000 },
+  ]);
+  await page.evaluate(() => (window.sent = []));
+  await at(page, "w1", "fuel").focus();
+  await page.keyboard.press("Alt+ArrowDown");
+  await page.waitForFunction(() => window.sent.length === 4);
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [
+    { row: "w2", column: "fuel", value: 180 },
+    { row: "w3", column: "fuel", value: 180 },
+    { row: "w4", column: "fuel", value: 180 },
+    { row: "w5", column: "fuel", value: 180 },
+  ]);
+  await page.evaluate(() => (window.sent = []));
+  await at(page, "w1", "rate").click();
+  await at(page, "w1", "rate").locator(".tbi").fill("1200");
+  await page.keyboard.press("Control+d");
+  await page.waitForFunction(() => window.sent.length === 3);
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [
+    { row: "w1", column: "rate", value: 1200 },
+    { row: "w2", column: "rate", value: 1200 },
+    { row: "w3", column: "rate", value: 1200 },
+  ]);
+  await page.close();
+  const flat = { ...rates, rows: rates.rows.filter((r) => !r.group) };
+  const ungrouped = await open({ block: flat });
+  await at(ungrouped.page, "w1", "rate").focus();
+  await ungrouped.page.keyboard.press("Meta+d");
+  await ungrouped.page.waitForFunction(() => window.sent.length === 4);
+  deepStrictEqual(await ungrouped.page.evaluate(() => window.sent.map((a) => a.values.cell)), [
+    { row: "w2", column: "rate", value: 1000 },
+    { row: "w3", column: "rate", value: 1000 },
+    { row: "w4", column: "rate", value: 1000 },
+    { row: "w5", column: "rate", value: 1000 },
+  ]);
+  await ungrouped.page.close();
+});
+
+test("on a phone a fillable column gets a Fill down action in the row sheet, omitted for fill: false", async () => {
+  const { page } = await open({ block: rates, width: 390 });
+  await page.locator('tr[data-id="w1"] .tbo button').click();
+  const sheet = page.locator(".tbsh [role=dialog]");
+  strictEqual(await sheet.getByRole("button", { name: "Fill down Worker" }).count(), 0);
+  await sheet.getByRole("textbox", { name: "Daily rate, Somchai P." }).fill("1200");
+  await sheet.getByRole("button", { name: "Fill down Daily rate" }).click();
+  await page.waitForFunction(() => window.sent.length === 3);
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [
+    { row: "w1", column: "rate", value: 1200 },
+    { row: "w2", column: "rate", value: 1200 },
+    { row: "w3", column: "rate", value: 1200 },
+  ]);
+  await page.close();
+});

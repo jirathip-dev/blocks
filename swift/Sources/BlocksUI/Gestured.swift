@@ -1,5 +1,8 @@
 import Blocks
 import SwiftUI
+#if canImport(AppKit)
+import AppKit
+#endif
 
 private struct ActedKey: EnvironmentKey {
     fileprivate static var defaultValue: (@MainActor (BlockAction) async -> Bool)? { nil }
@@ -349,3 +352,135 @@ private func setCell(
     guard case .send(let c)? = d.on(.release) else { return }
     sendCell(table, grab, c, out, act: act, acted: acted, back: {})
 }
+
+/// Shared drag state for a table fill handle so Escape cancels across frames until pointer release.
+internal struct FillSession: Equatable {
+    internal var phase: Phase<[String]> = .idle
+    internal var cancelled = false
+
+    internal mutating func drag(targets: [String], locationY: CGFloat, translationY: CGFloat, rowYs: [String: CGFloat]) -> [String]? {
+        if cancelled { return nil }
+        if phase == .idle { phase = step(phase, .press, start: []).0 }
+        let ids = Self.pick(targets: targets, locationY: locationY, translationY: translationY, rowYs: rowYs)
+        let (next, _) = step(phase, .move(ids), start: [])
+        phase = next
+        if case .previewing(let preview) = next, !preview.isEmpty { return preview }
+        return nil
+    }
+
+    @discardableResult
+    internal mutating func cancel() -> Bool {
+        guard phase != .idle else { return false }
+        phase = step(phase, .cancel, start: []).0
+        cancelled = true
+        return true
+    }
+
+    internal mutating func end() -> [String] {
+        if cancelled {
+            cancelled = false
+            phase = .idle
+            return []
+        }
+        let (_, fx) = step(phase, .release, start: [])
+        phase = .idle
+        if case .send(let ids) = fx { return ids }
+        return []
+    }
+
+    internal static func pick(targets: [String], locationY: CGFloat, translationY: CGFloat, rowYs: [String: CGFloat]) -> [String] {
+        var measured = 0
+        var hit = 0
+        for (i, id) in targets.enumerated() {
+            guard let top = rowYs[id] else { continue }
+            measured += 1
+            if locationY >= top { hit = i + 1 }
+        }
+        if measured > 0 { return Array(targets.prefix(hit)) }
+        let n = min(targets.count, max(0, Int((translationY / 44).rounded())))
+        return Array(targets.prefix(n))
+    }
+}
+
+/// One fill-handle drag: pressing arms it, moving down previews target rows, releasing sends once, Escape cancels.
+internal struct Filled: ViewModifier {
+    internal let targets: [String]
+    internal let rowYs: [String: CGFloat]
+    @Binding internal var session: FillSession
+    internal let show: ([String]?) -> Void
+    internal let send: ([String]) -> Void
+    #if canImport(AppKit)
+    @State private var escapeMonitor: Any?
+    #endif
+
+    internal func body(content: Content) -> some View {
+        content.gesture(
+            DragGesture(minimumDistance: Scale.pad, coordinateSpace: .global)
+                .onChanged { v in
+                    let ids = session.drag(targets: targets, locationY: v.location.y, translationY: v.translation.height, rowYs: rowYs)
+                    #if canImport(AppKit)
+                    armEscape()
+                    #endif
+                    show(ids)
+                }
+                .onEnded { _ in
+                    #if canImport(AppKit)
+                    disarmEscape()
+                    #endif
+                    let ids = session.end()
+                    show(nil)
+                    if !ids.isEmpty { send(ids) }
+                })
+            .onDisappear {
+                #if canImport(AppKit)
+                disarmEscape()
+                #endif
+            }
+    }
+
+    #if canImport(AppKit)
+    @MainActor
+    private func armEscape() {
+        guard escapeMonitor == nil, session.phase != .idle else { return }
+        escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            guard event.keyCode == 53 else { return event }
+            let consumed = MainActor.assumeIsolated { () -> Bool in
+                guard session.cancel() else { return false }
+                show(nil)
+                disarmEscape()
+                return true
+            }
+            return consumed ? nil : event
+        }
+    }
+
+    @MainActor
+    private func disarmEscape() {
+        guard let m = escapeMonitor else { return }
+        NSEvent.removeMonitor(m)
+        escapeMonitor = nil
+    }
+    #endif
+}
+
+@MainActor
+internal func fillCells(
+    _ table: Blocks.Table, _ col: Column, _ value: Cell, _ targets: [String], _ grid: Binding<GridState>,
+    act: @escaping @MainActor (BlockAction) -> Void, acted: (@MainActor (BlockAction) async -> Bool)?
+) {
+    guard let edit = table.edit, !targets.isEmpty else { return }
+    for id in targets {
+        let e = CellEdit(row: id, column: col.id, value: value)
+        let k = GridState.key(id, col.id)
+        grid.wrappedValue.out[k] = value
+        let a = BlockAction(action: edit.action, values: [edit.name: e.json])
+        Task { @MainActor in
+            var ok = true
+            if let acted { ok = await acted(a) } else { act(a) }
+            grid.wrappedValue.out[k] = nil
+            if !ok { grid.wrappedValue.refused = k }
+        }
+    }
+    announce("Filled \(targets.count) \(targets.count == 1 ? "row" : "rows")")
+}
+

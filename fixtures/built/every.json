@@ -7431,6 +7431,127 @@
       "type": "table"
     },
     {
+      "columns": [
+        {
+          "edit": true,
+          "fill": false,
+          "id": "worker",
+          "kind": "text",
+          "label": "Worker",
+          "phone": "title",
+          "width": 18
+        },
+        {
+          "digits": 0,
+          "edit": true,
+          "id": "rate",
+          "kind": "number",
+          "label": "Daily rate",
+          "unit": "฿"
+        },
+        {
+          "digits": 0,
+          "edit": true,
+          "fill": "group",
+          "id": "allowance",
+          "kind": "number",
+          "label": "Allowance",
+          "unit": "฿"
+        },
+        {
+          "digits": 0,
+          "edit": true,
+          "fill": "all",
+          "id": "fuel",
+          "kind": "number",
+          "label": "Fuel",
+          "unit": "฿"
+        }
+      ],
+      "edit": {
+        "action": "set-rate",
+        "name": "cell"
+      },
+      "fallback": {
+        "subtitle": "6 rows",
+        "title": "Workers & rates"
+      },
+      "id": "rates",
+      "rows": [
+        {
+          "cells": {
+            "worker": "Contractors"
+          },
+          "group": true,
+          "id": "g-con"
+        },
+        {
+          "cells": {
+            "allowance": 200,
+            "fuel": 180,
+            "rate": 1000,
+            "worker": "Somchai P."
+          },
+          "id": "w1"
+        },
+        {
+          "cells": {
+            "allowance": 150,
+            "fuel": 150,
+            "rate": 850,
+            "worker": "Nattaya K."
+          },
+          "id": "w2"
+        },
+        {
+          "cells": {
+            "allowance": 150,
+            "fuel": 100,
+            "rate": 850,
+            "worker": "Arthit W."
+          },
+          "id": "w3"
+        },
+        {
+          "cells": {
+            "worker": "Employees"
+          },
+          "group": true,
+          "id": "g-emp"
+        },
+        {
+          "cells": {
+            "allowance": 100,
+            "fuel": 100,
+            "rate": 650,
+            "worker": "Wanida T."
+          },
+          "id": "w4"
+        },
+        {
+          "cells": {
+            "allowance": 100,
+            "fuel": 100,
+            "rate": 650,
+            "worker": "Kittipong S."
+          },
+          "id": "w5"
+        },
+        {
+          "cells": {
+            "allowance": 100,
+            "fuel": 100,
+            "rate": 650,
+            "worker": "Pranee L."
+          },
+          "fixed": true,
+          "id": "w6"
+        }
+      ],
+      "title": "Workers & rates",
+      "type": "table"
+    },
+    {
       "done": true,
       "fallback": {
         "title": "Stop 3 of 8"

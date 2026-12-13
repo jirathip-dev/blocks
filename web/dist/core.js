@@ -3392,6 +3392,16 @@ var defs = {
           "null"
         ]
       },
+      "fill": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ColumnFill"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "hide": {
         "type": [
           "boolean",
@@ -3507,6 +3517,16 @@ var defs = {
       "columns"
     ],
     "type": "object"
+  },
+  "ColumnFill": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/FillScope"
+      }
+    ]
   },
   "ColumnKind": {
     "anyOf": [
@@ -4858,6 +4878,20 @@ var defs = {
       "id"
     ],
     "type": "object"
+  },
+  "FillScope": {
+    "anyOf": [
+      {
+        "enum": [
+          "group",
+          "all"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Fold": {
     "properties": {

@@ -54,6 +54,38 @@ export function parse(c: Column, text: string): Cell | null {
 
 /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
 export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check", "pick"].includes(c.kind);
+const fillable = (b: Table, c: Column) => editable(b, c) && c.fill !== false;
+/// The fill scope of a fillable column (`"group"` or `"all"`), or null when fill-down is off.
+export const fillScope = (b: Table, c: Column): "group" | "all" | null => (fillable(b, c) ? (c.fill === "all" ? "all" : "group") : null);
+
+/// Row ids below `rowId` that filling down `colId` writes to, stopping at the next group row unless `fill` is `"all"`.
+export function fillTargets(b: Table, rows: TableRow[], rowId: string, colId: string): string[] {
+  const col = column(b, colId);
+  if (!col || !fillable(b, col)) return [];
+  const atRow = rows.findIndex((r) => r.id === rowId);
+  if (atRow < 0) return [];
+  const src = rows[atRow];
+  if (!src || src.group === true || src.fixed === true || src.cells[colId] === undefined) return [];
+  const all = col.fill === "all";
+  const out: string[] = [];
+  let isShut = false;
+  for (let i = atRow + 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r) continue;
+    if (r.group === true) {
+      if (!all) break;
+      isShut = shut(r);
+      continue;
+    }
+    if (isShut || r.fixed === true) continue;
+    out.push(r.id);
+  }
+  return out;
+}
+
+/// The status line shown while dragging a fill handle over `count` target rows.
+export const fillStatus = (c: Column, v: Cell, count: number, thai = false) => `${shown(c, v, thai)} → ${count} ${count === 1 ? "row" : "rows"} · release to fill · Escape cancels`;
+
 /// A row's name: its first column's cell as drawn, else its id.
 export const named = (b: Table, r: TableRow) => {
   const c = b.columns[0];

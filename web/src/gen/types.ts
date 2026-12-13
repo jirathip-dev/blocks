@@ -76,9 +76,11 @@ export type ChoiceOption = { acts?: Act[] | null; confirm?: Confirm | null; labe
 
 export type ColourField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; palette?: SeriesHue[] | null; show?: Expr | null; value?: SeriesHue | null; was?: string | null };
 
-export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; facet?: boolean | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; pin?: Align | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
+export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; facet?: boolean | null; fill?: ColumnFill | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; pin?: Align | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 
 export type ColumnBand = { columns: string[]; label: string };
+
+export type ColumnFill = boolean | FillScope;
 
 export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
 
@@ -139,6 +141,8 @@ export type Figure = { act?: string | null; avatar?: string | null; avatars?: Pe
 export type FileLink = { name: string; src: string };
 
 export type FileRef = { id: string; name?: string | null; src?: string | null };
+
+export type FillScope = "group" | "all";
 
 export type Finding = { at: string; file: string; fix: string; line?: number | null; message: string; rule: string; severity: Severity; steps?: string | null };
 
