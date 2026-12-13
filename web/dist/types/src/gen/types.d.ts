@@ -208,6 +208,7 @@ export type Button = {
     values?: Record<string, unknown> | null;
 };
 export type ButtonStyle = "primary" | "plain" | "destructive";
+export type ButtonsAt = "footer" | "header";
 export type Bye = {
     why: Why;
 };
@@ -217,6 +218,7 @@ export type Card = {
     badges?: Chip[] | null;
     blocks?: Block[] | null;
     buttons?: Block[] | null;
+    buttons_at?: ButtonsAt | null;
     color?: string | null;
     divider?: boolean | null;
     dot?: Tone | null;

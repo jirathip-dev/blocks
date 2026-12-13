@@ -1,9 +1,13 @@
+use serde::{Deserialize, Serialize};
+
 use crate::kind::{Act, Block, CardKind, Chip, Fit, Fold, Label, Popover, Row, Shown, Stat, Tap, Time, Tone, Toned};
 
 listed! { 5: Card(Card) = "card" }
 
+words!(ButtonsAt { Footer, Header });
+
 kind! {
-    /// A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, and `divider` separates header from blocks.
+    /// A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, `divider` separates header from blocks, and `buttons_at: "header"` places `buttons` beside the title (wrapping under it on phones; default `"footer"`).
     pub struct Card {
         id: Option<String>,
         kind: Option<CardKind>,
@@ -18,6 +22,7 @@ kind! {
         avatars: Option<Vec<String>>,
         divider: Option<bool>,
         buttons: Option<Vec<Block>>,
+        buttons_at: Option<ButtonsAt>,
         tap: Option<Tap>,
         push: Option<bool>,
         blocks: Option<Vec<Block>>,

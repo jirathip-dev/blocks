@@ -1,5 +1,6 @@
 [
   {"type":"card","id":"f","title":"Folded","fold":{"line":"3 waiting","main":{"label":"Yes","action":"pick","value":"yes"}}},
   {"type":"card","id":"k","title":"Ask","tone":"r","buttons":[{"type":"button","id":"ok","label":"OK","action":"ok","style":"primary"},{"type":"button","id":"web","label":"Site","tap":{"url":"https://x.test/s"}}]},
-  {"type":"card","id":"d","title":"Order","subtitle":"Out","divider":true,"blocks":[{"type":"row","id":"dr","title":"To","value":"Home"}]}
+  {"type":"card","id":"d","title":"Order","subtitle":"Out","divider":true,"blocks":[{"type":"row","id":"dr","title":"To","value":"Home"}]},
+  {"type":"card","id":"h","title":"Job","buttons_at":"header","buttons":[{"type":"button","id":"chg","label":"Change","action":"change"}],"blocks":[{"type":"row","id":"hr","title":"Site","value":"North"}]}
 ]

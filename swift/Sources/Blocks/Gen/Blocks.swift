@@ -460,6 +460,14 @@ public struct ButtonStyle: RawRepresentable, Hashable, Codable, Equatable, Senda
     public static let all: [Self] = [.primary, .plain, .destructive]
 }
 
+public struct ButtonsAt: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let footer = Self(rawValue: "footer")
+    public static let header = Self(rawValue: "header")
+    public static let all: [Self] = [.footer, .header]
+}
+
 public struct Bye: Codable, Equatable, Sendable {
     public var why: Why
 
@@ -474,6 +482,7 @@ public struct Card: Codable, Equatable, Sendable {
     public var badges: [Chip]?
     public var blocks: [Block]?
     public var buttons: [Block]?
+    public var buttons_at: ButtonsAt?
     public var color: String?
     public var divider: Bool?
     public var dot: Tone?
@@ -489,12 +498,13 @@ public struct Card: Codable, Equatable, Sendable {
     public var title: String?
     public var tone: Tone?
 
-    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Chip]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Chip]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, buttons_at: ButtonsAt? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
         self.avatars = avatars
         self.badge = badge
         self.badges = badges
         self.blocks = blocks
         self.buttons = buttons
+        self.buttons_at = buttons_at
         self.color = color
         self.divider = divider
         self.dot = dot

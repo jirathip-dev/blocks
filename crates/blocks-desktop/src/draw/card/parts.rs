@@ -1,11 +1,15 @@
-use blocks::{Card, Chip, Label};
-use egui::{vec2, Align, Color32, CornerRadius, Frame, Layout, Margin, RichText, Sense, Ui, WidgetInfo};
+use blocks::{Block, ButtonsAt, Card, Chip, Label};
+use egui::{
+    vec2, Align, Color32, CornerRadius, Frame, Layout, Margin, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
+};
 
 use crate::bidi;
 use crate::cx::Cx;
+use crate::look::TAP;
 use crate::text::shown;
 
 const DOT: f32 = 8.0;
+const NARROW: f32 = 600.0;
 
 fn label_text(l: &Label, cx: &Cx<'_>) -> String {
     let text = shown(&l.text, cx.values(), cx.now);
@@ -102,16 +106,63 @@ fn draw_title(b: &Card, ui: &mut Ui, cx: &Cx<'_>) {
     }
 }
 
-fn heading(b: &Card, avatars: &[&str], ui: &mut Ui, cx: &Cx<'_>) -> bool {
-    let has_head = b.dot.is_some() || b.title.is_some() || b.badge.is_some() || b.meta.is_some() || !avatars.is_empty();
+fn text_width(ui: &Ui, text: RichText, style: TextStyle) -> f32 {
+    bidi::text(ui, text)
+        .into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, style)
+        .size()
+        .x
+}
+
+fn head_fits(b: &Card, avatars: &[&str], buttons: &[Block], ui: &Ui, cx: &Cx<'_>) -> bool {
+    let avail = ui.available_width();
+    if avail < NARROW {
+        return false;
+    }
+    let gap = ui.spacing().item_spacing.x;
+    let pad = ui.spacing().button_padding.x * 2.0;
+    let min_w = ui.spacing().interact_size.x;
+    let mut need = 0.0;
+    if b.dot.is_some() {
+        need += DOT + gap;
+    }
+    if let Some(t) = &b.title {
+        need += text_width(ui, RichText::new(t).strong(), TextStyle::Body) + gap;
+    }
+    if let Some(l) = &b.badge {
+        need += text_width(ui, RichText::new(label_text(l, cx)).small(), TextStyle::Small) + 16.0 + gap;
+    }
+    if let Some(m) = &b.meta {
+        need += text_width(ui, RichText::new(shown(m, cx.values(), cx.now)).small(), TextStyle::Small) + gap;
+    }
+    for av in avatars {
+        need += text_width(ui, RichText::new(*av).small().strong(), TextStyle::Small) + 12.0 + gap;
+    }
+    for btn in buttons {
+        let w = match btn {
+            Block::Button(b) => (text_width(ui, RichText::new(&b.label), TextStyle::Button) + pad).max(min_w),
+            _ => TAP,
+        };
+        need += w + gap;
+    }
+    need <= avail
+}
+
+fn heading(b: &Card, avatars: &[&str], actions: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
+    let has_head = b.dot.is_some()
+        || b.title.is_some()
+        || b.badge.is_some()
+        || b.meta.is_some()
+        || !avatars.is_empty()
+        || !actions.is_empty();
     if !has_head {
         return false;
     }
-    let has_right = b.badge.is_some() || b.meta.is_some() || !avatars.is_empty();
+    let has_right = b.badge.is_some() || b.meta.is_some() || !avatars.is_empty() || !actions.is_empty();
     ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
         if has_right {
             ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                cx.blocks_rev(ui, actions);
                 draw_avatars(avatars, ui, cx);
                 if let Some(l) = &b.badge {
                     pill(l, ui, cx);
@@ -141,12 +192,24 @@ pub(super) fn header(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
         .map(String::as_str)
         .filter(|s| !s.is_empty())
         .collect();
-    let has_head = heading(b, &avatars, ui, cx);
+    let buttons = b.buttons.as_deref().unwrap_or_default();
+    let head_buttons = b.buttons_at == Some(ButtonsAt::Header) && !buttons.is_empty();
+    let inline = head_buttons && head_fits(b, &avatars, buttons, ui, cx);
+    let has_head = heading(b, &avatars, if inline { buttons } else { &[] }, ui, cx);
+    if head_buttons && !inline {
+        if has_head {
+            ui.add_space(4.0);
+        }
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().interact_size = ui.spacing().interact_size.max(vec2(TAP, TAP));
+            cx.blocks(ui, buttons);
+        });
+    }
     let badges = b.badges.as_deref().unwrap_or_default();
     chips(badges, ui, cx);
     if let Some(s) = &b.subtitle {
         ui.add_space(2.0);
         super::super::row::toned(ui, cx, s);
     }
-    has_head || !badges.is_empty() || b.subtitle.is_some()
+    has_head || head_buttons || !badges.is_empty() || b.subtitle.is_some()
 }

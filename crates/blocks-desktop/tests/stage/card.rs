@@ -108,3 +108,112 @@ fn a_chips_popover_opens_on_a_hover_or_a_click_lists_its_lines_and_closes_on_esc
     r.pass(vec![]);
     assert!(!r.has("Company certificate"), "a click outside closes it");
 }
+
+fn crew_screen(buttons_at: Option<&str>) -> serde_json::Value {
+    let mut card = serde_json::json!({
+        "type": "card",
+        "id": "crew",
+        "title": "Crew",
+        "buttons": [
+            {"type": "button", "id": "planner", "label": "Planner crew", "action": "crew.planner"},
+            {"type": "button", "id": "team", "label": "Team", "action": "crew.team"},
+            {"type": "button", "id": "pick", "label": "Pick people", "action": "crew.pick"}
+        ],
+        "blocks": [
+            {"type": "row", "id": "m1", "title": "Somchai", "value": "Lead"}
+        ]
+    });
+    if let Some(at) = buttons_at {
+        card["buttons_at"] = serde_json::Value::String(at.into());
+    }
+    serde_json::json!({"type": "screen", "id": "s", "blocks": [card]})
+}
+
+fn card_kids(r: &crate::support::run::Run) -> Vec<String> {
+    r.stage.drawn().unwrap().tree.children[0]
+        .children
+        .iter()
+        .filter_map(|n| n.id.clone())
+        .collect()
+}
+
+#[test]
+fn a_card_with_buttons_at_header_places_buttons_beside_title_when_wide_and_footer_by_default() {
+    use crate::support::run::{sent, sized};
+    let wide_rect = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 600.0));
+    let mut wide = sized(crew_screen(Some("header")), Some(wide_rect));
+    let (title, row) = (wide.text("Crew"), wide.text("Somchai"));
+    let (p, t, k) = (wide.tap("planner"), wide.tap("team"), wide.tap("pick"));
+    assert!(p.x0 >= title.x1, "planner {p:?} should sit right of title {title:?}");
+    assert!(
+        p.x1 <= t.x0 + 1.0 && t.x1 <= k.x0 + 1.0,
+        "reading order: {p:?} {t:?} {k:?}"
+    );
+    assert!((p.y0 - title.y0).abs() < 20.0, "same row as title: {p:?} vs {title:?}");
+    assert!(p.y1 <= row.y0 + 1.0, "header buttons {p:?} sit above blocks {row:?}");
+    let sent_wide = sent(&wide.hit("pick"));
+    assert_eq!(sent_wide.len(), 1);
+    assert_eq!(sent_wide[0].1, "crew.pick");
+    assert_eq!(card_kids(&wide), vec!["planner", "team", "pick", "m1"]);
+
+    let foot = sized(crew_screen(None), Some(wide_rect));
+    let (row, p) = (foot.text("Somchai"), foot.tap("planner"));
+    assert!(
+        p.y0 >= row.y1 - 1.0,
+        "default footer button {p:?} sits below blocks {row:?}"
+    );
+    assert_eq!(card_kids(&foot), vec!["m1", "planner", "team", "pick"]);
+}
+
+#[test]
+fn a_card_with_buttons_at_header_wraps_below_title_at_44px_when_narrow() {
+    use crate::support::run::{sent, sized};
+    let phone_rect = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 900.0));
+    let mut phone = sized(crew_screen(Some("header")), Some(phone_rect));
+    let (title, row) = (phone.text("Crew"), phone.text("Somchai"));
+    for id in ["planner", "team", "pick"] {
+        let b = phone.tap(id);
+        assert!(b.y0 >= title.y1 - 1.0, "{id} {b:?} should wrap under title {title:?}");
+        assert!(b.y1 <= row.y0 + 1.0, "{id} {b:?} should stay above row {row:?}");
+        assert!(b.height() >= 44.0 && b.width() >= 44.0, "{id} tap target >= 44: {b:?}");
+    }
+    let sent_phone = sent(&phone.hit("planner"));
+    assert_eq!(sent_phone.len(), 1);
+    assert_eq!(sent_phone[0].1, "crew.planner");
+    assert_eq!(card_kids(&phone), vec!["planner", "team", "pick", "m1"]);
+}
+
+#[test]
+fn a_card_with_buttons_at_header_wraps_below_long_title_when_crowded() {
+    use crate::support::run::sized;
+    let crowded_rect = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(640.0, 600.0));
+    let crowded_screen = serde_json::json!({
+        "type": "screen",
+        "id": "s",
+        "blocks": [{
+            "type": "card",
+            "id": "long",
+            "title": "Very long project crew assignment overview title for North Yard site",
+            "buttons_at": "header",
+            "buttons": [
+                {"type": "button", "id": "planner", "label": "Planner crew schedule", "action": "crew.planner"},
+                {"type": "button", "id": "pick", "label": "Pick people now", "action": "crew.pick"}
+            ],
+            "blocks": [{"type": "row", "id": "m1", "title": "Somchai", "value": "Lead"}]
+        }]
+    });
+    let crowded = sized(crowded_screen, Some(crowded_rect));
+    let (title, row, p) = (
+        crowded.text("Very long project crew assignment overview title for North Yard site"),
+        crowded.text("Somchai"),
+        crowded.tap("planner"),
+    );
+    assert!(
+        p.y0 >= title.y1 - 1.0,
+        "crowded header button {p:?} should wrap under title {title:?}"
+    );
+    assert!(
+        p.y1 <= row.y0 + 1.0,
+        "crowded header button {p:?} should stay above row {row:?}"
+    );
+}

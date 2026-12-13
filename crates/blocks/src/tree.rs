@@ -446,6 +446,15 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
             .filter_map(|r| r.get("detail").and_then(Value::as_array))
             .flatten()
             .collect(),
+        (Drawn::Native, Some(o))
+            if text_of(v, "type") == Some("card") && text_of(v, "buttons_at") == Some("header") =>
+        {
+            ["buttons", "blocks"]
+                .into_iter()
+                .filter_map(|k| o.get(k).and_then(Value::as_array))
+                .flatten()
+                .collect()
+        }
         (Drawn::Native, Some(o)) => found(v).unwrap_or_else(|| {
             columns(v).map_or_else(
                 || children(o).collect(),

@@ -142,3 +142,89 @@ test("card.tone bad colours all four border edges in --r and adds a faint danger
   strictEqual(plain.avatars.length, 0);
   strictEqual(plain.pills.length, 0);
 });
+
+const makeCrewCard = (buttonsAt = "") => ({
+  type: "card",
+  id: "crew",
+  title: "Crew",
+  ...(buttonsAt ? { buttons_at: buttonsAt } : {}),
+  menu: [{ label: "Export", action: "crew.export" }],
+  buttons: [
+    { type: "button", id: "planner", label: "Planner crew", action: "crew.planner" },
+    { type: "button", id: "team", label: "Team", action: "crew.team" },
+    { type: "button", id: "pick", label: "Pick people", action: "crew.pick" },
+  ],
+  blocks: [{ type: "row", id: "m1", title: "Somchai", value: "Lead" }],
+});
+
+const measureActions = async (block, width) => {
+  await web.page.setViewportSize({ width, height: 900 });
+  return web.page.evaluate(
+    ([block, width]) => {
+      const B = window.B;
+      const sent = [];
+      const ctx = {
+        screen: "s",
+        act: async (a) => {
+          sent.push(a.action);
+          return true;
+        },
+        tap: () => {},
+        open: new Set(),
+        theme: B.plain,
+        store: { get: () => null, put: () => {} },
+      };
+      const root = document.getElementById("root");
+      root.style.width = `${width}px`;
+      root.replaceChildren(B.render({ type: "screen", id: "s", blocks: [block] }, ctx));
+      const box = (e) => {
+        const r = e.getBoundingClientRect();
+        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+      };
+      const card = root.querySelector(".card");
+      const head = card.querySelector(".ch");
+      const title = card.querySelector(".b-card__title");
+      const actions = card.querySelector(".b-card__actions");
+      const menu = card.querySelector(".ch > .mnb");
+      const row = card.querySelector('[data-id="m1"]');
+      const btns = [...actions.querySelectorAll("button")];
+      btns[0].click();
+      return {
+        inHead: head.contains(actions),
+        cardBox: box(card),
+        titleBox: box(title),
+        menuBox: menu ? box(menu) : null,
+        rowBox: box(row),
+        btns: btns.map((b) => ({ text: b.textContent, box: box(b) })),
+        sent,
+      };
+    },
+    [block, width],
+  );
+};
+
+test("card buttons_at header places buttons beside the title at 1440, wraps under it above blocks at 390 with 44 px targets, and defaults to footer", async () => {
+  const wide = await measureActions(makeCrewCard("header"), 1440);
+  strictEqual(wide.inHead, true);
+  ok(wide.btns[0].box.left >= wide.titleBox.right, "buttons sit after title at 1440");
+  ok(Math.abs(wide.btns[0].box.top + wide.btns[0].box.height / 2 - (wide.titleBox.top + wide.titleBox.height / 2)) < 8, "buttons align with title at 1440");
+  ok(wide.btns.every((b) => b.box.bottom <= wide.rowBox.top + 1), "header buttons stay above blocks at 1440");
+  deepStrictEqual(wide.sent, ["crew.planner"]);
+
+  const phone = await measureActions(makeCrewCard("header"), 390);
+  strictEqual(phone.inHead, true);
+  ok(phone.menuBox && phone.menuBox.left >= phone.titleBox.right && Math.abs(phone.menuBox.top - phone.titleBox.top) < 20, "menu stays beside title at 390");
+  for (const b of phone.btns) {
+    ok(b.box.top >= phone.titleBox.bottom - 1, `${b.text} wraps under title at 390`);
+    ok(b.box.bottom <= phone.rowBox.top + 1, `${b.text} stays above blocks at 390`);
+    ok(b.box.right <= phone.cardBox.right + 1, `${b.text} stays inside card at 390`);
+    ok(b.box.width >= 44 && b.box.height >= 44, `${b.text} tap target >= 44px at 390: ${b.box.width}x${b.box.height}`);
+  }
+  deepStrictEqual(phone.sent, ["crew.planner"]);
+
+  const footer = await measureActions(makeCrewCard(), 1440);
+  strictEqual(footer.inHead, false);
+  ok(footer.btns.every((b) => b.box.top >= footer.rowBox.bottom - 1), "default buttons stay in footer below blocks");
+
+  await web.page.setViewportSize({ width: 390, height: 900 });
+});

@@ -1,6 +1,6 @@
 # `card`
 
-A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, and `divider` separates header from blocks.
+A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, `divider` separates header from blocks, and `buttons_at: "header"` places `buttons` beside the title (wrapping under it on phones; default `"footer"`).
 
 The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`.
 
@@ -13,6 +13,7 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
 | `badges` | `Chip[]` | optional |
 | `blocks` | `Block[]` | optional |
 | `buttons` | `Block[]` | optional |
+| `buttons_at` | `ButtonsAt` | optional |
 | `color` | `string` | optional |
 | `divider` | `boolean` | optional |
 | `dot` | `Tone` | optional |

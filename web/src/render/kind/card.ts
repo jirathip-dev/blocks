@@ -46,22 +46,22 @@ export function card(b: Card, c: Ctx): HTMLElement {
     for (const a of avatars) row.append(h("span", "b-card__avatar", a));
     head.append(row);
   }
+  const buttons = b.buttons ?? [];
+  const headButtons = b.buttons_at === "header" && buttons.length > 0;
+  const bar = buttons.length ? el("div", "bar b-card__actions") : null;
+  if (bar) bar.append(...kids(buttons, c));
+  if (headButtons && bar) head.append(bar);
   const more = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
   head.append(...more);
-  if (b.title || b.badge || b.dot || avatars.length || more.length) k.append(head);
+  if (b.title || b.badge || b.dot || avatars.length || headButtons || more.length) k.append(head);
   k.append(...chips("div", "b-card__badges", "b-card__badge", badges, c));
   if (b.subtitle) {
     const s = tone(b.subtitle);
     k.append(h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), ticked(s.text)));
   }
-  const headed = Boolean(b.title || b.badge || b.dot || avatars.length || badges.length || b.subtitle);
+  const headed = Boolean(b.title || b.badge || b.dot || avatars.length || headButtons || badges.length || b.subtitle);
   if (b.divider && headed && b.blocks?.length) k.append(el("hr", "b-card__divider"));
   k.append(...kids(b.blocks, c));
-  const buttons = b.buttons ?? [];
-  if (buttons.length) {
-    const bar = el("div", "bar b-card__actions");
-    bar.append(...kids(buttons, c));
-    k.append(bar);
-  }
+  if (!headButtons && bar) k.append(bar);
   return k;
 }

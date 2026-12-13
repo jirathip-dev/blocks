@@ -2,7 +2,7 @@ mod parts;
 
 pub(super) use parts::{chips, pill};
 
-use blocks::Card;
+use blocks::{ButtonsAt, Card};
 use egui::Ui;
 
 use crate::act;
@@ -32,7 +32,7 @@ fn body(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     cx.blocks(ui, blocks);
     let buttons = b.buttons.as_deref().unwrap_or_default();
-    if !buttons.is_empty() {
+    if b.buttons_at != Some(ButtonsAt::Header) && !buttons.is_empty() {
         ui.add_space(6.0);
         ui.horizontal_wrapped(|ui| cx.blocks(ui, buttons));
     }

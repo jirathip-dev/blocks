@@ -44,9 +44,11 @@ export type Button = { action?: string | null; confirm?: Confirm | null; enabled
 
 export type ButtonStyle = "primary" | "plain" | "destructive";
 
+export type ButtonsAt = "footer" | "header";
+
 export type Bye = { why: Why };
 
-export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: Chip[] | null; blocks?: Block[] | null; buttons?: Block[] | null; color?: string | null; divider?: boolean | null; dot?: Tone | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
+export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: Chip[] | null; blocks?: Block[] | null; buttons?: Block[] | null; buttons_at?: ButtonsAt | null; color?: string | null; divider?: boolean | null; dot?: Tone | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 

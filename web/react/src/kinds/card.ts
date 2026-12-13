@@ -24,13 +24,14 @@ export function card({ b, hooks }: V<Card>) {
   const avs = avatars.length ? h("div", "b-card__avatars", null, ...avatars.map((a) => h("span", "b-card__avatar", null, a))) : null;
   const badge = b.badge ? [" ", tagged("b-card__badge", b.badge, cx)] : [];
   const meta = b.meta ? [" ", h("span", "m", null, ticked(b.meta, cx))] : [];
-  const head = b.title || b.badge || b.dot || avatars.length ? h("div", "ch", null, dot, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge, ...meta, avs) : null;
-  const pills = chips("div", "b-card__badges", "b-card__badge", badges, cx);
   const buttons = b.buttons ?? [];
+  const headButtons = b.buttons_at === "header" && buttons.length > 0;
   const bar = buttons.length ? h("div", "bar b-card__actions", null, ...kids(buttons)) : null;
+  const head = b.title || b.badge || b.dot || avatars.length || headButtons ? h("div", "ch", null, dot, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge, ...meta, avs, headButtons ? bar : null) : null;
+  const pills = chips("div", "b-card__badges", "b-card__badge", badges, cx);
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
   const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), null, ticked(s.text, cx)) : null;
-  const headed = Boolean(b.title || b.badge || b.dot || avatars.length || badges.length || b.subtitle);
+  const headed = Boolean(b.title || b.badge || b.dot || avatars.length || headButtons || badges.length || b.subtitle);
   const rule = b.divider && headed && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
-  return h("div", cls, attrs, line, head, pills, sub, rule, ...kids(b.blocks), bar);
+  return h("div", cls, attrs, line, head, pills, sub, rule, ...kids(b.blocks), headButtons ? null : bar);
 }

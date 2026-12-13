@@ -151,6 +151,81 @@ fn a_card_without_divider_or_without_blocks_or_without_a_header_writes_no_line()
     assert_eq!(rules(headless), 0);
 }
 
+fn job_card(buttons_at: Option<&str>) -> Value {
+    let mut c = serde_json::json!({
+        "type": "card",
+        "id": "job",
+        "title": "Current job",
+        "subtitle": "Site A",
+        "divider": true,
+        "buttons": [
+            {"type": "button", "id": "change", "label": "Change", "action": "job.change"}
+        ],
+        "blocks": [
+            {"type": "row", "id": "job-site", "title": "Site", "value": "North Yard"}
+        ]
+    });
+    if let Some(at) = buttons_at {
+        c["buttons_at"] = Value::String(at.into());
+    }
+    c
+}
+
+#[test]
+fn a_card_with_buttons_at_header_writes_its_actions_in_the_header_before_blocks_and_footer_by_default() {
+    let head = site::fragment(&Built::new(job_card(Some("header"))), "/act");
+    let ch = head.find("class=\"ch\"").expect(&head);
+    let actions = head.find("bar b-card__actions").expect(&head);
+    let sub = head.find("b-card__subtitle").expect(&head);
+    let rule = head.find("<hr class=\"b-card__divider\">").expect(&head);
+    let row = head.find("data-id=\"job-site\"").expect(&head);
+    assert!(ch < actions && actions < sub && sub < rule && rule < row, "{head}");
+    assert_eq!(head.matches("b-card__actions").count(), 1, "{head}");
+
+    for at in [None, Some("footer"), Some("unknown")] {
+        let foot = site::fragment(&Built::new(job_card(at)), "/act");
+        let row = foot.find("data-id=\"job-site\"").expect(&foot);
+        let actions = foot.find("bar b-card__actions").expect(&foot);
+        assert!(row < actions, "buttons_at={at:?}: {foot}");
+        assert_eq!(foot.matches("b-card__actions").count(), 1, "{foot}");
+    }
+
+    let headless_header = serde_json::json!({
+        "type": "card",
+        "id": "crew",
+        "divider": true,
+        "buttons_at": "header",
+        "buttons": [
+            {"type": "button", "id": "pick", "label": "Pick people", "action": "crew.pick"}
+        ],
+        "blocks": [
+            {"type": "row", "id": "m1", "title": "Ann"}
+        ]
+    });
+    let h = site::fragment(&Built::new(headless_header), "/act");
+    let ch = h.find("class=\"ch\"").expect(&h);
+    let actions = h.find("bar b-card__actions").expect(&h);
+    let rule = h.find("<hr class=\"b-card__divider\">").expect(&h);
+    let row = h.find("data-id=\"m1\"").expect(&h);
+    assert!(ch < actions && actions < rule && rule < row, "{h}");
+}
+
+#[test]
+fn a_card_with_buttons_at_header_orders_its_tree_children_before_blocks() {
+    let child_ids = |buttons_at: Option<&str>| {
+        let s = serde_json::json!({"type": "screen", "id": "s", "blocks": [job_card(buttons_at)]});
+        let t = blocks::tree::expect(&Built::new(s), blocks::Block::KINDS, &std::collections::BTreeMap::new());
+        t.children[0]
+            .children
+            .iter()
+            .filter_map(|n| n.id.clone())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(child_ids(Some("header")), vec!["change", "job-site"]);
+    assert_eq!(child_ids(Some("footer")), vec!["job-site", "change"]);
+    assert_eq!(child_ids(None), vec!["job-site", "change"]);
+}
+
 fn bars() -> Value {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/screens/row-bar.json");
     serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()

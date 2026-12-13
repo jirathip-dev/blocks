@@ -3,7 +3,6 @@ crates/blocks-cli/src/lib.rs: fn check: over 60 lines
 crates/blocks-cli/tests/check.rs: fn valid: over 60 lines
 crates/blocks-desk/src/main.rs: fn run: over 60 lines
 crates/blocks-desktop/src/bidi/edit.rs: fn field: over 60 lines
-crates/blocks-desktop/src/cx.rs: fn block: over 60 lines
 crates/blocks/src/codegen/fixtures.rs: fn sample: over 60 lines
 crates/blocks/src/guard/judge.rs: fn judge: over 60 lines
 crates/blocks/src/kind/core/glance.rs: fn turn: over 60 lines

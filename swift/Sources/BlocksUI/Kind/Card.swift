@@ -77,12 +77,12 @@ internal struct CardBlock: View {
     @ViewBuilder private func content(_ tint: Color) -> some View {
         header(tint)
         let avatars = (block.avatars ?? []).filter { !$0.isEmpty }
-        if block.dot != nil || block.title != nil || !avatars.isEmpty {
-            HStack(spacing: Scale.gap) {
-                if let dot = block.dot { PhaseDot(tone: dot) }
-                if let title = block.title { Text(title).ui(16, .semibold, look).foregroundStyle(look.palette.foreground) }
-                if !avatars.isEmpty { Spacer(minLength: Scale.pad); AvatarRow(avatars: avatars) }
-            }
+        let buttons = block.buttons ?? []
+        let headButtons = block.buttons_at == .header && !buttons.isEmpty
+        if headButtons {
+            CardHeaderActions(hasLead: block.dot != nil || block.title != nil, avatars: avatars, buttons: buttons) { titleLead }
+        } else if block.dot != nil || block.title != nil || !avatars.isEmpty {
+            HStack(spacing: Scale.gap) { titleLead; if !avatars.isEmpty { Spacer(minLength: Scale.pad); AvatarRow(avatars: avatars) } }
         }
         if let badges = block.badges, !badges.isEmpty { PillList(badges: badges) }
         if let subtitle = block.subtitle {
@@ -96,12 +96,15 @@ internal struct CardBlock: View {
             }
             .ui(13, .regular, look).lineLimit(2)
         }
-        if let buttons = block.buttons, !buttons.isEmpty {
-            HStack(spacing: 8) { ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) } }
-        }
-        let headed = block.title != nil || block.badge != nil || block.dot != nil || !avatars.isEmpty || !(block.badges ?? []).isEmpty || block.subtitle != nil
+        let headed = block.title != nil || block.badge != nil || block.dot != nil || !avatars.isEmpty || headButtons || !(block.badges ?? []).isEmpty || block.subtitle != nil
         if block.divider == true, headed, !(block.blocks ?? []).isEmpty { Rectangle().fill(look.palette.line).frame(height: 1) }
         BlockStack(blocks: block.blocks ?? []).environment(\.card, CardContext(poster: context.poster, tint: tint)).environment(\.onSurface, true)
+        if !headButtons, !buttons.isEmpty { HStack(spacing: 8) { ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) } } }
+    }
+
+    @ViewBuilder private var titleLead: some View {
+        if let dot = block.dot { PhaseDot(tone: dot) }
+        if let title = block.title { Text(title).ui(16, .semibold, look).foregroundStyle(look.palette.foreground) }
     }
 
     @ViewBuilder

@@ -1,4 +1,5 @@
 import Blocks
+import BlocksSnapshot
 import BlocksUI
 import Foundation
 import AppKit
@@ -83,5 +84,98 @@ extension RenderTests {
         XCTAssertGreaterThan(try pixels(bad, red), 200, "bad card draws a red border")
         XCTAssertEqual(try pixels(plain, columns: 0.2...0.8, washed), 0, "plain card has no interior danger wash")
         XCTAssertGreaterThan(try pixels(bad, columns: 0.2...0.8, washed), 500, "bad card washes the interior surface")
+    }
+}
+
+@MainActor
+final class CardButtonsAtTests: XCTestCase {
+    private func screen(_ buttonsAt: String?) throws -> Block {
+        var card: [String: JSONValue] = [
+            "type": .string("card"),
+            "id": .string("crew"),
+            "title": .string("Crew"),
+            "buttons": .array([
+                .object(["type": .string("button"), "id": .string("planner"), "label": .string("Planner crew"), "action": .string("crew.planner")]),
+                .object(["type": .string("button"), "id": .string("team"), "label": .string("Team"), "action": .string("crew.team")]),
+                .object(["type": .string("button"), "id": .string("pick"), "label": .string("Pick people"), "action": .string("crew.pick")]),
+            ]),
+            "blocks": .array([
+                .object(["type": .string("row"), "id": .string("m1"), "title": .string("Somchai"), "value": .string("Lead")]),
+            ]),
+        ]
+        if let buttonsAt { card["buttons_at"] = .string(buttonsAt) }
+        return try JSONValue.object(["type": .string("screen"), "id": .string("s"), "blocks": .array([.object(card)])]).decode(Block.self)
+    }
+
+    private func rect(_ node: TreeNode?, _ id: String) -> [Double]? {
+        guard let node else { return nil }
+        if node.id == id { return node.rect }
+        for child in node.children {
+            if let found = rect(child, id) { return found }
+        }
+        return nil
+    }
+
+    func testACardWithButtonsAtHeaderDrawsThemBesideTheTitleWhenWideAndWrapsUnderItAt44PtAt390WhileDefaultStaysInFooter() throws {
+        let ids = DrawnIdList(blocks: ["s", "crew", "planner", "team", "pick", "m1"], actions: ["crew.planner", "crew.team", "crew.pick"])
+        let tap = Step.tap(StepOn(id: "pick"))
+
+        let wide = try Snapshot(screen("header"), size: CGSize(width: 1440, height: 600)).run([tap], ids: ids, check: true)
+        XCTAssertEqual(wide.faults, [])
+        XCTAssertEqual(wide.report.sent.map(\.action), ["crew.pick"])
+        let wCard = try XCTUnwrap(rect(wide.trees["shot"], "crew"))
+        let wPlanner = try XCTUnwrap(rect(wide.trees["shot"], "planner"))
+        let wTeam = try XCTUnwrap(rect(wide.trees["shot"], "team"))
+        let wPick = try XCTUnwrap(rect(wide.trees["shot"], "pick"))
+        let wRow = try XCTUnwrap(rect(wide.trees["shot"], "m1"))
+        XCTAssertGreaterThan(wPlanner[0], wCard[0] + wCard[2] * 0.4, "header buttons sit at trailing side at 1440")
+        XCTAssertLessThanOrEqual(wPlanner[0] + wPlanner[2], wTeam[0] + 1)
+        XCTAssertLessThanOrEqual(wTeam[0] + wTeam[2], wPick[0] + 1)
+        XCTAssertLessThanOrEqual(wPlanner[1] + wPlanner[3], wRow[1] + 1, "header buttons sit above blocks at 1440")
+
+        let phone = try Snapshot(screen("header"), size: CGSize(width: 390, height: 600)).run([tap], ids: ids, check: true)
+        XCTAssertEqual(phone.faults, [])
+        XCTAssertEqual(phone.report.sent.map(\.action), ["crew.pick"])
+        let pCard = try XCTUnwrap(rect(phone.trees["shot"], "crew"))
+        let pRow = try XCTUnwrap(rect(phone.trees["shot"], "m1"))
+        for id in ["planner", "team", "pick"] {
+            let b = try XCTUnwrap(rect(phone.trees["shot"], id))
+            XCTAssertGreaterThan(b[1], pCard[1] + 24, "\(id) wraps under the title row at 390")
+            XCTAssertLessThanOrEqual(b[1] + b[3], pRow[1] + 1, "\(id) sits above blocks at 390")
+            XCTAssertGreaterThanOrEqual(b[2], 44, "\(id) width >= 44 at 390")
+            XCTAssertGreaterThanOrEqual(b[3], 44, "\(id) height >= 44 at 390")
+        }
+
+        let footIds = DrawnIdList(blocks: ["s", "crew", "m1", "planner", "team", "pick"], actions: ["crew.planner", "crew.team", "crew.pick"])
+        let footer = try Snapshot(screen(nil), size: CGSize(width: 1440, height: 600)).run([tap], ids: footIds, check: true)
+        XCTAssertEqual(footer.faults, [])
+        let fRow = try XCTUnwrap(rect(footer.trees["shot"], "m1"))
+        let fPlanner = try XCTUnwrap(rect(footer.trees["shot"], "planner"))
+        XCTAssertGreaterThanOrEqual(fPlanner[1], fRow[1] + fRow[3] - 1, "default buttons sit in footer below blocks")
+
+        let longCard: JSONValue = .object([
+            "type": .string("screen"),
+            "id": .string("s"),
+            "blocks": .array([
+                .object([
+                    "type": .string("card"),
+                    "id": .string("long"),
+                    "title": .string("Crew"),
+                    "buttons_at": .string("header"),
+                    "buttons": .array([
+                        .object([
+                            "type": .string("button"),
+                            "id": .string("wide-btn"),
+                            "label": .string("Reassign entire night shift installation crew across all zones"),
+                            "action": .string("crew.reassign"),
+                        ]),
+                    ]),
+                ]),
+            ]),
+        ])
+        let clipped = try Snapshot(try longCard.decode(Block.self), size: CGSize(width: 390, height: 400)).run([], check: true)
+        let lCard = try XCTUnwrap(rect(clipped.trees["shot"], "long"))
+        let lBtn = try XCTUnwrap(rect(clipped.trees["shot"], "wide-btn"))
+        XCTAssertLessThanOrEqual(lBtn[0] + lBtn[2], lCard[0] + lCard[2] + 1, "long header button stays within card bounds at 390")
     }
 }

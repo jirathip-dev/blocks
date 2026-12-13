@@ -24,7 +24,13 @@ fn draw_fold(w: &mut W<'_>, fold: &Value) {
     w.close("div");
 }
 
-fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, avatars: &[&str]) {
+fn draw_actions(w: &mut W<'_>, buttons: &[Value]) {
+    w.open("div", "bar b-card__actions", &[]);
+    kids(w, buttons);
+    w.close("div");
+}
+
+fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, avatars: &[&str], actions: &[Value]) {
     w.open("div", "ch", &[]);
     if let Some(d) = dot {
         w.open("i", &format!("b-card__dot {d}"), &[("aria-hidden", "true")]);
@@ -42,6 +48,9 @@ fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, 
             w.el("span", "b-card__avatar", a);
         }
         w.close("div");
+    }
+    if !actions.is_empty() {
+        draw_actions(w, actions);
     }
     w.close("div");
 }
@@ -64,8 +73,12 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         .collect();
     let badges = list(b, "badges");
     let sub = b.get("subtitle").filter(|v| !v.is_null());
-    if titled || mark.is_some() || dot.is_some() || !avatars.is_empty() {
-        draw_head(w, b, dot, mark, &avatars);
+    let buttons = list(b, "buttons");
+    let has_buttons = buttons.iter().any(Value::is_object);
+    let head_buttons = has_buttons && get(b, "buttons_at") == Some("header");
+    let head_actions: &[Value] = if head_buttons { buttons } else { &[] };
+    if titled || mark.is_some() || dot.is_some() || !avatars.is_empty() || head_buttons {
+        draw_head(w, b, dot, mark, &avatars, head_actions);
     }
     chips(w, "div", "b-card__badges", "b-card__badge", badges, b.get("id"));
     if let Some(s) = sub {
@@ -73,16 +86,19 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         w.el("p", format!("m b-card__subtitle {tone}").trim_end(), &text);
     }
     let blocks = list(b, "blocks");
-    let headed = titled || mark.is_some() || dot.is_some() || !avatars.is_empty() || badges.iter().any(Value::is_object) || sub.is_some();
+    let headed = titled
+        || mark.is_some()
+        || dot.is_some()
+        || !avatars.is_empty()
+        || head_buttons
+        || badges.iter().any(Value::is_object)
+        || sub.is_some();
     if b.get("divider") == Some(&Value::Bool(true)) && headed && !blocks.is_empty() {
         w.raw("<hr class=\"b-card__divider\">");
     }
     kids(w, blocks);
-    let buttons = list(b, "buttons");
-    if buttons.iter().any(Value::is_object) {
-        w.open("div", "bar b-card__actions", &[]);
-        kids(w, buttons);
-        w.close("div");
+    if has_buttons && !head_buttons {
+        draw_actions(w, buttons);
     }
     w.close("div");
 }

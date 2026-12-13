@@ -6,6 +6,7 @@ internal struct CardButton: View {
     internal let title: String
     internal var primary = false
     internal var tint: Color?
+    internal var compact = false
 
     internal var body: some View {
         let palette = look.palette
@@ -20,7 +21,8 @@ internal struct CardButton: View {
                 primary || solid ? tint : tint.opacity(look.tint(0.12, outline: 0))
             )
         LookText(.button, title, 15, primary ? .semibold : .regular)
-            .padding(.horizontal, 14).frame(height: 36).frame(maxWidth: .infinity)
+            .lineLimit(compact ? 1 : nil)
+            .padding(.horizontal, 14).frame(height: 36).frame(maxWidth: compact ? nil : .infinity)
             .finished(.ground(.button, radius: pill ? FinishPart.pill : look.pillCorner, tint: self.tint, variant: primary ? .primary : nil)) {
                 $0.foregroundStyle(ink).background(fill, in: pill ? AnyShape(Capsule()) : look.pill)
             }

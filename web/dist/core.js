@@ -376,6 +376,7 @@ function under(b, drawn2) {
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
   if (b["type"] === "timeline") return isBlk(b["aside"]) ? blks(b["tracks"]).filter((r) => isBlk(r["fold"]) && r["fold"]["open"] === true).flatMap((r) => Array.isArray(r["detail"]) ? r["detail"] : []) : [];
+  if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
   const hits2 = found(b);
   if (hits2) return hits2;
   const split = columns(b);
@@ -2479,6 +2480,20 @@ var defs = {
       }
     ]
   },
+  "ButtonsAt": {
+    "anyOf": [
+      {
+        "enum": [
+          "footer",
+          "header"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Card": {
     "additionalProperties": true,
     "properties": {
@@ -2526,6 +2541,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "buttons_at": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ButtonsAt"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "color": {

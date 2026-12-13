@@ -1316,6 +1316,20 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "ButtonsAt": {
+    "anyOf": [
+      {
+        "enum": [
+          "footer",
+          "header"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Card": {
     "additionalProperties": true,
     "properties": {
@@ -1363,6 +1377,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "buttons_at": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ButtonsAt"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "color": {

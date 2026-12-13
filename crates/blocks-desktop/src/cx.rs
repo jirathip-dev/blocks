@@ -347,14 +347,28 @@ impl<'a> Cx<'a> {
     pub(crate) fn block(&mut self, ui: &mut Ui, b: &Block) {
         let at = self.next;
         self.next += 1;
+        let node = self.render_at(ui, at, b);
+        self.out.push(node);
+    }
+
+    pub(crate) fn blocks_rev(&mut self, ui: &mut Ui, blocks: &[Block]) {
+        let base = self.next;
+        let mut nodes = Vec::with_capacity(blocks.len());
+        for (i, b) in blocks.iter().enumerate().rev() {
+            nodes.push(self.render_at(ui, base + i, b));
+        }
+        nodes.reverse();
+        self.next += blocks.len();
+        self.out.extend(nodes);
+    }
+
+    fn render_at(&mut self, ui: &mut Ui, at: usize, b: &Block) -> Node {
         let plans = self.plan;
         let Some(plan) = plans.get(at) else {
-            self.out.push(stray(b));
-            return;
+            return stray(b);
         };
         if plan.drawn == Way::Hidden {
-            self.out.push(plan.clone());
-            return;
+            return plan.clone();
         }
         if let Some(id) = b.id() {
             self.rec.enter(id);
@@ -379,32 +393,14 @@ impl<'a> Cx<'a> {
         };
         inner.follows = at.checked_sub(1).and_then(|i| plans.get(i)).is_some_and(same);
         inner.leads = plans.get(at + 1).is_some_and(same);
-        let r = ui.scope_builder(builder, |ui| {
-            if let Some(id) = b.id() {
-                let author = format!("block:{id}");
-                ui.ctx()
-                    .accesskit_node_builder(ui.unique_id(), |n| n.set_author_id(author));
-            }
-            let Some(wrap) = self.apps.wraps.get(b.kind()) else {
-                return draw::draw(b, &plan.name, ui, &mut inner);
-            };
-            let styled = Styled {
-                kind: b.kind(),
-                id: b.id(),
-                variant: plan.variant.as_deref(),
-                tone: tone(b),
-                fallback: plan.drawn == Way::Fallback,
-            };
-            let mut way = Way::Fallback;
-            wrap(ui, &styled, &mut |ui| way = draw::draw(b, &plan.name, ui, &mut inner));
-            way
-        });
+        let apps = self.apps;
+        let r = ui.scope_builder(builder, |ui| draw_in(apps, b, plan, ui, &mut inner));
         let children = inner.done();
         let rect = spot(r.response.rect);
         if let Some(id) = b.id() {
             self.rec.hit(id, rect, on);
         }
-        self.out.push(Node {
+        Node {
             kind: b.kind().into(),
             id: b.id().map(Into::into),
             variant: plan.variant.clone(),
@@ -415,6 +411,27 @@ impl<'a> Cx<'a> {
             text: None,
             fields: None,
             children,
-        });
+        }
     }
+}
+
+fn draw_in(apps: &Extensions, b: &Block, plan: &Node, ui: &mut Ui, inner: &mut Cx<'_>) -> Way {
+    if let Some(id) = b.id() {
+        let author = format!("block:{id}");
+        ui.ctx()
+            .accesskit_node_builder(ui.unique_id(), |n| n.set_author_id(author));
+    }
+    let Some(wrap) = apps.wraps.get(b.kind()) else {
+        return draw::draw(b, &plan.name, ui, inner);
+    };
+    let styled = Styled {
+        kind: b.kind(),
+        id: b.id(),
+        variant: plan.variant.as_deref(),
+        tone: tone(b),
+        fallback: plan.drawn == Way::Fallback,
+    };
+    let mut way = Way::Fallback;
+    wrap(ui, &styled, &mut |ui| way = draw::draw(b, &plan.name, ui, inner));
+    way
 }

@@ -163,7 +163,8 @@ internal struct PillRow: SwiftUI.Layout {
         var x: CGFloat = 0
         var h: CGFloat = 0
         for (i, sub) in subviews.enumerated() {
-            let size = sub.sizeThatFits(.unspecified)
+            let raw = sub.sizeThatFits(.unspecified)
+            let size = raw.width > width ? sub.sizeThatFits(ProposedViewSize(width: width, height: nil)) : raw
             if !line.isEmpty, x + gap + size.width > width {
                 out.append((h, line))
                 line = []

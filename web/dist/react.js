@@ -1430,15 +1430,16 @@ function card({ b, hooks: hooks4 }) {
   const avs = avatars2.length ? h("div", "b-card__avatars", null, ...avatars2.map((a) => h("span", "b-card__avatar", null, a))) : null;
   const badge4 = b.badge ? [" ", badge("b-card__badge", b.badge, cx)] : [];
   const meta = b.meta ? [" ", h("span", "m", null, ticked2(b.meta, cx))] : [];
-  const head6 = b.title || b.badge || b.dot || avatars2.length ? h("div", "ch", null, dot2, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta, avs) : null;
-  const pills2 = chips("div", "b-card__badges", "b-card__badge", badges, cx);
   const buttons2 = b.buttons ?? [];
+  const headButtons = b.buttons_at === "header" && buttons2.length > 0;
   const bar6 = buttons2.length ? h("div", "bar b-card__actions", null, ...kids2(buttons2)) : null;
+  const head6 = b.title || b.badge || b.dot || avatars2.length || headButtons ? h("div", "ch", null, dot2, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge4, ...meta, avs, headButtons ? bar6 : null) : null;
+  const pills2 = chips("div", "b-card__badges", "b-card__badge", badges, cx);
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;
   const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), null, ticked2(s.text, cx)) : null;
-  const headed = Boolean(b.title || b.badge || b.dot || avatars2.length || badges.length || b.subtitle);
+  const headed = Boolean(b.title || b.badge || b.dot || avatars2.length || headButtons || badges.length || b.subtitle);
   const rule = b.divider && headed && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
-  return h("div", cls, attrs, line5, head6, pills2, sub, rule, ...kids2(b.blocks), bar6);
+  return h("div", cls, attrs, line5, head6, pills2, sub, rule, ...kids2(b.blocks), headButtons ? null : bar6);
 }
 
 // react/src/kinds/chart.ts
