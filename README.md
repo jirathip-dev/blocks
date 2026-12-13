@@ -40,7 +40,11 @@ let json = serde_json::to_string(&screen)?;
 
 Hand that JSON to `mount` in a page or to `BlocksView` in SwiftUI; on the next change send `blocks::diff(&old, &new)`.
 `demo/client` is the whole worked example. Check screens headlessly with `blocks check --shot`
-([docs/guard.md](docs/guard.md)); an agent starts from the usage skill in `skill/blocks/`.
+([docs/guard.md](docs/guard.md)); an agent starts from the usage skill in [skill/blocks/SKILL.md](skill/blocks/SKILL.md).
+
+## MCP server
+
+`blocks mcp` exposes the binary's live catalog, schemas, theme tokens, guard rules, pattern search and `check_screen` over stdio JSON-RPC 2.0 (zero network access): Claude Code `claude mcp add blocks -- blocks mcp`; Cursor (`.cursor/mcp.json`) or ACP/shed `{"mcpServers":{"blocks":{"command":"blocks","args":["mcp"]}}}`; Codex (`~/.codex/config.toml`) `[mcp_servers.blocks]` with `command = "blocks"` and `args = ["mcp"]`. Full snippets: [skill/blocks/SKILL.md](skill/blocks/SKILL.md).
 
 ## Gates
 

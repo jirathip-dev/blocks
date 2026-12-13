@@ -7,25 +7,38 @@ use crate::kind::{samples, Block, Field};
 
 pub(crate) mod cards;
 
-pub(crate) struct Card {
-    pub(crate) kind: &'static str,
-    pub(crate) about: &'static str,
-    pub(crate) fields: &'static [Slot],
+/// One core block kind's generated metadata: name, one-line summary and slots.
+pub struct Card {
+    pub kind: &'static str,
+    pub about: &'static str,
+    pub fields: &'static [Slot],
 }
 
-pub(crate) struct Slot {
-    pub(crate) name: &'static str,
-    pub(crate) ty: &'static str,
-    pub(crate) need: bool,
-    pub(crate) names: &'static [&'static str],
-    pub(crate) sends: bool,
+/// One field on a block kind: name, type expression, whether required, referenced types and whether it sends an action.
+pub struct Slot {
+    pub name: &'static str,
+    pub ty: &'static str,
+    pub need: bool,
+    pub names: &'static [&'static str],
+    pub sends: bool,
 }
 
-pub(crate) struct Part {
-    pub(crate) name: &'static str,
-    pub(crate) input: &'static str,
-    pub(crate) line: &'static str,
-    pub(crate) names: &'static [&'static str],
+/// One nested value or form field type's generated signature.
+pub struct Part {
+    pub name: &'static str,
+    pub input: &'static str,
+    pub line: &'static str,
+    pub names: &'static [&'static str],
+}
+
+/// Every core block kind's generated catalog card.
+pub fn kinds() -> &'static [Card] {
+    cards::KINDS
+}
+
+/// Every nested part and form field type's generated signature.
+pub fn parts() -> &'static [Part] {
+    cards::PARTS
 }
 
 /// The fields no catalog offers: ids, fallbacks and local state are the reader's, `Built`'s and the app's.

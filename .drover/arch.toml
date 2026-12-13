@@ -292,7 +292,7 @@ may_use = ["input"]
 name = "cli"
 paths = ["crates/blocks-cli/src/**"]
 mods = ["blocks_cli"]
-may_use = ["guard", "kind", "built", "tree", "wire", "catalog", "model", "theme"]
+may_use = ["guard", "kind", "built", "tree", "wire", "catalog", "model", "theme", "layout"]
 
 [[layer]]
 name = "desktop-words"

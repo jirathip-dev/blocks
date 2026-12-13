@@ -15,7 +15,7 @@ mod sent;
 pub(crate) use core::words as timeline_words;
 pub use core::*;
 pub use field::*;
-pub(crate) use fit::{Fit, Held};
+pub(crate) use fit::{BuilderSpec, Fit, Held};
 pub use locale::{Era, Lang, Locale};
 pub use parts::*;
 pub(crate) use read::{image_url, linkable};
@@ -42,6 +42,24 @@ pub struct Old {
     pub field: Option<&'static str>,
     pub write: &'static str,
     pub gone: u8,
+}
+
+/// One compiled Rust constructor form and its chainable setter methods.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BuilderCtor {
+    pub variant: Option<&'static str>,
+    pub rust_type: &'static str,
+    pub params: &'static [(&'static str, &'static str)],
+    pub setters: &'static [(&'static str, &'static str)],
+}
+
+/// One compiled Rust block or field kind's builder metadata.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BuilderInfo {
+    pub kind: &'static str,
+    pub variant: &'static str,
+    pub rust_type: &'static str,
+    pub ctors: &'static [BuilderCtor],
 }
 
 fn app_kind<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {

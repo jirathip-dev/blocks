@@ -25,6 +25,40 @@ from a page in `examples/` (each has no guard finding), build it from the kinds 
 `rules.md`, and check it with `blocks check`. Setting up and reading the guard: `docs/guard.md` in the blocks repo.\n\n\
 ## Kinds\n\n";
 
+const LOOKS: &str = "site/looks.json";
+const MCP: &str = r#"
+## MCP server
+
+Run `blocks mcp` (from `cargo install blocks-cli`) to expose this binary's live catalog, JSON schemas, theme axes and tokens, guard rules, screen checker and pattern search over stdio JSON-RPC 2.0 with zero network access.
+
+Claude Code:
+
+```sh
+claude mcp add blocks -- blocks mcp
+```
+
+Cursor (`.cursor/mcp.json`) or ACP / shed:
+
+```json
+{
+  "mcpServers": {
+    "blocks": {
+      "command": "blocks",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.blocks]
+command = "blocks"
+args = ["mcp"]
+```
+"#;
+
 pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     match std::fs::remove_dir_all(root.join(DIR)) {
         Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
@@ -47,8 +81,14 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     }
     let paths: String = out.iter().map(|(p, _)| format!("    {p:?},\n")).collect();
     let texts: String = out.iter().map(|(_, t)| format!("    {t:?},\n")).collect();
+    let schema = serde_json::to_string(s)?;
+    let looks_val: Value = serde_json::from_str(&std::fs::read_to_string(root.join(LOOKS))?)?;
+    let looks = serde_json::to_string(&looks_val)?;
     let bin = format!(
-        "pub(crate) static PATHS: &[&str] = &[\n{paths}];\n\npub(crate) static TEXTS: &[&str] = &[\n{texts}];\n"
+        "pub(crate) static PATHS: &[&str] = &[\n{paths}];\n\n\
+         pub(crate) static TEXTS: &[&str] = &[\n{texts}];\n\n\
+         pub(crate) static SCHEMA: &str = {schema:?};\n\n\
+         pub(crate) static LOOKS: &str = {looks:?};\n"
     );
     let mut out: Files = out.into_iter().map(|(p, t)| (format!("{DIR}/{p}"), t)).collect();
     out.push((BIN.into(), bin));
@@ -90,6 +130,7 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
     index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n\
          - [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write\n\
          - [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`\n");
+    index.push_str(MCP);
     out.insert(0, ("SKILL.md".into(), index));
     Ok(out)
 }

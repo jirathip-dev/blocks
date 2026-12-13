@@ -60,3 +60,34 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - `extensions.md`: an app's and its packages' own kinds in one bundle
 - [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write
 - [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`
+
+## MCP server
+
+Run `blocks mcp` (from `cargo install blocks-cli`) to expose this binary's live catalog, JSON schemas, theme axes and tokens, guard rules, screen checker and pattern search over stdio JSON-RPC 2.0 with zero network access.
+
+Claude Code:
+
+```sh
+claude mcp add blocks -- blocks mcp
+```
+
+Cursor (`.cursor/mcp.json`) or ACP / shed:
+
+```json
+{
+  "mcpServers": {
+    "blocks": {
+      "command": "blocks",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.blocks]
+command = "blocks"
+args = ["mcp"]
+```

@@ -5,7 +5,7 @@ use crate::gesture::{Dir, Nudge, Rules, Word};
 use super::boxplot::Boxplot;
 use super::heat::Heat;
 use super::plot::Plot;
-use crate::kind::{Block, Era, Fallback, Fields, Fit, Gesture, Held, Tap, Tone};
+use crate::kind::{Block, BuilderCtor, BuilderSpec, Era, Fallback, Fields, Fit, Gesture, Held, Tap, Tone};
 
 listed! { 30: Chart(Chart) = "chart" }
 
@@ -650,4 +650,35 @@ impl Held for Chart {
 impl Fit for Chart {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
     const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
+}
+
+impl BuilderSpec for Chart {
+    const PARAMS: &'static [(&'static str, &'static str)] = &[];
+    const SETTERS: &'static [(&'static str, &'static str)] = &[];
+    const CTORS: &'static [BuilderCtor] = &[
+        BuilderCtor {
+            variant: Some("Chart::Named"),
+            rust_type: "Named",
+            params: <Named as BuilderSpec>::PARAMS,
+            setters: <Named as BuilderSpec>::SETTERS,
+        },
+        BuilderCtor {
+            variant: Some("Chart::Plot"),
+            rust_type: "Plot",
+            params: <Plot as BuilderSpec>::PARAMS,
+            setters: <Plot as BuilderSpec>::SETTERS,
+        },
+        BuilderCtor {
+            variant: Some("Chart::Box"),
+            rust_type: "Boxplot",
+            params: <Boxplot as BuilderSpec>::PARAMS,
+            setters: <Boxplot as BuilderSpec>::SETTERS,
+        },
+        BuilderCtor {
+            variant: Some("Chart::Heat"),
+            rust_type: "Heat",
+            params: <Heat as BuilderSpec>::PARAMS,
+            setters: <Heat as BuilderSpec>::SETTERS,
+        },
+    ];
 }

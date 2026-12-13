@@ -1,5 +1,6 @@
 mod check;
 mod eval;
+mod mcp;
 mod new;
 mod prompt;
 mod read;

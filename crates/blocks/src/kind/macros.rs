@@ -91,6 +91,22 @@ macro_rules! kind {
                 self
             }
         }
+
+        impl $crate::kind::BuilderSpec for $name {
+            const PARAMS: &'static [(&'static str, &'static str)] = &[
+                $((stringify!($rf), stringify!($rt)),)*
+            ];
+            const SETTERS: &'static [(&'static str, &'static str)] = &[
+                $((stringify!($of), stringify!($ot)),)*
+                ("show", "Expr"),
+            ];
+            const CTORS: &'static [$crate::kind::BuilderCtor] = &[$crate::kind::BuilderCtor {
+                variant: None,
+                rust_type: stringify!($name),
+                params: Self::PARAMS,
+                setters: Self::SETTERS,
+            }];
+        }
     };
 }
 
@@ -132,6 +148,16 @@ macro_rules! fields {
         impl Field {
             /// The known types' names.
             pub const TYPES: &[&str] = &[$($name),*];
+
+            /// Each known field type's compiled Rust builder metadata, in `TYPES`' order.
+            pub const BUILDERS: &[$crate::kind::BuilderInfo] = &[$(
+                $crate::kind::BuilderInfo {
+                    kind: $name,
+                    variant: stringify!($v),
+                    rust_type: stringify!($t),
+                    ctors: <$t as $crate::kind::BuilderSpec>::CTORS,
+                },
+            )*];
 
             /// Every word a field draws itself: the row's, then each type's.
             pub const WORDS: &[&[Word]] = &[ROW_WORDS, super::locale::KIND_WORDS, $(<$t>::WORDS),*];
@@ -219,6 +245,16 @@ macro_rules! kinds {
         impl Block {
             /// The core kinds' `type` names.
             pub const KINDS: &[&str] = &[$($name),*];
+
+            /// Each core kind's compiled Rust builder metadata, in `KINDS`' order.
+            pub const BUILDERS: &[$crate::kind::BuilderInfo] = &[$(
+                $crate::kind::BuilderInfo {
+                    kind: $name,
+                    variant: stringify!($v),
+                    rust_type: stringify!($t),
+                    ctors: <$t as $crate::kind::BuilderSpec>::CTORS,
+                },
+            )*];
 
             /// The block's `type`: a core kind's name, or an app's own.
             pub fn kind(&self) -> &str {
