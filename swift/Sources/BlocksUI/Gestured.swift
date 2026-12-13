@@ -235,7 +235,7 @@ internal struct Typed: View {
 
     private var grab: GridGrab { .cell(row: row, column: column.id) }
     private var was: String {
-        switch table.rows.first(where: { $0.id == row })?.cells[column.id] {
+        switch table.rows.first(where: { $0.id == row })?.cells[column.id]?.plain {
         case .number(let n)?: Expr.cat([.lit(.number(n))]).eval([:]).json.string ?? ""
         case .string(let s)?: s
         default: ""

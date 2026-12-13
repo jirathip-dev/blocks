@@ -1,0 +1,59 @@
+{
+  "calc": {
+    "total": {
+      "mul": [
+        {
+          "get": "rate"
+        },
+        {
+          "get": "days"
+        }
+      ]
+    }
+  },
+  "columns": [
+    {
+      "edit": true,
+      "id": "worker",
+      "kind": "text",
+      "label": "Worker",
+      "width": 22
+    },
+    {
+      "id": "role",
+      "kind": "text",
+      "label": "Role"
+    },
+    {
+      "currency": "THB",
+      "edit": true,
+      "id": "rate",
+      "kind": "money",
+      "label": "Daily rate",
+      "phone": "value",
+      "total": "sum"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "id": "days",
+      "kind": "number",
+      "label": "Days"
+    },
+    {
+      "currency": "THB",
+      "id": "total",
+      "kind": "money",
+      "label": "Total",
+      "total": "sum"
+    }
+  ],
+  "edit": {
+    "action": "set-cell",
+    "name": "cell"
+  },
+  "id": "badges",
+  "rows": [],
+  "title": "Workers & rates",
+  "type": "table"
+}

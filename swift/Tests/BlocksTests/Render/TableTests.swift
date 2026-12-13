@@ -231,6 +231,91 @@ extension RenderTests {
         XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 390, amber), 0, "the warn cell label draws at phone width")
     }
 
+    func testACellBadgeDrawsOnTextAndEditableMoneyWideAndOnAPhoneWithoutShrinkingInputs() async throws {
+        let block = try fixture("table-badges")
+        guard case .table(let t) = block else { return XCTFail("table-badges is a table") }
+        XCTAssertEqual(t.rows[0].cells["rate"]?.badge?.text, "AUTO")
+        XCTAssertEqual(t.rows[0].cells["rate"]?.badge?.tone, .info)
+        XCTAssertEqual(t.rows[0].cells["rate"]?.badge?.hint, "Filled from position-rate catalogue")
+        XCTAssertEqual(t.rows[1].cells["role"]?.badge?.text, "MANUAL")
+        XCTAssertEqual(t.worked(t.rows[0]).cells["total"], .number(12000))
+        var badgedCalc = t.rows[0]
+        let calcBadge = CellBadge(hint: "Calculated", text: "AUTO", tone: .info)
+        badgedCalc.cells["total"] = .badgedCell(BadgedCell(badge: calcBadge, value: .number(0)))
+        XCTAssertEqual(t.worked(badgedCalc).cells["total"], .badgedCell(BadgedCell(badge: calcBadge, value: .number(12000))))
+        XCTAssertEqual(t.columns[2].total(t.rows)?.value, "8,850.00")
+        XCTAssertEqual(
+            t.start(.cell(row: "w1", column: "rate")),
+            .cell(CellEdit(row: "w1", column: "rate", value: .number(2400)))
+        )
+        var stripped = t
+        stripped.rows = t.rows.map { r in
+            var copy = r
+            copy.cells = r.cells.mapValues { Cell.of($0.plain) }
+            return copy
+        }
+        XCTAssertNotEqual(try image(t, width: 1440), try image(stripped, width: 1440), "badges paint at 1440")
+        XCTAssertNotEqual(try image(t, width: 390), try image(stripped, width: 390), "badges paint on phone cards at 390")
+        var sent: [BlockAction] = []
+        let (window, host) = hosted(.table(t), width: 1440) { sent.append($0) }
+        defer { window.orderOut(nil) }
+        let rate = try XCTUnwrap(fields(host).first { $0.placeholderString == "Daily rate, Somchai P." })
+        let rate2 = try XCTUnwrap(fields(host).first { $0.placeholderString == "Daily rate, Nattaya K." })
+        let worker = try XCTUnwrap(fields(host).first { $0.placeholderString == "Worker, Nattaya K." })
+        XCTAssertGreaterThanOrEqual(rate.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(worker.frame.width, 44)
+        let y1 = rate.convert(rate.bounds, to: host).midY
+        let y2 = rate2.convert(rate2.bounds, to: host).midY
+        XCTAssertGreaterThanOrEqual(abs(y1 - y2), 44)
+        XCTAssertTrue(window.makeFirstResponder(rate))
+        for _ in 0..<5 { await Task.yield() }
+        let editor = try XCTUnwrap(rate.currentEditor() as? NSTextView)
+        editor.selectAll(nil)
+        editor.insertText("2600", replacementRange: editor.selectedRange())
+        for _ in 0..<5 { await Task.yield() }
+        editor.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+        for _ in 0..<20 where sent.isEmpty { await Task.yield() }
+        XCTAssertEqual(
+            sent, [BlockAction(action: "set-cell", block: "badges", values: ["cell": .object(["row": .string("w1"), "column": .string("rate"), "value": .number(2600)])])])
+        let sheetView = TableSheet(block: t, row: t.rows[0], rows: t.rows, thai: false, grid: .constant(GridState())).frame(width: 390, height: 420).environment(\.look, Look(still: true))
+        let sheetHost = NSHostingView(rootView: sheetView)
+        let sheetWin = TableWindow(contentRect: CGRect(x: 0, y: 0, width: 390, height: 420), styleMask: [], backing: .buffered, defer: false)
+        sheetWin.contentView = sheetHost
+        sheetWin.setFrameOrigin(CGPoint(x: -10_000, y: -10_000))
+        sheetWin.orderFrontRegardless()
+        sheetWin.makeKey()
+        defer { sheetWin.orderOut(nil) }
+        sheetHost.layoutSubtreeIfNeeded()
+        for _ in 0..<10 { await Task.yield() }
+        let sheetRate = try XCTUnwrap(fields(sheetHost).first { $0.placeholderString == "Daily rate, Somchai P." || $0.stringValue == "2400" })
+        let sheetDays = try XCTUnwrap(fields(sheetHost).first { $0.placeholderString == "Days, Somchai P." || $0.stringValue == "5" })
+        XCTAssertGreaterThanOrEqual(sheetRate.frame.width, 44)
+        let rateFrame = sheetRate.accessibilityFrame()
+        let daysFrame = sheetDays.accessibilityFrame()
+        XCTAssertGreaterThanOrEqual(abs(rateFrame.midY - daysFrame.midY), 44)
+        let rateInHost = sheetRate.convert(sheetRate.bounds, to: sheetHost)
+        let rep = try XCTUnwrap(sheetHost.bitmapImageRepForCachingDisplay(in: sheetHost.bounds))
+        sheetHost.cacheDisplay(in: sheetHost.bounds, to: rep)
+        let info = try near(try XCTUnwrap(Look(still: true).palette.tone("info")))
+        let sx = CGFloat(rep.pixelsWide) / sheetHost.bounds.width
+        let sy = CGFloat(rep.pixelsHigh) / sheetHost.bounds.height
+        let topY = sheetHost.isFlipped ? rateInHost.minY : sheetHost.bounds.height - rateInHost.maxY
+        let botY = sheetHost.isFlipped ? rateInHost.maxY : sheetHost.bounds.height - rateInHost.minY
+        var minBadgeX: CGFloat?
+        for py in max(0, Int(floor(topY * sy)))..<min(rep.pixelsHigh, Int(ceil(botY * sy))) {
+            for px in 0..<rep.pixelsWide {
+                guard let c = rep.colorAt(x: px, y: py)?.usingColorSpace(.sRGB) else { continue }
+                let (r, g, b, a) = (UInt8(c.redComponent * 255), UInt8(c.greenComponent * 255), UInt8(c.blueComponent * 255), UInt8(c.alphaComponent * 255))
+                if info(r, g, b, a) {
+                    let ptX = CGFloat(px) / sx
+                    minBadgeX = minBadgeX.map { min($0, ptX) } ?? ptX
+                }
+            }
+        }
+        let badgeMinX = try XCTUnwrap(minBadgeX, "AUTO badge did not paint on TableSheet rate row")
+        XCTAssertGreaterThanOrEqual(badgeMinX, rateInHost.maxX - 1)
+    }
+
     func testColumnFillDefaultsOnRespectsGroupsOptOutAndDrawsWideAndPhone() throws {
         let block = try fixture("table-rates")
         guard case .table(var t) = block else { return XCTFail("table-rates is a table") }

@@ -1,0 +1,132 @@
+{
+  "type": "table",
+  "id": "badges",
+  "title": "Workers & rates",
+  "columns": [
+    {
+      "id": "worker",
+      "label": "Worker",
+      "kind": "text",
+      "width": 22,
+      "edit": true
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "kind": "text"
+    },
+    {
+      "id": "rate",
+      "label": "Daily rate",
+      "kind": "money",
+      "currency": "THB",
+      "total": "sum",
+      "phone": "value",
+      "edit": true
+    },
+    {
+      "id": "days",
+      "label": "Days",
+      "kind": "number",
+      "digits": 0,
+      "edit": true
+    },
+    {
+      "id": "total",
+      "label": "Total",
+      "kind": "money",
+      "currency": "THB",
+      "total": "sum"
+    }
+  ],
+  "rows": [
+    {
+      "id": "w1",
+      "cells": {
+        "days": 5,
+        "rate": {
+          "value": 2400,
+          "badge": {
+            "text": "AUTO",
+            "tone": "info",
+            "hint": "Filled from position-rate catalogue"
+          }
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      }
+    },
+    {
+      "id": "w2",
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "value": "Lead welder",
+          "badge": {
+            "text": "MANUAL",
+            "tone": "warn",
+            "hint": "Role set manually"
+          }
+        },
+        "worker": {
+          "value": "Nattaya K.",
+          "badge": {
+            "text": "MANUAL",
+            "tone": "warn",
+            "hint": "Added by hand"
+          }
+        }
+      }
+    },
+    {
+      "id": "w3",
+      "cells": {
+        "days": 5,
+        "rate": {
+          "value": 2100,
+          "badge": {
+            "text": "LOCKED",
+            "tone": "mute",
+            "hint": "Frozen for this cycle"
+          }
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true
+    },
+    {
+      "id": "w4",
+      "cells": {
+        "days": 5,
+        "rate": {
+          "value": 1450,
+          "badge": {
+            "text": "AUTO",
+            "tone": "info",
+            "hint": "Filled from position-rate catalogue"
+          }
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      }
+    }
+  ],
+  "edit": {
+    "action": "set-cell",
+    "name": "cell"
+  },
+  "calc": {
+    "total": {
+      "mul": [
+        {
+          "get": "rate"
+        },
+        {
+          "get": "days"
+        }
+      ]
+    }
+  }
+}

@@ -24,6 +24,8 @@ export type Autosave = { action: string; state?: SaveState | null; version?: str
 
 export type AxisScale = "number" | "time";
 
+export type BadgedCell = { badge: CellBadge; value: CellValue };
+
 export type Band = { blocks?: Block[] | null; header?: string | null; id: string; rows?: SceneRow[] | null; type: string };
 
 export type Bar = { label: string; sub?: string | null; tone?: Tone | null; value: number };
@@ -52,9 +54,13 @@ export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: C
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
-export type Cell = string | number | number[] | Label | boolean;
+export type Cell = string | number | number[] | Label | boolean | BadgedCell;
 
 export type CellAlign = "auto" | "start" | "center" | "end";
+
+export type CellBadge = { hint?: string | null; text: string; tone?: Tone | null };
+
+export type CellValue = string | number | number[] | Label | boolean;
 
 export type Chart = ({ chart: "plot" } & Plot) | ({ chart: "box" } & Boxplot) | ({ chart: "heat" } & Heat) | Named;
 

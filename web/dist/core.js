@@ -925,11 +925,19 @@ var expr = {
 // src/core/table.ts
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
 var at = (r, id) => r.cells[id];
+var isBadged = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "badge" in v;
+var cellValue = (v) => isBadged(v) ? v.value : v;
+var cellBadge = (v) => isBadged(v) ? v.badge : void 0;
+var keepBadge = (was, next) => {
+  const b = cellBadge(was);
+  const v = cellValue(next);
+  return b && v !== void 0 ? { value: v, badge: b } : next;
+};
 var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
 var grouped = (v, d, fixed2) => v.toLocaleString("en-US", { minimumFractionDigits: fixed2 ? d : 0, maximumFractionDigits: d });
 var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
 function total(c, rows) {
-  const cells = rows.map((r) => at(r, c.id)).filter((v) => v !== void 0);
+  const cells = rows.map((r) => cellValue(at(r, c.id))).filter((v) => v !== void 0);
   const vs = cells.filter((v) => typeof v === "number");
   const sum = vs.reduce((a, v) => a + v, 0);
   if (!c.total) return null;
@@ -1676,6 +1684,21 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "BadgedCell": {
+    "properties": {
+      "badge": {
+        "$ref": "#/$defs/CellBadge"
+      },
+      "value": {
+        "$ref": "#/$defs/CellValue"
+      }
+    },
+    "required": [
+      "value",
+      "badge"
+    ],
+    "type": "object"
   },
   "Band": {
     "properties": {
@@ -2862,6 +2885,9 @@ var defs = {
       },
       {
         "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/BadgedCell"
       }
     ]
   },
@@ -2878,6 +2904,55 @@ var defs = {
       },
       {
         "type": "string"
+      }
+    ]
+  },
+  "CellBadge": {
+    "properties": {
+      "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
+  "CellValue": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "type": "number"
+      },
+      {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      {
+        "$ref": "#/$defs/Label"
+      },
+      {
+        "type": "boolean"
       }
     ]
   },
@@ -14093,9 +14168,14 @@ function worked(b, r) {
   for (const c of b.columns) {
     const e = b.calc[c.id];
     if (e == null) continue;
-    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, Array.isArray(v2) ? null : typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
+    const s = Object.fromEntries(
+      Object.entries(cells).map(([k, v2]) => {
+        const u = cellValue(v2);
+        return [k, u === void 0 || Array.isArray(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
+      })
+    );
     const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
     else delete cells[c.id];
   }
   return { ...r, cells };

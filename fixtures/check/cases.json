@@ -10936,6 +10936,143 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/table-badges.json",
+    "screen": {
+      "calc": {
+        "total": {
+          "mul": [
+            {
+              "get": "rate"
+            },
+            {
+              "get": "days"
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "edit": true,
+          "id": "worker",
+          "kind": "text",
+          "label": "Worker",
+          "width": 22
+        },
+        {
+          "id": "role",
+          "kind": "text",
+          "label": "Role"
+        },
+        {
+          "currency": "THB",
+          "edit": true,
+          "id": "rate",
+          "kind": "money",
+          "label": "Daily rate",
+          "phone": "value",
+          "total": "sum"
+        },
+        {
+          "digits": 0,
+          "edit": true,
+          "id": "days",
+          "kind": "number",
+          "label": "Days"
+        },
+        {
+          "currency": "THB",
+          "id": "total",
+          "kind": "money",
+          "label": "Total",
+          "total": "sum"
+        }
+      ],
+      "edit": {
+        "action": "set-cell",
+        "name": "cell"
+      },
+      "id": "badges",
+      "rows": [
+        {
+          "cells": {
+            "days": 5,
+            "rate": {
+              "badge": {
+                "hint": "Filled from position-rate catalogue",
+                "text": "AUTO",
+                "tone": "info"
+              },
+              "value": 2400
+            },
+            "role": "Fitter",
+            "worker": "Somchai P."
+          },
+          "id": "w1"
+        },
+        {
+          "cells": {
+            "days": 4,
+            "rate": 2900,
+            "role": {
+              "badge": {
+                "hint": "Role set manually",
+                "text": "MANUAL",
+                "tone": "warn"
+              },
+              "value": "Lead welder"
+            },
+            "worker": {
+              "badge": {
+                "hint": "Added by hand",
+                "text": "MANUAL",
+                "tone": "warn"
+              },
+              "value": "Nattaya K."
+            }
+          },
+          "id": "w2"
+        },
+        {
+          "cells": {
+            "days": 5,
+            "rate": {
+              "badge": {
+                "hint": "Frozen for this cycle",
+                "text": "LOCKED",
+                "tone": "mute"
+              },
+              "value": 2100
+            },
+            "role": "Rigger",
+            "worker": "Arthit W."
+          },
+          "fixed": true,
+          "id": "w3"
+        },
+        {
+          "cells": {
+            "days": 5,
+            "rate": {
+              "badge": {
+                "hint": "Filled from position-rate catalogue",
+                "text": "AUTO",
+                "tone": "info"
+              },
+              "value": 1450
+            },
+            "role": "Helper",
+            "worker": "Wanida T."
+          },
+          "id": "w4"
+        }
+      ],
+      "title": "Workers & rates",
+      "type": "table"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/table-budget.json",
     "screen": {
       "bands": [
@@ -14020,7 +14157,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/136"
+          "/blocks/137"
         ],
         "fault": "twice",
         "id": "chat"
@@ -14028,7 +14165,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/159"
+          "/blocks/160"
         ],
         "fault": "twice",
         "id": "bare"
@@ -21493,6 +21630,142 @@
             }
           ],
           "title": "Cold-water curve",
+          "type": "table"
+        },
+        {
+          "calc": {
+            "total": {
+              "mul": [
+                {
+                  "get": "rate"
+                },
+                {
+                  "get": "days"
+                }
+              ]
+            }
+          },
+          "columns": [
+            {
+              "edit": true,
+              "id": "worker",
+              "kind": "text",
+              "label": "Worker",
+              "width": 22
+            },
+            {
+              "id": "role",
+              "kind": "text",
+              "label": "Role"
+            },
+            {
+              "currency": "THB",
+              "edit": true,
+              "id": "rate",
+              "kind": "money",
+              "label": "Daily rate",
+              "phone": "value",
+              "total": "sum"
+            },
+            {
+              "digits": 0,
+              "edit": true,
+              "id": "days",
+              "kind": "number",
+              "label": "Days"
+            },
+            {
+              "currency": "THB",
+              "id": "total",
+              "kind": "money",
+              "label": "Total",
+              "total": "sum"
+            }
+          ],
+          "edit": {
+            "action": "set-cell",
+            "name": "cell"
+          },
+          "fallback": {
+            "subtitle": "4 rows · total daily rate ฿8,850.00",
+            "title": "Workers & rates"
+          },
+          "id": "badges",
+          "rows": [
+            {
+              "cells": {
+                "days": 5,
+                "rate": {
+                  "badge": {
+                    "hint": "Filled from position-rate catalogue",
+                    "text": "AUTO",
+                    "tone": "info"
+                  },
+                  "value": 2400
+                },
+                "role": "Fitter",
+                "worker": "Somchai P."
+              },
+              "id": "w1"
+            },
+            {
+              "cells": {
+                "days": 4,
+                "rate": 2900,
+                "role": {
+                  "badge": {
+                    "hint": "Role set manually",
+                    "text": "MANUAL",
+                    "tone": "warn"
+                  },
+                  "value": "Lead welder"
+                },
+                "worker": {
+                  "badge": {
+                    "hint": "Added by hand",
+                    "text": "MANUAL",
+                    "tone": "warn"
+                  },
+                  "value": "Nattaya K."
+                }
+              },
+              "id": "w2"
+            },
+            {
+              "cells": {
+                "days": 5,
+                "rate": {
+                  "badge": {
+                    "hint": "Frozen for this cycle",
+                    "text": "LOCKED",
+                    "tone": "mute"
+                  },
+                  "value": 2100
+                },
+                "role": "Rigger",
+                "worker": "Arthit W."
+              },
+              "fixed": true,
+              "id": "w3"
+            },
+            {
+              "cells": {
+                "days": 5,
+                "rate": {
+                  "badge": {
+                    "hint": "Filled from position-rate catalogue",
+                    "text": "AUTO",
+                    "tone": "info"
+                  },
+                  "value": 1450
+                },
+                "role": "Helper",
+                "worker": "Wanida T."
+              },
+              "id": "w4"
+            }
+          ],
+          "title": "Workers & rates",
           "type": "table"
         },
         {

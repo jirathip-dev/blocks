@@ -1813,10 +1813,20 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbl td[aria-disabled] .tbf{box-shadow:none}
 .tbl td[data-c]:focus{outline:var(--ring) solid var(--l);outline-offset:calc(var(--ring) * -1)}
 .tbl td.ing{position:relative;padding:0}
-.tbl td.ing>.tbf{visibility:hidden}
+.tbl td.ing>.tbf,.tbl .tbe.ing>.tbf{visibility:hidden}
 .tbl .tbi{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;padding:0 var(--s3);border:0;background:var(--card);font-size:var(--fs);text-align:inherit;outline:var(--ring) solid var(--l);outline-offset:calc(var(--ring) * -1)}
 .tbl .w .tbf{overflow:hidden;text-overflow:ellipsis}
-.tbl td.bad .tbi{box-shadow:inset var(--mark) 0 0 var(--r)}
+.tbl :is(td,.tbe).bad .tbi{box-shadow:inset var(--mark) 0 0 var(--r)}
+.tbl .tbv{display:inline-flex;align-items:center;gap:var(--s2);max-width:100%;vertical-align:middle}
+.tbl .end .tbv{justify-content:flex-end}
+.tbl .tbv:has(>.tbe){display:flex;width:100%;height:100%}
+.tbl .tbtx{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tbl .tbdg{flex:none}
+.tbl .tbe{position:relative;flex:1 1 auto;display:flex;align-items:center;min-width:var(--hit);min-height:var(--hit)}
+.tbl .end .tbe{justify-content:flex-end}
+.tbl .tbe>.tbf{flex:1 1 auto;min-width:0;margin:0;padding:var(--s1) var(--s2)}
+.tbl .tbe.ing{overflow:visible}
+.tbl .tbe .tbi{padding:0 var(--s2);min-width:var(--hit);min-height:var(--hit)}
 .tbl .tbx{position:absolute;z-index:4;left:0;top:100%;padding:var(--s1) var(--s2);background:var(--card);border:1px solid var(--r);color:var(--r);font-size:var(--fs-meta);font-weight:600;white-space:nowrap}
 .tbl td.sent .tbf,.tbl :is(td,th).wait{color:var(--mute);font-weight:400}
 .tbl td.sent .tbf::after,.tbl td.wait:not(.nil)::after{content:" ↻";color:var(--mute)}
@@ -1848,7 +1858,10 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbsh .shf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);min-height:var(--hit);border-bottom:1px solid var(--line)}
 .tbsh .fk{flex:1;text-align:start}
 .tbsh .shv{position:relative;flex:0 1 calc(100% / 2);min-height:var(--ctl);font-variant-numeric:tabular-nums}
+.tbsh .shv.has-bdg{display:flex;align-items:center;gap:var(--s2)}
+.tbsh .shf.end .shv.has-bdg{justify-content:flex-end}
 .tbsh .shv .tbi{position:static;height:calc(var(--ctl) + var(--s1));font-size:var(--fs-input)}
+.tbsh .shv.has-bdg .tbi{width:100%;min-width:var(--hit);min-height:var(--hit);height:var(--hit);padding:0 var(--s2)}
 .tbsh .shfd{flex:none;min-height:var(--hit);padding:0 var(--s2);font-size:var(--fs-meta)}
 .tbsh .shf.sent .shv,.tbsh .shf.wait .shv{color:var(--mute)}
 .tbsh .shf.wait .shv::after{content:" ↻"}
@@ -1905,8 +1918,10 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbl:not([data-phone=grid]) tbody:has(>tr.grp)>tr:not(.grp)>.p-title{padding-inline-start:0}
 .tbl:not([data-phone=grid]) .tbo button{min-width:var(--hit);min-height:var(--hit);margin:calc(var(--s2) * -1) 0;border:0;background:none;color:var(--mute);font-weight:700}
 .tbl:not([data-phone=grid]) .tbf{display:inline;margin:0;padding:0;box-shadow:none}
-.tbl:not([data-phone=grid]) td.ing>.tbf{visibility:visible}
-.tbl:not([data-phone=grid]) td.ing>:is(.tbi,.tbx){display:none}
+.tbl:not([data-phone=grid]) td .tbv,.tbl:not([data-phone=grid]) td .tbv:has(>.tbe){display:inline-flex;flex-wrap:wrap;width:auto;height:auto;gap:var(--s1)}
+.tbl:not([data-phone=grid]) td .tbe{display:inline;min-width:0;min-height:0}
+.tbl:not([data-phone=grid]) td.ing>.tbf,.tbl:not([data-phone=grid]) td .tbe.ing>.tbf{visibility:visible}
+.tbl:not([data-phone=grid]) td.ing>:is(.tbi,.tbx),.tbl:not([data-phone=grid]) td .tbe.ing>:is(.tbi,.tbx){display:none}
 .tbl:not([data-phone=grid]) :is(.tbfh,.tbfs){display:none}
 .tbl:not([data-phone=grid]) tr.grp{align-items:center;background:var(--bg)}
 .tbl:not([data-phone=grid]) tr.grp::before,.tbl:not([data-phone=grid]) tr.grp>.p-meta{display:none}

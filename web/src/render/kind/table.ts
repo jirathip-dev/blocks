@@ -1,7 +1,7 @@
 import type { Cell, Column, Table, TableRow, TableSort } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
-import { at, total, unit } from "../../core/table.ts";
+import { at, cellBadge, cellValue, keepBadge, total, unit } from "../../core/table.ts";
 import { word } from "../../core/text.ts";
 import { along, atEnd as end, cellRole as role, drawn, type Facets, faceted, fillScope, grid as rules, itemsOf, laid, type Layout, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
 import { bands, columnsPanel, facetPanel, keep, kept } from "../columns.ts";
@@ -9,7 +9,7 @@ import { stick } from "../../pin.ts";
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
-import { attachFill, cell, fillBar, fillButton, isEdit, isIds, pk, type Pos, press, shown, slide, spark, sync } from "../table-cell.ts";
+import { attachFill, cell, fillBar, fillButton, isEdit, isIds, pk, type Pos, press, sheetVal, shown, slide, spark, sync, wrapCell } from "../table-cell.ts";
 type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string };
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const states = new Map<string, St>();
@@ -41,7 +41,7 @@ function flip(v: View, p: Pos) {
   if (!b.edit || !r || sent(v, p.row, p.col) !== undefined) return;
   const show = (at: string) => (at === "refused" && (st.no = pk(p)), refresh(v));
   st.no = "";
-  ticked(cellAt(v, p), c, { block: b, gesture: b.edit, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(r.cells[p.col] !== true));
+  ticked(cellAt(v, p), c, { block: b, gesture: b.edit, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, String(cellValue(r.cells[p.col]) !== true));
   refresh(v);
 }
 
@@ -53,7 +53,7 @@ function picker(v: View, p: Pos, into: HTMLElement, button = into) {
   if (!g || !x || !r) return;
   const show = (at: string) => (at === "refused" && (st.no = pk(p)), refresh(v));
   const pick = (value: string) => ((st.no = ""), ticked(into, c, { block: b, gesture: g, rules, grab: { row: p.row, column: p.col }, item: pk(p), show }, value), refresh(v));
-  options(`${b.id ?? ""}-${p.row}-${p.col}`, `${x.label}, ${named(b, r)}`, x.options ?? [], r.cells[p.col], pick, c, into, button);
+  options(`${b.id ?? ""}-${p.row}-${p.col}`, `${x.label}, ${named(b, r)}`, x.options ?? [], cellValue(r.cells[p.col]), pick, c, into, button);
 }
 
 function tick(v: View, on: boolean, label: string, set: (on: boolean) => void, mixed = false, cls = "") {
@@ -186,13 +186,13 @@ function group(v: View, d: Shown, i: number): HTMLElement {
 }
 
 function kids(v: View, r: TableRow, x: Column, typed: boolean): (Element | string)[] {
-  const c = at(r, x.id), t = shown(x, c);
+  const raw = at(r, x.id), c = cellValue(raw), t = shown(x, raw);
   if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(v, r, x, c === true, typed)];
   if (c === undefined) return [];
   if (Array.isArray(c)) return x.kind === "spark" && c.length ? [spark(x, c, t)] : [t];
   if (typeof c === "object") return [h("span", `tag ${c.tone ?? ""}`, t)];
   if (x.kind !== "bar") return [t];
-  const max = x.max ?? Math.max(1, ...v.b.rows.map((r) => at(r, x.id)).filter((n) => typeof n === "number"));
+  const max = x.max ?? Math.max(1, ...v.b.rows.map((r) => cellValue(at(r, x.id))).filter((n) => typeof n === "number"));
   const fill = el("i");
   fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%`;
   return [h("span", `tbb ${x.tone ?? ""}`, fill), t];
@@ -208,7 +208,7 @@ function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean
   const { b, st } = v;
   const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
   const typed = k === "ed" && !r.fixed, kid = kids(v, r, x, typed);
-  const td = cell("td", x, d.role[i] ?? "meta", typed && x.kind !== "check" ? [h("span", "tbf", ...kid)] : kid, c === undefined && !typed);
+  const td = cell("td", x, d.role[i] ?? "meta", wrapCell(kid, typed && x.kind !== "check", cellBadge(c)), c === undefined && !typed);
   if (x.width && c !== undefined) td.title = t;
   if (d.ed) (td.dataset["c"] = x.id), (td.tabIndex = st.cur && pk(st.cur) === pk(p) ? 0 : -1), td.setAttribute("aria-label", [x.label, named(b, r), ...(t ? [t] : [])].join(", "));
   if (typed && b.edit) td.dataset["act"] = b.edit.action;
@@ -281,11 +281,11 @@ function live(v: View, r: TableRow): TableRow {
   const cells = { ...r.cells };
   for (const x of v.b.columns) {
     const s = sent(v, r.id, x.id);
-    if (s !== undefined) cells[x.id] = s;
+    if (s !== undefined) cells[x.id] = keepBadge(r.cells[x.id], s);
   }
   const t = v.st.typed, f = v.st.fill;
-  if (t?.row === r.id) cells[t.col] = t.value;
-  if (f && f.rows.includes(r.id)) cells[f.col] = f.value;
+  if (t?.row === r.id) cells[t.col] = keepBadge(r.cells[t.col], t.value);
+  if (f && f.rows.includes(r.id)) cells[f.col] = keepBadge(r.cells[f.col], f.value);
   return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
 }
 
@@ -362,13 +362,10 @@ function chosen(v: View, p: Pos, x: Column, into: HTMLElement, typed: string | n
 
 function open(v: View, p: Pos, o: Open = {}) {
   const { b, c, st } = v;
-  const x = b.columns.find((x) => x.id === p.col);
-  const r = b.rows.find((r) => r.id === p.row);
-  const into = o.into ?? cellAt(v, p);
-  const off = !into || into.getAttribute("aria-disabled") === "true" || into.querySelector(".tbi") || sent(v, p.row, p.col) !== undefined;
-  if (!b.edit || !x || !r || !into || off || !rules.word(b, { row: p.row, column: p.col })) return;
-  if (chosen(v, p, x, into, o.typed)) return;
-  const was = r.cells[x.id];
+  const x = b.columns.find((x) => x.id === p.col), r = b.rows.find((r) => r.id === p.row), td = o.into ?? cellAt(v, p);
+  const off = !td || td.getAttribute("aria-disabled") === "true" || td.querySelector(".tbi") || sent(v, p.row, p.col) !== undefined;
+  if (!b.edit || !x || !r || !td || off || !rules.word(b, { row: p.row, column: p.col }) || chosen(v, p, x, td, o.typed)) return;
+  const into = td.querySelector<HTMLElement>(":scope > .tbv > .tbe") ?? td, was = cellValue(r.cells[x.id]);
   const input = Object.assign(el("input", "tbi"), { value: o.typed ?? (typeof was === "number" ? String(was) : typeof was === "string" ? was : "") });
   input.setAttribute("aria-label", `${x.label}, ${named(b, r)}`);
   into.classList.add("ing");
@@ -428,14 +425,15 @@ function keys(v: View, tb: HTMLElement) {
 }
 
 function sheetField(v: View, d: Shown, r: TableRow, x: Column): HTMLElement {
-  const { b } = v, k = role(b, x), u = unit(x), typed = k === "ed" && !r.fixed;
+  const { b } = v, k = role(b, x), u = unit(x), raw = at(r, x.id);
   const f = h("label", `fd shf ${end(x) ? "end" : "start"}`, h("span", "fk", x.label, ...(u ? [h("span", "tbu", u)] : [])));
-  const tickable = typed && x.kind === "check", pickable = typed && x.kind === "pick", choose = btn(shown(x, at(r, x.id)));
-  const into = h("span", "shv", ...(tickable ? [box(v, r, x, at(r, x.id) === true, true)] : pickable ? [choose] : typed ? [] : [shown(x, at(r, x.id))]));
+  const typed = k === "ed" && !r.fixed, tickable = typed && x.kind === "check", pickable = typed && x.kind === "pick", choose = btn(shown(x, raw));
+  const inner = tickable ? [box(v, r, x, cellValue(raw) === true, true)] : pickable ? [choose] : typed ? [] : [shown(x, raw)];
+  const [into, slot] = sheetVal(inner, typed && !tickable && !pickable, cellBadge(raw));
   f.append(into);
   if (tickable) into.onclick = () => flip(v, { row: r.id, col: x.id });
   else if (pickable) choose.onclick = () => picker(v, { row: r.id, col: x.id }, into, choose);
-  else if (typed) open(v, { row: r.id, col: x.id }, { into, field: true });
+  else if (typed) open(v, { row: r.id, col: x.id }, { into: slot, field: true });
   if (typed && fillScope(b, x)) f.append(...fillButton(b, d.rows, r, x, into, () => shows(v).rows.find((i) => i.id === r.id), (val, ids) => sendFill(v, x.id, val, ids)));
   if (sent(v, r.id, x.id) !== undefined) f.classList.add("sent");
   if (k === "app" && waits(v, r)) f.classList.add("wait");

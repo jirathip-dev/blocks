@@ -24,8 +24,8 @@ internal struct GridState: Equatable {
     internal var busy: Bool { held != nil || typed != nil || fill != nil || sheet != nil }
 
     internal func value(for row: Blocks.TableRow, column col: Column) -> Cell? {
-        if let t = typed, t.row == row.id, t.column == col.id { return t.value }
-        return out[Self.key(row.id, col.id)] ?? row.cells[col.id]
+        if let t = typed, t.row == row.id, t.column == col.id { return Cell.of(t.value.plain) }
+        return (out[Self.key(row.id, col.id)] ?? row.cells[col.id]).map { Cell.of($0.plain) }
     }
 
     internal static func items(_ rows: [Blocks.TableRow], _ at: Int) -> [Blocks.TableRow] {
@@ -39,9 +39,9 @@ internal struct GridState: Equatable {
 
     internal func live(_ b: Blocks.Table, _ row: Blocks.TableRow) -> Blocks.TableRow {
         var r = row
-        for c in b.columns { if let v = out[Self.key(r.id, c.id)] { r.cells[c.id] = v } }
-        if let f = fill, f.rows.contains(r.id) { r.cells[f.column] = f.value }
-        if let t = typed, t.row == r.id { r.cells[t.column] = t.value }
+        for c in b.columns { if let v = out[Self.key(r.id, c.id)] { r.cells[c.id] = v.keepingBadge(of: r.cells[c.id]) } }
+        if let f = fill, f.rows.contains(r.id) { r.cells[f.column] = f.value.keepingBadge(of: r.cells[f.column]) }
+        if let t = typed, t.row == r.id { r.cells[t.column] = t.value.keepingBadge(of: r.cells[t.column]) }
         return b.worked(r)
     }
 
@@ -178,6 +178,7 @@ internal struct GroupCell: View {
             HStack(spacing: Scale.gap) {
                 RowFold(block: block, row: rows[at])
                 Text(block.name(rows[at])).ui(Scale.cell, .semibold, look)
+                if let badge = rows[at].cells[col.id]?.badge { CellBadgeView(badge: badge) }
                 Text("\(items.count)").ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute)
             }
         } else if rows.indices.contains(at), let own = rows[at].cells[col.id] {
@@ -259,35 +260,49 @@ internal struct GridCell: View {
     @ViewBuilder
     private func content(_ k: String) -> some View {
         let est = row.estimated?.contains(col.id) == true
+        let raw = row.cells[col.id]
+        let badge = raw?.badge
         if block.edit != nil, block.editable(col), row.fixed != true, col.kind == .check {
-            Ticked(
-                table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
-                on: row.cells[col.id] == .bool(true), out: GridState.typed($grid, k) {}
-            )
+            HStack(spacing: Scale.gap) {
+                Ticked(
+                    table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
+                    on: raw?.plain == .bool(true), out: GridState.typed($grid, k) {}
+                )
+                if let badge { CellBadgeView(badge: badge) }
+            }
             .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
             .opacity(grid.out[k] != nil ? 0.5 : 1)
         } else if block.edit != nil, block.editable(col), row.fixed != true, col.kind == .pick {
-            PickedCell(
-                table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
-                value: row.cells[col.id].flatMap { if case .string(let s) = $0 { s } else { nil } } ?? "", out: GridState.typed($grid, k) {}
-            )
+            HStack(spacing: Scale.gap) {
+                PickedCell(
+                    table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
+                    value: raw.flatMap { if case .string(let s) = $0.plain { s } else { nil } } ?? "", out: GridState.typed($grid, k) {}
+                )
+                if let badge { CellBadgeView(badge: badge) }
+            }
             .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
             .opacity(grid.out[k] != nil ? 0.5 : 1)
         } else if block.edit != nil, block.editable(col), row.fixed != true {
-            Typed(
-                table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
-                out: GridState.typed($grid, k) { cursor.wrappedValue = next.map { GridState.key($0, col.id) } },
-                cursor: cursor, key: k
-            )
-            .ui(Scale.cell, .regular, look).textFieldStyle(.plain).italic(est).foregroundStyle(est ? AnyShapeStyle(look.palette.amber) : AnyShapeStyle(.foreground))
-            .frame(maxWidth: col.width.map { CGFloat($0) * 8 })
-            .overlay(alignment: .bottom) { Rectangle().fill(look.palette.edge).frame(height: 1) }
+            let maxW = col.width.map { max(CGFloat(44), CGFloat($0) * Token.s2) }
+            HStack(spacing: Scale.gap) {
+                Typed(
+                    table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
+                    out: GridState.typed($grid, k) { cursor.wrappedValue = next.map { GridState.key($0, col.id) } },
+                    cursor: cursor, key: k
+                )
+                .ui(Scale.cell, .regular, look).textFieldStyle(.plain).italic(est).foregroundStyle(est ? AnyShapeStyle(look.palette.amber) : AnyShapeStyle(.foreground))
+                .frame(minWidth: badge != nil ? 44 : nil, maxWidth: inSheet ? .infinity : (badge != nil ? maxW : col.width.map { CGFloat($0) * Token.s2 }), minHeight: badge != nil ? 44 : nil)
+                .layoutPriority(inSheet ? 1 : 0)
+                .contentShape(.rect).onTapGesture { cursor.wrappedValue = k }
+                .overlay(alignment: .bottom) { Rectangle().fill(look.palette.edge).frame(height: 1) }
+                if let badge { CellBadgeView(badge: badge) }
+            }
             .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
             .opacity(grid.out[k] != nil ? 0.5 : 1)
         } else if block.calc?[col.id] != nil {
-            TableCell(block: block, col: col, cell: row.cells[col.id], thai: thai, est: est).accessibilityValue("worked out")
+            TableCell(block: block, col: col, cell: raw, thai: thai, est: est).accessibilityValue("worked out")
         } else {
-            TableCell(block: block, col: col, cell: row.cells[col.id], thai: thai, est: est).opacity(grid.waits(block, col, [row]) ? 0.5 : 1)
+            TableCell(block: block, col: col, cell: raw, thai: thai, est: est).opacity(grid.waits(block, col, [row]) ? 0.5 : 1)
         }
     }
 }
@@ -309,7 +324,7 @@ internal struct TableSheet: View {
                 ForEach(block.columns, id: \.id) { c in
                     let targets = block.edit != nil ? block.fillTargets(in: rows, row: row.id, column: c.id) : []
                     LabeledContent([c.label, c.sign].compactMap { $0 }.joined(separator: " ")) {
-                        HStack(spacing: Scale.gap) {
+                        VStack(alignment: .trailing, spacing: Scale.gap) {
                             GridCell(block: block, row: row, col: c, rows: rows, thai: thai, cursor: $cursor, grid: $grid, next: nil, inSheet: true)
                             if !targets.isEmpty, let v = grid.value(for: row, column: c) {
                                 Button("Fill down") {

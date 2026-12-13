@@ -1,7 +1,7 @@
 import type { Cell, Column, SortDir, Table, TableRow } from "../../gen/types.ts";
 import { evaluate } from "../eval.ts";
 import type { Nudge, Rules } from "../gesture.ts";
-import { at, number } from "../table.ts";
+import { at, cellValue, keepBadge, number } from "../table.ts";
 import { value } from "../text.ts";
 
 /// What a table's gesture grabs: one cell to type into, or a row id by its handle.
@@ -24,13 +24,14 @@ const option = (c: Column, value: string) => c.options?.find((o) => o.value === 
 
 /// A cell as drawn text, as the crate's `Column::shown`; `thai` writes a Buddhist-Era date's month in Thai.
 export function shown(c: Column, v: Cell | undefined, thai = false): string {
-  if (v === undefined) return "";
-  if (typeof v === "boolean") return v ? "yes" : "no";
-  if (Array.isArray(v)) return v.map((n) => number(c, n)).join(", ");
-  if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
-  if (typeof v === "number") return number(c, v);
-  if (c.kind === "pick") return option(c, v)?.label ?? v;
-  return c.kind === "date" ? dated(v, c.era === "be", thai) : v;
+  const u = cellValue(v);
+  if (u === undefined) return "";
+  if (typeof u === "boolean") return u ? "yes" : "no";
+  if (Array.isArray(u)) return u.map((n) => number(c, n)).join(", ");
+  if (typeof u === "object") return typeof u.text === "string" ? u.text : typeof u.text === "number" ? String(u.text) : "";
+  if (typeof u === "number") return number(c, u);
+  if (c.kind === "pick") return option(c, u)?.label ?? u;
+  return c.kind === "date" ? dated(u, c.era === "be", thai) : u;
 }
 
 /// An ISO day in the date style, as the crate's `date`: `9 Dec 2026`; `be` adds 543 to the year and with `thai` writes the month in Thai.
@@ -99,9 +100,14 @@ export function worked(b: Table, r: TableRow): TableRow {
   for (const c of b.columns) {
     const e = b.calc[c.id];
     if (e == null) continue;
-    const s = Object.fromEntries(Object.entries(cells).map(([k, v]) => [k, Array.isArray(v) ? null : typeof v !== "object" ? v : typeof v.text === "string" || typeof v.text === "number" ? v.text : null]));
+    const s = Object.fromEntries(
+      Object.entries(cells).map(([k, v]) => {
+        const u = cellValue(v);
+        return [k, u === undefined || Array.isArray(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
+      }),
+    );
     const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
     else delete cells[c.id];
   }
   return { ...r, cells };
@@ -227,7 +233,7 @@ export const grid: Rules<Table, GridGrab, string | number, GridChange> = {
   start: (b, g) => {
     if (!grid.word(b, g)) return null;
     if (typeof g === "string") return b.rows.map((r) => r.id);
-    return { row: g.row, column: g.column, value: row(b, g.row)?.cells[g.column] ?? "" };
+    return { row: g.row, column: g.column, value: cellValue(row(b, g.row)?.cells[g.column]) ?? "" };
   },
   candidate: (b, g, reach) => {
     const s = grid.start(b, g);
@@ -262,7 +268,10 @@ const numeric = (c: Column) => c.kind === "number" || c.kind === "money" || c.ki
 /// Whether a column's cells sit at the end: its `align`, else a number's do.
 export const atEnd = (c: Column) => (c.align ?? (numeric(c) ? "end" : "start")) === "end";
 /// A cell as a view draws it: a tag's own text, else `shown`.
-export const cellText = (c: Column, v: Cell | undefined, thai: boolean) => (typeof v === "object" && !Array.isArray(v) ? value(v.text) : shown(c, v, thai));
+export const cellText = (c: Column, v: Cell | undefined, thai: boolean) => {
+  const u = cellValue(v);
+  return typeof u === "object" && !Array.isArray(u) ? value(u.text) : shown(c, v, thai);
+};
 
 function spark(v: number[]): [number, number][] {
   const lo = Math.min(...v), hi = Math.max(...v), last = v.length - 1;
@@ -271,8 +280,14 @@ function spark(v: number[]): [number, number][] {
 /// A spark line as an SVG polyline's points in a 100 by 24 box, y down.
 export const sparkPoints = (v: number[]) => spark(v).map(([x, y]) => `${(x * 100).toFixed(1)},${((1 - y) * 24).toFixed(1)}`).join(" ");
 
-const sortKey = (c: Column, v: Cell) => (c.kind === "date" && typeof v === "string" ? v : cellText(c, v, false).toLowerCase());
-const cmp = (c: Column, a: Cell, b: Cell) => (numeric(c) && typeof a === "number" && typeof b === "number" ? a - b : sortKey(c, a) < sortKey(c, b) ? -1 : sortKey(c, a) > sortKey(c, b) ? 1 : 0);
+const sortKey = (c: Column, v: Cell) => {
+  const u = cellValue(v);
+  return c.kind === "date" && typeof u === "string" ? u : cellText(c, v, false).toLowerCase();
+};
+const cmp = (c: Column, a: Cell, b: Cell) => {
+  const ua = cellValue(a), ub = cellValue(b);
+  return numeric(c) && typeof ua === "number" && typeof ub === "number" ? ua - ub : sortKey(c, a) < sortKey(c, b) ? -1 : sortKey(c, a) > sortKey(c, b) ? 1 : 0;
+};
 
 /// The rows sorted by `c` within each group, blanks last both ways; as sent with no column.
 export function sorted(rows: TableRow[], c?: Column, dir?: SortDir): TableRow[] {

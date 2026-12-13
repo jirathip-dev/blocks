@@ -307,11 +307,11 @@ impl Look {
         mix(self.bg(ui), ink, amount)
     }
 
-    pub(crate) fn badge_pill(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>) {
-        self.badge_pill_styled(ui, text, tone, false);
+    pub(crate) fn badge_pill(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>) -> egui::Response {
+        self.badge_pill_styled(ui, text, tone, false)
     }
 
-    pub(crate) fn chip_pill(&self, ui: &mut Ui, text: &str, fill: Color32, dark: bool, mono: bool) {
+    pub(crate) fn chip_pill(&self, ui: &mut Ui, text: &str, fill: Color32, dark: bool, mono: bool) -> egui::Response {
         let night = self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark);
         let ink = if dark == night { self.fg(ui) } else { self.bg(ui) };
         let mut rt = egui::RichText::new(text).small().color(ink);
@@ -323,20 +323,18 @@ impl Look {
             .stroke(Stroke::new(1.0, fill))
             .corner_radius(CornerRadius::same(6))
             .inner_margin(Margin::symmetric(6, 2))
-            .show(ui, |ui| {
-                crate::bidi::label(ui, rt);
-            });
+            .show(ui, |ui| crate::bidi::label(ui, rt))
+            .inner
     }
 
-    pub(crate) fn badge_pill_styled(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>, mono: bool) {
+    pub(crate) fn badge_pill_styled(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>, mono: bool) -> egui::Response {
         let ink = self.tone(ui, tone);
         let mut chars = text.chars();
         let single_icon = chars
             .next()
             .is_some_and(|ch| chars.next().is_none() && matches!(ch, '✓' | '✔' | '\u{e000}'..='\u{f8ff}'));
         if single_icon {
-            crate::bidi::label(ui, egui::RichText::new(text).strong().color(ink));
-            return;
+            return crate::bidi::label(ui, egui::RichText::new(text).strong().color(ink));
         }
         let colored = matches!(
             tone,
@@ -371,9 +369,8 @@ impl Look {
             .stroke(Stroke::new(1.0, border))
             .corner_radius(CornerRadius::same(6))
             .inner_margin(Margin::symmetric(6, 2))
-            .show(ui, |ui| {
-                crate::bidi::label(ui, rt);
-            });
+            .show(ui, |ui| crate::bidi::label(ui, rt))
+            .inner
     }
 
     pub(crate) fn lead(&self, ui: &Ui) -> Color32 {

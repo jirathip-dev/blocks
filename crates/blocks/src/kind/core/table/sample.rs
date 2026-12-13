@@ -1,6 +1,9 @@
 use std::collections::BTreeMap;
 
-use super::{Align, BulkAction, Cell, Column, ColumnBand, ColumnKind, ExportFormat, FillScope, PhonePart, PickOption, SortDir, Table, TablePart, TableRow, TableSelect, TableSort, Total};
+use super::{
+    Align, BadgedCell, BulkAction, Cell, CellBadge, CellValue, Column, ColumnBand, ColumnKind, ExportFormat,
+    FillScope, PhonePart, PickOption, SortDir, Table, TablePart, TableRow, TableSelect, TableSort, Total,
+};
 use crate::expr::{Expr, Lit};
 use crate::kind::{Block, Era, Gesture, Label, Page, SectionFold, Tap, Tone};
 
@@ -579,6 +582,102 @@ fn matrix() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn badge_cell(value: CellValue, text: &str, tone: Tone, hint: &str) -> Cell {
+    Cell::Badged(Box::new(BadgedCell {
+        value,
+        badge: CellBadge {
+            text: text.into(),
+            tone: Some(tone),
+            hint: Some(hint.into()),
+        },
+    }))
+}
+
+fn badge_columns() -> Vec<Column> {
+    vec![
+        Column {
+            width: Some(22),
+            edit: Some(true),
+            ..col("worker", "Worker", ColumnKind::Text)
+        },
+        col("role", "Role", ColumnKind::Text),
+        Column {
+            currency: Some("THB".into()),
+            edit: Some(true),
+            phone: Some(PhonePart::Value),
+            total: Some(Total::Sum),
+            ..col("rate", "Daily rate", ColumnKind::Money)
+        },
+        Column {
+            digits: Some(0),
+            edit: Some(true),
+            ..col("days", "Days", ColumnKind::Number)
+        },
+        Column {
+            currency: Some("THB".into()),
+            total: Some(Total::Sum),
+            ..col("total", "Total", ColumnKind::Money)
+        },
+    ]
+}
+
+fn badge_rows() -> Vec<TableRow> {
+    let row = |id: &str, worker: Cell, role: Cell, rate: Cell, days: u32, fixed: bool| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("worker".to_string(), worker),
+            ("role".into(), role),
+            ("rate".into(), rate),
+            ("days".into(), Cell::Number(days.into())),
+        ]),
+        fixed: fixed.then_some(true),
+        ..TableRow::default()
+    };
+    let auto = |n: u32| {
+        badge_cell(
+            CellValue::Number(n.into()),
+            "AUTO",
+            Tone::Info,
+            "Filled from position-rate catalogue",
+        )
+    };
+    vec![
+        row("w1", Cell::Text("Somchai P.".into()), Cell::Text("Fitter".into()), auto(2_400), 5, false),
+        row(
+            "w2",
+            badge_cell(CellValue::Text("Nattaya K.".into()), "MANUAL", Tone::Warn, "Added by hand"),
+            badge_cell(CellValue::Text("Lead welder".into()), "MANUAL", Tone::Warn, "Role set manually"),
+            Cell::Number(2_900.into()),
+            4,
+            false,
+        ),
+        row(
+            "w3",
+            Cell::Text("Arthit W.".into()),
+            Cell::Text("Rigger".into()),
+            badge_cell(CellValue::Number(2_100.into()), "LOCKED", Tone::Mute, "Frozen for this cycle"),
+            5,
+            true,
+        ),
+        row("w4", Cell::Text("Wanida T.".into()), Cell::Text("Helper".into()), auto(1_450), 5, false),
+    ]
+}
+
+fn badges() -> Block {
+    let total = Expr::Mul(Box::new([Expr::Get("rate".into()), Expr::Get("days".into())]));
+    let edit = Gesture {
+        action: "set-cell".into(),
+        name: "cell".into(),
+        enabled: None,
+    };
+    let table = Table::new(badge_columns(), badge_rows())
+        .id("badges")
+        .title("Workers & rates")
+        .calc(BTreeMap::from([("total".to_string(), total)]))
+        .edit(edit);
+    Block::Table(Box::new(table))
+}
+
 fn rates() -> Block {
     let rate = |id: &str, label: &str, fill: Option<super::ColumnFill>| Column {
         unit: Some("฿".into()),
@@ -640,5 +739,17 @@ fn rates() -> Block {
 }
 
 pub(in crate::kind::core) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged(), trend(), needs(), lines(), costs(), budget(), matrix(), rates()]
+    vec![
+        table(),
+        grid(),
+        paged(),
+        trend(),
+        needs(),
+        lines(),
+        costs(),
+        budget(),
+        matrix(),
+        badges(),
+        rates(),
+    ]
 }

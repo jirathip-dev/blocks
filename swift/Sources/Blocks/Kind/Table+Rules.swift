@@ -12,6 +12,42 @@ public enum GridReach: Equatable, Sendable {
     case rows(Int)
 }
 
+extension Cell {
+    /// A cell's per-cell badge, if any.
+    public var badge: CellBadge? {
+        if case .badgedCell(let b) = self { b.badge } else { nil }
+    }
+
+    /// A cell's underlying value, unwrapped from any per-cell badge.
+    public var plain: CellValue {
+        switch self {
+        case .string(let s): .string(s)
+        case .number(let n): .number(n)
+        case .list(let ns): .list(ns)
+        case .label(let l): .label(l)
+        case .bool(let b): .bool(b)
+        case .badgedCell(let b): b.value
+        }
+    }
+
+    /// Wraps a plain cell value as a `Cell`.
+    public static func of(_ v: CellValue) -> Self {
+        switch v {
+        case .string(let s): .string(s)
+        case .number(let n): .number(n)
+        case .list(let ns): .list(ns)
+        case .label(let l): .label(l)
+        case .bool(let b): .bool(b)
+        }
+    }
+
+    /// Keeps `was`'s per-cell badge on `self` when previewing or holding an edited value.
+    public func keepingBadge(of was: Self?) -> Self {
+        guard let b = was?.badge else { return self }
+        return .badgedCell(BadgedCell(badge: b, value: plain))
+    }
+}
+
 /// What a cell edit gives, as the crate's `CellEdit`.
 public struct CellEdit: Equatable, Sendable {
     public let row: String
@@ -26,7 +62,7 @@ public struct CellEdit: Equatable, Sendable {
     /// The edit as the action's JSON value.
     public var json: JSONValue {
         let v: JSONValue =
-            switch value {
+            switch value.plain {
             case .number(let n): .number(n)
             case .string(let s): .string(s)
             case .label(let l): Column.plain(l.text).map(JSONValue.string) ?? .null
@@ -92,7 +128,7 @@ extension Column {
 
     /// A cell as drawn text, a label's by `label`; `thai` writes a Buddhist-Era date's month in Thai.
     public func shown(_ c: Cell?, thai: Bool, label: (Shown) -> String) -> String {
-        switch c {
+        switch c?.plain {
         case nil: ""
         case .label(let l): label(l.text)
         case .number(let n): number(n)
@@ -234,7 +270,7 @@ extension Table {
         for c in columns {
             guard let e = calc[c.id] else { continue }
             let state = out.cells.mapValues { v -> Lit in
-                switch v {
+                switch v.plain {
                 case .number(let n): .number(n)
                 case .string(let s): .string(s)
                 case .label(let l): Column.plain(l.text).map(Lit.string) ?? .null
@@ -242,9 +278,10 @@ extension Table {
                 case .bool(let b): .bool(b)
                 }
             }
+            let was = out.cells[c.id]
             switch e.eval(state) {
-            case .number(let n): out.cells[c.id] = .number(n)
-            case .string(let s): out.cells[c.id] = .string(s)
+            case .number(let n): out.cells[c.id] = Cell.number(n).keepingBadge(of: was)
+            case .string(let s): out.cells[c.id] = Cell.string(s).keepingBadge(of: was)
             default: out.cells[c.id] = nil
             }
         }
@@ -336,7 +373,7 @@ extension Table: Rules {
         guard word(grab) != nil else { return nil }
         switch grab {
         case .row: return .order(rows.map(\.id))
-        case .cell(let r, let c): return .cell(CellEdit(row: r, column: c, value: row(r)?.cells[c] ?? .string("")))
+        case .cell(let r, let c): return .cell(CellEdit(row: r, column: c, value: row(r)?.cells[c].map { Cell.of($0.plain) } ?? .string("")))
         }
     }
 

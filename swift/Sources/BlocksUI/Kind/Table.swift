@@ -2,103 +2,6 @@ import Blocks
 import Foundation
 import SwiftUI
 
-extension Column {
-    internal var end: Bool { align.map { $0 == .end } ?? numeric }
-    internal var sign: String? {
-        kind == .money ? currency.map { Self.signs[$0] ?? $0 } : unit
-    }
-
-    /// A cell as drawn text, a label's time as of `now`; `thai` writes a Buddhist-Era date's month in Thai.
-    internal func shown(_ c: Cell?, thai: Bool, at now: Date) -> String { shown(c, thai: thai) { $0.text(at: now, [:]) } }
-
-    internal func before(_ a: Cell, _ b: Cell, at now: Date) -> Bool {
-        if numeric, case .number(let x) = a, case .number(let y) = b { return x < y }
-        let key = { (c: Cell) in
-            if kind == .date, case .string(let s) = c { s } else { shown(c, thai: false, at: now).lowercased() }
-        }
-        return key(a) < key(b)
-    }
-
-    internal func total(_ rows: [Blocks.TableRow]) -> (word: String, value: String)? {
-        guard let total else { return nil }
-        let cells = rows.compactMap { $0.cells[id] }
-        let vs = cells.compactMap { if case .number(let n) = $0 { n } else { nil } }
-        let sum = vs.reduce(0, +)
-        if total == .count { return ("count", "\(cells.count)") }
-        if vs.isEmpty { return ("", "—") }
-        if total == .avg { return ("avg", Self.grouped(sum / Double(vs.count), 1, fixed: false)) }
-        return ("", number(sum))
-    }
-}
-
-extension Blocks.Table {
-    /// Each column's part of a phone row: its `phone`, else a first text title, tone (else pick) tag, (totalled) number value.
-    internal static func roles(_ cols: [Column]) -> [PhonePart] {
-        var r = cols.map(\.phone)
-        func claim(_ part: PhonePart, _ ok: (Column) -> Bool, last: Bool = false) {
-            let free = cols.indices.filter { r[$0] == nil && ok(cols[$0]) }
-            let i = last ? free.last(where: { cols[$0].total != nil }) ?? free.last : free.first
-            guard !r.contains(part), let i else { return }
-            r[i] = part
-        }
-        claim(.title) { $0.kind == .text }
-        claim(.tag) { $0.kind == .tone }
-        claim(.tag) { $0.kind == .pick }
-        claim(.value, { [.number, .money].contains($0.kind) }, last: true)
-        return r.map { $0 ?? .meta }
-    }
-
-    internal func sorted(_ rows: [Blocks.TableRow], by s: TableOrder?, at now: Date) -> [Blocks.TableRow] {
-        guard let s, let c = columns.first(where: { $0.id == s.by }) else { return rows }
-        let by = { (run: [Blocks.TableRow]) in
-            run.enumerated().sorted { x, y in
-                switch (x.element.cells[c.id], y.element.cells[c.id]) {
-                case (let a?, let b?):
-                    let (p, q) = s.desc ? (b, a) : (a, b)
-                    return c.before(p, q, at: now) || (!c.before(q, p, at: now) && x.offset < y.offset)
-                case (nil, nil): return x.offset < y.offset
-                case (_, let b): return b == nil
-                }
-            }.map(\.element)
-        }
-        var out: [Blocks.TableRow] = []
-        var run: [Blocks.TableRow] = []
-        for r in rows {
-            if r.group == true { out += by(run) + [r]; run = [] } else { run.append(r) }
-        }
-        return out + by(run)
-    }
-
-    internal func totalWord(_ shown: Int, thai: Bool = false) -> String {
-        guard more != nil else { return fieldWord("total", thai: thai) }
-        let n = rows.filter { $0.group != true }.count
-        return shown < n ? "Total of \(shown) shown" : "Total of \(n) loaded"
-    }
-
-    internal static func open(_ rows: [Blocks.TableRow]) -> [(offset: Int, element: Blocks.TableRow)] {
-        var shut = false
-        return rows.enumerated().filter { _, r in
-            if r.group == true { shut = r.shut }
-            return r.group == true || !shut
-        }
-    }
-
-    internal func folding(_ r: Blocks.TableRow) -> (name: String, state: String)? {
-        guard r.group == true, let f = r.fold else { return nil }
-        return ("\(f.open ? "Collapse" : "Expand") \(name(r))", f.open ? "expanded" : "collapsed")
-    }
-
-    internal func barMax(_ c: Column) -> Double {
-        c.max ?? rows.compactMap { if case .number(let n) = $0.cells[c.id] { n } else { nil } }.reduce(1, Swift.max)
-    }
-}
-
-/// A table's order on screen: one column, up or down.
-internal struct TableOrder: Equatable {
-    internal let by: String
-    internal let desc: Bool
-}
-
 internal struct TableBlock: View {
     @Environment(\.look) private var look
     @Environment(\.fixedNow) private var fixed
@@ -268,20 +171,21 @@ internal struct TableCell: View {
 
     internal var body: some View {
         let text = col.shown(cell, thai: thai, at: fixed.orNow)
-        HStack(spacing: 6) {
-            if case .label(let l) = cell {
+        let val = cell?.plain
+        HStack(spacing: Scale.gap) {
+            if case .label(let l) = val {
                 Text(text).ui(11, .regular, look).padding(.horizontal, 4)
                     .foregroundStyle(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute)
                     .overlay(Rectangle().stroke(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute, lineWidth: 1))
-            } else if col.kind == .check, case .bool(let on) = cell {
+            } else if col.kind == .check, case .bool(let on) = val {
                 Image(systemName: on ? "checkmark.square.fill" : "square").foregroundStyle(look.palette.mute)
                     .accessibilityLabel(col.label).accessibilityValue(text)
-            } else if col.kind == .spark, case .list(let ns) = cell, !ns.isEmpty {
+            } else if col.kind == .spark, case .list(let ns) = val, !ns.isEmpty {
                 SparkLine(points: Column.spark(ns))
                     .stroke(look.palette.tone(col.tone?.rawValue) ?? look.palette.link, style: StrokeStyle(lineWidth: Scale.mark, lineJoin: .round))
                     .frame(width: Scale.strip, height: Scale.glyph).accessibilityElement().accessibilityLabel(text)
             } else {
-                if col.kind == .bar, case .number(let n) = cell {
+                if col.kind == .bar, case .number(let n) = val {
                     let fill = Swift.min(1, Swift.max(0, n / block.barMax(col)))
                     Rectangle().fill(look.palette.line).frame(width: 48, height: 6)
                         .overlay(alignment: .leading) { Rectangle().fill(look.palette.tone(col.tone?.rawValue) ?? look.palette.link).frame(width: 48 * fill) }
@@ -290,6 +194,7 @@ internal struct TableCell: View {
                     .foregroundStyle(est ? AnyShapeStyle(look.palette.amber) : AnyShapeStyle(.foreground))
                     .frame(maxWidth: col.width.map { CGFloat($0) * 8 }, alignment: col.end ? .trailing : .leading)
             }
+            if let badge = cell?.badge { CellBadgeView(badge: badge) }
         }
         .accessibilityHint(est ? "estimate" : "")
     }
@@ -466,6 +371,7 @@ internal struct TableCards: View {
     private func group(_ r: Blocks.TableRow, _ i: Int, _ part: (PhonePart) -> [Column]) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Token.s2) {
             Text(block.name(r)).ui(15, .semibold, look)
+            if let c = cols.first, let badge = r.cells[c.id]?.badge { CellBadgeView(badge: badge) }
             Spacer(minLength: Scale.pad)
             if let c = part(.value).first { GroupCell(block: block, col: c, first: false, rows: rows, at: i, thai: thai, grid: grid) }
         }
@@ -475,10 +381,9 @@ internal struct TableCards: View {
     private func line(_ r: Blocks.TableRow, _ part: (PhonePart) -> [Column], more: Bool) -> some View {
         let sparks = part(.meta).filter { $0.kind == .spark && r.cells[$0.id] != nil }
         let meta = part(.meta).filter { r.cells[$0.id] != nil && $0.kind != .spark }
-            .map { "\($0.label) \($0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow))" }.joined(separator: " · ")
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                Text(part(.title).first.map { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow) } ?? r.id).ui(16, .regular, look)
+                TableCardTitle(col: part(.title).first, cell: part(.title).first.flatMap { r.cells[$0.id] }, fallback: r.id, thai: thai)
                 Spacer(minLength: 4)
                 ForEach(part(.tag) + part(.value), id: \.id) { c in
                     TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai, est: r.estimated?.contains(c.id) == true)
@@ -488,7 +393,7 @@ internal struct TableCards: View {
             }
             if !meta.isEmpty || !sparks.isEmpty {
                 HStack(spacing: Scale.gap) {
-                    Text(meta).ui(12, .regular, look).foregroundStyle(look.palette.mute)
+                    if !meta.isEmpty { TableCardMeta(cols: meta, row: r, thai: thai) }
                     Spacer(minLength: Scale.pad)
                     ForEach(sparks, id: \.id) { c in TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
                 }

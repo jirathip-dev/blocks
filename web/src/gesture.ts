@@ -1,6 +1,6 @@
 import { type Event, type Nudge, type Phase, type Rules, same, step } from "./core/gesture.ts";
 import { fillTargets, grid as tableRules, parse } from "./core/kind/table.ts";
-import { at } from "./core/table.ts";
+import { at, cellValue } from "./core/table.ts";
 import type { Cell, Column, Confirm, Gesture, Table, TableRow } from "./gen/types.ts";
 
 /// An item whose action is out: the data it was grabbed from, its candidate, and how its view draws it back.
@@ -354,8 +354,8 @@ const isFillKey = (e: FillKeyEvent) =>
 /// Commits a cell's edited or current value down to `targets`, cancelling any open input first.
 export function commitFill(b: Table, row: TableRow | undefined, col: Column | undefined, inp: HTMLInputElement | null, targets: string[], send: (v: Cell, ids: string[]) => void): boolean {
   if (!row || !col || !targets.length) return false;
-  const saved = b.rows.find((r) => r.id === row.id)?.cells[col.id];
-  const val = (inp ? parse(col, inp.value) : null) ?? at(row, col.id);
+  const saved = cellValue(b.rows.find((r) => r.id === row.id)?.cells[col.id]);
+  const val = (inp ? parse(col, inp.value) : null) ?? cellValue(at(row, col.id));
   if (val === undefined) return false;
   if (inp) inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   send(val, inp && val !== saved ? [row.id, ...targets] : targets);
@@ -372,7 +372,10 @@ export function tryFillKey(e: FillKeyEvent, b: Table, rows: TableRow[], p: { row
   return true;
 }
 
-const cellReach = (v: Cell): string => (typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : "");
+const cellReach = (v: Cell): string => {
+  const u = cellValue(v);
+  return typeof u === "string" ? u : typeof u === "number" || typeof u === "boolean" ? String(u) : "";
+};
 
 function fillCount(tbody: Element | null, targets: string[], y: number, dy: number): number {
   if (!targets.length) return 0;
@@ -403,7 +406,7 @@ export async function applyFill(b: Table, c: Driven, col: string, value: Cell, i
 export function wireFill(el: HTMLElement, o: { box: () => Element | null; rows: () => TableRow[]; b: () => Table; row: string; col: string; show: (f: Fill | null) => void; send: (v: Cell, ids: string[]) => void }): void {
   let active: { value: Cell; targets: string[] } | null = null;
   const load = () => {
-    const b = o.b(), rows = o.rows(), r = rows.find((x) => x.id === o.row), v = r?.cells[o.col];
+    const b = o.b(), rows = o.rows(), r = rows.find((x) => x.id === o.row), v = cellValue(r?.cells[o.col]);
     return v === undefined ? null : { value: v, targets: fillTargets(b, rows, o.row, o.col) };
   };
   pulled<string[]>(el, {

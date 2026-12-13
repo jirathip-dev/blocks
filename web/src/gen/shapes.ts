@@ -362,6 +362,21 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "BadgedCell": {
+    "properties": {
+      "badge": {
+        "$ref": "#/$defs/CellBadge"
+      },
+      "value": {
+        "$ref": "#/$defs/CellValue"
+      }
+    },
+    "required": [
+      "value",
+      "badge"
+    ],
+    "type": "object"
+  },
   "Band": {
     "properties": {
       "blocks": {
@@ -1547,6 +1562,9 @@ export const defs: Record<string, Shape> = {
       },
       {
         "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/BadgedCell"
       }
     ]
   },
@@ -1563,6 +1581,55 @@ export const defs: Record<string, Shape> = {
       },
       {
         "type": "string"
+      }
+    ]
+  },
+  "CellBadge": {
+    "properties": {
+      "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
+  "CellValue": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "type": "number"
+      },
+      {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      {
+        "$ref": "#/$defs/Label"
+      },
+      {
+        "type": "boolean"
       }
     ]
   },

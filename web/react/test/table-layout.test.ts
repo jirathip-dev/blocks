@@ -129,6 +129,65 @@ for (const r of ["html", "react"] as const) {
     await cards.close();
   });
 
+  test(`${r}: cell badges draw beside text and editable money values at 1440 and 390 without shrinking inputs below 44px`, async () => {
+    const badges = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/table-badges.json", import.meta.url), "utf8"));
+    const p = await drawn(browser, r, badges, WIDE);
+    await settle(p);
+    const cell = (row, col) => p.locator(`tr[data-id="${row}"] > td[data-c="${col}"]`);
+    const roleBdg = cell("w2", "role").locator(".tbdg");
+    strictEqual(await roleBdg.textContent(), "MANUAL");
+    strictEqual(await roleBdg.getAttribute("title"), "Role set manually");
+    strictEqual(await roleBdg.getAttribute("aria-description"), "Role set manually");
+    ok((await roleBdg.getAttribute("class")).includes("warn"));
+    const rateBdg = cell("w1", "rate").locator(".tbdg");
+    strictEqual(await rateBdg.textContent(), "AUTO");
+    strictEqual(await rateBdg.getAttribute("title"), "Filled from position-rate catalogue");
+    strictEqual(await rateBdg.getAttribute("aria-description"), "Filled from position-rate catalogue");
+    ok((await rateBdg.getAttribute("class")).includes("info"));
+    strictEqual(await cell("w3", "rate").locator(".tbdg").textContent(), "LOCKED");
+    strictEqual(await cell("w1", "total").innerText(), "12,000.00");
+    await cell("w1", "rate").click();
+    const wideInput = cell("w1", "rate").locator("input.tbi");
+    const wi = await wideInput.boundingBox();
+    const wb = await rateBdg.boundingBox();
+    ok(wi && wb, "input and badge are both visible while editing");
+    ok(wi.width >= 44 && wi.height >= 44, `wide input too small: ${wi.width}x${wi.height}`);
+    ok(wi.x + wi.width <= wb.x + 1, `badge must follow input: input right ${wi.x + wi.width}, badge left ${wb.x}`);
+    await wideInput.fill("2600");
+    await wideInput.press("Enter");
+    await settle(p);
+    const wideSent = await p.evaluate(() => window.sent.map((a) => ({ action: a.action, block: a.block, values: a.values })));
+    deepStrictEqual(wideSent, [{ action: "set-cell", block: "badges", values: { cell: { row: "w1", column: "rate", value: 2600 } } }]);
+    await cell("w3", "rate").click();
+    strictEqual(await cell("w3", "rate").locator("input").count(), 0);
+    await p.close();
+    const phone = await drawn(browser, r, badges, PHONE);
+    await settle(phone);
+    for (const [row, col, want] of [["w2", "worker", "MANUAL"], ["w2", "role", "MANUAL"], ["w1", "rate", "AUTO"]] as const) {
+      const td = phone.locator(`tr[data-id="${row}"] > td[data-c="${col}"]`);
+      const tx = await td.locator(".tbtx, .tbf").boundingBox();
+      const bg = await td.locator(".tbdg").boundingBox();
+      ok(tx && bg, `${row}.${col} value and badge drawn on phone card`);
+      strictEqual(await td.locator(".tbdg").textContent(), want);
+      ok(tx.x + tx.width <= bg.x + 1, `${row}.${col} badge sits beside value on phone card`);
+    }
+    await phone.locator('tr[data-id="w1"] .tbo button').click();
+    const sheet = phone.locator(".tbsh [role=dialog]");
+    const sheetInput = sheet.getByLabel("Daily rate, Somchai P.");
+    const sheetBadge = sheet.locator(".tbdg", { hasText: "AUTO" });
+    const si = await sheetInput.boundingBox();
+    const sb = await sheetBadge.boundingBox();
+    ok(si && sb, "sheet input and badge are both visible on phone");
+    ok(si.width >= 44 && si.height >= 44, `phone sheet input too small: ${si.width}x${si.height}`);
+    ok(si.x + si.width <= sb.x + 1, `phone sheet badge must follow input: ${si.x + si.width} vs ${sb.x}`);
+    await sheetInput.fill("2700");
+    await sheetInput.press("Enter");
+    await settle(phone);
+    const phoneSent = await phone.evaluate(() => window.sent.map((a) => ({ action: a.action, block: a.block, values: a.values })));
+    deepStrictEqual(phoneSent, [{ action: "set-cell", block: "badges", values: { cell: { row: "w1", column: "rate", value: 2700 } } }]);
+    await phone.close();
+  });
+
   test(`${r}: on a phone a 44px row tick wrapper stops row tap propagation, and phone: grid keeps sticky columns clear of the checkbox column`, async () => {
     const selectable = {
       ...budget,

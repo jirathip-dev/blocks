@@ -56,6 +56,10 @@ export type Autosave = {
     wait?: number | null;
 };
 export type AxisScale = "number" | "time";
+export type BadgedCell = {
+    badge: CellBadge;
+    value: CellValue;
+};
 export type Band = {
     blocks?: Block[] | null;
     header?: string | null;
@@ -235,8 +239,14 @@ export type Card = {
     tone?: Tone | null;
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
-export type Cell = string | number | number[] | Label | boolean;
+export type Cell = string | number | number[] | Label | boolean | BadgedCell;
 export type CellAlign = "auto" | "start" | "center" | "end";
+export type CellBadge = {
+    hint?: string | null;
+    text: string;
+    tone?: Tone | null;
+};
+export type CellValue = string | number | number[] | Label | boolean;
 export type Chart = ({
     chart: "plot";
 } & Plot) | ({

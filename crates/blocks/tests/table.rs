@@ -1,8 +1,9 @@
 use blocks::gesture::{Rules, Word};
 use blocks::site::{self, Head, Look, Site};
 use blocks::{
-    apply, diff, samples, theme, Block, Built, Cell, CellEdit, Child, Column, ColumnFill, ColumnKind, FillScope,
-    GridChange, GridGrab, GridReach, Op, Screen, Table, TablePart, TablePhone, TableRow, Total,
+    apply, diff, samples, theme, BadgedCell, Block, Built, Cell, CellBadge, CellEdit, CellValue, Child, Column,
+    ColumnFill, ColumnKind, FillScope, GridChange, GridGrab, GridReach, Op, Screen, Table, TablePart, TablePhone,
+    TableRow, Tone, Total,
 };
 
 fn invoices() -> Table {
@@ -384,6 +385,99 @@ fn html_row(html: &str, id: &str) -> String {
         .next()
         .unwrap()
         .into()
+}
+
+#[test]
+fn a_cell_badge_survives_wire_round_trip() {
+    let t = sample("badges");
+    let json = serde_json::to_value(&t).unwrap();
+    assert_eq!(
+        json["rows"][0]["cells"]["rate"],
+        serde_json::json!({
+            "value": 2400,
+            "badge": {
+                "text": "AUTO",
+                "tone": "info",
+                "hint": "Filled from position-rate catalogue"
+            }
+        })
+    );
+    assert_eq!(
+        json["rows"][1]["cells"]["role"],
+        serde_json::json!({
+            "value": "Lead welder",
+            "badge": {
+                "text": "MANUAL",
+                "tone": "warn",
+                "hint": "Role set manually"
+            }
+        })
+    );
+    let back: Table = serde_json::from_value(json).unwrap();
+    assert_eq!(back, t);
+}
+
+#[test]
+fn a_cell_badge_survives_calc_and_editing() {
+    let t = sample("badges");
+    assert_eq!(t.worked(&t.rows[0]).cells["total"], Cell::Number(12000.into()));
+    let mut badged_calc = t.rows[0].clone();
+    let calc_badge = CellBadge {
+        text: "AUTO".into(),
+        tone: Some(Tone::Info),
+        hint: Some("Calculated".into()),
+    };
+    badged_calc.cells.insert(
+        "total".into(),
+        Cell::Badged(Box::new(BadgedCell {
+            value: CellValue::Number(0.into()),
+            badge: calc_badge.clone(),
+        })),
+    );
+    assert_eq!(
+        t.worked(&badged_calc).cells["total"],
+        Cell::Badged(Box::new(BadgedCell {
+            value: CellValue::Number(12000.into()),
+            badge: calc_badge,
+        }))
+    );
+    assert_eq!(
+        t.start(&GridGrab::Cell {
+            row: "w1".into(),
+            column: "rate".into(),
+        }),
+        Some(GridChange::Cell(Box::new(CellEdit {
+            row: "w1".into(),
+            column: "rate".into(),
+            value: Cell::Number(2400.into()),
+        })))
+    );
+}
+
+#[test]
+fn a_cell_badge_draws_with_hint_and_totals_in_static_html() {
+    let html = page(sample("badges"), "en");
+    let w1 = html_row(&html, "w1");
+    assert!(
+        w1.contains(r#"<span class="tbv"><span class="tbtx">2,400.00</span><span class="tag info tbdg" title="Filled from position-rate catalogue" aria-description="Filled from position-rate catalogue">AUTO</span></span>"#),
+        "{w1}"
+    );
+    let w2 = html_row(&html, "w2");
+    assert!(
+        w2.contains(r#"<span class="tbv"><span class="tbtx">Nattaya K.</span><span class="tag warn tbdg" title="Added by hand" aria-description="Added by hand">MANUAL</span></span>"#),
+        "{w2}"
+    );
+    assert!(
+        w2.contains(r#"<span class="tbv"><span class="tbtx">Lead welder</span><span class="tag warn tbdg" title="Role set manually" aria-description="Role set manually">MANUAL</span></span>"#),
+        "{w2}"
+    );
+    let w3 = html_row(&html, "w3");
+    assert!(
+        w3.contains(r#"<span class="tbv"><span class="tbtx">2,100.00</span><span class="tag mute tbdg" title="Frozen for this cycle" aria-description="Frozen for this cycle">LOCKED</span></span>"#),
+        "{w3}"
+    );
+    assert!(html.contains(r#"data-l="Daily rate">8,850.00</td>"#), "{html}");
+    assert!(html.contains(r#"data-l="Total">41,350.00</td>"#), "{html}");
 }
 
 #[test]

@@ -1,0 +1,3660 @@
+{
+  "calc": {
+    "total": {
+      "mul": [
+        {
+          "get": "rate"
+        },
+        {
+          "get": "days"
+        }
+      ]
+    }
+  },
+  "columns": [
+    {
+      "edit": true,
+      "id": "worker",
+      "kind": "text",
+      "label": "Worker",
+      "width": 22
+    },
+    {
+      "id": "role",
+      "kind": "text",
+      "label": "Role"
+    },
+    {
+      "currency": "THB",
+      "edit": true,
+      "id": "rate",
+      "kind": "money",
+      "label": "Daily rate",
+      "phone": "value",
+      "total": "sum"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "id": "days",
+      "kind": "number",
+      "label": "Days"
+    },
+    {
+      "currency": "THB",
+      "id": "total",
+      "kind": "money",
+      "label": "Total",
+      "total": "sum"
+    }
+  ],
+  "edit": {
+    "action": "set-cell",
+    "name": "cell"
+  },
+  "id": "badges",
+  "rows": [
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-0"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-1"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-1"
+        }
+      },
+      "id": "w2-1"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-2"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-3"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-4"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-5"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-5"
+        }
+      },
+      "id": "w2-5"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-6"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-7"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-8"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-9"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-9"
+        }
+      },
+      "id": "w2-9"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-10"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-11"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-12"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-13"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-13"
+        }
+      },
+      "id": "w2-13"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-14"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-15"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-16"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-17"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-17"
+        }
+      },
+      "id": "w2-17"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-18"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-19"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-20"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-21"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-21"
+        }
+      },
+      "id": "w2-21"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-22"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-23"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-24"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-25"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-25"
+        }
+      },
+      "id": "w2-25"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-26"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-27"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-28"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-29"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-29"
+        }
+      },
+      "id": "w2-29"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-30"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-31"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-32"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-33"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-33"
+        }
+      },
+      "id": "w2-33"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-34"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-35"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-36"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-37"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-37"
+        }
+      },
+      "id": "w2-37"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-38"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-39"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-40"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-41"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-41"
+        }
+      },
+      "id": "w2-41"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-42"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-43"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-44"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-45"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-45"
+        }
+      },
+      "id": "w2-45"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-46"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-47"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-48"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-49"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-49"
+        }
+      },
+      "id": "w2-49"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-50"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-51"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-52"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-53"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-53"
+        }
+      },
+      "id": "w2-53"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-54"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-55"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-56"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-57"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-57"
+        }
+      },
+      "id": "w2-57"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-58"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-59"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-60"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-61"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-61"
+        }
+      },
+      "id": "w2-61"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-62"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-63"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-64"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-65"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-65"
+        }
+      },
+      "id": "w2-65"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-66"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-67"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-68"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-69"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-69"
+        }
+      },
+      "id": "w2-69"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-70"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-71"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-72"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-73"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-73"
+        }
+      },
+      "id": "w2-73"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-74"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-75"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-76"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-77"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-77"
+        }
+      },
+      "id": "w2-77"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-78"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-79"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-80"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-81"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-81"
+        }
+      },
+      "id": "w2-81"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-82"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-83"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-84"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-85"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-85"
+        }
+      },
+      "id": "w2-85"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-86"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-87"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-88"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-89"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-89"
+        }
+      },
+      "id": "w2-89"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-90"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-91"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-92"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-93"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-93"
+        }
+      },
+      "id": "w2-93"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-94"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-95"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-96"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-97"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-97"
+        }
+      },
+      "id": "w2-97"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-98"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-99"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-100"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-101"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-101"
+        }
+      },
+      "id": "w2-101"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-102"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-103"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-104"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-105"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-105"
+        }
+      },
+      "id": "w2-105"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-106"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-107"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-108"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-109"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-109"
+        }
+      },
+      "id": "w2-109"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-110"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-111"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-112"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-113"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-113"
+        }
+      },
+      "id": "w2-113"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-114"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-115"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-116"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-117"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-117"
+        }
+      },
+      "id": "w2-117"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-118"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-119"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-120"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-121"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-121"
+        }
+      },
+      "id": "w2-121"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-122"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-123"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-124"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-125"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-125"
+        }
+      },
+      "id": "w2-125"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-126"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-127"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-128"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-129"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-129"
+        }
+      },
+      "id": "w2-129"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-130"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-131"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-132"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-133"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-133"
+        }
+      },
+      "id": "w2-133"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-134"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-135"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-136"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-137"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-137"
+        }
+      },
+      "id": "w2-137"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-138"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-139"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-140"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-141"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-141"
+        }
+      },
+      "id": "w2-141"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-142"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-143"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-144"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-145"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-145"
+        }
+      },
+      "id": "w2-145"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-146"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-147"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-148"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-149"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-149"
+        }
+      },
+      "id": "w2-149"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-150"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-151"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-152"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-153"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-153"
+        }
+      },
+      "id": "w2-153"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-154"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-155"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-156"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-157"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-157"
+        }
+      },
+      "id": "w2-157"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-158"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-159"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-160"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-161"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-161"
+        }
+      },
+      "id": "w2-161"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-162"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-163"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-164"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-165"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-165"
+        }
+      },
+      "id": "w2-165"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-166"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-167"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-168"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-169"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-169"
+        }
+      },
+      "id": "w2-169"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-170"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-171"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-172"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-173"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-173"
+        }
+      },
+      "id": "w2-173"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-174"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-175"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-176"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-177"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-177"
+        }
+      },
+      "id": "w2-177"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-178"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-179"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-180"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-181"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-181"
+        }
+      },
+      "id": "w2-181"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-182"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-183"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-184"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-185"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-185"
+        }
+      },
+      "id": "w2-185"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-186"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-187"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-188"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-189"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-189"
+        }
+      },
+      "id": "w2-189"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-190"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-191"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-192"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-193"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-193"
+        }
+      },
+      "id": "w2-193"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-194"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-195"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 2400
+        },
+        "role": "Fitter",
+        "worker": "Somchai P."
+      },
+      "id": "w1-196"
+    },
+    {
+      "cells": {
+        "days": 4,
+        "rate": 2900,
+        "role": {
+          "badge": {
+            "hint": "Role set manually",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Lead welder-197"
+        },
+        "worker": {
+          "badge": {
+            "hint": "Added by hand",
+            "text": "MANUAL",
+            "tone": "warn"
+          },
+          "value": "Nattaya K.-197"
+        }
+      },
+      "id": "w2-197"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Frozen for this cycle",
+            "text": "LOCKED",
+            "tone": "mute"
+          },
+          "value": 2100
+        },
+        "role": "Rigger",
+        "worker": "Arthit W."
+      },
+      "fixed": true,
+      "id": "w3-198"
+    },
+    {
+      "cells": {
+        "days": 5,
+        "rate": {
+          "badge": {
+            "hint": "Filled from position-rate catalogue",
+            "text": "AUTO",
+            "tone": "info"
+          },
+          "value": 1450
+        },
+        "role": "Helper",
+        "worker": "Wanida T."
+      },
+      "id": "w4-199"
+    }
+  ],
+  "title": "Workers & rates",
+  "type": "table"
+}

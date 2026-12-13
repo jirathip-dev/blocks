@@ -178,11 +178,19 @@ function evaluate(e, s) {
 // src/core/table.ts
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
 var at = (r, id) => r.cells[id];
+var isBadged = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "badge" in v;
+var cellValue = (v) => isBadged(v) ? v.value : v;
+var cellBadge = (v) => isBadged(v) ? v.badge : void 0;
+var keepBadge = (was, next) => {
+  const b = cellBadge(was);
+  const v = cellValue(next);
+  return b && v !== void 0 ? { value: v, badge: b } : next;
+};
 var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
 var grouped = (v, d3, fixed3) => v.toLocaleString("en-US", { minimumFractionDigits: fixed3 ? d3 : 0, maximumFractionDigits: d3 });
 var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
 function total(c, rows4) {
-  const cells = rows4.map((r) => at(r, c.id)).filter((v) => v !== void 0);
+  const cells = rows4.map((r) => cellValue(at(r, c.id))).filter((v) => v !== void 0);
   const vs = cells.filter((v) => typeof v === "number");
   const sum = vs.reduce((a, v) => a + v, 0);
   if (!c.total) return null;
@@ -349,13 +357,14 @@ var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
 var option = (c, value6) => c.options?.find((o) => o.value === value6);
 function shown(c, v, thai2 = false) {
-  if (v === void 0) return "";
-  if (typeof v === "boolean") return v ? "yes" : "no";
-  if (Array.isArray(v)) return v.map((n) => number(c, n)).join(", ");
-  if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
-  if (typeof v === "number") return number(c, v);
-  if (c.kind === "pick") return option(c, v)?.label ?? v;
-  return c.kind === "date" ? dated(v, c.era === "be", thai2) : v;
+  const u = cellValue(v);
+  if (u === void 0) return "";
+  if (typeof u === "boolean") return u ? "yes" : "no";
+  if (Array.isArray(u)) return u.map((n) => number(c, n)).join(", ");
+  if (typeof u === "object") return typeof u.text === "string" ? u.text : typeof u.text === "number" ? String(u.text) : "";
+  if (typeof u === "number") return number(c, u);
+  if (c.kind === "pick") return option(c, u)?.label ?? u;
+  return c.kind === "date" ? dated(u, c.era === "be", thai2) : u;
 }
 function dated(v, be, thai2) {
   const d3 = /^(\d+)-(\d+)-(\d+)$/.exec(v);
@@ -409,9 +418,14 @@ function worked(b, r) {
   for (const c of b.columns) {
     const e = b.calc[c.id];
     if (e == null) continue;
-    const s = Object.fromEntries(Object.entries(cells).map(([k, v2]) => [k, Array.isArray(v2) ? null : typeof v2 !== "object" ? v2 : typeof v2.text === "string" || typeof v2.text === "number" ? v2.text : null]));
+    const s = Object.fromEntries(
+      Object.entries(cells).map(([k, v2]) => {
+        const u = cellValue(v2);
+        return [k, u === void 0 || Array.isArray(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
+      })
+    );
     const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = v;
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
     else delete cells[c.id];
   }
   return { ...r, cells };
@@ -521,7 +535,7 @@ var grid = {
   start: (b, g) => {
     if (!grid.word(b, g)) return null;
     if (typeof g === "string") return b.rows.map((r) => r.id);
-    return { row: g.row, column: g.column, value: row(b, g.row)?.cells[g.column] ?? "" };
+    return { row: g.row, column: g.column, value: cellValue(row(b, g.row)?.cells[g.column]) ?? "" };
   },
   candidate: (b, g, reach) => {
     const s = grid.start(b, g);
@@ -553,14 +567,23 @@ var grid = {
 };
 var numeric = (c) => c.kind === "number" || c.kind === "money" || c.kind === "bar";
 var atEnd = (c) => (c.align ?? (numeric(c) ? "end" : "start")) === "end";
-var cellText = (c, v, thai2) => typeof v === "object" && !Array.isArray(v) ? value(v.text) : shown(c, v, thai2);
+var cellText = (c, v, thai2) => {
+  const u = cellValue(v);
+  return typeof u === "object" && !Array.isArray(u) ? value(u.text) : shown(c, v, thai2);
+};
 function spark(v) {
   const lo = Math.min(...v), hi = Math.max(...v), last = v.length - 1;
   return v.map((n, i) => [last > 0 ? i / last : 0.5, hi > lo ? (n - lo) / (hi - lo) : 0.5]);
 }
 var sparkPoints = (v) => spark(v).map(([x, y]) => `${(x * 100).toFixed(1)},${((1 - y) * 24).toFixed(1)}`).join(" ");
-var sortKey = (c, v) => c.kind === "date" && typeof v === "string" ? v : cellText(c, v, false).toLowerCase();
-var cmp = (c, a, b) => numeric(c) && typeof a === "number" && typeof b === "number" ? a - b : sortKey(c, a) < sortKey(c, b) ? -1 : sortKey(c, a) > sortKey(c, b) ? 1 : 0;
+var sortKey = (c, v) => {
+  const u = cellValue(v);
+  return c.kind === "date" && typeof u === "string" ? u : cellText(c, v, false).toLowerCase();
+};
+var cmp = (c, a, b) => {
+  const ua = cellValue(a), ub = cellValue(b);
+  return numeric(c) && typeof ua === "number" && typeof ub === "number" ? ua - ub : sortKey(c, a) < sortKey(c, b) ? -1 : sortKey(c, a) > sortKey(c, b) ? 1 : 0;
+};
 function sorted(rows4, c, dir) {
   if (!c) return rows4;
   const by = (r, s) => {
@@ -941,8 +964,8 @@ function pulled(el4, o) {
 var isFillKey = (e) => (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "d" || e.altKey && !e.ctrlKey && !e.metaKey && e.key === "ArrowDown";
 function commitFill(b, row6, col, inp, targets, send5) {
   if (!row6 || !col || !targets.length) return false;
-  const saved = b.rows.find((r) => r.id === row6.id)?.cells[col.id];
-  const val = (inp ? parse(col, inp.value) : null) ?? at(row6, col.id);
+  const saved = cellValue(b.rows.find((r) => r.id === row6.id)?.cells[col.id]);
+  const val = (inp ? parse(col, inp.value) : null) ?? cellValue(at(row6, col.id));
   if (val === void 0) return false;
   if (inp) inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   send5(val, inp && val !== saved ? [row6.id, ...targets] : targets);
@@ -956,7 +979,10 @@ function tryFillKey(e, b, rows4, p, send5) {
   e.preventDefault();
   return true;
 }
-var cellReach = (v) => typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : "";
+var cellReach = (v) => {
+  const u = cellValue(v);
+  return typeof u === "string" ? u : typeof u === "number" || typeof u === "boolean" ? String(u) : "";
+};
 function fillCount(tbody, targets, y, dy) {
   if (!targets.length) return 0;
   const byId = new Map(Array.from(tbody?.querySelectorAll("tr[data-id]") ?? []).map((tr) => [tr.dataset["id"] ?? "", tr]));
@@ -983,7 +1009,7 @@ ${p.col}`, show: (at3) => onCell(p, at3) }, reach);
 function wireFill(el4, o) {
   let active = null;
   const load = () => {
-    const b = o.b(), rows4 = o.rows(), r = rows4.find((x) => x.id === o.row), v = r?.cells[o.col];
+    const b = o.b(), rows4 = o.rows(), r = rows4.find((x) => x.id === o.row), v = cellValue(r?.cells[o.col]);
     return v === void 0 ? null : { value: v, targets: fillTargets(b, rows4, o.row, o.col) };
   };
   pulled(el4, {
@@ -7498,6 +7524,20 @@ var pk = (p) => `${p.row}
 ${p.col}`;
 var isIds = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 var isEdit = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
+function badgeNode(b) {
+  return h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.hint ? { title: b.hint, "aria-description": b.hint } : null, b.text);
+}
+function wrapCell(kids3, typed3, badge4, ing, bad, edit2) {
+  if (!badge4) return [...typed3 ? [h("span", "tbf", null, ...kids3)] : kids3, ...edit2];
+  const inner = typed3 ? h("span", ["tbe", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), null, h("span", "tbf", null, ...kids3), ...edit2) : h("span", "tbtx", null, ...kids3);
+  return [h("span", "tbv", null, inner, badgeNode(badge4))];
+}
+function sheetNode(inner, typed3, badge4, ing, bad, attrs) {
+  const cls = [ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" ");
+  if (!badge4) return h("span", ["shv", cls].filter(Boolean).join(" "), attrs, ...inner);
+  const slot2 = h("span", [typed3 ? "tbe" : "tbtx", typed3 ? cls : ""].filter(Boolean).join(" "), null, ...inner);
+  return h("span", "shv has-bdg", attrs, slot2, badgeNode(badge4));
+}
 function cell3(tag2, c, part3, kids3, blank2, attrs = {}) {
   const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part3}${c.width ? " w" : ""}${blank2 ? " nil" : ""}${pin(c)}`;
   return h(tag2, cls, { "data-l": c.label, ...attrs, style: c.width ? { "--w": `${c.width}ch` } : void 0 }, ...kids3);
@@ -7594,7 +7634,7 @@ function flip(v, p) {
   if (!b.edit || !r || sent3(v, p.row, p.col) !== void 0) return;
   const show2 = (at3) => (at3 === "refused" && (st.no = pk(p)), v.draw());
   st.no = "";
-  ticked(cellAt(v, p), v.c, { block: b, gesture: b.edit, rules: grid, grab: { row: p.row, column: p.col }, item: pk(p), show: show2 }, String(r.cells[p.col] !== true));
+  ticked(cellAt(v, p), v.c, { block: b, gesture: b.edit, rules: grid, grab: { row: p.row, column: p.col }, item: pk(p), show: show2 }, String(cellValue(r.cells[p.col]) !== true));
 }
 function picker3(v, r, x, field4) {
   const { b, st } = v;
@@ -7610,7 +7650,7 @@ ${pk(p)}`;
     v.draw();
   };
   const closed = () => st.pick === k && (st.pick = "", v.draw());
-  return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named(b, r)}`, x.options ?? [], r.cells[x.id], pick2, closed, field4);
+  return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named(b, r)}`, x.options ?? [], cellValue(r.cells[x.id]), pick2, closed, field4);
 }
 var pickTick = (v, on, label5, set, mixed = false, cls = "") => h("label", cls ? `tbtk ${cls}` : "tbtk", { onClick: (e) => e.stopPropagation() }, tick3(v, on, label5, set, mixed));
 var every = (v, d3, cls = "") => pickTick(v, d3.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d3.items.map((r) => r.id) : []), d3.sel > 0 && !d3.all, cls);
@@ -7699,7 +7739,7 @@ function input3(v, r, x, field4) {
   const p = { row: r.id, col: x.id };
   const ik = `${field4 ? "f" : "c"}
 ${pk(p)}`;
-  const was = r.cells[x.id];
+  const was = cellValue(r.cells[x.id]);
   const typed3 = field4 ? null : st.open?.typed ?? null;
   const gesture = b.edit;
   const wire3 = (e) => {
@@ -7750,13 +7790,13 @@ function group2(v, d3, i) {
   return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id }, d3.handles ? grip2(v, r) : null, d3.pick ? h("td", "tbc", null) : null, ...tds);
 }
 function content(v, r, x, typed3) {
-  const c = at(r, x.id), t = shown6(x, c);
+  const raw = at(r, x.id), c = cellValue(raw), t = shown6(x, raw);
   if (x.kind === "check" && (typeof c === "boolean" || typed3)) return [box3(v, r, x, c === true, typed3)];
   if (c === void 0) return [];
   if (Array.isArray(c)) return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
   if (typeof c === "object") return [h("span", `tag ${c.tone ?? ""}`, null, t)];
   if (x.kind !== "bar") return [t];
-  const max = x.max ?? Math.max(1, ...v.b.rows.map((r2) => at(r2, x.id)).filter((n) => typeof n === "number"));
+  const max = x.max ?? Math.max(1, ...v.b.rows.map((r2) => cellValue(at(r2, x.id))).filter((n) => typeof n === "number"));
   return [h("span", `tbb ${x.tone ?? ""}`, null, h("i", "", { style: { width: `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%` } })), t];
 }
 function marks2(v, r, x, wait, out2, ing) {
@@ -7779,12 +7819,13 @@ function aria(v, d3, r, x, typed3, out2, fs) {
 function own2(v, d3, r, x, i, wait, lead = [], tail2 = []) {
   const { b, st } = v;
   const c = at(r, x.id), k = cellRole(b, x), p = { row: r.id, col: x.id };
-  const typed3 = k === "ed" && !r.fixed, kids3 = content(v, r, x, typed3);
-  const out2 = sent3(v, r.id, x.id) !== void 0, ing = st.open !== null && pk(st.open) === pk(p);
+  const typed3 = k === "ed" && !r.fixed, badge4 = cellBadge(c), kids3 = content(v, r, x, typed3);
+  const out2 = sent3(v, r.id, x.id) !== void 0, ing = st.open !== null && pk(st.open) === pk(p), bad = ing && st.bad.has(`c
+${pk(p)}`);
   const fs = d3.ed && !r.group && typed3 ? fillScope(b, x) : null;
   const fh = fs && fillTargets(b, d3.rows, r.id, x.id).length ? fillHandle({ box: () => v.box.current, rows: () => shows(v).rows, b: () => v.b, row: r.id, col: x.id, show: (f) => (st.fill = f, v.draw()), send: (val, ids3) => sendFill(v, x.id, val, ids3) }) : null;
-  const attrs = { className: marks2(v, r, x, k === "app" && wait, out2, ing) || void 0, ...aria(v, d3, r, x, typed3, out2, fs) };
-  return cell3("td", x, d3.role[i] ?? "meta", [...lead, ...typed3 && x.kind !== "check" ? [h("span", "tbf", null, ...kids3)] : kids3, ...tail2, fh, ...ing ? input3(v, r, x, false) : [], picker3(v, r, x, false)], c === void 0 && !typed3, attrs);
+  const attrs = { className: marks2(v, r, x, k === "app" && wait, out2, ing && !badge4) || void 0, ...aria(v, d3, r, x, typed3, out2, fs) };
+  return cell3("td", x, d3.role[i] ?? "meta", [...lead, ...wrapCell(kids3, typed3 && x.kind !== "check", badge4, ing, bad, ing ? input3(v, r, x, false) : []), ...tail2, fh, picker3(v, r, x, false)], c === void 0 && !typed3, attrs);
 }
 function item2(v, d3, r) {
   const { b, st } = v;
@@ -7822,11 +7863,11 @@ function live2(v, r) {
   const cells = { ...r.cells };
   for (const x of v.b.columns) {
     const s = sent3(v, r.id, x.id);
-    if (s !== void 0) cells[x.id] = s;
+    if (s !== void 0) cells[x.id] = keepBadge(r.cells[x.id], s);
   }
   const t = v.st.typed, f = v.st.fill;
-  if (t?.row === r.id) cells[t.col] = t.value;
-  if (f && f.rows.includes(r.id)) cells[f.col] = f.value;
+  if (t?.row === r.id) cells[t.col] = keepBadge(r.cells[t.col], t.value);
+  if (f && f.rows.includes(r.id)) cells[f.col] = keepBadge(r.cells[f.col], f.value);
   return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
 }
 function shows(v) {
@@ -7884,7 +7925,7 @@ function keys2(v) {
 }
 function field2(v, r, x, typed3, ing) {
   if (!typed3) return [shown6(x, at(r, x.id))];
-  if (x.kind === "check") return [box3(v, r, x, at(r, x.id) === true, true)];
+  if (x.kind === "check") return [box3(v, r, x, cellValue(at(r, x.id)) === true, true)];
   if (x.kind !== "pick") return ing ? input3(v, r, x, true) : [];
   const choose = () => (v.st.pick = `f
 ${pk({ row: r.id, col: x.id })}`, v.draw());
@@ -7906,7 +7947,7 @@ function sheet(v, d3) {
     const bad = ing && st.bad.has(`f
 ${pk({ row: r.id, col: x.id })}`);
     const flips = tickable ? { onClick: () => flip(v, { row: r.id, col: x.id }) } : null;
-    const into = h("span", ["shv", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), flips, ...field2(v, r, x, typed3, ing));
+    const into = sheetNode(field2(v, r, x, typed3, ing), typed3 && !tickable && x.kind !== "pick", cellBadge(at(r, x.id)), ing, bad, flips);
     const fd = typed3 && fillScope(b, x) ? fillButton(b, d3.rows, r, x, () => shows(v).rows.find((i) => i.id === r.id), (val, ids3) => sendFill(v, x.id, val, ids3)) : null;
     const cls = [out2 ? "sent" : "", k === "app" && waits3(v, r) ? "wait" : ""].filter(Boolean).join(" ");
     return h("label", `fd shf ${atEnd(x) ? "end" : "start"}`, { className: cls || void 0 }, h("span", "fk", null, x.label, u ? h("span", "tbu", null, u) : null), into, fd);

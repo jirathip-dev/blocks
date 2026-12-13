@@ -1,4 +1,4 @@
-import type { Cell, Column, Table, TableRow } from "../gen/types.ts";
+import type { Cell, CellBadge, Column, Table, TableRow } from "../gen/types.ts";
 import { btn, el, h } from "./dom.ts";
 import { pin } from "./columns.ts";
 import { atEnd as end, type CellEdit, cellText, chunks, fillScope, fillStatus, fillTargets, sparkPoints } from "../core/kind/table.ts";
@@ -22,6 +22,30 @@ export function spark(x: Column, v: number[], said: string): SVGSVGElement {
   return svg;
 }
 export const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
+
+function badgeEl(b: CellBadge): HTMLElement {
+  const e = h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.text);
+  if (b.hint) {
+    e.title = b.hint;
+    e.setAttribute("aria-description", b.hint);
+  }
+  return e;
+}
+
+export function wrapCell(kids: (Node | string)[], typed: boolean, badge: CellBadge | undefined): (Node | string)[] {
+  if (!badge) return typed ? [h("span", "tbf", ...kids)] : kids;
+  const inner = typed ? h("span", "tbe", h("span", "tbf", ...kids)) : h("span", "tbtx", ...kids);
+  return [h("span", "tbv", inner, badgeEl(badge))];
+}
+
+export function sheetVal(inner: (Node | string)[], typed: boolean, badge: CellBadge | undefined): [HTMLElement, HTMLElement] {
+  if (!badge) {
+    const into = h("span", "shv", ...inner);
+    return [into, into];
+  }
+  const slot = h("span", typed ? "tbe" : "tbtx", ...inner);
+  return [h("span", "shv has-bdg", slot, badgeEl(badge)), slot];
+}
 
 export function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean) {
   const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${c.width ? " w" : ""}${blank ? " nil" : ""}${pin(c)}`, ...kids);

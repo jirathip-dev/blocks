@@ -326,6 +326,29 @@ fn at_390_a_phone_grid_table_pins_its_first_column_while_the_rest_scrolls_sidewa
     assert!(wb2 - x(&p, "24") > 20.0, "unpinned first column stayed put");
 }
 
+#[test]
+fn a_cell_badge_draws_beside_text_and_editable_money_cells_and_editing_sends_the_plain_value() {
+    let mut r = run(fixture("table-badges.json"));
+    for label in ["AUTO", "MANUAL", "LOCKED", "12,000.00", "41,350.00"] {
+        assert!(r.has(label), "missing {label}");
+    }
+    assert_eq!(
+        r.node("AUTO").description(),
+        Some("Filled from position-rate catalogue")
+    );
+    r.press("2,400.00");
+    let all = key(egui::Key::A, egui::Modifiers::COMMAND);
+    r.pass(vec![all, egui::Event::Text("2600".into())]);
+    let events = r.pass(vec![key(egui::Key::Enter, egui::Modifiers::NONE)]);
+    let cell = json!({"cell": {"row": "w1", "column": "rate", "value": 2600}});
+    assert_eq!(sent(&events), [("badges".into(), "set-cell".into(), cell)]);
+
+    let mut grid = fixture("table-grid.json");
+    grid["rows"][0]["cells"]["name"] = json!({"value": "Pipework", "badge": {"text": "GROUP", "tone": "info"}});
+    let r = run(grid);
+    assert!(r.has("GROUP"));
+}
+
 fn wide_rates() -> crate::support::run::Run {
     let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
     crate::support::run::sized(fixture("table-rates.json"), Some(wide))
@@ -403,4 +426,34 @@ fn fill_down_drag_previews_cancels_on_escape_and_fills_on_release() {
     assert!(r.has(status));
     let done = r.pass(vec![button(over, false)]);
     assert_eq!(sent(&done), rate_edits("rate", &["w2", "w3"], 1000));
+}
+
+#[test]
+fn fill_down_drag_preview_keeps_target_cell_badge() {
+    let mut rates = fixture("table-rates.json");
+    rates["rows"][2]["cells"]["rate"] = json!({
+        "value": 850,
+        "badge": { "text": "KEEP", "tone": "warn", "hint": "Custom rate" }
+    });
+    let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
+    let mut r = crate::support::run::sized(rates, Some(wide));
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+    let grip = r.node("Fill down Daily rate, Somchai P.").bounds().unwrap();
+    let start = egui::pos2(mid(grip.x0, grip.x1), mid(grip.y0, grip.y1));
+    let target = r.node("Wanida T.").bounds().unwrap();
+    let over = egui::pos2(start.x, mid(target.y0, target.y1));
+    let press = egui::Event::PointerButton {
+        pos: start,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: egui::Modifiers::NONE,
+    };
+    assert!(r.has("850"));
+    r.pass(vec![egui::Event::PointerMoved(start), press]);
+    r.pass(vec![egui::Event::PointerMoved(over)]);
+    r.pass(vec![egui::Event::PointerMoved(over)]);
+    assert!(r.has("1,000 → 2 rows · release to fill · Escape cancels"));
+    assert!(!r.has("850"));
+    assert!(r.has("KEEP"));
+    assert_eq!(r.node("KEEP").description(), Some("Custom rate"));
 }

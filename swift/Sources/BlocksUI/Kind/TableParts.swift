@@ -48,3 +48,58 @@ internal struct SparkLine: Shape {
         Path { p in p.addLines(points.map { CGPoint(x: r.minX + $0.x * r.width, y: r.maxY - $0.y * r.height) }) }
     }
 }
+
+internal struct CellBadgeView: View {
+    @Environment(\.look) private var look
+    internal let badge: CellBadge
+
+    internal var body: some View {
+        let tint = look.palette.tone(badge.tone?.rawValue) ?? look.palette.mute
+        Text(badge.text).ui(Scale.count, .regular, look).lineLimit(1).fixedSize()
+            .padding(.horizontal, Scale.pad).foregroundStyle(tint)
+            .overlay(Rectangle().stroke(tint, lineWidth: 1))
+            .help(badge.hint ?? "").accessibilityHint(badge.hint ?? "")
+    }
+}
+
+internal struct TableCardTitle: View {
+    @Environment(\.look) private var look
+    @Environment(\.fixedNow) private var fixed
+    internal let col: Column?
+    internal let cell: Cell?
+    internal let fallback: String
+    internal let thai: Bool
+
+    internal var body: some View {
+        let text = col.map { $0.shown(cell, thai: thai, at: fixed.orNow) } ?? fallback
+        HStack(spacing: Scale.gap) {
+            Text(text).ui(Scale.glyph, .regular, look)
+            if let badge = cell?.badge { CellBadgeView(badge: badge) }
+        }
+    }
+}
+
+internal struct TableCardMeta: View {
+    @Environment(\.look) private var look
+    @Environment(\.fixedNow) private var fixed
+    internal let cols: [Column]
+    internal let row: Blocks.TableRow
+    internal let thai: Bool
+
+    internal var body: some View {
+        if cols.contains(where: { row.cells[$0.id]?.badge != nil }) {
+            PillRow(gap: Scale.gap) {
+                ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
+                    HStack(spacing: Scale.pad) {
+                        Text("\(i > 0 ? "· " : "")\(c.label) \(c.shown(row.cells[c.id], thai: thai, at: fixed.orNow))")
+                            .ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
+                        if let badge = row.cells[c.id]?.badge { CellBadgeView(badge: badge) }
+                    }
+                }
+            }
+        } else {
+            let text = cols.map { "\($0.label) \($0.shown(row.cells[$0.id], thai: thai, at: fixed.orNow))" }.joined(separator: " · ")
+            Text(text).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
+        }
+    }
+}

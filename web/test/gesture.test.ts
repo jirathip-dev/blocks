@@ -215,6 +215,10 @@ test("table rules give fixtures/gesture/table.json the crate's cells, orders, wo
     for (const [k, v] of Object.entries(cells)) deepStrictEqual(r.cells[k], v, `${id} ${k}`);
     strictEqual("cost" in r.cells, !r.group, id);
   }
+  const item = block.rows.find((x) => !x.group);
+  const badge = { text: "AUTO", tone: "info", hint: "Worked out" };
+  const badged = worked(block, { ...item, cells: { ...item.cells, cost: { value: 0, badge } } });
+  deepStrictEqual(badged.cells.cost, { value: want[item.id].cost, badge });
 });
 
 const grid = { type: "screen", id: "s", title: "Quote", blocks: [read("table.json").block] };

@@ -109,6 +109,8 @@ repeats, so an app stores a retried send once. A new send, or an edit to the dra
 A `lines` block's `calc` maps a column to an `Expr` over its row's values (`{"mul": [{"get": "qty"}, {"get": "price"}]}`),
 worked out as you type; its `sum` columns are totalled in minor units (`scale` decimals, default 2), never as floats.
 
+A `table` cell may carry a small badge beside its value: `{"value": <cell>, "badge": {"text": "AUTO", "tone": "info", "hint": "..."}}`, on any column kind, editable or not (`fixtures/blocks/table-badges.json`). Renderers draw the badge after the value (after the input when `edit` is on, keeping the input at its full tap target) with `hint` as its tooltip and accessible description; calculations, sorting, totals and edit baselines read `value`.
+
 A `toast` is a short line after an action: a `title`, a `tone` (`ok`, `warn`, `bad`, else plain) and an optional
 `undo` (`label`, default "undo", and the `action` it sends with its `values` and any `confirm`). An `Answer`'s
 `toast` carries one, and the web shell shows it over the screen: one at a time, at most 3 waiting, gone after 4 s

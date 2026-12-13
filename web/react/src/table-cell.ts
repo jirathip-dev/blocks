@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from "react";
-import type { Cell, Column, Table, TableRow } from "../../src/core/index.ts";
+import type { Cell, CellBadge, Column, Table, TableRow } from "../../src/core/index.ts";
 import { atEnd, type CellEdit, cellText, chunks, fillStatus, fillTargets } from "../../src/core/kind/table.ts";
 import { commitFill, type Fill, wireFill } from "../../src/gesture.ts";
 import { pin } from "./columns.ts";
@@ -14,6 +14,23 @@ export const shown = (c: Column, v: Cell | undefined) => cellText(c, v, thai());
 export const pk = (p: Pos) => `${p.row}\n${p.col}`;
 export const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
 export const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
+
+function badgeNode(b: CellBadge): ReactNode {
+  return h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.hint ? { title: b.hint, "aria-description": b.hint } : null, b.text);
+}
+
+export function wrapCell(kids: ReactNode[], typed: boolean, badge: CellBadge | undefined, ing: boolean, bad: boolean, edit: ReactNode[]): ReactNode[] {
+  if (!badge) return [...(typed ? [h("span", "tbf", null, ...kids)] : kids), ...edit];
+  const inner = typed ? h("span", ["tbe", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), null, h("span", "tbf", null, ...kids), ...edit) : h("span", "tbtx", null, ...kids);
+  return [h("span", "tbv", null, inner, badgeNode(badge))];
+}
+
+export function sheetNode(inner: ReactNode[], typed: boolean, badge: CellBadge | undefined, ing: boolean, bad: boolean, attrs: Attrs | null): ReactNode {
+  const cls = [ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" ");
+  if (!badge) return h("span", ["shv", cls].filter(Boolean).join(" "), attrs, ...inner);
+  const slot = h("span", [typed ? "tbe" : "tbtx", typed ? cls : ""].filter(Boolean).join(" "), null, ...inner);
+  return h("span", "shv has-bdg", attrs, slot, badgeNode(badge));
+}
 
 export function cell(tag: "td" | "th", c: Column, part: string, kids: ReactNode[], blank: boolean, attrs: Attrs = {}) {
   const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part}${c.width ? " w" : ""}${blank ? " nil" : ""}${pin(c)}`;

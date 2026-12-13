@@ -2,8 +2,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::{
-    Align as Edge, Cell, CellEdit, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange, GridGrab, GridReach, SortDir,
-    Table, TablePart, TablePhone, TableRow, TableSort, Tap, Tone, Total,
+    Align as Edge, Cell, CellBadge, CellEdit, CellValue, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange,
+    GridGrab, GridReach, SortDir, Table, TablePart, TablePhone, TableRow, TableSort, Tap, Tone, Total,
 };
 use egui::emath::Numeric;
 use egui::{ScrollArea, pos2, vec2, Align, Button, Checkbox, Grid, Key, Layout, Rect, RichText, Sense, Shape, Stroke, TextStyle, Ui, UiBuilder, WidgetInfo};
@@ -185,7 +185,8 @@ fn shows<'a>(b: &'a Table, st: &mut St) -> Shown<'a> {
                 return None;
             }
             if let Some(f) = preview.filter(|f| f.targets.iter().take(f.count).any(|id| id == &r.id)) {
-                r.cells.insert(f.column.clone(), f.value.clone());
+                let next = f.value.clone().keeping_badge(r.cells.get(&f.column));
+                r.cells.insert(f.column.clone(), next);
                 r = b.worked(&r);
             }
             Some(r)
@@ -489,12 +490,19 @@ fn group(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, i: usize, r: &Tab
     let first = d.cols.first().map(|c| c.id.as_str());
     for c in cols {
         if Some(c.id.as_str()) == first {
-            let name = r.cells.get(&c.id).map(|v| c.shown(v, false)).unwrap_or_default();
+            let v = r.cells.get(&c.id);
+            let name = v.map(|v| c.shown(v, false)).unwrap_or_default();
             aligned(ui, c, |ui| {
                 if let Some(f) = &r.fold {
                     fold(b, r, f.open, ui, cx);
                 }
-                bidi::label(ui, RichText::new(format!("{name}  {n}")).strong().color(look.fg(ui)));
+                if let Some(badge) = v.and_then(Cell::badge) {
+                    bidi::label(ui, RichText::new(name).strong().color(look.fg(ui)));
+                    cell_badge(badge, ui, look);
+                    bidi::label(ui, RichText::new(n.to_string()).strong().color(look.fg(ui)));
+                } else {
+                    bidi::label(ui, RichText::new(format!("{name}  {n}")).strong().color(look.fg(ui)));
+                }
             });
         } else if r.cells.contains_key(&c.id) {
             field(b, d, r, c, None, st, ui, cx);
@@ -587,6 +595,27 @@ fn tapped(ui: &mut Ui, cx: &mut Cx<'_>, tap: Option<&Tap>, add: impl FnOnce(&mut
     }
 }
 
+fn cell_badge(b: &CellBadge, ui: &mut Ui, look: &Look) {
+    let inner = ui.scope(|ui| {
+        ui.style_mut().interaction.selectable_labels = false;
+        look.badge_pill(ui, &b.text, b.tone.as_ref())
+    });
+    if let Some(hint) = b.hint.as_deref().filter(|s| !s.is_empty()) {
+        ui.ctx().accesskit_node_builder(inner.inner.id, |n| n.set_description(hint));
+        inner.response.on_hover_text(bidi::text(ui, hint));
+    }
+}
+
+fn with_badge<R>(ui: &mut Ui, b: Option<&CellBadge>, look: &Look, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let Some(badge) = b else { return add(ui) };
+    ui.horizontal(|ui| {
+        let out = add(ui);
+        cell_badge(badge, ui, look);
+        out
+    })
+    .inner
+}
+
 fn cell(b: &Table, c: &Column, r: &TableRow, ui: &mut Ui, cx: &Cx<'_>) {
     let look = cx.look;
     let Some(v) = r.cells.get(&c.id) else {
@@ -594,20 +623,20 @@ fn cell(b: &Table, c: &Column, r: &TableRow, ui: &mut Ui, cx: &Cx<'_>) {
         return;
     };
     let text = c.shown(v, false);
-    match v {
-        Cell::Label(l) => {
+    with_badge(ui, v.badge(), look, |ui| match v.plain() {
+        CellValue::Label(l) => {
             bidi::label(ui, guessed(r, c, RichText::new(text).color(look.tone(ui, l.tone.as_ref())), ui, look));
         }
-        Cell::Bool(on) if c.kind == ColumnKind::Check => {
-            let (mut on, now) = (*on, *on);
+        CellValue::Bool(on) if c.kind == ColumnKind::Check => {
+            let (mut on, now) = (on, on);
             let r = ui.add_enabled(false, Checkbox::without_text(&mut on));
             r.widget_info(|| WidgetInfo::selected(egui::Role::CheckBox, false, now, &c.label));
         }
-        Cell::Points(ps) if c.kind == ColumnKind::Spark && !ps.is_empty() => {
+        CellValue::Points(ps) if c.kind == ColumnKind::Spark && !ps.is_empty() => {
             let points: Vec<f64> = ps.iter().filter_map(serde_json::Number::as_f64).collect();
             spark(&points, ui, look.tone(ui, c.tone.as_ref()));
         }
-        Cell::Number(n) if c.kind == ColumnKind::Bar => {
+        CellValue::Number(n) if c.kind == ColumnKind::Bar => {
             bidi::label(ui, guessed(r, c, RichText::new(text).color(look.fg(ui)), ui, look));
             let full = (n.as_f64().unwrap_or_default() / b.bar_max(c)).clamp(0.0, 1.0);
             let (r, painter) = ui.allocate_painter(vec2(48.0, 6.0), Sense::hover());
@@ -619,7 +648,7 @@ fn cell(b: &Table, c: &Column, r: &TableRow, ui: &mut Ui, cx: &Cx<'_>) {
         _ => {
             bidi::label(ui, guessed(r, c, RichText::new(text).color(look.fg(ui)), ui, look));
         }
-    }
+    });
 }
 
 fn spark(points: &[f64], ui: &mut Ui, color: egui::Color32) {
@@ -638,9 +667,13 @@ fn spark(points: &[f64], ui: &mut Ui, color: egui::Color32) {
 }
 
 fn ticked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let mut on = r.cells.get(&c.id) == Some(&Cell::Bool(true));
+    let now = r.cells.get(&c.id);
+    let mut on = matches!(now.map(Cell::plain), Some(CellValue::Bool(true)));
     let name = format!("{}, {}", c.label, b.name(r));
-    let flipped = aligned(ui, c, |ui| tick(ui, cx, &mut on, false, &name));
+    let look = cx.look;
+    let flipped = aligned(ui, c, |ui| {
+        with_badge(ui, now.and_then(Cell::badge), look, |ui| tick(ui, cx, &mut on, false, &name))
+    });
     let Some(edit) = b.edit.as_ref().filter(|_| flipped) else { return };
     if let Some(change) = b.candidate(grab, &GridReach::Text(on.to_string())) {
         let v = serde_json::to_value(&change).unwrap_or_default();
@@ -651,20 +684,23 @@ fn ticked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx:
 fn picked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx: &mut Cx<'_>) {
     let now = r.cells.get(&c.id);
     let shown = now.map(|v| c.shown(v, false)).unwrap_or_default();
-    let cur = match now {
-        Some(Cell::Text(v)) => c.option(v).map(|o| o.label.as_str()),
+    let cur = match now.map(Cell::plain) {
+        Some(CellValue::Text(v)) => c.option(&v).map(|o| o.label.as_str()),
         _ => None,
     };
     let all: Vec<String> = c.options.iter().flatten().map(|o| o.label.clone()).collect();
     let name = format!("{}, {}", c.label, b.name(r));
     let key = format!("{}:{}", r.id, c.id);
     let on = cx.on;
-    let label = |ui: &Ui| guessed(r, c, RichText::new(shown.as_str()).color(cx.look.fg(ui)), ui, cx.look);
+    let look = cx.look;
+    let label = |ui: &Ui| guessed(r, c, RichText::new(shown.as_str()).color(look.fg(ui)), ui, look);
     let picked = aligned(ui, c, |ui| {
-        let button = Button::new(bidi::text(ui, label(ui))).frame(false);
-        let (r, picked) = menu::options(ui, cx, &key, button, on, &all, cur);
-        ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.as_str()));
-        picked.map(str::to_owned)
+        with_badge(ui, now.and_then(Cell::badge), look, |ui| {
+            let button = Button::new(bidi::text(ui, label(ui))).frame(false);
+            let (r, picked) = menu::options(ui, cx, &key, button, on, &all, cur);
+            ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.as_str()));
+            picked.map(str::to_owned)
+        })
     });
     let option = picked.and_then(|l| c.options.iter().flatten().find(|o| o.label == l));
     let (Some(edit), Some(o)) = (&b.edit, option) else { return };
@@ -678,15 +714,21 @@ fn picked(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, ui: &mut Ui, cx:
 }
 
 fn typed(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let badge = r.cells.get(&c.id).and_then(Cell::badge);
+    let look = cx.look;
     let mine = st.typing.as_ref().is_some_and(|t| t.row == r.id && t.column == c.id);
     let Some(t) = st.typing.as_mut().filter(|_| mine) else {
         let text = r.cells.get(&c.id).map(|v| c.shown(v, false)).unwrap_or_default();
-        let label = guessed(r, c, RichText::new(text).color(cx.look.fg(ui)), ui, cx.look);
-        let pressed = aligned(ui, c, |ui| ui.add_enabled(cx.on, Button::new(bidi::text(ui, label)).frame(false)).clicked());
+        let label = guessed(r, c, RichText::new(text).color(look.fg(ui)), ui, look);
+        let pressed = aligned(ui, c, |ui| {
+            with_badge(ui, badge, look, |ui| {
+                ui.add_enabled(cx.on, Button::new(bidi::text(ui, label)).frame(false)).clicked()
+            })
+        });
         if pressed {
-            let was = match b.rows.iter().find(|x| x.id == r.id).and_then(|x| x.cells.get(&c.id)) {
-                Some(Cell::Number(n)) => n.to_string(),
-                Some(Cell::Text(s)) => s.clone(),
+            let was = match b.rows.iter().find(|x| x.id == r.id).and_then(|x| x.cells.get(&c.id)).map(Cell::plain) {
+                Some(CellValue::Number(n)) => n.to_string(),
+                Some(CellValue::Text(s)) => s,
                 _ => String::new(),
             };
             st.active = Some((r.id.clone(), c.id.clone()));
@@ -694,7 +736,7 @@ fn typed(b: &Table, r: &TableRow, c: &Column, grab: &GridGrab, st: &mut St, ui: 
         }
         return;
     };
-    let field = bidi::edit(ui, &mut t.text, cx.on, |e| e.desired_width(96.0));
+    let field = with_badge(ui, badge, look, |ui| bidi::edit(ui, &mut t.text, cx.on, |e| e.desired_width(96.0)));
     if std::mem::take(&mut t.fresh) {
         field.request_focus();
     }
@@ -735,7 +777,10 @@ fn fill_value(b: &Table, r: &TableRow, c: &Column, st: &St) -> Option<Cell> {
             return Some(v);
         }
     }
-    r.cells.get(&c.id).cloned().or_else(|| b.rows.iter().find(|x| x.id == r.id).and_then(|x| x.cells.get(&c.id).cloned()))
+    r.cells
+        .get(&c.id)
+        .or_else(|| b.rows.iter().find(|x| x.id == r.id).and_then(|x| x.cells.get(&c.id)))
+        .map(|v| Cell::from(v.plain()))
 }
 
 fn send_fill(b: &Table, column: &str, value: &Cell, targets: &[String], count: usize, cx: &mut Cx<'_>) {
@@ -770,7 +815,7 @@ fn key_fill(b: &Table, d: &Shown<'_>, st: &mut St, ui: &Ui, cx: &mut Cx<'_>) {
     };
     let Some(val) = fill_value(b, r, c, st) else { return };
     let mut ids = targets;
-    if r.cells.get(&col) != Some(&val) {
+    if r.cells.get(&col).map(Cell::plain) != Some(val.plain()) {
         ids.insert(0, row);
     }
     send_fill(b, &col, &val, &ids, ids.len(), cx);

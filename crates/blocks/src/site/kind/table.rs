@@ -3,7 +3,8 @@ use serde_json::{Map, Number, Value};
 
 use super::fallback;
 use crate::kind::{
-    Align, Cell, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TablePart, TablePhone, TableRow, Total,
+    Align, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TablePart,
+    TablePhone, TableRow, Total,
 };
 use crate::site::write::{esc, W};
 
@@ -49,6 +50,58 @@ fn spark(ps: &[Number]) -> String {
     vs.iter().zip(0u32..).map(place).collect::<Vec<_>>().join(" ")
 }
 
+fn badge(w: &mut W<'_>, b: &CellBadge) {
+    let tone = b.tone.as_ref().map_or_else(String::new, word);
+    let cls = if tone.is_empty() {
+        String::from("tag tbdg")
+    } else {
+        format!("tag {tone} tbdg")
+    };
+    let mut attrs = vec![];
+    if let Some(h) = b.hint.as_deref().filter(|s| !s.is_empty()) {
+        attrs.push(("title", h));
+        attrs.push(("aria-description", h));
+    }
+    w.open("span", &cls, &attrs);
+    w.text(&b.text);
+    w.close("span");
+}
+
+fn value(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, v: Option<&Cell>, text: &str) {
+    match v.map(Cell::plain) {
+        Some(CellValue::Label(l)) => w.el(
+            "span",
+            &format!("tag {}", l.tone.as_ref().map(word).unwrap_or_default()),
+            text,
+        ),
+        Some(CellValue::Number(n)) if c.kind == ColumnKind::Bar => {
+            let full = (n.as_f64().unwrap_or_default() / t.bar_max(c)).clamp(0.0, 1.0) * 100.0;
+            w.open(
+                "span",
+                &format!("tbb {}", c.tone.as_ref().map(word).unwrap_or_default()),
+                &[],
+            );
+            w.raw(&format!("<i style=\"width:{full:.1}%\"></i></span>"));
+            w.text(text);
+        }
+        Some(CellValue::Points(ps)) if c.kind == ColumnKind::Spark && !ps.is_empty() => {
+            let tone = c.tone.as_ref().map(word).unwrap_or_default();
+            w.raw(&format!(
+                "<svg class=\"tbsp {tone}\" viewBox=\"0 0 100 24\" preserveAspectRatio=\"none\" role=\"img\" aria-label=\"{}\"><polyline points=\"{}\"/></svg>",
+                esc(text),
+                spark(&ps)
+            ));
+        }
+        Some(CellValue::Bool(on)) if c.kind == ColumnKind::Check => {
+            let name = format!("{}, {}", c.label, t.name(r));
+            let mut attrs = vec![("type", "checkbox"), ("aria-label", name.as_str()), ("disabled", "")];
+            attrs.extend(on.then_some(("checked", "")));
+            w.open("input", "tbck", &attrs);
+        }
+        _ => w.text(text),
+    }
+}
+
 fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart) {
     let v = r.cells.get(&c.id);
     let text = v.map(|v| c.shown(v, w.thai)).unwrap_or_default();
@@ -58,37 +111,15 @@ fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart) {
     attrs.extend(c.width.and(v).map(|_| ("title", text.as_str())));
     let est = if r.is_estimated(&c.id) { " est" } else { "" };
     w.open("td", &format!("{}{est}", class(c, role, v.is_none())), &attrs);
-    match v {
-        Some(Cell::Label(l)) => w.el(
-            "span",
-            &format!("tag {}", l.tone.as_ref().map(word).unwrap_or_default()),
-            &text,
-        ),
-        Some(Cell::Number(n)) if c.kind == ColumnKind::Bar => {
-            let full = (n.as_f64().unwrap_or_default() / t.bar_max(c)).clamp(0.0, 1.0) * 100.0;
-            w.open(
-                "span",
-                &format!("tbb {}", c.tone.as_ref().map(word).unwrap_or_default()),
-                &[],
-            );
-            w.raw(&format!("<i style=\"width:{full:.1}%\"></i></span>"));
-            w.text(&text);
-        }
-        Some(Cell::Points(ps)) if c.kind == ColumnKind::Spark && !ps.is_empty() => {
-            let tone = c.tone.as_ref().map(word).unwrap_or_default();
-            w.raw(&format!(
-                "<svg class=\"tbsp {tone}\" viewBox=\"0 0 100 24\" preserveAspectRatio=\"none\" role=\"img\" aria-label=\"{}\"><polyline points=\"{}\"/></svg>",
-                esc(&text),
-                spark(ps)
-            ));
-        }
-        Some(Cell::Bool(on)) if c.kind == ColumnKind::Check => {
-            let name = format!("{}, {}", c.label, t.name(r));
-            let mut attrs = vec![("type", "checkbox"), ("aria-label", name.as_str()), ("disabled", "")];
-            attrs.extend(on.then_some(("checked", "")));
-            w.open("input", "tbck", &attrs);
-        }
-        _ => w.text(&text),
+    if let Some(b) = v.and_then(Cell::badge) {
+        w.open("span", "tbv", &[]);
+        w.open("span", "tbtx", &[]);
+        value(w, t, r, c, v, &text);
+        w.close("span");
+        badge(w, b);
+        w.close("span");
+    } else {
+        value(w, t, r, c, v, &text);
     }
     w.close("td");
 }
@@ -149,7 +180,11 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
                 w.submit(if open { "▾" } else { "▸" }, "tbfd", b.get("id"), "fold", &v, &at);
             }
             let n = rows.iter().skip(at + 1).take_while(|x| !x.is_group()).count();
-            w.text(&r.cells.get(&c.id).map(|v| c.shown(v, w.thai)).unwrap_or_default());
+            let v = r.cells.get(&c.id);
+            w.text(&v.map(|v| c.shown(v, w.thai)).unwrap_or_default());
+            if let Some(b) = v.and_then(Cell::badge) {
+                badge(w, b);
+            }
             w.el("span", "tbgn", &n.to_string());
         }
         w.text(&sub.map(|(_, v)| v).unwrap_or_default());

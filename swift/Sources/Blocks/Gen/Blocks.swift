@@ -155,6 +155,16 @@ public struct AxisScale: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let all: [Self] = [.number, .time]
 }
 
+public struct BadgedCell: Codable, Equatable, Sendable {
+    public var badge: CellBadge
+    public var value: CellValue
+
+    public init(badge: CellBadge, value: CellValue) {
+        self.badge = badge
+        self.value = value
+    }
+}
+
 public struct Band: Codable, Equatable, Sendable {
     public var blocks: [Block]?
     public var header: String?
@@ -539,9 +549,10 @@ public enum Cell: Codable, Equatable, Sendable {
     case list([Double])
     case label(Label)
     case bool(Bool)
+    case badgedCell(BadgedCell)
 
     public init(from decoder: any Decoder) throws {
-        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? Double(from: decoder) { self = .number(v) } else if let v = try? [Double](from: decoder) { self = .list(v) } else if let v = try? Label(from: decoder) { self = .label(v) } else if let v = try? Bool(from: decoder) { self = .bool(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Cell")) }
+        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? Double(from: decoder) { self = .number(v) } else if let v = try? [Double](from: decoder) { self = .list(v) } else if let v = try? Label(from: decoder) { self = .label(v) } else if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? BadgedCell(from: decoder) { self = .badgedCell(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Cell")) }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -551,6 +562,7 @@ public enum Cell: Codable, Equatable, Sendable {
         case .list(let v): try v.encode(to: encoder)
         case .label(let v): try v.encode(to: encoder)
         case .bool(let v): try v.encode(to: encoder)
+        case .badgedCell(let v): try v.encode(to: encoder)
         }
     }
 }
@@ -563,6 +575,40 @@ public struct CellAlign: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let center = Self(rawValue: "center")
     public static let end = Self(rawValue: "end")
     public static let all: [Self] = [.auto, .start, .center, .end]
+}
+
+public struct CellBadge: Codable, Equatable, Sendable {
+    public var hint: String?
+    public var text: String
+    public var tone: Tone?
+
+    public init(hint: String? = nil, text: String, tone: Tone? = nil) {
+        self.hint = hint
+        self.text = text
+        self.tone = tone
+    }
+}
+
+public enum CellValue: Codable, Equatable, Sendable {
+    case string(String)
+    case number(Double)
+    case list([Double])
+    case label(Label)
+    case bool(Bool)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? Double(from: decoder) { self = .number(v) } else if let v = try? [Double](from: decoder) { self = .list(v) } else if let v = try? Label(from: decoder) { self = .label(v) } else if let v = try? Bool(from: decoder) { self = .bool(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no CellValue")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .string(let v): try v.encode(to: encoder)
+        case .number(let v): try v.encode(to: encoder)
+        case .list(let v): try v.encode(to: encoder)
+        case .label(let v): try v.encode(to: encoder)
+        case .bool(let v): try v.encode(to: encoder)
+        }
+    }
 }
 
 public enum Chart: Codable, Equatable, Sendable {
