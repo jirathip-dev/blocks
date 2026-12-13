@@ -1,0 +1,108 @@
+{
+  "type": "screen",
+  "id": "prose-rhythm",
+  "title": "Prose rhythm",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "doc-standalone",
+      "parts": [
+        { "part": "heading", "level": 1, "spans": [{ "text": "Standalone reading surface" }] },
+        { "part": "para", "spans": [{ "text": "Top-level prose directly under a screen defaults to the airy doc preset with a readable line measure." }] },
+        { "part": "heading", "level": 2, "spans": [{ "text": "Proportional rhythm" }] },
+        { "part": "list", "ordered": false, "items": [
+          [{ "text": "Headings scale from flow" }],
+          [{ "text": "Nested lists keep top-only spacing" }]
+        ] },
+        { "part": "list", "ordered": false, "depth": 1, "items": [
+          [{ "text": "Sub-item indented by flow-coupled I" }]
+        ] },
+        { "part": "quote", "spans": [{ "text": "Every sibling owns its own top margin; settled blocks never shift." }] },
+        { "part": "code", "lang": "rust", "text": "let m = ProseMetrics::resolve(14.0, ProseRole::Doc, None, (None, None, None), None, (4.0, 8.0));" },
+        { "part": "table", "align": ["start", "end", "end"], "head": [[{ "text": "Preset" }], [{ "text": "Size" }], [{ "text": "Flow" }]], "rows": [
+          [[{ "text": "compact" }], [{ "text": "0.95" }], [{ "text": "0.50" }]],
+          [[{ "text": "body" }], [{ "text": "1.00" }], [{ "text": "0.75" }]],
+          [[{ "text": "doc" }], [{ "text": "1.125" }], [{ "text": "1.00" }]]
+        ] },
+        { "part": "rule" },
+        { "part": "para", "spans": [{ "text": "Closing note after a horizontal rule." }] }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "ops-section",
+      "header": "Ops dashboard",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "ops-card",
+          "title": "Incident brief",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "card-body",
+              "parts": [
+                { "part": "heading", "level": 2, "spans": [{ "text": "Balanced card rhythm" }] },
+                { "part": "para", "spans": [{ "text": "Cards and sections default to the body preset for readable density." }] },
+                { "part": "list", "ordered": true, "items": [
+                  [{ "text": "Verify rollout health" }],
+                  [{ "text": "Confirm zero layout shift" }]
+                ] }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "knobs-override",
+              "rhythm": { "preset": "doc", "flow": 0.65 },
+              "parts": [
+                { "part": "heading", "level": 3, "spans": [{ "text": "Tighter doc override" }] },
+                { "part": "para", "spans": [{ "text": "Partial knob overrides inherit preset defaults for omitted knobs." }] }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "foot-md",
+              "style": "footnote",
+              "markdown": "Footnotes keep muted meta size unless rhythm is explicitly set."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "chat-msg",
+      "role": "agent",
+      "name": "Scout",
+      "time": "14:32",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "chat-prose",
+          "streaming": true,
+          "parts": [
+            { "part": "heading", "level": 2, "spans": [{ "text": "Compact chat rhythm" }] },
+            { "part": "para", "spans": [{ "text": "Messages default to compact spacing while streaming without jitter." }] },
+            { "part": "code", "lang": "sh", "text": "blocks check --render" }
+          ]
+        },
+        {
+          "type": "tool",
+          "id": "chat-tool",
+          "name": "verify",
+          "state": "done",
+          "summary": "passed",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "tool-prose",
+              "parts": [
+                { "part": "para", "spans": [{ "text": "Tool output also defaults to compact rhythm." }] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

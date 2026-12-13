@@ -26,14 +26,14 @@ mod gate;
 mod icon;
 mod pack;
 mod pinned;
+pub(crate) mod prose;
 mod scheme;
 mod series;
 mod style;
 mod tone;
 
-pub use code::{CodeError, LookCode, SchemeName};
 pub use finish::{At, Axis, Finish, LabelCase, LabelRole, On, Rule, Variant};
-pub use gate::{gate, gate_series, Miss};
 pub use style::{Affix, Easing, Format, Scale, Style, StyleLabel};
-pub use {axis::*, brand::*, css::css, icon::*, scheme::*, series::*, tone::*};
+pub use {axis::*, brand::*, css::css, icon::*, prose::*, scheme::*, series::*, tone::*};
+pub use {code::CodeError, code::LookCode, code::SchemeName, gate::gate, gate::gate_series, gate::Miss};
 pub use {pack::check_pack, pack::Theme, pinned::resolve, pinned::Pinned};

@@ -33,8 +33,12 @@ fn schemes_ts() -> serde_json::Result<String> {
          export const cases = {};\n\n\
          export const drawn = {};\n\n\
          type Label = {{ prefix?: string; suffix?: string; case?: keyof typeof cases }};\n\n\
+         export type ProseTriple = {{ size: number; leading: number; flow: number }};\n\n\
+         export type ProseTheme = {{ compact?: ProseTriple; body?: ProseTriple; doc?: ProseTriple }};\n\n\
+         export const proseBounds = {{ size: [{}, {}], leading: [{}, {}], flow: [{}, {}] }} as const;\n\n\
+         export const proseDefaults: Record<\"compact\" | \"body\" | \"doc\", ProseTriple> = {};\n\n\
          export type Axes = {{ [K in keyof typeof rules]?: keyof (typeof rules)[K] }};\n\n\
-         export type Scale = Axes & {{ space?: number; motion?: number; radius?: number; easing?: keyof typeof curves; labels?: Record<string, Label> }};\n\n\
+         export type Scale = Axes & {{ space?: number; motion?: number; radius?: number; easing?: keyof typeof curves; labels?: Record<string, Label>; prose?: ProseTheme }};\n\n\
          export const termColours: readonly string[] = {};\n\n\
          export const seriesNames: readonly string[] = {};\n\n\
          export const seriesLight: readonly string[] = {};\n\n\
@@ -50,6 +54,8 @@ fn schemes_ts() -> serde_json::Result<String> {
         table(theme::Easing::ALL.iter().map(|v| (v, v.curve())))?,
         table(theme::LabelCase::ALL.iter().map(|v| (v, v.css())))?,
         table(theme::LabelRole::ALL.iter().filter_map(|r| Some((r, theme::Finish::Label(*r).selector()?))))?,
+        theme::prose::PROSE_SIZE_MIN, theme::prose::PROSE_SIZE_MAX, theme::prose::PROSE_LEADING_MIN, theme::prose::PROSE_LEADING_MAX, theme::prose::PROSE_FLOW_MIN, theme::prose::PROSE_FLOW_MAX,
+        serde_json::to_string(&std::collections::BTreeMap::from([("compact", theme::ProseTriple::COMPACT), ("body", theme::ProseTriple::BODY), ("doc", theme::ProseTriple::DOC)]))?,
         term_colours()?,
         serde_json::to_string(&theme::SERIES_NAMES)?,
         serde_json::to_string(&theme::SERIES_LIGHT)?,

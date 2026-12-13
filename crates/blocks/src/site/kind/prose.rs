@@ -135,10 +135,67 @@ fn table(w: &mut W<'_>, p: &Value) {
     w.close("div");
 }
 
+pub(super) fn rhythm_attrs(b: &Value) -> (Option<&'static str>, Option<String>) {
+    let Some(r) = b.get("rhythm") else {
+        return (None, None);
+    };
+    let preset_name = |v: Option<&Value>| match v.and_then(Value::as_str) {
+        Some("compact") => Some("compact"),
+        Some("body") => Some("body"),
+        Some("doc") => Some("doc"),
+        _ => None,
+    };
+    if let Some(p) = preset_name(Some(r)) {
+        return (Some(p), None);
+    }
+    let Some(o) = r.as_object() else {
+        return (None, None);
+    };
+    let preset = preset_name(o.get("preset"));
+    let vars: Vec<String> = [
+        (
+            "--pr-size",
+            o.get("size"),
+            crate::theme::prose::PROSE_SIZE_MIN,
+            crate::theme::prose::PROSE_SIZE_MAX,
+        ),
+        (
+            "--pr-leading",
+            o.get("leading"),
+            crate::theme::prose::PROSE_LEADING_MIN,
+            crate::theme::prose::PROSE_LEADING_MAX,
+        ),
+        (
+            "--pr-flow",
+            o.get("flow"),
+            crate::theme::prose::PROSE_FLOW_MIN,
+            crate::theme::prose::PROSE_FLOW_MAX,
+        ),
+    ]
+    .into_iter()
+    .filter_map(|(k, v, lo, hi)| {
+        let n = v?.as_f64().filter(|x| x.is_finite())?.clamp(lo, hi);
+        Some(format!("{k}:{n}"))
+    })
+    .collect();
+    let style = (!vars.is_empty()).then(|| vars.join(";"));
+    (preset, style)
+}
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let streaming = on(b, "streaming");
-    let busy: &[(&str, &str)] = if streaming { &[("aria-busy", "true")] } else { &[] };
-    w.open_block("div", "prose", b, busy);
+    let (preset, style) = rhythm_attrs(b);
+    let mut attrs: Vec<(&str, &str)> = vec![];
+    if streaming {
+        attrs.push(("aria-busy", "true"));
+    }
+    if let Some(p) = preset {
+        attrs.push(("data-rhythm", p));
+    }
+    if let Some(s) = style.as_deref() {
+        attrs.push(("style", s));
+    }
+    w.open_block("div", "prose", b, &attrs);
     for p in list(b, "parts") {
         match get(p, "part").unwrap_or_default() {
             "heading" => {

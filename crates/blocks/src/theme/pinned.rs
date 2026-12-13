@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 
 use super::brand::over;
-use super::css::axes;
+use super::css::{axes, prose_vars};
 use super::{
     gate, Accent, Brand, Corners, Family, Figures, FontsOver, Format, Hex, Mode, Name, Over, PerMode, Scale, Scheme,
     Sizes, Style, StyleOver, ThemeError, ThemeFormat, ThemeVariant, Tokens, ToneName, ToneOver, TypeDesign,
@@ -135,6 +135,7 @@ fn merged(b: StyleOver, o: StyleOver, type_: TypeDesign, space: Scale, radius: S
         marks: o.marks.or(b.marks).unwrap_or_default(),
         sections: o.sections.or(b.sections).unwrap_or_default(),
         labels,
+        prose: None,
     })
 }
 
@@ -248,6 +249,7 @@ impl Pinned {
         if let Some(code) = &r.code {
             root.push_str(&format!("  --font-code: \"{}\", {CODE};\n", code.as_str()));
         }
+        root.push_str(&prose_vars(&r.style, "  ", " ", "\n"));
         format!(
             "/* written by `blocks theme write` from the pinned theme: edit the theme and bump the pin, never this file */\n\
              :root {{\n{root}{}}}\n\

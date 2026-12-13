@@ -8720,6 +8720,66 @@
       ],
       "type": "object"
     },
+    "ProseKnobs": {
+      "description": "Explicit 3-knob prose rhythm overrides over an optional named preset.",
+      "properties": {
+        "flow": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "leading": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProsePreset"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ProsePreset": {
+      "anyOf": [
+        {
+          "enum": [
+            "compact",
+            "body",
+            "doc"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ProseRhythm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProsePreset"
+        },
+        {
+          "$ref": "#/$defs/ProseKnobs"
+        }
+      ],
+      "description": "Prose typography rhythm: a named container preset or explicit 3-knob overrides."
+    },
     "Queued": {
       "description": "A message queued for the turn's end.",
       "properties": {
@@ -12755,6 +12815,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "rhythm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProseRhythm"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {

@@ -40,6 +40,7 @@ internal struct MessageBlock: View {
                 menued(spoken)
             }
         }
+        .environment(\.proseContext, .compact)
         .background(lit != nil && lit == block.id ? look.palette.edge : .clear)
         .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false))
         .id(block.id)

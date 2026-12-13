@@ -1,7 +1,8 @@
 use blocks::theme::{
-    default, Buttons, Corners, LabelCase, LabelRole, Mode, PerMode, Scheme, Sizes, Style, Surface, Tokens,
+    default, Buttons, Corners, LabelCase, LabelRole, Mode, PerMode, ProseMetrics, ProseRole, Scheme, Sizes, Style,
+    Surface, Tokens,
 };
-use blocks::Tone;
+use blocks::{ProsePreset, ProseRhythm, Tone};
 use egui::emath::Numeric;
 use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};
 use egui::{vec2, Color32, CornerRadius, CursorIcon, FontFamily, Frame, Margin, Shadow, Stroke, TextStyle, Ui};
@@ -129,6 +130,40 @@ impl Look {
 
     pub(crate) fn margin(&self) -> f32 {
         (S4 * self.space()).round()
+    }
+
+    pub(crate) fn prose_base(&self) -> f64 {
+        f64::from(self.font_sizes().0)
+    }
+
+    pub(crate) fn prose_metrics(&self, role: ProseRole, rhythm: Option<&ProseRhythm>) -> ProseMetrics {
+        let preset_role = |p: &ProsePreset| match p {
+            ProsePreset::Compact => Some(ProseRole::Compact),
+            ProsePreset::Body => Some(ProseRole::Body),
+            ProsePreset::Doc => Some(ProseRole::Doc),
+            ProsePreset::Other(_) => None,
+        };
+        let (explicit, knobs) = match rhythm {
+            Some(ProseRhythm::Preset(p)) => (preset_role(p), (None, None, None)),
+            Some(ProseRhythm::Knobs(k)) => (
+                k.preset.as_ref().and_then(preset_role),
+                (
+                    k.size.as_ref().and_then(serde_json::Number::as_f64),
+                    k.leading.as_ref().and_then(serde_json::Number::as_f64),
+                    k.flow.as_ref().and_then(serde_json::Number::as_f64),
+                ),
+            ),
+            None => (None, (None, None, None)),
+        };
+        let sp = f64::from(self.space());
+        ProseMetrics::resolve(
+            self.prose_base(),
+            role,
+            explicit,
+            knobs,
+            self.style.as_ref().and_then(|s| s.prose.as_ref()),
+            (4.0 * sp, f64::from(S2) * sp),
+        )
     }
 
     pub(crate) fn hover(&self, ui: &Ui) -> Color32 {

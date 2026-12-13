@@ -9,6 +9,9 @@ use crate::cx::{Cx, Draw};
 pub(super) const DRAW: Option<Draw<Modal>> = Some(draw);
 
 fn draw(b: &Modal, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if cx.prose != blocks::theme::ProseRole::Compact {
+        cx.prose = blocks::theme::ProseRole::Body;
+    }
     match cx.look.floating(ui) {
         Some(frame) => {
             frame.show(ui, |ui| inner(b, ui, cx));

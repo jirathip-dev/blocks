@@ -12,6 +12,7 @@ public struct Style: Codable, Equatable, Sendable {
     public var marks: Marks
     public var motion: Double?
     public var page: Backdrop?
+    public var prose: ProseTheme?
     public var radius: Double
     public var sections: Sections
     public var sizes: Sizes?
@@ -19,7 +20,7 @@ public struct Style: Codable, Equatable, Sendable {
     public var surface: Surface
     public var type: TypeDesign
 
-    public init(buttons: Buttons? = nil, corners: Corners? = nil, current: Current? = nil, easing: Easing? = nil, figures: Figures? = nil, fills: Fills, format: UInt8, frames: Frames? = nil, labels: [String: StyleLabel], marks: Marks, motion: Double? = nil, page: Backdrop? = nil, radius: Double, sections: Sections, sizes: Sizes? = nil, space: Double? = nil, surface: Surface, type: TypeDesign) {
+    public init(buttons: Buttons? = nil, corners: Corners? = nil, current: Current? = nil, easing: Easing? = nil, figures: Figures? = nil, fills: Fills, format: UInt8, frames: Frames? = nil, labels: [String: StyleLabel], marks: Marks, motion: Double? = nil, page: Backdrop? = nil, prose: ProseTheme? = nil, radius: Double, sections: Sections, sizes: Sizes? = nil, space: Double? = nil, surface: Surface, type: TypeDesign) {
         self.buttons = buttons
         self.corners = corners
         self.current = current
@@ -32,6 +33,7 @@ public struct Style: Codable, Equatable, Sendable {
         self.marks = marks
         self.motion = motion
         self.page = page
+        self.prose = prose
         self.radius = radius
         self.sections = sections
         self.sizes = sizes
@@ -124,6 +126,30 @@ public struct Marks: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public static let symbols = Self(rawValue: "symbols")
     public static let text = Self(rawValue: "text")
     public static let all: [Self] = [.symbols, .text]
+}
+
+public struct ProseTheme: Codable, Equatable, Sendable {
+    public var body: ProseTriple?
+    public var compact: ProseTriple?
+    public var doc: ProseTriple?
+
+    public init(body: ProseTriple? = nil, compact: ProseTriple? = nil, doc: ProseTriple? = nil) {
+        self.body = body
+        self.compact = compact
+        self.doc = doc
+    }
+}
+
+public struct ProseTriple: Codable, Equatable, Sendable {
+    public var flow: Double
+    public var leading: Double
+    public var size: Double
+
+    public init(flow: Double, leading: Double, size: Double) {
+        self.flow = flow
+        self.leading = leading
+        self.size = size
+    }
 }
 
 public struct Sections: RawRepresentable, Hashable, Codable, Equatable, Sendable {

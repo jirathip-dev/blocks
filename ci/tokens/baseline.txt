@@ -209,17 +209,6 @@ swift/Sources/BlocksUI/Kind/List.swift height: 0.5
 swift/Sources/BlocksUI/Kind/List.swift radius: 16
 swift/Sources/BlocksUI/Kind/Media.swift .ui(13
 swift/Sources/BlocksUI/Kind/Media.swift spacing: 6
-swift/Sources/BlocksUI/Kind/Prose.swift .padding(.leading, 12
-swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
-swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
-swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
-swift/Sources/BlocksUI/Kind/Prose.swift .ui(15
-swift/Sources/BlocksUI/Kind/Prose.swift maxWidth: 720
-swift/Sources/BlocksUI/Kind/Prose.swift spacing: 12
-swift/Sources/BlocksUI/Kind/Prose.swift spacing: 4
-swift/Sources/BlocksUI/Kind/Prose.swift spacing: 8
-swift/Sources/BlocksUI/Kind/Prose.swift width: 18
-swift/Sources/BlocksUI/Kind/Prose.swift width: 3
 swift/Sources/BlocksUI/Kind/Row+Parts.swift .black
 swift/Sources/BlocksUI/Kind/Row+Parts.swift .padding(.horizontal, 12
 swift/Sources/BlocksUI/Kind/Row+Parts.swift .ui(13
@@ -466,7 +455,6 @@ web/src/css/kind/list.css box-shadow 12px
 web/src/css/kind/list.css box-shadow 4px
 web/src/css/kind/list.css box-shadow rgb(0 0 0 / .18)
 web/src/css/kind/list.css clip-path 50%
-web/src/css/kind/prose.css border-left 2px
 web/src/css/kind/row.css box-shadow 3px
 web/src/css/kind/row.css height 12px
 web/src/css/kind/row.css height 8px

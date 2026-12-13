@@ -144,6 +144,8 @@ var rules = {
 var curves = { "standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0.4, 0, 0.2, 1)", "bouncy": "cubic-bezier(0.34, 1.3, 0.64, 1)", "spring": "linear(0, 0.042, 0.141, 0.267, 0.399, 0.526, 0.639, 0.735, 0.813, 0.875, 0.922, 0.957, 0.981, 0.997, 1.007, 1.012, 1.015, 1.015, 1.014, 1.012, 1)" };
 var cases = { "as-is": "none", "lower": "lowercase", "upper": "uppercase" };
 var drawn = { "header": ".as-header-label", "section": ".as-section-label", "title": ".as-title-label", "button": ".as-button-label", "chip": ".as-chip-label", "picked": ".as-picked-label", "screen": ".as-screen-label" };
+var proseBounds = { size: [0.75, 2], leading: [1.15, 2.2], flow: [0.25, 2] };
+var proseDefaults = { "body": { "size": 1, "leading": 1.55, "flow": 0.75 }, "compact": { "size": 0.95, "leading": 1.4, "flow": 0.5 }, "doc": { "size": 1.125, "leading": 1.65, "flow": 1 } };
 var termColours = ["--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "--mute", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "#000000", "#00005f", "#000087", "#0000af", "#0000d7", "#0000ff", "#005f00", "#005f5f", "#005f87", "#005faf", "#005fd7", "#005fff", "#008700", "#00875f", "#008787", "#0087af", "#0087d7", "#0087ff", "#00af00", "#00af5f", "#00af87", "#00afaf", "#00afd7", "#00afff", "#00d700", "#00d75f", "#00d787", "#00d7af", "#00d7d7", "#00d7ff", "#00ff00", "#00ff5f", "#00ff87", "#00ffaf", "#00ffd7", "#00ffff", "#5f0000", "#5f005f", "#5f0087", "#5f00af", "#5f00d7", "#5f00ff", "#5f5f00", "#5f5f5f", "#5f5f87", "#5f5faf", "#5f5fd7", "#5f5fff", "#5f8700", "#5f875f", "#5f8787", "#5f87af", "#5f87d7", "#5f87ff", "#5faf00", "#5faf5f", "#5faf87", "#5fafaf", "#5fafd7", "#5fafff", "#5fd700", "#5fd75f", "#5fd787", "#5fd7af", "#5fd7d7", "#5fd7ff", "#5fff00", "#5fff5f", "#5fff87", "#5fffaf", "#5fffd7", "#5fffff", "#870000", "#87005f", "#870087", "#8700af", "#8700d7", "#8700ff", "#875f00", "#875f5f", "#875f87", "#875faf", "#875fd7", "#875fff", "#878700", "#87875f", "#878787", "#8787af", "#8787d7", "#8787ff", "#87af00", "#87af5f", "#87af87", "#87afaf", "#87afd7", "#87afff", "#87d700", "#87d75f", "#87d787", "#87d7af", "#87d7d7", "#87d7ff", "#87ff00", "#87ff5f", "#87ff87", "#87ffaf", "#87ffd7", "#87ffff", "#af0000", "#af005f", "#af0087", "#af00af", "#af00d7", "#af00ff", "#af5f00", "#af5f5f", "#af5f87", "#af5faf", "#af5fd7", "#af5fff", "#af8700", "#af875f", "#af8787", "#af87af", "#af87d7", "#af87ff", "#afaf00", "#afaf5f", "#afaf87", "#afafaf", "#afafd7", "#afafff", "#afd700", "#afd75f", "#afd787", "#afd7af", "#afd7d7", "#afd7ff", "#afff00", "#afff5f", "#afff87", "#afffaf", "#afffd7", "#afffff", "#d70000", "#d7005f", "#d70087", "#d700af", "#d700d7", "#d700ff", "#d75f00", "#d75f5f", "#d75f87", "#d75faf", "#d75fd7", "#d75fff", "#d78700", "#d7875f", "#d78787", "#d787af", "#d787d7", "#d787ff", "#d7af00", "#d7af5f", "#d7af87", "#d7afaf", "#d7afd7", "#d7afff", "#d7d700", "#d7d75f", "#d7d787", "#d7d7af", "#d7d7d7", "#d7d7ff", "#d7ff00", "#d7ff5f", "#d7ff87", "#d7ffaf", "#d7ffd7", "#d7ffff", "#ff0000", "#ff005f", "#ff0087", "#ff00af", "#ff00d7", "#ff00ff", "#ff5f00", "#ff5f5f", "#ff5f87", "#ff5faf", "#ff5fd7", "#ff5fff", "#ff8700", "#ff875f", "#ff8787", "#ff87af", "#ff87d7", "#ff87ff", "#ffaf00", "#ffaf5f", "#ffaf87", "#ffafaf", "#ffafd7", "#ffafff", "#ffd700", "#ffd75f", "#ffd787", "#ffd7af", "#ffd7d7", "#ffd7ff", "#ffff00", "#ffff5f", "#ffff87", "#ffffaf", "#ffffd7", "#ffffff", "#080808", "#121212", "#1c1c1c", "#262626", "#303030", "#3a3a3a", "#444444", "#4e4e4e", "#585858", "#626262", "#6c6c6c", "#767676", "#808080", "#8a8a8a", "#949494", "#9e9e9e", "#a8a8a8", "#b2b2b2", "#bcbcbc", "#c6c6c6", "#d0d0d0", "#dadada", "#e4e4e4", "#eeeeee"];
 var seriesNames = ["blue", "teal", "green", "olive", "amber", "orange", "red", "rose", "purple", "indigo", "brown", "slate"];
 var seriesLight = ["#1d64bd", "#0f7c78", "#2a7f3e", "#6b7514", "#966706", "#be4e10", "#b82830", "#b3327c", "#843aa8", "#3b40ba", "#7b4d32", "#5a636a"];
@@ -742,12 +744,21 @@ function axes(s) {
 }
 var vars = (t) => Object.entries(t).map(([k, v]) => `${k}:${v}`);
 var schemeVars = (s) => [...vars(s.tokens), ...Object.entries(s.tones ?? {}).map(([k, v]) => `--tone-${k}:${v}`)];
+function proseVars(prose2) {
+  if (!prose2) return "";
+  let out = "";
+  for (const name of ["compact", "body", "doc"]) {
+    const t = prose2[name];
+    if (t) out += `--pr-${name}-size:${t.size};--pr-${name}-leading:${t.leading};--pr-${name}-flow:${t.flow};`;
+  }
+  return out;
+}
 function css(look, style = {}) {
   if ("tokens" in look) return `:root{${schemeVars(look).join(";")};color-scheme:${look["color-scheme"]}}`;
   const all = (entries) => entries.map((d) => `${d};`).join("");
   const head = `color-scheme:light dark;--space:${style.space ?? 1};--motion:${style.motion ?? 1};`;
   const tiles2 = { ...defaultStyle, "--radius": `${(style.radius ?? 1) * 12}px`, "--ease": curves[style.easing ?? "standard"] };
-  return `:root{${head}${all(vars(tiles2))}${all(schemeVars(look.light))}}@media (prefers-color-scheme: dark){:root{${all(schemeVars(look.dark))}}}${axes(style)}`;
+  return `:root{${head}${all(vars(tiles2))}${proseVars(style.prose)}${all(schemeVars(look.light))}}@media (prefers-color-scheme: dark){:root{${all(schemeVars(look.dark))}}}${axes(style)}`;
 }
 var tiles = `:where(:root){${vars(defaultStyle).join(";")}}`;
 var choose = (setting, dark, schemes = {}) => (setting !== null && Object.prototype.hasOwnProperty.call(schemes, setting) ? schemes[setting] : void 0) ?? defaultPair[dark ? "dark" : "light"];
@@ -1058,6 +1069,22 @@ function fallback2(t) {
 }
 
 // src/core/kind/prose.ts
+var clamp = (v, [lo, hi]) => typeof v === "number" && Number.isFinite(v) ? String(Math.min(Math.max(v, lo), hi)) : void 0;
+function proseRhythm(rhythm) {
+  if (rhythm == null) return {};
+  if (typeof rhythm === "string") return { preset: rhythm };
+  const vars2 = {};
+  const s = clamp(rhythm.size, proseBounds.size);
+  const l = clamp(rhythm.leading, proseBounds.leading);
+  const f = clamp(rhythm.flow, proseBounds.flow);
+  if (s !== void 0) vars2["--pr-size"] = s;
+  if (l !== void 0) vars2["--pr-leading"] = l;
+  if (f !== void 0) vars2["--pr-flow"] = f;
+  const out = {};
+  if (rhythm.preset != null) out.preset = rhythm.preset;
+  if (Object.keys(vars2).length) out.vars = vars2;
+  return out;
+}
 var AUTO_FOLD_OVER = 30;
 var AUTO_FOLD_SHOW = 20;
 function codeFold(fold, lines2, streaming) {
@@ -9094,6 +9121,64 @@ var defs = {
     ],
     "type": "object"
   },
+  "ProseKnobs": {
+    "properties": {
+      "flow": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "leading": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "preset": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ProsePreset"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "size": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ProsePreset": {
+    "anyOf": [
+      {
+        "enum": [
+          "compact",
+          "body",
+          "doc"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ProseRhythm": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/ProsePreset"
+      },
+      {
+        "$ref": "#/$defs/ProseKnobs"
+      }
+    ]
+  },
   "Queued": {
     "properties": {
       "q": {
@@ -12393,6 +12478,16 @@ var defs = {
           "null"
         ]
       },
+      "rhythm": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ProseRhythm"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -14287,10 +14382,10 @@ function boxFallback(p) {
 }
 
 // src/core/kind/gauge.ts
-var clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+var clamp2 = (v) => Math.max(0, Math.min(100, Math.round(v)));
 var has = (v) => typeof v === "number";
 var gaugeEmpty = (g) => g.empty || "No data yet";
-var gaugeNumber = (g) => has(g.value) ? String(clamp(g.value)) : "\u2013";
+var gaugeNumber = (g) => has(g.value) ? String(clamp2(g.value)) : "\u2013";
 function gaugeMark(g) {
   const v = g.value;
   if (!has(v)) return null;
@@ -14301,7 +14396,7 @@ function gaugeReading(g) {
   const m = gaugeMark(g);
   return m ? `${gaugeNumber(g)}, ${m.label}` : gaugeNumber(g);
 }
-var sideFigure = (s) => s.text ?? (has(s.value) ? String(clamp(s.value)) : "\u2013");
+var sideFigure = (s) => s.text ?? (has(s.value) ? String(clamp2(s.value)) : "\u2013");
 var sideReading = (s) => s.sub ? `${sideFigure(s)}, ${s.sub}` : sideFigure(s);
 function gaugeFallback(g) {
   const sides = (g.sides ?? []).map((s) => `${s.label} ${sideReading(s)}`);
@@ -14803,6 +14898,9 @@ export {
   plot,
   pressed,
   prose,
+  proseBounds,
+  proseDefaults,
+  proseRhythm,
   quickEmoji,
   reacted,
   reactionName,

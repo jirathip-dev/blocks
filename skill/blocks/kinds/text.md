@@ -13,6 +13,7 @@ The Rust type `Text`; in TS, `text(fields: Text)` from `web/src/gen/builders.ts`
 | `id` | `string` | optional |
 | `markdown` | `string` | optional |
 | `parts` | `Part[]` | optional |
+| `rhythm` | `ProseRhythm` | optional |
 | `show` | `Expr` | optional |
 | `size` | `number` | optional |
 | `streaming` | `boolean` | optional |

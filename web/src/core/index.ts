@@ -10,6 +10,7 @@ export * as lookCode from "./code.ts";
 export * from "../gen/builders.ts";
 export { apply } from "./apply.ts";
 export { counted, ext, glyph, hue, initial, reacted, reactionName, roleWord, shownReactions } from "./kind/message.ts";
+export { proseRhythm, type RhythmStyle } from "./kind/prose.ts";
 export { emojiFound, emojiGroups, emojiName, quickEmoji } from "./kind/emoji.ts";
 export { type TokenKey, tokenKey, tokenListId, tokenMatch, tokenRows, tokenShortcut } from "./kind/tokens.ts";
 export { faceFrames, faceName, faceState, faceStates, type FaceState } from "./kind/face.ts";

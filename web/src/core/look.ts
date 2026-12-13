@@ -36,13 +36,23 @@ function axes(s: Scale): string {
 const vars = (t: Record<string, string>) => Object.entries(t).map(([k, v]) => `${k}:${v}`);
 const schemeVars = (s: Scheme) => [...vars(s.tokens), ...Object.entries(s.tones ?? {}).map(([k, v]) => `--tone-${k}:${v}`)];
 
+function proseVars(prose: Scale["prose"]): string {
+  if (!prose) return "";
+  let out = "";
+  for (const name of ["compact", "body", "doc"] as const) {
+    const t = prose[name];
+    if (t) out += `--pr-${name}-size:${t.size};--pr-${name}-leading:${t.leading};--pr-${name}-flow:${t.flow};`;
+  }
+  return out;
+}
+
 /// One scheme's tokens on `:root` with its `color-scheme`; a light and dark pair as the crate's `theme::css` writes it.
 export function css(look: Scheme | Pair, style: Scale = {}): string {
   if ("tokens" in look) return `:root{${schemeVars(look).join(";")};color-scheme:${look["color-scheme"]}}`;
   const all = (entries: string[]) => entries.map((d) => `${d};`).join("");
   const head = `color-scheme:light dark;--space:${style.space ?? 1};--motion:${style.motion ?? 1};`;
   const tiles = { ...defaultStyle, "--radius": `${(style.radius ?? 1) * 12}px`, "--ease": curves[style.easing ?? "standard"] };
-  return `:root{${head}${all(vars(tiles))}${all(schemeVars(look.light))}}@media (prefers-color-scheme: dark){:root{${all(schemeVars(look.dark))}}}${axes(style)}`;
+  return `:root{${head}${all(vars(tiles))}${proseVars(style.prose)}${all(schemeVars(look.light))}}@media (prefers-color-scheme: dark){:root{${all(schemeVars(look.dark))}}}${axes(style)}`;
 }
 
 /// The default tile style as CSS variables that any `:root` rule of the app's overrides.

@@ -23,7 +23,7 @@ internal struct ToolBlock: View {
                 if open {
                     if let text = block.body { shown(text) }
                     if let blocks = block.blocks {
-                        BlockStack(blocks: blocks).padding(Token.s2 + Scale.pad)
+                        BlockStack(blocks: blocks).padding(Token.s2 + Scale.pad).environment(\.proseContext, .compact)
                     }
                 }
             } else {

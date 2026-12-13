@@ -66,6 +66,34 @@ words!(ButtonStyle {
     Destructive
 });
 words!(TextStyle { Body, Footnote });
+words!(ProsePreset { Compact, Body, Doc });
+wire! {
+    /// Explicit 3-knob prose rhythm overrides over an optional named preset.
+    pub struct ProseKnobs {
+        preset: Option<ProsePreset>,
+        size: Option<Number>,
+        leading: Option<Number>,
+        flow: Option<Number>,
+    }
+}
+/// Prose typography rhythm: a named container preset or explicit 3-knob overrides.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum ProseRhythm {
+    Preset(ProsePreset),
+    Knobs(ProseKnobs),
+}
+impl From<ProsePreset> for ProseRhythm {
+    fn from(p: ProsePreset) -> Self {
+        Self::Preset(p)
+    }
+}
+impl From<ProseKnobs> for ProseRhythm {
+    fn from(k: ProseKnobs) -> Self {
+        Self::Knobs(k)
+    }
+}
 words!(Load { Calm, Busy, Held });
 words!(Sky {
     Clear,

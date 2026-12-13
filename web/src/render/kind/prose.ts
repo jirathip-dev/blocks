@@ -1,9 +1,15 @@
-import { type Append, codeFold } from "../../core/kind/prose.ts";
-import type { CellAlign, Part, Span, Text as TextBlock } from "../../gen/types.ts";
+import { type Append, codeFold, proseRhythm } from "../../core/kind/prose.ts";
+import type { CellAlign, Part, ProseRhythm, Span, Text as TextBlock } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { copyWord, wireCopy } from "../text.ts";
+
+export function applyRhythm(e: HTMLElement, rhythm: ProseRhythm | null | undefined): void {
+  const { preset, vars } = proseRhythm(rhythm);
+  if (preset) e.dataset["rhythm"] = preset;
+  if (vars) for (const [k, v] of Object.entries(vars)) e.style.setProperty(k, v);
+}
 
 const MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"], ["s", "strike"]] as const;
 const HEADS = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
@@ -91,6 +97,7 @@ export function prose(b: TextBlock, c: Ctx): HTMLElement {
   const e = h("div", "prose", ...(b.parts ?? []).map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c, c.locale?.lang === "th", streaming)));
   if (c.locale?.lang === "th") thai.add(e);
   if (streaming) e.setAttribute("aria-busy", "true");
+  applyRhythm(e, b.rhythm);
   return e;
 }
 

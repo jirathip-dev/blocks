@@ -13,14 +13,18 @@ extension Modal {
 }
 
 internal struct ModalBlock: View {
+    @Environment(\.proseContext) private var proseContext
     internal let block: Modal
 
     internal var body: some View {
-        if block.effectiveVariant == .side || block.effectiveVariant == .full || block.isWideDialog {
-            DrawerBlock(block: block)
-        } else {
-            SheetBlock(block: block)
+        Group {
+            if block.effectiveVariant == .side || block.effectiveVariant == .full || block.isWideDialog {
+                DrawerBlock(block: block)
+            } else {
+                SheetBlock(block: block)
+            }
         }
+        .environment(\.proseContext, proseContext == .compact ? .compact : .body)
     }
 }
 

@@ -1,7 +1,5 @@
 center #492
 font #492
-size #492
-style #492
 top #492
 until #492
 weight #492

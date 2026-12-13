@@ -1295,6 +1295,14 @@ export type Popover = {
     items: Label[];
     title?: string | null;
 };
+export type ProseKnobs = {
+    flow?: number | null;
+    leading?: number | null;
+    preset?: ProsePreset | null;
+    size?: number | null;
+};
+export type ProsePreset = "compact" | "body" | "doc";
+export type ProseRhythm = ProsePreset | ProseKnobs;
 export type Queued = {
     q: number;
     text: string;
@@ -1914,6 +1922,7 @@ export type Text = {
     id?: string | null;
     markdown?: string | null;
     parts?: Part[] | null;
+    rhythm?: ProseRhythm | null;
     show?: Expr | null;
     size?: number | null;
     streaming?: boolean | null;

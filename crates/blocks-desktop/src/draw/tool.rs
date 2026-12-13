@@ -14,6 +14,7 @@ const LINES: f32 = 12.0;
 const NAME_SHARE: f32 = 0.4;
 
 fn draw(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    cx.prose = blocks::theme::ProseRole::Compact;
     super::settle::or(ui, cx, b.settled.as_ref(), b.id.as_deref(), |ui, cx| full(b, ui, cx));
 }
 

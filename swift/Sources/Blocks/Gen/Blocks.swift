@@ -3491,6 +3491,45 @@ public struct Popover: Codable, Equatable, Sendable {
     }
 }
 
+public struct ProseKnobs: Codable, Equatable, Sendable {
+    public var flow: Double?
+    public var leading: Double?
+    public var preset: ProsePreset?
+    public var size: Double?
+
+    public init(flow: Double? = nil, leading: Double? = nil, preset: ProsePreset? = nil, size: Double? = nil) {
+        self.flow = flow
+        self.leading = leading
+        self.preset = preset
+        self.size = size
+    }
+}
+
+public struct ProsePreset: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let compact = Self(rawValue: "compact")
+    public static let body = Self(rawValue: "body")
+    public static let doc = Self(rawValue: "doc")
+    public static let all: [Self] = [.compact, .body, .doc]
+}
+
+public enum ProseRhythm: Codable, Equatable, Sendable {
+    case prosePreset(ProsePreset)
+    case proseKnobs(ProseKnobs)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? ProsePreset(from: decoder) { self = .prosePreset(v) } else if let v = try? ProseKnobs(from: decoder) { self = .proseKnobs(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no ProseRhythm")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .prosePreset(let v): try v.encode(to: encoder)
+        case .proseKnobs(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
 public struct Queued: Codable, Equatable, Sendable {
     public var q: UInt64
     public var text: String
@@ -5066,6 +5105,7 @@ public struct Text: Codable, Equatable, Sendable {
     public var id: String?
     public var markdown: String?
     public var parts: [Part]?
+    public var rhythm: ProseRhythm?
     public var show: Expr?
     public var size: Double?
     public var streaming: Bool?
@@ -5076,12 +5116,13 @@ public struct Text: Codable, Equatable, Sendable {
     public var until: String?
     public var weight: String?
 
-    public init(center: Bool? = nil, font: String? = nil, id: String? = nil, markdown: String? = nil, parts: [Part]? = nil, show: Expr? = nil, size: Double? = nil, streaming: Bool? = nil, style: TextStyle? = nil, text: String? = nil, tone: Tone? = nil, top: Double? = nil, until: String? = nil, weight: String? = nil) {
+    public init(center: Bool? = nil, font: String? = nil, id: String? = nil, markdown: String? = nil, parts: [Part]? = nil, rhythm: ProseRhythm? = nil, show: Expr? = nil, size: Double? = nil, streaming: Bool? = nil, style: TextStyle? = nil, text: String? = nil, tone: Tone? = nil, top: Double? = nil, until: String? = nil, weight: String? = nil) {
         self.center = center
         self.font = font
         self.id = id
         self.markdown = markdown
         self.parts = parts
+        self.rhythm = rhythm
         self.show = show
         self.size = size
         self.streaming = streaming

@@ -60,6 +60,7 @@ pub(super) fn opened(at: &str, ui: &Ui, cx: &Cx<'_>) -> Lit {
 }
 
 fn draw(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
+    cx.prose = blocks::theme::ProseRole::Compact;
     let lit = cx.lit.as_ref().filter(|l| b.id.as_deref() == Some(l.at.as_str())).map(|l| (l.k, l.first));
     let Some((k, first)) = lit else {
         return came(b, ui, cx);

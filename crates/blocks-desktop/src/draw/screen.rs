@@ -1,3 +1,4 @@
+use blocks::theme::ProseRole;
 use blocks::{Act, Block, Built, Screen, ScreenCall, ScreenFooter, ScreenPill, ScreenWidth, SectionEdge, SectionSide, Tone};
 use egui::{Align, Button, Color32, Frame, Layout, RichText, Role, Stroke, Ui, WidgetInfo};
 
@@ -16,6 +17,7 @@ const WIDE: f32 = 760.0;
 const FOOT_WIDE: f32 = 480.0;
 
 fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
+    cx.prose = ProseRole::Doc;
     cx.lit = b.at.as_deref().map(|at| super::message::opened(at, ui, cx));
     let all = b.blocks.as_deref().unwrap_or_default();
     if let Some(s) = &b.search {
@@ -231,12 +233,27 @@ fn columns(b: &Screen, all: &[Block], foot: Option<&ScreenFooter>, ui: &mut Ui, 
         return;
     }
     cx.blocks(ui, &rails);
-    sides(start, main, end, foot, ui, cx);
+    sides(&start, &main, &end, b.pill.is_some(), foot, ui, cx);
     cx.blocks(ui, &hid);
 }
 
-fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, foot: Option<&ScreenFooter>, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn sides(
+    start: &[Block],
+    main: &[Block],
+    end: &[Block],
+    inspector: bool,
+    foot: Option<&ScreenFooter>,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) {
     let avail = ui.available_width();
+    let draw_col = |col: &[Block], role: ProseRole, ui: &mut Ui, cx: &mut Cx<'_>| {
+        let was = cx.prose;
+        cx.prose = role;
+        cx.blocks(ui, col);
+        cx.prose = was;
+    };
+    let end_role = if inspector { ProseRole::Compact } else { ProseRole::Body };
     if avail >= WIDE {
         let gap = ui.spacing().item_spacing.x * 2.0;
         let two = !start.is_empty() && !end.is_empty();
@@ -244,14 +261,18 @@ fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, foot: Option<&Scr
         let main_w = ((avail - gaps) * if two { 0.5 } else { 0.68 }).max(240.0).floor();
         let side_w = ((avail - gaps - main_w) / if two { 2.0 } else { 1.0 }).max(180.0).floor();
         ui.horizontal_top(|ui| {
-            let cols = [(&start, side_w, false), (&main, main_w, true), (&end, side_w, false)];
-            for (i, (col, w, is_main)) in cols.into_iter().filter(|(c, _, _)| !c.is_empty()).enumerate() {
+            let cols = [
+                (start, side_w, false, ProseRole::Body),
+                (main, main_w, true, cx.prose),
+                (end, side_w, false, end_role),
+            ];
+            for (i, (col, w, is_main, role)) in cols.into_iter().filter(|(c, _, _, _)| !c.is_empty()).enumerate() {
                 if i > 0 {
                     ui.add_space(gap);
                 }
                 ui.vertical(|ui| {
                     ui.set_width(w);
-                    cx.blocks(ui, col);
+                    draw_col(col, role, ui, cx);
                     if is_main {
                         if let Some(f) = foot {
                             footer(f, ui, cx);
@@ -262,8 +283,9 @@ fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, foot: Option<&Scr
         });
         return;
     }
-    let read: Vec<Block> = [start, main, end].concat();
-    cx.blocks(ui, &read);
+    draw_col(start, ProseRole::Body, ui, cx);
+    cx.blocks(ui, main);
+    draw_col(end, end_role, ui, cx);
     if let Some(f) = foot {
         footer(f, ui, cx);
     }

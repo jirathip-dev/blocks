@@ -7739,6 +7739,64 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "ProseKnobs": {
+    "properties": {
+      "flow": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "leading": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "preset": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ProsePreset"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "size": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ProsePreset": {
+    "anyOf": [
+      {
+        "enum": [
+          "compact",
+          "body",
+          "doc"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ProseRhythm": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/ProsePreset"
+      },
+      {
+        "$ref": "#/$defs/ProseKnobs"
+      }
+    ]
+  },
   "Queued": {
     "properties": {
       "q": {
@@ -11036,6 +11094,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "rhythm": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ProseRhythm"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {

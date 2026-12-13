@@ -1,6 +1,29 @@
-import type { Op, Part, Span } from "../../gen/types.ts";
+import { proseBounds } from "../../gen/schemes.ts";
+import type { Op, Part, ProsePreset, ProseRhythm, Span } from "../../gen/types.ts";
 
 export type Append = Extract<Op, { op: "append" }>;
+
+export type RhythmStyle = { preset?: ProsePreset; vars?: Record<string, string> };
+
+const clamp = (v: number | null | undefined, [lo, hi]: readonly [number, number]): string | undefined =>
+  typeof v === "number" && Number.isFinite(v) ? String(Math.min(Math.max(v, lo), hi)) : undefined;
+
+/// Resolves an optional `Text.rhythm` into a `data-rhythm` preset and clamped `--pr-*` CSS variables.
+export function proseRhythm(rhythm: ProseRhythm | null | undefined): RhythmStyle {
+  if (rhythm == null) return {};
+  if (typeof rhythm === "string") return { preset: rhythm };
+  const vars: Record<string, string> = {};
+  const s = clamp(rhythm.size, proseBounds.size);
+  const l = clamp(rhythm.leading, proseBounds.leading);
+  const f = clamp(rhythm.flow, proseBounds.flow);
+  if (s !== undefined) vars["--pr-size"] = s;
+  if (l !== undefined) vars["--pr-leading"] = l;
+  if (f !== undefined) vars["--pr-flow"] = f;
+  const out: RhythmStyle = {};
+  if (rhythm.preset != null) out.preset = rhythm.preset;
+  if (Object.keys(vars).length) out.vars = vars;
+  return out;
+}
 
 const AUTO_FOLD_OVER = 30;
 const AUTO_FOLD_SHOW = 20;

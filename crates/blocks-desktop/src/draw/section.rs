@@ -18,6 +18,9 @@ const LEAST: f32 = 240.0;
 const GRIP: f32 = 8.0;
 
 fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if cx.prose != blocks::theme::ProseRole::Compact {
+        cx.prose = blocks::theme::ProseRole::Body;
+    }
     let look = cx.look;
     let open = b.fold.as_ref().map(|f| f.open);
     if let (Some(edge), Some(_)) = (cx.column, &b.column) {
@@ -26,18 +29,7 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     if std::mem::take(&mut cx.lane) {
         return super::board::lane(b, ui, cx);
     }
-    if let Some(bar) = b.bar.as_deref().filter(|a| !a.is_empty()) {
-        ui.horizontal(|ui| {
-            let gaps = ui.spacing().item_spacing.x * f32::from(u16::try_from(bar.len()).unwrap_or(u16::MAX));
-            let each = (ui.available_width() - gaps).max(0.0) / f32::from(u16::try_from(bar.len()).unwrap_or(1));
-            for a in bar {
-                ui.scope(|ui| {
-                    ui.set_max_width(each);
-                    act::short(ui, cx, a);
-                });
-            }
-        });
-    }
+    draw_bar(b, ui, cx);
     if let Some(h) = &b.header {
         let plain = look.label(LabelRole::Section, h);
         let key = h.split(' ').next().unwrap_or_default();
@@ -68,16 +60,37 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     if let Some(f) = &b.footer {
         bidi::para(ui, RichText::new(f).small().color(look.mute(ui)));
     }
-    if let Some(f) = &b.foot {
-        ui.horizontal(|ui| {
-            let room = (ui.available_width() - ui.spacing().interact_size.y * 2.0).max(0.0);
+    draw_foot(b, ui, cx);
+}
+
+fn draw_bar(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let Some(bar) = b.bar.as_deref().filter(|a| !a.is_empty()) else {
+        return;
+    };
+    ui.horizontal(|ui| {
+        let gaps = ui.spacing().item_spacing.x * f32::from(u16::try_from(bar.len()).unwrap_or(u16::MAX));
+        let each = (ui.available_width() - gaps).max(0.0) / f32::from(u16::try_from(bar.len()).unwrap_or(1));
+        for a in bar {
             ui.scope(|ui| {
-                ui.set_max_width(room);
-                act::short(ui, cx, &f.profile);
+                ui.set_max_width(each);
+                act::short(ui, cx, a);
             });
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| act::short(ui, cx, &f.quick));
+        }
+    });
+}
+
+fn draw_foot(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let Some(f) = &b.foot else {
+        return;
+    };
+    ui.horizontal(|ui| {
+        let room = (ui.available_width() - ui.spacing().interact_size.y * 2.0).max(0.0);
+        ui.scope(|ui| {
+            ui.set_max_width(room);
+            act::short(ui, cx, &f.profile);
         });
-    }
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| act::short(ui, cx, &f.quick));
+    });
 }
 
 fn fold(ui: &mut Ui, cx: &mut Cx<'_>, text: RichText, open: bool) {

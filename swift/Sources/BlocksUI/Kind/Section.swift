@@ -5,14 +5,18 @@ internal struct SectionBlock: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
     @Environment(\.columnEdge) private var edge
+    @Environment(\.proseContext) private var proseContext
     internal let block: Blocks.Section
 
     internal var body: some View {
-        if let edge, block.column != nil {
-            ColumnBlock(block: block, edge: edge)
-        } else {
-            plain
+        Group {
+            if let edge, block.column != nil {
+                ColumnBlock(block: block, edge: edge)
+            } else {
+                plain
+            }
         }
+        .environment(\.proseContext, proseContext == .compact ? .compact : .body)
     }
 
     private var plain: some View {

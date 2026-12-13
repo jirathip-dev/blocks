@@ -19,6 +19,15 @@ extension Look {
         max(tiles?.radius ?? value * style.radius, least)
     }
 
+    internal func proseMetrics(context: ProsePreset, rhythm: ProseRhythm?, compact: Bool = false) -> ProseMetrics {
+        let base: Double = readable ? Double(compact ? Scale.glyph : Token.fs) : Double(Token.fsFit)
+        let sp = style.space ?? 1
+        return ProseMetrics.resolve(
+            base: base, context: context, rhythm: rhythm, theme: style.prose,
+            s1: Double(Scale.pad) * sp, s2: Double(Token.s2) * sp
+        )
+    }
+
     internal func fontSize(_ size: CGFloat) -> CGFloat {
         readable ? size : max(Token.metaFit, size - (Token.fs - Token.fsFit))
     }
@@ -72,7 +81,6 @@ internal enum Scale {
     static let held = 0.6
     static let settled = 1.0
     static let copied = 1.5
-    static let caret = "▍"
 }
 
 extension View {

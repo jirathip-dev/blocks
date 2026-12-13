@@ -1,5 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 
+use blocks::theme::ProseRole;
 use blocks::tree::{Drawn as Way, Node};
 use blocks::{Block, Fields};
 use egui::accesskit::Role;
@@ -171,6 +172,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) slot: f32,
     pub(crate) tile: bool,
     pub(crate) lit: Option<Lit>,
+    pub(crate) prose: ProseRole,
     local: &'a Local,
     plan: &'a [Node],
     next: usize,
@@ -223,6 +225,7 @@ impl<'a> Cx<'a> {
             slot: 0.0,
             tile: false,
             lit: None,
+            prose: ProseRole::Body,
             local: g.local,
             plan,
             next: 0,
@@ -320,6 +323,7 @@ impl<'a> Cx<'a> {
             let plan = blocks::tree::expect(&built, &draw::kinds(), &BTreeMap::new());
             let mut inner = Cx::new(self.ground(), self.rec, std::slice::from_ref(&plan));
             inner.on = self.on;
+            inner.prose = self.prose;
             inner.block(ui, b);
         }
     }
@@ -383,6 +387,7 @@ impl<'a> Cx<'a> {
         inner.me = plan.id.as_deref();
         inner.on = on;
         inner.up = self.on;
+        inner.prose = self.prose;
         inner.column = self.column.take();
         inner.lane = std::mem::take(&mut self.lane);
         if matches!(b, Block::Row(_)) {

@@ -51,6 +51,7 @@ internal struct ScreenBlock: View {
         .modifier(MessagesArrive(screen: block))
         .environment(\.screenID, block.id)
         .environment(\.thai, block.locale?.lang == .th)
+        .environment(\.proseContext, .doc)
         .modifier(OpensAt(at: block.at))
     }
 
@@ -252,24 +253,32 @@ internal struct ScreenBlock: View {
             let ends = side.filter { Self.aside($0) == false }
             let sheet = block.pill != nil && size == .compact
             let end = block.pill == nil || (open.wrappedValue && !sheet) ? ends : []
+            let endContext: ProsePreset = block.pill != nil ? .compact : .body
             BlockStack(blocks: rest.filter(Self.rail), spacing: gap)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: gap) {
                     if !start.isEmpty {
                         BlockStack(blocks: start, spacing: gap).environment(\.pillRows, true)
+                            .environment(\.proseContext, .body)
                             .frame(width: Token.s4 * 20, alignment: .leading)
                     }
                     main.frame(minWidth: Token.s4 * 23, idealWidth: Token.s4 * 23, maxWidth: .infinity, alignment: .leading)
-                    if !end.isEmpty { BlockStack(blocks: end, spacing: gap).frame(width: Token.s4 * 20, alignment: .leading) }
+                    if !end.isEmpty {
+                        BlockStack(blocks: end, spacing: gap).environment(\.proseContext, endContext)
+                            .frame(width: Token.s4 * 20, alignment: .leading)
+                    }
                 }
                 VStack(alignment: .leading, spacing: gap) {
-                    if !start.isEmpty { BlockStack(blocks: start, spacing: gap).environment(\.pillRows, true) }
+                    if !start.isEmpty {
+                        BlockStack(blocks: start, spacing: gap).environment(\.pillRows, true)
+                            .environment(\.proseContext, .body)
+                    }
                     main
-                    if !end.isEmpty { BlockStack(blocks: end, spacing: gap) }
+                    if !end.isEmpty { BlockStack(blocks: end, spacing: gap).environment(\.proseContext, endContext) }
                 }
             }
             .sheet(isPresented: Binding { sheet && open.wrappedValue } set: { open.wrappedValue = $0 }) {
-                BlockStack(blocks: ends, spacing: gap).padding(Token.s4)
+                BlockStack(blocks: ends, spacing: gap).environment(\.proseContext, endContext).padding(Token.s4)
             }
             if end.isEmpty {
                 ForEach(Array(ends.enumerated()), id: \.offset) { _, b in Color.clear.frame(width: 0, height: 0).modifier(Reported(block: b, hidden: true)) }

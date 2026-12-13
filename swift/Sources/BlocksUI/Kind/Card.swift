@@ -8,6 +8,7 @@ internal struct CardBlock: View {
     @Environment(\.act) private var act
     @Environment(\.appBlocks) private var appBlocks
     @Environment(\.pending) private var pending
+    @Environment(\.proseContext) private var proseContext
     @State private var open = false
     internal let block: Card
 
@@ -98,7 +99,7 @@ internal struct CardBlock: View {
         }
         let headed = block.title != nil || block.badge != nil || block.dot != nil || !avatars.isEmpty || headButtons || !(block.badges ?? []).isEmpty || block.subtitle != nil
         if block.divider == true, headed, !(block.blocks ?? []).isEmpty { Rectangle().fill(look.palette.line).frame(height: 1) }
-        BlockStack(blocks: block.blocks ?? []).environment(\.card, CardContext(poster: context.poster, tint: tint)).environment(\.onSurface, true)
+        BlockStack(blocks: block.blocks ?? []).environment(\.card, CardContext(poster: context.poster, tint: tint)).environment(\.onSurface, true).environment(\.proseContext, proseContext == .compact ? .compact : .body)
         if !headButtons, !buttons.isEmpty { HStack(spacing: 8) { ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) } } }
     }
 

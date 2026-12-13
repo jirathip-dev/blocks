@@ -88,6 +88,22 @@ type Label = {
     suffix?: string;
     case?: keyof typeof cases;
 };
+export type ProseTriple = {
+    size: number;
+    leading: number;
+    flow: number;
+};
+export type ProseTheme = {
+    compact?: ProseTriple;
+    body?: ProseTriple;
+    doc?: ProseTriple;
+};
+export declare const proseBounds: {
+    readonly size: readonly [0.75, 2];
+    readonly leading: readonly [1.15, 2.2];
+    readonly flow: readonly [0.25, 2];
+};
+export declare const proseDefaults: Record<"compact" | "body" | "doc", ProseTriple>;
 export type Axes = {
     [K in keyof typeof rules]?: keyof (typeof rules)[K];
 };
@@ -97,6 +113,7 @@ export type Scale = Axes & {
     radius?: number;
     easing?: keyof typeof curves;
     labels?: Record<string, Label>;
+    prose?: ProseTheme;
 };
 export declare const termColours: readonly string[];
 export declare const seriesNames: readonly string[];

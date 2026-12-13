@@ -1274,7 +1274,7 @@ function useCx(p, screen2) {
 }
 
 // react/src/block.ts
-import { Component, createElement as createElement38, memo, useContext as useContext42 } from "react";
+import { Component, createElement as createElement38, memo as memo2, useContext as useContext42 } from "react";
 import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
@@ -6680,8 +6680,13 @@ function pages({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/prose.ts
-import { createElement as createElement29, useContext as useContext25 } from "react";
-import { codeFold, linkable as linkable10 } from "./core.js";
+import { createElement as createElement29, memo, useContext as useContext25 } from "react";
+import { codeFold, linkable as linkable10, proseRhythm } from "./core.js";
+function rhythmAttrs(rhythm) {
+  const { preset, vars: vars2 } = proseRhythm(rhythm);
+  if (!preset && !vars2) return null;
+  return { ...preset ? { "data-rhythm": preset } : null, ...vars2 ? { style: vars2 } : null };
+}
 var MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"], ["s", "strike"]];
 var leaf = (s) => s.image != null && linkable10(s.image) ? h("img", "pimg", { src: s.image, alt: s.text, loading: "lazy" }) : s.text;
 var spans = (ss) => ss.map((s) => {
@@ -6729,10 +6734,14 @@ function part2(p, th3, streaming) {
       return h("hr", "", null);
   }
 }
+var PartView = memo(function PartView2({ p, th: th3, streaming }) {
+  return part2(p, th3, streaming);
+});
 function prose({ b, hooks: hooks4 }) {
   const th3 = useContext25(Cx).locale.lang === "th";
   const streaming = !!b.streaming;
-  return h("div", "prose", { ...hooks4, ...streaming ? { "aria-busy": "true" } : null }, ...(b.parts ?? []).map((p) => part2(p, th3, streaming)));
+  const attrs = { ...hooks4, ...rhythmAttrs(b.rhythm), ...streaming ? { "aria-busy": "true" } : null };
+  return h("div", "prose", attrs, ...(b.parts ?? []).map((p, i) => createElement29(PartView, { key: i, p, th: th3, streaming })));
 }
 
 // react/src/kinds/row.ts
@@ -8341,7 +8350,7 @@ function text4({ b, hooks: hooks4 }) {
   const cx = useContext37(Cx);
   if (b.parts) return createElement33(prose, { b, hooks: hooks4 });
   const tv = toneVar18(b.tone);
-  return h("div", `txt ${b.tone ?? ""}`.trimEnd(), styled({ ...hooks4, "data-md": b.markdown ?? "" }, tv ? { "--txt-c": tv } : void 0), ...md(b.markdown, cx.screen.startsWith("thread-"), cx.locale.lang === "th"));
+  return h("div", `txt ${b.tone ?? ""}`.trimEnd(), styled({ ...hooks4, ...rhythmAttrs(b.rhythm), "data-md": b.markdown ?? "" }, tv ? { "--txt-c": tv } : void 0), ...md(b.markdown, cx.screen.startsWith("thread-"), cx.locale.lang === "th"));
 }
 
 // react/src/kinds/timeline.ts
@@ -8910,7 +8919,7 @@ function Draw({ b, cont, ahead }) {
   const act3 = (a) => cx.act({ ...a, block: typeof b["id"] === "string" ? b["id"] : null });
   return K ? h("div", "", hooksOf(b, cx, false), createElement38(K, { block: { ...b, type: String(b["type"]) }, act: act3 })) : createElement38(Fallen, { b });
 }
-var Block = memo(function Block2({ b, cont = false, ahead = false }) {
+var Block = memo2(function Block2({ b, cont = false, ahead = false }) {
   const cx = useContext42(Cx);
   return createElement38(Boundary, { b, report: cx.report, fallback: createElement38(Fallen, { b }) }, createElement38(Draw, { b, cont, ahead }));
 });

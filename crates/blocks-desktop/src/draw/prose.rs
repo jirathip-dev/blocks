@@ -1,7 +1,9 @@
 use std::time::Duration;
 
+use blocks::theme::{ProseMetrics, ProsePartKind, PROSE_CARET_GAP, PROSE_CARET_HEIGHT, PROSE_CARET_WIDTH};
 use blocks::{CellAlign, Part, Span, Text};
-use egui::{vec2, Align, Button, Checkbox, Color32, Frame, Grid, Id, Layout, RichText, ScrollArea, Sense, Stroke, TextStyle, Ui, WidgetInfo};
+use egui::emath::Numeric;
+use egui::{vec2, Align, Button, Checkbox, Color32, Frame, Grid, Id, Layout, Margin, RichText, ScrollArea, Sense, Stroke, Ui, WidgetInfo};
 
 use crate::cx::{Cx, Draw};
 use crate::look::{Look, MARK, TAP};
@@ -10,32 +12,107 @@ use crate::{act, bidi};
 
 pub(super) const DRAW: Option<Draw<Text>> = super::text::DRAW;
 
-pub(super) fn parts(all: &[Part], id: Option<&str>, body: &TextStyle, streaming: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let look = cx.look;
-    let last = all.len().checked_sub(1);
-    for (i, p) in all.iter().enumerate() {
-        let key = id.map_or_else(|| ui.scope_id().with(("fold", i)), |id| Id::unique(("fold", id, i)));
-        part(p, (i, key), body, ui, cx, (streaming, streaming && Some(i) == last));
-    }
-    match all.last() {
-        None | Some(Part::Rule) if streaming => caret(ui, look),
-        None => {
-            ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
-        }
-        _ => {}
+const COPIED: f64 = 1.5;
+const FOOT_SIZE: f32 = 11.0;
+
+#[derive(Clone, Copy)]
+struct FontSpec {
+    size: f32,
+    line_height: f32,
+    bold: bool,
+}
+
+fn part_kind(p: &Part) -> ProsePartKind {
+    match p {
+        Part::Heading { level, .. } => ProsePartKind::Heading(*level),
+        Part::Para { .. } => ProsePartKind::Para,
+        Part::Quote { .. } => ProsePartKind::Quote,
+        Part::List { depth, .. } if depth.unwrap_or(0) > 0 => ProsePartKind::NestedList,
+        Part::List { .. } => ProsePartKind::List,
+        Part::Code { .. } => ProsePartKind::Code,
+        Part::Table { .. } => ProsePartKind::Table,
+        Part::Rule => ProsePartKind::Rule,
     }
 }
 
-fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_>, (streaming, end): (bool, bool)) {
+fn pad_i8(v: f64) -> i8 {
+    format!("{:.0}", v.round().clamp(0.0, 127.0)).parse().unwrap_or(8)
+}
+
+pub(super) fn parts(
+    all: &[Part],
+    id: Option<&str>,
+    metrics: &ProseMetrics,
+    foot: bool,
+    streaming: bool,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) {
     let look = cx.look;
+    let body = if foot {
+        FontSpec {
+            size: FOOT_SIZE,
+            line_height: FOOT_SIZE * f32::from_f64(metrics.leading),
+            bold: false,
+        }
+    } else {
+        FontSpec {
+            size: f32::from_f64(metrics.body_size),
+            line_height: f32::from_f64(metrics.line_height),
+            bold: false,
+        }
+    };
+    ui.scope(|ui| {
+        if let Some(m) = metrics.measure {
+            ui.set_max_width(f32::from_f64(m).min(ui.available_width()));
+        }
+        ui.spacing_mut().item_spacing.y = 0.0;
+        let last = all.len().checked_sub(1);
+        let mut prev: Option<ProsePartKind> = None;
+        for (i, p) in all.iter().enumerate() {
+            let kind = part_kind(p);
+            let gap = metrics.gap_before(prev, kind);
+            if gap > 0.0 {
+                ui.add_space(f32::from_f64(gap));
+            }
+            let key = id.map_or_else(|| ui.scope_id().with(("fold", i)), |id| Id::unique(("fold", id, i)));
+            part(p, (i, key), metrics, body, ui, cx, (streaming, streaming && Some(i) == last));
+            prev = Some(kind);
+        }
+        match all.last() {
+            None if streaming => caret_slot(ui, look, body.size, body.line_height),
+            Some(Part::Rule) if streaming => {
+                let gap = metrics.gap_before(Some(ProsePartKind::Rule), ProsePartKind::Para);
+                if gap > 0.0 {
+                    ui.add_space(f32::from_f64(gap));
+                }
+                caret_slot(ui, look, body.size, body.line_height);
+            }
+            None => {
+                ui.allocate_space(vec2(ui.available_width(), body.line_height));
+            }
+            _ => {}
+        }
+    });
+}
+
+fn part(
+    p: &Part,
+    at: (usize, Id),
+    metrics: &ProseMetrics,
+    body: FontSpec,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    (streaming, end): (bool, bool),
+) {
     match p {
         Part::Heading { level, spans: s } => {
-            let style = if *level <= 2 {
-                TextStyle::Heading
-            } else {
-                body.clone()
+            let spec = FontSpec {
+                size: f32::from_f64(metrics.heading_size(*level)),
+                line_height: f32::from_f64(metrics.heading_line_height(*level)),
+                bold: true,
             };
-            spans(ui, cx, s, &style, end);
+            spans(ui, cx, s, spec, end);
         }
         Part::Para { spans: s } => spans(ui, cx, s, body, end),
         Part::List {
@@ -43,26 +120,18 @@ fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_
             items,
             depth,
             start,
-        } => list(ui, cx, (*ordered, *depth, *start), items, body, end),
-        Part::Table { align, head, rows } => table(ui, cx, at.0, (align, head, rows), body, end),
-        Part::Quote { spans: s } => {
-            let r = ui.horizontal_top(|ui| {
-                ui.add_space(ui.spacing().indent);
-                spans(ui, cx, s, body, end);
-            });
-            let rect = r.response.rect;
-            let x = rect.left() + MARK / 2.0;
-            ui.painter().vline(x, rect.y_range(), Stroke::new(MARK, look.line(ui)));
-        }
+        } => list(ui, cx, (*ordered, *depth, *start), items, metrics, body, end),
+        Part::Table { align, head, rows } => table(ui, cx, at.0, (align, head, rows), metrics, end),
+        Part::Quote { spans: s } => quote(ui, cx, s, metrics, body, end),
         Part::Code { lang, text, fold } => {
             let lines = text.split('\n').count();
             let shut = Part::code_fold(*fold, lines, streaming)
                 .filter(|_| !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
             let Some(n) = shut else {
-                return code((lang.as_deref(), text, text), at, ui, cx, end);
+                return code((lang.as_deref(), text, text), at, metrics, ui, cx, end);
             };
             let head: Vec<&str> = text.split('\n').take(n).collect();
-            code((lang.as_deref(), &head.join("\n"), text), at, ui, cx, false);
+            code((lang.as_deref(), &head.join("\n"), text), at, metrics, ui, cx, false);
             let more = Button::new(bidi::text(ui, format!("Show all {lines} lines")));
             if act::press(ui, cx, None, more) {
                 ui.data_mut(|d| d.insert_temp(at.1, true));
@@ -75,11 +144,49 @@ fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_
     }
 }
 
-fn list(ui: &mut Ui, cx: &mut Cx<'_>, (ordered, depth, start): (bool, Option<u8>, Option<u32>), items: &[Vec<Span>], body: &TextStyle, end: bool) {
+fn quote(ui: &mut Ui, cx: &Cx<'_>, s: &[Span], metrics: &ProseMetrics, body: FontSpec, end: bool) {
+    let look = cx.look;
+    let pad_x = f32::from_f64(metrics.quote_pad_start);
+    let pad_y = f32::from_f64(metrics.quote_pad_block);
+    let r = ui.horizontal_top(|ui| {
+        ui.spacing_mut().item_spacing.x = 0.0;
+        ui.add_space(pad_x);
+        ui.vertical(|ui| {
+            ui.spacing_mut().item_spacing.y = 0.0;
+            ui.visuals_mut().override_text_color = Some(look.mute(ui));
+            if pad_y > 0.0 {
+                ui.add_space(pad_y);
+            }
+            spans(ui, cx, s, body, end);
+            if pad_y > 0.0 {
+                ui.add_space(pad_y);
+            }
+        });
+    });
+    let rect = r.response.rect;
+    ui.painter()
+        .vline(rect.left() + MARK / 2.0, rect.y_range(), Stroke::new(MARK, look.edge(ui)));
+}
+
+fn list(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    (ordered, depth, start): (bool, Option<u8>, Option<u32>),
+    items: &[Vec<Span>],
+    metrics: &ProseMetrics,
+    body: FontSpec,
+    end: bool,
+) {
     let look = cx.look;
     let last = items.len().checked_sub(1);
     let first = start.map_or(1, u64::from);
+    let step = f32::from_f64(metrics.indent);
+    let indent = step * f32::from(depth.unwrap_or_default());
+    let gap = f32::from_f64(metrics.list_item_gap);
     for ((i, item), n) in items.iter().enumerate().zip(first..) {
+        if i > 0 && gap > 0.0 {
+            ui.add_space(gap);
+        }
         let task = item.first().is_some_and(|s| s.check.is_some());
         let mark = match (task, ordered) {
             (true, _) => String::new(),
@@ -87,9 +194,22 @@ fn list(ui: &mut Ui, cx: &mut Cx<'_>, (ordered, depth, start): (bool, Option<u8>
             _ => "•".into(),
         };
         ui.horizontal_top(|ui| {
-            ui.add_space(ui.spacing().indent * f32::from(depth.unwrap_or_default()));
-            if !mark.is_empty() {
-                bidi::label(ui, RichText::new(mark).color(look.mute(ui)));
+            if indent > 0.0 {
+                ui.add_space(indent);
+            }
+            if mark.is_empty() {
+                ui.add_space(step);
+            } else {
+                ui.vertical(|ui| {
+                    ui.set_min_width(step);
+                    bidi::label(
+                        ui,
+                        RichText::new(mark)
+                            .size(body.size)
+                            .line_height(Some(body.line_height))
+                            .color(look.mute(ui)),
+                    );
+                });
             }
             spans(ui, cx, item, body, end && Some(i) == last);
         });
@@ -102,33 +222,47 @@ fn ink(ui: &Ui, look: &Look) -> Color32 {
 
 type Rows<'a> = (&'a [CellAlign], &'a [Vec<Span>], &'a [Vec<Vec<Span>>]);
 
-fn table(ui: &mut Ui, cx: &Cx<'_>, at: usize, (align, head, rows): Rows<'_>, body: &TextStyle, end: bool) {
+fn table(ui: &mut Ui, cx: &Cx<'_>, at: usize, (align, head, rows): Rows<'_>, metrics: &ProseMetrics, end: bool) {
     let look = cx.look;
-    let frame = Frame::group(ui.style()).stroke((1.0, look.line(ui)));
+    let cell_size = f32::from_f64(metrics.table_size);
+    let spec = FontSpec {
+        size: cell_size,
+        line_height: cell_size * f32::from_f64(metrics.leading),
+        bold: false,
+    };
+    let frame = Frame::group(ui.style())
+        .stroke((1.0, look.line(ui)))
+        .inner_margin(Margin::symmetric(pad_i8(metrics.table_pad_inline), pad_i8(metrics.table_pad_block)));
     frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
         ScrollArea::horizontal().id_salt(("table", at)).show(ui, |ui| {
-            Grid::new(("cells", at)).striped(true).show(ui, |ui| {
-                let strong: Vec<Vec<Span>> = head
-                    .iter()
-                    .map(|c| c.iter().map(|s| Span { bold: Some(true), ..s.clone() }).collect())
-                    .collect();
-                let all = std::iter::once(strong.as_slice()).chain(rows.iter().map(Vec::as_slice));
-                let n = rows.len();
-                for (r, cells) in all.enumerate() {
-                    let last = cells.len().checked_sub(1);
-                    for (i, c) in cells.iter().enumerate() {
-                        let lean = match align.get(i) {
-                            Some(CellAlign::Center) => Align::Center,
-                            Some(CellAlign::End) => Align::Max,
-                            _ => Align::Min,
-                        };
-                        let tail = end && r == n && Some(i) == last;
-                        ui.with_layout(Layout::top_down(lean), |ui| spans(ui, cx, c, body, tail));
+            Grid::new(("cells", at))
+                .striped(true)
+                .spacing(vec2(
+                    f32::from_f64(metrics.table_pad_inline),
+                    f32::from_f64(metrics.table_pad_block),
+                ))
+                .show(ui, |ui| {
+                    let strong: Vec<Vec<Span>> = head
+                        .iter()
+                        .map(|c| c.iter().map(|s| Span { bold: Some(true), ..s.clone() }).collect())
+                        .collect();
+                    let all = std::iter::once(strong.as_slice()).chain(rows.iter().map(Vec::as_slice));
+                    let n = rows.len();
+                    for (r, cells) in all.enumerate() {
+                        let last = cells.len().checked_sub(1);
+                        for (i, c) in cells.iter().enumerate() {
+                            let lean = match align.get(i) {
+                                Some(CellAlign::Center) => Align::Center,
+                                Some(CellAlign::End) => Align::Max,
+                                _ => Align::Min,
+                            };
+                            let tail = end && r == n && Some(i) == last;
+                            ui.with_layout(Layout::top_down(lean), |ui| spans(ui, cx, c, spec, tail));
+                        }
+                        ui.end_row();
                     }
-                    ui.end_row();
-                }
-            });
+                });
         });
     });
 }
@@ -139,11 +273,15 @@ fn tick(ui: &mut Ui, on: bool, name: &str) {
     r.widget_info(|| WidgetInfo::selected(egui::Role::CheckBox, false, on, name));
 }
 
-fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], style: &TextStyle, end: bool) {
+fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], spec: FontSpec, end: bool) {
     let look = cx.look;
+    if all.is_empty() && end {
+        caret_slot(ui, look, spec.size, spec.line_height);
+        return;
+    }
     let said: String = all.iter().map(|s| s.text.as_str()).collect();
     let row = |ui: &mut Ui| {
-        ui.spacing_mut().item_spacing.x = 0.0;
+        ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
         for s in all {
             if let Some(on) = s.check {
                 tick(ui, on, &said);
@@ -162,8 +300,11 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], style: &TextStyle, end: bool) {
                     continue;
                 }
             }
-            let mut t = RichText::new(&s.text).text_style(style.clone()).color(ink(ui, look));
-            if s.bold == Some(true) || *style == TextStyle::Heading {
+            let mut t = RichText::new(&s.text)
+                .size(spec.size)
+                .line_height(Some(spec.line_height))
+                .color(ink(ui, look));
+            if s.bold == Some(true) || spec.bold {
                 t = t.strong();
             }
             if s.italic == Some(true) {
@@ -181,20 +322,60 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], style: &TextStyle, end: bool) {
             };
         }
         if end {
-            caret(ui, look);
+            caret(ui, look, spec.size);
         }
     };
     if bidi::reads_rtl(&said) {
-        let size = vec2(ui.available_size_before_wrap().x, ui.spacing().interact_size.y);
+        let size = vec2(ui.available_size_before_wrap().x, spec.line_height);
         ui.allocate_ui_with_layout(size, Layout::right_to_left(Align::Center).with_main_wrap(true), row);
     } else {
         ui.horizontal_wrapped(row);
     }
 }
 
-const COPIED: f64 = 1.5;
+fn code(
+    (lang, shown, full): (Option<&str>, &str, &str),
+    (at, key): (usize, Id),
+    metrics: &ProseMetrics,
+    ui: &mut Ui,
+    cx: &Cx<'_>,
+    end: bool,
+) {
+    let look = cx.look;
+    let code_size = f32::from_f64(metrics.code_size);
+    let code_lh = f32::from_f64(metrics.code_line_height);
+    let frame = Frame::group(ui.style())
+        .fill(look.card(ui))
+        .stroke((1.0, look.line(ui)))
+        .corner_radius(look.radius())
+        .inner_margin(Margin::symmetric(pad_i8(metrics.code_pad_inline), pad_i8(metrics.code_pad_block)));
+    frame.show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        code_header(ui, cx, lang, full, key);
+        ui.separator();
+        ScrollArea::horizontal().id_salt(("code", at)).show(ui, |ui| {
+            ui.set_min_height(code_lh);
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 0.0;
+                if !shown.is_empty() {
+                    bidi::label(
+                        ui,
+                        RichText::new(shown)
+                            .monospace()
+                            .size(code_size)
+                            .line_height(Some(code_lh))
+                            .color(ink(ui, look)),
+                    );
+                }
+                if end {
+                    caret(ui, look, code_size);
+                }
+            });
+        });
+    });
+}
 
-fn code((lang, shown, full): (Option<&str>, &str, &str), (at, key): (usize, Id), ui: &mut Ui, cx: &Cx<'_>, end: bool) {
+fn code_header(ui: &mut Ui, cx: &Cx<'_>, lang: Option<&str>, full: &str, key: Id) {
     let look = cx.look;
     let id = key.with("copied");
     let now = ui.input(|i| i.time);
@@ -202,47 +383,41 @@ fn code((lang, shown, full): (Option<&str>, &str, &str), (at, key): (usize, Id),
     if let Some(s) = since {
         ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED - s));
     }
-    let frame = Frame::group(ui.style())
-        .fill(look.card(ui))
-        .stroke((1.0, look.line(ui)))
-        .corner_radius(look.radius())
-        .inner_margin(egui::Margin::symmetric(10, 8));
-    frame.show(ui, |ui| {
-        ui.set_width(ui.available_width());
-        ui.horizontal(|ui| {
-            if let Some(l) = lang.filter(|s| !s.is_empty()) {
-                bidi::label(ui, RichText::new(l).small().monospace().color(look.mute(ui)));
+    ui.horizontal(|ui| {
+        if let Some(l) = lang.filter(|s| !s.is_empty()) {
+            bidi::label(ui, RichText::new(l).small().monospace().color(look.mute(ui)));
+        }
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            let label = cx.locale().word(if since.is_some() { "copied" } else { "copy" });
+            if ui
+                .add(Button::new(bidi::text(ui, RichText::new(label).small().color(look.mute(ui)))).frame(false))
+                .clicked()
+            {
+                ui.ctx().copy_text(full.to_owned());
+                ui.data_mut(|d| d.insert_temp(id, now));
+                ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED));
             }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let label = cx.locale().word(if since.is_some() { "copied" } else { "copy" });
-                if ui
-                    .add(Button::new(bidi::text(ui, RichText::new(label).small().color(look.mute(ui)))).frame(false))
-                    .clicked()
-                {
-                    ui.ctx().copy_text(full.to_owned());
-                    ui.data_mut(|d| d.insert_temp(id, now));
-                    ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED));
-                }
-            });
-        });
-        ui.separator();
-        ScrollArea::horizontal().id_salt(("code", at)).show(ui, |ui| {
-            ui.horizontal(|ui| {
-                bidi::label(ui, RichText::new(shown).monospace().color(ink(ui, look)));
-                if end {
-                    caret(ui, look);
-                }
-            });
         });
     });
 }
 
-fn caret(ui: &mut Ui, look: &Look) {
-    let tall = ui.text_style_height(&TextStyle::Body);
-    let (rect, _) = ui.allocate_exact_size(vec2(tall / 2.0, tall), Sense::hover());
+fn caret_slot(ui: &mut Ui, look: &Look, font_size: f32, line_height: f32) {
+    let size = vec2(ui.available_width().max(font_size), line_height);
+    ui.allocate_ui_with_layout(size, Layout::left_to_right(Align::Center), |ui| {
+        ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
+        caret(ui, look, font_size);
+    });
+}
+
+fn caret(ui: &mut Ui, look: &Look, font_size: f32) {
+    let gap = font_size * f32::from_f64(PROSE_CARET_GAP);
+    let w = font_size * f32::from_f64(PROSE_CARET_WIDTH);
+    let h = font_size * f32::from_f64(PROSE_CARET_HEIGHT);
+    let (slot, _) = ui.allocate_exact_size(vec2(gap + w, h), Sense::hover());
+    let rect = egui::Rect::from_min_size(egui::pos2(slot.left() + gap, slot.top()), vec2(w, h));
     let shown = look.still || ui.input(|i| i.time).rem_euclid(1.0) < 0.5;
     if shown {
-        ui.painter().rect_filled(rect, 0.0, ink(ui, look));
+        ui.painter().rect_filled(rect, 0.0, look.lead(ui));
     }
     if !look.still {
         ui.ctx().request_repaint_after(Duration::from_millis(500));

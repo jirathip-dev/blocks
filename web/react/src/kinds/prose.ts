@@ -1,8 +1,14 @@
-import { createElement, type ReactNode, useContext } from "react";
-import { type CellAlign, codeFold, linkable, type Part, type Span, type Text } from "../../../src/core/index.ts";
+import { createElement, memo, type ReactNode, useContext } from "react";
+import { type CellAlign, codeFold, linkable, type Part, proseRhythm, type ProseRhythm, type Span, type Text } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { CodeCopy, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
+
+export function rhythmAttrs(rhythm: ProseRhythm | null | undefined): Attrs | null {
+  const { preset, vars } = proseRhythm(rhythm);
+  if (!preset && !vars) return null;
+  return { ...(preset ? { "data-rhythm": preset } : null), ...(vars ? { style: vars } : null) };
+}
 
 const MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"], ["s", "strike"]] as const;
 
@@ -66,8 +72,13 @@ function part(p: Part, th: boolean, streaming: boolean): ReactNode {
   }
 }
 
+const PartView = memo(function PartView({ p, th, streaming }: { p: Part; th: boolean; streaming: boolean }) {
+  return part(p, th, streaming);
+});
+
 export function prose({ b, hooks }: V<Text>) {
   const th = useContext(Cx).locale.lang === "th";
   const streaming = !!b.streaming;
-  return h("div", "prose", { ...hooks, ...(streaming ? { "aria-busy": "true" } : null) }, ...(b.parts ?? []).map((p) => part(p, th, streaming)));
+  const attrs: Attrs = { ...hooks, ...rhythmAttrs(b.rhythm), ...(streaming ? { "aria-busy": "true" } : null) };
+  return h("div", "prose", attrs, ...(b.parts ?? []).map((p, i) => createElement(PartView, { key: i, p, th, streaming })));
 }

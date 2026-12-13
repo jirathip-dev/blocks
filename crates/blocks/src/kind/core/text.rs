@@ -1,7 +1,7 @@
 use serde_json::Number;
 
 use crate::kind::sample::text;
-use crate::kind::{Block, Fit, Part, Span, TextStyle, Tone};
+use crate::kind::{Block, Fit, Part, ProseRhythm, Span, TextStyle, Tone};
 
 listed! { 14: Text(Text) = "text" }
 
@@ -13,6 +13,7 @@ kind! {
         parts: Option<Vec<Part>>,
         streaming: Option<bool>,
         style: Option<TextStyle>,
+        rhythm: Option<ProseRhythm>,
         until: Option<String>,
         text: Option<String>,
         size: Option<Number>,
@@ -52,7 +53,26 @@ impl Text {
         if held.into_iter().filter(|h| *h).count() > 1 {
             return Some("a text holds one of `markdown`, `parts` and `text`".into());
         }
-        (self.streaming.is_some() && self.parts.is_none()).then(|| "`streaming` with no `parts`".into())
+        if self.streaming.is_some() && self.parts.is_none() {
+            return Some("`streaming` with no `parts`".into());
+        }
+        if let Some(rhythm) = &self.rhythm {
+            if self.parts.is_none() && self.markdown.is_none() {
+                return Some("`rhythm` requires `parts` or `markdown`".into());
+            }
+            if let ProseRhythm::Knobs(k) = rhythm {
+                for (name, val, min, max) in [
+                    ("size", k.size.as_ref(), 0.75, 2.0),
+                    ("leading", k.leading.as_ref(), 1.15, 2.2),
+                    ("flow", k.flow.as_ref(), 0.25, 2.0),
+                ] {
+                    if val.is_some_and(|n| n.as_f64().is_none_or(|x| !x.is_finite() || !(min..=max).contains(&x))) {
+                        return Some(format!("`rhythm.{name}` must be between {min} and {max}"));
+                    }
+                }
+            }
+        }
+        None
     }
 }
 

@@ -301,5 +301,6 @@ fn decode(mut n: u32, labels: BTreeMap<LabelRole, StyleLabel>) -> Result<Style, 
         corners,
         sizes,
         labels,
+        prose: None,
     })
 }

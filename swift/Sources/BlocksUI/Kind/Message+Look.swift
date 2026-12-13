@@ -138,7 +138,7 @@ internal struct Bubble<Content: View>: View {
         let shape = UnevenRoundedRectangle(
             topLeadingRadius: mine ? outer : top, bottomLeadingRadius: mine ? outer : bottom,
             bottomTrailingRadius: mine ? bottom : outer, topTrailingRadius: mine ? top : outer)
-        content.environment(\.inBubble, true).foregroundStyle(look.palette.foreground)
+        content.environment(\.proseContext, .compact).foregroundStyle(look.palette.foreground)
             .padding(.horizontal, Token.s2 + Scale.pad).padding(.vertical, Token.s2)
             .background {
                 if tinted {
@@ -228,5 +228,5 @@ internal struct Grouped<Body: View, Chips: View>: View {
 }
 
 extension EnvironmentValues {
-    @Entry internal var inBubble = false
+    @Entry internal var proseContext: ProsePreset = .body
 }

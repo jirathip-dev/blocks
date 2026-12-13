@@ -3,8 +3,8 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 
 use super::{
-    Backdrop, Buttons, Corners, Current, Figures, Fills, Frames, LabelCase, LabelRole, Marks, Sections, Sizes, Surface,
-    TypeDesign,
+    Backdrop, Buttons, Corners, Current, Figures, Fills, Frames, LabelCase, LabelRole, Marks, ProseTheme, Sections,
+    Sizes, Surface, TypeDesign,
 };
 
 pick!(
@@ -155,4 +155,6 @@ pub struct Style {
     pub sections: Sections,
     #[cfg_attr(feature = "schema", schemars(with = "BTreeMap<String, StyleLabel>"))]
     pub labels: BTreeMap<LabelRole, StyleLabel>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prose: Option<ProseTheme>,
 }

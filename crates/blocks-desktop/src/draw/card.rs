@@ -12,6 +12,9 @@ use crate::menu;
 pub(super) const DRAW: Option<Draw<Card>> = Some(draw);
 
 fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if cx.prose != blocks::theme::ProseRole::Compact {
+        cx.prose = blocks::theme::ProseRole::Body;
+    }
     cx.look.surface(ui, b.tone.as_ref()).show(ui, |ui| {
         ui.set_width(ui.available_width());
         let title = b.title.as_deref().unwrap_or_default();

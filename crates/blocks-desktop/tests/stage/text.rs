@@ -124,6 +124,113 @@ fn prose_and_text_code_copy_buttons_copy_full_text_and_show_copied_briefly() {
     }
 }
 
+fn label_bounds(update: &egui::accesskit::TreeUpdate, text: &str) -> egui::accesskit::Rect {
+    update
+        .nodes
+        .iter()
+        .find(|(_, n)| n.value() == Some(text))
+        .and_then(|(_, n)| n.bounds())
+        .unwrap_or_else(|| panic!("no bounds for {text:?}"))
+}
+
+#[test]
+fn prose_rhythm_scales_across_containers() {
+    let sample = |id: &str| {
+        serde_json::json!({
+            "type": "text",
+            "id": id,
+            "parts": [
+                {"part": "heading", "level": 2, "spans": [{"text": format!("{id}-h2")}]},
+                {"part": "para", "spans": [{"text": format!("{id}-p")}]}
+            ]
+        })
+    };
+    let screen = serde_json::json!({
+        "type": "screen",
+        "id": "s",
+        "blocks": [
+            sample("doc"),
+            {"type": "card", "id": "c", "title": "Card", "blocks": [sample("body")]},
+            {"type": "message", "id": "m", "role": "agent", "name": "Scout", "blocks": [sample("compact")]}
+        ]
+    });
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    let (u, _) = frame(&ctx, &mut stage, vec![]);
+    let gap = |id: &str| {
+        let h = label_bounds(&u, &format!("{id}-h2"));
+        let p = label_bounds(&u, &format!("{id}-p"));
+        (h.y1 - h.y0, p.y0 - h.y1)
+    };
+    let (doc_h, doc_g) = gap("doc");
+    let (body_h, body_g) = gap("body");
+    let (cmp_h, cmp_g) = gap("compact");
+    assert!(
+        doc_h > body_h && body_h > cmp_h,
+        "heading height doc={doc_h} body={body_h} compact={cmp_h}"
+    );
+    assert!(
+        doc_g > body_g && body_g > cmp_g,
+        "h2+p gap doc={doc_g} body={body_g} compact={cmp_g}"
+    );
+}
+
+#[test]
+fn prose_streaming_appends_without_shifting_settled_parts() {
+    let stream_ctx = egui::Context::default();
+    stream_ctx.enable_accesskit();
+    let mut stream = Stage::default();
+    let msg = |parts: serde_json::Value, streaming: bool| {
+        serde_json::json!({
+            "type": "screen",
+            "id": "s",
+            "blocks": [{
+                "type": "message",
+                "id": "m",
+                "role": "agent",
+                "name": "Scout",
+                "blocks": [{"type": "text", "id": "p", "streaming": streaming, "parts": parts}]
+            }]
+        })
+    };
+    let h2 = serde_json::json!({"part": "heading", "level": 2, "spans": [{"text": "Streaming heading"}]});
+    let p1 = serde_json::json!({"part": "para", "spans": [{"text": "Settled paragraph line."}]});
+    let ul = serde_json::json!({"part": "list", "ordered": false, "items": [[{"text": "Top list item"}]]});
+    let sub = serde_json::json!({"part": "list", "ordered": false, "depth": 1, "items": [[{"text": "Nested item"}]]});
+    let code = serde_json::json!({"part": "code", "lang": "rs", "text": "let x = 1;"});
+
+    stream.set(Some(
+        &serde_json::from_value(msg(serde_json::json!([h2]), true)).unwrap(),
+    ));
+    let (f1, _) = frame(&stream_ctx, &mut stream, vec![]);
+    let h2_y = label_bounds(&f1, "Streaming heading").y0;
+
+    stream.set(Some(
+        &serde_json::from_value(msg(serde_json::json!([h2, p1]), true)).unwrap(),
+    ));
+    let (f2, _) = frame(&stream_ctx, &mut stream, vec![]);
+    assert!((label_bounds(&f2, "Streaming heading").y0 - h2_y).abs() < 0.01);
+    let p1_y = label_bounds(&f2, "Settled paragraph line.").y0;
+
+    stream.set(Some(
+        &serde_json::from_value(msg(serde_json::json!([h2, p1, ul]), true)).unwrap(),
+    ));
+    let (f3, _) = frame(&stream_ctx, &mut stream, vec![]);
+    assert!((label_bounds(&f3, "Streaming heading").y0 - h2_y).abs() < 0.01);
+    assert!((label_bounds(&f3, "Settled paragraph line.").y0 - p1_y).abs() < 0.01);
+    let ul_y = label_bounds(&f3, "Top list item").y0;
+
+    stream.set(Some(
+        &serde_json::from_value(msg(serde_json::json!([h2, p1, ul, sub, code]), false)).unwrap(),
+    ));
+    let (f4, _) = frame(&stream_ctx, &mut stream, vec![]);
+    assert!((label_bounds(&f4, "Streaming heading").y0 - h2_y).abs() < 0.01);
+    assert!((label_bounds(&f4, "Settled paragraph line.").y0 - p1_y).abs() < 0.01);
+    assert!((label_bounds(&f4, "Top list item").y0 - ul_y).abs() < 0.01);
+}
+
 #[test]
 fn settled_prose_code_over_thirty_lines_auto_folds_to_twenty_unless_streaming_or_fold_zero() {
     let body = (1..=35).map(|i| format!("line-{i}")).collect::<Vec<_>>().join("\n");
