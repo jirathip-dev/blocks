@@ -16,7 +16,7 @@
 - don't change the wire types against docs/schema.md's versioning rule (enforced by: the nightly compat gate, .gatekeeper/gates/compat.toml; it skips a version with no tag)
 - don't push with a failing test, a sim seed that fails or a perf budget overrun (enforced by: CI test, CI perf in release)
 - don't let a stream's memory grow with its length (enforced by: CI soak)
-- don't run untrusted or PR CI on a self-hosted runner; trusted mirror `release` and `pages` jobs may use `tags: [mini]` per owner decision `q6293` (enforced by: none)
+- don't run untrusted or PR CI on a self-hosted runner; trusted mirror `release` and `deploy-site` jobs may use `tags: [mini]` per owner decision `q6293` (enforced by: none)
 - don't add a kind without its stress fixtures: long-text, empty and many-row where the table says they apply (enforced by: a test over the generated Kind list; CI web and swift harness checks)
 - don't land a design render or mockup under docs/design/: only its README.md lands, drover moves the rest to the design branch (enforced by: design-renders `! git diff --name-only --diff-filter=A "$(git merge-base HEAD origin/staging 2>/dev/null || git merge-base HEAD staging)" HEAD -- docs/design | grep -v '/README\.md$' | sed 's|$|:1: only README.md lands under docs/design/; drover moves renders and mockups to the design branch, so git rm them|' | grep .`, shadow since 2026-12-12)
 - don't change expr, behave, gesture, patch or mirror in one language without the cross-language fixtures passing (enforced by: CI rust test, CI web and CI swift on fixtures/protocol, fixtures/behave and fixtures/gesture with the fixed seeds per PR; the nightly sim pipeline across the three languages, .drover/pipelines/sim.toml)

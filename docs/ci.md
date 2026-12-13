@@ -25,7 +25,7 @@ the repo's toolchains are needed: Rust, node 24 and WebKit for the web gates. `.
 - `just swift`: the Swift package on a macOS host.
 - The fleet tool's pipelines in `.drover/pipelines/`: release & ops only (`release.toml` on merge into `main`; see
   `docs/consume.md`). All code checks, tests, sweeps and benchmarks live in `.gatekeeper/gates/`.
-- `.gitlab-ci.yml`: the mirror's jobs — `pages` on `staging` and `release` on a tag (publishing to npm and crates.io),
+- `.gitlab-ci.yml`: the mirror's jobs — `deploy-site` on `staging` and `release` on a tag (publishing to npm and crates.io),
   both running on the `mini` shell runner (`tags: [mini]`, using the host's `node`/`npm` and `rustup`), plus scheduled
   `nightly-local` / `nightly-web` jobs running `./.gatekeeper/run check --nightly --all` on `staging`.
 

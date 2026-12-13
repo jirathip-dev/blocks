@@ -13,7 +13,7 @@
   (`scripts/release.sh --tag`) tags the commit in the forge and publishes nothing; the mirror push carries the tag to
   GitLab.
 - GitLab CI publishes it: the `release` job in `.gitlab-ci.yml` runs only on tag pipelines (on the `mini` shell runner,
-  `tags: [mini]`, alongside `pages` on `staging`, using the host's `node`/`npm` and `rustup`). It runs
+  `tags: [mini]`, alongside `deploy-site` on `staging`, using the host's `node`/`npm` and `rustup`). It runs
   `scripts/publish.sh --check` on the tag, then `scripts/publish.sh`: `npm publish --access public` (the committed
   `web/dist`, no rebuild) through npm's trusted publisher, then `cargo publish` of `blocks-macros`, `blocks`,
   `blocks-desktop` and `blocks-cli` (in dependency order) with a short-lived token crates.io's trusted publishing gives
