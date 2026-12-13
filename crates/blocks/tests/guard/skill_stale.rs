@@ -142,11 +142,79 @@ fn generated_skill_docs_cover_every_kind_field_axis_and_rule_index() {
     let (components_md, skill_md, rules) = skill_inputs();
     let refs: Vec<&str> = rules.iter().map(String::as_str).collect();
     assert_eq!(check_stale(&components_md, &skill_md, &refs), []);
-    for expected in ["anti-patterns.md", "components.md", "compose.md", "quality.md"] {
+    for expected in [
+        "anti-patterns.md",
+        "components.md",
+        "compose.md",
+        "delivery-gate.md",
+        "design-read.md",
+        "quality.md",
+        "steering.md",
+    ] {
         assert!(rules.iter().any(|r| r == expected), "missing rule file {expected}");
     }
     assert!(root().join("skill/blocks/templates/design.md").is_file());
     assert!(skill_md.contains("(templates/design.md)"));
+    assert!(skill_md.contains("blocks check --hook") && skill_md.contains("PostToolUse"));
+}
+
+#[test]
+fn generated_steering_design_read_and_delivery_gate_cover_required_contracts() {
+    let dir = root().join("skill/blocks");
+    let steering = std::fs::read_to_string(dir.join("rules/steering.md")).unwrap();
+    for verb in [
+        "`distill`",
+        "`bolder`",
+        "`quieter`",
+        "`layout`",
+        "`polish`",
+        "`harden`",
+        "`critique`",
+        "`adapt`",
+        "`clarify`",
+        "`animate`",
+    ] {
+        assert!(steering.contains(verb), "steering.md missing verb {verb}");
+    }
+    for mode in ["Operate", "Read", "Persuade", "Experience"] {
+        assert!(steering.contains(mode), "steering.md missing surface mode {mode}");
+    }
+    for preset in ["Clean", "Slate", "Editorial", "Air", "Compact", "Terminal"] {
+        assert!(steering.contains(preset), "steering.md missing preset {preset}");
+    }
+
+    let design_read = std::fs::read_to_string(dir.join("rules/design-read.md")).unwrap();
+    for token in ["ENERGY", "RHYTHM", "MOTION", "Purpose Gate", "Placebo Control"] {
+        assert!(design_read.contains(token), "design-read.md missing {token}");
+    }
+
+    let delivery = std::fs::read_to_string(dir.join("rules/delivery-gate.md")).unwrap();
+    for token in [
+        "blocks check --render",
+        "1440",
+        "390",
+        "empty",
+        "loading",
+        "error",
+        "long",
+        "blocks check --hook",
+        "PostToolUse",
+    ] {
+        assert!(delivery.contains(token), "delivery-gate.md missing {token}");
+    }
+
+    let template = std::fs::read_to_string(dir.join("templates/design.md")).unwrap();
+    for token in [
+        "Design Read",
+        "ENERGY",
+        "RHYTHM",
+        "MOTION",
+        "Cognitive Load",
+        "Delivery Gate",
+        "blocks check --hook",
+    ] {
+        assert!(template.contains(token), "templates/design.md missing {token}");
+    }
 }
 
 #[test]

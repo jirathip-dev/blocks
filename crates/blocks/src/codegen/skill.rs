@@ -61,6 +61,29 @@ command = "blocks"
 args = ["mcp"]
 ```
 "#;
+const HOOK: &str = r#"
+## PostToolUse hook
+
+Wire `blocks check --hook` as a `PostToolUse` hook in agent workspaces (`.claude/settings.json`) to run fast static guard checks on every edited screen fixture (`.json`) or stylesheet (`.css` / `.html`) and emit 1-line nudges with rule doc pointers:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "blocks check --hook"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+"#;
 
 pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     match std::fs::remove_dir_all(root.join(DIR)) {
@@ -178,12 +201,16 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
          - [`rules/quality.md`](rules/quality.md): visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states\n\
          - [`rules/anti-patterns.md`](rules/anti-patterns.md): concrete DO vs DON'T pairs for production failures caught by guard and review\n\
          - [`rules/components.md`](rules/components.md): complete core kind, field type, and theme axis selection matrix\n\
+         - [`rules/steering.md`](rules/steering.md): 10-verb craft steering vocabulary, 8-item Cognitive Load rubric, and Surface Mode to theme preset mapping\n\
+         - [`rules/design-read.md`](rules/design-read.md): 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check\n\
+         - [`rules/delivery-gate.md`](rules/delivery-gate.md): mandatory pre-review PASS/FAIL Delivery Gate checklist and `blocks check --hook` workspace setup\n\
          - [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes\n\
          \n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n\
          - [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write\n\
          - [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`\n",
     );
     index.push_str(MCP);
+    index.push_str(HOOK);
     out.insert(0, ("SKILL.md".into(), index));
     Ok(out)
 }

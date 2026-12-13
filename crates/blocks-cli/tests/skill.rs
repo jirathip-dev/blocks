@@ -64,6 +64,9 @@ fn skill_to_on_this_repo_is_the_generated_skill_plus_its_examples() {
         "rules/quality.md",
         "rules/anti-patterns.md",
         "rules/components.md",
+        "rules/steering.md",
+        "rules/design-read.md",
+        "rules/delivery-gate.md",
         "templates/design.md",
     ] {
         assert!(generated.contains_key(extra), "missing generated {extra}");
@@ -85,7 +88,14 @@ fn blocks_check_fails_with_skill_stale_when_components_misses_a_kind() {
     let skill_md = std::fs::read_to_string(root().join("skill/blocks/SKILL.md")).unwrap();
     let components_md = std::fs::read_to_string(root().join("skill/blocks/rules/components.md")).unwrap();
     std::fs::write(app.join("skill/blocks/SKILL.md"), &skill_md).unwrap();
-    for name in ["compose.md", "quality.md", "anti-patterns.md"] {
+    for name in [
+        "compose.md",
+        "quality.md",
+        "anti-patterns.md",
+        "steering.md",
+        "design-read.md",
+        "delivery-gate.md",
+    ] {
         std::fs::write(app.join("skill/blocks/rules").join(name), "# ok\n").unwrap();
     }
     let stale_components: String = components_md

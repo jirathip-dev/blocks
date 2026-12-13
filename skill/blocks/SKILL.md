@@ -57,6 +57,9 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`rules/quality.md`](rules/quality.md): visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states
 - [`rules/anti-patterns.md`](rules/anti-patterns.md): concrete DO vs DON'T pairs for production failures caught by guard and review
 - [`rules/components.md`](rules/components.md): complete core kind, field type, and theme axis selection matrix
+- [`rules/steering.md`](rules/steering.md): 10-verb craft steering vocabulary, 8-item Cognitive Load rubric, and Surface Mode to theme preset mapping
+- [`rules/design-read.md`](rules/design-read.md): 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check
+- [`rules/delivery-gate.md`](rules/delivery-gate.md): mandatory pre-review PASS/FAIL Delivery Gate checklist and `blocks check --hook` workspace setup
 - [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes
 
 ## More
@@ -98,4 +101,26 @@ Codex (`~/.codex/config.toml`):
 [mcp_servers.blocks]
 command = "blocks"
 args = ["mcp"]
+```
+
+## PostToolUse hook
+
+Wire `blocks check --hook` as a `PostToolUse` hook in agent workspaces (`.claude/settings.json`) to run fast static guard checks on every edited screen fixture (`.json`) or stylesheet (`.css` / `.html`) and emit 1-line nudges with rule doc pointers:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "blocks check --hook"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
