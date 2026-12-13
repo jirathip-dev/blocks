@@ -1,0 +1,10 @@
+{
+  "type": "row",
+  "id": "initials",
+  "title": "Jay Kim",
+  "subtitle": "See you at noon",
+  "figure": {
+    "avatar": "JK"
+  },
+  "value": "9:12"
+}

@@ -21,6 +21,38 @@ fn a_row_with_rounds_writes_its_fold_open_when_the_last_round_needs_you_and_fold
     assert!(live.starts_with("<div class=\"rr b b-row\" data-block=\"row\" data-id=\"i\" role=\"group\" aria-label=\"#23\"><div class=\"row tap\" data-id=\"i\" tabindex=\"0\" role=\"button\" aria-expanded=\"false\"><span class=\"rm\"><span class=\"rt b-row__title as-title-label\">#23</span><span class=\"rs b-row__subtitle \">review</span></span><span class=\"rc\">›</span></div></div>"), "{live}");
 }
 
+#[test]
+fn a_rows_figure_avatar_draws_an_image_for_urls_and_paths_and_initials_otherwise() {
+    let html = |av: &str| {
+        site::fragment(
+            &Built::new(serde_json::json!({
+                "type": "row", "id": "r", "title": "Nori", "figure": {"avatar": av}
+            })),
+            "/act",
+        )
+    };
+    for url in [
+        "https://example.com/nori.png",
+        "media/sample.svg",
+        "data:image/png;base64,iVBORw0KGgo=",
+    ] {
+        let got = html(url);
+        let want = format!("<img class=\"rfv b-row__figure\" src=\"{url}\" alt=\"\" aria-hidden=\"true\">");
+        assert!(got.contains(&want), "{url}: {got}");
+        assert!(!got.contains("undefined"), "{url}: {got}");
+    }
+    for (input, want) in [("JK", "JK"), ("ana", "AN"), ("  by  ", "BY")] {
+        let got = html(input);
+        let span = format!("<span class=\"rfv ini b-row__figure\" aria-hidden=\"true\">{want}</span>");
+        assert!(got.contains(&span), "{input}: {got}");
+        assert!(!got.contains("<img"), "{input}: {got}");
+    }
+    for bad in ["javascript:alert(1)", "mailto:ops@example.org", "data:text/html,hi"] {
+        let got = html(bad);
+        assert!(!got.contains("<img"), "{bad}: {got}");
+    }
+}
+
 mod section {
     use blocks::site;
     use blocks::{Built, Fault, Screen};

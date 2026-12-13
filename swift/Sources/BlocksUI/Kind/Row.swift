@@ -143,6 +143,7 @@ internal struct Figure: View {
     @Environment(\.look) private var look
     @Environment(\.appBlocks) private var appBlocks
     @Environment(\.figureColumn) private var column
+    @Environment(\.pictureBundle) private var bundle
     internal let figure: Blocks.Figure
     internal var seed = ""
 
@@ -156,9 +157,15 @@ internal struct Figure: View {
             TermGlyph(state: figure.state?.rawValue ?? "", seed: seed).frame(minWidth: Scale.avatar)
         } else if let icon = figure.icon {
             Image(systemName: blocksIconSymbols[icon] ?? icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.link).frame(width: 28)
-        } else if let avatar = figure.avatar {
-            Text(avatar.prefix(2).uppercased()).ui(12, .bold, look).frame(width: 28, height: 28)
-                .background(palette.edge.opacity(0.5), in: .circle)
+        } else if let avatar = figure.avatar?.trimmingCharacters(in: .whitespacesAndNewlines), !avatar.isEmpty {
+            if Picture.isImage(avatar, in: bundle) {
+                Picture(src: avatar, alt: nil).frame(width: Scale.avatar, height: Scale.avatar)
+                    .clipShape(.circle).accessibilityHidden(true)
+            } else {
+                Text(avatar.prefix(2).uppercased()).ui(Scale.meta, .bold, look)
+                    .frame(width: Scale.avatar, height: Scale.avatar)
+                    .background(palette.edge.opacity(0.5), in: .circle).accessibilityHidden(true)
+            }
         } else {
             Circle().fill(palette.tone(figure.state?.rawValue) ?? palette.mute).frame(width: 10, height: 10).frame(width: 28)
         }

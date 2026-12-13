@@ -7142,6 +7142,21 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/row-avatar.json",
+    "screen": {
+      "figure": {
+        "avatar": "media/sample.svg"
+      },
+      "id": "avatar",
+      "subtitle": "Sent a photo",
+      "title": "Nori",
+      "type": "row",
+      "value": "9:41"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/row-changed.json",
     "screen": {
       "changed": true,
@@ -7226,6 +7241,21 @@
       "title": "Somchai",
       "type": "row",
       "value": "2m"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/row-initials.json",
+    "screen": {
+      "figure": {
+        "avatar": "JK"
+      },
+      "id": "initials",
+      "subtitle": "See you at noon",
+      "title": "Jay Kim",
+      "type": "row",
+      "value": "9:12"
     }
   },
   {
@@ -13211,7 +13241,7 @@
       {
         "at": [
           "/blocks/47",
-          "/blocks/55"
+          "/blocks/57"
         ],
         "fault": "twice",
         "id": "chips"
@@ -13219,7 +13249,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/60"
+          "/blocks/62"
         ],
         "fault": "twice",
         "id": "crew"
@@ -13227,7 +13257,7 @@
       {
         "at": [
           "/blocks/48",
-          "/blocks/63"
+          "/blocks/65"
         ],
         "fault": "twice",
         "id": "changed"
@@ -13235,7 +13265,7 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/72"
+          "/blocks/74"
         ],
         "fault": "twice",
         "id": "hint"
@@ -13243,7 +13273,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/89"
+          "/blocks/91"
         ],
         "fault": "twice",
         "id": "say"
@@ -13252,7 +13282,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/89"
+          "/blocks/91"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -13260,7 +13290,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/101"
+          "/blocks/103"
         ],
         "fault": "twice",
         "id": "bar"
@@ -13268,7 +13298,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/103"
+          "/blocks/105"
         ],
         "fault": "twice",
         "id": "side"
@@ -13276,7 +13306,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/110"
+          "/blocks/112"
         ],
         "fault": "twice",
         "id": "lines"
@@ -13284,7 +13314,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/127"
+          "/blocks/129"
         ],
         "fault": "twice",
         "id": "chat"
@@ -13292,7 +13322,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/150"
+          "/blocks/152"
         ],
         "fault": "twice",
         "id": "bare"
@@ -17019,6 +17049,26 @@
           "subtitle": "Overridden for this job",
           "title": "Safety briefing",
           "type": "row"
+        },
+        {
+          "figure": {
+            "avatar": "media/sample.svg"
+          },
+          "id": "avatar",
+          "subtitle": "Sent a photo",
+          "title": "Nori",
+          "type": "row",
+          "value": "9:41"
+        },
+        {
+          "figure": {
+            "avatar": "JK"
+          },
+          "id": "initials",
+          "subtitle": "See you at noon",
+          "title": "Jay Kim",
+          "type": "row",
+          "value": "9:12"
         },
         {
           "avatars": [

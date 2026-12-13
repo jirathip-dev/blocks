@@ -16,6 +16,8 @@
 .rb{flex:none;display:flex;align-items:center;gap:var(--s2)}
 .ra{display:flex;justify-content:flex-end;gap:var(--s3);padding:var(--s1) 0}
 .rsg{flex:none;display:inline-grid;place-items:center;width:var(--ctl)}
+.rfv{flex:none;box-sizing:border-box;width:var(--ctl);height:var(--ctl);object-fit:cover;border-radius:var(--r-pill,var(--ctl))}
+.rfv.ini{display:inline-grid;place-items:center;background:var(--line);color:var(--fg);font-size:var(--fs-meta);font-weight:700;line-height:1;text-transform:uppercase}
 .rsp{width:calc(var(--s4) + var(--s2));height:calc(var(--s4) + var(--s2));image-rendering:pixelated;shape-rendering:crispEdges}
 .gl{font-style:normal}.gl.g{color:var(--g)}.gl.r{color:var(--r)}.gl.mute{color:var(--mute)}
 .rr>.row .rc{flex:none;width:var(--s4);color:var(--mute);text-align:center;font-weight:700}

@@ -550,3 +550,21 @@ pub(crate) fn linkable(url: &str) -> bool {
             .any(|s| bare.clone().map(|c| c.to_ascii_lowercase()).eq(s.chars()))
     })
 }
+
+pub(crate) fn image_url(url: &str) -> bool {
+    let url = url.trim();
+    let head = url.split(['/', '?', '#']).next().unwrap_or_default();
+    let Some((scheme, rest)) = head.split_once(':') else {
+        return url.contains(['/', '.']);
+    };
+    let eq = |want: &str| {
+        scheme
+            .chars()
+            .filter(|c| *c > ' ' && !c.is_control())
+            .map(|c| c.to_ascii_lowercase())
+            .eq(want.chars())
+    };
+    eq("http")
+        || eq("https")
+        || (eq("data") && rest.eq_ignore_ascii_case("image") && url.as_bytes().get(head.len()) == Some(&b'/'))
+}

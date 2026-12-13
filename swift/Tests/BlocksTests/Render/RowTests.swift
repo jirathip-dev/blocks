@@ -41,4 +41,36 @@ extension RenderTests {
         XCTAssertEqual(try pixels(row(long), columns: lead, mute), short, "a long title leaves the key whole")
         XCTAssertEqual(height(try row(long)), height(try row("Build")), "the long title truncates on the key's line")
     }
+
+    func testARowsFigureAvatarDrawsImagesFromDataOrBundleInitialsOtherwiseAndHonoursFigureHook() throws {
+        let red = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in r > 200 && g < 40 && b < 40 && a > 200 }
+        let green = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in g > 180 && r < 40 && b < 40 && a > 200 }
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "bundled-red", withExtension: "png"))
+        let bytes = try Data(contentsOf: url)
+        let encoded = bytes.base64EncodedString()
+        let dataUri = "data:image/png;base64," + encoded
+        let upperDataUri = "DATA:IMAGE/PNG;base64," + encoded
+        func row(_ avatar: String) throws -> Blocks.Block {
+            try block(#"{"type": "row", "id": "r", "title": "Nori", "figure": {"avatar": "\#(avatar)"}}"#)
+        }
+        for src in ["bundled-red", "bundled-red.png", dataUri, upperDataUri] {
+            let view = BlocksView(try row(src), source: .core).environment(\.pictureBundle, .module)
+            XCTAssertGreaterThan(try pixels(view, red), 200, src)
+        }
+        let initials = BlocksView(try row("JK"), source: .core).environment(\.pictureBundle, .module)
+        XCTAssertEqual(try pixels(initials, red), 0, "initials draw no red image")
+        XCTAssertGreaterThan(try pixels(initials, columns: 0.0...0.11), 200, "initials draw the avatar circle and letters")
+        let empty = BlocksView(try block(#"{"type": "row", "id": "r", "title": "Nori", "figure": {}}"#), source: .core)
+        XCTAssertGreaterThan(
+            try pixels(initials, columns: 0.0...0.11), try pixels(empty, columns: 0.0...0.11) + 100,
+            "initials fill more of the leading avatar column than the bare state dot")
+        let apps = try AppBlocks([:], figure: { _ in
+            AnyView(Circle().fill(Color(red: 0, green: 0.9, blue: 0)).frame(width: 28, height: 28))
+        })
+        let hooked = BlocksView(try row("bundled-red"), source: .core)
+            .environment(\.pictureBundle, .module)
+            .appBlocks(apps)
+        XCTAssertEqual(try pixels(hooked, red), 0, "host figure hook replaces image")
+        XCTAssertGreaterThan(try pixels(hooked, green), 200, "host figure hook draws custom view")
+    }
 }

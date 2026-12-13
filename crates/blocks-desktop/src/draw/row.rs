@@ -346,6 +346,9 @@ fn draw_figure(f: &blocks::Figure, id: &str, ui: &mut Ui, cx: &Cx<'_>) {
         ui.add_space((cx.slot - own).max(0.0));
         return;
     }
+    if cx.art.figure(f, ui) {
+        return;
+    }
     if let Some(src) = f.icon.as_deref().filter(|s| crate::art::is_picture_src(s)) {
         let pic = PicFrame {
             size: Size::Exact(vec2(18.0, 18.0)),
@@ -357,7 +360,21 @@ fn draw_figure(f: &blocks::Figure, id: &str, ui: &mut Ui, cx: &Cx<'_>) {
             return;
         }
     }
-    cx.art.figure(f, ui);
+    if let Some(src) = f.avatar.as_deref().map(str::trim).filter(|s| crate::art::is_picture_src(s)) {
+        let size = vec2(FACE, FACE);
+        let pic = PicFrame {
+            size: Size::Exact(size),
+            fit: Fit::Thumb,
+            crop: Crop::Cover,
+        };
+        let have = cx.have(ui, src, &pic);
+        let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
+        if let Have::Ready(t) = have {
+            pic.image(t, rect.size()).corner_radius(FACE / 2.0).paint_at(ui, rect);
+        } else {
+            ui.painter().circle_filled(rect.center(), FACE / 2.0, cx.look.card(ui));
+        }
+    }
 }
 
 #[cfg(test)]

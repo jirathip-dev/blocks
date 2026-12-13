@@ -24,7 +24,7 @@ export { apple, pressed } from "./keys.ts";
 export { haptic } from "./haptic.ts";
 export { settledGlyph } from "./settled.ts";
 export { nonce } from "./nonce.ts";
-export { actions, check, linkable } from "./check.ts";
+export { actions, check, imageUrl, linkable } from "./check.ts";
 export { hits, said, type Seek, seeks, typing } from "./field/match.ts";
 export { choices, searched, segments, shortlist } from "./field/picker.ts";
 export { caret, grouped, kept, ungrouped } from "./field/currency.ts";

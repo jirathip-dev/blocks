@@ -1,0 +1,10 @@
+{
+  "type": "row",
+  "id": "avatar",
+  "title": "Nori",
+  "subtitle": "Sent a photo",
+  "figure": {
+    "avatar": "media/sample.svg"
+  },
+  "value": "9:41"
+}

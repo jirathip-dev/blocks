@@ -1,5 +1,5 @@
 import { createElement, type MouseEvent, type ReactNode, useEffect } from "react";
-import { type Act, actionOf, type Figure, figured, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
+import { type Act, actionOf, type Figure, figured, imageUrl, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h } from "./h.ts";
@@ -99,11 +99,16 @@ export const avatars = (f: Figure, key: string, th: boolean, cls = "") => {
   return h("span", `b-stack${cls}`, { role: "img", "aria-label": said(f, th) }, ...faces.map((p) => createElement(Face, { key: p.name, p, at: `${key}:${p.name}` })), more == null ? null : h("span", "b-avatar more", { "aria-hidden": "true" }, `+${more}`));
 };
 
-/// A figure as the plain theme draws it: the state's glyph, named by its word.
+/// A figure as the plain theme draws it: its avatar (image or initials) or its state's glyph, named by its word.
 export const figure = (f: Figure, cls: string) => {
+  const av = f.avatar?.trim();
+  if (av) {
+    if (imageUrl(av)) return h("img", cls ? `rfv ${cls}` : "rfv", { src: av, alt: "", "aria-hidden": "true" });
+    return h("span", cls ? `rfv ini ${cls}` : "rfv ini", { "aria-hidden": "true" }, Array.from(av).slice(0, 2).join("").toUpperCase());
+  }
   const s = String(f.state);
   const { glyph, word, tone } = figured(s);
-  return h("span", `rsg ${s} ${cls}`, { role: "img", "aria-label": word, title: word }, h("i", `gl ${tone}`, null, glyph));
+  return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word, title: word }, h("i", `gl ${tone}`, null, glyph));
 };
 
 type Stage = [RegExp, (m: RegExpMatchArray, next: (s: string) => ReactNode[]) => ReactNode];

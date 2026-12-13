@@ -47,6 +47,17 @@ fn figure(w: &mut W<'_>, f: &Value) {
         avatars(w, f, " b-row__figure");
         return;
     }
+    if let Some(av) = get(f, "avatar").map(str::trim).filter(|s| !s.is_empty()) {
+        if crate::kind::image_url(av) {
+            w.open("img", "rfv b-row__figure", &[("src", av), ("alt", ""), ("aria-hidden", "true")]);
+        } else {
+            let initials: String = av.chars().take(2).flat_map(char::to_uppercase).collect();
+            w.open("span", "rfv ini b-row__figure", &[("aria-hidden", "true")]);
+            w.text(&initials);
+            w.close("span");
+        }
+        return;
+    }
     let s = get(f, "state").unwrap_or("undefined");
     let (glyph, word, tone) = match s {
         "working" => ("●", "working", "g"),

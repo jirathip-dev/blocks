@@ -1,8 +1,9 @@
 use blocks::theme::Theme;
 use blocks::{Figure, Tone};
-use egui::{vec2, Align2, Color32, CornerRadius, FontId, RichText, Sense, Ui};
+use egui::{vec2, Align2, Color32, FontId, RichText, Sense, Ui};
 
 use crate::bidi;
+use crate::look::FACE;
 
 /// The `Theme` port: a figure's art and a pack's words.
 pub trait Art {
@@ -19,14 +20,18 @@ pub struct Plain;
 pub struct Pack(pub Theme);
 
 pub(crate) fn is_picture_src(s: &str) -> bool {
-    let ext = std::path::Path::new(s).extension();
-    s.starts_with("asset:")
-        || s.starts_with("http://")
-        || s.starts_with("https://")
-        || s.starts_with("data:")
-        || ext.is_some_and(|e| {
-            e.eq_ignore_ascii_case("png") || e.eq_ignore_ascii_case("webp") || e.eq_ignore_ascii_case("jpg")
-        })
+    let s = s.trim();
+    let head = s.split(['/', '?', '#']).next().unwrap_or_default();
+    let Some((scheme, rest)) = head.split_once(':') else {
+        return s.contains(['/', '.']);
+    };
+    let bare: String = scheme
+        .chars()
+        .filter(|c| *c > ' ' && !c.is_control())
+        .map(|c| c.to_ascii_lowercase())
+        .collect();
+    matches!(bare.as_str(), "asset" | "http" | "https")
+        || (bare == "data" && rest.eq_ignore_ascii_case("image") && s.as_bytes().get(head.len()) == Some(&b'/'))
 }
 
 fn glyph(t: &Tone) -> Option<(&'static str, &'static str)> {
@@ -67,14 +72,15 @@ pub(crate) fn coat_palette(coat: Option<&str>, seed: &str) -> (Color32, Color32)
 }
 
 fn draw_monogram(ui: &mut Ui, text: &str, coat: Option<&str>) {
+    let initials: String = text.trim().chars().take(2).flat_map(char::to_uppercase).collect();
     let (bg, fg) = coat_palette(coat, text);
-    let (rect, _) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::hover());
-    ui.painter().rect_filled(rect, CornerRadius::same(5), bg);
+    let (rect, _) = ui.allocate_exact_size(vec2(FACE, FACE), Sense::hover());
+    ui.painter().circle_filled(rect.center(), FACE / 2.0, bg);
     ui.painter().text(
         rect.center(),
         Align2::CENTER_CENTER,
-        text,
-        FontId::proportional(10.0),
+        initials,
+        FontId::proportional(11.0),
         fg,
     );
 }
@@ -95,20 +101,28 @@ pub(crate) fn icon_glyph(icon: &str) -> Option<&str> {
 
 impl Art for Plain {
     fn figure(&self, f: &Figure, ui: &mut Ui) -> bool {
-        if let Some(icon) = f.icon.as_deref().filter(|s| !is_picture_src(s)).and_then(icon_glyph) {
-            let ink = f
-                .coat
-                .as_deref()
-                .map_or_else(|| ui.visuals().weak_text_color(), |c| coat_palette(Some(c), c).1);
-            bidi::label(ui, RichText::new(icon).size(15.0).color(ink));
+        if let Some(icon) = f.icon.as_deref() {
+            if is_picture_src(icon) {
+                return false;
+            }
+            if let Some(glyph) = icon_glyph(icon) {
+                let ink = f
+                    .coat
+                    .as_deref()
+                    .map_or_else(|| ui.visuals().weak_text_color(), |c| coat_palette(Some(c), c).1);
+                bidi::label(ui, RichText::new(glyph).size(15.0).color(ink));
+                return true;
+            }
+        }
+        if let Some(av) = f.avatar.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+            if is_picture_src(av) {
+                return false;
+            }
+            draw_monogram(ui, av, f.coat.as_deref());
             return true;
         }
         if let Some((g, word)) = f.state.as_ref().and_then(glyph) {
             bidi::label(ui, g).on_hover_text(word);
-            return true;
-        }
-        if let Some(av) = f.avatar.as_deref().filter(|s| !s.is_empty()) {
-            draw_monogram(ui, av, f.coat.as_deref());
             return true;
         }
         false

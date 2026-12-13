@@ -1,3 +1,4 @@
+import { imageUrl } from "./core/check.ts";
 import { css, type Pair, type Scale } from "./core/look.ts";
 import { figured } from "./core/text.ts";
 import type { Scheme } from "./gen/schemes.ts";
@@ -17,7 +18,23 @@ const tag = (name: string, cls: string, text = "") => {
   return e;
 };
 
+function avatarNode(av: string): Node {
+  if (imageUrl(av)) {
+    const img = document.createElement("img");
+    img.className = "rfv";
+    img.setAttribute("src", av);
+    img.setAttribute("alt", "");
+    img.setAttribute("aria-hidden", "true");
+    return img;
+  }
+  const ini = tag("span", "rfv ini", Array.from(av).slice(0, 2).join("").toUpperCase());
+  ini.setAttribute("aria-hidden", "true");
+  return ini;
+}
+
 function shown(f: Figure, art: Node | null): Node {
+  const av = f.avatar?.trim();
+  if (av) return avatarNode(av);
   const s = String(f.state);
   const { glyph, word, tone } = figured(s);
   const box = tag("span", `rsg ${s}`);

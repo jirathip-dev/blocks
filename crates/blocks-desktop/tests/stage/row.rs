@@ -295,3 +295,124 @@ fn an_unread_dot_paints_in_the_lead_colour_and_takes_the_text_colour_in_a_monoch
         "dot fill {added:?} must not use --link {link:?}"
     );
 }
+
+fn walk_shapes(shapes: &[egui::epaint::ClippedShape], f: &mut impl FnMut(&egui::Shape)) {
+    fn go(s: &egui::Shape, f: &mut impl FnMut(&egui::Shape)) {
+        f(s);
+        if let egui::Shape::Vec(v) = s {
+            for x in v {
+                go(x, f);
+            }
+        }
+    }
+    for c in shapes {
+        go(&c.shape, f);
+    }
+}
+
+struct AvatarHook(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+
+impl blocks_desktop::Art for AvatarHook {
+    fn figure(&self, f: &blocks::Figure, ui: &mut egui::Ui) -> bool {
+        if f.avatar.is_some() {
+            self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            ui.label("HOOK");
+            return true;
+        }
+        false
+    }
+
+    fn word(&self, _key: &str) -> Option<&str> {
+        None
+    }
+}
+
+#[test]
+fn a_rows_figure_avatar_draws_an_image_for_urls_and_initials_otherwise() {
+    use blocks_desktop::{Kit, Pictures};
+    use std::path::Path;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::{mpsc, Arc};
+    use std::time::Duration;
+
+    let png = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/pictures/red.png")).unwrap();
+    let calls = Arc::new(AtomicUsize::new(0));
+    let seen = calls.clone();
+    let kit = Kit::default().pictures(Pictures::new(move |src| {
+        seen.fetch_add(1, Ordering::SeqCst);
+        (src == "https://example.com/nori.png").then(|| png.clone())
+    }));
+    let ctx = egui::Context::default();
+    let (tell, landed) = mpsc::channel();
+    ctx.set_request_repaint_callback(move |_| {
+        tell.send(()).ok();
+    });
+    let mut stage = Stage::default();
+    let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        {"type": "row", "id": "img", "title": "Nori", "figure": {"avatar": "https://example.com/nori.png"}},
+        {"type": "row", "id": "ini", "title": "Jay", "figure": {"avatar": "ana"}}
+    ]});
+    stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    let mut made = vec![];
+    let mut pass = |stage: &mut Stage| {
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            stage.show(ui, &kit, 0.0);
+        });
+        made.extend(
+            out.textures_delta
+                .set
+                .keys()
+                .copied()
+                .filter(|id| *id != egui::TextureId::default()),
+        );
+        out.textures_delta.clear();
+        out
+    };
+    let mut out = pass(&mut stage);
+    while stage.loading() > 0 {
+        if !ctx.has_requested_repaint() {
+            landed.recv_timeout(Duration::from_secs(10)).unwrap();
+        }
+        out = pass(&mut stage);
+    }
+    assert_eq!(calls.load(Ordering::SeqCst), 1, "only image URL fetched, not initials");
+    let (mut textured, mut texts) = (false, vec![]);
+    walk_shapes(&out.shapes, &mut |s| match s {
+        egui::Shape::Rect(r) if made.contains(&r.fill_texture_id()) => textured = true,
+        egui::Shape::Mesh(m) if made.contains(&m.texture_id) => textured = true,
+        egui::Shape::Text(t) => texts.push(t.galley.text().to_owned()),
+        _ => {}
+    });
+    assert!(textured, "avatar image texture painted");
+    assert!(texts.iter().any(|t| t == "AN"), "initials monogram drawn: {texts:?}");
+}
+
+#[test]
+fn a_rows_figure_avatar_honours_a_custom_art_hook() {
+    use blocks_desktop::{Kit, Pictures};
+    use std::path::Path;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::Arc;
+
+    let png = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/pictures/red.png")).unwrap();
+    let (hook_hits, fetch_hits) = (Arc::new(AtomicUsize::new(0)), Arc::new(AtomicUsize::new(0)));
+    let fh = fetch_hits.clone();
+    let kit = Kit::default()
+        .art(AvatarHook(hook_hits.clone()))
+        .pictures(Pictures::new(move |_| {
+            fh.fetch_add(1, Ordering::SeqCst);
+            Some(png.clone())
+        }));
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        {"type": "row", "id": "img", "title": "Nori", "figure": {"avatar": "https://example.com/nori.png"}}
+    ]});
+    stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+        stage.show(ui, &kit, 0.0);
+    });
+    out.textures_delta.clear();
+    assert_eq!(hook_hits.load(Ordering::SeqCst), 1);
+    assert_eq!(fetch_hits.load(Ordering::SeqCst), 0);
+}

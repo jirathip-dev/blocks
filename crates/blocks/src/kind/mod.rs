@@ -18,7 +18,7 @@ pub use field::*;
 pub(crate) use fit::{Fit, Held};
 pub use locale::{Era, Lang, Locale};
 pub use parts::*;
-pub(crate) use read::linkable;
+pub(crate) use read::{image_url, linkable};
 pub use sample::{fixtures, samples};
 #[cfg(feature = "input")]
 pub use sent::{FromField, Misfit, Sends, Sometimes};

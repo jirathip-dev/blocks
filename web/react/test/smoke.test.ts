@@ -45,8 +45,8 @@ test("a row with a tel: or sms: tap.url draws as a link in HTML and React and pa
   }
 });
 
-test("message-owner and screen-chat pass --check at 390 and 1440 in HTML and React", async () => {
-  for (const name of ["message-owner", "screen-chat"]) {
+test("message-owner, screen-chat, row-avatar and row-initials pass --check at 390 and 1440 in HTML and React", async () => {
+  for (const name of ["message-owner", "screen-chat", "row-avatar", "row-initials"]) {
     const screen = json(`../../../fixtures/blocks/${name}.json`);
     const htmlTree = json(`../../../fixtures/trees/${name}.json`);
     const reactTree = json(`../../../fixtures/trees/react/${name}.json`);
@@ -57,6 +57,39 @@ test("message-owner and screen-chat pass --check at 390 and 1440 in HTML and Rea
       deepStrictEqual(react.faults, [], `${name} ${size} react: ${react.faults.join("; ")}`);
     }
   }
+});
+
+test("React draws row.figure.avatar as a square img for a path and initials otherwise", async () => {
+  const css = readFileSync(at("../../dist/blocks.css"), "utf8");
+  const screen = {
+    type: "screen",
+    id: "avatars",
+    blocks: [json("../../../fixtures/blocks/row-avatar.json"), json("../../../fixtures/blocks/row-initials.json")],
+  };
+  const p = await browser.newPage();
+  await p.setContent("<base href=https://x.test/><div id=root></div>");
+  await p.addStyleTag({ content: css });
+  await p.addScriptTag({ content: reactJs() });
+  await p.setViewportSize({ width: 390, height: 844 });
+  const got = await p.evaluate(async ([screen, style]) => {
+    for (const [k, v] of Object.entries(style)) document.documentElement.style.setProperty(k, v);
+    const root = document.getElementById("root");
+    window.R.boot(root, screen, { sent: () => true, dropped: () => {} });
+    await new Promise((r) => requestAnimationFrame(r));
+    const img = root.querySelector('[data-id="avatar"] .b-row__figure');
+    const ini = root.querySelector('[data-id="initials"] .b-row__figure');
+    const ib = img.getBoundingClientRect();
+    const nb = ini.getBoundingClientRect();
+    return {
+      img: { tag: img.tagName, src: img.getAttribute("src"), alt: img.getAttribute("alt"), hidden: img.getAttribute("aria-hidden"), square: ib.width > 0 && Math.abs(ib.width - ib.height) < 0.5 },
+      ini: { tag: ini.tagName, text: ini.textContent, hidden: ini.getAttribute("aria-hidden"), square: nb.width > 0 && Math.abs(nb.width - nb.height) < 0.5 },
+    };
+  }, [screen, { ...defaultPair.light.tokens, ...defaultStyle }]);
+  deepStrictEqual(got, {
+    img: { tag: "IMG", src: "media/sample.svg", alt: "", hidden: "true", square: true },
+    ini: { tag: "SPAN", text: "JK", hidden: "true", square: true },
+  });
+  await p.close();
 });
 
 test("React draws an owner message as a right-aligned tinted bubble with trailing files and time at 390 and 1440", async () => {

@@ -13334,6 +13334,17 @@ var linkable = (url2) => {
   const at2 = head.indexOf(":");
   return at2 < 0 || ["http", "https", "mailto", "tel", "sms"].includes(head.slice(0, at2).toLowerCase());
 };
+var imageUrl = (url2) => {
+  const s = url2.trim();
+  if (!s) return false;
+  const clean = s.replace(/[\u0000-\u0020\u007f-\u009f]/g, "");
+  const head = clean.split(/[/?#]/, 1)[0] ?? "";
+  const at2 = head.indexOf(":");
+  if (at2 < 0) return s.includes("/") || s.includes(".");
+  const scheme = head.slice(0, at2).toLowerCase();
+  if (scheme === "http" || scheme === "https") return true;
+  return scheme === "data" && head.slice(at2 + 1).toLowerCase() === "image" && clean[head.length] === "/";
+};
 var typed = (t, v) => t === "null" ? v === null : t === "array" ? Array.isArray(v) : t === "object" ? isObj(v) : t === "integer" ? Number.isInteger(v) : typeof v === t;
 function fits2(s, v) {
   if (typeof s === "boolean") return s;
@@ -14108,6 +14119,7 @@ export {
   hue,
   icons,
   ids,
+  imageUrl,
   images,
   import_,
   initial,

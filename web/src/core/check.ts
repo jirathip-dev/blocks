@@ -19,6 +19,19 @@ export const linkable = (url: string): boolean => {
   return at < 0 || ["http", "https", "mailto", "tel", "sms"].includes(head.slice(0, at).toLowerCase());
 };
 
+/// Whether a string is an image URL or path (http, https, data:image/ or relative path), as the crate's `image_url`.
+export const imageUrl = (url: string): boolean => {
+  const s = url.trim();
+  if (!s) return false;
+  const clean = s.replace(/[\u0000-\u0020\u007f-\u009f]/g, "");
+  const head = clean.split(/[/?#]/, 1)[0] ?? "";
+  const at = head.indexOf(":");
+  if (at < 0) return s.includes("/") || s.includes(".");
+  const scheme = head.slice(0, at).toLowerCase();
+  if (scheme === "http" || scheme === "https") return true;
+  return scheme === "data" && head.slice(at + 1).toLowerCase() === "image" && clean[head.length] === "/";
+};
+
 const typed = (t: string, v: unknown) =>
   t === "null" ? v === null : t === "array" ? Array.isArray(v) : t === "object" ? isObj(v) : t === "integer" ? Number.isInteger(v) : typeof v === t;
 

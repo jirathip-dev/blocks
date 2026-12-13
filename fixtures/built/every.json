@@ -3692,6 +3692,26 @@
       "type": "row"
     },
     {
+      "figure": {
+        "avatar": "media/sample.svg"
+      },
+      "id": "avatar",
+      "subtitle": "Sent a photo",
+      "title": "Nori",
+      "type": "row",
+      "value": "9:41"
+    },
+    {
+      "figure": {
+        "avatar": "JK"
+      },
+      "id": "initials",
+      "subtitle": "See you at noon",
+      "title": "Jay Kim",
+      "type": "row",
+      "value": "9:12"
+    },
+    {
       "avatars": [
         "JK",
         "AL"

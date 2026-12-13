@@ -174,6 +174,22 @@ pub(super) fn sample() -> Vec<Block> {
         .id("changed")
         .subtitle(Toned::Text("Overridden for this job".into()))
         .changed(true);
+    let avatar = Row::new("Nori")
+        .id("avatar")
+        .figure(Figure {
+            avatar: Some("media/sample.svg".into()),
+            ..Figure::default()
+        })
+        .subtitle(Toned::Text("Sent a photo".into()))
+        .value(Shown::Text("9:41".into()));
+    let initials = Row::new("Jay Kim")
+        .id("initials")
+        .figure(Figure {
+            avatar: Some("JK".into()),
+            ..Figure::default()
+        })
+        .subtitle(Toned::Text("See you at noon".into()))
+        .value(Shown::Text("9:12".into()));
     vec![
         Block::Row(Box::new(build().key("#686").badge(passed))),
         Block::Row(Box::new(doc())),
@@ -182,6 +198,8 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Row(Box::new(order())),
         Block::Row(Box::new(backlog())),
         Block::Row(Box::new(changed)),
+        Block::Row(Box::new(avatar)),
+        Block::Row(Box::new(initials)),
     ]
 }
 

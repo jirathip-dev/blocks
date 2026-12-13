@@ -558,7 +558,7 @@ import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
 import { createElement as createElement3, useEffect as useEffect3 } from "react";
-import { actionOf as actionOf2, figured, linkable as linkable2, toneGlyph, value as value3 } from "./core.js";
+import { actionOf as actionOf2, figured, imageUrl, linkable as linkable2, toneGlyph, value as value3 } from "./core.js";
 
 // src/core/chip.ts
 var linear = (c) => {
@@ -1246,9 +1246,14 @@ var avatars = (f, key4, th3, cls = "") => {
   return h("span", `b-stack${cls}`, { role: "img", "aria-label": said(f, th3) }, ...faces2.map((p) => createElement3(Face, { key: p.name, p, at: `${key4}:${p.name}` })), more == null ? null : h("span", "b-avatar more", { "aria-hidden": "true" }, `+${more}`));
 };
 var figure = (f, cls) => {
+  const av = f.avatar?.trim();
+  if (av) {
+    if (imageUrl(av)) return h("img", cls ? `rfv ${cls}` : "rfv", { src: av, alt: "", "aria-hidden": "true" });
+    return h("span", cls ? `rfv ini ${cls}` : "rfv ini", { "aria-hidden": "true" }, Array.from(av).slice(0, 2).join("").toUpperCase());
+  }
   const s = String(f.state);
   const { glyph: glyph2, word: word4, tone: tone3 } = figured(s);
-  return h("span", `rsg ${s} ${cls}`, { role: "img", "aria-label": word4, title: word4 }, h("i", `gl ${tone3}`, null, glyph2));
+  return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word4, title: word4 }, h("i", `gl ${tone3}`, null, glyph2));
 };
 function inline(s, stages) {
   const [stage2, ...rest] = stages;
