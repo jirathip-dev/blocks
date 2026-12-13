@@ -8309,6 +8309,129 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-footer.json",
+    "screen": {
+      "blocks": [
+        {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "foot-nav",
+          "label": "main",
+          "type": "nav"
+        },
+        {
+          "action": "save",
+          "fields": [
+            {
+              "label": "Site",
+              "name": "site",
+              "type": "text"
+            },
+            {
+              "label": "Shift",
+              "name": "shift",
+              "type": "text"
+            },
+            {
+              "label": "Foreman",
+              "name": "foreman",
+              "type": "text"
+            },
+            {
+              "label": "Notes",
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "id": "timesheet",
+          "type": "form"
+        }
+      ],
+      "footer": {
+        "actions": [
+          {
+            "action": "save-draft",
+            "form": "timesheet",
+            "label": "Save draft"
+          }
+        ],
+        "primary": {
+          "action": "submit",
+          "form": "timesheet",
+          "label": "Submit"
+        },
+        "subtitle": "Sun 20 Dec · 08:00–19:00",
+        "title": "7 people · 77 h"
+      },
+      "id": "footer",
+      "title": "Timesheet",
+      "type": "screen",
+      "width": "medium"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-hub.json",
     "screen": {
       "blocks": [
@@ -13272,8 +13395,8 @@
       },
       {
         "at": [
-          "/blocks/47",
-          "/blocks/57"
+          "/blocks/48",
+          "/blocks/58"
         ],
         "fault": "twice",
         "id": "chips"
@@ -13281,15 +13404,15 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/62"
+          "/blocks/63"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/48",
-          "/blocks/65"
+          "/blocks/49",
+          "/blocks/66"
         ],
         "fault": "twice",
         "id": "changed"
@@ -13297,15 +13420,15 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/75"
+          "/blocks/76"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/66",
-          "/blocks/82"
+          "/blocks/67",
+          "/blocks/83"
         ],
         "fault": "twice",
         "id": "code"
@@ -13313,7 +13436,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/93"
+          "/blocks/94"
         ],
         "fault": "twice",
         "id": "say"
@@ -13322,7 +13445,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/93"
+          "/blocks/94"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -13330,7 +13453,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/105"
+          "/blocks/106"
         ],
         "fault": "twice",
         "id": "bar"
@@ -13338,7 +13461,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/107"
+          "/blocks/108"
         ],
         "fault": "twice",
         "id": "side"
@@ -13346,7 +13469,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/114"
+          "/blocks/115"
         ],
         "fault": "twice",
         "id": "lines"
@@ -13354,7 +13477,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/131"
+          "/blocks/132"
         ],
         "fault": "twice",
         "id": "chat"
@@ -13362,7 +13485,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/154"
+          "/blocks/155"
         ],
         "fault": "twice",
         "id": "bare"
@@ -16039,6 +16162,133 @@
           "id": "call-sheet",
           "title": "Scout",
           "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "brand": {
+                "href": "#home",
+                "icon": "◈",
+                "label": "Workspace"
+              },
+              "empty": "No pages yet",
+              "fallback": {
+                "title": "main"
+              },
+              "footer": [
+                {
+                  "href": "#settings",
+                  "icon": "⚙",
+                  "label": "Settings"
+                }
+              ],
+              "groups": [
+                {
+                  "links": [
+                    {
+                      "href": "#home",
+                      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                      "label": "Home"
+                    },
+                    {
+                      "badge": {
+                        "count": 12
+                      },
+                      "current": true,
+                      "href": "#inbox",
+                      "icon": "✉",
+                      "label": "Inbox"
+                    }
+                  ]
+                },
+                {
+                  "links": [
+                    {
+                      "children": [
+                        {
+                          "href": "#spring",
+                          "label": "Spring launch"
+                        },
+                        {
+                          "href": "#archive",
+                          "label": "Archive"
+                        }
+                      ],
+                      "icon": "◆",
+                      "label": "Projects",
+                      "open": true
+                    },
+                    {
+                      "badge": {
+                        "count": 3,
+                        "tone": "bad"
+                      },
+                      "href": "#alerts",
+                      "icon": "⚑",
+                      "label": "Alerts"
+                    }
+                  ],
+                  "title": "Work"
+                }
+              ],
+              "id": "foot-nav",
+              "label": "main",
+              "type": "nav"
+            },
+            {
+              "action": "save",
+              "fallback": {
+                "title": "form"
+              },
+              "fields": [
+                {
+                  "label": "Site",
+                  "name": "site",
+                  "type": "text"
+                },
+                {
+                  "label": "Shift",
+                  "name": "shift",
+                  "type": "text"
+                },
+                {
+                  "label": "Foreman",
+                  "name": "foreman",
+                  "type": "text"
+                },
+                {
+                  "label": "Notes",
+                  "name": "notes",
+                  "type": "text"
+                }
+              ],
+              "id": "timesheet",
+              "type": "form"
+            }
+          ],
+          "fallback": {
+            "title": "Timesheet"
+          },
+          "footer": {
+            "actions": [
+              {
+                "action": "save-draft",
+                "form": "timesheet",
+                "label": "Save draft"
+              }
+            ],
+            "primary": {
+              "action": "submit",
+              "form": "timesheet",
+              "label": "Submit"
+            },
+            "subtitle": "Sun 20 Dec · 08:00–19:00",
+            "title": "7 people · 77 h"
+          },
+          "id": "footer",
+          "title": "Timesheet",
+          "type": "screen",
+          "width": "medium"
         },
         {
           "blocks": [

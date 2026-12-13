@@ -3718,6 +3718,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var done: Submit?
     public var figure: Figure?
     public var focus: Bool?
+    public var footer: ScreenFooter?
     public var header: ScreenHeader?
     public var id: String?
     public var large: Bool?
@@ -3741,7 +3742,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var url: String?
     public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, footer: ScreenFooter? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
         self.aside = aside
         self.at = at
@@ -3754,6 +3755,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.done = done
         self.figure = figure
         self.focus = focus
+        self.footer = footer
         self.header = header
         self.id = id
         self.large = large
@@ -3802,6 +3804,20 @@ public struct ScreenChrome: Codable, Equatable, Sendable {
     public init(corner: Act? = nil, search: SearchField? = nil) {
         self.corner = corner
         self.search = search
+    }
+}
+
+public struct ScreenFooter: Codable, Equatable, Sendable {
+    public var actions: [Act]?
+    public var primary: Act?
+    public var subtitle: String?
+    public var title: String?
+
+    public init(actions: [Act]? = nil, primary: Act? = nil, subtitle: String? = nil, title: String? = nil) {
+        self.actions = actions
+        self.primary = primary
+        self.subtitle = subtitle
+        self.title = title
     }
 }
 

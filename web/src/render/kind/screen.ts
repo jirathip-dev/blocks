@@ -12,7 +12,7 @@ import { svgIcon } from "../icon.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { avatars } from "../stack.ts";
 import { ticked } from "../text.ts";
-import { call, corner, find, pill } from "../chrome.ts";
+import { call, corner, find, footer, pill } from "../chrome.ts";
 import { openAt } from "../../opened.ts";
 
 const PULL = 36;
@@ -166,10 +166,11 @@ function pulls(s: HTMLElement, m: HTMLElement | null, find: ReturnType<typeof fi
   s.querySelector(":scope > .tabh > .sfo")?.addEventListener("click", () => find.open(true));
 }
 
-function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx): HTMLElement {
+function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx, foot: HTMLElement | null): HTMLElement {
   const main = el("div", "scr-main");
   main.dataset["kids"] = "";
   main.append(...kids(mains, c));
+  if (foot) main.append(foot);
   const opens: HTMLElement[] = [];
   const side = (bs: Blk[], at: boolean): HTMLElement[] => {
     if (!bs.length) return [];
@@ -192,22 +193,23 @@ function drawn(b: Screen, s: HTMLElement, c: Ctx): HTMLElement | null {
   const head = bar(b, c);
   if (b.chrome?.corner) head.push(corner(b.chrome.corner, c));
   if (b.call) head.push(call(b.call, c));
+  const barFoot = b.footer ? footer(b.footer, c) : null;
   const foot = b.chrome?.search ? [find(b.chrome.search, c)] : [];
   const hit = b.search?.value ? b.search : null;
   const split = hit ? null : columns(b);
   if (split) {
     const [rails, start, mains, end] = split;
     s.classList.add("split");
-    s.append(...head, ...kids(rails, c), cols(b, [start, mains, end], c), ...foot);
+    s.append(...head, ...kids(rails, c), cols(b, [start, mains, end], c, barFoot), ...foot);
     return null;
   }
   if (b.pill) head.push(pill(b.pill, null));
-  s.append(...head, ...(hit ? found(hit, c) : kids(b.blocks, c)), ...foot);
+  s.append(...head, ...(hit ? found(hit, c) : kids(b.blocks, c)), ...(barFoot ? [barFoot] : []), ...foot);
   if (!b.focus && b.header?.look !== "floating") return null;
   const pinned = new Set<Element>(s.querySelector(":scope > .tkb") ? head : []);
   const m = el("div", "msgs");
-  m.append(...Array.from(s.children).filter((e) => !pinned.has(e) && !e.matches(".row.sticky, .cmp, .tabh.float, .tkb")));
-  s.insertBefore(m, s.querySelector(":scope > .cmp"));
+  m.append(...Array.from(s.children).filter((e) => !pinned.has(e) && !e.matches(".row.sticky, .cmp, .tabh.float, .tkb, .scr-foot, .scr-find")));
+  s.insertBefore(m, s.querySelector(":scope > .cmp, :scope > .scr-foot, :scope > .scr-find"));
   return m;
 }
 

@@ -1,10 +1,10 @@
-import type { Act, ScreenCall, ScreenPill, SearchField } from "../gen/types.ts";
+import type { Act, ScreenCall, ScreenFooter, ScreenPill, SearchField } from "../gen/types.ts";
 import { fire, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
 import { svgIcon } from "./icon.ts";
 import { field } from "./kind/form.ts";
-import { drawerShown } from "./menu.ts";
+import { drawerShown, menu } from "./menu.ts";
 
 /// A button doing `a`: its line icon before its label, or the icon alone in a round glass circle named by the label when `round`.
 export function pressed(a: Act, cls: string, c: Ctx, round = false): HTMLElement {
@@ -25,6 +25,25 @@ export function find(s: SearchField, c: Ctx): HTMLElement {
   const d = field({ ...s, type: "search" }, `draft:${c.screen}:find:`, c);
   d.row.classList.add("solo");
   return h("div", "scr-find", d.row);
+}
+
+/// The sticky action bar at the bottom of the screen's main column: summary text on the start side and buttons (secondary, then primary) on the end side.
+export function footer(f: ScreenFooter, c: Ctx): HTMLElement {
+  const title = f.title || "";
+  const sub = f.subtitle || "";
+  const acts = f.actions ?? [];
+  const one = (a: Act, primary: boolean) => {
+    const cls = [primary && "primary", a.tone === "bad" && "bad"].filter(Boolean).join(" ");
+    return a.menu ? menu(a.label, a.label, a.menu, cls, c) : [pressed(a, cls, c)];
+  };
+  const parts: HTMLElement[] = [];
+  if (title || sub) parts.push(h("div", "scr-fs", ...(title ? [h("span", "scr-ft", title)] : []), ...(sub ? [h("span", "scr-fu", sub)] : [])));
+  const buttons = [...acts.flatMap((a) => one(a, false)), ...(f.primary ? one(f.primary, true) : [])];
+  if (buttons.length) parts.push(h("div", "scr-fa", ...buttons));
+  const box = h("div", "scr-foot", ...parts);
+  box.setAttribute("role", "region");
+  box.setAttribute("aria-label", title || "Actions");
+  return box;
 }
 
 /// The centred header pill: `side` is the end column it shows and hides, a sheet where that column has left the page.

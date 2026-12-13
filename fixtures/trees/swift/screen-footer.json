@@ -1,0 +1,28 @@
+{
+  "kind": "screen",
+  "id": "footer",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Timesheet",
+  "children": [
+    {
+      "kind": "nav",
+      "id": "foot-nav",
+      "variant": null,
+      "drawn": "native",
+      "role": "navigation",
+      "name": "main",
+      "children": []
+    },
+    {
+      "kind": "form",
+      "id": "timesheet",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "timesheet",
+      "children": []
+    }
+  ]
+}

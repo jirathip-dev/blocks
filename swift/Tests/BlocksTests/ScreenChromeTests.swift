@@ -54,4 +54,29 @@ final class ScreenChromeTests: XCTestCase {
             }
         }
     }
+
+    func testAScreenFooterRendersItsSummaryAndButtonsAt390And1440AndRespectsEnabled() throws {
+        let foot = try fixture("screen-footer")
+        for width in [390.0, 1440.0] {
+            let root = try tree(foot, width)
+            XCTAssertEqual(root.name, "Timesheet")
+            XCTAssertNotNil(rect(root, "timesheet"), "at \(width)")
+        }
+        let gated: [String: Any] = [
+            "type": "screen",
+            "id": "g",
+            "title": "Timesheet",
+            "state": ["dirty": false, "ready": true],
+            "blocks": [],
+            "footer": [
+                "title": "7 people · 77 h",
+                "actions": [["label": "Save draft", "action": "save-draft", "enabled": ["get": "dirty"]]],
+                "primary": ["label": "Submit", "action": "submit", "enabled": ["get": "ready"]],
+            ],
+        ]
+        let raw = try JSONDecoder().decode(JSONValue.self, from: JSONSerialization.data(withJSONObject: gated))
+        let view = Behaviour(raw, state: Behaviour.state(raw))
+        XCTAssertTrue(view.acts.contains("save-draft"))
+        XCTAssertFalse(view.acts.contains("submit"))
+    }
 }

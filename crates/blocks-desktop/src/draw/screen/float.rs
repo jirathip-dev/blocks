@@ -31,6 +31,9 @@ pub(super) fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
         .show(ui, |ui| {
             ui.add_space(HEAD);
             super::body(b, all, ui, cx);
+            if let Some(f) = &b.footer {
+                super::footer(f, ui, cx);
+            }
         });
     let view = shown.inner_rect;
     let rest = resting(ui, shown.id, shown.state.clamped_offset().y);

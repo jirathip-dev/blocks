@@ -39,7 +39,12 @@ internal struct ScreenBlock: View {
             if let corner = block.chrome?.corner { ToolbarItemView(item: corner).padding(Token.s2) }
         }
         .safeAreaInset(edge: .bottom) {
-            if let search = block.chrome?.search { SearchPill(field: search).padding(Token.s2) }
+            if block.footer != nil || block.chrome?.search != nil {
+                VStack(spacing: 0) {
+                    if let footer = block.footer { ScreenFooterBar(footer: footer) }
+                    if let search = block.chrome?.search { SearchPill(field: search).padding(Token.s2) }
+                }
+            }
         }
         .modifier(Grounded())
         .modifier(BuildsUp())

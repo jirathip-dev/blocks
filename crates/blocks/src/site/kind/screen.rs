@@ -41,17 +41,27 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         call(w, c);
     }
     let pill = b.get("pill").filter(|p| p.is_object());
+    let foot = b.get("footer").filter(|f| f.is_object());
     if let Some(hits) = hits {
         draw_hits(w, &hits, search, float, &find_id);
+        if let Some(f) = foot {
+            footer(w, f);
+        }
     } else if let Some(cols) = split {
-        split_cols(w, b, cols, pill);
+        split_cols(w, b, cols, pill, foot);
     } else if float {
         draw_float(w, b, search, pill, &find_id);
+        if let Some(f) = foot {
+            footer(w, f);
+        }
     } else {
         if let Some(p) = pill {
             header_pill(w, p, None);
         }
         kids(w, list(b, "blocks"));
+        if let Some(f) = foot {
+            footer(w, f);
+        }
     }
     if let Some(s) = chrome.and_then(|c| c.get("search")).and_then(Value::as_object) {
         pinned_search(w, s);
@@ -101,7 +111,7 @@ fn stays(b: &Value) -> bool {
     }
 }
 
-fn split_cols(w: &mut W<'_>, b: &Value, cols: Columns<'_>, pill: Option<&Value>) {
+fn split_cols(w: &mut W<'_>, b: &Value, cols: Columns<'_>, pill: Option<&Value>, foot: Option<&Value>) {
     let Columns { rails, start, main, side } = cols;
     let [rails, start, main, side] = [rails, start, main, side].map(|bs| bs.into_iter().cloned().collect::<Vec<Value>>());
     let at = get(b, "id").unwrap_or("screen");
@@ -120,9 +130,59 @@ fn split_cols(w: &mut W<'_>, b: &Value, cols: Columns<'_>, pill: Option<&Value>)
         header_pill(w, p, (!side.blocks.is_empty()).then_some(side.id.as_str()));
     }
     kids(w, &main);
+    if let Some(f) = foot {
+        footer(w, f);
+    }
     w.close("div");
     side.draw(w);
     w.close("div");
+}
+
+fn footer(w: &mut W<'_>, f: &Value) {
+    let title = get(f, "title").filter(|t| !t.is_empty());
+    let sub = get(f, "subtitle").filter(|s| !s.is_empty());
+    let acts = list(f, "actions");
+    let primary = f.get("primary").filter(|p| p.is_object());
+    let name = title.unwrap_or("Actions");
+    w.open("div", "scr-foot", &[("role", "region"), ("aria-label", name)]);
+    if title.is_some() || sub.is_some() {
+        w.open("div", "scr-fs", &[]);
+        if let Some(t) = title {
+            w.el("span", "scr-ft", t);
+        }
+        if let Some(s) = sub {
+            w.el("span", "scr-fu", s);
+        }
+        w.close("div");
+    }
+    if !acts.is_empty() || primary.is_some() {
+        w.open("div", "scr-fa", &[]);
+        for a in acts {
+            foot_act(w, a, false);
+        }
+        if let Some(p) = primary {
+            foot_act(w, p, true);
+        }
+        w.close("div");
+    }
+    w.close("div");
+}
+
+fn foot_act(w: &mut W<'_>, a: &Value, primary: bool) {
+    let bad = get(a, "tone") == Some("bad");
+    let cls = match (primary, bad) {
+        (true, true) => "primary bad",
+        (true, false) => "primary",
+        (false, true) => "bad",
+        (false, false) => "",
+    };
+    match a.get("menu").and_then(Value::as_array) {
+        Some(acts) => {
+            let label = shown(a.get("label"));
+            menu(w, &label, &label, acts, cls, &On { block: None, said: None });
+        }
+        None => pressed(w, a, cls, false),
+    }
 }
 
 fn pinned_search(w: &mut W<'_>, s: &Map<String, Value>) {

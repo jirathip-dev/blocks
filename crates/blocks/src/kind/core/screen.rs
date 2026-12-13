@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::expr::{Expr, Lit, State};
 use crate::kind::sample::field;
 use crate::kind::{
-    Act, Block, Button, ButtonStyle, Card, Choice, ChoiceOption, Composer, ComposerChip, ComposerLook, Confirm, Fields, Figure, Form, Hero,
+    Act, Block, Button, ButtonStyle, Card, Choice, ChoiceOption, Composer, ComposerChip, ComposerLook, Confirm, Fields, Figure, Fit, Form, Hero,
     Label, List, Locale, Message, Modal, ModalPhone, ModalVariant, NavPhone, Part, Pending, Role, Row, SearchField, Section, SectionEdge,
     SectionFold, SectionFoot, Shown, Span, Stat, Submit, Tap, Text, Tone, Toned,
 };
@@ -59,10 +59,20 @@ wire! {
         avatar: Option<String>,
     }
 }
+
+wire! {
+    /// A sticky action bar at the bottom of the screen: summary `title` and `subtitle` on the start side and up to three buttons on the end side (secondary `actions` before the `primary` action); stays above the phone bottom nav and reserves its height so it never covers content.
+    pub struct ScreenFooter {
+        title: Option<String>,
+        subtitle: Option<String>,
+        actions: Option<Vec<Act>>,
+        primary: Option<Act>,
+    }
+}
 words!(ScreenWidth { Narrow, Medium, Wide });
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, and `search` adds a search field hidden at the top of the scroll.
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, `search` adds a search field hidden at the top of the scroll, and `footer` pins a sticky action bar (summary and up to three buttons, one primary) at the bottom of the main column, above the phone bottom nav.
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -97,7 +107,20 @@ kind! {
         chrome: Option<ScreenChrome>,
         pill: Option<ScreenPill>,
         call: Option<ScreenCall>,
+        footer: Option<ScreenFooter>,
     }
+}
+
+impl Fit for Screen {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|s| {
+        let f = s.footer.as_ref()?;
+        let n = f.actions.as_ref().map_or(0, Vec::len) + usize::from(f.primary.is_some());
+        match n {
+            0 => Some("a footer with no buttons".into()),
+            4.. => Some("a footer with more than three buttons".into()),
+            _ => None,
+        }
+    });
 }
 
 pub(super) fn sample() -> Vec<Block> {
@@ -109,7 +132,7 @@ pub(super) fn sample() -> Vec<Block> {
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
     let mut all = vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), chat(), crew(), inbox(None), inbox(Some("ship")), inbox(Some("zebra")), opened(), bare(), column(), stacked("two", &["Ana", "Ben"]), stacked("three", &["Ana", "Ben", "Chai"]), stacked("six", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"])];
-    all.extend([home(), split(true), split(false), call(false), call(true)]);
+    all.extend([home(), split(true), split(false), call(false), call(true), footer()]);
     all
 }
 
@@ -679,5 +702,35 @@ fn inbox(q: Option<&str>) -> Block {
         .title("Chats")
         .search(search)
         .blocks(vec![Block::List(Box::new(List::new(rows).id(format!("{id}-list"))))]);
+    Block::Screen(Box::new(screen))
+}
+
+fn footer() -> Block {
+    let fields = vec![
+        field("site", "Site"),
+        field("shift", "Shift"),
+        field("foreman", "Foreman"),
+        field("notes", "Notes"),
+    ];
+    let form_act = |label: &str, action: &str| Act {
+        form: Some("timesheet".into()),
+        ..act(label, action)
+    };
+    let bar = ScreenFooter {
+        title: Some("7 people · 77 h".into()),
+        subtitle: Some("Sun 20 Dec · 08:00–19:00".into()),
+        actions: Some(vec![form_act("Save draft", "save-draft")]),
+        primary: Some(form_act("Submit", "submit")),
+    };
+    let blocks = vec![
+        Block::Nav(Box::new(super::nav::side().id("foot-nav"))),
+        Block::Form(Box::new(Form::new(fields).id("timesheet").action("save"))),
+    ];
+    let screen = Screen::new()
+        .id("footer")
+        .title("Timesheet")
+        .width(ScreenWidth::Medium)
+        .blocks(blocks)
+        .footer(bar);
     Block::Screen(Box::new(screen))
 }

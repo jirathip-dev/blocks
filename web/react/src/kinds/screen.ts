@@ -6,7 +6,7 @@ import { act, avatars, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { svgIcon } from "../icon.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
-import { call, corner, find, pill } from "../chrome.ts";
+import { call, corner, find, footer, pill } from "../chrome.ts";
 import { openAt } from "../../../src/opened.ts";
 
 const widths = new Set(["narrow", "medium", "wide"]);
@@ -151,13 +151,13 @@ function useSearch(b: Screen, cx: Ctx, find: Find) {
   return { box, hits, none };
 }
 
-function split(b: Screen, split: NonNullable<ReturnType<typeof columns>>, cls: string, attrs: Record<string, unknown>, lead: ReactNode[], foot: ReactNode) {
+function split(b: Screen, split: NonNullable<ReturnType<typeof columns>>, cls: string, attrs: Record<string, unknown>, lead: ReactNode[], barFoot: ReactNode, foot: ReactNode) {
   const at = String(b.id ?? "screen");
   const cols = ([[split[1], true], [split[3], false]] as const).map(([bs, start]) => (bs.length ? { bs, k: sideColumn(bs, start, at, start ? undefined : b.pill) } : null));
   const open = cols.map((c) => (c?.k.drawer ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null));
   const side = cols.map((c) => (c ? h("aside", c.k.cls, { "aria-label": c.k.label, tabIndex: b.pill && !c.k.cls.includes("start") ? -1 : undefined, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids(c.bs)) : null));
   const lid = b.pill ? pill(b.pill, cols[1]?.k.id ?? null) : null;
-  return h("div", `${cls} split`, attrs, ...lead, ...kids(split[0]), h("div", "scr-cols", null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids(split[2])), side[1]), foot);
+  return h("div", `${cls} split`, attrs, ...lead, ...kids(split[0]), h("div", "scr-cols", null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids(split[2]), barFoot), side[1]), foot);
 }
 
 export function screen({ b, hooks }: V<Screen>) {
@@ -171,23 +171,24 @@ export function screen({ b, hooks }: V<Screen>) {
   const seek = useMemo<Find>(() => ({ open, input, show: (focus) => (setOpen(true), focus && queueMicrotask(() => input.current?.focus())), shut: () => setOpen(false) }), [open]);
   useMoves(root, b, seek, setMoving);
   const head = [top(b, cx, seek), b.chrome?.corner ? corner(b.chrome.corner, cx) : null, b.call ? call(b.call, cx) : null];
+  const barFoot = b.footer ? footer(b.footer, cx) : null;
   const foot = b.chrome?.search ? find(b.chrome.search, cx) : null;
   const float = b.header?.look === "floating";
   const attrs = { ...hooks, ref: root, "data-id": String(b.id), "data-width": b.width && widths.has(b.width) ? b.width : undefined };
   const cls = ["scr", b.narrow && "narrow", float && "float", moving && "moving"].filter(Boolean).join(" ");
-  return body(b, useSearch(b, cx, seek), { cls, attrs, head, foot, float });
+  return body(b, useSearch(b, cx, seek), { cls, attrs, head, barFoot, foot, float });
 }
 
-type Frame = { cls: string; attrs: Record<string, unknown>; head: ReactNode[]; foot: ReactNode; float: boolean };
+type Frame = { cls: string; attrs: Record<string, unknown>; head: ReactNode[]; barFoot: ReactNode; foot: ReactNode; float: boolean };
 
-function body(b: Screen, { box, hits, none }: ReturnType<typeof useSearch>, { cls, attrs, head, foot, float }: Frame) {
+function body(b: Screen, { box, hits, none }: ReturnType<typeof useSearch>, { cls, attrs, head, barFoot, foot, float }: Frame) {
   const bs = hits ?? b.blocks ?? [];
   const cols = hits ? null : columns(b);
-  if (cols) return split(b, cols, cls, attrs, [box, ...head], foot);
+  if (cols) return split(b, cols, cls, attrs, [box, ...head], barFoot, foot);
   const lead = b.pill ? pill(b.pill, null) : null;
-  if (!b.focus && !float) return h("div", cls, attrs, box, ...head, lead, none, ...kids(bs), foot);
+  if (!b.focus && !float) return h("div", cls, attrs, box, ...head, lead, none, ...kids(bs), barFoot, foot);
   const kept = bs.filter(stays);
   const at = kept.findIndex((x) => x.type === "composer");
   const cut = at < 0 ? kept.length : at;
-  return h("div", cls, attrs, ...kids(kept.slice(0, cut)), ...(float ? head : []), h("div", "msgs", null, box, ...(float ? [] : head), lead, none, ...kids(bs.filter((x) => !stays(x)))), ...kids(kept.slice(cut)), foot);
+  return h("div", cls, attrs, ...kids(kept.slice(0, cut)), ...(float ? head : []), h("div", "msgs", null, box, ...(float ? [] : head), lead, none, ...kids(bs.filter((x) => !stays(x)))), ...kids(kept.slice(cut)), barFoot, foot);
 }

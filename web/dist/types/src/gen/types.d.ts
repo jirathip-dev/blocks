@@ -1425,6 +1425,7 @@ export type Screen = {
     done?: Submit | null;
     figure?: Figure | null;
     focus?: boolean | null;
+    footer?: ScreenFooter | null;
     header?: ScreenHeader | null;
     id?: string | null;
     large?: boolean | null;
@@ -1458,6 +1459,12 @@ export type ScreenCall = {
 export type ScreenChrome = {
     corner?: Act | null;
     search?: SearchField | null;
+};
+export type ScreenFooter = {
+    actions?: Act[] | null;
+    primary?: Act | null;
+    subtitle?: string | null;
+    title?: string | null;
 };
 export type ScreenHeader = {
     figures?: Figure[] | null;

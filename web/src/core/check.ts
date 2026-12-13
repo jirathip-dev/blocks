@@ -147,6 +147,15 @@ function unstat(s: Obj): string | undefined {
   return undefined;
 }
 
+function unscreen(s: Obj): string | undefined {
+  const f = s["footer"];
+  if (!isObj(f)) return undefined;
+  const n = (Array.isArray(f["actions"]) ? f["actions"].length : 0) + (isObj(f["primary"]) ? 1 : 0);
+  if (n === 0) return "a footer with no buttons";
+  if (n > 3) return "a footer with more than three buttons";
+  return undefined;
+}
+
 class Walk {
   ids = new Map<string, string>();
   acts = new Map<string, string>();
@@ -215,7 +224,7 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : kind === "stat" ? unstat(top) : undefined;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }

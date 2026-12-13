@@ -6399,7 +6399,7 @@ import { cloneElement, useContext as useContext31, useEffect as useEffect14, use
 import { apple, columns, faceName as faceName3, haptic as haptic10, initial as initial3, linkable as linkable11, navDrawer, pressed as pressed2, sideColumn, typing as typing4 } from "./core.js";
 
 // react/src/chrome.ts
-import { createElement as createElement30, useEffect as useEffect13, useState as useState27 } from "react";
+import { createElement as createElement30, Fragment as Fragment6, useEffect as useEffect13, useState as useState27 } from "react";
 import { actionOf as actionOf7, haptic as haptic9 } from "./core.js";
 function pressed(a, cls, cx, round4 = false, inner, name) {
   const k = actionOf7(a);
@@ -6414,6 +6414,27 @@ function pressed(a, cls, cx, round4 = false, inner, name) {
 var corner = (a, cx) => h("div", "scr-corner", null, pressed(a, "scr-rnd", cx, true));
 var find2 = (s, cx) => h("div", "scr-find", null, field({ ...s, type: "search" }, `draft:${cx.screen}:find:`, cx, { sent: {}, wait: () => {
 }, form: `${cx.screen}:find`, solo: true }));
+function footer2(f, cx) {
+  const title = f.title || "";
+  const sub = f.subtitle || "";
+  const acts2 = f.actions ?? [];
+  const one = (a, primary, key4) => {
+    const cls = [primary && "primary", a.tone === "bad" && "bad"].filter(Boolean).join(" ");
+    if (a.menu) return createElement30(Fragment6, { key: key4 }, menu(a.label, a.label, a.menu, cls));
+    const svg2 = svgIcon(a.icon);
+    const inner = [svg2, h("span", "as-button-label", null, a.label)];
+    const k = actionOf7(a);
+    const url2 = urlOf(a.tap);
+    const go3 = () => a.tap ? (haptic9(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
+    const attrs = { key: key4, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
+    if (url2) return h("a", `btn ${cls}`.trim(), { ...attrs, ...out(url2) }, ...inner);
+    return h("button", cls, { ...attrs, type: "button", onClick: go3, disabled: k !== void 0 && cx.v.acts.has(k) || void 0 }, ...inner);
+  };
+  const summary = title || sub ? h("div", "scr-fs", null, title ? h("span", "scr-ft", null, title) : null, sub ? h("span", "scr-fu", null, sub) : null) : null;
+  const buttons2 = [...acts2.map((a, i) => one(a, false, `a-${i}`)), ...f.primary ? [one(f.primary, true, "p")] : []];
+  const bar6 = buttons2.length ? h("div", "scr-fa", null, ...buttons2) : null;
+  return h("div", "scr-foot", { role: "region", "aria-label": title || "Actions" }, summary, bar6);
+}
 function pill(p, side2) {
   return createElement30(Pill2, { p, side: side2 });
 }
@@ -6607,13 +6628,13 @@ function useSearch(b, cx, find3) {
   const none2 = hits2 && !hits2.length ? h("p", "sfn", null, `No chats or messages match \u201C${b.search?.value ?? ""}\u201D.`) : null;
   return { box: box4, hits: hits2, none: none2 };
 }
-function split2(b, split3, cls, attrs, lead, foot3) {
+function split2(b, split3, cls, attrs, lead, barFoot, foot3) {
   const at3 = String(b.id ?? "screen");
   const cols2 = [[split3[1], true], [split3[3], false]].map(([bs, start2]) => bs.length ? { bs, k: sideColumn(bs, start2, at3, start2 ? void 0 : b.pill) } : null);
   const open2 = cols2.map((c) => c?.k.drawer ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null);
   const side2 = cols2.map((c) => c ? h("aside", c.k.cls, { "aria-label": c.k.label, tabIndex: b.pill && !c.k.cls.includes("start") ? -1 : void 0, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids2(c.bs)) : null);
   const lid = b.pill ? pill(b.pill, cols2[1]?.k.id ?? null) : null;
-  return h("div", `${cls} split`, attrs, ...lead, ...kids2(split3[0]), h("div", "scr-cols", null, ...open2, side2[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids2(split3[2])), side2[1]), foot3);
+  return h("div", `${cls} split`, attrs, ...lead, ...kids2(split3[0]), h("div", "scr-cols", null, ...open2, side2[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids2(split3[2]), barFoot), side2[1]), foot3);
 }
 function screen({ b, hooks: hooks4 }) {
   const cx = useContext31(Cx);
@@ -6626,22 +6647,23 @@ function screen({ b, hooks: hooks4 }) {
   const seek = useMemo3(() => ({ open: open2, input: input4, show: (focus) => (setOpen(true), focus && queueMicrotask(() => input4.current?.focus())), shut: () => setOpen(false) }), [open2]);
   useMoves(root, b, seek, setMoving);
   const head6 = [top3(b, cx, seek), b.chrome?.corner ? corner(b.chrome.corner, cx) : null, b.call ? call(b.call, cx) : null];
+  const barFoot = b.footer ? footer2(b.footer, cx) : null;
   const foot3 = b.chrome?.search ? find2(b.chrome.search, cx) : null;
   const float2 = b.header?.look === "floating";
   const attrs = { ...hooks4, ref: root, "data-id": String(b.id), "data-width": b.width && widths.has(b.width) ? b.width : void 0 };
   const cls = ["scr", b.narrow && "narrow", float2 && "float", moving && "moving"].filter(Boolean).join(" ");
-  return body3(b, useSearch(b, cx, seek), { cls, attrs, head: head6, foot: foot3, float: float2 });
+  return body3(b, useSearch(b, cx, seek), { cls, attrs, head: head6, barFoot, foot: foot3, float: float2 });
 }
-function body3(b, { box: box4, hits: hits2, none: none2 }, { cls, attrs, head: head6, foot: foot3, float: float2 }) {
+function body3(b, { box: box4, hits: hits2, none: none2 }, { cls, attrs, head: head6, barFoot, foot: foot3, float: float2 }) {
   const bs = hits2 ?? b.blocks ?? [];
   const cols2 = hits2 ? null : columns(b);
-  if (cols2) return split2(b, cols2, cls, attrs, [box4, ...head6], foot3);
+  if (cols2) return split2(b, cols2, cls, attrs, [box4, ...head6], barFoot, foot3);
   const lead = b.pill ? pill(b.pill, null) : null;
-  if (!b.focus && !float2) return h("div", cls, attrs, box4, ...head6, lead, none2, ...kids2(bs), foot3);
+  if (!b.focus && !float2) return h("div", cls, attrs, box4, ...head6, lead, none2, ...kids2(bs), barFoot, foot3);
   const kept4 = bs.filter(stays);
   const at3 = kept4.findIndex((x) => x.type === "composer");
   const cut = at3 < 0 ? kept4.length : at3;
-  return h("div", cls, attrs, ...kids2(kept4.slice(0, cut)), ...float2 ? head6 : [], h("div", "msgs", null, box4, ...float2 ? [] : head6, lead, none2, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept4.slice(cut)), foot3);
+  return h("div", cls, attrs, ...kids2(kept4.slice(0, cut)), ...float2 ? head6 : [], h("div", "msgs", null, box4, ...float2 ? [] : head6, lead, none2, ...kids2(bs.filter((x) => !stays(x)))), ...kids2(kept4.slice(cut)), barFoot, foot3);
 }
 
 // react/src/kinds/secret.ts
@@ -8366,7 +8388,7 @@ var Block = memo(function Block2({ b, cont = false, ahead = false }) {
 });
 
 // react/src/command.ts
-import { createElement as createElement36, Fragment as Fragment6, useEffect as useEffect18, useLayoutEffect as useLayoutEffect17, useRef as useRef35, useState as useState35 } from "react";
+import { createElement as createElement36, Fragment as Fragment7, useEffect as useEffect18, useLayoutEffect as useLayoutEffect17, useRef as useRef35, useState as useState35 } from "react";
 import { apple as apple3, pressed as pressed4 } from "./core.js";
 var rows3 = (d3) => Array.from(d3.querySelectorAll(".mdb .row.tap"));
 var field3 = (d3) => d3.querySelector('.mdb input[type="search"]');
@@ -8434,7 +8456,7 @@ function Palette({ p, c }) {
   const body5 = h("div", "mdb", { id: "b-cmd-rows", role: "listbox", "aria-label": label5 }, createElement36(Cx.Provider, { value: cx }, ...kids2(c.screen.blocks)));
   const cancel = (e) => (e.preventDefault(), close3());
   const dialog = h("dialog", "md dlg b-cmd", { ref: box4, "aria-label": label5, "aria-modal": "true", onCancel: cancel, onClick: clicked, onKeyDownCapture: keys3 }, head6, body5, h("footer", "b-cmd__keys", null, "\u2191 \u2193 move \xB7 Enter runs \xB7 Esc closes"));
-  return createElement36(Fragment6, null, dialog, ask);
+  return createElement36(Fragment7, null, dialog, ask);
 }
 
 // react/src/view.ts

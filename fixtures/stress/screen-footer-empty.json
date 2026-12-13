@@ -1,0 +1,23 @@
+{
+  "blocks": [],
+  "footer": {
+    "actions": [
+      {
+        "action": "save-draft",
+        "form": "timesheet",
+        "label": "Save draft"
+      }
+    ],
+    "primary": {
+      "action": "submit",
+      "form": "timesheet",
+      "label": "Submit"
+    },
+    "subtitle": "Sun 20 Dec · 08:00–19:00",
+    "title": "7 people · 77 h"
+  },
+  "id": "footer",
+  "title": "Timesheet",
+  "type": "screen",
+  "width": "medium"
+}

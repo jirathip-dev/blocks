@@ -2644,6 +2644,133 @@
     {
       "blocks": [
         {
+          "brand": {
+            "href": "#home",
+            "icon": "◈",
+            "label": "Workspace"
+          },
+          "empty": "No pages yet",
+          "fallback": {
+            "title": "main"
+          },
+          "footer": [
+            {
+              "href": "#settings",
+              "icon": "⚙",
+              "label": "Settings"
+            }
+          ],
+          "groups": [
+            {
+              "links": [
+                {
+                  "href": "#home",
+                  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+                  "label": "Home"
+                },
+                {
+                  "badge": {
+                    "count": 12
+                  },
+                  "current": true,
+                  "href": "#inbox",
+                  "icon": "✉",
+                  "label": "Inbox"
+                }
+              ]
+            },
+            {
+              "links": [
+                {
+                  "children": [
+                    {
+                      "href": "#spring",
+                      "label": "Spring launch"
+                    },
+                    {
+                      "href": "#archive",
+                      "label": "Archive"
+                    }
+                  ],
+                  "icon": "◆",
+                  "label": "Projects",
+                  "open": true
+                },
+                {
+                  "badge": {
+                    "count": 3,
+                    "tone": "bad"
+                  },
+                  "href": "#alerts",
+                  "icon": "⚑",
+                  "label": "Alerts"
+                }
+              ],
+              "title": "Work"
+            }
+          ],
+          "id": "foot-nav",
+          "label": "main",
+          "type": "nav"
+        },
+        {
+          "action": "save",
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "label": "Site",
+              "name": "site",
+              "type": "text"
+            },
+            {
+              "label": "Shift",
+              "name": "shift",
+              "type": "text"
+            },
+            {
+              "label": "Foreman",
+              "name": "foreman",
+              "type": "text"
+            },
+            {
+              "label": "Notes",
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "id": "timesheet",
+          "type": "form"
+        }
+      ],
+      "fallback": {
+        "title": "Timesheet"
+      },
+      "footer": {
+        "actions": [
+          {
+            "action": "save-draft",
+            "form": "timesheet",
+            "label": "Save draft"
+          }
+        ],
+        "primary": {
+          "action": "submit",
+          "form": "timesheet",
+          "label": "Submit"
+        },
+        "subtitle": "Sun 20 Dec · 08:00–19:00",
+        "title": "7 people · 77 h"
+      },
+      "id": "footer",
+      "title": "Timesheet",
+      "type": "screen",
+      "width": "medium"
+    },
+    {
+      "blocks": [
+        {
           "id": "modal-note",
           "markdown": "Pick a name",
           "type": "text"

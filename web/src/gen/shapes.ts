@@ -8548,6 +8548,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "footer": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenFooter"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "header": {
         "anyOf": [
           {
@@ -8780,6 +8790,42 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenFooter": {
+    "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "primary": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
         ]
       }
     },

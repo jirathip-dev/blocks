@@ -1,11 +1,11 @@
-import { createElement, type ReactNode, useEffect, useState } from "react";
-import { type Act, actionOf, haptic, type ScreenCall, type ScreenPill, type SearchField } from "../../src/core/index.ts";
+import { createElement, Fragment, type ReactNode, useEffect, useState } from "react";
+import { type Act, actionOf, haptic, type ScreenCall, type ScreenFooter, type ScreenPill, type SearchField } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { out, sends, urlOf } from "./draw.ts";
 import { h } from "./h.ts";
 import { svgIcon } from "./icon.ts";
 import { field } from "./kinds/form.ts";
-import { drawerShown } from "./menu.ts";
+import { drawerShown, menu } from "./menu.ts";
 
 /// A button doing `a`: its line icon before its label, or the icon alone in a round glass circle named by the label when `round`; `inner` and `name` replace what it shows and its name.
 export function pressed(a: Act, cls: string, cx: Ctx, round = false, inner?: ReactNode[], name?: string) {
@@ -24,6 +24,29 @@ export const corner = (a: Act, cx: Ctx) => h("div", "scr-corner", null, pressed(
 
 /// The search pill pinned to the screen's bottom, the blocks scrolling under it with a fade.
 export const find = (s: SearchField, cx: Ctx) => h("div", "scr-find", null, field({ ...s, type: "search" }, `draft:${cx.screen}:find:`, cx, { sent: {}, wait: () => {}, form: `${cx.screen}:find`, solo: true }));
+
+/// The sticky action bar at the bottom of the screen's main column: summary text on the start side and buttons (secondary, then primary) on the end side.
+export function footer(f: ScreenFooter, cx: Ctx) {
+  const title = f.title || "";
+  const sub = f.subtitle || "";
+  const acts = f.actions ?? [];
+  const one = (a: Act, primary: boolean, key: string) => {
+    const cls = [primary && "primary", a.tone === "bad" && "bad"].filter(Boolean).join(" ");
+    if (a.menu) return createElement(Fragment, { key }, menu(a.label, a.label, a.menu, cls));
+    const svg = svgIcon(a.icon);
+    const inner = [svg, h("span", "as-button-label", null, a.label)];
+    const k = actionOf(a);
+    const url = urlOf(a.tap);
+    const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
+    const attrs = { key, "data-action": sends(a.tap, a.action), "data-act": k || undefined };
+    if (url) return h("a", `btn ${cls}`.trim(), { ...attrs, ...out(url) }, ...inner);
+    return h("button", cls, { ...attrs, type: "button", onClick: go, disabled: (k !== undefined && cx.v.acts.has(k)) || undefined }, ...inner);
+  };
+  const summary = title || sub ? h("div", "scr-fs", null, title ? h("span", "scr-ft", null, title) : null, sub ? h("span", "scr-fu", null, sub) : null) : null;
+  const buttons = [...acts.map((a, i) => one(a, false, `a-${i}`)), ...(f.primary ? [one(f.primary, true, "p")] : [])];
+  const bar = buttons.length ? h("div", "scr-fa", null, ...buttons) : null;
+  return h("div", "scr-foot", { role: "region", "aria-label": title || "Actions" }, summary, bar);
+}
 
 /// The centred header pill: it shows and hides the end column `side`, or opens it as a sheet where that column has left the page.
 export function pill(p: ScreenPill, side: string | null) {

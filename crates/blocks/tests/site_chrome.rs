@@ -116,3 +116,54 @@ fn a_route_shaped_back_path_renders_as_back_while_a_plain_label_is_kept() {
     );
     assert!(named.contains("‹ Chats"), "{named}");
 }
+
+#[test]
+fn the_screen_footer_draws_its_summary_and_buttons_and_stays_in_the_main_column_on_a_split_screen() {
+    let p = page("footer");
+    let at = |s: &str| p.find(s).unwrap_or_else(|| panic!("{s} in {p}"));
+    assert!(
+        p.contains("<div class=\"scr-foot\" role=\"region\" aria-label=\"7 people · 77 h\">"),
+        "{p}"
+    );
+    assert!(p.contains("<span class=\"scr-ft\">7 people · 77 h</span>"), "{p}");
+    assert!(
+        p.contains("<span class=\"scr-fu\">Sun 20 Dec · 08:00–19:00</span>"),
+        "{p}"
+    );
+    assert!(
+        p.contains("data-action=\"save-draft\"><span class=\"as-button-label\">Save draft</span>"),
+        "{p}"
+    );
+    assert!(p.contains("<button class=\"primary\" type=\"submit\""), "{p}");
+    assert!(
+        p.contains("data-action=\"submit\"><span class=\"as-button-label\">Submit</span>"),
+        "{p}"
+    );
+    assert!(at("data-id=\"timesheet\"") < at("class=\"scr-foot\""), "{p}");
+
+    let split = Built::new(serde_json::json!({
+        "type": "screen",
+        "id": "split-foot",
+        "title": "Review",
+        "state": {"can": false},
+        "blocks": [
+            {"type": "section", "id": "side", "title": "Side", "side": true, "blocks": [{"type": "text", "id": "st", "markdown": "Info"}]},
+            {"type": "text", "id": "main", "markdown": "Body"}
+        ],
+        "footer": {
+            "title": "3 items",
+            "primary": {"label": "Approve", "action": "approve", "enabled": {"get": "can"}}
+        }
+    }));
+    let html = site::fragment(&split, "/act");
+    let pos = |s: &str| html.find(s).unwrap_or_else(|| panic!("{s} in {html}"));
+    assert!(
+        pos("class=\"scr-main\"") < pos("class=\"scr-foot\"")
+            && pos("class=\"scr-foot\"") < pos("<aside class=\"scr-side\""),
+        "{html}"
+    );
+    assert!(
+        html.contains("<button class=\"primary\" disabled=\"\" type=\"submit\" form=\"b-f1\" data-action=\"approve\">"),
+        "{html}"
+    );
+}

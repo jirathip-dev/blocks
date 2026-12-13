@@ -277,7 +277,8 @@ var actionOf = (a) => {
   return typeof k === "string" ? k : void 0;
 };
 var acts = (b) => {
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const foot = rec(b["footer"]) ? [...list(b["footer"]["actions"]), ...rec(b["footer"]["primary"]) ? [b["footer"]["primary"]] : []] : [];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...foot, ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 var plain = (v) => v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null;
@@ -9710,6 +9711,16 @@ var defs = {
           "null"
         ]
       },
+      "footer": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenFooter"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "header": {
         "anyOf": [
           {
@@ -9942,6 +9953,42 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenFooter": {
+    "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "primary": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
         ]
       }
     },
@@ -13463,6 +13510,14 @@ function unstat(s) {
   if (def !== void 0 && !seen.has(def)) return `\`pick.default\` \`${def}\` names no tile`;
   return void 0;
 }
+function unscreen(s) {
+  const f = s["footer"];
+  if (!isObj(f)) return void 0;
+  const n = (Array.isArray(f["actions"]) ? f["actions"].length : 0) + (isObj(f["primary"]) ? 1 : 0);
+  if (n === 0) return "a footer with no buttons";
+  if (n > 3) return "a footer with more than three buttons";
+  return void 0;
+}
 var Walk = class {
   constructor(app) {
     this.ids = /* @__PURE__ */ new Map();
@@ -13527,7 +13582,7 @@ var Walk = class {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : kind === "stat" ? unstat(top) : void 0;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }

@@ -1,0 +1,118 @@
+{
+  "type": "screen",
+  "id": "footer",
+  "title": "Timesheet",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "foot-nav",
+      "label": "main",
+      "brand": {
+        "label": "Workspace",
+        "href": "#home",
+        "icon": "◈"
+      },
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Home",
+              "href": "#home",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
+            },
+            {
+              "label": "Inbox",
+              "href": "#inbox",
+              "icon": "✉",
+              "current": true,
+              "badge": {
+                "count": 12
+              }
+            }
+          ]
+        },
+        {
+          "title": "Work",
+          "links": [
+            {
+              "label": "Projects",
+              "icon": "◆",
+              "open": true,
+              "children": [
+                {
+                  "label": "Spring launch",
+                  "href": "#spring"
+                },
+                {
+                  "label": "Archive",
+                  "href": "#archive"
+                }
+              ]
+            },
+            {
+              "label": "Alerts",
+              "href": "#alerts",
+              "icon": "⚑",
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              }
+            }
+          ]
+        }
+      ],
+      "footer": [
+        {
+          "label": "Settings",
+          "href": "#settings",
+          "icon": "⚙"
+        }
+      ],
+      "empty": "No pages yet"
+    },
+    {
+      "type": "form",
+      "id": "timesheet",
+      "action": "save",
+      "fields": [
+        {
+          "type": "text",
+          "name": "site",
+          "label": "Site"
+        },
+        {
+          "type": "text",
+          "name": "shift",
+          "label": "Shift"
+        },
+        {
+          "type": "text",
+          "name": "foreman",
+          "label": "Foreman"
+        },
+        {
+          "type": "text",
+          "name": "notes",
+          "label": "Notes"
+        }
+      ]
+    }
+  ],
+  "width": "medium",
+  "footer": {
+    "title": "7 people · 77 h",
+    "subtitle": "Sun 20 Dec · 08:00–19:00",
+    "actions": [
+      {
+        "label": "Save draft",
+        "action": "save-draft",
+        "form": "timesheet"
+      }
+    ],
+    "primary": {
+      "label": "Submit",
+      "action": "submit",
+      "form": "timesheet"
+    }
+  }
+}

@@ -43,11 +43,16 @@ pub(super) fn sends(o: &Fields) -> Option<&str> {
 }
 
 pub(super) fn acts(o: &Fields) -> Vec<&Fields> {
+    let foot = o.get("footer").and_then(Value::as_object);
+    let foot_acts = foot
+        .into_iter()
+        .flat_map(|f| list(f, "actions").chain(f.get("primary").and_then(Value::as_object)));
     let mut all: Vec<&Fields> = ["actions", "swipe", "menu", "buttons"]
         .iter()
         .filter(|k| **k != "buttons" || Row::holds_acts(o, k))
         .flat_map(|k| list(o, k))
         .chain(list(o, "footer").flat_map(|f| list(f, "menu")))
+        .chain(foot_acts)
         .collect();
     all.extend(o.get("button").and_then(Value::as_object));
     let menus: Vec<&Fields> = all.iter().flat_map(|a| list(a, "menu")).collect();

@@ -111,3 +111,69 @@ private struct Wave: View {
         }
     }
 }
+
+/// A screen's sticky bottom action bar: summary title and subtitle on the start side, secondary and primary actions on the end side.
+internal struct ScreenFooterBar: View {
+    @Environment(\.look) private var look
+    internal let footer: ScreenFooter
+
+    internal var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center, spacing: Token.s4) {
+                summary
+                Spacer(minLength: Token.s2)
+                buttons
+            }
+            VStack(alignment: .leading, spacing: Token.s2) {
+                summary
+                HStack(spacing: Token.s2) {
+                    Spacer(minLength: 0)
+                    buttons
+                }
+            }
+        }
+        .padding(.horizontal, Token.s4)
+        .padding(.vertical, Token.s2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(look.palette.background)
+        .overlay(alignment: .top) { Rectangle().fill(look.palette.edge).frame(height: 1) }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(footer.title.flatMap { $0.isEmpty ? nil : $0 } ?? "Actions")
+    }
+
+    @ViewBuilder private var summary: some View {
+        let title = footer.title.flatMap { $0.isEmpty ? nil : $0 }
+        let sub = footer.subtitle.flatMap { $0.isEmpty ? nil : $0 }
+        if title != nil || sub != nil {
+            VStack(alignment: .leading, spacing: Scale.pad) {
+                if let title {
+                    Text(title).ui(Token.fs, .semibold, look).foregroundStyle(look.palette.foreground)
+                }
+                if let sub {
+                    Text(sub).ui(Token.meta, .regular, look).foregroundStyle(look.palette.mute)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var buttons: some View {
+        HStack(spacing: Token.s2) {
+            ForEach(Array((footer.actions ?? []).enumerated()), id: \.offset) { _, item in
+                button(item, primary: false)
+            }
+            if let primary = footer.primary {
+                button(primary, primary: true)
+            }
+        }
+    }
+
+    @ViewBuilder private func button(_ item: Act, primary: Bool) -> some View {
+        let tint: Color? = item.tone == .bad ? look.palette.red : nil
+        let label = CardButton(title: item.label, primary: primary, tint: tint).fixedSize(horizontal: true, vertical: false)
+        if let menu = item.menu, !menu.isEmpty {
+            MenuButton(name: item.label, said: item.label, acts: menu) { label }.environment(\.actionBlock, nil)
+        } else {
+            ActButton(source: Source(item)) { label }
+        }
+    }
+}

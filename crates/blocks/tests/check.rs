@@ -5,6 +5,7 @@ use serde_json::{json, Value};
 
 mod choice;
 mod extensions;
+mod footer;
 mod gauge;
 mod nav;
 

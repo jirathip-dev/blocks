@@ -1,5 +1,5 @@
-use blocks::{Block, Built, Screen, ScreenCall, ScreenPill, ScreenWidth, SectionEdge, SectionSide};
-use egui::{Align, Button, Frame, Layout, RichText, Role, Ui, WidgetInfo};
+use blocks::{Act, Block, Built, Screen, ScreenCall, ScreenFooter, ScreenPill, ScreenWidth, SectionEdge, SectionSide, Tone};
+use egui::{Align, Button, Color32, Frame, Layout, RichText, Role, Stroke, Ui, WidgetInfo};
 
 use crate::act;
 use crate::bidi;
@@ -13,6 +13,7 @@ mod float;
 pub(super) const DRAW: Option<Draw<Screen>> = Some(draw);
 
 const WIDE: f32 = 760.0;
+const FOOT_WIDE: f32 = 480.0;
 
 fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     cx.lit = b.at.as_deref().map(|at| super::message::opened(at, ui, cx));
@@ -30,6 +31,9 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     floats(b, ui, cx);
     if find::found(b).is_some() {
         body(b, all, ui, cx);
+        if let Some(f) = &b.footer {
+            footer(f, ui, cx);
+        }
     } else {
         capped(b, all, ui, cx);
     }
@@ -48,27 +52,43 @@ fn capped(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     };
     let pad = ((ui.available_width() - cap) / 2.0).floor();
     if pad <= 0.0 {
-        return columns(b, all, ui, cx);
+        return columns(b, all, b.footer.as_ref(), ui, cx);
     }
-    for run in all.chunk_by(|x, y| rail(x) == rail(y)) {
+    let mut drawn_foot = false;
+    let runs: Vec<&[Block]> = all.chunk_by(|x, y| rail(x) == rail(y)).collect();
+    let last_body = runs.iter().rposition(|r| !r.iter().any(rail));
+    for (i, run) in runs.iter().enumerate() {
         if run.iter().any(rail) {
             cx.blocks(ui, run);
             continue;
         }
+        let foot = (Some(i) == last_body).then_some(b.footer.as_ref()).flatten();
+        drawn_foot |= foot.is_some();
         ui.horizontal_top(|ui| {
             ui.add_space(pad);
             ui.vertical(|ui| {
                 ui.set_width(cap);
-                columns(b, run, ui, cx);
+                columns(b, run, foot, ui, cx);
             });
         });
+    }
+    if !drawn_foot {
+        if let Some(f) = &b.footer {
+            ui.horizontal_top(|ui| {
+                ui.add_space(pad);
+                ui.vertical(|ui| {
+                    ui.set_width(cap);
+                    footer(f, ui, cx);
+                });
+            });
+        }
     }
 }
 
 fn body(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     match find::found(b) {
         Some((q, hits)) => find::results(q, hits, ui, cx),
-        None => columns(b, all, ui, cx),
+        None => columns(b, all, None, ui, cx),
     }
 }
 
@@ -189,7 +209,7 @@ fn wave(ui: &mut Ui, cx: &Cx<'_>) {
     ui.ctx().request_repaint_after(std::time::Duration::from_millis(250));
 }
 
-fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+fn columns(b: &Screen, all: &[Block], foot: Option<&ScreenFooter>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let edge = |x: &Block| match x {
         Block::Section(s) => match s.side {
             Some(SectionSide::Flag(true) | SectionSide::Edge(SectionEdge::End)) => Some(false),
@@ -204,14 +224,18 @@ fn columns(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     let hid = if shut { std::mem::take(&mut end) } else { vec![] };
     let (rails, main): (Vec<Block>, Vec<Block>) = rest.into_iter().partition(rail);
     if b.focus == Some(true) || (start.is_empty() && end.is_empty() && hid.is_empty()) || main.is_empty() {
-        return cx.blocks(ui, all);
+        cx.blocks(ui, all);
+        if let Some(f) = foot {
+            footer(f, ui, cx);
+        }
+        return;
     }
     cx.blocks(ui, &rails);
-    sides(start, main, end, ui, cx);
+    sides(start, main, end, foot, ui, cx);
     cx.blocks(ui, &hid);
 }
 
-fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, foot: Option<&ScreenFooter>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let avail = ui.available_width();
     if avail >= WIDE {
         let gap = ui.spacing().item_spacing.x * 2.0;
@@ -220,14 +244,19 @@ fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, ui: &mut Ui, cx: 
         let main_w = ((avail - gaps) * if two { 0.5 } else { 0.68 }).max(240.0).floor();
         let side_w = ((avail - gaps - main_w) / if two { 2.0 } else { 1.0 }).max(180.0).floor();
         ui.horizontal_top(|ui| {
-            let cols = [(&start, side_w), (&main, main_w), (&end, side_w)];
-            for (i, (col, w)) in cols.into_iter().filter(|(c, _)| !c.is_empty()).enumerate() {
+            let cols = [(&start, side_w, false), (&main, main_w, true), (&end, side_w, false)];
+            for (i, (col, w, is_main)) in cols.into_iter().filter(|(c, _, _)| !c.is_empty()).enumerate() {
                 if i > 0 {
                     ui.add_space(gap);
                 }
                 ui.vertical(|ui| {
                     ui.set_width(w);
                     cx.blocks(ui, col);
+                    if is_main {
+                        if let Some(f) = foot {
+                            footer(f, ui, cx);
+                        }
+                    }
                 });
             }
         });
@@ -235,6 +264,82 @@ fn sides(start: Vec<Block>, main: Vec<Block>, end: Vec<Block>, ui: &mut Ui, cx: 
     }
     let read: Vec<Block> = [start, main, end].concat();
     cx.blocks(ui, &read);
+    if let Some(f) = foot {
+        footer(f, ui, cx);
+    }
+}
+
+pub(super) fn footer(f: &ScreenFooter, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let acts = f.actions.as_deref().unwrap_or_default();
+    let title = f.title.as_deref().filter(|t| !t.is_empty());
+    let sub = f.subtitle.as_deref().filter(|s| !s.is_empty());
+    let summary = |ui: &mut Ui| {
+        if let Some(t) = title {
+            bidi::label(ui, RichText::new(t).strong().color(cx.look.fg(ui)));
+        }
+        if let Some(s) = sub {
+            bidi::label(ui, RichText::new(s).small().color(cx.look.mute(ui)));
+        }
+    };
+    ui.add_space(8.0);
+    ui.separator();
+    ui.add_space(4.0);
+    if ui.available_width() >= FOOT_WIDE {
+        ui.horizontal(|ui| {
+            ui.set_min_width(ui.available_width());
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if let Some(p) = &f.primary {
+                    foot_act(ui, cx, p, true);
+                }
+                for a in acts.iter().rev() {
+                    foot_act(ui, cx, a, false);
+                }
+                ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                    ui.set_width(ui.available_width().max(0.0));
+                    summary(ui);
+                });
+            });
+        });
+    } else {
+        ui.vertical(|ui| {
+            summary(ui);
+            ui.horizontal_wrapped(|ui| {
+                for a in acts {
+                    foot_act(ui, cx, a, false);
+                }
+                if let Some(p) = &f.primary {
+                    foot_act(ui, cx, p, true);
+                }
+            });
+        });
+    }
+}
+
+fn foot_act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, primary: bool) {
+    let look = cx.look;
+    let bad = a.tone == Some(Tone::Bad);
+    let styled = |ui: &Ui| {
+        if primary {
+            let fill = if bad { look.tone(ui, Some(&Tone::Bad)) } else { look.link(ui) };
+            Button::new(bidi::text(ui, RichText::new(&a.label).color(Color32::WHITE)))
+                .fill(fill)
+                .stroke(Stroke::NONE)
+        } else if bad {
+            Button::new(bidi::text(ui, RichText::new(&a.label).color(look.tone(ui, Some(&Tone::Bad)))))
+        } else {
+            Button::new(bidi::text(ui, &a.label))
+        }
+    };
+    if let Some(list) = a.menu.as_deref().filter(|l| !l.is_empty()) {
+        menu::acts_above(ui, cx, &a.label, styled(ui), None, list);
+        return;
+    }
+    let action = act::sends(a);
+    let key = action.unwrap_or(&a.label);
+    let on = cx.act_on(action);
+    if act::press_as(ui, cx, Some(key), on, action, styled(ui)) {
+        act::run(ui, cx, a);
+    }
 }
 
 fn draw_bar(b: &Screen, acts: &[blocks::Act], ui: &mut Ui, cx: &mut Cx<'_>) {

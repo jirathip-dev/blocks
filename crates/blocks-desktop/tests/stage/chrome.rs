@@ -78,3 +78,19 @@ fn the_header_pill_shows_and_hides_the_inspector_column_and_the_corner_button_an
         ["settings"]
     );
 }
+
+#[test]
+fn the_screen_footer_draws_its_summary_and_buttons_and_fires_its_actions() {
+    let (ctx, mut stage) = staged("screen-footer");
+    let tree = at(&ctx, &mut stage, 0.0);
+    let shown = crate::support::labels(&tree);
+    let buttons = named(&tree);
+    assert!(shown.iter().any(|l| l == "7 people · 77 h"), "{shown:?}");
+    assert!(shown.iter().any(|l| l == "Sun 20 Dec · 08:00–19:00"), "{shown:?}");
+    assert!(buttons.iter().any(|l| l == "Save draft"), "{buttons:?}");
+    assert!(buttons.iter().any(|l| l == "Submit"), "{buttons:?}");
+    let hits = stage.drawn().unwrap().hits.clone();
+    let mut sent = tap(&ctx, &mut stage, centre(hits["save-draft"].tap.unwrap()));
+    sent.extend(tap(&ctx, &mut stage, centre(hits["submit"].tap.unwrap())));
+    assert_eq!(acted(&sent), ["save-draft", "submit"]);
+}
