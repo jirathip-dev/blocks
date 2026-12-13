@@ -18,6 +18,7 @@ internal struct MenuButton<Label: View>: View {
     private enum Entries {
         case acts([Act])
         case options([String], checked: String?, sends: String?, values: [String: JSONValue], keep: (String) -> Void)
+        case choices([MenuChoice])
     }
 
     internal init(name: String, said: String, acts: [Act], @ViewBuilder label: () -> Label) {
@@ -30,6 +31,10 @@ internal struct MenuButton<Label: View>: View {
     ) {
         let entries = Entries.options(options, checked: checked, sends: sends, values: values, keep: keep)
         (self.name, self.said, self.entries, self.label) = (name, said, entries, label())
+    }
+
+    internal init(name: String, said: String, choices: [MenuChoice], @ViewBuilder label: () -> Label) {
+        (self.name, self.said, self.entries, self.label) = (name, said, .choices(choices), label())
     }
 
     internal var body: some View {
@@ -59,6 +64,17 @@ internal struct MenuButton<Label: View>: View {
                     if value == checked { SwiftUI.Label(value, systemImage: "checkmark") } else { Text(value) }
                 }
             }
+        case .choices(let choices):
+            ForEach(Array(choices.enumerated()), id: \.offset) { _, choice in
+                Button(action: choice.tap) {
+                    if let symbol = choice.symbol {
+                        SwiftUI.Label(choice.label, systemImage: symbol)
+                    } else {
+                        Text(choice.label)
+                    }
+                }
+                .disabled(choice.off)
+            }
         }
     }
 
@@ -80,6 +96,8 @@ internal struct MenuButton<Label: View>: View {
             }
         case .options(let all, let checked, _, _, _):
             all.map { DrawnEntry(label: $0, off: false, sent: $0 == checked ? nil : sent($0)?.from(block)) }
+        case .choices(let choices):
+            choices.map { DrawnEntry(label: $0.label, off: $0.off, sent: nil) }
         }
     }
 
@@ -90,6 +108,18 @@ internal struct MenuButton<Label: View>: View {
         } else {
             view
         }
+    }
+}
+
+/// One local entry of a MenuButton that runs a closure rather than posting a block action.
+internal struct MenuChoice {
+    internal let label: String
+    internal let symbol: String?
+    internal let off: Bool
+    internal let tap: () -> Void
+
+    internal init(_ label: String, symbol: String? = nil, off: Bool = false, tap: @escaping () -> Void) {
+        (self.label, self.symbol, self.off, self.tap) = (label, symbol, off, tap)
     }
 }
 

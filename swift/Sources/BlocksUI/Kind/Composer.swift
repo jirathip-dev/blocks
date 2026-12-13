@@ -1,16 +1,37 @@
 import Blocks
 import SwiftUI
+#if !os(watchOS)
+    import PhotosUI
+    import UniformTypeIdentifiers
+#endif
 
 /// A composer's send in flight: its nonce, kept for a retry until the send lands or the draft changes.
 internal struct Outbox {
     private var nonce: String?
 
-    internal mutating func values(_ text: String, picks: [String: JSONValue], q: UInt64?) -> [String: JSONValue] {
+    internal mutating func values(
+        _ text: String, picks: [String: JSONValue], files: [JSONValue] = [], q: UInt64?
+    ) -> [String: JSONValue] {
         let nonce = nonce ?? UUID().uuidString
         self.nonce = nonce
-        var values = picks.merging(["text": .string(text), "nonce": .string(nonce)]) { $1 }
+        var values = picks.merging(["text": .string(text), "files": .array(files), "nonce": .string(nonce)]) { $1 }
         if let q { values["q"] = .number(Double(q)) }
         return values
+    }
+
+    @MainActor
+    internal mutating func send(
+        block: Composer, draft: String, picks: [String: JSONValue], files: ComposerFiles,
+        editing: Queued?, steer: String? = nil
+    ) -> BlockAction? {
+        let done = files.done
+        guard !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !done.isEmpty, !files.uploading else {
+            return nil
+        }
+        let queue = steer == nil && (block.working != nil || editing != nil) ? block.acts?["queue"] : nil
+        let action = steer ?? queue ?? block.action
+        let values = values(draft, picks: picks, files: done, q: queue == nil ? nil : editing?.q)
+        return BlockAction(action: action, values: (block.values ?? [:]).merging(values) { $1 })
     }
 
     internal mutating func settle(_ ok: Bool) { if ok { nonce = nil } }
@@ -24,8 +45,8 @@ internal struct PillGo: Equatable {
     internal let action: String
     internal let calls: Bool
 
-    internal init(_ block: Composer, draft: String) {
-        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    internal init(_ block: Composer, draft: String, files: Int = 0) {
+        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && files == 0
         let call = empty ? block.acts?["call"] : nil
         (said, action, calls) = call.map { ("Call", $0, true) } ?? ("Send", block.action, false)
     }
@@ -45,12 +66,21 @@ internal struct ComposerBlock: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
     @Environment(\.acted) private var acted
+    @Environment(\.onFile) private var onFile
+    @Environment(\.screenId) private var screen
+    @Environment(\.screenID) private var screenID
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var draft: String
     @State private var picks: [String: JSONValue] = [:]
     @State private var editing: Queued?
     @State private var outbox = Outbox()
+    @State private var files = ComposerFiles()
     @State private var open = false
+    #if !os(watchOS)
+        @State private var pickingFiles = false
+        @State private var pickingPhotos = false
+        @State private var photos: [PhotosPickerItem] = []
+    #endif
     internal let block: Composer
 
     internal init(block: Composer) {
@@ -59,31 +89,49 @@ internal struct ComposerBlock: View {
     }
 
     private var working: Working? { block.working }
+    private var attachOff: Bool { onFile == nil || files.rows.count >= ComposerFiles.limit }
+    private var hasAddMenu: Bool { block.add?.menu?.isEmpty == false }
 
     internal var caret: Color? { block.caret.flatMap(look.palette.series) }
 
     internal var body: some View {
-        if block.look == .pill {
-            VStack(alignment: .leading, spacing: Scale.pad * 2) {
-                above
-                chips
-                pill
+        Group {
+            if block.look == .pill {
+                VStack(alignment: .leading, spacing: Scale.pad * 2) {
+                    above
+                    chips
+                    pill
+                }
+            } else {
+                box
             }
-            .onChange(of: draft) { outbox.edited() }
-        } else {
-            box
         }
+        .onChange(of: draft) { outbox.edited() }
+        #if !os(watchOS)
+            .fileImporter(isPresented: $pickingFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
+                if let urls = try? result.get(), !urls.isEmpty {
+                    files.add(urls, screen: screen ?? screenID, block: block.id, onFile: onFile)
+                    outbox.edited()
+                }
+            }
+            .photosPicker(
+                isPresented: $pickingPhotos, selection: $photos,
+                maxSelectionCount: max(1, ComposerFiles.limit - files.rows.count))
+            .onChange(of: photos) { _, picked in takePhotos(picked) }
+        #endif
     }
 
     @ViewBuilder private var above: some View {
         if let working { strip(working) }
         ForEach(Array((block.queued ?? []).enumerated()), id: \.offset) { _, item in queued(item) }
+        if !files.rows.isEmpty { attached }
     }
 
     private var box: some View {
         VStack(alignment: .leading, spacing: 8) {
             above
             HStack(alignment: .bottom, spacing: 8) {
+                attachButton
                 SwiftUI.TextField(block.placeholder ?? "", text: $draft, axis: .vertical).lineLimit(1...6)
                     .ui(15, .regular, look).textFieldStyle(.plain).padding(.horizontal, 12).padding(.vertical, 9).tint(caret)
                     .background(look.palette.background).accessibilityLabel("message")
@@ -100,19 +148,22 @@ internal struct ComposerBlock: View {
             chips
         }
         .padding(12).surface(look, radius: 22)
-        .onChange(of: draft) { outbox.edited() }
     }
 
     private var pill: some View {
-        let go = PillGo(block, draft: draft)
+        let go = PillGo(block, draft: draft, files: files.rows.count)
         let tiles = look.tiles ?? .default
         let motion = PillMotion(still: reduce || look.still || look.motion == 0)
         let ease = motion.still ? nil : eased(look.easing, tiles.enter * look.motion)
         return HStack(spacing: Scale.pad) {
-            Button { withAnimation(ease ?? .linear(duration: 0)) { open.toggle() } } label: {
-                round("+").rotationEffect(.degrees(open ? motion.turn : 0))
+            if hasAddMenu {
+                Button { withAnimation(ease ?? .linear(duration: 0)) { open.toggle() } } label: {
+                    round("+").rotationEffect(.degrees(open ? motion.turn : 0))
+                }
+                .buttonStyle(.plain).accessibilityLabel(open ? "Close" : "More")
+            } else {
+                attachButton
             }
-            .buttonStyle(.plain).accessibilityLabel(open ? "Close" : "More")
             SwiftUI.TextField(block.placeholder ?? "", text: $draft, axis: .vertical).lineLimit(1...6)
                 .ui(Scale.title, .regular, look).textFieldStyle(.plain).tint(caret).accessibilityLabel("message")
             if let mic = name("mic") {
@@ -138,8 +189,88 @@ internal struct ComposerBlock: View {
         }
     }
 
-    private func round(_ word: String) -> some View {
-        Text(word).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.foreground)
+    private var attachChoices: [MenuChoice] {
+        #if !os(watchOS)
+            [
+                MenuChoice("Photo", symbol: "photo", off: attachOff) { pickingPhotos = true },
+                MenuChoice("File", symbol: "doc", off: attachOff) { pickingFiles = true },
+            ]
+        #else
+            []
+        #endif
+    }
+
+    private var attachButton: some View {
+        MenuButton(name: "attach", said: "Attach", choices: attachChoices) {
+            round("+", off: attachOff)
+        }
+        .disabled(attachOff)
+    }
+
+    private var attached: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: Token.s2) {
+                ForEach(files.rows, id: \.key) { row in attachmentChip(row) }
+            }
+        }
+    }
+
+    private func attachmentChip(_ row: FileRow) -> some View {
+        HStack(spacing: Scale.gap) {
+            if case .done(let ref) = row.state, let src = ref.src {
+                Picture(src: src, alt: row.name)
+                    .frame(width: Scale.figure, height: Scale.figure)
+                    .clipShape(RoundedRectangle(cornerRadius: look.radius(Scale.gap)))
+            } else {
+                Text(row.name).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.foreground)
+                    .lineLimit(1).truncationMode(.middle)
+            }
+            if case .uploading(let part) = row.state {
+                Text(fieldWord("uploading", ["p": "\(Int((part * 100).rounded()))"]))
+                    .ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute)
+            } else if row.state == .failed {
+                Button(fieldWord("retry")) {
+                    files.retry(row, screen: screen ?? screenID, block: block.id, onFile: onFile)
+                }
+                .buttonStyle(.plain).ui(Scale.count, .semibold, look).foregroundStyle(look.palette.red)
+                .accessibilityLabel("\(fieldWord("retry")) \(row.name)")
+            }
+            Button("×") {
+                files.remove(row)
+                outbox.edited()
+            }
+            .buttonStyle(.plain).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
+            .frame(minWidth: Scale.icon, minHeight: Scale.icon).contentShape(.rect)
+            .accessibilityLabel("remove \(row.name)")
+        }
+        .padding(.horizontal, Scale.gap).padding(.vertical, Scale.pad)
+        .background(look.palette.card)
+        .clipShape(RoundedRectangle(cornerRadius: look.radius(Scale.gap)))
+        .overlay(
+            RoundedRectangle(cornerRadius: look.radius(Scale.gap))
+                .strokeBorder(row.state == .failed ? look.palette.red : look.palette.edge, lineWidth: 1))
+    }
+
+    #if !os(watchOS)
+        private func takePhotos(_ picked: [PhotosPickerItem]) {
+            guard !picked.isEmpty else { return }
+            photos = []
+            let (screen, blockId, handle) = (self.screen ?? self.screenID, block.id, onFile)
+            Task { @MainActor in
+                var staged: [URL] = []
+                for item in picked {
+                    if let url = await ComposerFiles.stage(item) { staged.append(url) }
+                }
+                if !staged.isEmpty {
+                    files.add(staged, screen: screen, block: blockId, onFile: handle, staged: true)
+                    outbox.edited()
+                }
+            }
+        }
+    #endif
+
+    private func round(_ word: String, off: Bool = false) -> some View {
+        Text(word).ui(Scale.meta, .regular, look).foregroundStyle(off ? look.palette.mute : look.palette.foreground)
             .frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 
@@ -173,16 +304,17 @@ internal struct ComposerBlock: View {
     }
 
     private func send(_ steer: String? = nil) {
-        guard !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        let queue = steer == nil && (working != nil || editing != nil) ? name("queue") : nil
-        let action = steer ?? queue ?? block.action
-        let values = outbox.values(draft, picks: picks, q: queue == nil ? nil : editing?.q)
-        let a = BlockAction(action: action, values: (block.values ?? [:]).merging(values) { $1 })
+        guard let a = outbox.send(block: block, draft: draft, picks: picks, files: files, editing: editing, steer: steer) else {
+            return
+        }
         Task { @MainActor in
             var ok = true
             if let acted { ok = await acted(a) } else { act(a) }
             outbox.settle(ok)
-            if ok { (draft, editing) = ("", nil) }
+            if ok {
+                (draft, editing) = ("", nil)
+                files.clear()
+            }
         }
     }
 
