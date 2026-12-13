@@ -24,7 +24,12 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
         let options = list(b.o, "options")
             .filter(|o| blank(o, "label"))
             .map(|_| "option label");
-        let fields = list(b.o, "fields").filter(|f| {
+        let form = matches!(b.kind, "form" | "config");
+        let grouped = list(b.o, "groups").filter(|_| form).flat_map(|g| list(g, "fields"));
+        let groups = list(b.o, "groups")
+            .filter(|g| form && blank(g, "label"))
+            .map(|_| "group label");
+        let fields = list(b.o, "fields").chain(grouped).filter(|f| {
             f.get("label")
                 .is_some_and(|l| l.as_str().is_some_and(|s| s.trim().is_empty()))
         });
@@ -36,6 +41,7 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
             .chain(files)
             .chain(acts)
             .chain(options)
+            .chain(groups)
             .chain(fields.map(|_| "field label"));
         out.extend(all.map(|w| RULE.saw(&b.at, format!("a blank {w}"))));
     }

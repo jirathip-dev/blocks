@@ -221,3 +221,20 @@ fn stat_pick_name_is_prefixed_by_mender() {
         json!({"blocks": [{"type": "stat", "items": [{"id": "a", "label": "A", "value": 1}], "pick": {"name": ""}}]});
     assert!(model::read(&c, "r", &empty.to_string()).is_err());
 }
+
+#[test]
+fn grouped_field_names_are_prefixed_by_mender() {
+    let c = Catalog::read(&json!({"name": "reply", "kinds": {"config": {"inputs": ["toggle"]}}}).to_string()).unwrap();
+    let ok = json!({
+        "blocks": [{
+            "type": "config",
+            "id": "crew",
+            "groups": [{
+                "label": "Team A",
+                "fields": [{"type": "toggle", "name": "ann", "label": "Ann", "value": true}]
+            }]
+        }]
+    });
+    let fit = model::read(&c, "r", &ok.to_string()).unwrap();
+    assert_eq!(json!(fit.blocks)[0]["groups"][0]["fields"][0]["name"], json!("r.ann"));
+}

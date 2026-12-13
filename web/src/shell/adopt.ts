@@ -1,6 +1,7 @@
 import type { Answer, Block, Op } from "../gen/types.ts";
 import { behave } from "../behave.ts";
-import { find } from "../core/eval.ts";
+import { find, start, view } from "../core/eval.ts";
+import type { GroupState } from "../core/kind/form.ts";
 import { render } from "../render/block.ts";
 import { apply } from "../core/apply.ts";
 import { type Blk, blks, isBlk } from "../core/tree.ts";
@@ -44,12 +45,14 @@ const held = (data: HTMLElement, screen: Block): Drawn | undefined => {
   return epoch !== undefined && /^\d+$/.test(rev ?? "") ? { epoch, rev: Number(rev), screen } : undefined;
 };
 
-const live = (root: HTMLElement, model: Block, c: Ctx) =>
+const live = (root: HTMLElement, model: Block, c: Ctx) => {
   root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
     const b = find(obj(model), e.dataset["id"] ?? "");
     const d = b && render(b, c);
     if (d) e.replaceWith(d);
   });
+  wireGroups(root, model, c.act);
+};
 
 type Wearer = ReturnType<typeof wearer>;
 
@@ -114,6 +117,117 @@ function fields(root: HTMLElement, th: 0 | 1) {
         };
       }
     }
+  }
+}
+
+const ARIA_CHECKED: Record<GroupState, string> = { all: "true", some: "mixed", none: "false" };
+
+function groupState(total: number, on: number): GroupState {
+  if (total > 0 && on === total) return "all";
+  return on > 0 ? "some" : "none";
+}
+
+function applyTri(chk: HTMLInputElement, state: GroupState) {
+  chk.checked = state === "all";
+  chk.indeterminate = state === "some";
+  chk.setAttribute("aria-checked", ARIA_CHECKED[state]);
+  chk.toggleAttribute("data-mixed", state === "some");
+}
+
+function wireOpenGroup(
+  chk: HTMLInputElement,
+  body: HTMLElement,
+  send: (patch: Record<string, boolean>) => void,
+) {
+  const visible = () =>
+    Array.from(body.querySelectorAll<HTMLInputElement>(".fd.tg input")).filter(
+      (i) => i.type === "checkbox" && i.name && !i.closest<HTMLElement>(".fd")?.hidden,
+    );
+  const stateOf = (): GroupState => {
+    const vs = visible();
+    const on = vs.filter((i) => i.checked).length;
+    return groupState(vs.length, on);
+  };
+  const sync = () => {
+    const vs = visible();
+    if (!vs.length) return;
+    applyTri(chk, stateOf());
+    chk.disabled = !vs.some((i) => !i.disabled);
+  };
+  body.addEventListener("change", sync);
+  chk.onchange = () => {
+    const next = stateOf() !== "all";
+    const patch: Record<string, boolean> = {};
+    for (const i of visible()) {
+      if (i.disabled) continue;
+      i.checked = next;
+      patch[i.name] = next;
+      i.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    sync();
+    send(patch);
+  };
+}
+
+function wireFoldedGroup(
+  gEl: HTMLElement,
+  chk: HTMLInputElement,
+  model: Block,
+  blk: Blk | undefined,
+  send: (patch: Record<string, boolean>) => void,
+) {
+  const key = gEl.dataset["group"] ?? "";
+  const gObj = blks(blk?.["groups"]).find((g) => (typeof g["id"] === "string" && g["id"] ? g["id"] : String(g["label"] ?? "")) === key);
+  if (!gObj) return;
+  const toggles = blks(gObj["fields"]).filter((f) => f["type"] === "toggle" && typeof f["name"] === "string");
+  const vals: Record<string, boolean> = {};
+  for (const f of toggles) vals[String(f["name"])] = f["value"] === true;
+  const evalView = () => view(model, { ...start(model), ...vals });
+  const stateOf = (hidden: ReadonlySet<string>): GroupState => {
+    const vs = toggles.filter((f) => !hidden.has(String(f["name"])));
+    const on = vs.filter((f) => vals[String(f["name"])] === true).length;
+    return groupState(vs.length, on);
+  };
+  chk.onchange = () => {
+    const v = evalView();
+    const next = stateOf(v.hidden) !== "all";
+    const patch: Record<string, boolean> = {};
+    for (const f of toggles) {
+      const name = String(f["name"]);
+      if (v.hidden.has(name) || v.disabled.has(name)) continue;
+      vals[name] = next;
+      patch[name] = next;
+      gEl.dispatchEvent(new CustomEvent("field", { bubbles: true, detail: { name, value: next } }));
+    }
+    applyTri(chk, stateOf(evalView().hidden));
+    send(patch);
+  };
+}
+
+function enclosingBlockId(el: HTMLElement): string | undefined {
+  let p = el.parentElement;
+  while (p) {
+    if (p.dataset["block"]) return p.dataset["id"] || undefined;
+    p = p.parentElement;
+  }
+  return undefined;
+}
+
+function wireGroups(root: HTMLElement, model: Block, act: (a: Post) => Promise<boolean>) {
+  for (const gEl of root.querySelectorAll<HTMLElement>(".cfg-g")) {
+    const head = Array.from(gEl.children).find((c): c is HTMLElement => c instanceof HTMLElement && c.classList.contains("cfg-gh"));
+    const chk = head?.querySelector<HTMLInputElement>("input.cfg-chk");
+    if (!chk) continue;
+    if (chk.hasAttribute("data-mixed")) chk.indeterminate = true;
+    const blockId = enclosingBlockId(gEl);
+    const blk = blockId ? find(obj(model), blockId) : undefined;
+    const liveAction = blk && !blk["submit"] && !blk["autosave"] && typeof blk["action"] === "string" ? blk["action"] : undefined;
+    const send = (patch: Record<string, boolean>) => {
+      if (liveAction && Object.keys(patch).length) void act({ action: liveAction, block: blockId, values: patch });
+    };
+    const body = Array.from(gEl.children).find((c): c is HTMLElement => c instanceof HTMLElement && c.classList.contains("cfg-gb"));
+    if (body) wireOpenGroup(chk, body, send);
+    else wireFoldedGroup(gEl, chk, model, blk, send);
   }
 }
 

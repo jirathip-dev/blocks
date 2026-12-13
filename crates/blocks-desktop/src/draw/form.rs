@@ -13,6 +13,7 @@ use crate::{act, bidi};
 use crate::cx::{Cx, Draw};
 
 mod combo;
+mod group;
 
 pub(super) const DRAW: Option<Draw<Form>> = Some(draw);
 
@@ -532,9 +533,10 @@ fn label_with_badge(text: &str, badge: Option<&blocks::Label>, changed: bool, ui
 }
 
 fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let checked = b.fields.iter().any(|f| cx.say(f.name()).is_some());
+    let checked = b.all_fields().any(|f| cx.say(f.name()).is_some());
     let open = if checked || b.submit.is_some() { cx.up } else { cx.on };
-    if b.fields.is_empty() && b.submit.is_none() {
+    let empty = b.fields.is_empty() && b.groups.as_deref().is_none_or(<[_]>::is_empty);
+    if empty && b.submit.is_none() {
         ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
     }
     let live = b.action.as_deref().filter(|_| b.submit.is_none() && b.autosave.is_none());
@@ -543,9 +545,14 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     let mut values = Fields::new();
     let mut auto_submit = false;
     if b.inline == Some(true) {
-        ui.horizontal_wrapped(|ui| fields(b, ui, cx, open, live, &mut values, &mut auto_submit));
+        ui.horizontal_wrapped(|ui| field_list(&b.fields, true, ui, cx, open, live, &mut values, &mut auto_submit));
     } else {
-        fields(b, ui, cx, open, live, &mut values, &mut auto_submit);
+        field_list(&b.fields, false, ui, cx, open, live, &mut values, &mut auto_submit);
+    }
+    for g in b.groups.iter().flatten() {
+        group::draw(g, ui, cx, open, live, &mut values, |list, ui, cx, values| {
+            field_list(list, false, ui, cx, open, live, values, &mut auto_submit);
+        });
     }
     if let Some(a) = &b.autosave {
         super::save::save(a, values.clone(), ui, cx);
@@ -555,7 +562,7 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         ui.data_mut(|d| d.insert_temp(pending_id, true));
         ui.ctx().request_repaint();
     }
-    let held = b.fields.iter().any(|f| match f {
+    let held = b.all_fields().any(|f| match f {
         Field::Tick(t) => t.holds(cx.held(&t.name).unwrap_or(&Value::Null)),
         _ => false,
     });
@@ -563,7 +570,7 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
     let (me, label) = (cx.me, Button::new(bidi::text(ui, &s.label)));
     let pressed = act::press_as(ui, cx, me, on, Some(&s.action), label);
     if (pressed || (on && pending)) && (s.empty == Some(true) || !values.values().all(blank)) {
-        b.fields.iter().for_each(|f| forget(ui, f.name()));
+        b.all_fields().for_each(|f| forget(ui, f.name()));
         let mut all = s.values.clone().unwrap_or_default();
         all.extend(values);
         act::send(cx, &s.action, all);
@@ -629,8 +636,10 @@ fn inline_cell(
     cell.inner
 }
 
-fn fields(
-    b: &Form,
+#[allow(clippy::too_many_arguments, reason = "form fields share inline flag, live action, values, and code auto-submit")]
+fn field_list(
+    list: &[Field],
+    inline: bool,
     ui: &mut Ui,
     cx: &mut Cx<'_>,
     open: bool,
@@ -639,14 +648,14 @@ fn fields(
     auto_submit: &mut bool,
 ) {
     let edge = ui.max_rect().right();
-    for f in &b.fields {
+    for f in list {
         let name = f.name();
         if cx.hidden(name) {
             continue;
         }
         let on = open && !cx.off(name);
         let mut filled = false;
-        let (r, v) = if b.inline == Some(true) {
+        let (r, v) = if inline {
             inline_cell(f, ui, cx, on, edge, &mut filled)
         } else {
             cell(f, ui, cx, on, false, &mut filled)

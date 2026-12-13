@@ -11,6 +11,7 @@ import { type Ctx, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { autosave } from "../autosave.ts";
 import { badge } from "../badge.ts";
+import { groups } from "../group.ts";
 
 /// A drawn field: its `.fd` row, its name, the value it sends and the files it waits on.
 export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
@@ -18,20 +19,7 @@ export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: ((
 /// Whether any field in `all` is still uploading, failed or held.
 export const blocked = (all: Drawn[]): boolean => all.some((d) => (d.busy?.().up ?? 0) > 0 || (d.busy?.().failed ?? 0) > 0 || d.held?.());
 
-export function form(b: Form, c: Ctx): HTMLElement {
-  const f = columns(b, el("div", `form${b.submit && !formColumns(b) && !b.inline ? " say" : " as-surface"}${b.inline ? " inline" : ""}`));
-  f.dataset["id"] = b.id ?? "";
-  const s = b.submit;
-  const live = s || b.autosave ? undefined : b.action;
-  let send = () => {};
-  const all = b.fields.map((x) =>
-    field(x, `draft:${c.screen}:${String(b.id)}:`, c, live ? (v) => c.act({ action: live, block: b.id, values: { [x.name]: v } }) : undefined, b.id ?? undefined, s ? () => send() : undefined),
-  );
-  f.append(...all.map((d) => d.row));
-  readable(f, () => (blocked(all) ? null : values(all)));
-  if (!s && all.length === 1) all[0]?.row.classList.add("solo");
-  saving(f, b, c, all);
-  if (!s) return f;
+function wireSubmit(f: HTMLElement, b: Form, s: NonNullable<Form["submit"]>, c: Ctx, all: Drawn[]): () => void {
   const go = btn(s.label, "", undefined, s.action);
   go.dataset["submit"] = "";
   const face = go.firstElementChild ?? go;
@@ -44,7 +32,7 @@ export function form(b: Form, c: Ctx): HTMLElement {
     wait.className = `say-busy${bad ? " bad" : ""}`;
     wait.textContent = bad ? word(fc0, "stuck") : up ? fill(word(fc0, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   };
-  send = () => {
+  const send = () => {
     const v = values(all);
     if (f.hasAttribute("data-busy") || go.hasAttribute("disabled")) return;
     const state = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, lit(null, x)]));
@@ -66,6 +54,26 @@ export function form(b: Form, c: Ctx): HTMLElement {
     send();
   });
   f.append(...(all.some((d) => d.busy) ? [wait] : []), footer(b, c, go));
+  return send;
+}
+
+export function form(b: Form, c: Ctx): HTMLElement {
+  const f = columns(b, el("div", `form${b.submit && !formColumns(b) && !b.inline ? " say" : " as-surface"}${b.inline ? " inline" : ""}`));
+  f.dataset["id"] = b.id ?? "";
+  const s = b.submit;
+  const live = s || b.autosave ? undefined : (b.action ?? undefined);
+  let send = () => {};
+  const drawField = (x: Field) =>
+    field(x, `draft:${c.screen}:${String(b.id)}:`, c, live ? (v) => c.act({ action: live, block: b.id, values: { [x.name]: v } }) : undefined, b.id ?? undefined, s ? () => send() : undefined);
+  const top = (b.fields ?? []).map(drawField);
+  const all: Drawn[] = [...top];
+  const groupEls = groups(b, c, drawField, all, live);
+  f.append(...top.map((d) => d.row), ...groupEls);
+  readable(f, () => (blocked(all) ? null : values(all)));
+  if (!s && top.length === 1 && !groupEls.length) top[0]?.row.classList.add("solo");
+  saving(f, b, c, all);
+  if (!s) return f;
+  send = wireSubmit(f, b, s, c, all);
   return f;
 }
 

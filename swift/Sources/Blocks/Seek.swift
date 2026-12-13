@@ -38,7 +38,8 @@ public func seeks(_ screen: JSONValue, state: BlockState) -> [String: Seek] {
     func walk(_ v: JSONValue) {
         if ["list", "table"].contains(v.type), let id = v.id { rows[id] = v.list("rows") }
         if ["form", "config"].contains(v.type) {
-            for f in v.list("fields") where f.type == "search" {
+            let all = v.list("fields") + v.list("groups").flatMap { $0.list("fields") }
+            for f in all where f.type == "search" {
                 if let name = f.string("name"), let id = f.string("filters") { aims.append((name, id)) }
             }
         }

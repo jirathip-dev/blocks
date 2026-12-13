@@ -1,0 +1,7 @@
+{
+  "action": "toggle-crew",
+  "fields": [],
+  "groups": [],
+  "id": "crew",
+  "type": "config"
+}

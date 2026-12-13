@@ -1,5 +1,5 @@
-import { isValidElement, type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
-import { defaultNote, type Field, fill, type Form, formColumns, haptic, isChanged, type Lit, lit } from "../../../src/core/index.ts";
+import { createElement, isValidElement, type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { defaultNote, type Field, fill, type Form, formColumns, formFields, groupKey, haptic, isChanged, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { act, badge, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
@@ -7,6 +7,7 @@ import { text } from "../fields/text.ts";
 import { views } from "../gen/fields.ts";
 import { h } from "../h.ts";
 import { useAutosave } from "../save.ts";
+import { FieldGroupView } from "../group.ts";
 
 const viewOf = (x: Field): FieldView => views[x.type] ?? text;
 const note = (x: Field, def: string | null, was: string): [string, string] =>
@@ -92,53 +93,68 @@ export function useFormRef(id: string | null | undefined, read: () => Record<str
   }, [cx.forms, id]);
 }
 
+const liveAction = (b: Form): string | undefined => (b.submit || b.autosave ? undefined : (b.action ?? undefined));
+const isSolo = (b: Form): boolean => !b.submit && (b.fields?.length ?? 0) === 1 && !(b.groups?.length);
+
+const onEnter = (send: () => void) => (e: KeyboardEvent) => {
+  if (e.key !== "Enter" || !(e.target instanceof HTMLInputElement) || e.target.type === "checkbox") return;
+  e.preventDefault();
+  send();
+};
+
+function formRows(b: Form, cx: Ctx, held: Held, live: string | undefined): ReactNode[] {
+  const top = (b.fields ?? []).map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
+  const groups = (b.groups ?? []).map((g, i) => createElement(FieldGroupView, { key: `${groupKey(g)}:${i}`, b, g, cx, held, live }));
+  return [...top, ...groups];
+}
+
+function submitButton(b: Form, s: NonNullable<Form["submit"]>, cx: Ctx, off: boolean, send: () => void) {
+  const busy = cx.busy.has(b.id ?? s.action);
+  return btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
+}
+
 export function form({ b, hooks }: V<Form>) {
   const cx = useContext(Cx);
   const s = b.submit;
   const sent = useRef<Record<string, unknown>>({});
   const [waits, setWaits] = useState<Record<string, Wait>>({});
-  const live = s || b.autosave ? undefined : b.action;
-  const form = b.id ?? "";
-  const [stop, wait] = waiting(b, cx, waits);
-  useFormRef(b.id, () => (stop ? null : values(b.fields, sent.current, cx, form)), () => b.fields.forEach((x) => cx.put(x.name, undefined, form)));
-  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, cx, form));
+  const all = formFields(b);
+  const live = liveAction(b);
+  const formId = b.id ?? "";
+  const [stop, wait] = waiting(b, all, cx, waits);
+  useFormRef(b.id, () => (stop ? null : values(all, sent.current, cx, formId)), () => all.forEach((x) => cx.put(x.name, undefined, formId)));
+  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(all, sent.current, cx, formId));
   const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
   const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
   const send = (extra?: Record<string, unknown>) => {
-    if (!s || off || s.off || holding(b.fields, cx, form)) return;
-    const v = { ...values(b.fields, sent.current, cx, form), ...extra };
+    if (!s || off || s.off || holding(all, cx, formId)) return;
+    const v = { ...values(all, sent.current, cx, formId), ...extra };
     if (!s.empty && Object.values(v).every((x) => !String(x || "").trim())) return;
-    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
+    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && all.forEach((x) => cx.put(x.name, undefined, formId)));
   };
   const held: Held = {
     sent: sent.current,
     wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })),
-    form,
+    form: formId,
     block: b.id ?? undefined,
     send: out,
     submit: s ? (n, v) => send({ [n]: v }) : undefined,
-    solo: !s && b.fields.length === 1,
+    solo: isSolo(b),
   };
-  const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
+  const rows = formRows(b, cx, held, live);
   const [cls, grid] = cols(b);
   const wide = `${cls}${b.inline ? " inline" : ""}`;
-  if (!s) return h("div", `form as-surface${wide}`, { ...hooks, ...heard, "data-id": b.id ?? "", style: grid }, ...rows, saved);
-  const enter = (e: KeyboardEvent) => {
-    if (e.key !== "Enter" || !(e.target instanceof HTMLInputElement) || e.target.type === "checkbox") return;
-    e.preventDefault();
-    send();
-  };
-  const busy = cx.busy.has(b.id ?? s.action);
-  const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: () => send() }, off);
-  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": b.id ?? "", style: grid, "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, saved, footer(b, cx, go));
+  if (!s) return h("div", `form as-surface${wide}`, { ...hooks, ...heard, "data-id": formId, style: grid }, ...rows, saved);
+  const go = submitButton(b, s, cx, off, () => send());
+  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": formId, style: grid, "data-busy": stop ? "" : undefined, onKeyDown: onEnter(() => send()) }, ...rows, wait, saved, footer(b, cx, go));
 }
 
-function waiting(b: Form, cx: Ctx, waits: Record<string, Wait>): [boolean, ReactNode] {
+function waiting(b: Form, allFields: Field[], cx: Ctx, waits: Record<string, Wait>): [boolean, ReactNode] {
   const all = Object.values(waits), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
   const line = bad ? word(cx, "stuck") : up ? fill(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
-  const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return [up > 0 || bad || holding(b.fields, cx, b.id ?? ""), wait];
+  const wait = allFields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
+  return [up > 0 || bad || holding(allFields, cx, b.id ?? ""), wait];
 }
 
 /// The class and style that draw a form's `columns` fields to a line, or none.

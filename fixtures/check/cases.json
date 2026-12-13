@@ -3089,6 +3089,91 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/config-crew.json",
+    "screen": {
+      "action": "toggle-crew",
+      "fields": [],
+      "groups": [
+        {
+          "fields": [
+            {
+              "as": "check",
+              "label": "Ann",
+              "name": "crew_ann",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "label": "Ben",
+              "name": "crew_ben",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "label": "Chai",
+              "name": "crew_chai",
+              "type": "toggle",
+              "value": false
+            }
+          ],
+          "fold": {
+            "open": true
+          },
+          "id": "team-a",
+          "label": "Team A",
+          "meta": "2/3 · 24 h"
+        },
+        {
+          "fields": [
+            {
+              "as": "check",
+              "label": "Dao",
+              "name": "crew_dao",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "label": "Ek",
+              "name": "crew_ek",
+              "type": "toggle",
+              "value": true
+            }
+          ],
+          "fold": {
+            "open": false
+          },
+          "id": "team-b",
+          "label": "Team B",
+          "meta": "2/2 · 16 h"
+        },
+        {
+          "fields": [
+            {
+              "as": "check",
+              "label": "Fa",
+              "name": "crew_fa",
+              "type": "toggle",
+              "value": false
+            }
+          ],
+          "fold": {
+            "open": true
+          },
+          "id": "team-c",
+          "label": "Team C",
+          "meta": "0/1 · 0 h"
+        }
+      ],
+      "id": "crew",
+      "type": "config"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/config-delivery.json",
     "screen": {
       "action": "set-delivery",
@@ -13747,8 +13832,16 @@
       },
       {
         "at": [
+          "/blocks/65",
+          "/blocks/73"
+        ],
+        "fault": "twice",
+        "id": "crew"
+      },
+      {
+        "at": [
           "/blocks/7/blocks/1",
-          "/blocks/78"
+          "/blocks/79"
         ],
         "fault": "twice",
         "id": "hint"
@@ -13756,7 +13849,7 @@
       {
         "at": [
           "/blocks/69",
-          "/blocks/85"
+          "/blocks/86"
         ],
         "fault": "twice",
         "id": "code"
@@ -13764,7 +13857,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/96"
+          "/blocks/97"
         ],
         "fault": "twice",
         "id": "say"
@@ -13773,7 +13866,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/96"
+          "/blocks/97"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -13781,7 +13874,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/108"
+          "/blocks/109"
         ],
         "fault": "twice",
         "id": "bar"
@@ -13789,7 +13882,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/110"
+          "/blocks/111"
         ],
         "fault": "twice",
         "id": "side"
@@ -13797,7 +13890,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/117"
+          "/blocks/118"
         ],
         "fault": "twice",
         "id": "lines"
@@ -13805,7 +13898,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/134"
+          "/blocks/135"
         ],
         "fault": "twice",
         "id": "chat"
@@ -13813,7 +13906,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/157"
+          "/blocks/158"
         ],
         "fault": "twice",
         "id": "bare"
@@ -18541,6 +18634,89 @@
             }
           ],
           "id": "tomorrow-plan",
+          "type": "config"
+        },
+        {
+          "action": "toggle-crew",
+          "fallback": {
+            "title": "config"
+          },
+          "fields": [],
+          "groups": [
+            {
+              "fields": [
+                {
+                  "as": "check",
+                  "label": "Ann",
+                  "name": "crew_ann",
+                  "type": "toggle",
+                  "value": true
+                },
+                {
+                  "as": "check",
+                  "label": "Ben",
+                  "name": "crew_ben",
+                  "type": "toggle",
+                  "value": true
+                },
+                {
+                  "as": "check",
+                  "label": "Chai",
+                  "name": "crew_chai",
+                  "type": "toggle",
+                  "value": false
+                }
+              ],
+              "fold": {
+                "open": true
+              },
+              "id": "team-a",
+              "label": "Team A",
+              "meta": "2/3 · 24 h"
+            },
+            {
+              "fields": [
+                {
+                  "as": "check",
+                  "label": "Dao",
+                  "name": "crew_dao",
+                  "type": "toggle",
+                  "value": true
+                },
+                {
+                  "as": "check",
+                  "label": "Ek",
+                  "name": "crew_ek",
+                  "type": "toggle",
+                  "value": true
+                }
+              ],
+              "fold": {
+                "open": false
+              },
+              "id": "team-b",
+              "label": "Team B",
+              "meta": "2/2 · 16 h"
+            },
+            {
+              "fields": [
+                {
+                  "as": "check",
+                  "label": "Fa",
+                  "name": "crew_fa",
+                  "type": "toggle",
+                  "value": false
+                }
+              ],
+              "fold": {
+                "open": true
+              },
+              "id": "team-c",
+              "label": "Team C",
+              "meta": "0/1 · 0 h"
+            }
+          ],
+          "id": "crew",
           "type": "config"
         },
         {

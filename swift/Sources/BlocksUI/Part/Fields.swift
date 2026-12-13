@@ -16,30 +16,41 @@ internal struct FieldsBlock: View {
     private var uploads: Binding<[String: [FileRow]]> { given.map { .constant($0) } ?? $files }
 
     private var waits: String? {
-        block.fields.flatMap { uploads.wrappedValue[$0.kind.name] ?? [] }.waits
+        block.allFields.flatMap { uploads.wrappedValue[$0.kind.name] ?? [] }.waits
     }
 
     private var held: Bool {
-        block.fields.contains { f in
+        block.allFields.contains { f in
             guard case .tick(let t) = f else { return false }
             return t.holds(own[t.name] ?? t.start)
         }
     }
 
     private var live: Binding<[String: JSONValue]>? {
-        guard block.autosave == nil, let action = block.action else { return nil }
+        guard block.submit == nil, block.autosave == nil, let action = block.action else { return nil }
         return Binding {
             own
         } set: { edits in
             let changed = edits.filter { key, value in
                 guard own[key] != value else { return false }
-                if case .text(let t) = block.fields.first(where: { $0.kind.name == key }), let code = t.code, code > 0 {
+                if case .text(let t) = block.allFields.first(where: { $0.kind.name == key }), let code = t.code, code > 0 {
                     return (value.string?.count ?? 0) == Int(code)
                 }
                 return true
             }
             own = edits
-            if !changed.isEmpty { act(BlockAction(action: action, values: changed)) }
+            if !changed.isEmpty { act(BlockAction(action: action, block: block.id, values: changed)) }
+        }
+    }
+
+    private func toggleGroup(_ patch: [String: JSONValue], edits: Binding<[String: JSONValue]>) {
+        if block.submit == nil, block.autosave == nil, let action = block.action {
+            own.merge(patch) { $1 }
+            act(BlockAction(action: action, block: block.id, values: patch))
+        } else {
+            var next = edits.wrappedValue
+            next.merge(patch) { $1 }
+            edits.wrappedValue = next
         }
     }
 
@@ -52,7 +63,7 @@ internal struct FieldsBlock: View {
     }
 
     @ViewBuilder private func rows(_ edits: Binding<[String: JSONValue]>) -> some View {
-        ForEach(Array(block.fields.enumerated()), id: \.offset) { _, field in
+        ForEach(Array((block.fields ?? []).enumerated()), id: \.offset) { _, field in
             if !behaved.view.hidden.contains(field.kind.name) {
                 if (try? JSONValue(field))?["divider"]?.bool == true { Divider() }
                 FieldRow(field: field.kind, edits: edits)
@@ -70,6 +81,11 @@ internal struct FieldsBlock: View {
                 }
             } else {
                 rows(edits)
+            }
+            ForEach(Array((block.groups ?? []).enumerated()), id: \.offset) { _, group in
+                FieldGroupView(block: block, group: group, edits: edits) { patch in
+                    toggleGroup(patch, edits: edits)
+                }
             }
             if let save = block.autosave { Autosaved(save: save, values: block.fieldValues.merging(own) { $1 }) }
             if let submit = block.submit {
@@ -108,7 +124,7 @@ internal struct FieldsBlock: View {
     }
 
     private var uploadValues: [String: JSONValue] {
-        block.fields.reduce(into: [String: JSONValue]()) { out, f in
+        block.allFields.reduce(into: [String: JSONValue]()) { out, f in
             if let rows = uploads.wrappedValue[f.kind.name] { out[f.kind.name] = .array(rows.ids.map(JSONValue.string)) }
         }
     }

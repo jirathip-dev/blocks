@@ -414,8 +414,16 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         rect: None,
         text: None,
         fields: types.filter(|_| form && drawn == Drawn::Native).map(|t| {
-            let all = v.get("fields").and_then(Value::as_array).into_iter().flatten();
-            all.map(|f| field(f, t, hide)).collect()
+            let top = v.get("fields").and_then(Value::as_array).into_iter().flatten();
+            let open = v
+                .get("groups")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter(|g| g.get("fold").and_then(|f| f.get("open")) != Some(&Value::Bool(false)))
+                .filter_map(|g| g.get("fields").and_then(Value::as_array))
+                .flatten();
+            top.chain(open).map(|f| field(f, t, hide)).collect()
         }),
         children: under
             .into_iter()

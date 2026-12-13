@@ -256,3 +256,39 @@ fn a_stat_pick_seeds_screen_state_and_filters_blocks_below() {
     assert!(!only_expired.hidden.contains("r-expired"));
     assert!(!only_expired.disabled.contains("remind"));
 }
+
+#[test]
+fn grouped_form_fields_seed_state_evaluate_expressions_and_pass_check() {
+    let crew: serde_json::Value =
+        serde_json::from_str(include_str!("../../../fixtures/blocks/config-crew.json")).unwrap();
+    let screen = Built::new(serde_json::json!({
+        "type": "screen", "id": "site",
+        "blocks": [
+            crew,
+            {
+                "type": "button", "id": "go", "label": "Send", "action": "send",
+                "enabled": { "get": "crew_ann" }
+            }
+        ]
+    }));
+    assert_eq!(screen.check(&[]), vec![]);
+    let s = start(&screen);
+    assert_eq!(s.get("crew_ann"), Some(&Lit::Bool(true)));
+    assert_eq!(s.get("crew_chai"), Some(&Lit::Bool(false)));
+    assert_eq!(s.get("crew_dao"), Some(&Lit::Bool(true)));
+    let v = view(&screen, &s);
+    assert!(!v.disabled.contains("go"));
+
+    let mut off = s.clone();
+    off.insert("crew_ann".into(), Lit::Bool(false));
+    assert!(view(&screen, &off).disabled.contains("go"));
+
+    let dup = Built::new(serde_json::json!({
+        "type": "config", "id": "crew", "action": "toggle-crew",
+        "groups": [
+            { "label": "A", "fields": [{ "type": "toggle", "name": "dup", "label": "Ann" }] },
+            { "label": "B", "fields": [{ "type": "toggle", "name": "dup", "label": "Bo" }] }
+        ]
+    }));
+    assert_eq!(dup.check(&[]), vec![blocks::Fault::State { key: "dup".into() }]);
+}

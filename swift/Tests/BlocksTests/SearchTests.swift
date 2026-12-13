@@ -39,4 +39,15 @@ final class SearchTests: XCTestCase {
         XCTAssertEqual(rows("chai"), ["p-2", "p-3"])
         XCTAssertEqual(run.report.sent, [])
     }
+
+    func testGroupedSearchFiltersList() throws {
+        let raw = """
+            {"type": "screen", "id": "g", "blocks": [
+              {"type": "config", "id": "c", "groups": [{"label": "Find", "fields": [{"type": "search", "name": "who", "filters": "people"}]}]},
+              {"type": "list", "id": "people", "rows": [{"type": "row", "id": "p-1", "title": "Anong"}, {"type": "row", "id": "p-2", "title": "Bo"}]}]}
+            """
+        let screen = try JSONDecoder().decode(JSONValue.self, from: Data(raw.utf8))
+        let found = seeks(screen, state: ["who": .string("anong")])["people"]
+        XCTAssertEqual(found.map { "\($0.name) \($0.n) of \($0.m)" }, "who 1 of 2")
+    }
 }

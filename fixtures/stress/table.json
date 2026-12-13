@@ -11,6 +11,7 @@
   "choice-chips": { "long": ["label"], "empty": "options", "many": "options" },
   "composer": { "long": ["placeholder"], "why": "one input: no content to empty or repeat" },
   "config": { "long": ["label"], "empty": "fields", "many": "fields" },
+  "config-crew": { "long": ["label", "meta"], "empty": "groups", "many": "groups" },
   "diagram": { "long": ["title"], "why": "its source is one diagram: rows are the diagram's own syntax, not the kind's" },
   "diff": { "long": ["file", "lines"], "empty": "hunks", "many": "hunks" },
   "editor": { "long": ["text"], "why": "one text buffer: no rows to empty or repeat" },

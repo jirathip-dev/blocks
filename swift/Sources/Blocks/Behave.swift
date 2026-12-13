@@ -202,8 +202,12 @@ public struct Behaviour: Equatable, Sendable {
         b.list("blocks") + b.list("rows") + b.list("cells") + (b.type == "row" ? [] : b.list("buttons")) + (b.list("rounds") + b.list("items")).flatMap { $0.list("blocks") } + b.list("tracks").flatMap { $0.list("detail") }
     }
 
+    private static func fields(_ b: JSONValue) -> [JSONValue] {
+        b.list("fields") + b.list("groups").flatMap { $0.list("fields") }
+    }
+
     private static func seed(_ b: JSONValue, _ s: inout BlockState) {
-        for f in b.list("fields") { if let name = f.string("name") { s[name] = lit(f, held(f)) } }
+        for f in fields(b) { if let name = f.string("name") { s[name] = lit(f, held(f)) } }
         if b.type == "chips" || b.type == "choice", let name = b.string("name") {
             let sel = b["selected"]
             s[name] = Lit(sel?.string != nil ? sel : sel?.items.first)
@@ -233,7 +237,7 @@ public struct Behaviour: Equatable, Sendable {
         }
         if Self.holds(b["enabled"], state) == false, let id { disabled.insert(id) }
         var failing = false
-        for f in b.list("fields") {
+        for f in Self.fields(b) {
             guard let name = f.string("name") else { continue }
             if Self.holds(f["show"], state) == false {
                 hidden.insert(name)

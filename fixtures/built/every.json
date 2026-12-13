@@ -4694,6 +4694,89 @@
       "type": "config"
     },
     {
+      "action": "toggle-crew",
+      "fallback": {
+        "title": "config"
+      },
+      "fields": [],
+      "groups": [
+        {
+          "fields": [
+            {
+              "as": "check",
+              "label": "Ann",
+              "name": "crew_ann",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "label": "Ben",
+              "name": "crew_ben",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "label": "Chai",
+              "name": "crew_chai",
+              "type": "toggle",
+              "value": false
+            }
+          ],
+          "fold": {
+            "open": true
+          },
+          "id": "team-a",
+          "label": "Team A",
+          "meta": "2/3 · 24 h"
+        },
+        {
+          "fields": [
+            {
+              "as": "check",
+              "label": "Dao",
+              "name": "crew_dao",
+              "type": "toggle",
+              "value": true
+            },
+            {
+              "as": "check",
+              "label": "Ek",
+              "name": "crew_ek",
+              "type": "toggle",
+              "value": true
+            }
+          ],
+          "fold": {
+            "open": false
+          },
+          "id": "team-b",
+          "label": "Team B",
+          "meta": "2/2 · 16 h"
+        },
+        {
+          "fields": [
+            {
+              "as": "check",
+              "label": "Fa",
+              "name": "crew_fa",
+              "type": "toggle",
+              "value": false
+            }
+          ],
+          "fold": {
+            "open": true
+          },
+          "id": "team-c",
+          "label": "Team C",
+          "meta": "0/1 · 0 h"
+        }
+      ],
+      "id": "crew",
+      "type": "config"
+    },
+    {
       "action": "save-token",
       "fallback": {
         "title": "API token"

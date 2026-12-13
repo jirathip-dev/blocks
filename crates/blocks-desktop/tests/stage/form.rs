@@ -438,6 +438,110 @@ fn a_button_or_act_naming_a_form_sends_its_values_and_an_empty_allowed_submit_se
     );
 }
 
+fn crew_card() -> crate::support::run::Run {
+    let crew: serde_json::Value =
+        serde_json::from_str(include_str!("../../../../fixtures/blocks/config-crew.json")).unwrap();
+    crate::support::run::run(serde_json::json!({
+        "type": "card", "id": "crew-card", "title": "Crew",
+        "blocks": [crew]
+    }))
+}
+
+fn group_check(r: &crate::support::run::Run, name: &str) -> (Option<egui::accesskit::Toggled>, egui::accesskit::Rect) {
+    let node = r
+        .tree_nodes()
+        .into_iter()
+        .find(|n| n.role() == egui::accesskit::Role::CheckBox && n.label() == Some(name))
+        .unwrap_or_else(|| panic!("no checkbox {name}"));
+    (node.toggled(), node.bounds().unwrap())
+}
+
+fn group_fold(r: &crate::support::run::Run, name: &str) -> (Option<bool>, egui::accesskit::Rect) {
+    let node = r
+        .tree_nodes()
+        .into_iter()
+        .find(|n| n.role() == egui::accesskit::Role::Button && n.label() == Some(name))
+        .unwrap_or_else(|| panic!("no fold button {name}"));
+    (node.is_expanded(), node.bounds().unwrap())
+}
+
+#[test]
+fn a_config_group_header_tri_state_sends_one_action() {
+    use crate::support::run::sent;
+    use egui::accesskit::Toggled;
+
+    let mut r = crew_card();
+    assert!(r.has("Ann") && r.has("Ben") && r.has("Chai") && !r.has("Dao") && !r.has("Ek") && r.has("Fa"));
+    let (a_state, a_box) = group_check(&r, "Team A");
+    assert_eq!(a_state, Some(Toggled::Mixed));
+    let (b_state, b_box) = group_check(&r, "Team B");
+    assert_eq!(b_state, Some(Toggled::True));
+    assert_eq!(group_check(&r, "Team C").0, Some(Toggled::False));
+
+    let events = r.click(a_box);
+    assert_eq!(
+        sent(&events),
+        [(
+            "crew".into(),
+            "toggle-crew".into(),
+            serde_json::json!({ "crew_ann": true, "crew_ben": true, "crew_chai": true })
+        )]
+    );
+    assert_eq!(group_check(&r, "Team A").0, Some(Toggled::True));
+
+    let events = r.click(a_box);
+    assert_eq!(
+        sent(&events),
+        [(
+            "crew".into(),
+            "toggle-crew".into(),
+            serde_json::json!({ "crew_ann": false, "crew_ben": false, "crew_chai": false })
+        )]
+    );
+    assert_eq!(group_check(&r, "Team A").0, Some(Toggled::False));
+
+    let events = r.click(b_box);
+    assert_eq!(
+        sent(&events),
+        [(
+            "crew".into(),
+            "toggle-crew".into(),
+            serde_json::json!({ "crew_dao": false, "crew_ek": false })
+        )]
+    );
+    assert_eq!(group_check(&r, "Team B").0, Some(Toggled::False));
+}
+
+#[test]
+fn a_config_group_fold_button_sends_fold() {
+    use crate::support::run::sent;
+
+    let mut r = crew_card();
+    let (a_open, a_fold) = group_fold(&r, "Team A");
+    assert_eq!(a_open, Some(true));
+    let events = r.click(a_fold);
+    assert_eq!(
+        sent(&events),
+        [(
+            "crew".into(),
+            "fold".into(),
+            serde_json::json!({ "group": "team-a", "open": false })
+        )]
+    );
+
+    let (b_open, b_fold) = group_fold(&r, "Team B");
+    assert_eq!(b_open, Some(false));
+    let events = r.click(b_fold);
+    assert_eq!(
+        sent(&events),
+        [(
+            "crew".into(),
+            "fold".into(),
+            serde_json::json!({ "group": "team-b", "open": true })
+        )]
+    );
+}
+
 #[test]
 fn a_code_field_takes_digits_fills_from_paste_and_submits_once_full() {
     let empty: [blocks::Action; 0] = [];

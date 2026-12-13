@@ -134,7 +134,7 @@ final class SnapshotTests: XCTestCase {
 
     func testAnUploadRefusesBeforeTheHandlerAndItsSubmitSaysWhyItWaits() throws {
         let screen = try load(Block.self, "fields/upload.json")
-        guard case .screen(let s) = screen, case .form(let form)? = s.blocks?.first, case .upload(let field)? = form.fields.dropFirst().first
+        guard case .screen(let s) = screen, case .form(let form)? = s.blocks?.first, case .upload(let field)? = (form.fields ?? []).dropFirst().first
         else { return XCTFail("fields/upload.json has no photos field") }
         let pick = { (name: String, size: UInt64, mime: String) in FileRow(key: name, name: name, size: size, mime: mime) }
         let rows = field.picked(field.held, [pick("big.jpg", 20_971_520, "image/jpeg")])

@@ -131,8 +131,10 @@ extension [Block] {
 }
 
 extension Blocks.Form {
+    internal var allFields: [Field] { (fields ?? []) + (groups ?? []).flatMap(\.fields) }
+
     internal var fieldValues: [String: JSONValue] {
-        fields.reduce(into: [:]) { values, field in
+        allFields.reduce(into: [:]) { values, field in
             if let value = field.kind.start { values[field.kind.name] = value }
         }
     }

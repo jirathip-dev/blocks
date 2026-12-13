@@ -12,7 +12,8 @@ The Rust type `Form`; in TS, `config(fields: Form)` from `web/src/gen/builders.t
 | `autosave` | `Autosave` | optional |
 | `beside` | `Act` | optional |
 | `columns` | `number` | optional |
-| `fields` | `Field[]` | required |
+| `fields` | `Field[]` | optional |
+| `groups` | `FieldGroup[]` | optional |
 | `id` | `string` | optional |
 | `inline` | `boolean` | optional |
 | `live` | `boolean` | optional |

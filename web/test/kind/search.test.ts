@@ -129,4 +129,13 @@ test("a titleless screen's search pill filters the list it names, as the React a
   const { seeks } = await import("../../src/core/field/match.ts");
   const screen = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/screen-chats.json", import.meta.url), "utf8"));
   deepStrictEqual(seeks(screen, { q: "bird" })["home-chats"], { name: "q", q: "bird", n: 1, m: 4 });
+  const grouped = {
+    type: "screen",
+    id: "g",
+    blocks: [
+      { type: "config", id: "c", groups: [{ label: "Find", fields: [{ type: "search", name: "who", filters: "people" }] }] },
+      { type: "list", id: "people", rows: [{ type: "row", id: "p-1", title: "Anong" }, { type: "row", id: "p-2", title: "Bo" }] },
+    ],
+  };
+  deepStrictEqual(seeks(grouped, { who: "anong" })["people"], { name: "who", q: "anong", n: 1, m: 2 });
 });

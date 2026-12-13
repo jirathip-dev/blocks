@@ -241,7 +241,9 @@ class Walk {
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
-    const fields = kind === "form" || kind === "config" ? (Array.isArray(o["fields"]) ? o["fields"] : []) : [];
+    const topFields = Array.isArray(o["fields"]) ? o["fields"] : [];
+    const groupedFields = Array.isArray(o["groups"]) ? o["groups"].flatMap((g) => (isObj(g) && Array.isArray(g["fields"]) ? g["fields"] : [])) : [];
+    const fields = kind === "form" || kind === "config" ? [...topFields, ...groupedFields] : [];
     const pick = kind === "stat" && isObj(o["pick"]) ? str(o["pick"]["name"]) : undefined;
     const names = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? (pick ? [pick] : []) : fields.map((f) => (isObj(f) ? f["name"] : undefined));
     for (const n of names) if (typeof n === "string") this.keys.push(n);

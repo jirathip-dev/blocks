@@ -51,3 +51,41 @@ fn a_seen_of_no_rule_makes_no_finding() {
     assert_eq!((f.file.as_str(), f.line), ("app.css", Some(7)));
     assert_eq!(f.fix, "Use `max-width`, or a width in `%`.");
 }
+
+#[test]
+fn a_card_holding_a_config_with_folding_groups_passes_lint_and_a_blank_group_label_fails() {
+    let crew: serde_json::Value =
+        serde_json::from_str(include_str!("../../../../fixtures/blocks/config-crew.json")).unwrap();
+    let good = Built::new(serde_json::json!({
+        "type": "screen", "id": "crew-screen", "title": "Site",
+        "blocks": [{ "type": "card", "id": "crew-card", "title": "Crew", "blocks": [crew] }]
+    }));
+    assert_eq!(guard::lint(&good, &[]), vec![]);
+
+    let section_in_card = Built::new(serde_json::json!({
+        "type": "screen", "id": "s", "title": "Site",
+        "blocks": [{
+            "type": "card", "id": "c", "title": "Crew",
+            "blocks": [{
+                "type": "section", "id": "sec", "header": "Team A",
+                "fold": { "open": true },
+                "blocks": [{ "type": "text", "markdown": "Ann" }]
+            }]
+        }]
+    }));
+    let nesting: Vec<String> = guard::lint(&section_in_card, &[]).into_iter().map(|s| s.rule).collect();
+    assert_eq!(nesting, ["lint/nesting"]);
+
+    let blank = Built::new(serde_json::json!({
+        "type": "screen", "id": "s", "title": "Site",
+        "blocks": [{
+            "type": "config", "id": "crew", "action": "toggle-crew",
+            "groups": [{
+                "label": "   ",
+                "fields": [{ "type": "toggle", "as": "check", "name": "ann", "label": "Ann" }]
+            }]
+        }]
+    }));
+    let rules: Vec<String> = guard::lint(&blank, &[]).into_iter().map(|s| s.rule).collect();
+    assert_eq!(rules, ["lint/label-empty"]);
+}

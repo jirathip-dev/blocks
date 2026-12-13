@@ -1,6 +1,6 @@
 # `form`
 
-A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields.
+A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields. `groups` arranges fields under titled headers with optional `meta`, a tri-state tick-all header check for toggle rows, and optional `fold`.
 
 The Rust type `Form`; in TS, `form(fields: Form)` from `web/src/gen/builders.ts`.
 
@@ -12,7 +12,8 @@ The Rust type `Form`; in TS, `form(fields: Form)` from `web/src/gen/builders.ts`
 | `autosave` | `Autosave` | optional |
 | `beside` | `Act` | optional |
 | `columns` | `number` | optional |
-| `fields` | `Field[]` | required |
+| `fields` | `Field[]` | optional |
+| `groups` | `FieldGroup[]` | optional |
 | `id` | `string` | optional |
 | `inline` | `boolean` | optional |
 | `live` | `boolean` | optional |

@@ -233,3 +233,78 @@ test("adopt accepts SSR paired rows whose cells carry data-block and data-id", (
     main.querySelectorAll = origQSA;
   }
 });
+
+const crewGroupFixture = () => {
+  const screen = {
+    type: "screen",
+    id: "crew-screen",
+    blocks: [
+      {
+        type: "config",
+        id: "crew",
+        action: "toggle-crew",
+        groups: [
+          {
+            id: "team-a",
+            label: "Team A",
+            fold: { open: true },
+            fields: [
+              { type: "toggle", as: "check", name: "ann", label: "Ann", value: true },
+              { type: "toggle", as: "check", name: "bo", label: "Bo", value: false },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const scr = mk("div", "b b-screen", { "data-block": "screen", "data-id": "crew-screen" });
+  const cfg = mk("div", "form cfg as-surface b b-config", { "data-block": "config", "data-id": "crew" });
+  const grp = mk("div", "cfg-g", { "data-group": "team-a" });
+  const head = mk("div", "cfg-gh");
+  const chk = Object.assign(mk("input", "cfg-chk", { type: "checkbox", "aria-checked": "mixed", "data-mixed": "" }), { type: "checkbox" });
+  head.append(chk);
+  const body = mk("div", "cfg-gb");
+  const row1 = mk("label", "fd tg");
+  const ann = Object.assign(mk("input", "", { type: "checkbox", name: "ann" }), { type: "checkbox", name: "ann", checked: true });
+  row1.append(ann);
+  const row2 = mk("label", "fd tg");
+  const bo = Object.assign(mk("input", "", { type: "checkbox", name: "bo" }), { type: "checkbox", name: "bo", checked: false });
+  row2.append(bo);
+  body.append(row1, row2);
+  grp.append(head, body);
+  cfg.append(grp);
+  scr.append(cfg);
+  return { screen, scr, cfg, chk, ann, bo };
+};
+
+test("adopt wires SSR config group tri-state checkboxes to toggle rows and post the group action", async () => {
+  const posted = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => {
+    posted.push(JSON.parse(init.body));
+    return { ok: true, json: async () => ({}) };
+  };
+  const origQsa = main.querySelectorAll.bind(main);
+  try {
+    const { screen, scr, cfg, chk, ann, bo } = crewGroupFixture();
+    data.textContent = JSON.stringify(screen);
+    data.dataset.action = "/act";
+    delete data.dataset.stream;
+    main.replaceChildren(scr);
+    main.querySelectorAll = (sel) => {
+      if (sel === "[data-block]") return [scr, cfg];
+      return sel.includes("data-block=") ? [] : origQsa(sel);
+    };
+
+    deepStrictEqual(adopt(), true);
+    deepStrictEqual(chk.indeterminate, true);
+
+    chk.onchange();
+    await tick();
+    deepStrictEqual([ann.checked, bo.checked, chk.checked, chk.indeterminate, chk.getAttribute("aria-checked")], [true, true, true, false, "true"]);
+    deepStrictEqual(posted.map((p) => [p.action, p.block, p.values]), [["toggle-crew", "crew", { ann: true, bo: true }]]);
+  } finally {
+    main.querySelectorAll = origQsa;
+    globalThis.fetch = origFetch;
+  }
+});

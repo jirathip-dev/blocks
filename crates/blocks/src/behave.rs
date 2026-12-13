@@ -71,8 +71,15 @@ fn bound(v: &Value) -> Option<&str> {
 }
 
 fn fields(o: &serde_json::Map<String, Value>) -> impl Iterator<Item = (&str, &Value)> {
-    let all = o.get("fields").and_then(Value::as_array).into_iter().flatten();
-    all.filter_map(|f| Some((f.get("name")?.as_str()?, f)))
+    let top = o.get("fields").and_then(Value::as_array).into_iter().flatten();
+    let grouped = o
+        .get("groups")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|g| g.get("fields")?.as_array())
+        .flatten();
+    top.chain(grouped).filter_map(|f| Some((f.get("name")?.as_str()?, f)))
 }
 
 pub(crate) fn calc(e: &Value, values: &Value) -> Value {
@@ -106,7 +113,10 @@ pub fn forms(screen: &Built) -> BTreeMap<String, Fields> {
 fn gather(v: &Value, out: &mut BTreeMap<String, Fields>) {
     match v {
         Value::Object(o) => {
-            if let (Some(Value::String(id)), Some(Value::Array(_))) = (o.get("id"), o.get("fields")) {
+            let has = o.get("fields").is_some_and(Value::is_array) || o.get("groups").is_some_and(Value::is_array);
+            if let (Some(Value::String(id)), true, true) =
+                (o.get("id"), o.get("type").is_some_and(Value::is_string), has)
+            {
                 let own = start_of(v)
                     .into_iter()
                     .map(|(k, l)| (k, serde_json::to_value(l).unwrap_or_default()));

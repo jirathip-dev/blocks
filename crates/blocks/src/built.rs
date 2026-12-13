@@ -333,7 +333,9 @@ impl Walk<'_> {
                 .keys
                 .extend(o.get("pick").and_then(name).filter(|n| !n.is_empty()).map(Into::into)),
             "form" | "config" => {
-                for f in elems(o, "fields") {
+                let grouped =
+                    elems(o, "groups").flat_map(|g| g.get("fields").and_then(Value::as_array).into_iter().flatten());
+                for f in elems(o, "fields").chain(grouped) {
                     self.keys.extend(name(f).map(Into::into));
                     if f.get("type").and_then(Value::as_str) == Some("search") {
                         let aim = name(f).zip(f.get("filters").and_then(Value::as_str));

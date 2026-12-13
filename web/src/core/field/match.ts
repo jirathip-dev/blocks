@@ -67,7 +67,8 @@ export function seeks(screen: unknown, state: Blk): Record<string, Seek> {
   each(screen, (b) => {
     if ((b["type"] === "list" || b["type"] === "table") && typeof b["id"] === "string" && Array.isArray(b["rows"])) rows[b["id"]] = b["rows"];
     const chrome = b["type"] === "screen" && rec(b["chrome"]) && rec(b["chrome"]["search"]) ? [{ ...b["chrome"]["search"], type: "search" }] : [];
-    const fields = b["type"] === "form" || b["type"] === "config" ? b["fields"] : chrome;
+    const grouped = Array.isArray(b["groups"]) ? b["groups"].flatMap((g) => (rec(g) && Array.isArray(g["fields"]) ? g["fields"] : [])) : [];
+    const fields = b["type"] === "form" || b["type"] === "config" ? [...(Array.isArray(b["fields"]) ? b["fields"] : []), ...grouped] : chrome;
     for (const x of Array.isArray(fields) ? fields : []) if (rec(x) && x["type"] === "search" && typeof x["name"] === "string" && typeof x["filters"] === "string") aims.push([x["name"], x["filters"]]);
   });
   const out: Record<string, Seek> = {};

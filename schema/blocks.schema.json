@@ -3488,6 +3488,47 @@
       ],
       "type": "string"
     },
+    "FieldGroup": {
+      "description": "A titled group of fields in a `form` or `config`; `meta` sits beside `label`, `fold` adds a chevron sending `fold` (`{ group, open }`), and toggle fields give the header a tri-state check that toggles the group in one action.",
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "type": "array"
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "meta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "fields"
+      ],
+      "type": "object"
+    },
     "FieldNode": {
       "description": "One field of a form in the drawn tree.",
       "properties": {
@@ -3773,7 +3814,7 @@
     },
     "Form": {
       "additionalProperties": true,
-      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields.",
+      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields. `groups` arranges fields under titled headers with optional `meta`, a tri-state tick-all header check for toggle rows, and optional `fold`.",
       "properties": {
         "action": {
           "type": [
@@ -3811,10 +3852,20 @@
           ]
         },
         "fields": {
+          "default": [],
           "items": {
             "$ref": "#/$defs/Field"
           },
           "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/FieldGroup"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "id": {
           "type": [
@@ -3861,9 +3912,6 @@
           ]
         }
       },
-      "required": [
-        "fields"
-      ],
       "type": "object"
     },
     "Frame": {

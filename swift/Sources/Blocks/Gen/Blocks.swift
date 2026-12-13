@@ -1290,6 +1290,22 @@ public struct FieldDrawn: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let all: [Self] = [.native, .plain, .hidden]
 }
 
+public struct FieldGroup: Codable, Equatable, Sendable {
+    public var fields: [Field]
+    public var fold: SectionFold?
+    public var id: String?
+    public var label: String
+    public var meta: String?
+
+    public init(fields: [Field], fold: SectionFold? = nil, id: String? = nil, label: String, meta: String? = nil) {
+        self.fields = fields
+        self.fold = fold
+        self.id = id
+        self.label = label
+        self.meta = meta
+    }
+}
+
 public struct FieldNode: Codable, Equatable, Sendable {
     public var drawn: FieldDrawn
     public var label: String
@@ -1431,7 +1447,8 @@ public struct Form: Codable, Equatable, Sendable {
     public var autosave: Autosave?
     public var beside: Act?
     public var columns: UInt8?
-    public var fields: [Field]
+    public var fields: [Field]?
+    public var groups: [FieldGroup]?
     public var id: String?
     public var inline: Bool?
     public var live: Bool?
@@ -1439,12 +1456,13 @@ public struct Form: Codable, Equatable, Sendable {
     public var show: Expr?
     public var submit: Submit?
 
-    public init(action: String? = nil, autosave: Autosave? = nil, beside: Act? = nil, columns: UInt8? = nil, fields: [Field], id: String? = nil, inline: Bool? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
+    public init(action: String? = nil, autosave: Autosave? = nil, beside: Act? = nil, columns: UInt8? = nil, fields: [Field]? = nil, groups: [FieldGroup]? = nil, id: String? = nil, inline: Bool? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
         self.action = action
         self.autosave = autosave
         self.beside = beside
         self.columns = columns
         self.fields = fields
+        self.groups = groups
         self.id = id
         self.inline = inline
         self.live = live

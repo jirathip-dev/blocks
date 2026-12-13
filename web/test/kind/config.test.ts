@@ -318,3 +318,144 @@ test("a field's optional badge draws as a toned chip beside its label and a popo
   strictEqual(tk.querySelector(".b-field__badge").className, "tag b-field__badge warn");
   strictEqual(tk.querySelector(".b-field__badge").textContent, "!New");
 });
+
+const crewCard = () => ({
+  type: "card",
+  id: "crew-card",
+  title: "Crew",
+  blocks: [
+    {
+      type: "config",
+      id: "crew",
+      action: "toggle-crew",
+      groups: [
+        {
+          id: "team-a",
+          label: "Team A",
+          meta: "1/2 · 16 h",
+          fold: { open: true },
+          fields: [
+            { type: "toggle", as: "check", name: "ann", label: "Ann", value: true },
+            { type: "toggle", as: "check", name: "bo", label: "Bo", value: false },
+          ],
+        },
+        {
+          id: "team-b",
+          label: "Team B",
+          meta: "2/2 · 16 h",
+          fold: { open: false },
+          fields: [
+            { type: "toggle", as: "check", name: "cy", label: "Cy", value: true },
+            { type: "toggle", as: "check", name: "di", label: "Di", value: true },
+          ],
+        },
+        {
+          label: "Team C",
+          fold: { open: true },
+          fields: [{ type: "toggle", as: "check", name: "ed", label: "Ed", value: false }],
+        },
+      ],
+    },
+  ],
+});
+
+const chkState = (chk) => [chk.checked, chk.indeterminate, chk.getAttribute("aria-checked")];
+
+test("a config group draws a tri-state header that sends one action for the group, syncs with rows, and folds", async () => {
+  const sent = [];
+  const card = render(crewCard(), ctx({ act: async (a) => (sent.push(a), true) }));
+  const groups = card.querySelectorAll(".cfg-g");
+  strictEqual(groups.length, 3);
+  const [ga, gb, gc] = groups;
+  const [chkA, chkB, chkC] = [ga, gb, gc].map((g) => g.querySelector(".cfg-chk"));
+  deepStrictEqual([...chkState(chkA), chkA.hasAttribute("data-mixed")], [false, true, "mixed", true]);
+  deepStrictEqual([...chkState(chkB), chkB.hasAttribute("data-mixed")], [true, false, "true", false]);
+  deepStrictEqual([...chkState(chkC), chkC.hasAttribute("data-mixed")], [false, false, "false", false]);
+  strictEqual(ga.querySelectorAll(".fd").length, 2);
+  strictEqual(gb.querySelectorAll(".fd").length, 0);
+  strictEqual(part(ga, "cfg-gl").textContent, "Team A");
+  strictEqual(part(ga, "cfg-gm").textContent, "1/2 · 16 h");
+
+  chkA.onchange();
+  await later();
+  deepStrictEqual(chkState(chkA), [true, false, "true"]);
+  deepStrictEqual(ga.querySelectorAll(".fd").map((r) => ctl(r).checked), [true, true]);
+
+  chkA.onchange();
+  await later();
+  deepStrictEqual(chkState(chkA), [false, false, "false"]);
+
+  const ann = ga.querySelectorAll(".fd").map(ctl).find((i) => i.name === "ann");
+  ann.checked = true;
+  ann.onchange();
+  await later();
+  deepStrictEqual(chkState(chkA), [false, true, "mixed"]);
+
+  chkB.onchange();
+  await later();
+  deepStrictEqual(chkState(chkB), [false, false, "false"]);
+
+  ga.querySelector(".cfg-fold").onclick();
+  gb.querySelector(".cfg-fold").onclick();
+  gc.querySelector(".cfg-fold").onclick();
+  await later();
+
+  deepStrictEqual(sent, [
+    { action: "toggle-crew", block: "crew", values: { ann: true, bo: true } },
+    { action: "toggle-crew", block: "crew", values: { ann: false, bo: false } },
+    { action: "toggle-crew", block: "crew", values: { ann: true } },
+    { action: "toggle-crew", block: "crew", values: { cy: false, di: false } },
+    { action: "fold", block: "crew", values: { group: "team-a", open: false } },
+    { action: "fold", block: "crew", values: { group: "team-b", open: true } },
+    { action: "fold", block: "crew", values: { group: "Team C", open: false } },
+  ]);
+});
+
+test("a config group dispatches input events for open rows and honours expressions on folded groups", async () => {
+  const sent = [];
+  const block = {
+    type: "config",
+    id: "crew",
+    action: "toggle-crew",
+    fields: [{ type: "toggle", name: "lock", label: "Lock", value: true }],
+    groups: [
+      {
+        id: "open-g",
+        label: "Open",
+        fold: { open: true },
+        fields: [
+          { type: "toggle", as: "check", name: "a1", label: "A1", value: false },
+          { type: "toggle", as: "check", name: "a2", label: "A2", value: false },
+        ],
+      },
+      {
+        id: "folded-g",
+        label: "Folded",
+        fold: { open: false },
+        fields: [
+          { type: "toggle", as: "check", name: "b1", label: "B1", value: false, enabled: { not: { get: "lock" } } },
+          { type: "toggle", as: "check", name: "b2", label: "B2", value: false, show: { not: { get: "lock" } } },
+          { type: "toggle", as: "check", name: "b3", label: "B3", value: false },
+        ],
+      },
+    ],
+  };
+  const el = render(block, ctx({ act: async (a) => (sent.push(a), true) }));
+  const [gOpen, gFolded] = el.querySelectorAll(".cfg-g");
+  const inputs = [];
+  for (const box of gOpen.querySelectorAll(".fd").map(ctl)) {
+    box.dispatchEvent = (ev) => (inputs.push([box.name, ev.type]), true);
+  }
+  gOpen.querySelector(".cfg-chk").onchange();
+  await later();
+  deepStrictEqual(inputs, [["a1", "input"], ["a2", "input"]]);
+
+  const chkFolded = gFolded.querySelector(".cfg-chk");
+  chkFolded.onchange();
+  await later();
+  deepStrictEqual(sent, [
+    { action: "toggle-crew", block: "crew", values: { a1: true, a2: true } },
+    { action: "toggle-crew", block: "crew", values: { b3: true } },
+  ]);
+});
+

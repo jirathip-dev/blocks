@@ -1,0 +1,4815 @@
+{
+  "action": "toggle-crew",
+  "fields": [],
+  "groups": [
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-0",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-0",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-0",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-0",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-1",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-1",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-1",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-2",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-2",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-3",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-3",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-3",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-3",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-4",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-4",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-4",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-5",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-5",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-6",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-6",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-6",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-6",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-7",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-7",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-7",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-8",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-8",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-9",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-9",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-9",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-9",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-10",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-10",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-10",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-11",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-11",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-12",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-12",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-12",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-12",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-13",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-13",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-13",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-14",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-14",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-15",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-15",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-15",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-15",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-16",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-16",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-16",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-17",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-17",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-18",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-18",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-18",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-18",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-19",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-19",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-19",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-20",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-20",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-21",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-21",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-21",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-21",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-22",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-22",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-22",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-23",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-23",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-24",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-24",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-24",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-24",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-25",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-25",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-25",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-26",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-26",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-27",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-27",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-27",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-27",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-28",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-28",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-28",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-29",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-29",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-30",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-30",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-30",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-30",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-31",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-31",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-31",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-32",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-32",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-33",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-33",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-33",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-33",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-34",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-34",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-34",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-35",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-35",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-36",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-36",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-36",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-36",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-37",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-37",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-37",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-38",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-38",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-39",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-39",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-39",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-39",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-40",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-40",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-40",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-41",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-41",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-42",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-42",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-42",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-42",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-43",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-43",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-43",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-44",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-44",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-45",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-45",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-45",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-45",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-46",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-46",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-46",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-47",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-47",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-48",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-48",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-48",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-48",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-49",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-49",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-49",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-50",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-50",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-51",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-51",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-51",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-51",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-52",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-52",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-52",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-53",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-53",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-54",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-54",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-54",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-54",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-55",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-55",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-55",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-56",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-56",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-57",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-57",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-57",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-57",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-58",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-58",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-58",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-59",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-59",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-60",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-60",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-60",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-60",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-61",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-61",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-61",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-62",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-62",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-63",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-63",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-63",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-63",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-64",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-64",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-64",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-65",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-65",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-66",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-66",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-66",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-66",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-67",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-67",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-67",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-68",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-68",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-69",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-69",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-69",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-69",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-70",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-70",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-70",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-71",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-71",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-72",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-72",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-72",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-72",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-73",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-73",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-73",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-74",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-74",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-75",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-75",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-75",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-75",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-76",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-76",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-76",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-77",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-77",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-78",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-78",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-78",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-78",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-79",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-79",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-79",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-80",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-80",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-81",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-81",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-81",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-81",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-82",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-82",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-82",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-83",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-83",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-84",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-84",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-84",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-84",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-85",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-85",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-85",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-86",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-86",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-87",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-87",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-87",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-87",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-88",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-88",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-88",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-89",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-89",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-90",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-90",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-90",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-90",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-91",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-91",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-91",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-92",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-92",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-93",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-93",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-93",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-93",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-94",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-94",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-94",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-95",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-95",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-96",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-96",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-96",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-96",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-97",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-97",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-97",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-98",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-98",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-99",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-99",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-99",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-99",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-100",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-100",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-100",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-101",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-101",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-102",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-102",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-102",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-102",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-103",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-103",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-103",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-104",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-104",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-105",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-105",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-105",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-105",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-106",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-106",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-106",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-107",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-107",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-108",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-108",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-108",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-108",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-109",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-109",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-109",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-110",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-110",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-111",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-111",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-111",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-111",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-112",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-112",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-112",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-113",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-113",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-114",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-114",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-114",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-114",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-115",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-115",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-115",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-116",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-116",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-117",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-117",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-117",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-117",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-118",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-118",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-118",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-119",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-119",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-120",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-120",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-120",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-120",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-121",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-121",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-121",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-122",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-122",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-123",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-123",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-123",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-123",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-124",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-124",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-124",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-125",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-125",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-126",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-126",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-126",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-126",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-127",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-127",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-127",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-128",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-128",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-129",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-129",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-129",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-129",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-130",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-130",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-130",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-131",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-131",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-132",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-132",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-132",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-132",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-133",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-133",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-133",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-134",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-134",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-135",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-135",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-135",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-135",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-136",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-136",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-136",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-137",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-137",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-138",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-138",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-138",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-138",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-139",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-139",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-139",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-140",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-140",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-141",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-141",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-141",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-141",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-142",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-142",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-142",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-143",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-143",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-144",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-144",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-144",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-144",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-145",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-145",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-145",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-146",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-146",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-147",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-147",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-147",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-147",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-148",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-148",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-148",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-149",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-149",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-150",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-150",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-150",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-150",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-151",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-151",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-151",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-152",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-152",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-153",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-153",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-153",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-153",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-154",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-154",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-154",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-155",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-155",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-156",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-156",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-156",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-156",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-157",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-157",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-157",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-158",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-158",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-159",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-159",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-159",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-159",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-160",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-160",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-160",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-161",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-161",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-162",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-162",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-162",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-162",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-163",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-163",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-163",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-164",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-164",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-165",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-165",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-165",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-165",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-166",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-166",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-166",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-167",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-167",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-168",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-168",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-168",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-168",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-169",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-169",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-169",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-170",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-170",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-171",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-171",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-171",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-171",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-172",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-172",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-172",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-173",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-173",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-174",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-174",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-174",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-174",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-175",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-175",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-175",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-176",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-176",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-177",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-177",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-177",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-177",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-178",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-178",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-178",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-179",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-179",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-180",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-180",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-180",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-180",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-181",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-181",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-181",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-182",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-182",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-183",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-183",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-183",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-183",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-184",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-184",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-184",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-185",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-185",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-186",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-186",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-186",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-186",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-187",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-187",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-187",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-188",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-188",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-189",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-189",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-189",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-189",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-190",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-190",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-190",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-191",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-191",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-192",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-192",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-192",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-192",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-193",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-193",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-193",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-194",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-194",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-195",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-195",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-195",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-195",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-196",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-196",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-196",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Fa",
+          "name": "crew_fa-197",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c-197",
+      "label": "Team C",
+      "meta": "0/1 · 0 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Ann",
+          "name": "crew_ann-198",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ben",
+          "name": "crew_ben-198",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Chai",
+          "name": "crew_chai-198",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a-198",
+      "label": "Team A",
+      "meta": "2/3 · 24 h"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "Dao",
+          "name": "crew_dao-199",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "Ek",
+          "name": "crew_ek-199",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b-199",
+      "label": "Team B",
+      "meta": "2/2 · 16 h"
+    }
+  ],
+  "id": "crew",
+  "type": "config"
+}

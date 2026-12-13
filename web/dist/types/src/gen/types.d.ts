@@ -503,6 +503,13 @@ export type Field = ({
 });
 export type FieldDefault = FieldValue | NamedDefault;
 export type FieldDrawn = "native" | "plain" | "hidden";
+export type FieldGroup = {
+    fields: Field[];
+    fold?: SectionFold | null;
+    id?: string | null;
+    label: string;
+    meta?: string | null;
+};
 export type FieldNode = {
     drawn: FieldDrawn;
     label: string;
@@ -561,7 +568,8 @@ export type Form = {
     autosave?: Autosave | null;
     beside?: Act | null;
     columns?: number | null;
-    fields: Field[];
+    fields?: Field[] | null;
+    groups?: FieldGroup[] | null;
     id?: string | null;
     inline?: boolean | null;
     live?: boolean | null;

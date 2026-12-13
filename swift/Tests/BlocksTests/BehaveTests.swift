@@ -1,5 +1,6 @@
 import Blocks
 import BlocksSnapshot
+@testable import BlocksUI
 import Foundation
 import XCTest
 
@@ -130,4 +131,39 @@ final class BehaveTests: XCTestCase {
         XCTAssertEqual(Behaviour(screen, state: Behaviour.state(screen, edits: ["cert": .string("valid")])).hidden, ["r"])
         XCTAssertEqual(Behaviour(screen, state: Behaviour.state(screen, edits: ["cert": .string("expired")])).hidden, [])
     }
+
+    func testGroupedConfigSeedsStateAndComputesTriStateAndTogglePatch() throws {
+        let json = """
+            {"type":"card","id":"crew-card","title":"Crew","blocks":[{"type":"config","id":"crew","action":"toggle-crew","groups":[
+                {"id":"team-a","label":"Team A","meta":"1/2 · 16 h","fold":{"open":true},"fields":[
+                    {"type":"toggle","as":"check","name":"ann","label":"Ann","value":true},
+                    {"type":"toggle","as":"check","name":"bo","label":"Bo","value":false}
+                ]},
+                {"label":"Team B","fold":{"open":false},"fields":[
+                    {"type":"toggle","as":"check","name":"cy","label":"Cy","value":true}
+                ]},
+                {"id":"team-c","label":"Team C","fields":[
+                    {"type":"toggle","as":"check","name":"di","label":"Di","value":false}
+                ]}
+            ]}]}
+            """
+        let raw = try JSONDecoder().decode(JSONValue.self, from: Data(json.utf8))
+        let state = Behaviour.state(raw)
+        XCTAssertEqual([state["ann"], state["bo"], state["cy"], state["di"]], [.bool(true), .bool(false), .bool(true), .bool(false)])
+
+        let card = try raw.decode(Block.self)
+        guard case .card(let c) = card, case .config(let form)? = c.blocks?.first else {
+            return XCTFail("expected card holding grouped config")
+        }
+        let groups = try XCTUnwrap(form.groups)
+        XCTAssertEqual(groups.map(\.groupKey), ["team-a", "Team B", "team-c"])
+        XCTAssertEqual(groups[0].triState(edits: [:], hidden: []), .mixed)
+        XCTAssertEqual(groups[1].triState(edits: [:], hidden: []), .all)
+        XCTAssertEqual(groups[2].triState(edits: [:], hidden: []), .off)
+        XCTAssertEqual(groups[0].triState(edits: ["bo": .bool(true)], hidden: []), .all)
+        XCTAssertEqual(groups[0].togglePatch(next: true, hidden: [], disabled: []), ["ann": .bool(true), "bo": .bool(true)])
+        XCTAssertEqual(groups[0].togglePatch(next: false, hidden: [], disabled: ["bo"]), ["ann": .bool(false)])
+        XCTAssertEqual(form.allFields.count, 4)
+    }
 }
+

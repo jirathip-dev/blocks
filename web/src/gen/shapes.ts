@@ -3366,6 +3366,46 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "FieldGroup": {
+    "properties": {
+      "fields": {
+        "items": {
+          "$ref": "#/$defs/Field"
+        },
+        "type": "array"
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label",
+      "fields"
+    ],
+    "type": "object"
+  },
   "FieldValue": {
     "anyOf": [
       {
@@ -3609,6 +3649,15 @@ export const defs: Record<string, Shape> = {
         },
         "type": "array"
       },
+      "groups": {
+        "items": {
+          "$ref": "#/$defs/FieldGroup"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -3654,9 +3703,6 @@ export const defs: Record<string, Shape> = {
         ]
       }
     },
-    "required": [
-      "fields"
-    ],
     "type": "object"
   },
   "Gauge": {

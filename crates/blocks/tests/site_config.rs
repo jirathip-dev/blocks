@@ -73,3 +73,63 @@ fn a_form_with_columns_writes_a_cols_surface_with_its_count_and_one_column_write
     assert!(h.contains(r#"<div class="form say b b-form""#), "{h}");
     assert!(!h.contains("cols"), "{h}");
 }
+
+#[test]
+fn a_config_with_groups_writes_tri_state_headers_fold_buttons_and_open_rows() {
+    let b = serde_json::json!({
+        "type": "card", "id": "crew-card", "title": "Crew",
+        "blocks": [{
+            "type": "config", "id": "crew", "action": "toggle-crew",
+            "groups": [
+                {
+                    "id": "team-a", "label": "Team A", "meta": "1/2 · 16 h",
+                    "fold": { "open": true },
+                    "fields": [
+                        { "type": "toggle", "as": "check", "name": "ann", "label": "Ann", "value": true },
+                        { "type": "toggle", "as": "check", "name": "bo", "label": "Bo", "value": false }
+                    ]
+                },
+                {
+                    "id": "team-b", "label": "Team B", "meta": "2/2 · 16 h",
+                    "fold": { "open": false },
+                    "fields": [
+                        { "type": "toggle", "as": "check", "name": "cy", "label": "Cy", "value": true },
+                        { "type": "toggle", "as": "check", "name": "di", "label": "Di", "value": true }
+                    ]
+                },
+                {
+                    "label": "Team C",
+                    "fold": { "open": true },
+                    "fields": [
+                        { "type": "toggle", "as": "check", "name": "ed", "label": "Ed", "value": false }
+                    ]
+                }
+            ]
+        }]
+    });
+    let html = site::fragment(&Built::new(b), "/act");
+    for part in [
+        r#"<div class="cfg-g" data-group="team-a">"#,
+        r#"<div class="cfg-g" data-group="team-b">"#,
+        r#"<div class="cfg-g" data-group="Team C">"#,
+        r#"<input class="cfg-chk" type="checkbox" aria-label="Team A" aria-checked="mixed" data-mixed="">"#,
+        r#"<input class="cfg-chk" type="checkbox" aria-label="Team B" aria-checked="true" checked="">"#,
+        r#"<input class="cfg-chk" type="checkbox" aria-label="Team C" aria-checked="false">"#,
+        r#"<span class="cfg-gl">Team A</span><span class="cfg-gm">1/2 · 16 h</span>"#,
+        r#"name="group" value="team-a""#,
+        r#"name="open" value="false""#,
+        r#"name="group" value="team-b""#,
+        r#"name="open" value="true""#,
+        r#"name="group" value="Team C""#,
+        r#"aria-expanded="true""#,
+        r#"aria-expanded="false""#,
+        r#"<div class="cfg-gb">"#,
+        r#"name="ann""#,
+        r#"name="bo""#,
+        r#"name="ed""#,
+    ] {
+        assert!(html.contains(part), "{part}\nnot in\n{html}");
+    }
+    assert!(!html.contains(r#"name="cy""#), "{html}");
+    assert!(!html.contains(r#"name="di""#), "{html}");
+}

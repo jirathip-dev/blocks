@@ -73,7 +73,7 @@ final class ChangedTests: XCTestCase {
         let roundTripped = try JSONDecoder().decode(Form.self, from: encoded)
         XCTAssertEqual(form, roundTripped)
 
-        let byName = Dictionary(uniqueKeysWithValues: form.fields.map { f -> (String, Field) in
+        let byName = Dictionary(uniqueKeysWithValues: (form.fields ?? []).map { f -> (String, Field) in
             switch f {
             case .text(let x): (x.name, f)
             case .picker(let x): (x.name, f)

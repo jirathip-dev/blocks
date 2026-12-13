@@ -29,10 +29,11 @@ final class ChipTests: XCTestCase {
             Form.self,
             from: Data(##"{"id": "plan", "fields": [{"type": "toggle", "as": "check", "name": "pour", "label": "Pour slab B", "doc": "May 12 – May 14", "badge": {"text": "2 days late", "tone": "bad"}, "value": true}, {"type": "text", "name": "site", "label": "Site", "badge": {"text": "Required", "tone": "warn"}}]}"##.utf8)
         )
-        XCTAssertEqual(form.fields.count, 2)
-        XCTAssertEqual(form.fields[0].kind.badge?.text, .string("2 days late"))
-        XCTAssertEqual(form.fields[0].kind.badge?.tone, .bad)
-        XCTAssertEqual(form.fields[1].kind.badge?.text, .string("Required"))
-        XCTAssertEqual(form.fields[1].kind.badge?.tone, .warn)
+        let fields = form.fields ?? []
+        XCTAssertEqual(fields.count, 2)
+        XCTAssertEqual(fields[0].kind.badge?.text, .string("2 days late"))
+        XCTAssertEqual(fields[0].kind.badge?.tone, .bad)
+        XCTAssertEqual(fields[1].kind.badge?.text, .string("Required"))
+        XCTAssertEqual(fields[1].kind.badge?.tone, .warn)
     }
 }

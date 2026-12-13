@@ -127,3 +127,27 @@ fn the_menu_scripts_parse_as_steps_and_round_trip_and_pick_sent_parses_as_action
     );
     assert_eq!(sent[2].values.get("model"), Some(&json!("sonnet")));
 }
+
+#[test]
+fn expect_fields_includes_open_group_fields_and_skips_folded_group_fields() {
+    let s = Built::new(json!({
+        "type": "screen", "id": "s",
+        "blocks": [{
+            "type": "config", "id": "crew", "action": "toggle-crew",
+            "groups": [
+                {
+                    "id": "a", "label": "Team A", "fold": { "open": true },
+                    "fields": [{ "type": "toggle", "as": "check", "name": "ann", "label": "Ann", "value": true }]
+                },
+                {
+                    "id": "b", "label": "Team B", "fold": { "open": false },
+                    "fields": [{ "type": "toggle", "as": "check", "name": "bo", "label": "Bo", "value": true }]
+                }
+            ]
+        }]
+    }));
+    let want = expect_fields(&s, Block::KINDS, &["toggle"], &start(&s));
+    let fields = want.children[0].fields.clone().unwrap();
+    let names: Vec<&str> = fields.iter().map(|f| f.name.as_str()).collect();
+    assert_eq!(names, ["ann"]);
+}

@@ -1,7 +1,10 @@
 import { deepStrictEqual } from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { webkit } from "playwright";
 import { clocked } from "./pair.ts";
+
+const configCrew = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/config-crew.json", import.meta.url), "utf8"));
 
 const block = {
   type: "config",
@@ -81,3 +84,52 @@ test("react: a config field without live sends nothing while typing", async () =
   deepStrictEqual(await sent(page), []);
   await close();
 });
+
+test("react: a config group header tri-state sends one action for the group and its fold button sends fold", async () => {
+  const crew = { type: "card", id: "crew-card", title: "Crew", blocks: [configCrew] };
+  const { page, close } = await clocked(browser, crew, ".cfg-chk");
+  const states = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".cfg-chk")).map((el) => [el.checked, el.indeterminate, el.getAttribute("aria-checked")]),
+  );
+  deepStrictEqual(states, [
+    [false, true, "mixed"],
+    [true, false, "true"],
+    [false, false, "false"],
+  ]);
+  await page.locator(".cfg-chk").nth(0).click();
+  await page.locator(".cfg-chk").nth(0).click();
+  await page.locator(".cfg-chk").nth(1).click();
+  await page.locator(".cfg-fold").nth(0).click();
+  await page.locator(".cfg-fold").nth(1).click();
+  const actions = await page.evaluate(() => window.sent.map((a) => [a.action, a.block, a.values]));
+  deepStrictEqual(actions, [
+    ["toggle-crew", "crew", { crew_ann: true, crew_ben: true, crew_chai: true }],
+    ["toggle-crew", "crew", { crew_ann: false, crew_ben: false, crew_chai: false }],
+    ["toggle-crew", "crew", { crew_dao: false, crew_ek: false }],
+    ["fold", "crew", { group: "team-a", open: false }],
+    ["fold", "crew", { group: "team-b", open: true }],
+  ]);
+  const foldStyle = await page.evaluate(() => {
+    const b = document.querySelector(".cfg-fold");
+    const cs = getComputedStyle(b);
+    return [getComputedStyle(b, "::before").content, getComputedStyle(b, "::after").content, cs.textTransform, cs.whiteSpace];
+  });
+  deepStrictEqual(foldStyle, ["none", "none", "none", "normal"]);
+  await close();
+});
+
+test("react: a live config group toggle does not drop a subsequent row toggle back to its pre-group value", async () => {
+  const liveCrew = { ...configCrew, live: true, groups: [configCrew.groups[0]] };
+  const { page, close } = await clocked(browser, liveCrew, ".cfg-chk");
+  await page.locator('input[name="crew_ann"]').click();
+  await page.locator(".cfg-chk").click();
+  await page.locator('input[name="crew_ann"]').click();
+  const actions = await page.evaluate(() => window.sent.map((a) => [a.action, a.block, a.values]));
+  deepStrictEqual(actions, [
+    ["toggle-crew", "crew", { crew_ann: false }],
+    ["toggle-crew", "crew", { crew_ann: true, crew_ben: true, crew_chai: true }],
+    ["toggle-crew", "crew", { crew_ann: false }],
+  ]);
+  await close();
+});
+

@@ -128,6 +128,8 @@ export type FieldDefault = FieldValue | NamedDefault;
 
 export type FieldDrawn = "native" | "plain" | "hidden";
 
+export type FieldGroup = { fields: Field[]; fold?: SectionFold | null; id?: string | null; label: string; meta?: string | null };
+
 export type FieldNode = { drawn: FieldDrawn; label: string; name: string; role: string; type: string };
 
 export type FieldValue = string | number | boolean;
@@ -144,7 +146,7 @@ export type Fold = { line: string; main?: FoldMain | null };
 
 export type FoldMain = { action: string; block?: string | null; label: string; value?: string | null; values?: Record<string, unknown> | null };
 
-export type Form = { action?: string | null; autosave?: Autosave | null; beside?: Act | null; columns?: number | null; fields: Field[]; id?: string | null; inline?: boolean | null; live?: boolean | null; more?: string | null; show?: Expr | null; submit?: Submit | null };
+export type Form = { action?: string | null; autosave?: Autosave | null; beside?: Act | null; columns?: number | null; fields?: Field[] | null; groups?: FieldGroup[] | null; id?: string | null; inline?: boolean | null; live?: boolean | null; more?: string | null; show?: Expr | null; submit?: Submit | null };
 
 export type Gauge = { empty?: string | null; id?: string | null; marks?: GaugeMark[] | null; show?: Expr | null; sides?: GaugeSide[] | null; title: string; value?: number | null };
 

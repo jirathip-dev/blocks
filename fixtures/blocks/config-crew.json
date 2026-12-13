@@ -1,0 +1,80 @@
+{
+  "type": "config",
+  "id": "crew",
+  "action": "toggle-crew",
+  "fields": [],
+  "groups": [
+    {
+      "id": "team-a",
+      "label": "Team A",
+      "meta": "2/3 · 24 h",
+      "fold": {
+        "open": true
+      },
+      "fields": [
+        {
+          "type": "toggle",
+          "name": "crew_ann",
+          "label": "Ann",
+          "value": true,
+          "as": "check"
+        },
+        {
+          "type": "toggle",
+          "name": "crew_ben",
+          "label": "Ben",
+          "value": true,
+          "as": "check"
+        },
+        {
+          "type": "toggle",
+          "name": "crew_chai",
+          "label": "Chai",
+          "value": false,
+          "as": "check"
+        }
+      ]
+    },
+    {
+      "id": "team-b",
+      "label": "Team B",
+      "meta": "2/2 · 16 h",
+      "fold": {
+        "open": false
+      },
+      "fields": [
+        {
+          "type": "toggle",
+          "name": "crew_dao",
+          "label": "Dao",
+          "value": true,
+          "as": "check"
+        },
+        {
+          "type": "toggle",
+          "name": "crew_ek",
+          "label": "Ek",
+          "value": true,
+          "as": "check"
+        }
+      ]
+    },
+    {
+      "id": "team-c",
+      "label": "Team C",
+      "meta": "0/1 · 0 h",
+      "fold": {
+        "open": true
+      },
+      "fields": [
+        {
+          "type": "toggle",
+          "name": "crew_fa",
+          "label": "Fa",
+          "value": false,
+          "as": "check"
+        }
+      ]
+    }
+  ]
+}

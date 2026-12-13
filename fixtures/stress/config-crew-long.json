@@ -1,0 +1,80 @@
+{
+  "action": "toggle-crew",
+  "fields": [],
+  "groups": [
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "name": "crew_ann",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "name": "crew_ben",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "name": "crew_chai",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-a",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "meta": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "name": "crew_dao",
+          "type": "toggle",
+          "value": true
+        },
+        {
+          "as": "check",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "name": "crew_ek",
+          "type": "toggle",
+          "value": true
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "team-b",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "meta": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "fields": [
+        {
+          "as": "check",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "name": "crew_fa",
+          "type": "toggle",
+          "value": false
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "team-c",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "meta": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "id": "crew",
+  "type": "config"
+}

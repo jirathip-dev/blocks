@@ -271,7 +271,7 @@ function holds(e, s) {
 }
 var list = (v) => Array.isArray(v) ? v.filter(rec) : [];
 var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...list(b["tracks"]).flatMap((r) => list(r["detail"]))];
-var named = (b) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
+var named = (b) => [...list(b["fields"]), ...list(b["groups"]).flatMap((g) => list(g["fields"]))].filter((f) => typeof f["name"] === "string");
 var actionOf = (a) => {
   const k = a["action"] ?? (rec(a["tap"]) ? a["tap"]["action"] : void 0);
   return typeof k === "string" ? k : void 0;
@@ -1153,6 +1153,22 @@ var keyrowKeys = [
 
 // src/core/kind/form.ts
 var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
+var formFields = (b) => [...b.fields ?? [], ...(b.groups ?? []).flatMap((g) => g.fields)];
+var groupKey = (g) => g.id ? g.id : g.label;
+function groupCheck(g, read2, hidden) {
+  const toggles = g.fields.filter((f) => f.type === "toggle" && !hidden?.has(f.name));
+  if (!toggles.length) return null;
+  const on = toggles.filter(read2).length;
+  if (on === toggles.length) return "all";
+  return on > 0 ? "some" : "none";
+}
+function groupPatch(g, next, hidden, disabled) {
+  const out = {};
+  for (const f of g.fields) {
+    if (f.type === "toggle" && !hidden?.has(f.name) && !disabled?.has(f.name)) out[f.name] = next;
+  }
+  return out;
+}
 
 // src/core/icon.ts
 var points2 = (p) => p.map((xy) => xy.join(",")).join(" ");
@@ -4530,6 +4546,46 @@ var defs = {
       }
     ]
   },
+  "FieldGroup": {
+    "properties": {
+      "fields": {
+        "items": {
+          "$ref": "#/$defs/Field"
+        },
+        "type": "array"
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label",
+      "fields"
+    ],
+    "type": "object"
+  },
   "FieldValue": {
     "anyOf": [
       {
@@ -4773,6 +4829,15 @@ var defs = {
         },
         "type": "array"
       },
+      "groups": {
+        "items": {
+          "$ref": "#/$defs/FieldGroup"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -4818,9 +4883,6 @@ var defs = {
         ]
       }
     },
-    "required": [
-      "fields"
-    ],
     "type": "object"
   },
   "Gauge": {
@@ -13685,7 +13747,9 @@ var Walk = class {
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
-    const fields = kind === "form" || kind === "config" ? Array.isArray(o["fields"]) ? o["fields"] : [] : [];
+    const topFields = Array.isArray(o["fields"]) ? o["fields"] : [];
+    const groupedFields = Array.isArray(o["groups"]) ? o["groups"].flatMap((g) => isObj(g) && Array.isArray(g["fields"]) ? g["fields"] : []) : [];
+    const fields = kind === "form" || kind === "config" ? [...topFields, ...groupedFields] : [];
     const pick2 = kind === "stat" && isObj(o["pick"]) ? str2(o["pick"]["name"]) : void 0;
     const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? pick2 ? [pick2] : [] : fields.map((f) => isObj(f) ? f["name"] : void 0);
     for (const n of names3) if (typeof n === "string") this.keys.push(n);
@@ -14011,7 +14075,8 @@ function seeks(screen2, state) {
   each2(screen2, (b) => {
     if ((b["type"] === "list" || b["type"] === "table") && typeof b["id"] === "string" && Array.isArray(b["rows"])) rows[b["id"]] = b["rows"];
     const chrome = b["type"] === "screen" && rec2(b["chrome"]) && rec2(b["chrome"]["search"]) ? [{ ...b["chrome"]["search"], type: "search" }] : [];
-    const fields = b["type"] === "form" || b["type"] === "config" ? b["fields"] : chrome;
+    const grouped3 = Array.isArray(b["groups"]) ? b["groups"].flatMap((g) => rec2(g) && Array.isArray(g["fields"]) ? g["fields"] : []) : [];
+    const fields = b["type"] === "form" || b["type"] === "config" ? [...Array.isArray(b["fields"]) ? b["fields"] : [], ...grouped3] : chrome;
     for (const x of Array.isArray(fields) ? fields : []) if (rec2(x) && x["type"] === "search" && typeof x["name"] === "string" && typeof x["filters"] === "string") aims.push([x["name"], x["filters"]]);
   });
   const out = {};
@@ -14280,11 +14345,15 @@ export {
   finishes,
   form,
   formColumns,
+  formFields,
   gate,
   gated,
   gauge,
   glance,
   glyph,
+  groupCheck,
+  groupKey,
+  groupPatch,
   grouped2 as grouped,
   haptic,
   heat,

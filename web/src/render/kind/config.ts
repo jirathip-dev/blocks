@@ -1,6 +1,7 @@
-import type { Form } from "../../gen/types.ts";
+import type { Field, Form } from "../../gen/types.ts";
 import { readable } from "../act.ts";
 import { blocked, columns, type Drawn, field, footer, saving, values } from "./form.ts";
+import { groups } from "../group.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el } from "../dom.ts";
 
@@ -10,6 +11,7 @@ export function config(b: Form, c: Ctx): HTMLElement {
   const f = columns(b, el("div", "form cfg as-surface"));
   f.dataset["id"] = b.id ?? "";
   const key = `draft:${c.screen}:${String(b.id)}:`;
+  const liveAction = b.submit || b.autosave ? undefined : (b.action ?? undefined);
   const live = (d: Drawn) => {
     const [a, n] = [b.action, d.row.querySelector<HTMLElement>("span.fn")];
     const v = values([d]);
@@ -20,7 +22,7 @@ export function config(b: Form, c: Ctx): HTMLElement {
     void c.act({ action: a, block: b.id, values: v }).then((ok) => (ok ? (say(was, said), sent(d.row, c.store)) : say("fn err", "not saved")));
   };
   let send = () => {};
-  const all = b.fields.map((x) => {
+  const drawField = (x: Field) => {
     const d: Drawn = field(x, key, c, b.action && !b.autosave ? () => live(d) : undefined, b.id ?? undefined, b.submit ? () => send() : undefined);
     const i = d.row.querySelector<HTMLElement>("input, select");
     if (i && x.open && !focused.has(key + x.name)) {
@@ -28,8 +30,11 @@ export function config(b: Form, c: Ctx): HTMLElement {
       queueMicrotask(() => i.focus());
     }
     return d;
-  });
-  f.append(...all.map((d) => d.row));
+  };
+  const top = (b.fields ?? []).map(drawField);
+  const all: Drawn[] = [...top];
+  const groupEls = groups(b, c, drawField, all, liveAction);
+  f.append(...top.map((d) => d.row), ...groupEls);
   readable(f, () => (blocked(all) ? null : values(all)));
   saving(f, b, c, all);
   const s = b.submit;
