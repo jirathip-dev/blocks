@@ -1,4 +1,5 @@
 import Blocks
+import ImageIO
 import SwiftUI
 import UniformTypeIdentifiers
 #if !os(watchOS)
@@ -10,6 +11,7 @@ import UniformTypeIdentifiers
 internal final class ComposerFiles {
     internal static let limit = 10
     internal private(set) var rows: [FileRow] = []
+    internal private(set) var thumbs: [String: CGImage] = [:]
     private var tasks: [String: Task<Void, Never>] = [:]
     private var urls: [String: URL] = [:]
     private var staged: Set<String> = []
@@ -42,11 +44,13 @@ internal final class ComposerFiles {
         for url in taken {
             let open = url.startAccessingSecurityScopedResource()
             let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize).flatMap { $0.map(UInt64.init) } ?? 0
-            if open { url.stopAccessingSecurityScopedResource() }
             let mime = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? ""
+            let thumb = mime.hasPrefix("image/") ? Self.thumbnail(url) : nil
+            if open { url.stopAccessingSecurityScopedResource() }
             let row = FileRow(key: UUID().uuidString, name: url.lastPathComponent, size: size, mime: mime)
             rows.append(row)
             urls[row.key] = url
+            if let thumb { thumbs[row.key] = thumb }
             if staged { self.staged.insert(row.key) }
             upload(row, url: url, screen: screen, block: block, onFile: onFile)
         }
@@ -61,6 +65,7 @@ internal final class ComposerFiles {
         tasks.removeValue(forKey: row.key)?.cancel()
         cleanup(row.key)
         urls.removeValue(forKey: row.key)
+        thumbs.removeValue(forKey: row.key)
         rows.removeAll { $0.key == row.key }
     }
 
@@ -69,6 +74,7 @@ internal final class ComposerFiles {
         for key in staged { cleanup(key) }
         tasks.removeAll()
         urls.removeAll()
+        thumbs.removeAll()
         staged.removeAll()
         rows.removeAll()
     }
@@ -103,6 +109,16 @@ internal final class ComposerFiles {
 
     private static func discard(_ url: URL) {
         try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
+    }
+
+    private static func thumbnail(_ url: URL) -> CGImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: Int(Scale.face),
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
     #if !os(watchOS)

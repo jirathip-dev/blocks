@@ -67,6 +67,7 @@ internal struct ComposerBlock: View {
     @Environment(\.act) private var act
     @Environment(\.acted) private var acted
     @Environment(\.onFile) private var onFile
+    @Environment(\.fileRows) private var given
     @Environment(\.screenId) private var screen
     @Environment(\.screenID) private var screenID
     @Environment(\.accessibilityReduceMotion) private var reduce
@@ -89,6 +90,7 @@ internal struct ComposerBlock: View {
     }
 
     private var working: Working? { block.working }
+    private var activeRows: [FileRow] { given?[block.id ?? "files"] ?? given?["files"] ?? files.rows }
     private var attachOff: Bool { onFile == nil || files.rows.count >= ComposerFiles.limit }
     private var hasAddMenu: Bool { block.add?.menu?.isEmpty == false }
 
@@ -124,7 +126,7 @@ internal struct ComposerBlock: View {
     @ViewBuilder private var above: some View {
         if let working { strip(working) }
         ForEach(Array((block.queued ?? []).enumerated()), id: \.offset) { _, item in queued(item) }
-        if !files.rows.isEmpty { attached }
+        if !activeRows.isEmpty { attached(activeRows) }
     }
 
     private var box: some View {
@@ -151,7 +153,7 @@ internal struct ComposerBlock: View {
     }
 
     private var pill: some View {
-        let go = PillGo(block, draft: draft, files: files.rows.count)
+        let go = PillGo(block, draft: draft, files: activeRows.count)
         let tiles = look.tiles ?? .default
         let motion = PillMotion(still: reduce || look.still || look.motion == 0)
         let ease = motion.still ? nil : eased(look.easing, tiles.enter * look.motion)
@@ -207,20 +209,28 @@ internal struct ComposerBlock: View {
         .disabled(attachOff)
     }
 
-    private var attached: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Token.s2) {
-                ForEach(files.rows, id: \.key) { row in attachmentChip(row) }
-            }
+    private func attached(_ rows: [FileRow]) -> some View {
+        let strip = HStack(spacing: Token.s2) {
+            ForEach(rows, id: \.key) { row in attachmentChip(row) }
+        }
+        return ViewThatFits(in: .horizontal) {
+            strip
+            ScrollView(.horizontal, showsIndicators: false) { strip }
         }
     }
 
     private func attachmentChip(_ row: FileRow) -> some View {
         HStack(spacing: Scale.gap) {
-            if case .done(let ref) = row.state, let src = ref.src {
+            if let thumb = files.thumbs[row.key] {
+                Image(decorative: thumb, scale: 1).resizable().aspectRatio(contentMode: .fill)
+                    .frame(width: Scale.figure, height: Scale.figure)
+                    .clipShape(RoundedRectangle(cornerRadius: look.radius(Scale.gap)))
+                    .accessibilityElement(children: .ignore).accessibilityLabel(row.name)
+            } else if case .done(let ref) = row.state, let src = ref.src, !src.isEmpty {
                 Picture(src: src, alt: row.name)
                     .frame(width: Scale.figure, height: Scale.figure)
                     .clipShape(RoundedRectangle(cornerRadius: look.radius(Scale.gap)))
+                    .accessibilityElement(children: .ignore).accessibilityLabel(row.name)
             } else {
                 Text(row.name).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.foreground)
                     .lineLimit(1).truncationMode(.middle)

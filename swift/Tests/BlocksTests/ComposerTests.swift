@@ -226,4 +226,47 @@ final class ComposerTests: XCTestCase {
             Composer(action: "say", add: Act(label: "More", menu: [Act(action: "poll", label: "Poll")]), id: "pm", look: .pill))
         XCTAssertNil(menusOf(pillMenu, true).first { $0.key == "pm attach" })
     }
+
+    @MainActor func testPickedImageDecodesThumbnailAndRemovedFileIsNotSent() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("composer-thumb-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let png = dir.appendingPathComponent("shot.png")
+        let pdf = dir.appendingPathComponent("notes.pdf")
+        let pngData = try XCTUnwrap(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAD0lEQVR4nGNg+M8AQhAKABvyA/1tVLjHAAAAAElFTkSuQmCC"))
+        try pngData.write(to: png)
+        try Data("%PDF-1.4".utf8).write(to: pdf)
+
+        let files = ComposerFiles()
+        var outbox = Outbox()
+        let composer = Composer(action: "say", id: "say")
+        var gates: [CheckedContinuation<FileRef, Error>] = []
+
+        files.add([png, pdf], screen: "s", block: "say") { _, _ in
+            try await withCheckedThrowingContinuation { gates.append($0) }
+        }
+        while gates.count < 2 { await Task.yield() }
+
+        let imageRow = try XCTUnwrap(files.rows.first { $0.name == "shot.png" })
+        let pdfRow = try XCTUnwrap(files.rows.first { $0.name == "notes.pdf" })
+        XCTAssertNotNil(files.thumbs[imageRow.key])
+        XCTAssertNil(files.thumbs[pdfRow.key])
+
+        gates[0].resume(returning: FileRef("f-1", name: "shot.png", src: nil))
+        gates[1].resume(returning: FileRef("f-2", name: "notes.pdf", src: nil))
+        while files.uploading { await Task.yield() }
+
+        XCTAssertNotNil(files.thumbs[imageRow.key])
+        files.remove(imageRow)
+        XCTAssertNil(files.thumbs[imageRow.key])
+        XCTAssertEqual(files.rows.map(\.name), ["notes.pdf"])
+
+        let sent = try XCTUnwrap(outbox.send(block: composer, draft: "", picks: [:], files: files, editing: nil))
+        XCTAssertEqual(sent.values["files"], .array([.object(["id": .string("f-2"), "name": .string("notes.pdf"), "src": .null])]))
+
+        files.remove(pdfRow)
+        XCTAssertTrue(files.rows.isEmpty)
+        XCTAssertNil(outbox.send(block: composer, draft: "", picks: [:], files: files, editing: nil))
+    }
 }
