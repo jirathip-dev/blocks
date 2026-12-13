@@ -24,11 +24,6 @@
           ]
         }
       ]
-    },
-    {
-      "type": "text",
-      "id": "empty",
-      "markdown": "Nothing new."
     }
   ]
 }

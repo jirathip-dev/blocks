@@ -7,6 +7,7 @@ mod choice;
 mod extensions;
 mod footer;
 mod gauge;
+mod guard_rules;
 mod nav;
 
 fn root() -> PathBuf {

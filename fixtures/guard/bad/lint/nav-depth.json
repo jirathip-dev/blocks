@@ -5,8 +5,9 @@
   "blocks": [
     {
       "type": "nav",
-      "id": "side",
+      "id": "top",
       "label": "main",
+      "variant": "bar",
       "groups": [
         {
           "links": [

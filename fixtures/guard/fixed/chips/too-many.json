@@ -1,0 +1,34 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Queue",
+  "blocks": [
+    {
+      "type": "form",
+      "id": "pick-repo",
+      "action": "filter",
+      "fields": [
+        {
+          "type": "picker",
+          "name": "repo",
+          "label": "Repository",
+          "value": "api",
+          "search": true,
+          "options": [
+            "api",
+            "auth",
+            "billing",
+            "blocks",
+            "catalog",
+            "cli",
+            "docs",
+            "events",
+            "files",
+            "gateway",
+            "web"
+          ]
+        }
+      ]
+    }
+  ]
+}

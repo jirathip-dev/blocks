@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 15. A new error fails `blocks check`; a warning never fails.
+Guard version 16. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Guard version 15. A new error fails `blocks check`; a warning never fails.
 | `catalog/media` | error | 4 | a `src`, `avatar`, `poster` or sidebar `image` that starts with none of its catalog's `media` | Load a file only from a start the finding lists; else describe it in text. |
 | `catalog/open` | error | 4 | a tap with `open`, `sheet` or `thread` in a block held to a catalog | Send an action instead; the app opens the screen. |
 | `catalog/size` | error | 4 | more blocks than its catalog's `max.blocks` | Say it in fewer blocks. |
+| `chips/too-many` | error | 16 | a chips block with more than 10 options | Use a `PickerField` (searchable picker) instead of a multi-row chip wall. |
 | `render/clipped-text` | error | 2 | text is cut by its box with no ellipsis | Let the text wrap, or shorten it. |
 | `render/console` | error | 1 | a console error or an uncaught exception | Fix the script error; the message is in the finding. |
 | `render/contrast` | error | 2 | text under 4.5:1 against what is drawn behind it (3:1 from 24 px, or 18.66 px bold); text over an image is skipped and counted | Use a token pair the scheme gate passes: `--fg` on `--bg`, or a tone's own pair. |
@@ -42,6 +43,8 @@ Guard version 15. A new error fails `blocks check`; a warning never fails.
 | `lint/menu-nested` | error | 9 | a menu entry with a menu of its own | List its entries in the one menu, or open a sheet with `tap.sheet`. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
 | `lint/nav-depth` | error | 8 | a 3rd navigation level: a `nav` or `sidebar` in the panel beside another, itself beside a third | Keep 2 navigation levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open`. |
+| `nav/group-too-long` | error | 16 | a nav group with more than 12 direct links | Move large dynamic collections (e.g. repos, projects, tenants) into a `PickerField` or a dedicated index screen instead of dumping them into the sidebar or phone More sheet. |
+| `nav/missing-icon` | error | 16 | a sidebar nav link with no icon or image | Supply a built-in Blocks icon name (e.g. inbox, list, folder, chat, gear, home) so desktop icon rails and phone bottom tabs don't fall back to single-letter initials. |
 | `lint/nesting` | error | 8 | a card or section inside a card or section, but a lane of a `columns` or `move` section and a card row of such a lane's list, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
@@ -55,6 +58,7 @@ Guard version 15. A new error fails `blocks check`; a warning never fails.
 | `css/raw-colour` | error | 2 | an app colour property set to anything but a scheme token (`var(--fg)`, `var(--card)`, …), `currentColor`, `transparent` or `inherit` | Use the scheme token for that role, or add the colour to the app's scheme so the gate checks it. |
 | `guard/seed-missing` | warn | 1 | a screen with a list has no `empty` fixture, or no `long` one | Add the fixture from the app's fixture writer. |
 | `explore/sent-differs` | error | 1 | the renderer sent other actions than the screen declares for the step | Send the action from the block that declares it; an app view posts through the `act` it is handed. |
+| `shell/side-chrome` | error | 16 | a sidebar screen containing unrelated content blocks alongside its sidebar nav | Keep only the sidebar `Nav` (and optional search or header controls intended for nav) in a sidebar screen; move page content such as sections, cards or lists into the main screen. |
 | `lint/stream-no-id` | error | 3 | a message, a tool, or a text or prose with `streaming`, that has no id | Give it an `id`: ops reach a block by its id, and without one each change replaces its parent. |
 | `lint/summary-long` | warn | 3 | a tool's summary over 80 characters | Keep one line that says what it did; put the output in `body`. |
 | `lint/tap-empty` | error | 3 | an attachment whose tap opens nothing | Give its `tap` a `url`, an `open`, a `sheet` or an `action`. |
@@ -734,6 +738,112 @@ Correct:
       "id": "t3",
       "markdown": "Line 3.",
       "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Queue",
+  "type": "screen"
+}
+```
+
+### `chips/too-many`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "action": "filter",
+      "id": "repo",
+      "name": "repo",
+      "options": [
+        {
+          "label": "Api",
+          "value": "api"
+        },
+        {
+          "label": "Auth",
+          "value": "auth"
+        },
+        {
+          "label": "Billing",
+          "value": "billing"
+        },
+        {
+          "label": "Blocks",
+          "value": "blocks"
+        },
+        {
+          "label": "Catalog",
+          "value": "catalog"
+        },
+        {
+          "label": "Cli",
+          "value": "cli"
+        },
+        {
+          "label": "Docs",
+          "value": "docs"
+        },
+        {
+          "label": "Events",
+          "value": "events"
+        },
+        {
+          "label": "Files",
+          "value": "files"
+        },
+        {
+          "label": "Gateway",
+          "value": "gateway"
+        },
+        {
+          "label": "Web",
+          "value": "web"
+        }
+      ],
+      "selected": "api",
+      "type": "choice"
+    }
+  ],
+  "id": "s",
+  "title": "Queue",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "action": "filter",
+      "fields": [
+        {
+          "label": "Repository",
+          "name": "repo",
+          "options": [
+            "api",
+            "auth",
+            "billing",
+            "blocks",
+            "catalog",
+            "cli",
+            "docs",
+            "events",
+            "files",
+            "gateway",
+            "web"
+          ],
+          "search": true,
+          "type": "picker",
+          "value": "api"
+        }
+      ],
+      "id": "pick-repo",
+      "type": "form"
     }
   ],
   "id": "s",
@@ -1656,11 +1766,6 @@ Incorrect:
       "id": "side",
       "label": "main",
       "type": "nav"
-    },
-    {
-      "id": "empty",
-      "markdown": "Nothing new.",
-      "type": "text"
     }
   ],
   "id": "s",
@@ -1710,11 +1815,6 @@ Correct:
       "id": "side",
       "label": "main",
       "type": "nav"
-    },
-    {
-      "id": "empty",
-      "markdown": "Nothing new.",
-      "type": "text"
     }
   ],
   "id": "s",
@@ -2143,9 +2243,10 @@ Incorrect:
           ]
         }
       ],
-      "id": "side",
+      "id": "top",
       "label": "main",
-      "type": "nav"
+      "type": "nav",
+      "variant": "bar"
     },
     {
       "blocks": [
@@ -2235,9 +2336,10 @@ Correct:
           ]
         }
       ],
-      "id": "side",
+      "id": "top",
       "label": "main",
-      "type": "nav"
+      "type": "nav",
+      "variant": "bar"
     },
     {
       "blocks": [
@@ -2281,6 +2383,202 @@ Correct:
   ],
   "id": "s",
   "title": "Orders",
+  "type": "screen"
+}
+```
+
+### `nav/group-too-long`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#api",
+              "icon": "folder",
+              "label": "Api"
+            },
+            {
+              "href": "#auth",
+              "icon": "folder",
+              "label": "Auth"
+            },
+            {
+              "href": "#billing",
+              "icon": "folder",
+              "label": "Billing"
+            },
+            {
+              "href": "#blocks",
+              "icon": "folder",
+              "label": "Blocks"
+            },
+            {
+              "href": "#catalog",
+              "icon": "folder",
+              "label": "Catalog"
+            },
+            {
+              "href": "#cli",
+              "icon": "folder",
+              "label": "Cli"
+            },
+            {
+              "href": "#docs",
+              "icon": "folder",
+              "label": "Docs"
+            },
+            {
+              "href": "#events",
+              "icon": "folder",
+              "label": "Events"
+            },
+            {
+              "href": "#files",
+              "icon": "folder",
+              "label": "Files"
+            },
+            {
+              "href": "#gateway",
+              "icon": "folder",
+              "label": "Gateway"
+            },
+            {
+              "href": "#mobile",
+              "icon": "folder",
+              "label": "Mobile"
+            },
+            {
+              "href": "#search",
+              "icon": "folder",
+              "label": "Search"
+            },
+            {
+              "href": "#web",
+              "icon": "folder",
+              "label": "Web"
+            }
+          ],
+          "title": "Code"
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    }
+  ],
+  "id": "s",
+  "title": "Workspace",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#repos",
+              "icon": "folder",
+              "label": "Repositories"
+            },
+            {
+              "href": "#threads",
+              "icon": "chat",
+              "label": "Threads"
+            }
+          ],
+          "title": "Code"
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    }
+  ],
+  "id": "s",
+  "title": "Workspace",
+  "type": "screen"
+}
+```
+
+### `nav/missing-icon`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#inbox",
+              "label": "Inbox"
+            },
+            {
+              "href": "#settings",
+              "icon": "gear",
+              "label": "Settings"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    }
+  ],
+  "id": "s",
+  "title": "Workspace",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#inbox",
+              "icon": "inbox",
+              "label": "Inbox"
+            },
+            {
+              "href": "#settings",
+              "icon": "gear",
+              "label": "Settings"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    }
+  ],
+  "id": "s",
+  "title": "Workspace",
   "type": "screen"
 }
 ```
@@ -2434,22 +2732,6 @@ Incorrect:
 {
   "blocks": [
     {
-      "groups": [
-        {
-          "links": [
-            {
-              "current": true,
-              "href": "#notes",
-              "label": "Notes"
-            }
-          ]
-        }
-      ],
-      "id": "side",
-      "label": "main",
-      "type": "sidebar"
-    },
-    {
       "id": "notes",
       "parts": [
         {
@@ -2556,22 +2838,6 @@ Correct:
 ```json
 {
   "blocks": [
-    {
-      "groups": [
-        {
-          "links": [
-            {
-              "current": true,
-              "href": "#notes",
-              "label": "Notes"
-            }
-          ]
-        }
-      ],
-      "id": "side",
-      "label": "main",
-      "type": "nav"
-    },
     {
       "id": "notes",
       "parts": [
@@ -2953,6 +3219,95 @@ Correct:
 
 ```css
 .b-card{color:var(--fg);background:var(--card);border:1px solid currentColor}
+```
+
+### `shell/side-chrome`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#inbox",
+              "icon": "inbox",
+              "label": "Inbox"
+            },
+            {
+              "href": "#settings",
+              "icon": "gear",
+              "label": "Settings"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    },
+    {
+      "blocks": [
+        {
+          "id": "stats",
+          "rows": [
+            {
+              "id": "active",
+              "title": "Active lanes",
+              "type": "row",
+              "value": "4"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "header": "Snapshot",
+      "id": "snapshot",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Workspace",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#inbox",
+              "icon": "inbox",
+              "label": "Inbox"
+            },
+            {
+              "href": "#settings",
+              "icon": "gear",
+              "label": "Settings"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    }
+  ],
+  "id": "s",
+  "title": "Workspace",
+  "type": "screen"
+}
 ```
 
 ### `lint/stream-no-id`

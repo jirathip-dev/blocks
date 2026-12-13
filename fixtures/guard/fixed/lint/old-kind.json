@@ -4,22 +4,6 @@
   "title": "Notes",
   "blocks": [
     {
-      "type": "nav",
-      "id": "side",
-      "label": "main",
-      "groups": [
-        {
-          "links": [
-            {
-              "label": "Notes",
-              "href": "#notes",
-              "current": true
-            }
-          ]
-        }
-      ]
-    },
-    {
       "type": "text",
       "id": "notes",
       "parts": [

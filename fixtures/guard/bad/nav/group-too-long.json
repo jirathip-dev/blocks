@@ -1,0 +1,32 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Workspace",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "side",
+      "label": "main",
+      "groups": [
+        {
+          "title": "Code",
+          "links": [
+            { "label": "Api", "href": "#api", "icon": "folder", "current": true },
+            { "label": "Auth", "href": "#auth", "icon": "folder" },
+            { "label": "Billing", "href": "#billing", "icon": "folder" },
+            { "label": "Blocks", "href": "#blocks", "icon": "folder" },
+            { "label": "Catalog", "href": "#catalog", "icon": "folder" },
+            { "label": "Cli", "href": "#cli", "icon": "folder" },
+            { "label": "Docs", "href": "#docs", "icon": "folder" },
+            { "label": "Events", "href": "#events", "icon": "folder" },
+            { "label": "Files", "href": "#files", "icon": "folder" },
+            { "label": "Gateway", "href": "#gateway", "icon": "folder" },
+            { "label": "Mobile", "href": "#mobile", "icon": "folder" },
+            { "label": "Search", "href": "#search", "icon": "folder" },
+            { "label": "Web", "href": "#web", "icon": "folder" }
+          ]
+        }
+      ]
+    }
+  ]
+}

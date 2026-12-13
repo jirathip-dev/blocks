@@ -1,0 +1,48 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Workspace",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "side",
+      "label": "main",
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Inbox",
+              "href": "#inbox",
+              "icon": "inbox",
+              "current": true
+            },
+            {
+              "label": "Settings",
+              "href": "#settings",
+              "icon": "gear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "snapshot",
+      "header": "Snapshot",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "stats",
+          "rows": [
+            {
+              "type": "row",
+              "id": "active",
+              "title": "Active lanes",
+              "value": "4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

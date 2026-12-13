@@ -26,5 +26,8 @@ A screen holds to screen → section → row, one overlay deep. Three rules hold
 too deep), `lint/nesting` (a card or section inside another, or a wrapper with no effect) and `lint/overlay-stack`
 (an overlay opened over another).
 
-The navigation, menu and old-name rules are `lint/nav-depth` (a 3rd navigation level), `lint/menu-nested` (a menu
-entry with a menu of its own) and `lint/old-kind` (a block under a kind's older name, a warning).
+The navigation, menu, chips, shell and old-name rules are `lint/nav-depth` (a 3rd navigation level),
+`nav/missing-icon` (a sidebar nav link with no icon or image), `nav/group-too-long` (more than 12 direct links in one
+nav group), `chips/too-many` (more than 10 options in a chips block), `shell/side-chrome` (unrelated content blocks
+beside a sidebar nav on the same screen), `lint/menu-nested` (a menu entry with a menu of its own) and `lint/old-kind`
+(a block under a kind's older name, a warning).

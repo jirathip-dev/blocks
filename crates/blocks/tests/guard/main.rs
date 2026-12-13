@@ -43,7 +43,8 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         assert!((1..=VERSION).contains(&r.since), "{}: since {}", r.id, r.since);
         let (engine, name) = r.id.split_once('/').unwrap();
         assert!(
-            ["lint", "render", "css", "explore", "guard", "catalog", "theme"].contains(&engine),
+            ["lint", "render", "css", "explore", "guard", "catalog", "theme", "nav", "chips", "shell"]
+                .contains(&engine),
             "{}",
             r.id
         );
@@ -60,15 +61,20 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
 
 #[test]
 fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
+    let engines = ["lint", "nav", "chips", "shell"];
     let lint: BTreeSet<String> = RULES
         .iter()
-        .filter(|r| r.id.starts_with("lint/"))
+        .filter(|r| r.id.split_once('/').is_some_and(|(e, _)| engines.contains(&e)))
         .map(|r| r.id.to_string())
         .collect();
     assert!(!lint.is_empty());
-    let bad: BTreeSet<String> = files("fixtures/guard/bad/lint")
+    let bad: BTreeSet<String> = engines
         .iter()
-        .map(|p| format!("lint/{}", p.file_stem().unwrap().to_string_lossy()))
+        .flat_map(|e| {
+            files(&format!("fixtures/guard/bad/{e}"))
+                .into_iter()
+                .map(move |p| format!("{e}/{}", p.file_stem().unwrap().to_string_lossy()))
+        })
         .collect();
     assert_eq!(bad, lint);
     for id in lint {

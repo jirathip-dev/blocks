@@ -11,6 +11,7 @@ mod catalog_link;
 mod catalog_media;
 mod catalog_open;
 mod catalog_size;
+mod chips_too_many;
 mod clipped_text;
 mod console;
 mod contrast;
@@ -36,6 +37,8 @@ mod level_blocks;
 mod menu_nested;
 mod motion;
 mod nav_depth;
+mod nav_group_too_long;
+mod nav_missing_icon;
 mod nesting;
 mod no_name;
 mod no_size;
@@ -49,6 +52,7 @@ mod private_selector;
 mod raw_colour;
 mod seed_missing;
 mod sent_differs;
+mod shell_side_chrome;
 mod stream_no_id;
 mod summary_long;
 mod tap_empty;
@@ -82,6 +86,7 @@ pub static RULES: &[&Rule] = &[
     &catalog_media::RULE,
     &catalog_open::RULE,
     &catalog_size::RULE,
+    &chips_too_many::RULE,
     &clipped_text::RULE,
     &console::RULE,
     &contrast::RULE,
@@ -107,6 +112,8 @@ pub static RULES: &[&Rule] = &[
     &menu_nested::RULE,
     &motion::RULE,
     &nav_depth::RULE,
+    &nav_group_too_long::RULE,
+    &nav_missing_icon::RULE,
     &nesting::RULE,
     &no_name::RULE,
     &no_size::RULE,
@@ -120,6 +127,7 @@ pub static RULES: &[&Rule] = &[
     &raw_colour::RULE,
     &seed_missing::RULE,
     &sent_differs::RULE,
+    &shell_side_chrome::RULE,
     &stream_no_id::RULE,
     &summary_long::RULE,
     &tap_empty::RULE,
@@ -148,6 +156,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     catalog_media::check,
     catalog_open::check,
     catalog_size::check,
+    chips_too_many::check,
     dead_control::check,
     depth::check,
     destructive_unconfirmed::check,
@@ -163,11 +172,14 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     level_blocks::check,
     menu_nested::check,
     nav_depth::check,
+    nav_group_too_long::check,
+    nav_missing_icon::check,
     nesting::check,
     old_kind::check,
     overlay_stack::check,
     placeholder::check,
     primary_twice::check,
+    shell_side_chrome::check,
     stream_no_id::check,
     summary_long::check,
     tap_empty::check,
@@ -191,6 +203,7 @@ pub const VERSION: u16 = newest(&[
     catalog_media::RULE.since,
     catalog_open::RULE.since,
     catalog_size::RULE.since,
+    chips_too_many::RULE.since,
     clipped_text::RULE.since,
     console::RULE.since,
     contrast::RULE.since,
@@ -216,6 +229,8 @@ pub const VERSION: u16 = newest(&[
     menu_nested::RULE.since,
     motion::RULE.since,
     nav_depth::RULE.since,
+    nav_group_too_long::RULE.since,
+    nav_missing_icon::RULE.since,
     nesting::RULE.since,
     no_name::RULE.since,
     no_size::RULE.since,
@@ -229,6 +244,7 @@ pub const VERSION: u16 = newest(&[
     raw_colour::RULE.since,
     seed_missing::RULE.since,
     sent_differs::RULE.since,
+    shell_side_chrome::RULE.since,
     stream_no_id::RULE.since,
     summary_long::RULE.since,
     tap_empty::RULE.since,

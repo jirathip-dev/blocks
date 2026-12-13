@@ -1,0 +1,27 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Queue",
+  "blocks": [
+    {
+      "type": "choice",
+      "id": "repo",
+      "name": "repo",
+      "action": "filter",
+      "selected": "api",
+      "options": [
+        { "value": "api", "label": "Api" },
+        { "value": "auth", "label": "Auth" },
+        { "value": "billing", "label": "Billing" },
+        { "value": "blocks", "label": "Blocks" },
+        { "value": "catalog", "label": "Catalog" },
+        { "value": "cli", "label": "Cli" },
+        { "value": "docs", "label": "Docs" },
+        { "value": "events", "label": "Events" },
+        { "value": "files", "label": "Files" },
+        { "value": "gateway", "label": "Gateway" },
+        { "value": "web", "label": "Web" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Workspace",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "side",
+      "label": "main",
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Inbox",
+              "href": "#inbox",
+              "icon": "inbox",
+              "current": true
+            },
+            {
+              "label": "Settings",
+              "href": "#settings",
+              "icon": "gear"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

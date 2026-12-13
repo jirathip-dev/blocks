@@ -1,0 +1,21 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Workspace",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "side",
+      "label": "main",
+      "groups": [
+        {
+          "title": "Code",
+          "links": [
+            { "label": "Repositories", "href": "#repos", "icon": "folder", "current": true },
+            { "label": "Threads", "href": "#threads", "icon": "chat" }
+          ]
+        }
+      ]
+    }
+  ]
+}
