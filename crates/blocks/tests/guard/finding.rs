@@ -20,9 +20,11 @@ fn a_finding_carries_its_rules_fix_and_names_the_block_by_its_ids() {
         "a button, act or chip label, or a message's or tool's name, over 30 characters, a system message's divider label over 80, or a badge over 20: 38 characters"
     );
     assert_eq!(f.fix, guard::rule("lint/label-long").unwrap().fix);
+    assert_eq!(f.doc.as_deref(), Some("skill/blocks/rules/quality.md"));
     let json = serde_json::to_value(f).unwrap();
     assert_eq!(json["severity"], "error");
     assert_eq!(json["fix"], f.fix.as_str());
+    assert_eq!(json["doc"], "skill/blocks/rules/quality.md");
 }
 
 #[test]
@@ -88,4 +90,17 @@ fn a_card_holding_a_config_with_folding_groups_passes_lint_and_a_blank_group_lab
     }));
     let rules: Vec<String> = guard::lint(&blank, &[]).into_iter().map(|s| s.rule).collect();
     assert_eq!(rules, ["lint/label-empty"]);
+}
+
+#[test]
+fn every_rule_has_an_existing_skill_rules_doc_pointer() {
+    for r in guard::RULES {
+        let seen = guard::Seen {
+            rule: r.id.into(),
+            ..guard::Seen::default()
+        };
+        let doc = guard::finding(seen, "x.json").unwrap().doc.unwrap();
+        assert!(doc.starts_with("skill/blocks/rules/"), "{}: {doc}", r.id);
+        assert!(root().join(&doc).is_file(), "{}: missing {doc}", r.id);
+    }
 }

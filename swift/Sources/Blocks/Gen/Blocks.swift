@@ -1468,6 +1468,7 @@ public struct FillScope: RawRepresentable, Hashable, Codable, Equatable, Sendabl
 
 public struct Finding: Codable, Equatable, Sendable {
     public var at: String
+    public var doc: String?
     public var file: String
     public var fix: String
     public var line: UInt32?
@@ -1476,8 +1477,9 @@ public struct Finding: Codable, Equatable, Sendable {
     public var severity: Severity
     public var steps: String?
 
-    public init(at: String, file: String, fix: String, line: UInt32? = nil, message: String, rule: String, severity: Severity, steps: String? = nil) {
+    public init(at: String, doc: String? = nil, file: String, fix: String, line: UInt32? = nil, message: String, rule: String, severity: Severity, steps: String? = nil) {
         self.at = at
+        self.doc = doc
         self.file = file
         self.fix = fix
         self.line = line

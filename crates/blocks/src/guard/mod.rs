@@ -1,3 +1,4 @@
+pub mod css;
 mod cx;
 pub mod explore;
 mod judge;
@@ -6,6 +7,7 @@ mod rules;
 mod sarif;
 mod shape;
 pub mod skill;
+pub mod states;
 
 pub use cx::lint_with;
 pub use judge::{judge, tighten};
@@ -60,7 +62,7 @@ fn seen(cx: &cx::Cx) -> Vec<Seen> {
     out
 }
 
-/// The finding `seen` makes in `fixture`, with its rule's severity and fix; `None` when no rule has its id.
+/// The finding `seen` makes in `fixture`, with its rule's severity, fix and doc pointer; `None` when no rule has its id.
 pub fn finding(seen: Seen, fixture: &str) -> Option<Finding> {
     let r = rule(&seen.rule)?;
     let message = match seen.detail.as_str() {
@@ -75,6 +77,7 @@ pub fn finding(seen: Seen, fixture: &str) -> Option<Finding> {
         line: seen.line.or(Some(1)),
         message,
         fix: r.fix.into(),
+        doc: Some(shape::doc(r.id).into()),
         steps: None,
     })
 }

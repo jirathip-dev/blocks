@@ -1,6 +1,7 @@
 mod app;
 mod check;
 mod eval;
+mod guard_strict;
 mod mcp;
 mod new;
 mod prompt;

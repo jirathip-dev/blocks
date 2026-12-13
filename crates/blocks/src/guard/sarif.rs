@@ -103,12 +103,14 @@ fn level(s: Severity) -> &'static str {
 }
 
 fn result(f: &Finding, state: Option<&'static str>, reason: Option<&str>) -> Res {
+    let text = match &f.doc {
+        Some(doc) => format!("{} Fix: {} Doc: {doc}", f.message, f.fix),
+        None => format!("{} Fix: {}", f.message, f.fix),
+    };
     Res {
         rule_id: f.rule.clone(),
         level: level(f.severity),
-        message: Text {
-            text: format!("{} Fix: {}", f.message, f.fix),
-        },
+        message: Text { text },
         locations: vec![Loc {
             physical_location: Physical {
                 artifact_location: Uri { uri: f.file.clone() },
@@ -134,7 +136,9 @@ pub fn sarif(outcome: &Outcome) -> Sarif {
         .map(|r| Desc {
             id: r.id,
             short_description: Text { text: r.what.into() },
-            help: Text { text: r.fix.into() },
+            help: Text {
+                text: format!("{} ({})", r.fix, super::doc(r.id)),
+            },
             default_configuration: Level {
                 level: level(r.severity),
             },

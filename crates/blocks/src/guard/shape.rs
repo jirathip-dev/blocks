@@ -51,7 +51,7 @@ pub struct Seen {
     pub shot: Option<String>,
 }
 
-/// A rule's verdict on one block of one file, carrying the rule's fix.
+/// A rule's verdict on one block of one file, carrying the rule's fix and skill doc pointer.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -65,11 +65,13 @@ pub struct Finding {
     pub message: String,
     pub fix: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub doc: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub steps: Option<String>,
 }
 
-/// Why an ignore is there: an empty reason does not parse, so an ignore with no reason does not load.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+/// Why an ignore or baseline waiver is there: an empty reason does not parse.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
 pub struct Reason(String);
 
@@ -90,6 +92,13 @@ impl From<Reason> for String {
     }
 }
 
+fn covers_at(pattern: &str, at: &str) -> bool {
+    match pattern.strip_suffix("/*") {
+        Some(p) => at.strip_prefix(p).is_some_and(|rest| rest.starts_with('/')),
+        None => pattern == at,
+    }
+}
+
 /// A hand-written waiver of one rule at one block, or under a prefix ending in `/*`, with its reason.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -101,20 +110,28 @@ pub struct Ignore {
 
 impl Ignore {
     pub(crate) fn covers(&self, f: &Finding) -> bool {
-        self.rule == f.rule
-            && match self.at.strip_suffix("/*") {
-                Some(p) => f.at.strip_prefix(p).is_some_and(|rest| rest.starts_with('/')),
-                None => self.at == f.at,
-            }
+        self.rule == f.rule && covers_at(&self.at, &f.at)
     }
 }
 
-/// One finding a baseline holds: its rule and its block.
+/// One finding a baseline holds: its rule, its block (or prefix ending in `/*`), and why it is waived.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Known {
     pub rule: String,
     pub at: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<Reason>,
+}
+
+impl Known {
+    pub(crate) fn covers(&self, f: &Finding) -> bool {
+        self.rule == f.rule && covers_at(&self.at, &f.at)
+    }
+
+    pub(crate) fn same_key(&self, other: &Known) -> bool {
+        self.rule == other.rule && self.at == other.at
+    }
 }
 
 /// An escape hatch: a block the guard sees only the fallback of, an island, a web view or one of the app's own kinds.
@@ -146,9 +163,20 @@ pub struct Opened {
     pub reason: Option<Reason>,
 }
 
-/// A fixture's known errors and escape hatches by type, written by `tighten` (a hatch's reason by hand), with the guard version it was written at.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+const STRICT_BASELINE_GUARD: u16 = 18;
+
+#[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct RawBaseline {
+    guard: u16,
+    known: Vec<Known>,
+    #[serde(default)]
+    hatches: BTreeMap<Hatch, Vec<Opened>>,
+}
+
+/// A fixture's known errors and escape hatches by type, written by `tighten` or by hand with a non-empty `reason`.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "RawBaseline")]
 pub struct Baseline {
     pub guard: u16,
     pub known: Vec<Known>,
@@ -156,7 +184,35 @@ pub struct Baseline {
     pub hatches: BTreeMap<Hatch, Vec<Opened>>,
 }
 
-/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer, the skill's examples, the host's action handlers and the app's own placeholder words.
+impl TryFrom<RawBaseline> for Baseline {
+    type Error = String;
+
+    fn try_from(raw: RawBaseline) -> Result<Self, String> {
+        for k in &raw.known {
+            if k.rule == "guard/no-inline-waiver" {
+                return Err(format!(
+                    "baseline entry `{}` at `{}` is not allowed; remove inline waivers from screen JSON",
+                    k.rule, k.at
+                ));
+            }
+            let strict_rule = super::rule(&k.rule).is_some_and(|r| r.since >= STRICT_BASELINE_GUARD);
+            let needs_reason = raw.guard >= STRICT_BASELINE_GUARD || strict_rule;
+            if needs_reason && k.reason.is_none() {
+                return Err(format!(
+                    "baseline entry `{}` at `{}` requires a non-empty `reason`",
+                    k.rule, k.at
+                ));
+            }
+        }
+        Ok(Baseline {
+            guard: raw.guard,
+            known: raw.known,
+            hatches: raw.hatches,
+        })
+    }
+}
+
+/// `.blocks/guard.json`: the screens, the app's kinds, its CSS and scripts, the harnesses that draw them, the inputs that redraw all, explore's answerer, the skill's examples, the host's action handlers, the app's own placeholder words and optional state-fixture enforcement.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Config {
@@ -172,6 +228,7 @@ pub struct Config {
     pub handlers: Option<Vec<String>>,
     pub placeholders: Vec<String>,
     pub layout: Option<String>,
+    pub states: bool,
 }
 
 /// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.
@@ -238,13 +295,14 @@ pub struct Held {
     pub hatched: BTreeMap<String, Vec<(Hatch, String)>>,
 }
 
-/// The fixtures judged, name to path, each one's escape hatches, what was not judged with why, and whether a harness drew them.
+/// The fixtures judged, name to path, each one's escape hatches, what was not judged with why, whether a harness drew them, and whether state coverage was enforced.
 #[derive(Clone, Debug, Default)]
 pub struct Scope {
     pub fixtures: BTreeMap<String, String>,
     pub hatches: BTreeMap<String, Vec<(Hatch, String)>>,
     pub skipped: Vec<String>,
     pub rendered: bool,
+    pub states: bool,
 }
 
 /// A finding an ignore covers, with the ignore's reason.
@@ -266,4 +324,40 @@ pub struct Outcome {
     pub ignored: Vec<Ignored>,
     pub checked: Vec<String>,
     pub skipped: Vec<String>,
+}
+
+pub(super) fn doc(id: &str) -> &'static str {
+    match id {
+        "nav/group-too-long"
+        | "chips/too-many"
+        | "nav/missing-icon"
+        | "shell/side-chrome"
+        | "lint/label-twice"
+        | "lint/actions-many"
+        | "guard/no-inline-waiver" => "skill/blocks/rules/anti-patterns.md",
+        "guard/state-fixtures"
+        | "lint/empty-state"
+        | "lint/text-wall"
+        | "lint/title-long"
+        | "lint/summary-long"
+        | "lint/label-long"
+        | "lint/label-empty"
+        | "lint/primary-twice"
+        | "lint/buttons-many"
+        | "lint/placeholder"
+        | "lint/format-mixed"
+        | "lint/untitled" => "skill/blocks/rules/quality.md",
+        "lint/depth"
+        | "lint/nesting"
+        | "lint/level-blocks"
+        | "lint/overlay-stack"
+        | "lint/menu-nested"
+        | "lint/glance-heavy"
+        | "lint/island-unsized"
+        | "nav/depth" => "skill/blocks/rules/compose.md",
+        _ if id.starts_with("css/") => "skill/blocks/rules/anti-patterns.md",
+        _ if id.starts_with("render/") => "skill/blocks/rules/quality.md",
+        _ if id.starts_with("guard/") || id.starts_with("explore/") => "skill/blocks/rules/compose.md",
+        _ => "skill/blocks/rules/components.md",
+    }
 }

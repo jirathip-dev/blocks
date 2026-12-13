@@ -42,9 +42,9 @@ Every Blocks screen is judged against two bars: zero `blocks check --render` fin
 - Cap actions per container: at most 3 `screen.actions`, at most 3 `row.buttons`, and at most one `button` with `style: "primary"` per container (`lint/primary-twice`, `lint/actions-many`, `lint/buttons-many`).
 - Keep sidebar `nav` groups to <= 12 stable routes (`nav/group-too-long`) and `choice` chip groups to <= 10 options (`chips/too-many`).
 
-## 7. Required screen states
+## 7. Required screen states (`guard/state-fixtures`)
 
-Every designed or implemented screen must handle all four states cleanly:
+Every designed or implemented screen must handle all four states cleanly (`blocks check --states` or `"states": true` in `.blocks/guard.json` verifies `<screen>-empty.json`, `<screen>-loading.json`, `<screen>-error.json`, and `<screen>-long.json`, unless waived in `.blocks/baseline/<screen>.json` with a non-empty `reason`):
 
 | State | Requirement | Blocks primitives to use |
 |---|---|---|

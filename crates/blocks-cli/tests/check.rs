@@ -3,15 +3,15 @@ use std::process::Command;
 
 use serde_json::Value;
 
-const OK: &str = include_str!("../../../fixtures/guard/ok/ok-queue.json");
-const BAD: &str = include_str!("../../../fixtures/guard/bad/lint/title-long.json");
+pub(crate) const OK: &str = include_str!("../../../fixtures/guard/ok/ok-queue.json");
+pub(crate) const BAD: &str = include_str!("../../../fixtures/guard/bad/lint/title-long.json");
 const FIXED: &str = include_str!("../../../fixtures/guard/fixed/lint/title-long.json");
-const CONFIG: &str = r#"{ "screens": ["screens"], "theme": "default", "handlers": ["*"] }"#;
+pub(crate) const CONFIG: &str = r#"{ "screens": ["screens"], "theme": "default", "handlers": ["*"] }"#;
 
-struct Repo(PathBuf);
+pub(crate) struct Repo(pub(crate) PathBuf);
 
 impl Repo {
-    fn new(name: &str) -> Repo {
+    pub(crate) fn new(name: &str) -> Repo {
         let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
         if dir.exists() {
             std::fs::remove_dir_all(&dir).unwrap();
@@ -24,36 +24,53 @@ impl Repo {
         repo
     }
 
-    fn git(&self, args: &[&str]) {
+    pub(crate) fn git(&self, args: &[&str]) {
         let st = Command::new("git").args(args).current_dir(&self.0).status().unwrap();
         assert!(st.success(), "git {args:?}");
     }
 
-    fn write(&self, path: &str, text: &str) {
+    pub(crate) fn write(&self, path: &str, text: &str) {
         let p = self.0.join(path);
         std::fs::create_dir_all(p.parent().unwrap()).unwrap();
         std::fs::write(p, text).unwrap();
     }
 
-    fn commit(&self, msg: &str) {
+    pub(crate) fn commit(&self, msg: &str) {
         self.git(&["add", "-A"]);
         self.git(&["commit", "-q", "-m", msg]);
     }
 
-    fn branch(&self) {
+    pub(crate) fn branch(&self) {
         self.git(&["checkout", "-q", "-b", "pr"]);
     }
 
-    fn check(&self, args: &[&str]) -> (i32, Value) {
+    pub(crate) fn run(&self, args: &[&str]) -> (i32, String, String) {
         let out = Command::new(env!("CARGO_BIN_EXE_blocks"))
             .arg("check")
             .args(args)
-            .args(["--format", "json"])
             .current_dir(&self.0)
             .output()
             .unwrap();
-        let code = out.status.code().unwrap();
-        let json = serde_json::from_slice(&out.stdout).unwrap_or(Value::Null);
+        (
+            out.status.code().unwrap(),
+            String::from_utf8_lossy(&out.stdout).into_owned(),
+            String::from_utf8_lossy(&out.stderr).into_owned(),
+        )
+    }
+
+    pub(crate) fn check_json(&self, args: &[&str]) -> (i32, Value, String) {
+        let mut all = args.to_vec();
+        all.push("--json");
+        let (code, stdout, stderr) = self.run(&all);
+        let json = serde_json::from_str(&stdout).unwrap_or(Value::Null);
+        (code, json, stderr)
+    }
+
+    fn check(&self, args: &[&str]) -> (i32, Value) {
+        let mut all = args.to_vec();
+        all.extend(["--format", "json"]);
+        let (code, stdout, _) = self.run(&all);
+        let json = serde_json::from_str(&stdout).unwrap_or(Value::Null);
         (code, json)
     }
 
@@ -327,7 +344,7 @@ fn drawn(name: &str) -> Repo {
         r#"{ "screens": ["screens"], "css": ["app.css"], "harness": [["sh", "harness.sh"]] }"#,
     );
     r.write("harness.sh", HARNESS);
-    r.write("app.css", ".b-card{transition:height 1s}\n");
+    r.write("app.css", ".app-banner{transition:height 1s}\n");
     r.write("seen.json", "[]");
     r.write(".gitignore", "shots/\nplan.seen\n");
     r.commit("draw");
@@ -416,7 +433,7 @@ fn render_in_a_pr_draws_every_screen_when_the_apps_css_changed() {
         r.check(&["--base", "main", "--render"]).1["checked"],
         serde_json::json!(["screens/a.json"])
     );
-    r.write("app.css", ".b-card{transition:opacity 1s}\n");
+    r.write("app.css", ".app-banner{transition:opacity 1s}\n");
     r.commit("css");
     let (_, o) = r.check(&["--base", "main", "--render"]);
     assert_eq!(o["checked"], serde_json::json!(["screens/a.json", "screens/b.json"]));

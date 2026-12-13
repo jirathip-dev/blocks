@@ -1,4 +1,5 @@
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
 use std::process::Command;
 
 use blocks::guard::{Baseline, Config, Ignore};
@@ -59,6 +60,23 @@ pub(crate) fn layout(config: &Config) -> Result<Option<(String, Vec<Capability>)
     Ok(Some((path.to_owned(), caps)))
 }
 
+fn has_comment_waiver(text: &str) -> bool {
+    let lc = text.to_ascii_lowercase();
+    let has_comment = lc.contains("//") || lc.contains("/*");
+    let has_directive = [
+        "blocks-ignore",
+        "blocks-disable",
+        "blocks-waive",
+        "guard-ignore",
+        "guard-disable",
+        "guard-waive",
+        "no-guard",
+    ]
+    .iter()
+    .any(|d| lc.contains(d));
+    has_comment && has_directive
+}
+
 pub(crate) fn screens(config: &Config, skipped: &mut Vec<String>) -> Result<BTreeMap<String, Fixture>, String> {
     let mut out = BTreeMap::new();
     for dir in &config.screens {
@@ -71,7 +89,16 @@ pub(crate) fn screens(config: &Config, skipped: &mut Vec<String>) -> Result<BTre
         names.sort();
         for name in names {
             let path = format!("{dir}/{name}.json");
-            let value: Value = read(&path)?.unwrap_or_default();
+            let text = std::fs::read_to_string(&path).map_err(|e| format!("{path}: {e}"))?;
+            let value: Value = match serde_json::from_str(&text) {
+                Ok(v) => v,
+                Err(_) if has_comment_waiver(&text) => {
+                    return Err(format!(
+                        "{path}: guard/no-inline-waiver: inline waiver comment in screen JSON; record waivers only in `.blocks/baseline/{name}.json` with a non-empty `reason`"
+                    ));
+                }
+                Err(e) => return Err(format!("{path}: {e}")),
+            };
             if !matches!(
                 value.get("type").and_then(Value::as_str),
                 Some("screen" | "modal" | "sheet")
@@ -89,6 +116,63 @@ pub(crate) fn screens(config: &Config, skipped: &mut Vec<String>) -> Result<BTre
             ) {
                 return Err(format!("{path}: the fixture name `{name}` is also {}", was.path));
             }
+        }
+    }
+    Ok(out)
+}
+
+fn is_style_asset(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| matches!(e.to_ascii_lowercase().as_str(), "css" | "html" | "htm"))
+}
+
+fn collect_assets(dir: &Path, out: &mut Vec<String>) -> Result<(), String> {
+    let mut entries = vec![];
+    for entry in std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+        let path = entry.map_err(|e| format!("{}: {e}", dir.display()))?.path();
+        entries.push(path);
+    }
+    entries.sort();
+    for path in entries {
+        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+        if path.is_dir() {
+            if !matches!(name, "node_modules" | "target" | ".git" | "dist") {
+                collect_assets(&path, out)?;
+            }
+        } else if is_style_asset(&path) {
+            out.push(path.to_string_lossy().into_owned());
+        }
+    }
+    Ok(())
+}
+
+pub(crate) fn css_findings(config: &Config, extra_css: &[String]) -> Result<Vec<blocks::guard::Finding>, String> {
+    let mut raw_assets = vec![];
+    let mut seen_inputs = BTreeSet::new();
+    for raw in config.css.iter().chain(extra_css) {
+        if !seen_inputs.insert(raw.clone()) {
+            continue;
+        }
+        let path = Path::new(raw);
+        let meta = std::fs::metadata(path).map_err(|e| format!("{raw}: {e}"))?;
+        if meta.is_dir() {
+            collect_assets(path, &mut raw_assets)?;
+        } else {
+            raw_assets.push(raw.clone());
+        }
+    }
+    let mut seen_assets = BTreeSet::new();
+    let mut out = vec![];
+    for file in raw_assets {
+        let key = std::fs::canonicalize(&file).unwrap_or_else(|_| Path::new(&file).to_path_buf());
+        if !seen_assets.insert(key) {
+            continue;
+        }
+        let text = std::fs::read_to_string(&file).map_err(|e| format!("{file}: {e}"))?;
+        for seen in blocks::guard::css::check_asset(&file, &text) {
+            let rule = seen.rule.clone();
+            out.push(blocks::guard::finding(seen, &file).ok_or_else(|| format!("{file}: no rule {rule}"))?);
         }
     }
     Ok(out)

@@ -1,0 +1,13 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Queue",
+  "blocks-ignore": ["lint/title-long"],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "t",
+      "markdown": "Ready."
+    }
+  ]
+}

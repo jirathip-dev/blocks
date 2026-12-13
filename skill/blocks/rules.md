@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 17. A new error fails `blocks check`; a warning never fails.
+Guard version 18. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -47,7 +47,9 @@ Guard version 17. A new error fails `blocks check`; a warning never fails.
 | `nav/group-too-long` | error | 16 | a nav group with more than 12 direct links | Move large dynamic collections (e.g. repos, projects, tenants) into a `PickerField` or a dedicated index screen instead of dumping them into the sidebar or phone More sheet. |
 | `nav/missing-icon` | error | 16 | a sidebar nav link with no icon or image | Supply a built-in Blocks icon name (e.g. inbox, list, folder, chat, gear, home) so desktop icon rails and phone bottom tabs don't fall back to single-letter initials. |
 | `lint/nesting` | error | 8 | a card or section inside a card or section, but a lane of a `columns` or `move` section and a card row of such a lane's list, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
+| `guard/no-inline-waiver` | error | 18 | an inline waiver or suppression attribute or comment appears in screen JSON | Remove inline suppressions from the screen JSON; record waivers only in `.blocks/baseline/<screen>.json` with a non-empty `reason`. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
+| `css/no-restyle` | error | 18 | adopter stylesheet overrides Blocks internal classes or hardcodes raw colors or layout radii | Remove Blocks internal class overrides and hardcoded colors or radii; customize look with theme tokens and CSS variables. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `lint/old-kind` | warn | 14 | a block under a kind's older name, read and drawn until the version that retires it | Write the kind that took it, as the finding names. |
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
@@ -61,6 +63,7 @@ Guard version 17. A new error fails `blocks check`; a warning never fails.
 | `explore/sent-differs` | error | 1 | the renderer sent other actions than the screen declares for the step | Send the action from the block that declares it; an app view posts through the `act` it is handed. |
 | `shell/side-chrome` | error | 16 | a sidebar screen containing unrelated content blocks alongside its sidebar nav | Keep only the sidebar `Nav` (and optional search or header controls intended for nav) in a sidebar screen; move page content such as sections, cards or lists into the main screen. |
 | skill/stale | error | 17 | skill docs are missing a registered kind, field, theme axis, or rule index entry | Document the missing kind, field, or theme axis in docs/guard/rules/components.md (or index the rule in SKILL.md) and rerun `just gen`. |
+| `guard/state-fixtures` | error | 18 | a screen fixture is missing one or more required state fixtures (`empty`, `loading`, `error`, `long`) | Add the missing `<screen>-<state>.json` state fixtures, or waive purely static screens in `.blocks/baseline/<screen>.json` with a non-empty `reason`. |
 | `lint/stream-no-id` | error | 3 | a message, a tool, or a text or prose with `streaming`, that has no id | Give it an `id`: ops reach a block by its id, and without one each change replaces its parent. |
 | `lint/summary-long` | warn | 3 | a tool's summary over 80 characters | Keep one line that says what it did; put the output in `body`. |
 | `lint/tap-empty` | error | 3 | an attachment whose tap opens nothing | Give its `tap` a `url`, an `open`, a `sheet` or an `action`. |
@@ -2654,6 +2657,45 @@ Correct:
 }
 ```
 
+### `guard/no-inline-waiver`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "t",
+      "markdown": "Ready.",
+      "type": "text"
+    }
+  ],
+  "blocks-ignore": [
+    "lint/title-long"
+  ],
+  "id": "s",
+  "title": "Queue",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "t",
+      "markdown": "Ready.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Queue",
+  "type": "screen"
+}
+```
+
 ### `render/no-name`
 
 Incorrect:
@@ -3787,4 +3829,4 @@ Correct:
 }
 ```
 
-No pair: `guard/baseline-grew`, `guard/baseline-stale`, `guard/capability-undeclared`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `guard/seed-missing`, `explore/sent-differs`, skill/stale, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.
+No pair: `guard/baseline-grew`, `guard/baseline-stale`, `guard/capability-undeclared`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `css/no-restyle`, `guard/seed-missing`, `explore/sent-differs`, skill/stale, `guard/state-fixtures`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.

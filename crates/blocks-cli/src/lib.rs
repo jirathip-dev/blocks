@@ -19,13 +19,13 @@ mod gen {
     pub(crate) mod skill;
 }
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io::Write as _;
 use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default, PartialEq, Eq)]
 enum Format {
@@ -40,6 +40,8 @@ struct Flags {
     base: Option<String>,
     all: bool,
     render: bool,
+    states: bool,
+    css: Vec<String>,
     explore: bool,
     seed: u64,
     minutes: Option<u64>,
@@ -89,6 +91,8 @@ fn flags(args: &[String]) -> Result<Flags, String> {
             "--base" => f.base = Some(value(&mut it, a)?),
             "--all" => f.all = true,
             "--render" => f.render = true,
+            "--states" => f.states = true,
+            "--css" => f.css.push(value(&mut it, a)?),
             "--explore" => f.explore = true,
             "--seed" => f.seed = number(&mut it, a)?,
             "--minutes" => f.minutes = Some(number(&mut it, a)?),
@@ -141,6 +145,46 @@ fn prompt(file: &str) -> Result<bool, String> {
     Ok(true)
 }
 
+fn state_findings(all_names: &BTreeSet<String>, scope: &Scope) -> Result<Vec<Finding>, String> {
+    if !scope.states {
+        return Ok(vec![]);
+    }
+    guard::states::check_states(all_names, &scope.fixtures)
+        .into_iter()
+        .map(|seen| {
+            let rule = seen.rule.clone();
+            let file = seen.file.clone().unwrap_or_default();
+            guard::finding(seen, &file).ok_or_else(|| format!("{file}: no rule {rule}"))
+        })
+        .collect()
+}
+
+fn lint_screens(
+    config: &guard::Config,
+    screens: &BTreeMap<String, files::Fixture>,
+    kinds: &[&str],
+    caps: Option<&[blocks::layout::Capability]>,
+    tones: &[String],
+    scope: &mut Scope,
+) -> Result<Vec<Finding>, String> {
+    let mut found = vec![];
+    for (name, fx) in screens {
+        scope.hatches.insert(name.clone(), guard::hatches(&fx.screen, kinds));
+        for seen in guard::lint_with(
+            &fx.screen,
+            kinds,
+            config.handlers.as_deref(),
+            &config.placeholders,
+            caps,
+            tones,
+        ) {
+            let rule = seen.rule.clone();
+            found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
+        }
+    }
+    Ok(found)
+}
+
 fn check_app(f: &Flags, url: String) -> Result<bool, String> {
     if f.format == Format::Sarif {
         return Err("--app supports --format text or json, not sarif".into());
@@ -180,6 +224,7 @@ fn check(args: &[String]) -> Result<bool, String> {
     let worn = theme::load(&config)?;
     let mut scope = Scope {
         rendered: f.render,
+        states: f.states || config.states,
         ..Scope::default()
     };
     let mut screens = files::screens(&config, &mut scope.skipped)?;
@@ -193,11 +238,12 @@ fn check(args: &[String]) -> Result<bool, String> {
             .extend(screens.get(&name).map(|fx| (name, fx.path.clone())));
         return report(&f, &guard::judge(&found, &Held::default(), &scope));
     }
-    let names: Vec<String> = screens.keys().cloned().collect();
+    let all_names: BTreeSet<String> = screens.keys().cloned().collect();
+    let names: Vec<String> = all_names.iter().cloned().collect();
     let base = f.base.as_deref().map(files::merge_base).transpose()?;
     if let (Some(mb), false, false) = (&base, f.all, f.tighten) {
         let layout_path = layout.as_ref().map(|(p, _)| p.as_str());
-        retain_changed(mb, f.render, &config, layout_path, &mut screens)?;
+        retain_changed(mb, &scope, &config, layout_path, &mut screens)?;
     }
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
     let tones = worn.tones();
@@ -215,21 +261,10 @@ fn check(args: &[String]) -> Result<bool, String> {
         .into_iter()
         .chain(unlisted(&config))
         .chain(skill::findings()?)
+        .chain(files::css_findings(&config, &f.css)?)
+        .chain(state_findings(&all_names, &scope)?)
+        .chain(lint_screens(&config, &screens, &kinds, caps, &tones, &mut scope)?)
         .collect();
-    for (name, fx) in &screens {
-        scope.hatches.insert(name.clone(), guard::hatches(&fx.screen, &kinds));
-        for seen in guard::lint_with(
-            &fx.screen,
-            &kinds,
-            config.handlers.as_deref(),
-            &config.placeholders,
-            caps,
-            &tones,
-        ) {
-            let rule = seen.rule.clone();
-            found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
-        }
-    }
     if f.render {
         found.extend(draw::render(&config, &worn, &screens)?);
     }
@@ -245,9 +280,34 @@ fn check(args: &[String]) -> Result<bool, String> {
     report(&f, &outcome)
 }
 
+fn affected_state_bases(config: &guard::Config, changed: &BTreeSet<String>) -> BTreeSet<String> {
+    let mut out = BTreeSet::new();
+    for dir in &config.screens {
+        let dir = dir.trim_start_matches("./").trim_end_matches('/');
+        for path in changed {
+            let rel = path.trim_start_matches("./");
+            let file = if dir.is_empty() || dir == "." {
+                rel
+            } else {
+                let Some(rest) = rel.strip_prefix(dir).and_then(|r| r.strip_prefix('/')) else {
+                    continue;
+                };
+                rest
+            };
+            if file.contains('/') {
+                continue;
+            }
+            if let Some(base) = file.strip_suffix(".json").and_then(guard::states::base_screen_name) {
+                out.insert(base.to_owned());
+            }
+        }
+    }
+    out
+}
+
 fn retain_changed(
     mb: &str,
-    render: bool,
+    scope: &Scope,
     config: &guard::Config,
     layout_path: Option<&str>,
     screens: &mut BTreeMap<String, files::Fixture>,
@@ -256,14 +316,20 @@ fn retain_changed(
     let looks = config.css.iter().chain(&config.scripts).chain(&config.inputs);
     let redraw = theme::moved(mb)?
         || layout_path.is_some_and(|p| changed.contains(p.trim_start_matches("./")))
-        || (render
+        || (scope.rendered
             && looks.map(|p| p.trim_end_matches('/')).any(|p| {
                 changed
                     .iter()
                     .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
             }));
+    let state_bases = if scope.states {
+        affected_state_bases(config, &changed)
+    } else {
+        BTreeSet::new()
+    };
     screens.retain(|name, fx| {
         redraw
+            || state_bases.contains(name)
             || [fx.path.clone(), files::baseline_path(name), files::ignore_path(name)]
                 .iter()
                 .any(|p| changed.contains(p))
@@ -343,7 +409,7 @@ fn tighten(
             .cloned()
             .collect();
         let hatches = scope.hatches.get(name).map_or(&[][..], Vec::as_slice);
-        let b = guard::tighten(old.get(name), &mine, hatches, scope.rendered);
+        let b = guard::tighten(old.get(name), &mine, hatches, scope.rendered, scope.states);
         let file = files::baseline_path(name);
         if b.known.is_empty() && b.hatches.is_empty() {
             files::remove(&file)?;
@@ -375,6 +441,9 @@ fn text(o: &Outcome) -> String {
         let sev = if f.severity == Severity::Error { "error" } else { "warn" };
         s.push_str(&format!("  {sev:<5}  {:<24} {}\n", f.rule, f.at));
         s.push_str(&format!("         {}\n         fix: {}\n", f.message, f.fix));
+        if let Some(doc) = &f.doc {
+            s.push_str(&format!("         doc: {doc}\n"));
+        }
         if let Some(steps) = &f.steps {
             s.push_str(&format!("         replay: blocks check --replay {steps}\n"));
         }

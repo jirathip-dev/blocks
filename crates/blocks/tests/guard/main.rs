@@ -7,10 +7,12 @@ mod finding;
 mod format_mixed;
 mod menus;
 mod message;
+mod no_restyle;
 mod parity;
 mod placeholder;
 pub(crate) mod repo;
 mod skill_stale;
+mod state_fixtures;
 #[cfg(feature = "testing")]
 mod testing;
 mod tone_unknown;
@@ -144,11 +146,13 @@ fn pairs() -> (Catalog, Vec<(String, String, String)>) {
 fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String)]) {
     let paired: BTreeSet<&str> = pairs.iter().map(|(id, _, _)| id.as_str()).collect();
     let none = [
+        "css/no-restyle",
         "guard/baseline-grew",
         "guard/baseline-stale",
         "guard/capability-undeclared",
         "guard/handlers-unlisted",
         "guard/seed-missing",
+        "guard/state-fixtures",
         "guard/unused-ignore",
         "explore/error-screen",
         "explore/sent-differs",
@@ -200,7 +204,7 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
             assert!(bad.starts_with("\n```css\n") && good.starts_with("\n```css\n"), "{id}");
             continue;
         }
-        if id.starts_with("guard/") {
+        if id == "guard/hatch-grew" {
             assert_eq!(lint(bad), BTreeSet::new(), "{id}: Incorrect");
             assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
             assert!(!guard::hatches(&pair_screen(bad), &[]).is_empty(), "{id}: Incorrect");

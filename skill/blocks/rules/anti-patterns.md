@@ -175,9 +175,9 @@ Sidebar screens exist solely for navigation. Dropping snapshot widgets, status c
 
 ---
 
-## 5. Custom CSS overriding `.row` / `.card` / `.md` / `.b-*` (`css/private-selector`, `css/raw-colour`)
+## 5. Custom CSS overriding `.row` / `.card` / `.md` / `.b-*` (`css/no-restyle`, `css/private-selector`, `css/raw-colour`)
 
-Overriding internal renderer selectors or hardcoding colours breaks theme switching, dark mode, accessibility contrast, and cross-renderer parity (SwiftUI and desktop do not read app CSS).
+Overriding internal renderer selectors or hardcoding colours or pixel radii breaks theme switching, dark mode, accessibility contrast, and cross-renderer parity (SwiftUI and desktop do not read app CSS). Inline waivers in screen JSON (`guard/no-inline-waiver`) are rejected — record any required waiver only in `.blocks/baseline/<screen>.json` with a non-empty `reason`.
 
 **DON'T**
 

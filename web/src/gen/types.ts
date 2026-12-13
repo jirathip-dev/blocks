@@ -150,7 +150,7 @@ export type FileRef = { id: string; name?: string | null; src?: string | null };
 
 export type FillScope = "group" | "all";
 
-export type Finding = { at: string; file: string; fix: string; line?: number | null; message: string; rule: string; severity: Severity; steps?: string | null };
+export type Finding = { at: string; doc?: string | null; file: string; fix: string; line?: number | null; message: string; rule: string; severity: Severity; steps?: string | null };
 
 export type Fold = { line: string; main?: FoldMain | null };
 

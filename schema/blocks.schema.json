@@ -3815,10 +3815,16 @@
       ]
     },
     "Finding": {
-      "description": "A rule's verdict on one block of one file, carrying the rule's fix.",
+      "description": "A rule's verdict on one block of one file, carrying the rule's fix and skill doc pointer.",
       "properties": {
         "at": {
           "type": "string"
+        },
+        "doc": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "file": {
           "type": "string"

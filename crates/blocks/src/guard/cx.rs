@@ -71,6 +71,10 @@ pub(super) fn each(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value)) {
     fields(o, f, &cut(o), true, &[]);
 }
 
+pub(super) fn each_except(o: &Fields, skip: &[&str], f: &mut dyn FnMut(&Fields, &str, &Value)) {
+    fields(o, f, &cut(o), true, skip);
+}
+
 pub(super) fn shown(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value)) {
     fields(o, f, &cut(o), true, &["copy", "values", "set", "props", "cursor"]);
 }

@@ -41,7 +41,9 @@ mod nav_depth;
 mod nav_group_too_long;
 mod nav_missing_icon;
 mod nesting;
+mod no_inline_waiver;
 mod no_name;
+mod no_restyle;
 mod no_size;
 mod old_kind;
 mod overflow;
@@ -55,6 +57,7 @@ mod seed_missing;
 mod sent_differs;
 mod shell_side_chrome;
 mod skill_stale;
+mod state_fixtures;
 mod stream_no_id;
 mod summary_long;
 mod tap_empty;
@@ -119,7 +122,9 @@ pub static RULES: &[&Rule] = &[
     &nav_group_too_long::RULE,
     &nav_missing_icon::RULE,
     &nesting::RULE,
+    &no_inline_waiver::RULE,
     &no_name::RULE,
+    &no_restyle::RULE,
     &no_size::RULE,
     &old_kind::RULE,
     &overflow::RULE,
@@ -133,6 +138,7 @@ pub static RULES: &[&Rule] = &[
     &sent_differs::RULE,
     &shell_side_chrome::RULE,
     &skill_stale::RULE,
+    &state_fixtures::RULE,
     &stream_no_id::RULE,
     &summary_long::RULE,
     &tap_empty::RULE,
@@ -182,6 +188,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     nav_group_too_long::check,
     nav_missing_icon::check,
     nesting::check,
+    no_inline_waiver::check,
     old_kind::check,
     overlay_stack::check,
     placeholder::check,
@@ -241,7 +248,9 @@ pub const VERSION: u16 = newest(&[
     nav_group_too_long::RULE.since,
     nav_missing_icon::RULE.since,
     nesting::RULE.since,
+    no_inline_waiver::RULE.since,
     no_name::RULE.since,
+    no_restyle::RULE.since,
     no_size::RULE.since,
     old_kind::RULE.since,
     overflow::RULE.since,
@@ -255,6 +264,7 @@ pub const VERSION: u16 = newest(&[
     sent_differs::RULE.since,
     shell_side_chrome::RULE.since,
     skill_stale::RULE.since,
+    state_fixtures::RULE.since,
     stream_no_id::RULE.since,
     summary_long::RULE.since,
     tap_empty::RULE.since,

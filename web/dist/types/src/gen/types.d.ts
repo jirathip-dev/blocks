@@ -557,6 +557,7 @@ export type FileRef = {
 export type FillScope = "group" | "all";
 export type Finding = {
     at: string;
+    doc?: string | null;
     file: string;
     fix: string;
     line?: number | null;
