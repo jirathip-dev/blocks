@@ -126,3 +126,33 @@ fn the_series_palette_passes_the_gate_in_both_modes_and_matches_hues_and_css() {
         assert!(root_css.contains(&decl), "missing {decl}");
     }
 }
+
+#[test]
+fn the_scheme_gate_rejects_todays_warn_badge_pair_and_passes_every_site_look() {
+    let mut bad = default().light.clone();
+    bad.tokens.fk_a = bad.tokens.a.clone();
+    let misses = gate(&bad, Fills::Tint);
+    assert!(
+        misses
+            .iter()
+            .any(|m| m.what == "--fk-a on --card" && (m.min - 4.5).abs() < 1e-9 && m.got < 4.5),
+        "{misses:?}"
+    );
+    assert!(
+        misses
+            .iter()
+            .any(|m| m.what == "--fk-a on --bg" && (m.min - 4.5).abs() < 1e-9 && m.got < 4.5),
+        "{misses:?}"
+    );
+    let looks: serde_json::Map<String, serde_json::Value> = read("site/looks.json");
+    for (name, look) in looks {
+        let Some(schemes) = look.get("schemes") else {
+            continue;
+        };
+        let fills: Fills = serde_json::from_value(look["style"]["fills"].clone()).unwrap();
+        for mode in ["light", "dark"] {
+            let s: Scheme = serde_json::from_value(schemes[mode].clone()).unwrap();
+            assert_eq!(gate(&s, fills), [], "{name} {mode}");
+        }
+    }
+}

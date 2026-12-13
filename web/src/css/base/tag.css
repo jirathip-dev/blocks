@@ -1,5 +1,5 @@
 .tag{border:1px solid currentColor;border-radius:var(--radius);padding:0 var(--s1);font-size:var(--fs-meta);white-space:nowrap;color:var(--mute)}
-.tag.working,.tag.ok{color:var(--g)}.tag.needs,.tag.warn{color:var(--a)}.tag.fail,.tag.bad{color:var(--r)}.tag.done{color:var(--l)}.tag.info{color:var(--c)}.tag.accent{color:var(--p)}
+.tag.working,.tag.ok{color:var(--g)}.tag.needs,.tag.warn{color:var(--fk-a)}.tag.fail,.tag.bad{color:var(--r)}.tag.done{color:var(--l)}.tag.info{color:var(--c)}.tag.accent{color:var(--p)}
 .tag.hue{--ink:light-dark(var(--fg),var(--bg));background:var(--hue);border-color:var(--hue);color:var(--ink)}.tag.hue.dk{--ink:light-dark(var(--bg),var(--fg))}
 .tag.mono{font-family:var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace)}
 .thw{font-weight:700}
@@ -15,7 +15,7 @@ button.tag:is(.pvo,.tgp):active{background:none;color:inherit}
 .pvt{font-weight:700}
 .pvi{display:flex;align-items:baseline;gap:var(--s1);overflow-wrap:anywhere}
 .pvi>.tgg{font-style:normal;font-weight:700;color:var(--mute)}
-.pvi.ok>.tgg{color:var(--g)}.pvi.warn>.tgg{color:var(--a)}.pvi.bad>.tgg{color:var(--r)}.pvi.mute{color:var(--mute)}
+.pvi.ok>.tgg{color:var(--g)}.pvi.warn>.tgg{color:var(--fk-a)}.pvi.bad>.tgg{color:var(--r)}.pvi.mute{color:var(--mute)}
 a.tag.tgp{position:relative;text-decoration:none}
 a.tag.tgp::after{content:"";position:absolute;inset:calc(-1 * var(--s1))}
 button.tag.hue:active{background:var(--hue);color:var(--ink)}

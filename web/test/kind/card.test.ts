@@ -39,7 +39,7 @@ const probeTokens = () =>
       r: probe("borderTopColor", "--r"),
       g: probe("backgroundColor", "--g"),
       c: probe("color", "--c"),
-      a: probe("color", "--a"),
+      fkA: probe("color", "--fk-a"),
     };
   });
 
@@ -120,7 +120,7 @@ test("a card draws its phase dot before the title, initials circles pushed right
   strictEqual(r.pills[2].glyph, "✓");
   strictEqual(r.pills[2].glyphHidden, "true");
   strictEqual(r.pills[3].glyph, "⏳", "explicit glyph overrides warn default");
-  strictEqual(r.pills[3].color, r.tokens.a, "warn pill uses --a");
+  strictEqual(r.pills[3].color, r.tokens.fkA, "warn pill uses --fk-a");
   strictEqual(r.pills[4].glyph, "✕", "explicit glyph overrides bad default");
   strictEqual(r.pills[5].glyph, "📄");
   strictEqual(r.pills[6].glyph, "🔧");
