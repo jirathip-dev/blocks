@@ -1,0 +1,21 @@
+about = "the blocks crate links no transport or compression, and blocks-server core links no async runtime or HTTP framework"
+fix = "keep tokio, axum, hyper, http, reqwest, flate2, brotli and zstd out of blocks, and keep tokio, axum, hyper, http and reqwest out of blocks-server default features"
+budget_secs = 60
+setup = ["rust"]
+paths = ["Cargo.*", "crates/*/Cargo.toml", ".gatekeeper/gates/no-transport.toml"]
+run = """
+set -e
+blocks_tree=$(cargo tree --locked -p blocks --all-features --target all -e normal,build --prefix none)
+if printf '%s\\n' "$blocks_tree" | grep -Eq '^(tokio|axum|hyper|http|reqwest|flate2|brotli|zstd) '; then
+  echo "the blocks crate links transport or compression:"
+  printf '%s\\n' "$blocks_tree" | grep -E '^(tokio|axum|hyper|http|reqwest|flate2|brotli|zstd) '
+  exit 1
+fi
+core_tree=$(cargo tree --locked -p blocks-server --no-default-features --target all -e normal,build --prefix none)
+if printf '%s\\n' "$core_tree" | grep -Eq '^(tokio|axum|hyper|http|reqwest) '; then
+  echo "blocks-server core links an async runtime or HTTP framework:"
+  printf '%s\\n' "$core_tree" | grep -E '^(tokio|axum|hyper|http|reqwest) '
+  exit 1
+fi
+echo "blocks and blocks-server core are transport-free"
+"""

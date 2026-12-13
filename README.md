@@ -56,7 +56,7 @@ contracts, the package contents, and the Swift package on macOS. What runs where
 ## Non-goals
 
 - No app imports: apps depend on blocks, never the other way.
-- No transport: no tokio, HTTP or sockets. An app carries the stream; the command fetches a pinned theme with git.
+- No transport in blocks: the blocks crate links no tokio, HTTP or sockets (enforced by CI). blocks-server carries the SSE stream and optional axum router; blocks-cli fetches a pinned theme with git.
 - No named colour scheme or theme pack in the library: samples live under `examples/`; an app owns its own look.
 
 ## Used by

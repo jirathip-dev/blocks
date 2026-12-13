@@ -347,6 +347,32 @@ paths = ["crates/blocks-desk/src/**"]
 mods = ["blocks_desk"]
 may_use = ["desktop-stage", "expr", "tree"]
 
+[[layer]]
+name = "server-codec"
+paths = ["crates/blocks-server/src/codec.rs"]
+mods = ["crate::codec"]
+
+[[layer]]
+name = "server-core"
+paths = [
+    "crates/blocks-server/src/lib.rs",
+    "crates/blocks-server/src/config.rs",
+    "crates/blocks-server/src/error.rs",
+    "crates/blocks-server/src/source.rs",
+    "crates/blocks-server/src/resume.rs",
+    "crates/blocks-server/src/hub.rs",
+    "crates/blocks-server/src/stream.rs",
+    "crates/blocks-server/src/action.rs",
+]
+mods = ["crate::config", "crate::error", "crate::source", "crate::resume", "crate::hub", "crate::stream", "crate::action", "blocks_server"]
+may_use = ["server-codec", "kind", "wire", "shelf"]
+
+[[layer]]
+name = "server-axum"
+paths = ["crates/blocks-server/src/axum/**"]
+mods = ["crate::axum", "blocks_server::axum"]
+may_use = ["server-core", "server-codec", "kind", "wire"]
+
 [[ban]]
 pattern = "Popup::"
 paths = ["crates/blocks-desktop/src/**"]
@@ -453,9 +479,29 @@ reason = "q2063: no hand-written JSON; build the typed value and serialize it"
 
 [[ban]]
 pattern = "tokio"
-paths = ["Cargo.toml", "crates/*/Cargo.toml", "crates/*/src/**"]
-reason = "no transport here: streams are carried by drover and cooee"
+paths = ["crates/*/Cargo.toml", "crates/*/src/**", "site/Cargo.toml", "site/src/**"]
+except = ["crates/blocks-server/Cargo.toml", "crates/blocks-server/src/axum/**"]
+reason = "no async runtime in blocks or blocks-server core: tokio lives only behind blocks-server's axum feature"
 comments = true
+
+[[ban]]
+pattern = "axum"
+paths = ["crates/*/Cargo.toml", "crates/*/src/**", "site/Cargo.toml", "site/src/**"]
+except = ["crates/blocks-server/Cargo.toml", "crates/blocks-server/src/lib.rs", "crates/blocks-server/src/axum/**"]
+reason = "no web framework in blocks or blocks-server core: axum lives only behind blocks-server's axum feature"
+comments = true
+
+[[ban]]
+pattern = "flate2"
+paths = ["crates/*/src/**"]
+except = ["crates/blocks-server/src/codec.rs"]
+reason = "one module owns stream compression: the rest hand SSE text to codec::StreamEncoder"
+
+[[ban]]
+pattern = "brotli"
+paths = ["crates/*/src/**"]
+except = ["crates/blocks-server/src/codec.rs"]
+reason = "one module owns stream compression: the rest hand SSE text to codec::StreamEncoder"
 
 [[ban]]
 pattern = "std::net"
@@ -477,7 +523,7 @@ reason = "the library is pure: only codegen and the command write files"
 [[ban]]
 pattern = "Instant::now"
 paths = ["crates/*/src/**"]
-except = ["crates/blocks-desk/src/stopwatch.rs", "crates/blocks-cli/src/**"]
+except = ["crates/blocks-desk/src/stopwatch.rs", "crates/blocks-cli/src/**", "crates/blocks-server/src/axum/**"]
 reason = "the library is pure: no clock; time is the caller's"
 
 [[ban]]

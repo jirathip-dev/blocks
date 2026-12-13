@@ -2,8 +2,8 @@
 
 Every direct dependency of `Cargo.toml`, the crates and the root `package.json` is listed with its reason in
 `.gatekeeper/deps.toml`; CI's `core/deps` gate fails otherwise. A new one needs the owner's OK in an issue, then a line
-there. No transport (tokio, HTTP): those live in the host apps. `blocks`, `crates/blocks-cli`'s path dependency on
-this repo's own crate, is the workspace's own and needs no line.
+there. No transport (tokio, HTTP) in the `blocks` crate: `blocks-server` carries the SSE stream and optional `axum`
+router (checked by `no-transport`). Workspace path dependencies on `blocks` need no line.
 
 ## Dev tools (bench/ only)
 

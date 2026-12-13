@@ -19,6 +19,22 @@ allow = ["Zlib"]
 crate = "epaint_default_fonts"
 allow = ["OFL-1.1", "Ubuntu-font-1.0"]
 
+[[licenses.exceptions]]
+crate = "brotli"
+allow = ["BSD-3-Clause"]
+
+[[licenses.exceptions]]
+crate = "alloc-no-stdlib"
+allow = ["BSD-3-Clause"]
+
+[[licenses.exceptions]]
+crate = "alloc-stdlib"
+allow = ["BSD-3-Clause"]
+
+[[licenses.exceptions]]
+crate = "matchit"
+allow = ["MIT", "BSD-3-Clause"]
+
 [licenses.private]
 ignore = true
 
@@ -27,8 +43,6 @@ multiple-versions = "deny"
 wildcards = "deny"
 allow-wildcard-paths = true
 deny = [
-    { crate = "tokio", reason = "transports live in drover and cooee, never here" },
-    { crate = "hyper", reason = "transports live in drover and cooee, never here" },
     { crate = "reqwest", reason = "transports live in drover and cooee, never here" },
     { crate = "eframe", reason = "the window is the app's, never this workspace's" },
     { crate = "winit", reason = "the window is the app's, never this workspace's" },
