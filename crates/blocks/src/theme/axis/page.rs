@@ -5,13 +5,16 @@ pick!(
     pub Backdrop { Dots, Plain }
 );
 
-const PLAIN: &[Rule] = &[Rule::page("--dot:transparent")];
+const DOTS: &[Rule] = &[
+    Rule::page("--dot:var(--edge)"),
+    Rule::sheet("html{background:conic-gradient(from 90deg at calc(100% - var(--dot-size)) calc(100% - var(--dot-size)),var(--dot) 25%,transparent 0) 0 0/var(--dot-gap) var(--dot-gap),var(--bg)}"),
+];
 
 pub(super) const AXIS: Axis = Axis {
     name: "page",
-    values: &[("dots", &[]), ("plain", PLAIN)],
+    values: &[("plain", &[]), ("dots", DOTS)],
     of: |s| match s.page {
-        Backdrop::Dots => &[],
-        Backdrop::Plain => PLAIN,
+        Backdrop::Plain => &[],
+        Backdrop::Dots => DOTS,
     },
 };

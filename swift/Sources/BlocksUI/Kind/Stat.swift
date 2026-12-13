@@ -49,18 +49,18 @@ internal struct StatBlock: View {
     ) -> some View {
         let palette = look.palette
         return VStack(alignment: .leading, spacing: 4) {
-            Text(label ?? "").ui(12, .regular, look).lineLimit(1).foregroundStyle(palette.mute)
+            Text(label ?? "").ui(Token.meta, .regular, look).lineLimit(1).foregroundStyle(palette.mute)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                RelativeValue { value?.text(at: $0, behaved.view.values) ?? "" }.ui(22, .semibold, look)
+                RelativeValue { value?.text(at: $0, behaved.view.values) ?? "" }.ui(look.statValue, .semibold, look)
                     .foregroundStyle(palette.tone(tone?.rawValue) ?? palette.foreground)
                     .lineLimit(1).minimumScaleFactor(0.5)
-                if let unit { Text(unit).ui(13, .regular, look).foregroundStyle(palette.mute) }
+                if let unit { Text(unit).ui(Token.fs, .regular, look).foregroundStyle(palette.mute) }
             }
             if let spark, !spark.isEmpty {
-                Sparkline(points: spark).frame(height: 22)
+                Sparkline(points: spark).frame(height: look.sparkHeight)
             }
         }
-        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .padding(look.statPad).frame(maxWidth: .infinity, alignment: .leading)
         .surface(look, radius: Token.s4, interactive: interactive, current: on)
     }
 }

@@ -12,7 +12,9 @@ extension Snapshot {
         let (a, b, s0, s1) = (box(pair.0), box(pair.1), box(tree.children[0]), box(tree.children[1]))
         let (size, gap) = (tiles.dotSize, tiles.dotGap)
         let (bg, card, edge) = (rgb(look.palette.background), rgb(look.palette.card), rgb(look.palette.edge))
-        let dot = look.style.page == .plain ? bg : rgb(look.palette.token(tiles.dot))
+        let dot =
+            look.style.page == .dots || (look.style.page == nil && tiles.dot != "transparent")
+            ? rgb(look.palette.token(tiles.dot)) : bg
         func ground(_ x: CGFloat, _ y: CGFloat) -> [Int] {
             x.truncatingRemainder(dividingBy: gap) >= gap - size && y.truncatingRemainder(dividingBy: gap) >= gap - size ? dot : bg
         }

@@ -99,7 +99,7 @@ test("a screen's first load settles its first screen of tiles in reading order w
   ok(Math.max(...first.map((r) => r.delay)) <= parseFloat(defaultStyle["--build"]) + 0.5);
   ok(Math.max(...first.map((r) => r.endTime)) <= 360.5, `${Math.max(...first.map((r) => r.endTime))} ms`);
   ok(first.every((r) => r.duration === parseFloat(defaultStyle["--settle"])));
-  strictEqual(await page.evaluate(() => getComputedStyle(document.querySelector(".list>.row")).borderTopLeftRadius), "0px");
+  strictEqual(await page.evaluate(() => getComputedStyle(document.querySelector(".list>.row")).borderTopLeftRadius), "8px");
 
   const ops = [{ op: "merge", id: "r0", fields: { title: "patched" } }, { op: "insert", into: "rows", after: "r0", block: { type: "row", id: "late", title: "late" } }];
   const update = await page.evaluate((o) => (window.emit("message", { k: "/screens/queue", from: 1, rev: 2, ops: o }), window.settled()), ops);
@@ -129,11 +129,11 @@ test("under reduced motion nothing moves or fades", async () => {
   await close();
 });
 
-test("an app's style that sets its own corners and turns the build-up off draws its tiles in place, square no more", async () => {
+test("an app's style that sets its own corners and turns the build-up off draws its tiles in place with its radius", async () => {
   const { page, load, close } = await open({ own: still });
   const runs = await load(queue);
   ok(runs.every((r) => r.endTime === 0), JSON.stringify(runs.slice(0, 2)));
-  strictEqual(await page.evaluate(() => getComputedStyle(document.querySelector(".list>.row")).borderTopLeftRadius), "6px");
+  strictEqual(await page.evaluate(() => getComputedStyle(document.querySelector(".list>.row")).borderTopLeftRadius), "4px");
   await close();
 });
 

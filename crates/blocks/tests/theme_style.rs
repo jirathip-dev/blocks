@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-use blocks::theme::{Easing, Fills, Style, Surface};
+use blocks::theme::{Corners, Easing, Figures, Fills, Sizes, Style, Surface};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -19,6 +19,26 @@ fn every_good_style_fixture_reads_and_format_1_gets_the_default_space_motion_and
     assert_eq!((f64::from(t.space), f64::from(t.motion)), (1.0, 1.0));
     assert_eq!(t.surface, Surface::Dashed);
     assert_eq!(t.easing, Easing::Standard);
+}
+
+#[test]
+fn omitted_figures_corners_and_sizes_default_to_tabular_nested_and_readable_with_explicit_opt_outs() {
+    let omitted: Style = serde_json::from_str(
+        r#"{"format": 2, "type": "default", "radius": 1, "surface": "solid", "fills": "tint", "marks": "symbols", "sections": "title", "labels": {}}"#,
+    )
+    .unwrap();
+    assert_eq!(
+        (omitted.figures, omitted.corners, omitted.sizes),
+        (Figures::Tabular, Corners::Nested, Sizes::Readable)
+    );
+    let opted_out: Style = serde_json::from_str(
+        r#"{"format": 2, "type": "mono", "radius": 0, "figures": "default", "corners": "one", "sizes": "fit", "surface": "solid", "fills": "outline", "marks": "text", "sections": "title", "labels": {}}"#,
+    )
+    .unwrap();
+    assert_eq!(
+        (opted_out.figures, opted_out.corners, opted_out.sizes),
+        (Figures::Default, Corners::One, Sizes::Fit)
+    );
 }
 
 #[test]

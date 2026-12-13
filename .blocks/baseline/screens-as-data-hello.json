@@ -1,9 +1,0 @@
-{
-  "guard": 13,
-  "known": [
-    {
-      "rule": "render/tap-target",
-      "at": "screen#hello/button#wave"
-    }
-  ]
-}

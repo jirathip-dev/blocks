@@ -6,11 +6,38 @@ extension Look {
     internal var square: Bool { tiles.map { $0.radius == 0 } ?? (style.radius == 0) }
     internal var motion: Double { style.motion ?? 1 }
     internal var easing: [Double] { bezier(blocksCurves[(style.easing ?? .standard).rawValue] ?? "") }
-    internal var pill: AnyShape { square ? AnyShape(Rectangle()) : AnyShape(Capsule()) }
+    internal var readable: Bool { style.sizes != .fit }
+    internal var controlHeight: CGFloat { readable ? Token.ctl : Token.ctlFit }
+    internal var statValue: CGFloat { readable ? Token.stat : Token.fs }
+    internal var statPad: CGFloat { readable ? Token.s3 : Token.s2 }
+    internal var sparkHeight: CGFloat { readable ? Token.stat : Token.s4 }
+    internal var pill: AnyShape {
+        square || style.corners == .one ? AnyShape(RoundedRectangle(cornerRadius: tiles?.radius ?? 0)) : AnyShape(Capsule())
+    }
 
     internal func radius(_ value: CGFloat, least: CGFloat = 0) -> CGFloat {
         max(tiles?.radius ?? value * style.radius, least)
     }
+
+    internal func fontSize(_ size: CGFloat) -> CGFloat {
+        readable ? size : max(Token.metaFit, size - (Token.fs - Token.fsFit))
+    }
+}
+
+extension Token {
+    internal static let s2: CGFloat = 8
+    internal static let s3: CGFloat = 12
+    internal static let s4: CGFloat = 16
+    internal static let ring: CGFloat = 2
+    internal static let fs: CGFloat = 14
+    internal static let fsFit: CGFloat = 13
+    internal static let meta: CGFloat = 12
+    internal static let metaFit: CGFloat = 11
+    internal static let ctl: CGFloat = 36
+    internal static let ctlFit: CGFloat = 28
+    internal static let stat: CGFloat = 22
+    internal static let rule: CGFloat = 3
+    internal static let wash: Double = 0.16
 }
 
 internal enum Scale {
@@ -63,7 +90,8 @@ extension SwiftUI.Text {
 
 extension Look {
     fileprivate func font(_ size: CGFloat, _ weight: Font.Weight) -> Font {
-        family.map { .custom($0, size: size).weight(weight) }
-            ?? .system(size: size, weight: weight, design: type == .mono ? .monospaced : type == .serif ? .serif : .default)
+        let pt = fontSize(size)
+        return family.map { .custom($0, size: pt).weight(weight) }
+            ?? .system(size: pt, weight: weight, design: type == .mono ? .monospaced : type == .serif ? .serif : .default)
     }
 }

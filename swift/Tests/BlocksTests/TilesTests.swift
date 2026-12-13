@@ -15,8 +15,8 @@ final class TilesTests: XCTestCase {
 
     func testTheDefaultTilesAreTheGeneratedStyleTokens() {
         let t = Tiles.default
-        XCTAssertEqual([t.radius, t.seam, t.dotSize, t.dotGap, t.rise], [0, 2, 2, 16, 8])
-        XCTAssertEqual(t.dot, "--edge")
+        XCTAssertEqual([t.radius, t.seam, t.dotSize, t.dotGap, t.rise], [12, 2, 2, 16, 8])
+        XCTAssertEqual(t.dot, "transparent")
         XCTAssertEqual([t.settle, t.stagger, t.build, t.enter], [0.16, 0.04, 0.2, 0.16], accuracy: 1e-9)
         XCTAssertEqual(t.ease, [0.2, 0, 0, 1])
         XCTAssertEqual(Look().tiles, t)

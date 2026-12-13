@@ -5,9 +5,8 @@ use serde::{Deserialize, Serialize};
 use super::brand::over;
 use super::css::axes;
 use super::{
-    gate, Accent, Brand, Corners, Current, Easing, Family, FontsOver, Format, Frames, Hex, Mode, Name, Over, PerMode,
-    Scale, Scheme, Sizes, Style, StyleOver, ThemeError, ThemeFormat, ThemeVariant, Tokens, ToneName, ToneOver,
-    TypeDesign,
+    gate, Accent, Brand, Corners, Family, Figures, FontsOver, Format, Hex, Mode, Name, Over, PerMode, Scale, Scheme,
+    Sizes, Style, StyleOver, ThemeError, ThemeFormat, ThemeVariant, Tokens, ToneName, ToneOver, TypeDesign,
 };
 
 const CODE: &str = "ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -122,14 +121,14 @@ fn merged(b: StyleOver, o: StyleOver, type_: TypeDesign, space: Scale, radius: S
         type_,
         space,
         radius,
-        motion: Scale::default(),
-        easing: Easing::default(),
-        figures: o.figures.or(b.figures).unwrap_or_default(),
+        motion: o.motion.or(b.motion).unwrap_or_default(),
+        easing: o.easing.or(b.easing).unwrap_or_default(),
+        figures: o.figures.or(b.figures).unwrap_or_else(Figures::omitted),
         page: o.page.or(b.page).unwrap_or_default(),
-        current: Current::default(),
-        frames: Frames::default(),
-        corners: Corners::default(),
-        sizes: Sizes::default(),
+        current: o.current.or(b.current).unwrap_or_default(),
+        frames: o.frames.or(b.frames).unwrap_or_default(),
+        corners: o.corners.or(b.corners).unwrap_or_else(Corners::omitted),
+        sizes: o.sizes.or(b.sizes).unwrap_or_else(Sizes::omitted),
         surface: o.surface.or(b.surface).unwrap_or_default(),
         fills: o.fills.or(b.fills).unwrap_or_default(),
         buttons: o.buttons.or(b.buttons).unwrap_or_default(),
@@ -234,17 +233,18 @@ impl Pinned {
     pub fn css(&self) -> String {
         let r = &self.0;
         let mut root = format!(
-            "  color-scheme: light dark;\n  --space: {};\n  --radius: {}px;\n",
+            "  color-scheme: light dark;\n  --space: {};\n  --radius: {}px;\n  --motion: {};\n  --ease: {};\n",
             f64::from(r.style.space),
-            f64::from(r.style.radius) * 12.0
+            f64::from(r.style.radius) * 12.0,
+            f64::from(r.style.motion),
+            r.style.easing.curve(),
         );
         let font = match (&r.text, text_stack(r.style.type_)) {
-            (Some(f), stack) => Some(format!("\"{}\", {}", f.as_str(), stack.unwrap_or(CODE))),
-            (None, stack) => stack.map(str::to_owned),
+            (Some(f), stack) => format!("\"{}\", {}", f.as_str(), stack.unwrap_or(CODE)),
+            (None, Some(stack)) => stack.to_owned(),
+            (None, None) => format!("var(--font-code, {CODE})"),
         };
-        if let Some(font) = font {
-            root.push_str(&format!("  --font: {font};\n  font-family: var(--font);\n"));
-        }
+        root.push_str(&format!("  --font: {font};\n  font-family: var(--font);\n"));
         if let Some(code) = &r.code {
             root.push_str(&format!("  --font-code: \"{}\", {CODE};\n", code.as_str()));
         }

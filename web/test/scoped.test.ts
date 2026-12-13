@@ -25,15 +25,16 @@ after(() => browser.close());
 const drawn = (id) =>
   page.evaluate((i) => {
     const b = document.getElementById(i);
-    return { bracket: getComputedStyle(b, "::before").content, case: getComputedStyle(b).textTransform };
+    const s = getComputedStyle(b);
+    return { display: s.display, minHeight: s.minHeight, cursor: s.cursor };
   }, id);
 
 test("blocks.scoped.css draws a button inside the view and a fallback, never one beside it or inside an island or app kind", async () => {
-  const look = { bracket: '"["', case: "lowercase" };
+  const look = { display: "inline-flex", minHeight: "44px", cursor: "pointer" };
   deepStrictEqual(await drawn("in"), look);
   deepStrictEqual(await drawn("fallback"), look);
-  for (const id of ["beside", "island", "app"]) strictEqual((await drawn(id)).bracket, "none", id);
-  for (const id of ["beside", "island", "app"]) strictEqual((await drawn(id)).case, "none", id);
+  for (const id of ["beside", "island", "app"]) strictEqual((await drawn(id)).display, "inline-block", id);
+  for (const id of ["beside", "island", "app"]) strictEqual((await drawn(id)).cursor, "default", id);
 });
 
 test("gated passes the default pair and its CSS is the pair's", () => {

@@ -2,11 +2,13 @@ use crate::theme::fixture;
 use blocks::theme::{css, default, Backdrop};
 
 #[test]
-fn a_plain_page_makes_the_dot_grid_transparent_after_the_tiles_and_the_default_page_keeps_it() {
+fn a_dots_page_restores_the_dot_grid_after_the_tiles_and_a_plain_page_keeps_it_transparent() {
     let plain = css(default(), &fixture("plain-page.json"));
-    let tiles = plain.find("--dot:var(--edge);").unwrap();
-    assert!(plain.rfind(":root{--dot:transparent}").unwrap() > tiles, "{plain}");
+    assert!(plain.contains("--dot:transparent;"), "{plain}");
+    assert!(!plain.contains("--dot:var(--edge)"), "{plain}");
     let dots = css(default(), &fixture("ledger.json"));
-    assert!(!dots.contains("--dot:transparent"), "{dots}");
+    let tiles = dots.find("--dot:transparent;").unwrap();
+    assert!(dots.rfind(":root{--dot:var(--edge)}").unwrap() > tiles, "{dots}");
+    assert!(dots.contains("html{background:conic-gradient("), "{dots}");
     assert_eq!(Backdrop::default(), Backdrop::Dots);
 }

@@ -21,6 +21,17 @@ fn a_serif_style_sets_labels_in_a_serif_system_stack_and_the_others_set_no_font(
 }
 
 #[test]
+fn a_mono_style_sets_a_monospace_stack() {
+    let mono = style_of(r#""format": 1, "type": "mono", "radius": 0"#);
+    assert!(
+        css(default(), &mono)
+            .contains(":root{font-family:var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace)}"),
+        "{}",
+        css(default(), &mono)
+    );
+}
+
+#[test]
 fn an_inter_style_sets_inter_first_in_its_stack() {
     let inter = css(default(), &style_of(r#""format": 2, "type": "inter", "radius": 1"#));
     assert!(inter.contains(":root{font-family:Inter,-apple-system,"), "{inter}");

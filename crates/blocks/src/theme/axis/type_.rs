@@ -9,6 +9,10 @@ const DEFAULT: &[Rule] = &[Rule::page(
     "font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif",
 )];
 
+const MONO: &[Rule] = &[Rule::page(
+    "font-family:var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace)",
+)];
+
 const SERIF: &[Rule] = &[Rule::page("font-family:ui-serif,Georgia,Cambria,serif")];
 
 const INTER: &[Rule] = &[
@@ -18,10 +22,10 @@ const INTER: &[Rule] = &[
 
 pub(super) const AXIS: Axis = Axis {
     name: "type",
-    values: &[("default", DEFAULT), ("mono", &[]), ("serif", SERIF), ("inter", INTER)],
+    values: &[("default", DEFAULT), ("mono", MONO), ("serif", SERIF), ("inter", INTER)],
     of: |s| match s.type_ {
         TypeDesign::Default => DEFAULT,
-        TypeDesign::Mono => &[],
+        TypeDesign::Mono => MONO,
         TypeDesign::Serif => SERIF,
         TypeDesign::Inter => INTER,
     },

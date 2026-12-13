@@ -135,7 +135,7 @@ pub struct Style {
     pub motion: Scale,
     #[serde(default)]
     pub easing: Easing,
-    #[serde(default)]
+    #[serde(default = "Figures::omitted")]
     pub figures: Figures,
     #[serde(default)]
     pub page: Backdrop,
@@ -143,9 +143,9 @@ pub struct Style {
     pub current: Current,
     #[serde(default)]
     pub frames: Frames,
-    #[serde(default)]
+    #[serde(default = "Corners::omitted")]
     pub corners: Corners,
-    #[serde(default)]
+    #[serde(default = "Sizes::omitted")]
     pub sizes: Sizes,
     pub surface: Surface,
     pub fills: Fills,

@@ -4,8 +4,9 @@ import { test } from "node:test";
 import { decode, encode } from "../src/core/code.ts";
 
 const looks = JSON.parse(readFileSync(new URL("../../site/looks.json", import.meta.url), "utf8"));
-const FIVE = { default: "101yx6", paper: "11hioq~BQAA.paper", terminal: "10lspy~BAMvLyAAEAJbIAIgXQ.terminal", playful: "108bd0.playful", clean: "1dcqgni~DAAADwAAEgAAHgAA.clean" };
+const FIVE = { default: "1adp0n3~DAAADwAAEgAAHgAA", paper: "171kx6q~BQAA.paper", terminal: "10lspy~BAMvLyAAEAJbIAIgXQ.terminal", playful: "1a61vv0.playful", clean: "1dcqgni~DAAADwAAEgAAHgAA.clean" };
 const OFF = { page: "dots", current: "bar", frames: "line", corners: "one", sizes: "fit" };
+const OMITTED = { buttons: "plain", figures: "tabular", page: "dots", current: "bar", frames: "line", corners: "nested", sizes: "readable" };
 const ALL_ROLES = "11u0yw~AAFbAAQD4oC5A-KAuggBWwPigLoJA-KAuQANAVsD4oC6EQPigLkD4oC6EgFbABYD4oC5A-KAuhoBWwPigLobA-KAuQAfAVsD4oC6.swag-1";
 const plain = decode("101yx6").style;
 const round = (style) => deepStrictEqual(decode(encode(style)).style, style);
@@ -15,7 +16,7 @@ test("the five site looks have the codes Rust pins and decode to their style", (
     const { format: _, ...style } = looks[name].style;
     strictEqual(encode(style, name === "default" ? null : name), want);
     const labels = Object.fromEntries(Object.entries(style.labels).map(([r, l]) => [r, { prefix: "", suffix: "", case: "as-is", ...l }]));
-    deepStrictEqual(decode(want), { style: { buttons: "plain", figures: "default", ...OFF, ...style, labels }, scheme: name === "default" ? null : name });
+    deepStrictEqual(decode(want), { style: { ...OMITTED, ...style, labels }, scheme: name === "default" ? null : name });
   }
 });
 

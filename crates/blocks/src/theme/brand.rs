@@ -5,8 +5,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use super::{
-    default, Backdrop, Buttons, Figures, Fills, Hex, LabelRole, Marks, Miss, Mode, PerMode, Scale, SchemeName,
-    Sections, StyleLabel, Surface, Tokens, ToneName, TypeDesign,
+    default, Backdrop, Buttons, Corners, Current, Easing, Figures, Fills, Frames, Hex, LabelRole, Marks, Miss, Mode,
+    PerMode, Scale, SchemeName, Sections, Sizes, StyleLabel, Surface, Tokens, ToneName, TypeDesign,
 };
 
 /// A brand's or a variant's name: `[a-z0-9][a-z0-9-]{0,31}` and never `default`, as a scheme name.
@@ -113,13 +113,19 @@ pick!(
 );
 
 /// A brand's or a variant's style: the accent, the style axes and the labels, each its brand's, else the default, when left out.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct StyleOver {
     pub accent: Option<Accent>,
     pub buttons: Option<Buttons>,
     pub page: Option<Backdrop>,
     pub figures: Option<Figures>,
+    pub current: Option<Current>,
+    pub frames: Option<Frames>,
+    pub corners: Option<Corners>,
+    pub sizes: Option<Sizes>,
+    pub motion: Option<Scale>,
+    pub easing: Option<Easing>,
     pub surface: Option<Surface>,
     pub fills: Option<Fills>,
     pub marks: Option<Marks>,

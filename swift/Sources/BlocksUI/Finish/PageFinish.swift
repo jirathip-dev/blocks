@@ -6,7 +6,7 @@ internal struct Grounded: ViewModifier {
 
     internal func body(content: Content) -> some View {
         content.background {
-            if let tiles = look.tiles, look.style.page != .plain {
+            if let tiles = look.tiles, look.style.page == .dots || (look.style.page == nil && tiles.dot != "transparent") {
                 DotGrid(tiles: tiles, color: look.palette.token(tiles.dot)).padding(-BlocksView.inset)
             }
         }

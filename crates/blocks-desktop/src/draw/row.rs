@@ -53,7 +53,7 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
         let stroke = egui::Stroke::new(1.0, cx.look.line(ui));
         ui.painter().set(
             under,
-            egui::epaint::RectShape::new(r.rect, cx.look.radius(), fill, stroke, egui::StrokeKind::Inside),
+            egui::epaint::RectShape::new(r.rect, cx.look.control_radius(), fill, stroke, egui::StrokeKind::Inside),
         );
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_selected(true));
     }
@@ -133,7 +133,7 @@ fn paired(b: &Row, cells: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
         let fill = cx.look.hover(ui);
         ui.painter().set(
             under,
-            egui::epaint::RectShape::new(r.rect, cx.look.radius(), fill, line, egui::StrokeKind::Inside),
+            egui::epaint::RectShape::new(r.rect, cx.look.control_radius(), fill, line, egui::StrokeKind::Inside),
         );
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_selected(true));
     }

@@ -6,7 +6,7 @@ internal struct Figured: ViewModifier {
     internal let type: String
 
     @ViewBuilder internal func body(content: Content) -> some View {
-        if look.style.figures == .tabular && ["stat", "table", "lines", "chart"].contains(type) {
+        if look.style.figures != .default && ["stat", "table", "lines", "chart"].contains(type) {
             content.monospacedDigit()
         } else {
             content

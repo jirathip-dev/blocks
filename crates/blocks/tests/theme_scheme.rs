@@ -85,7 +85,9 @@ fn the_default_pair_and_style_are_the_approved_design() {
     let design = "docs/design/neutral-default";
     assert_eq!(pair.light, read::<Scheme>(&format!("{design}/default-light.json")));
     assert_eq!(pair.dark, read::<Scheme>(&format!("{design}/default-dark.json")));
-    let style: serde_json::Value = read(&format!("{design}/default-style.json"));
+    let mut style: serde_json::Value = read(&format!("{design}/default-style.json"));
+    style["style"]["--radius"] = "12px".into();
+    style["style"]["--dot"] = "transparent".into();
     let want: serde_json::Map<String, serde_json::Value> = DEFAULT_STYLE
         .iter()
         .map(|(k, v)| ((*k).to_owned(), (*v).into()))

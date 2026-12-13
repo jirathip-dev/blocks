@@ -191,11 +191,11 @@ const DEFAULT_DARK: [&str; 19] = [
 
 /// The built-in default's tile style values as CSS variables, the same in light and dark.
 pub const DEFAULT_STYLE: [(&str, &str); 11] = [
-    ("--radius", "0px"),
+    ("--radius", "12px"),
     ("--seam", "2px"),
     ("--dot-size", "2px"),
     ("--dot-gap", "16px"),
-    ("--dot", "var(--edge)"),
+    ("--dot", "transparent"),
     ("--settle", "160ms"),
     ("--rise", "8px"),
     ("--stagger", "40ms"),

@@ -185,13 +185,13 @@
   },
   "values": {
     "buttons": {
-      "filled": [
-        "button"
-      ],
+      "filled": [],
       "pill": [
         "button"
       ],
-      "plain": []
+      "plain": [
+        "button"
+      ]
     },
     "corners": {
       "nested": [],

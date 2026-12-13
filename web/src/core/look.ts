@@ -41,7 +41,7 @@ export function css(look: Scheme | Pair, style: Scale = {}): string {
   if ("tokens" in look) return `:root{${schemeVars(look).join(";")};color-scheme:${look["color-scheme"]}}`;
   const all = (entries: string[]) => entries.map((d) => `${d};`).join("");
   const head = `color-scheme:light dark;--space:${style.space ?? 1};--motion:${style.motion ?? 1};`;
-  const tiles = { ...defaultStyle, "--radius": `${(style.radius ?? 0) * 12}px`, "--ease": curves[style.easing ?? "standard"] };
+  const tiles = { ...defaultStyle, "--radius": `${(style.radius ?? 1) * 12}px`, "--ease": curves[style.easing ?? "standard"] };
   return `:root{${head}${all(vars(tiles))}${all(schemeVars(look.light))}}@media (prefers-color-scheme: dark){:root{${all(schemeVars(look.dark))}}}${axes(style)}`;
 }
 

@@ -144,8 +144,10 @@ final class AppFixtureTests: XCTestCase {
     }
 
     func testTheAppsPaletteWithNoTilesDrawsNoDotGridAndNoBuildUp() throws {
-        let tiled = BlocksUI.Look(palette: Self.red)
-        let bridged = BlocksUI.Look(palette: Self.red, tiles: nil)
+        var dotted = Blocks.Style.bundled
+        dotted.page = .dots
+        let tiled = BlocksUI.Look(palette: Self.red, style: dotted)
+        let bridged = BlocksUI.Look(palette: Self.red, style: dotted, tiles: nil)
         XCTAssertGreaterThan(try dots(tiled), 0)
         XCTAssertEqual(try dots(bridged), 0)
         XCTAssertTrue(tiled.buildsUp(reduceMotion: false))
@@ -155,7 +157,10 @@ final class AppFixtureTests: XCTestCase {
     func testAPlainPageStyleDrawsNoDotGridAndTheDefaultPageStillDoes() throws {
         var plain = Blocks.Style.bundled
         plain.page = .plain
-        XCTAssertGreaterThan(try dots(BlocksUI.Look(palette: Self.red)), 0)
+        var dotted = Blocks.Style.bundled
+        dotted.page = .dots
+        XCTAssertEqual(try dots(BlocksUI.Look(palette: Self.red)), 0)
         XCTAssertEqual(try dots(BlocksUI.Look(palette: Self.red, style: plain)), 0)
+        XCTAssertGreaterThan(try dots(BlocksUI.Look(palette: Self.red, style: dotted)), 0)
     }
 }

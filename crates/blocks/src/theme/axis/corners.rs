@@ -5,17 +5,19 @@ pick!(
     pub Corners { One, Nested }
 );
 
-const NESTED: &[Rule] = &[Rule::sheet(concat!(
-    ":root{--r-row:calc(var(--radius) * 2 / 3);--r-pill:999px}",
-    ":is(button,a.btn,input,select,.row,.rw,.sdk,.tag){border-radius:var(--r-row)}",
-    ":is(.chips button,.sdk .tag,.tabh.float>[data-action=back],.sha>.b-screen__actions,.sfo,.sfind>.sb,.scr-rnd,.scr-pill,.scr-call,.scr-end,.scr-side .row[aria-current=page]){border-radius:var(--r-pill)}",
-))];
+impl Corners {
+    pub(crate) const fn omitted() -> Self {
+        Self::Nested
+    }
+}
+
+const ONE: &[Rule] = &[Rule::sheet(":root{--r-row:var(--radius);--r-pill:var(--radius)}")];
 
 pub(super) const AXIS: Axis = Axis {
     name: "corners",
-    values: &[("one", &[]), ("nested", NESTED)],
+    values: &[("nested", &[]), ("one", ONE)],
     of: |s| match s.corners {
-        Corners::One => &[],
-        Corners::Nested => NESTED,
+        Corners::Nested => &[],
+        Corners::One => ONE,
     },
 };

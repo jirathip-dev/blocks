@@ -51,6 +51,10 @@
   "radius": 1,
   "space": 1,
   "style": {
+    "surface": "glass",
+    "current": "fill",
+    "frames": "fill",
+    "sections": "quiet",
     "buttons": "filled",
     "page": "plain",
     "labels": {
@@ -61,6 +65,9 @@
         "case": "as-is"
       },
       "title": {
+        "case": "as-is"
+      },
+      "chip": {
         "case": "as-is"
       }
     }

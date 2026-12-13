@@ -1,9 +1,10 @@
+use blocks::theme::LabelRole;
 use blocks::Choice;
 use egui::{vec2, Button, Ui};
 use serde_json::Value;
 
-use crate::bidi;
 use crate::act;
+use crate::bidi;
 use crate::cx::{Cx, Draw};
 
 pub(super) const DRAW: Option<Draw<Choice>> = super::choice::DRAW;
@@ -16,8 +17,9 @@ pub(super) fn draw(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
     ui.horizontal_wrapped(|ui| {
         for o in &b.options {
             let on = now == Some(o.value.as_str());
-            let label = if on { format!("✓ {}", o.label) } else { o.label.clone() };
-            let mut chip = Button::selectable(on, bidi::text(ui, label));
+            let text = cx.look.label(LabelRole::Chip, &o.label);
+            let label = if on { format!("✓ {text}") } else { text };
+            let mut chip = Button::selectable(on, bidi::text(ui, label)).corner_radius(cx.look.pill_radius());
             let tone = o.tone.as_ref().map(|t| cx.look.tone(ui, Some(t)));
             if on {
                 chip = chip

@@ -80,7 +80,7 @@ final class TerminalTests: XCTestCase {
     func testRunsSitOnTheGridInTheirColoursAndAWideRunTakesItsCells() throws {
         let run = try Snapshot(try fixture("terminal").decode(Block.self), look: Look(palette: .defaultLight, still: true)).run([])
         let png = try XCTUnwrap(run.pngs["shot"])
-        let (cell, top, left) = (13.0 * 1266 / 2048, 25.0, 25.0)
+        let (cell, top, left) = (14.0 * 1266 / 2048, 25.0, 25.0)
         let row = { (n: Double) in (top + n * 16)...(top + n * 16 + 16) }
         let cols = { (a: Double, b: Double) in (left + a * cell)...(left + b * cell) }
         let ink = { (px: [Int]) in px.allSatisfy { $0 < 90 } }

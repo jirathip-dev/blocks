@@ -1,9 +1,9 @@
-.df{min-width:0;font-size:12px}
+.df{min-width:0;font-size:var(--fs-meta)}
 .dfh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s3);padding:0 0 var(--s2)}
-.dff{flex:1 1 auto;min-width:0;font:600 12px/1.4 var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);overflow-wrap:anywhere}
+.dff{flex:1 1 auto;min-width:0;font:600 var(--fs-meta)/1.4 var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);overflow-wrap:anywhere}
 .dfs{color:var(--mute);font-size:var(--fs-meta);white-space:nowrap}
 .dfb{display:grid;grid-template-columns:minmax(100%,max-content);overflow-x:auto;background:var(--bg);border:1px solid var(--line);
-font:12px/18px var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-size:4}
+font:var(--fs-meta)/1.5 var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace);tab-size:4}
 .dfk,.dfl{white-space:pre;padding:0 var(--s3) 0 calc(var(--s3) + 3px)}
 .dfk{color:var(--link);padding-top:var(--s1);padding-bottom:var(--s1);border-top:1px solid var(--line)}
 .dfk:first-child{border-top:0}

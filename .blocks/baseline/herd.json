@@ -1,5 +1,5 @@
 {
-  "guard": 13,
+  "guard": 16,
   "known": [
     {
       "rule": "lint/placeholder",
@@ -8,10 +8,6 @@
     {
       "rule": "render/contrast",
       "at": "screen#herd/section#age/list#age-list/row#age-row"
-    },
-    {
-      "rule": "render/no-size",
-      "at": "screen#herd/scene#herd-scene"
     }
   ]
 }

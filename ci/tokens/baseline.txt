@@ -41,9 +41,6 @@ swift/Sources/BlocksUI/Field/FieldRowView.swift lineWidth: 2
 swift/Sources/BlocksUI/Field/FieldRowView.swift minHeight: 38
 swift/Sources/BlocksUI/Field/FieldRowView.swift spacing: 2
 swift/Sources/BlocksUI/Finish/ButtonFinish.swift .padding(.horizontal, 14
-swift/Sources/BlocksUI/Finish/ButtonFinish.swift .white
-swift/Sources/BlocksUI/Finish/ButtonFinish.swift Color.black
-swift/Sources/BlocksUI/Finish/ButtonFinish.swift height: 36
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .black
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .padding(.vertical, 16
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .white
@@ -277,11 +274,6 @@ swift/Sources/BlocksUI/Kind/Sheet.swift .ui(16
 swift/Sources/BlocksUI/Kind/Sheet.swift .ui(16
 swift/Sources/BlocksUI/Kind/Sheet.swift spacing: 14
 swift/Sources/BlocksUI/Kind/Sheet.swift spacing: 14
-swift/Sources/BlocksUI/Kind/Stat.swift .padding(12
-swift/Sources/BlocksUI/Kind/Stat.swift .ui(12
-swift/Sources/BlocksUI/Kind/Stat.swift .ui(13
-swift/Sources/BlocksUI/Kind/Stat.swift .ui(22
-swift/Sources/BlocksUI/Kind/Stat.swift height: 22
 swift/Sources/BlocksUI/Kind/Stat.swift lineWidth: 1.5
 swift/Sources/BlocksUI/Kind/Stat.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Stat.swift spacing: 4
@@ -382,7 +374,6 @@ web/lint-fixtures/stale.css padding 6px
 web/src/css/base/control.css animation 1s
 web/src/css/base/control.css min-width 28px
 web/src/css/base/control.css padding 1ch
-web/src/css/base/root.css background 25%
 web/src/css/kind/card.css border-top 3px
 web/src/css/kind/card.css box-shadow 3px
 web/src/css/kind/card.css max-width 40%
@@ -448,10 +439,6 @@ web/src/css/kind/diagram.css padding 10px
 web/src/css/kind/diagram.css padding 6px
 web/src/css/kind/diff.css box-shadow 3px
 web/src/css/kind/diff.css box-shadow 3px
-web/src/css/kind/diff.css font 12px
-web/src/css/kind/diff.css font 12px
-web/src/css/kind/diff.css font 18px
-web/src/css/kind/diff.css font-size 12px
 web/src/css/kind/diff.css padding 3px
 web/src/css/kind/editor.css box-shadow 3px
 web/src/css/kind/editor.css font 13px

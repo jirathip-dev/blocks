@@ -126,12 +126,5 @@ extension Palette {
 }
 
 internal enum Token {
-    internal static let s2: CGFloat = 8
-    internal static let s4: CGFloat = 16
-    internal static let ring: CGFloat = 2
-    internal static let fs: CGFloat = 13
-    internal static let meta: CGFloat = 12
-    internal static let rule: CGFloat = 3
-    internal static let wash: Double = 0.16
     internal static let paper = Color.white
 }

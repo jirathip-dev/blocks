@@ -1,5 +1,5 @@
 {
-  "guard": 13,
+  "guard": 16,
   "known": [
     {
       "rule": "lint/fault",

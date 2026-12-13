@@ -41,13 +41,13 @@ test("the kinds page measures as its scheme and tile tokens say, in both schemes
       for (const css of [[], [still], [plain]]) deepStrictEqual((await looks(css, scheme, size)).faults, [], `${scheme} ${size} ${css}`);
 });
 
-test("a forced defect fails the fact it breaks: a seam set to 0, a rounded corner, a wrong fill, a missing grid", async () => {
+test("a forced defect fails the fact it breaks: a seam set to 0, a square corner, a wrong fill, an unexpected grid", async () => {
   const dir = mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "defects-"));
   const defects = {
     "the seam is 0": ".list{gap:0}",
-    "the corner": ".list>.row{border-radius:8px}",
+    "the corner": ".list>.row{border-radius:0px}",
     "the fill": ".list>.row{background:#fff0f0}",
-    "a grid dot": "html{background:var(--bg)}",
+    "a grid dot": "html{background:conic-gradient(from 90deg at calc(100% - var(--dot-size)) calc(100% - var(--dot-size)),var(--edge) 25%,transparent 0) 0 0/var(--dot-gap) var(--dot-gap),var(--bg)}",
   };
   for (const [fact, rule] of Object.entries(defects)) {
     writeFileSync(join(dir, "defect.css"), rule);

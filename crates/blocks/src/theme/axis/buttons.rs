@@ -5,28 +5,19 @@ pick!(
     pub Buttons { Plain, Filled, Pill }
 );
 
-const UNBRACKETED: Rule = Rule::on(Finish::Button, "content:none").at(At::Before);
-const UNCLOSED: Rule = Rule::on(Finish::Button, "content:\"\"").at(At::After);
-const PRIMARY: Rule = Rule::on(
+const PLAIN: &[Rule] = &[Rule::on(
     Finish::Button,
-    "background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600",
+    "background:none;color:var(--l);padding:0 1ch;font-weight:inherit",
 )
-.at(At::Variant(Variant::Primary));
-
-const FILLED: &[Rule] = &[UNBRACKETED, UNCLOSED, PRIMARY];
-const PILL: &[Rule] = &[
-    UNBRACKETED,
-    UNCLOSED,
-    PRIMARY,
-    Rule::on(Finish::Button, "border-radius:999px"),
-];
+.at(At::Variant(Variant::Primary))];
+const PILL: &[Rule] = &[Rule::on(Finish::Button, "border-radius:999px")];
 
 pub(super) const AXIS: Axis = Axis {
     name: "buttons",
-    values: &[("plain", &[]), ("filled", FILLED), ("pill", PILL)],
+    values: &[("filled", &[]), ("plain", PLAIN), ("pill", PILL)],
     of: |s| match s.buttons {
-        Buttons::Plain => &[],
-        Buttons::Filled => FILLED,
+        Buttons::Filled => &[],
+        Buttons::Plain => PLAIN,
         Buttons::Pill => PILL,
     },
 };

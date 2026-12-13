@@ -46,9 +46,9 @@ final class MeasuredLookTests: XCTestCase {
         let good = Look(palette: .defaultLight, still: true)
         var (seam, corner, fill, grid) = (good, good, good, good)
         seam.tiles?.seam = 0
-        corner.tiles?.radius = 8
+        corner.tiles?.radius = 0
         fill.palette.card = Color(red: 1, green: 0.94, blue: 0.94)
-        grid.tiles?.dotGap = 0
+        grid.style.page = .dots
         for (fact, drawn) in [("the seam is 0", seam), ("the corner", corner), ("the fill", fill), ("a grid dot", grid)] {
             let run = try Snapshot(kinds, look: drawn).run([])
             let faults = Snapshot.measure(run.pngs["shot"] ?? Data(), try XCTUnwrap(run.trees["shot"]), look: good)

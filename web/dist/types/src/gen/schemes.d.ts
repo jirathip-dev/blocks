@@ -16,12 +16,12 @@ export declare const rules: {
         inter: string;
     };
     figures: {
-        default: string;
         tabular: string;
+        default: string;
     };
     page: {
-        dots: string;
         plain: string;
+        dots: string;
     };
     current: {
         bar: string;
@@ -32,12 +32,12 @@ export declare const rules: {
         fill: string;
     };
     corners: {
-        one: string;
         nested: string;
+        one: string;
     };
     sizes: {
-        fit: string;
         readable: string;
+        fit: string;
     };
     surface: {
         glass: string;
@@ -50,8 +50,8 @@ export declare const rules: {
         solid: string;
     };
     buttons: {
-        plain: string;
         filled: string;
+        plain: string;
         pill: string;
     };
     marks: {

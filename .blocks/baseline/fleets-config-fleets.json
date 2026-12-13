@@ -1,5 +1,5 @@
 {
-  "guard": 13,
+  "guard": 16,
   "known": [
     {
       "rule": "lint/nesting",
@@ -12,10 +12,6 @@
     {
       "rule": "lint/placeholder",
       "at": "screen#fleets/section~1/list~0/row#f-acme"
-    },
-    {
-      "rule": "render/tap-target",
-      "at": "screen#fleets/section~0/card#c12/choice#c12-a"
     }
   ]
 }

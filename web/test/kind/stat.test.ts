@@ -177,3 +177,60 @@ test("blocks-shot passes --check against its tree and layout/tap-target/clipped-
     }
   }
 });
+
+test("terminal look (sizes: fit) stacks stat labels beneath values and keeps regular phone screen title weight at 1440 and 390", async () => {
+  const looks = JSON.parse(read("../../../site/looks.json"));
+  const termCss = css(looks.terminal.schemes, looks.terminal.style);
+  const screen = {
+    type: "screen",
+    id: "t",
+    title: "Daemon Monitor",
+    blocks: [
+      {
+        type: "stat",
+        id: "host-metrics",
+        items: [
+          { value: "7", of: "8", label: "Workers" },
+          { value: "12", label: "Queue" },
+          { value: "2", label: "Needs Input", tone: "warn" },
+          { value: "1", label: "Failed", tone: "bad" },
+        ],
+      },
+    ],
+  };
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    const html = `<!doctype html><meta charset=utf-8><style>${read("../../dist/blocks.css")}${termCss}</style><body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>`;
+    await page.route("**/*", (r) => (r.request().url().endsWith("/blocks.js") ? r.fulfill({ body: read("../../dist/blocks.js"), contentType: "text/javascript" }) : r.fulfill({ body: html, contentType: "text/html" })));
+    await page.goto(BASE);
+    await page.waitForFunction(() => window.B);
+    const info = await page.evaluate((s) => {
+      const ctx = { screen: s.id, act: async () => true, tap: () => {}, open: new Set(), theme: window.B.plain, store: { get: () => null, put: () => {} } };
+      document.getElementById("root").replaceChildren(window.B.render(s, ctx));
+      const titleWeight = getComputedStyle(document.querySelector(".b-screen__title")).fontWeight;
+      const tiles = [...document.querySelectorAll(".st")].map((st) => {
+        const cs = getComputedStyle(st);
+        const b = st.querySelector("b").getBoundingClientRect();
+        const m = st.querySelector(".m").getBoundingClientRect();
+        const ms = getComputedStyle(st.querySelector(".m"));
+        return {
+          flexDirection: cs.flexDirection,
+          flexWrap: cs.flexWrap,
+          mFlexBasis: ms.flexBasis,
+          bBottom: b.bottom,
+          mTop: m.top,
+        };
+      });
+      return { titleWeight, tiles };
+    }, screen);
+    for (const tile of info.tiles) {
+      deepStrictEqual([tile.flexDirection, tile.flexWrap, tile.mFlexBasis], ["column", "nowrap", "auto"], `${width}px tile flex`);
+      ok(tile.mTop >= tile.bBottom - 1, `${width}px label must stack below value: ${JSON.stringify(tile)}`);
+    }
+    if (width === 390) deepStrictEqual(info.titleWeight, "400", "390px terminal screen title stays regular weight");
+    await page.close();
+  }
+});

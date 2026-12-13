@@ -48,6 +48,16 @@ final class PinnedTests: XCTestCase {
             XCTAssertEqual(look.tiles?.radius, 6)
         }
         XCTAssertThrowsError(try Look(pinned: Data(#"{"schemes": {}, "style": {}}"#.utf8), dark: true))
+        let clean = try Data(contentsOf: fixtures.appendingPathComponent("theme-repo/gen/clean.neutral.json"))
+        let look = try Look(pinned: clean, dark: false)
+        XCTAssertEqual(look.style.surface, .glass)
+        XCTAssertEqual(look.style.current, .fill)
+        XCTAssertEqual(look.style.frames, .fill)
+        XCTAssertEqual(look.style.figures, .tabular)
+        XCTAssertEqual(look.style.corners, .nested)
+        XCTAssertEqual(look.style.sizes, .readable)
+        XCTAssertEqual(look.style.buttons, .filled)
+        XCTAssertEqual(look.style.page, .plain)
     }
 
     func testLookPinnedDecodesAndResolvesExtraTones() throws {

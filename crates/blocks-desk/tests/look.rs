@@ -156,11 +156,12 @@ fn the_pinned_themes_radius_and_card_finish_draw_cards_buttons_chips_and_inputs(
         std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/theme-repo/gen/acme.json"))
             .unwrap();
     let theme = Pinned::read(&json).unwrap();
-    let look = |radius: f64| Look {
+    let look = |radius: f64, corners: blocks::theme::Corners| Look {
         schemes: theme.schemes().clone(),
         mode: Some(Mode::Light),
         style: Some(Style {
             radius: Scale::try_from(radius).unwrap(),
+            corners,
             ..theme.style().clone()
         }),
         still: true,
@@ -169,14 +170,21 @@ fn the_pinned_themes_radius_and_card_finish_draw_cards_buttons_chips_and_inputs(
     let tokens = &theme.schemes().light.tokens;
     let card = (hex(tokens.card.as_str()), hex(tokens.edge.as_str()));
     for (scale, px) in [(1.0, 12), (2.0, 24)] {
-        let drawn = rounded(look(scale));
+        let drawn = rounded(look(scale, blocks::theme::Corners::One));
         assert!(drawn.len() >= 4, "card, button, chip and input: {drawn:?}");
         assert!(drawn.iter().all(|(r, ..)| *r == px), "radius {scale}: {drawn:?}");
         let finished = drawn.iter().filter(|(_, fill, edge)| (*fill, *edge) == card).count();
         assert!(finished >= 2, "the card and the input wear the card finish: {drawn:?}");
     }
-    assert_eq!(rounded(look(0.0)), vec![]);
-    assert_eq!(rounded(Look::default()), vec![]);
+    let nested = rounded(look(1.0, blocks::theme::Corners::Nested));
+    assert!(nested.iter().any(|(r, ..)| *r == 12), "card 12px: {nested:?}");
+    assert!(nested.iter().any(|(r, ..)| *r == 8), "nested controls 8px: {nested:?}");
+    assert!(nested.iter().any(|(r, ..)| *r == 255), "nested pill chips: {nested:?}");
+    assert_eq!(rounded(look(0.0, blocks::theme::Corners::One)), vec![]);
+    let bare = rounded(Look::default());
+    assert!(bare.iter().any(|(r, ..)| *r == 12), "default card 12px: {bare:?}");
+    assert!(bare.iter().any(|(r, ..)| *r == 8), "default nested 8px: {bare:?}");
+    assert!(bare.iter().any(|(r, ..)| *r == 255), "default pill chips: {bare:?}");
 }
 
 #[test]

@@ -60,17 +60,17 @@
     "radius": 1.0,
     "motion": 1.0,
     "easing": "standard",
-    "figures": "default",
+    "figures": "tabular",
     "page": "plain",
-    "current": "bar",
-    "frames": "line",
-    "corners": "one",
-    "sizes": "fit",
+    "current": "fill",
+    "frames": "fill",
+    "corners": "nested",
+    "sizes": "readable",
     "surface": "glass",
     "fills": "tint",
     "buttons": "filled",
     "marks": "symbols",
-    "sections": "title",
+    "sections": "quiet",
     "labels": {
       "title": {
         "prefix": "",
@@ -78,6 +78,11 @@
         "case": "as-is"
       },
       "button": {
+        "prefix": "",
+        "suffix": "",
+        "case": "as-is"
+      },
+      "chip": {
         "prefix": "",
         "suffix": "",
         "case": "as-is"

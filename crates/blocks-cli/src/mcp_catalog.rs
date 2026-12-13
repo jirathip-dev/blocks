@@ -268,7 +268,7 @@ fn theme_scales() -> Vec<ScaleOut> {
             name: "radius",
             css_var: "--radius",
             range: "0.0..=4.0",
-            default: 0.0,
+            default: 1.0,
             notes: "Corner radius scale mapped to radius * 12px.",
         },
         ScaleOut {

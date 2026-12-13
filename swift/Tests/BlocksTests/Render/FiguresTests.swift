@@ -8,6 +8,8 @@ extension RenderTests {
     func testTabularFiguresSetEveryDigitOfAStatTileOneWidthAndTheDefaultLeavesThemProportional() throws {
         var tabular = Style.bundled
         tabular.figures = .tabular
+        var proportional = Style.bundled
+        proportional.figures = .default
         let ink = try near(Look(still: true).palette.foreground)
         func reach(_ value: String, _ style: Style) throws -> Double {
             let json = #"{"type": "stat", "id": "due", "label": "due", "value": "\#(value)"}"#
@@ -20,6 +22,7 @@ extension RenderTests {
             return lo * 390
         }
         XCTAssertEqual(try reach("1110", tabular), try reach("0000", tabular), accuracy: 0.5)
-        XCTAssertLessThan(try reach("1110", .bundled) + 2, try reach("0000", .bundled))
+        XCTAssertEqual(try reach("1110", .bundled), try reach("0000", .bundled), accuracy: 0.5)
+        XCTAssertLessThan(try reach("1110", proportional) + 2, try reach("0000", proportional))
     }
 }

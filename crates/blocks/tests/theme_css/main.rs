@@ -40,7 +40,8 @@ fn css_sets_every_token_for_both_modes() {
         assert!(dark.contains(&format!("{k}:{};", v.as_str())), "{k}");
     }
     assert!(light.contains("--radius:6px;"), "{light}");
-    let base = css(pair, &style);
+    assert!(css(pair, &style).contains("--radius:0px;"));
+    let base = css(pair, &style_of(r#""format": 1, "type": "mono", "radius": 1"#));
     for (k, v) in DEFAULT_STYLE {
         assert!(base.contains(&format!("{k}:{v};")), "{k}");
     }

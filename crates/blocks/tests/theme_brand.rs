@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use blocks::theme::{
-    resolve, Backdrop, Brand, Buttons, Figures, LabelCase, LabelRole, Mode, Name, Pinned, Style, Surface, ThemeError,
-    ThemeVariant,
+    resolve, Backdrop, Brand, Buttons, Corners, Current, Easing, Figures, Frames, LabelCase, LabelRole, Mode, Name,
+    Pinned, Scale, Sections, Sizes, Style, Surface, ThemeError, ThemeVariant,
 };
 
 fn repo() -> PathBuf {
@@ -81,8 +81,18 @@ fn a_variant_sets_the_style_axes_and_label_cases_and_tokens_css_draws_them() {
     let (brand, app) = (acme(None).unwrap(), acme(Some("app")).unwrap());
     let s = app.style();
     assert_eq!(
-        (s.buttons, s.page, s.figures),
-        (Buttons::Filled, Backdrop::Plain, Figures::Tabular)
+        (s.buttons, s.page, s.figures, s.corners, s.sizes),
+        (
+            Buttons::Filled,
+            Backdrop::Plain,
+            Figures::Tabular,
+            Corners::Nested,
+            Sizes::Readable
+        )
+    );
+    assert_eq!(
+        (brand.style().figures, brand.style().corners, brand.style().sizes),
+        (Figures::Tabular, Corners::Nested, Sizes::Readable)
     );
     for role in [LabelRole::Button, LabelRole::Title] {
         assert_eq!(s.labels[&role].case, LabelCase::AsIs);
@@ -95,16 +105,94 @@ fn a_variant_sets_the_style_axes_and_label_cases_and_tokens_css_draws_them() {
     });
     let css = app.css();
     for rule in [
-        "--dot:transparent",
-        "background:var(--l);color:var(--bg)",
-        "font-variant-numeric:tabular-nums",
         ".as-button-label{text-transform:none}",
         ".as-title-label{text-transform:none}",
     ] {
         assert!(css.contains(rule), "{rule} in {css}");
         assert!(!brand.css().contains(rule), "{rule}");
     }
+    for rule in [
+        "--dot:var(--edge)",
+        "background:none;color:var(--l);padding:0 1ch;font-weight:inherit",
+    ] {
+        assert!(brand.css().contains(rule), "{rule} in {}", brand.css());
+        assert!(!css.contains(rule), "{rule} in {css}");
+    }
     assert!(!css.contains("font-family:system-ui"), "{css}");
+}
+
+fn acme_with_style_over() -> Brand {
+    let mut b: serde_json::Value = serde_json::from_slice(&bytes("acme/theme.json")).unwrap();
+    b["style"] = serde_json::json!({
+        "current": "fill",
+        "frames": "fill",
+        "corners": "one",
+        "sizes": "fit",
+        "figures": "default",
+        "motion": 0.5,
+        "easing": "calm",
+        "buttons": "filled",
+        "page": "plain"
+    });
+    Brand::read(b.to_string().as_bytes()).unwrap()
+}
+
+#[test]
+fn style_over_exposes_all_twelve_axes_plus_motion_and_easing_with_opt_out() {
+    let pinned = resolve(acme_with_style_over(), &name("acme"), None).unwrap();
+    let s = pinned.style();
+    assert_eq!(
+        (s.current, s.frames, s.corners, s.sizes, s.figures, s.easing),
+        (
+            Current::Fill,
+            Frames::Fill,
+            Corners::One,
+            Sizes::Fit,
+            Figures::Default,
+            Easing::Calm
+        )
+    );
+    assert_eq!(s.motion, Scale::try_from(0.5).unwrap());
+    let css = pinned.css();
+    assert!(css.contains("--motion: 0.5;"), "{css}");
+    assert!(css.contains(&format!("--ease: {};", Easing::Calm.curve())), "{css}");
+    assert!(
+        css.contains(":root{--r-row:var(--radius);--r-pill:var(--radius)}"),
+        "{css}"
+    );
+    assert!(css.contains("font-variant-numeric:normal"), "{css}");
+    assert!(css.contains("--fs:13px;--fs-meta:11px;"), "{css}");
+}
+
+#[test]
+fn variant_style_over_overrides_brand_axes_and_motion() {
+    let brand = acme_with_style_over();
+    let pinned_brand = resolve(brand.clone(), &name("acme"), None).unwrap();
+    let variant = ThemeVariant::read(
+        br#"{"format": 1, "brand": "acme", "style": {"current": "bar", "frames": "line", "corners": "nested", "sizes": "readable", "figures": "tabular", "motion": 0, "easing": "bouncy"}}"#,
+    )
+    .unwrap();
+    let pinned_var = resolve(brand, &name("acme"), Some(variant)).unwrap();
+    let vs = pinned_var.style();
+    assert_eq!(
+        (vs.current, vs.frames, vs.corners, vs.sizes, vs.figures, vs.easing),
+        (
+            Current::Bar,
+            Frames::Line,
+            Corners::Nested,
+            Sizes::Readable,
+            Figures::Tabular,
+            Easing::Bouncy
+        )
+    );
+    assert_eq!(vs.motion, Scale::try_from(0.0).unwrap());
+    assert_eq!(pinned_var.schemes().light.tokens, pinned_brand.schemes().light.tokens);
+    let vcss = pinned_var.css();
+    assert!(vcss.contains("--motion: 0;"), "{vcss}");
+    assert!(vcss.contains(&format!("--ease: {};", Easing::Bouncy.curve())), "{vcss}");
+    assert!(!vcss.contains("font-variant-numeric:normal"), "{vcss}");
+    assert!(!vcss.contains("--r-row:var(--radius)"), "{vcss}");
+    assert!(!vcss.contains("--fs:13px;"), "{vcss}");
 }
 
 #[test]
@@ -119,10 +207,34 @@ fn a_neutral_accent_draws_the_accent_in_each_modes_text_colour_over_its_brands_s
         assert_eq!(s.tokens.link, c.tokens.link);
     }
     assert_eq!(neutral.style(), clean.style());
-    assert_eq!(neutral.style().buttons, Buttons::Filled);
-    assert_eq!(neutral.style().page, Backdrop::Plain);
+    assert_eq!(
+        (
+            clean.style().surface,
+            clean.style().current,
+            clean.style().frames,
+            clean.style().sections,
+            clean.style().buttons,
+            clean.style().page,
+            clean.style().figures,
+            clean.style().corners,
+            clean.style().sizes,
+        ),
+        (
+            Surface::Glass,
+            Current::Fill,
+            Frames::Fill,
+            Sections::Quiet,
+            Buttons::Filled,
+            Backdrop::Plain,
+            Figures::Tabular,
+            Corners::Nested,
+            Sizes::Readable,
+        )
+    );
     assert_eq!(clean.style().labels[&LabelRole::Screen].case, LabelCase::AsIs);
+    assert_eq!(clean.style().labels[&LabelRole::Chip].case, LabelCase::AsIs);
     assert!(clean.css().contains(".as-screen-label{text-transform:none}"));
+    assert!(clean.css().contains(".as-chip-label{text-transform:none}"));
 }
 
 #[test]
@@ -146,7 +258,6 @@ fn clean_neutral_pill_is_clean_neutral_with_pill_buttons_on_glass() {
     );
     let css = pill.css();
     assert!(css.contains("button,a.btn{border-radius:999px}"), "{css}");
-    assert!(css.contains("background:var(--l);color:var(--bg)"), "{css}");
     assert!(
         !neutral.css().contains("button,a.btn{border-radius:999px}"),
         "{}",
@@ -186,10 +297,10 @@ fn a_key_outside_the_format_is_refused_by_name() {
         let k = key.split('"').nth(1).unwrap();
         assert!(e.contains(&format!("unknown field `{k}`")), "{e}");
     }
-    let e = ThemeVariant::read(br#"{"format": 1, "brand": "acme", "style": {"motion": 1}}"#)
+    let e = ThemeVariant::read(br#"{"format": 1, "brand": "acme", "style": {"shadow": 1}}"#)
         .unwrap_err()
         .to_string();
-    assert!(e.contains("unknown field `motion`"), "{e}");
+    assert!(e.contains("unknown field `shadow`"), "{e}");
 }
 
 #[test]

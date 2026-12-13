@@ -10,25 +10,25 @@ const body = ["card", "section", "steps", "button", "screen", "stat"].map((k) =>
 const sheet = read("../dist/blocks.css");
 
 const rows = [
-  ["type", { type: "default" }, ":root", "", "fontFamily", (v) => v.startsWith("system-ui")],
-  ["radius", { radius: 1 }, ".card", "", "borderTopLeftRadius", (v) => v === "12px"],
+  ["type", { type: "mono" }, ":root", "", "fontFamily", (v) => v.includes("monospace")],
+  ["radius", { radius: 0 }, ".card", "", "borderTopLeftRadius", (v) => v === "0px"],
   ["surface dashed", { surface: "dashed" }, ".card", "", "borderTopStyle", (v) => v === "dashed"],
   ["surface solid", { surface: "solid" }, ".card", "", "borderTopWidth", (v) => v === "2px"],
   ["fills", { fills: "outline" }, ".spi.done .spm", "", "backgroundColor", (v) => v === "rgba(0, 0, 0, 0)"],
-  ["buttons unbracketed", { buttons: "filled" }, ".b-button", "::before", "content", (v) => v === "none"],
-  ["buttons filled primary", { buttons: "filled" }, ".primary", "", "backgroundColor", (v) => v !== "rgba(0, 0, 0, 0)"],
-  ["buttons pill primary", { buttons: "pill" }, ".primary", "", "backgroundColor", (v) => v !== "rgba(0, 0, 0, 0)"],
+  ["buttons plain primary", { buttons: "plain" }, ".primary", "", "backgroundColor", (v) => v === "rgba(0, 0, 0, 0)"],
   ["buttons pill corners", { buttons: "pill" }, ".b-button", "", "borderTopLeftRadius", (v) => v === "999px"],
-  ["button label case", { labels: { button: { case: "as-is" } } }, ".b-button>span", "", "textTransform", (v) => v === "none"],
+  ["button label case", { labels: { button: { case: "lower" } } }, ".b-button>span", "", "textTransform", (v) => v === "lowercase"],
   ["marks", { marks: "text" }, ".spi.done .spm", "::after", "content", (v) => v === '"done"'],
-  ["sections", { sections: "quiet" }, ".sec>.sh", "", "fontSize", (v) => v === "11px"],
-  ["page plain", { page: "plain" }, "html", "", "backgroundImage", (v) => v.includes("rgba(0, 0, 0, 0) 25%")],
-  ["figures tabular", { figures: "tabular" }, ".st b", "", "fontVariantNumeric", (v) => v === "tabular-nums"],
+  ["sections", { sections: "quiet" }, ".sec>.sh", "", "fontSize", (v) => v === "13px"],
+  ["page dots", { page: "dots" }, "html", "", "backgroundImage", (v) => v.includes("conic-gradient")],
+  ["figures default", { figures: "default" }, ".st b", "", "fontVariantNumeric", (v) => v === "normal"],
+  ["corners one", { corners: "one" }, ".b-button", "", "borderTopLeftRadius", (v) => v === "12px"],
+  ["sizes fit", { sizes: "fit" }, ".st", "", "flexBasis", (v) => v === "0px" || v === "0%"],
   ["easing calm", { easing: "calm" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.4, 0, 0.2, 1)"],
   ["easing bouncy", { easing: "bouncy" }, ".b-late", "", "animationTimingFunction", (v) => v === "cubic-bezier(0.34, 1.3, 0.64, 1)"],
   ["easing spring", { easing: "spring" }, ".b-late", "", "animationTimingFunction", (v) => v.startsWith("linear(0 0%, 0.042 5%")],
   ["label case", { labels: { header: { case: "upper" } } }, ".sec>.sh", "", "textTransform", (v) => v === "uppercase"],
-  ["screen title case", { labels: { screen: { case: "as-is" } } }, ".b-screen__title", "", "textTransform", (v) => v === "none"],
+  ["screen title case", { labels: { screen: { case: "lower" } } }, ".b-screen__title", "", "textTransform", (v) => v === "lowercase"],
   ["label prefix", { labels: { header: { prefix: "[" } } }, ".sec>.sh", "::before", "content", (v) => v === '"["'],
   ["label suffix", { labels: { button: { suffix: ' "' } } }, ".b-button>span", "::after", "content", (v) => v === '" \\""'],
 ];
@@ -62,19 +62,19 @@ test("each style axis changes what the tiles draw, from the default look", async
 });
 
 test("an axis adds no animation or transition: motion stays the --motion scaled transforms and fades", () => {
-  const all = { easing: "bouncy", type: "default", figures: "tabular", page: "plain", radius: 2, surface: "dashed", fills: "outline", buttons: "filled", marks: "text", sections: "quiet", labels: { header: { prefix: "[" } } };
+  const all = { easing: "bouncy", type: "mono", figures: "default", page: "dots", radius: 2, surface: "dashed", fills: "outline", buttons: "plain", marks: "text", sections: "quiet", labels: { header: { prefix: "[" } } };
   const text = css(defaultPair, all);
   strictEqual(/animation|transition|(?<!-)transform/.test(text), false, text);
 });
 
-test("a plain page draws no dot grid: its page is the bare background, where the default page draws dots", async () => {
+test("the default page draws no dot grid: its page is the bare background, where a dotted page draws dots", async () => {
   const look = await browser.newPage({ viewport: { width: 64, height: 64 } });
   const ground = async (own) => {
     await look.setContent(`<!doctype html><style>${sheet}</style><style>${own}</style><body>`);
     return look.screenshot();
   };
   const bare = await ground(`${css(defaultPair)}html{background:var(--bg)}`);
-  strictEqual((await ground(css(defaultPair, { page: "plain" }))).equals(bare), true);
-  strictEqual((await ground(css(defaultPair))).equals(bare), false);
+  strictEqual((await ground(css(defaultPair))).equals(bare), true);
+  strictEqual((await ground(css(defaultPair, { page: "dots" }))).equals(bare), false);
   await look.close();
 });

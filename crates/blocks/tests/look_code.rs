@@ -6,10 +6,10 @@ use blocks::theme::{
 };
 
 const FIVE: [(&str, &str); 5] = [
-    ("default", "101yx6"),
-    ("paper", "11hioq~BQAA.paper"),
+    ("default", "1adp0n3~DAAADwAAEgAAHgAA"),
+    ("paper", "171kx6q~BQAA.paper"),
     ("terminal", "10lspy~BAMvLyAAEAJbIAIgXQ.terminal"),
-    ("playful", "108bd0.playful"),
+    ("playful", "1a61vv0.playful"),
     ("clean", "1dcqgni~DAAADwAAEgAAHgAA.clean"),
 ];
 const ALL_ROLES: &str =

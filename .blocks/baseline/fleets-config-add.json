@@ -1,5 +1,5 @@
 {
-  "guard": 13,
+  "guard": 16,
   "known": [
     {
       "rule": "lint/dead-control",
@@ -12,18 +12,6 @@
     {
       "rule": "lint/dead-control",
       "at": "sheet#add/section~1/list~0/row~2"
-    },
-    {
-      "rule": "render/contrast",
-      "at": "sheet#add/section~0"
-    },
-    {
-      "rule": "render/contrast",
-      "at": "sheet#add/section~1"
-    },
-    {
-      "rule": "render/contrast",
-      "at": "sheet#add/section~2"
     }
   ]
 }

@@ -5,16 +5,22 @@ pick!(
     pub Figures { Default, Tabular }
 );
 
-const TABULAR: &[Rule] = &[Rule::kinds(
+impl Figures {
+    pub(crate) const fn omitted() -> Self {
+        Self::Tabular
+    }
+}
+
+const DEFAULT: &[Rule] = &[Rule::kinds(
     &["stat", "table", "lines", "chart"],
-    "font-variant-numeric:tabular-nums",
+    "font-variant-numeric:normal",
 )];
 
 pub(super) const AXIS: Axis = Axis {
     name: "figures",
-    values: &[("default", &[]), ("tabular", TABULAR)],
+    values: &[("tabular", &[]), ("default", DEFAULT)],
     of: |s| match s.figures {
-        Figures::Default => &[],
-        Figures::Tabular => TABULAR,
+        Figures::Tabular => &[],
+        Figures::Default => DEFAULT,
     },
 };

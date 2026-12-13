@@ -227,8 +227,8 @@ test("Styles shows the worn look's code and copies it or its link; a link with ?
   const shown = () => page.textContent('[data-id="look-code"]');
   const state = () => page.evaluate(() => [document.documentElement.dataset.look ?? null, "shared" in document.documentElement.dataset, localStorage.getItem("b:look"), location.search]);
   const toast = () => page.textContent(".tsts .tsx");
-  strictEqual((await shown()).trim(), "101yx6");
-  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=101yx6", "styles.html?look=11hioq~BQAA.paper", "styles.html?look=10lspy~BAMvLyAAEAJbIAIgXQ.terminal", "styles.html?look=108bd0.playful", "styles.html?look=1dcqgni~DAAADwAAEgAAHgAA.clean"]);
+  strictEqual((await shown()).trim(), "1adp0n3~DAAADwAAEgAAHgAA");
+  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=1adp0n3~DAAADwAAEgAAHgAA", "styles.html?look=171kx6q~BQAA.paper", "styles.html?look=10lspy~BAMvLyAAEAJbIAIgXQ.terminal", "styles.html?look=1a61vv0.playful", "styles.html?look=1dcqgni~DAAADwAAEgAAHgAA.clean"]);
   await page.click('[data-id="look-terminal"]');
   strictEqual(await shown(), "10lspy~BAMvLyAAEAJbIAIgXQ.terminal");
   await page.click('[data-id="copy-code"]');
@@ -244,7 +244,7 @@ test("Styles shows the worn look's code and copies it or its link; a link with ?
   await page.goto(`${BASE}styles.html?look=10lspy~BAMvLyAAEAFbAV0.console`);
   await page.click(".tsts button:has-text('undo')");
   deepStrictEqual(await state(), ["paper", true, "108bd0.paper", ""]);
-  await page.goto(`${BASE}styles.html?look=11hioq~BQAA.paper`);
+  await page.goto(`${BASE}styles.html?look=171kx6q~BQAA.paper`);
   deepStrictEqual(await state(), ["paper", false, "paper", ""]);
   ok(!(await page.isVisible('[data-id="look-shared"]')), "a named look is no shared one");
   await page.goto(`${BASE}styles.html?look=901yx6`);

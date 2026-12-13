@@ -23,30 +23,5 @@
     "rule": "lint/overlay-stack",
     "at": "sheet#issue-tidepool-12/section#lanes/list#lanes-list/row#l-tidepool-rev-12-r2",
     "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
-  },
-  {
-    "rule": "render/contrast",
-    "at": "sheet#issue-tidepool-12/section#history",
-    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
-  },
-  {
-    "rule": "render/contrast",
-    "at": "sheet#issue-tidepool-12/section#lanes",
-    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
-  },
-  {
-    "rule": "render/contrast",
-    "at": "sheet#issue-tidepool-12/section#links",
-    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
-  },
-  {
-    "rule": "render/contrast",
-    "at": "sheet#issue-tidepool-12/section#status",
-    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
-  },
-  {
-    "rule": "render/tap-target",
-    "at": "sheet#issue-tidepool-12/section#status/choice#stage",
-    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
   }
 ]

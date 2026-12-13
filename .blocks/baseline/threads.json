@@ -1,10 +1,6 @@
 {
-  "guard": 13,
+  "guard": 16,
   "known": [
-    {
-      "rule": "render/tap-target",
-      "at": "screen#threads/section#r-all/button#new-all"
-    },
     {
       "rule": "render/tree",
       "at": "screen#threads/card#archived"

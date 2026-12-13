@@ -1,4 +1,6 @@
-use blocks::theme::{default, LabelCase, LabelRole, Mode, PerMode, Scheme, Style, Surface, Tokens};
+use blocks::theme::{
+    default, Buttons, Corners, LabelCase, LabelRole, Mode, PerMode, Scheme, Sizes, Style, Surface, Tokens,
+};
 use blocks::Tone;
 use egui::emath::Numeric;
 use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};
@@ -12,11 +14,14 @@ pub(crate) const TILE: f32 = 72.0;
 pub(crate) const TILE_TALL: f32 = 88.0;
 pub(crate) const RING: f32 = 2.0;
 pub(crate) const MARK: f32 = 3.0;
-const FS: f32 = 13.0;
-const FS_META: f32 = 11.0;
+const FS: f32 = 14.0;
+const FS_META: f32 = 12.0;
+const FS_FIT: f32 = 13.0;
+const FS_META_FIT: f32 = 11.0;
 const S2: f32 = 8.0;
 pub(crate) const S4: f32 = 16.0;
 const RADIUS: f32 = 12.0;
+const PILL: u8 = 255;
 const TITLE: f32 = 1.7;
 const GLASS_FILL: u8 = 214;
 
@@ -80,9 +85,46 @@ impl Look {
         self.style.as_ref().map_or(1.0, |s| f32::from_f64(f64::from(s.space)))
     }
 
+    fn radius_px(&self) -> f32 {
+        let scale = self.style.as_ref().map_or(1.0, |s| f32::from_f64(f64::from(s.radius)));
+        RADIUS * scale
+    }
+
+    fn nested_corners(&self) -> bool {
+        self.style.as_ref().is_none_or(|s| s.corners != Corners::One)
+    }
+
     pub(crate) fn radius(&self) -> CornerRadius {
-        let scale = self.style.as_ref().map_or(0.0, |s| f32::from_f64(f64::from(s.radius)));
-        CornerRadius::from(RADIUS * scale)
+        CornerRadius::from(self.radius_px())
+    }
+
+    pub(crate) fn control_radius(&self) -> CornerRadius {
+        let r = self.radius_px();
+        if self.nested_corners() {
+            CornerRadius::from((r * 2.0 / 3.0).round())
+        } else {
+            CornerRadius::from(r)
+        }
+    }
+
+    pub(crate) fn pill_radius(&self) -> CornerRadius {
+        if self.nested_corners() && self.radius_px() > 0.0 {
+            CornerRadius::same(PILL)
+        } else {
+            self.radius()
+        }
+    }
+
+    pub(crate) fn buttons(&self) -> Buttons {
+        self.style.as_ref().map_or(Buttons::Filled, |s| s.buttons)
+    }
+
+    fn font_sizes(&self) -> (f32, f32) {
+        if self.style.as_ref().is_some_and(|s| s.sizes == Sizes::Fit) {
+            (FS_FIT, FS_META_FIT)
+        } else {
+            (FS, FS_META)
+        }
     }
 
     pub(crate) fn margin(&self) -> f32 {
@@ -140,8 +182,9 @@ impl Look {
     fn apply_style(&self, s: &mut egui::Style, dark: bool) {
         let t = self.tokens_for(dark);
         let gap = (S2 * self.space()).round();
-        let (r, bg, fg, card, edge, rule, link) = (
+        let (r, rc, bg, fg, card, edge, rule, link) = (
             self.radius(),
+            self.control_radius(),
             color(t.bg.as_str()),
             color(t.fg.as_str()),
             color(t.card.as_str()),
@@ -149,6 +192,7 @@ impl Look {
             color(t.line.as_str()),
             color(t.link.as_str()),
         );
+        let (fs, fs_meta) = self.font_sizes();
         let hover = mix(card, fg, 0.08);
         let active = mix(card, fg, 0.14);
         s.spacing.item_spacing = vec2(gap, gap);
@@ -171,12 +215,12 @@ impl Look {
         v.text_edit_bg_color = Some(card);
         v.selection.bg_fill = mix(card, link, 0.30);
         v.selection.stroke = Stroke::new(1.0, link);
-        dress_widgets(&mut v.widgets, (bg, fg, card, edge, rule, link, hover, active), r);
+        dress_widgets(&mut v.widgets, (bg, fg, card, edge, rule, link, hover, active), rc);
         for (style, font) in &mut s.text_styles {
             font.size = match style {
-                TextStyle::Heading => FS * TITLE,
-                TextStyle::Small => FS_META,
-                _ => FS,
+                TextStyle::Heading => fs * TITLE,
+                TextStyle::Small => fs_meta,
+                _ => fs,
             };
         }
     }
@@ -334,7 +378,7 @@ impl Look {
         Frame::new()
             .fill(fill)
             .stroke(Stroke::new(1.0, fill))
-            .corner_radius(CornerRadius::same(6))
+            .corner_radius(self.pill_radius())
             .inner_margin(Margin::symmetric(6, 2))
             .show(ui, |ui| crate::bidi::label(ui, rt))
             .inner
@@ -380,7 +424,7 @@ impl Look {
         Frame::new()
             .fill(fill)
             .stroke(Stroke::new(1.0, border))
-            .corner_radius(CornerRadius::same(6))
+            .corner_radius(self.pill_radius())
             .inner_margin(Margin::symmetric(6, 2))
             .show(ui, |ui| crate::bidi::label(ui, rt))
             .inner

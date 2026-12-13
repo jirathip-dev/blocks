@@ -1,4 +1,4 @@
-:root{--cd-wash:8%;--cd-round:50%;--cd-av:22px}
+:root{--cd-wash:6%;--cd-round:50%;--cd-av:22px}
 .card{color:var(--fg);padding:var(--s2);margin:var(--seam) 0}
 .card.accent{border-top:3px solid var(--g)}
 .card.warn,.card.toned{box-shadow:inset 3px 0 0 var(--cd-t,var(--a))}

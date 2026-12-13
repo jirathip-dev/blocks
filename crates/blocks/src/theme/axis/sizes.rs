@@ -5,26 +5,25 @@ pick!(
     pub Sizes { Fit, Readable }
 );
 
-const READABLE: &[Rule] = &[Rule::sheet(concat!(
-                ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}",
-                ".st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4);color:var(--fg)}",
-                ".st b{font-size:calc(1.6 * var(--fs));line-height:1.2}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}",
-                ".spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}",
-                ":is(.df,.dff,.dfb){font-size:var(--fs-meta)}",
-                "@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}",
-                ":is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}",
-                "label:has(>input:is([type=checkbox],[type=radio])){min-height:var(--ctl)}label:not(.fd):has(>input:is([type=checkbox],[type=radio])){display:inline-flex;align-items:center}",
-                "input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}",
-                ":is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}",
-                ".mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}:is(.scr-corner,.sbar,.sfoot)>button.scr-rnd{min-height:0}",
-                ".scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:-.022em}}",
-            ))];
+impl Sizes {
+    pub(crate) const fn omitted() -> Self {
+        Self::Readable
+    }
+}
+
+const FIT: &[Rule] = &[Rule::sheet(concat!(
+    ":root{--fs:13px;--fs-meta:11px;--hit:44px;--ctl:28px;--st-basis:0;--pitch-sm:32px;--bh-sm:28px}",
+    "@media (max-width:599px){:root{--ctl:44px}.scr>.tabh:not(.float){margin:var(--s3) 0 var(--s2);padding:0 var(--s2)}.scr>.tabh:not(.float)>.b-screen__title{font-weight:400;letter-spacing:normal}}",
+    ".st{flex:1 1 0;min-width:max-content;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:var(--s2)}",
+    ".st b{font-size:var(--fs);line-height:normal}.st :is(.m,.spark){flex-basis:auto}",
+    ".spark{height:var(--s3);margin-top:0}",
+))];
 
 pub(super) const AXIS: Axis = Axis {
     name: "sizes",
-    values: &[("fit", &[]), ("readable", READABLE)],
+    values: &[("readable", &[]), ("fit", FIT)],
     of: |s| match s.sizes {
-        Sizes::Fit => &[],
-        Sizes::Readable => READABLE,
+        Sizes::Readable => &[],
+        Sizes::Fit => FIT,
     },
 };

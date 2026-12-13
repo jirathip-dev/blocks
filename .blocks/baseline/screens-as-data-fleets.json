@@ -1,17 +1,9 @@
 {
-  "guard": 13,
+  "guard": 16,
   "known": [
     {
       "rule": "lint/overlay-stack",
       "at": "sheet#fleets/list~0/row#add-fleet"
-    },
-    {
-      "rule": "render/contrast",
-      "at": "sheet#fleets/section~0"
-    },
-    {
-      "rule": "render/contrast",
-      "at": "sheet#fleets/section~1"
     }
   ]
 }

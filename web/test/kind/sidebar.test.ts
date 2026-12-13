@@ -1,8 +1,9 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { webkit } from "playwright";
-import { reactJs } from "../../shot/shot.ts";
+import { reactJs, shot } from "../../shot/shot.ts";
 import { defaultPair } from "../../src/gen/schemes.ts";
 import { css } from "../../src/theme.ts";
 
@@ -491,3 +492,42 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 }
+
+test("pinned clean theme (current: fill) passes render/contrast on active nav badges at 1440 and 390 in light and dark", async () => {
+  const cssPath = fileURLToPath(new URL("../../../fixtures/theme-repo/gen/clean.neutral.css", import.meta.url));
+  const screen = {
+    type: "screen",
+    id: "pinned-clean",
+    title: "Rollouts",
+    blocks: [
+      {
+        type: "nav",
+        id: "workspace-nav",
+        label: "Workspace",
+        pinned: true,
+        brand: { label: "Northstar", href: "#overview", icon: "grid" },
+        groups: [
+          {
+            links: [
+              { label: "Overview", href: "#overview", icon: "home" },
+              { label: "Rollouts", href: "#rollouts", icon: "list", current: true, badge: { count: 12 } },
+              { label: "Inbox", href: "#inbox", icon: "inbox", badge: { count: 3, tone: "bad" } },
+            ],
+          },
+        ],
+      },
+      {
+        type: "stat",
+        id: "metrics",
+        items: [{ value: "3", of: "12", label: "Open Warnings", tone: "warn" }],
+      },
+    ],
+  };
+  for (const scheme of ["light", "dark"]) {
+    for (const size of ["1440x900", "390x844"]) {
+      const r = await shot({ browser, screen, size, probes: true, scheme, theme: { css: cssPath } });
+      const contrast = r.seen.filter((x) => x.rule === "render/contrast");
+      deepStrictEqual(contrast, [], `${scheme} ${size}`);
+    }
+  }
+});

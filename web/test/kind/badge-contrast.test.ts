@@ -68,7 +68,7 @@ test("render/contrast and the scheme gate both reject the old 4.48:1 warn badge 
     const r = await shot({ browser, screen, size: "390x844", probes: true, scheme: "light", css: [old] });
     const contrast = r.seen.filter((s) => s.rule === "render/contrast");
     strictEqual(contrast.length > 0, true, JSON.stringify(r.seen));
-    match(contrast[0].detail, /^4\.48:1 at 11 px$/);
+    match(contrast[0].detail, /^4\.48:1 at 13 px$/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

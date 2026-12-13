@@ -83,7 +83,7 @@ extension Finish {
 }
 
 extension Look {
-    internal var pillCorner: CGFloat { square ? 0 : FinishPart.pill }
+    internal var pillCorner: CGFloat { square ? 0 : style.corners == .one ? (tiles?.radius ?? 0) : FinishPart.pill }
 }
 
 internal struct StyledGround: PreferenceKey {

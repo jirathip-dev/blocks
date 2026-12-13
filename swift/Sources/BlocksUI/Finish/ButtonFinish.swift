@@ -14,15 +14,15 @@ internal struct CardButton: View {
         let solid = look.style.fills == .solid
         let pill = look.style.buttons == .pill
         let (ink, fill): (Color, Color) =
-            look.style.buttons == .filled || pill
+            look.style.buttons != .plain
             ? (primary ? palette.background : tint, primary ? tint : .clear)
             : (
-                primary ? (palette.dark ? Color.black : .white) : solid ? palette.background : tint,
-                primary || solid ? tint : tint.opacity(look.tint(0.12, outline: 0))
+                solid ? palette.background : tint,
+                solid ? tint : tint.opacity(look.tint(0.12, outline: 0))
             )
         LookText(.button, title, 15, primary ? .semibold : .regular)
             .lineLimit(compact ? 1 : nil)
-            .padding(.horizontal, 14).frame(height: 36).frame(maxWidth: compact ? nil : .infinity)
+            .padding(.horizontal, 14).frame(height: look.controlHeight).frame(maxWidth: compact ? nil : .infinity)
             .finished(.ground(.button, radius: pill ? FinishPart.pill : look.pillCorner, tint: self.tint, variant: primary ? .primary : nil)) {
                 $0.foregroundStyle(ink).background(fill, in: pill ? AnyShape(Capsule()) : look.pill)
             }

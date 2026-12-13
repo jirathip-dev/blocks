@@ -48,14 +48,14 @@ export function encode(style: Scale, scheme: string | null = null): string {
     [BUTTONS.indexOf(style.buttons ?? "plain") % PRESSES, PRESSES],
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
-    [FIGURES.indexOf(style.figures ?? "default"), 2],
+    [FIGURES.indexOf(style.figures ?? "tabular"), 2],
     [Math.floor(EASINGS.indexOf(style.easing ?? "standard") / CURVES), 2],
     [PAGES.indexOf(style.page ?? "dots"), 2],
     [Math.floor(TYPES.indexOf(style.type ?? "default") / KINDS), 2],
     [CURRENTS.indexOf(style.current ?? "bar"), 2],
     [FRAMES.indexOf(style.frames ?? "line"), 2],
-    [CORNERS.indexOf(style.corners ?? "one"), 2],
-    [SIZES.indexOf(style.sizes ?? "fit"), 2],
+    [CORNERS.indexOf(style.corners ?? "nested"), 2],
+    [SIZES.indexOf(style.sizes ?? "readable"), 2],
     [Math.floor(BUTTONS.indexOf(style.buttons ?? "plain") / PRESSES), 2],
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");

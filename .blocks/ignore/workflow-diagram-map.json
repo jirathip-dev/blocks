@@ -3,10 +3,5 @@
     "rule": "lint/placeholder",
     "at": "screen#map/choice#repo",
     "reason": "the same finding the baseline held before #728 renamed this sample's chips to choice"
-  },
-  {
-    "rule": "render/tap-target",
-    "at": "screen#map/choice#repo",
-    "reason": "the same finding the baseline held before #728 renamed this sample's chips to choice"
   }
 ]

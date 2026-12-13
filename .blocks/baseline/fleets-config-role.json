@@ -1,5 +1,5 @@
 {
-  "guard": 13,
+  "guard": 16,
   "known": [
     {
       "rule": "lint/dead-control",
@@ -10,32 +10,8 @@
       "at": "screen#role-rev/section~2/list~0/row~1"
     },
     {
-      "rule": "render/clipped-text",
-      "at": "screen#role-rev/section~1/list#accounts/row#A"
-    },
-    {
-      "rule": "render/clipped-text",
-      "at": "screen#role-rev/section~1/list#accounts/row#B"
-    },
-    {
-      "rule": "render/clipped-text",
-      "at": "screen#role-rev/section~1/list#accounts/row#C"
-    },
-    {
       "rule": "render/contrast",
       "at": "screen#role-rev/section~1/list#accounts/row#B"
-    },
-    {
-      "rule": "render/tap-target",
-      "at": "screen#role-rev/section~1/list#accounts/row#A"
-    },
-    {
-      "rule": "render/tap-target",
-      "at": "screen#role-rev/section~1/list#accounts/row#B"
-    },
-    {
-      "rule": "render/tap-target",
-      "at": "screen#role-rev/section~1/list#accounts/row#C"
     }
   ]
 }

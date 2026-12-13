@@ -4,14 +4,34 @@
       "format": 2,
       "type": "default",
       "space": 1,
-      "radius": 0,
+      "radius": 1,
       "motion": 1,
       "easing": "standard",
+      "figures": "tabular",
+      "page": "plain",
+      "current": "bar",
+      "frames": "line",
+      "corners": "nested",
+      "sizes": "readable",
       "surface": "solid",
       "fills": "tint",
+      "buttons": "filled",
       "marks": "symbols",
       "sections": "title",
-      "labels": {}
+      "labels": {
+        "button": {
+          "case": "as-is"
+        },
+        "screen": {
+          "case": "as-is"
+        },
+        "title": {
+          "case": "as-is"
+        },
+        "chip": {
+          "case": "as-is"
+        }
+      }
     }
   },
   "paper": {
@@ -74,8 +94,11 @@
       "radius": 0,
       "motion": 1.75,
       "easing": "calm",
+      "page": "plain",
+      "corners": "one",
       "surface": "solid",
       "fills": "tint",
+      "buttons": "plain",
       "marks": "text",
       "sections": "quiet",
       "labels": {
@@ -145,8 +168,15 @@
       "radius": 0,
       "motion": 0,
       "easing": "standard",
+      "figures": "default",
+      "page": "dots",
+      "current": "bar",
+      "frames": "line",
+      "corners": "one",
+      "sizes": "fit",
       "surface": "solid",
       "fills": "outline",
+      "buttons": "plain",
       "marks": "text",
       "sections": "title",
       "labels": {

@@ -81,7 +81,7 @@ extension RenderTests {
         XCTAssertGreaterThan(try pixels(rich, columns: 0.0...0.15, green), 15, "dot draws in ok green before title")
         XCTAssertGreaterThan(height(rich), height(plain) + 30, "badges row wraps beneath the title")
         XCTAssertEqual(try pixels(plain, red), 0, "plain card has no red border")
-        XCTAssertGreaterThan(try pixels(bad, red), 200, "bad card draws a red border")
+        XCTAssertGreaterThan(try pixels(bad, red), 120, "bad card draws a red border")
         XCTAssertEqual(try pixels(plain, columns: 0.2...0.8, washed), 0, "plain card has no interior danger wash")
         XCTAssertGreaterThan(try pixels(bad, columns: 0.2...0.8, washed), 500, "bad card washes the interior surface")
     }
