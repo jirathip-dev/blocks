@@ -6,6 +6,7 @@ mod mcp;
 mod new;
 mod prompt;
 mod read;
+mod scaffold;
 mod skill;
 mod skill_eval;
 mod theme;

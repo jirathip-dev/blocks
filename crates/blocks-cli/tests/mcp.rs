@@ -142,6 +142,7 @@ fn mcp_handshake_and_tools_list() {
         "get_rule",
         "check_screen",
         "search_patterns",
+        "scaffold_screen",
     ] {
         assert!(names.contains(&want), "missing tool {want} in {names:?}");
     }
@@ -161,6 +162,7 @@ fn mcp_resources_and_rpc_error_recovery() {
         .collect();
     assert!(uris.contains(&"blocks://skill/SKILL.md"));
     assert!(uris.contains(&"blocks://skill/rules.md"));
+    assert!(uris.contains(&"blocks://skill/rules/dense-screens.md"));
     assert!(uris.contains(&"blocks://schema/blocks.schema.json"));
     assert!(uris.contains(&"blocks://theme/looks.json"));
 
@@ -489,4 +491,57 @@ fn mcp_rejects_extra_args() {
         .output()
         .unwrap();
     assert_eq!(out.status.code(), Some(2));
+}
+
+#[test]
+fn mcp_scaffold_screen_lists_generates_and_passes_check_screen() {
+    let mut mcp = McpClient::spawn();
+    let expected = [
+        "ops-dashboard",
+        "dense-table-crud",
+        "master-detail",
+        "settings-form",
+        "approval-detail",
+        "agent-chat",
+    ];
+
+    let listed = mcp.call_ok("scaffold_screen", &json!({ "list": true }));
+    assert_eq!(listed["count"], 6, "{listed}");
+    let names: Vec<&str> = listed["archetypes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|a| a["name"].as_str().unwrap())
+        .collect();
+    for arch in expected {
+        assert!(names.contains(&arch), "missing {arch} in {names:?}");
+    }
+
+    let default_list = mcp.call_ok("scaffold_screen", &json!({}));
+    assert_eq!(default_list["count"], 6);
+
+    for arch in expected {
+        let out = mcp.call_ok("scaffold_screen", &json!({ "archetype": arch }));
+        assert_eq!(out["archetype"], arch);
+        assert_eq!(out["screen"]["type"], "screen");
+        assert_eq!(out["screen"]["id"], arch);
+        let checked = mcp.call_ok("check_screen", &json!({ "screen": out["screen"] }));
+        assert_eq!(checked["pass"], true, "{arch}: {checked}");
+        assert_eq!(checked["errors"], 0, "{arch}: {checked}");
+        assert_eq!(checked["warnings"], 0, "{arch}: {checked}");
+        assert_eq!(checked["findings"].as_array().unwrap().len(), 0, "{arch}: {checked}");
+    }
+
+    let custom = mcp.call_ok(
+        "scaffold_screen",
+        &json!({ "archetype": "approval-detail", "title": "PO #990 approval" }),
+    );
+    assert_eq!(custom["title"], "PO #990 approval");
+    assert_eq!(custom["screen"]["title"], "PO #990 approval");
+
+    let (is_err, bad) = mcp.call_tool("scaffold_screen", &json!({ "archetype": "unknown-arch" }));
+    assert!(is_err, "{bad}");
+    assert!(bad.as_str().unwrap().contains("ops-dashboard"), "{bad}");
+
+    assert_eq!(mcp.close(), 0);
 }

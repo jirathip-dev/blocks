@@ -14,6 +14,7 @@ Design lanes author **real Blocks `Screen` JSON** (and `layout.json` when naviga
 - Approved Blocks JSON fixtures become the **literal contract** the `impl` lane builds against.
 - Follow the composition, craft, anti-pattern, steering, and gate guides in `skill/blocks/rules/`:
   - `skill/blocks/rules/compose.md`
+  - `skill/blocks/rules/dense-screens.md`
   - `skill/blocks/rules/quality.md`
   - `skill/blocks/rules/anti-patterns.md`
   - `skill/blocks/rules/components.md`

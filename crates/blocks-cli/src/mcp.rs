@@ -6,7 +6,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gen::skill as gen;
-use crate::{mcp_catalog, mcp_guard};
+use crate::{mcp_catalog, mcp_guard, scaffold};
 
 const DEFAULT_PROTOCOL: &str = "2024-11-05";
 const SUPPORTED_PROTOCOLS: [&str; 3] = ["2024-11-05", "2025-03-26", "2025-06-18"];
@@ -266,7 +266,8 @@ fn initialize(params: &Value) -> Result<Value, (i32, String)> {
         },
         instructions: "Use list_kinds and get_kind to inspect Blocks' compiled block and field catalog, \
                        list_theme_axes for style axes and CSS tokens, list_rules/get_rule for guard rules, \
-                       search_patterns for examples and anti-patterns, and check_screen to lint a Screen JSON.",
+                       search_patterns for examples and anti-patterns, scaffold_screen for 0-finding starter screens, \
+                       and check_screen to lint a Screen JSON.",
     })
 }
 
@@ -285,6 +286,7 @@ fn call_tool(params: &Value) -> Result<Value, (i32, String)> {
         "get_rule" => mcp_guard::get_rule(args),
         "check_screen" => mcp_guard::check_screen(args),
         "search_patterns" => mcp_guard::search_patterns(args),
+        "scaffold_screen" => scaffold::mcp_scaffold_screen(args),
         other => return Err((ERR_INVALID_PARAMS, format!("unknown tool `{other}`"))),
     };
     let result = match outcome {
@@ -406,6 +408,7 @@ fn tool_def(
 fn tool_defs() -> Vec<ToolDef> {
     let mut defs = catalog_tool_defs();
     defs.extend(guard_tool_defs());
+    defs.push(scaffold_tool_def());
     defs
 }
 
@@ -497,4 +500,23 @@ fn guard_tool_defs() -> Vec<ToolDef> {
             vec!["query"],
         ),
     ]
+}
+
+fn scaffold_tool_def() -> ToolDef {
+    tool_def(
+        "scaffold_screen",
+        "List or generate one of the 6 guard-verified starter Blocks Screen JSON archetypes (ops-dashboard, dense-table-crud, master-detail, settings-form, approval-detail, agent-chat).",
+        BTreeMap::from([
+            (
+                "archetype",
+                prop(
+                    "string",
+                    "Archetype name: ops-dashboard, dense-table-crud, master-detail, settings-form, approval-detail, or agent-chat. Omit (or set list: true) to list all archetypes.",
+                ),
+            ),
+            ("title", prop("string", "Optional custom screen title overriding the archetype default.")),
+            ("list", prop("boolean", "Set true to list all available archetypes and their summaries.")),
+        ]),
+        vec![],
+    )
 }

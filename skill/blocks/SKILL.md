@@ -54,6 +54,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 ## Guides
 
 - [`rules/compose.md`](rules/compose.md): canonical full-page composition recipes for ops dashboards, master-detail splits, settings, filterable tables, and agent chat consoles
+- [`rules/dense-screens.md`](rules/dense-screens.md): "Keep 100% Data, Cut 60% Chrome" dense-screen packing playbook (8+ actions, 10+ fields, 6+ filters, 10+ table columns, rich row details) and `blocks scaffold` starter archetypes
 - [`rules/quality.md`](rules/quality.md): visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states
 - [`rules/anti-patterns.md`](rules/anti-patterns.md): concrete DO vs DON'T pairs for production failures caught by guard and review
 - [`rules/components.md`](rules/components.md): complete core kind, field type, and theme axis selection matrix

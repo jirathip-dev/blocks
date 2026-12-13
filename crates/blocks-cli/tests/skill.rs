@@ -61,6 +61,7 @@ fn skill_to_on_this_repo_is_the_generated_skill_plus_its_examples() {
     assert!(generated.contains_key("upgrade.md") && generated.contains_key("upgrading-blocks.md"));
     for extra in [
         "rules/compose.md",
+        "rules/dense-screens.md",
         "rules/quality.md",
         "rules/anti-patterns.md",
         "rules/components.md",
@@ -90,6 +91,7 @@ fn blocks_check_fails_with_skill_stale_when_components_misses_a_kind() {
     std::fs::write(app.join("skill/blocks/SKILL.md"), &skill_md).unwrap();
     for name in [
         "compose.md",
+        "dense-screens.md",
         "quality.md",
         "anti-patterns.md",
         "steering.md",

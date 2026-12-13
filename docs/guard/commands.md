@@ -13,6 +13,7 @@
 | `blocks check --shot <fixture>` | draw it at 390 and 1440 into `shots/<width>/<fixture>/`, with no probe and no verdict; repeatable |
 | `blocks theme bump <commit>` / `blocks theme write` / `blocks theme gate [<dir>]` | move the theme pin and write its outputs; write the outputs again; in a theme repo, gate every brand and variant (`docs/theme.md`) |
 | `blocks skill --to <dir>` | write the usage skill of this pin (`skill/blocks/` in the blocks repo) into `<dir>`, plus a page per `examples` fixture; exit 1 when one has a finding |
+| `blocks scaffold --list` / `blocks scaffold <archetype> [--title <title>] [--out <path>]` | list or emit one of the 6 guard-verified starter `Screen` JSON archetypes (`ops-dashboard`, `dense-table-crud`, `master-detail`, `settings-form`, `approval-detail`, `agent-chat`) |
 | `--format text\|json\|sarif`, `--out <file>` | the report: text (default), one `Outcome` as JSON, or SARIF 2.1.0; to stdout unless `--out` |
 
 Exit 0 clean, 1 a new error, 2 a broken setup (no config, a file that does not parse, an unknown flag, an ignore

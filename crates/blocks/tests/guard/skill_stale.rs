@@ -147,6 +147,7 @@ fn generated_skill_docs_cover_every_kind_field_axis_and_rule_index() {
         "components.md",
         "compose.md",
         "delivery-gate.md",
+        "dense-screens.md",
         "design-read.md",
         "quality.md",
         "steering.md",
@@ -218,6 +219,28 @@ fn generated_steering_design_read_and_delivery_gate_cover_required_contracts() {
 }
 
 #[test]
+fn generated_dense_screens_covers_required_contracts() {
+    let dense = std::fs::read_to_string(root().join("skill/blocks/rules/dense-screens.md")).unwrap();
+    for token in [
+        "Keep 100% Data, Cut 60% Chrome",
+        "Toolbar",
+        "DescriptionList",
+        "FilterBar",
+        "HoverCard",
+        "columns",
+        "blocks scaffold",
+        "ops-dashboard",
+        "dense-table-crud",
+        "master-detail",
+        "settings-form",
+        "approval-detail",
+        "agent-chat",
+    ] {
+        assert!(dense.contains(token), "dense-screens.md missing {token}");
+    }
+}
+
+#[test]
 fn skill_rule_json_examples_pass_guard_lint_and_schema_round_trip() {
     let dir = root().join("skill/blocks/rules");
     let compose = std::fs::read_to_string(dir.join("compose.md")).unwrap();
@@ -225,6 +248,13 @@ fn skill_rule_json_examples_pass_guard_lint_and_schema_round_trip() {
     assert_eq!(compose_blocks.len(), 5, "expected 5 compose recipes");
     for (i, raw) in compose_blocks.iter().enumerate() {
         assert_valid_example("compose.md", i + 1, raw, true);
+    }
+
+    let dense = std::fs::read_to_string(dir.join("dense-screens.md")).unwrap();
+    let dense_blocks = json_fences(&dense, false);
+    assert_eq!(dense_blocks.len(), 5, "expected 5 dense-screen packing recipes");
+    for (i, raw) in dense_blocks.iter().enumerate() {
+        assert_valid_example("dense-screens.md", i + 1, raw, true);
     }
 
     let anti = std::fs::read_to_string(dir.join("anti-patterns.md")).unwrap();
